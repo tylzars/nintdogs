@@ -103,7 +103,7 @@ s32 MIi_CpuClearFast(s32 a0, void *a1, s32 a2);
 struct RectTable;
 struct Unk020cb9f8;
 struct CellLayout;
-struct Unk020cb9f8B;
+struct FlowNode;
 struct HeapGroupSize;
 struct FrameCallbacks;
 struct Bg01Cnt;
@@ -294,7 +294,7 @@ struct ShopParams {
 };
 
 struct Unk020cc510 {
-    /* 0 */ struct Unk020cb9f8B *mUnk_00;
+    /* 0 */ struct FlowNode *mUnk_00;
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
 };
@@ -320,7 +320,7 @@ struct Unk020cbf5c {
     /* 024 */ s32 (*mUnk_24)();
     /* 028 */ u16 *(*mUnk_28)(u32, u32);
     /* 02c */ struct Unk020cb9f8 *mUnk_2c;
-    /* 030 */ struct Unk020cb9f8B *mUnk_30;
+    /* 030 */ struct FlowNode *mUnk_30;
     /* 034 */ u16 mUnk_34;
     /* 036 */ u8 pad_36[0x2];
     /* 038 */ u16 *mUnk_38[2];
@@ -892,7 +892,7 @@ static inline void ResetScriptWindowText_inline(struct Unk020cbf5c *window) {
     window->mUnk_0c = 0x1e;
     window->mUnk_10 = 0;
     window->mUnk_14 = 1;
-    window->mUnk_04 = data_02130da4[5];
+    window->mUnk_04 = gCharFrameCounts[5];
     for (i = 0; i < window->mUnk_58; i++) {
         window->mUnk_5a[i] = 0;
     }

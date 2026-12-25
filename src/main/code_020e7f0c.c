@@ -73,7 +73,7 @@ void InitSaveScreen(void) {
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
     LoadSceneDirArchive(heap, 0);
-    func_020cbea0(heap, 1);
+    LoadMessageFile(heap, 1);
     if (GetChangedVoice() != NULL) {
         LoadSaveBlock(heap, 3, 0);
     }

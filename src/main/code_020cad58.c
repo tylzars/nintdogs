@@ -6,51 +6,52 @@
 #include "main/code_020cbf5c.h"
 #include "main/code_020cbdac.h"
 
-struct Unk020cb9f8B *func_020cb9f8(struct Unk020cb9f8 *a0, s32 a1) {
-    return &a0->mUnk_18[a1];
+struct FlowNode *GetFlowNode(struct Unk020cb9f8 *file, s32 index) {
+    return &file->mUnk_18[index];
 }
 
-u16 *func_020cb784(struct TagResult *a0, struct MessageTag *a1, s32 a2, s32 *a3, s32 *a4, u16 *(*a5)(s32, s32)) {
-    s32 v2;
-    u16 *v6;
-    u32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 baseColor, s32 *color, s32 *capitalize,
+                       u16 *(*getTagText)(s32, s32)) {
+    s32 firstArg;
+    u16 *insert;
+    u32 code;
+    s32 firstByte;
+    s32 firstValue;
+    s32 secondValue;
 
-    v1 = (u16) (a1->mUnk_02 >> 8) << 0x10 | a1->mUnk_04;
-    v2 = a1->mUnk_06;
-    v3 = v2 & 0xff;
-    v4 = v2 << 0x10 | a1->mUnk_08;
-    v5 = a1->mUnk_0a << 0x10 | a1->mUnk_0c;
-    v6 = 0;
-    switch (v1) {
+    code = (u16) (tag->mGroupAndLength >> 8) << 0x10 | tag->mType;
+    firstArg = tag->mFirstArg;
+    firstByte = firstArg & 0xff;
+    firstValue = firstArg << 0x10 | tag->mFirstArgLow;
+    secondValue = tag->mSecondArgHigh << 0x10 | tag->mSecondArgLow;
+    insert = 0;
+    switch (code) {
         case 0:
-            a0->mKind = 1;
+            result->mKind = 1;
             break;
         case 0x70000:
-            a0->mKind = 2;
-            a0->mArgCount = 2;
-            a0->mArgs[0] = v4;
-            a0->mArgs[1] = v5;
+            result->mKind = 2;
+            result->mArgCount = 2;
+            result->mArgs[0] = firstValue;
+            result->mArgs[1] = secondValue;
             break;
         case 0x70002:
-            a0->mKind = 2;
-            a0->mArgCount = 1;
-            a0->mArgs[0] = v4;
-            a0->mArgs[1] = -1;
+            result->mKind = 2;
+            result->mArgCount = 1;
+            result->mArgs[0] = firstValue;
+            result->mArgs[1] = -1;
             break;
         case 0x70003:
-            a0->mKind = 3;
+            result->mKind = 3;
             break;
         case 4:
-            a0->mUnk_02 = v2;
+            result->mEndWaitFrameCount = firstArg;
             break;
         case 9:
-            *a4 = 1;
+            *capitalize = 1;
             break;
         case 0xff0000:
-            *a3 = a2 + v3;
+            *color = baseColor + firstByte;
             break;
         case 0x30000:
         case 0x30002:
@@ -70,10 +71,10 @@ u16 *func_020cb784(struct TagResult *a0, struct MessageTag *a1, s32 a2, s32 *a3,
         case 0x30013:
         case 0x30014:
         case 0x30015:
-            v6 = a5(v1, v3);
+            insert = getTagText(code, firstByte);
             break;
         case 0x60002:
-            a0->mUnk_06 = v2;
+            result->mSoundIndex = firstArg;
             break;
         case 1:
         case 2:
@@ -85,383 +86,388 @@ u16 *func_020cb784(struct TagResult *a0, struct MessageTag *a1, s32 a2, s32 *a3,
         case 0x10003:
             break;
     }
-    return v6;
+    return insert;
 }
 
-static inline u16 func_020cb554_inline(u16 a0) {
-    if (a0 >= 0x61 && a0 <= 0x7a) {
-        a0 -= 0x20;
-    } else if (a0 >= 0xe0 && a0 <= 0xfd && a0 != 0xf7) {
-        a0 -= 0x20;
+static inline u16 GetTextUpperCaseChar(u16 code) {
+    if (code >= 0x61 && code <= 0x7a) {
+        code -= 0x20;
+    } else if (code >= 0xe0 && code <= 0xfd && code != 0xf7) {
+        code -= 0x20;
     }
-    return a0;
+    return code;
 }
 
-s32 func_020cb554(struct Font *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32), s32 a4) {
-    s32 v1;
-    u16 v2;
-    s32 v15;
-    u32 v5;
-    s32 v6;
-    s32 v11;
-    s32 v12;
-    u16 *v14;
-    s32 v4;
-    u16 v16;
-    u16 v17;
-    s32 v18;
-    s32 v19;
-    u16 *v21;
-    struct TextStack b0;
+// Height of the text with its tag strings put in.
+s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*getTagText)(s32, s32),
+                          s32 skipBlankLines) {
+    s32 height;
+    u16 code;
+    s32 advance;
+    u32 i;
+    BOOL running;
+    s32 depth;
+    s32 prevCode;
+    u16 *cursor;
+    BOOL capitalize;
+    u16 tagHead;
+    u16 tagGroup;
+    s32 tagArg;
+    s32 tagCode;
+    u16 *insert;
+    struct TextStack stack;
 
-    v1 = a0->mCellHeight;
-    v2 = 0;
-    v4 = 0;
-    b0.mDepth = v2;
-    v6 = 1;
-    for (v5 = 0; v5 < 2; v5++) {
-        b0.mStrings[v5] = 0;
+    height = font->mCellHeight;
+    code = 0;
+    capitalize = FALSE;
+    stack.mDepth = code;
+    running = TRUE;
+    for (i = 0; i < 2; i++) {
+        stack.mStrings[i] = NULL;
     }
-    b0.mStrings[b0.mDepth] = a1;
-    while (v6 != 0) {
-        v11 = b0.mDepth;
-        v12 = v2;
-        v14 = b0.mStrings[v11];
-        v15 = 2;
-        v2 = *v14;
-        switch (v2) {
+    stack.mStrings[stack.mDepth] = text;
+    while (running != 0) {
+        depth = stack.mDepth;
+        prevCode = code;
+        cursor = stack.mStrings[depth];
+        advance = 2;
+        code = *cursor;
+        switch (code) {
             case 0xd:
                 break;
-            case 0xa:
-                if (a4 != 0) {
-                    if (v12 != 0xa) {
-                        v1 += a2 + a0->mCellHeight;
+            case MESSAGE_CHAR_NEWLINE:
+                if (skipBlankLines != 0) {
+                    if (prevCode != MESSAGE_CHAR_NEWLINE) {
+                        height += lineSpacing + font->mCellHeight;
                     }
                 } else {
-                    v1 += a2 + a0->mCellHeight;
+                    height += lineSpacing + font->mCellHeight;
                 }
                 break;
             case 0:
-                if (v11 == 0) {
-                    v6 = 0;
+                if (depth == 0) {
+                    running = FALSE;
                 } else {
-                    b0.mStrings[v11] = 0;
-                    b0.mDepth--;
+                    stack.mStrings[depth] = NULL;
+                    stack.mDepth--;
                 }
-                v15 = 0;
+                advance = 0;
                 break;
-            case 0x1a:
-                v16 = v14[1];
-                v17 = v16 >> 8;
-                v19 = v17 << 0x10 | v14[2];
-                v18 = v14[3] & 0xff;
-                v15 = v16 & 0xff;
-                switch (v19) {
+            case MESSAGE_CHAR_TAG:
+                tagHead = cursor[1];
+                tagGroup = tagHead >> 8;
+                tagCode = tagGroup << 0x10 | cursor[2];
+                tagArg = cursor[3] & 0xff;
+                advance = tagHead & 0xff;
+                switch (tagCode) {
                     case 0:
-                        v6 = 0;
-                        v15 = 0;
+                        running = FALSE;
+                        advance = 0;
                         break;
                     case 9:
-                        v4 = 1;
+                        capitalize = TRUE;
                         break;
                     default:
-                        if (v17 == 3 && a3 != 0 && (v21 = a3(v19, v18)) != 0) {
-                            b0.mStrings[v11] = (u16 *) (v15 + (u32) v14);
-                            v15 = 0;
-                            b0.mDepth++;
-                            b0.mStrings[b0.mDepth] = v21;
+                        if (tagGroup == 3 && getTagText != 0 && (insert = getTagText(tagCode, tagArg)) != 0) {
+                            stack.mStrings[depth] = (u16 *) (advance + (u32) cursor);
+                            advance = 0;
+                            stack.mDepth++;
+                            stack.mStrings[stack.mDepth] = insert;
                         }
                         break;
                 }
                 break;
             default:
-                if (v4 != 0) {
-                    v2 = func_020cb554_inline(v2);
-                    v4 = 0;
+                if (capitalize != 0) {
+                    code = GetTextUpperCaseChar(code);
+                    capitalize = FALSE;
                 }
                 break;
         }
-        b0.mStrings[b0.mDepth] = (u16 *) (v15 + (u32) b0.mStrings[b0.mDepth]);
+        stack.mStrings[stack.mDepth] = (u16 *) (advance + (u32) stack.mStrings[stack.mDepth]);
     }
-    return v1;
+    return height;
 }
 
-s32 func_020cb534(struct Font *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32)) {
-    return func_020cb554(a0, a1, a2, a3, 1);
+s32 GetTaggedTextHeight(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*getTagText)(s32, s32)) {
+    return GetTaggedTextHeightEx(font, text, lineSpacing, getTagText, TRUE);
 }
 
-s32 func_020cb514(struct Font *a0, u16 *a1, s32 a2) {
-    return func_020cb554(a0, a1, a2, 0, 0);
+s32 GetTextHeight(struct Font *font, u16 *text, s32 lineSpacing) {
+    return GetTaggedTextHeightEx(font, text, lineSpacing, NULL, FALSE);
 }
 
-u16 *func_020cb2b0(struct Font *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(s32, s32), s32 a5) {
-    s32 v1;
-    u32 v6;
-    s32 v7;
-    s32 v5;
-    s32 v11;
-    s32 v13;
-    s32 v16;
-    s32 v17;
-    u16 *v18;
-    u16 v19;
-    u16 v20;
-    u16 v21;
-    s32 v22;
-    u16 *v24;
-    struct TextStack b0;
-    u16 v25;
+u16 *FindNextLineAndWidth(struct Font *font, u16 *text, s32 *outWidth, s32 charSpacing, u16 *(*getTagText)(s32, s32),
+                          s32 fixedWidth) {
+    s32 width;
+    u32 i;
+    BOOL running;
+    BOOL capitalize;
+    s32 fixedAdvance;
+    s32 tagCode;
+    s32 depth;
+    s32 advance;
+    u16 *cursor;
+    u16 code;
+    u16 tagHead;
+    u16 tagGroup;
+    s32 tagArg;
+    u16 *nextText;
+    struct TextStack stack;
+    u16 tagType;
 
-    v1 = 0;
-    v5 = 0;
-    b0.mDepth = v1;
-    v7 = 1;
-    for (v6 = 0; v6 < 2; v6++) {
-        b0.mStrings[v6] = 0;
+    width = 0;
+    capitalize = FALSE;
+    stack.mDepth = width;
+    running = TRUE;
+    for (i = 0; i < 2; i++) {
+        stack.mStrings[i] = NULL;
     }
-    b0.mStrings[b0.mDepth] = a1;
-    v11 = a5 + a3;
-    while (v7 != 0) {
-        v16 = b0.mDepth;
-        v17 = 2;
-        v18 = b0.mStrings[v16];
-        v19 = *v18;
-        switch (v19) {
+    stack.mStrings[stack.mDepth] = text;
+    fixedAdvance = fixedWidth + charSpacing;
+    while (running != 0) {
+        depth = stack.mDepth;
+        advance = 2;
+        cursor = stack.mStrings[depth];
+        code = *cursor;
+        switch (code) {
             case 0xd:
                 break;
-            case 0xa:
-                v7 = 0;
+            case MESSAGE_CHAR_NEWLINE:
+                running = FALSE;
                 break;
             case 0:
-                if (v16 == 0) {
-                    v7 = 0;
+                if (depth == 0) {
+                    running = FALSE;
                 } else {
-                    b0.mStrings[v16] = 0;
-                    b0.mDepth--;
+                    stack.mStrings[depth] = NULL;
+                    stack.mDepth--;
                 }
-                v17 = 0;
+                advance = 0;
                 break;
-            case 0x1a:
-                v20 = v18[1];
-                v21 = v20 >> 8;
-                v25 = v18[2];
-                v22 = v18[3] & 0xff;
-                v17 = v20 & 0xff;
-                v13 = (v21 << 0x10) | v25;
-                switch (v13) {
+            case MESSAGE_CHAR_TAG:
+                tagHead = cursor[1];
+                tagGroup = tagHead >> 8;
+                tagType = cursor[2];
+                tagArg = cursor[3] & 0xff;
+                advance = tagHead & 0xff;
+                tagCode = (tagGroup << 0x10) | tagType;
+                switch (tagCode) {
                     case 0:
-                        if (v16 == 0) {
-                            v7 = 0;
+                        if (depth == 0) {
+                            running = FALSE;
                         } else {
-                            b0.mStrings[v16] = 0;
-                            v17 = 0;
-                            b0.mDepth--;
+                            stack.mStrings[depth] = NULL;
+                            advance = 0;
+                            stack.mDepth--;
                         }
                         break;
                     case 9:
-                        v5 = 1;
+                        capitalize = TRUE;
                         break;
                     default:
-                        if (v21 == 3) {
-                            v13 = v21 << 0x10;
-                            v13 |= v25;
-                            v24 = a4(v13, v22);
-                            if (v24 != 0) {
-                                b0.mStrings[v16] = (u16 *) (v17 + (u32) v18);
-                                v17 = 0;
-                                b0.mDepth++;
-                                b0.mStrings[b0.mDepth] = v24;
+                        if (tagGroup == 3) {
+                            tagCode = tagGroup << 0x10;
+                            tagCode |= tagType;
+                            nextText = getTagText(tagCode, tagArg);
+                            if (nextText != NULL) {
+                                stack.mStrings[depth] = (u16 *) (advance + (u32) cursor);
+                                advance = 0;
+                                stack.mDepth++;
+                                stack.mStrings[stack.mDepth] = nextText;
                             }
                         }
                         break;
                 }
                 break;
             default:
-                if (v5 != 0) {
-                    v19 = func_020cb554_inline(v19);
-                    v5 = 0;
+                if (capitalize != 0) {
+                    code = GetTextUpperCaseChar(code);
+                    capitalize = FALSE;
                 }
-                if (a5 != 0) {
-                    v1 += v11;
+                if (fixedWidth != 0) {
+                    width += fixedAdvance;
                 } else {
-                    v1 += a3 + GetCharWidth(a0, v19);
+                    width += charSpacing + GetCharWidth(font, code);
                 }
                 break;
         }
-        if (v17 != 0) {
-            b0.mStrings[b0.mDepth] = (u16 *) (v17 + (u32) b0.mStrings[b0.mDepth]);
+        if (advance != 0) {
+            stack.mStrings[stack.mDepth] = (u16 *) (advance + (u32) stack.mStrings[stack.mDepth]);
         }
     }
-    if (a2) {
-        if (v1 > a3) {
-            v1 -= a3;
+    if (outWidth) {
+        if (width > charSpacing) {
+            width -= charSpacing;
         }
-        *a2 = v1;
+        *outWidth = width;
     }
-    v24 = b0.mStrings[b0.mDepth];
-    if (*v24 == 0) {
-        v24 = 0;
+    nextText = stack.mStrings[stack.mDepth];
+    if (*nextText == 0) {
+        nextText = NULL;
     }
-    return v24;
+    return nextText;
 }
 
-s32 func_020cb244(struct Font *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32)) {
-    s32 v1;
-    s32 b8;
+s32 GetTaggedTextWidth(struct Font *font, u16 *text, s32 charSpacing, u16 *(*getTagText)(s32, s32)) {
+    s32 maxWidth;
+    s32 width;
 
-    v1 = 0;
-    b8 = v1;
-    while (a1) {
-        a1 = func_020cb2b0(a0, a1, &b8, a2, a3, 0);
-        if (v1 < b8) {
-            v1 = b8;
-        }
-    }
-    return v1;
-}
-
-s32 func_020cb204(u32 a0) {
-    if (a0 >= 0x61 && a0 <= 0x7a) {
-        return (u16) (a0 - 0x20);
-    }
-    if (a0 < 0xe0) {
-        return a0;
-    }
-    if (a0 > 0xfd) {
-        return a0;
-    }
-    if (a0 != 0xf7) {
-        a0 = (u16) (a0 - 0x20);
-    }
-    return a0;
-}
-
-static inline s32 func_020cad58_inline(struct TextAnchor a0, s32 a1) {
-    if (a0.mLineAlign == 1) {
-        a1 = (a1 + 1) / 2;
-    } else if (a0.mLineAlign != 2) {
-        a1 = 0;
-    }
-    return a1;
-}
-
-u16 *func_020cad58(struct TagResult *a0, struct Font *a1, struct TextCanvas *a2, struct TextAnchor a3,
-                   struct TextAnchor a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
-    u16 *v1;
-    s32 v2;
-    s16 v3;
-    u32 v4;
-    s32 v28;
-    s32 v16;
-    s32 v22;
-    s32 v6;
-    s32 v32;
-    u16 v41;
-    s32 v36;
-    s32 v37;
-    s32 v38;
-    u16 *v39;
-    s32 v33;
-    u16 *v42;
-    u16 *v43;
-    s32 b0;
-    s32 b1;
-    s32 b2;
-    s32 b3;
-    struct TextStack b4;
-
-    v1 = 0;
-    v6 = 1;
-    b1 = 0;
-    b2 = a8;
-    b4.mDepth = 0;
-    for (v4 = 0; v4 < 2; v4++) {
-        b4.mStrings[v4] = 0;
-    }
-    a0->mKind = 0;
-    a0->mUnk_02 = 0;
-    a0->mArgCount = 0;
-    a0->mUnk_06 = -1;
-    for (v3 = 0; v3 < 3; v3++) {
-        a0->mArgs[v3] = -1;
-    }
-    v43 = a7;
-    v16 = 0;
-    b3 = v16;
-    v2 = 0;
-    while (v43 != 0) {
-        v43 = func_020cb2b0(a1, v43, &b3, a5, a9, v2);
-        if (v16 < b3) {
-            v16 = b3;
+    maxWidth = 0;
+    width = maxWidth;
+    while (text) {
+        text = FindNextLineAndWidth(font, text, &width, charSpacing, getTagText, 0);
+        if (maxWidth < width) {
+            maxWidth = width;
         }
     }
-    v2 = func_020cb554(a1, a7, a6, 0, 1);
-    v32 = GetTextStartX(a3, v16);
-    v22 = GetTextStartY(a4, v2);
-    v16 = func_020cad58_inline(a3, v16);
-    v32 += v16;
-    v28 = v32;
-    func_020cb2b0(a1, a7, &b0, a5, a9, a10);
-    v32 -= func_020cad58_inline(a3, b0);
-    v33 = a10 + a5;
-    b4.mStrings[b4.mDepth] = a7;
-    while (v6 != 0) {
-        v36 = 2;
-        v37 = 1;
-        v38 = b4.mDepth;
-        v39 = b4.mStrings[v38];
-        v41 = *v39;
-        switch (v41) {
+    return maxWidth;
+}
+
+s32 GetUpperCaseChar(u32 code) {
+    if (code >= 0x61 && code <= 0x7a) {
+        return (u16) (code - 0x20);
+    }
+    if (code < 0xe0) {
+        return code;
+    }
+    if (code > 0xfd) {
+        return code;
+    }
+    if (code != 0xf7) {
+        code = (u16) (code - 0x20);
+    }
+    return code;
+}
+
+static inline s32 GetAlignOffset(struct TextAnchor align, s32 size) {
+    if (align.mLineAlign == 1) {
+        size = (size + 1) / 2;
+    } else if (align.mLineAlign != 2) {
+        size = 0;
+    }
+    return size;
+}
+
+u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanvas *canvas, struct TextAnchor alignX,
+                    struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing, u16 *text, s32 baseColor,
+                    u16 *(*getTagText)(s32, s32), s32 fixedWidth) {
+    u16 *rest;
+    s32 height;
+    s16 argIndex;
+    u32 i;
+    s32 startX;
+    s32 width;
+    s32 drawY;
+    BOOL running;
+    s32 drawX;
+    u16 code;
+    s32 advance;
+    BOOL moveCursor;
+    s32 depth;
+    u16 *cursor;
+    s32 fixedAdvance;
+    u16 *insert;
+    u16 *measureText;
+    s32 lineWidth;
+    s32 capitalize;
+    s32 color;
+    s32 textWidth;
+    struct TextStack stack;
+
+    rest = NULL;
+    running = TRUE;
+    capitalize = 0;
+    color = baseColor;
+    stack.mDepth = 0;
+    for (i = 0; i < 2; i++) {
+        stack.mStrings[i] = NULL;
+    }
+    result->mKind = 0;
+    result->mEndWaitFrameCount = 0;
+    result->mArgCount = 0;
+    result->mSoundIndex = -1;
+    for (argIndex = 0; argIndex < 3; argIndex++) {
+        result->mArgs[argIndex] = -1;
+    }
+    measureText = text;
+    width = 0;
+    textWidth = width;
+    height = 0;
+    while (measureText != 0) {
+        measureText = FindNextLineAndWidth(font, measureText, &textWidth, charSpacing, getTagText, height);
+        if (width < textWidth) {
+            width = textWidth;
+        }
+    }
+    height = GetTaggedTextHeightEx(font, text, lineSpacing, NULL, TRUE);
+    drawX = GetTextStartX(alignX, width);
+    drawY = GetTextStartY(alignY, height);
+    width = GetAlignOffset(alignX, width);
+    drawX += width;
+    startX = drawX;
+    FindNextLineAndWidth(font, text, &lineWidth, charSpacing, getTagText, fixedWidth);
+    drawX -= GetAlignOffset(alignX, lineWidth);
+    fixedAdvance = fixedWidth + charSpacing;
+    stack.mStrings[stack.mDepth] = text;
+    while (running != 0) {
+        advance = 2;
+        moveCursor = TRUE;
+        depth = stack.mDepth;
+        cursor = stack.mStrings[depth];
+        code = *cursor;
+        switch (code) {
             case 0xd:
                 break;
-            case 0x1a:
-                v36 = v39[1] & 0xff;
-                v42 = func_020cb784(a0, (struct MessageTag *) v39, a8, &b2, &b1, a9);
-                if (v42 != 0) {
-                    v37 = 0;
-                    b4.mStrings[v38] = (u16 *) (v36 + (u32) v39);
-                    b4.mDepth++;
-                    b4.mStrings[b4.mDepth] = v42;
+            case MESSAGE_CHAR_TAG:
+                advance = cursor[1] & 0xff;
+                insert =
+                    ProcessMessageTag(result, (struct MessageTag *) cursor, baseColor, &color, &capitalize, getTagText);
+                if (insert != NULL) {
+                    moveCursor = FALSE;
+                    stack.mStrings[depth] = (u16 *) (advance + (u32) cursor);
+                    stack.mDepth++;
+                    stack.mStrings[stack.mDepth] = insert;
                 }
                 break;
-            case 0xa:
-                v32 = v28;
-                func_020cb2b0(a1, v39 + 1, &b0, a5, a9, a10);
-                v32 -= func_020cad58_inline(a3, b0);
-                v22 += a1->mCellHeight + a6;
+            case MESSAGE_CHAR_NEWLINE:
+                drawX = startX;
+                FindNextLineAndWidth(font, cursor + 1, &lineWidth, charSpacing, getTagText, fixedWidth);
+                drawX -= GetAlignOffset(alignX, lineWidth);
+                drawY += font->mCellHeight + lineSpacing;
                 break;
             case 0:
-                if (v38 == 0) {
-                    v6 = 0;
-                    v1 = 0;
+                if (depth == 0) {
+                    running = FALSE;
+                    rest = NULL;
                 } else {
-                    b4.mStrings[v38] = 0;
-                    v37 = 0;
-                    b4.mDepth--;
+                    stack.mStrings[depth] = NULL;
+                    moveCursor = FALSE;
+                    stack.mDepth--;
                 }
                 break;
             default:
-                if (b1 != 0) {
-                    v41 = func_020cb554_inline(v41);
-                    b1 = 0;
+                if (capitalize != 0) {
+                    code = GetTextUpperCaseChar(code);
+                    capitalize = 0;
                 }
-                DrawChar(a1, a2, v32 - GetCharLeftOffset(a1, v41), v22, v41, b2);
-                v32 = a10 != 0 ? v32 + v33 : v32 + (a5 + GetCharWidth(a1, v41));
+                DrawChar(font, canvas, drawX - GetCharLeftOffset(font, code), drawY, code, color);
+                drawX = fixedWidth != 0 ? drawX + fixedAdvance : drawX + (charSpacing + GetCharWidth(font, code));
                 break;
         }
-        if (v37 != 0) {
-            b4.mStrings[b4.mDepth] = (u16 *) (v36 + (u32) b4.mStrings[b4.mDepth]);
-            if (a0->mKind == 1 && b4.mDepth == 0) {
-                v1 = b4.mStrings[b4.mDepth];
-                v6 = 0;
-                while (*v1 == 0xa) {
-                    v1++;
+        if (moveCursor != 0) {
+            stack.mStrings[stack.mDepth] = (u16 *) (advance + (u32) stack.mStrings[stack.mDepth]);
+            if (result->mKind == 1 && stack.mDepth == 0) {
+                rest = stack.mStrings[stack.mDepth];
+                running = FALSE;
+                while (*rest == MESSAGE_CHAR_NEWLINE) {
+                    rest++;
                 }
-                if (*v1 == 0) {
-                    v1 = 0;
+                if (*rest == 0) {
+                    rest = NULL;
                 }
             }
         }
     }
-    return v1;
+    return rest;
 }

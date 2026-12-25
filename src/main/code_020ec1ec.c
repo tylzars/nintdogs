@@ -477,51 +477,51 @@ BOOL TryStartTutorial(struct Unk0203b934_108 *control) {
 
 void AddStarterItems(void) {
     struct DogSaveData *record;
-    struct Unk02131554 entry;
+    struct ItemKey entry;
 
     record = GetDogSaveData(GetDogObject(data_02159e94->mUnk_11c));
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x64;
+    entry.mKind = 0;
+    entry.mItemId = 0x64;
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x65;
+    entry.mKind = 0;
+    entry.mItemId = 0x65;
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x66;
+    entry.mKind = 0;
+    entry.mItemId = 0x66;
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x67;
+    entry.mKind = 0;
+    entry.mItemId = 0x67;
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x68;
+    entry.mKind = 0;
+    entry.mItemId = 0x68;
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x69;
+    entry.mKind = 0;
+    entry.mItemId = 0x69;
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x6a;
+    entry.mKind = 0;
+    entry.mItemId = 0x6a;
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x38;
+    entry.mKind = 0;
+    entry.mItemId = 0x38;
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x35;
+    entry.mKind = 0;
+    entry.mItemId = 0x35;
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0;
+    entry.mKind = 0;
+    entry.mItemId = 0;
     AddItem(&entry, 1);
     switch (record->mSex) {
         case 1:
-            entry.mUnk_00 = 1;
-            entry.mUnk_02 = 5;
+            entry.mKind = 1;
+            entry.mItemId = 5;
             break;
         default:
-            entry.mUnk_00 = 1;
-            entry.mUnk_02 = 4;
+            entry.mKind = 1;
+            entry.mItemId = 4;
             break;
     }
     AddItem(&entry, 1);
-    entry.mUnk_00 = 0;
-    entry.mUnk_02 = 0x45;
+    entry.mKind = 0;
+    entry.mItemId = 0x45;
     AddItem(&entry, 1);
 }

@@ -339,10 +339,11 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
             text = GetDogSaveData(dog)->mName;
         }
     } else if (variant == 1) {
-        messageFile = data_02159e30->mUnk_04[13];
-        text = func_020cbbe8(
+        messageFile = gMessageFiles->mUnk_04[13];
+        text = GetMessageTextById(
             messageFile,
-            ((struct NpcDogEntry *) gNpcDogs)[func_020ce154(gWalkData->mNpcRecordIndices[0])->mUnk_00].mNameMessageId,
+            ((struct NpcDogEntry *) gNpcDogs)[GetWalkNpcEntry(gWalkData->mNpcRecordIndices[0])->mNpcDogIndex]
+                .mNameMessageId,
             1);
     }
     return text;

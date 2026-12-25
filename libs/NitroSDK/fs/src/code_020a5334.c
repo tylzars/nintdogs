@@ -46,8 +46,9 @@ static inline struct FriendListScene *GetFriendListScene_inline(struct Console *
 
 void PrintFriendListRow(s32 row, s32 listIndex) {
     struct Unk02085ce8 *textBg = gConsole->mLayers[2].mLabelLayout;
-    struct FriendProfile *record = func_020cd9cc((s16) GetFriendListScene_inline(gConsole)->mFriendIndices[listIndex]);
-    s32 timesCount = record->mUnk_5c;
+    struct FriendProfile *record =
+        GetFriendRecord((s16) GetFriendListScene_inline(gConsole)->mFriendIndices[listIndex]);
+    s32 timesCount = record->mMeetCount;
     u16 dateText[19] = {0};
     u16 countText[4] = {0};
 
@@ -58,6 +59,6 @@ void PrintFriendListRow(s32 row, s32 listIndex) {
     countText[2] = timesCount % 10 + 0x30;
     countText[3] = 0;
     PrintTextBoxFixedPitchAt(0, textBg, row + 0xc, row + 0xc, 7, -8, 2, countText);
-    FormatDateTimeText(record->mUnk_60, dateText);
+    FormatDateTimeText(record->mLastMetTime, dateText);
     PrintTextBoxAt(0, textBg, row + 0xc, row + 6, 0, -2, dateText);
 }

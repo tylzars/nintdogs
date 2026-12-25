@@ -113,10 +113,10 @@ void CompareOwnerMacCallback(void) {
 
     clockValue = GetClockOffset();
     OS_GetMacAddress(macAddress);
-    ownerStatus = &func_020ce5fc()->mUnk_00;
-    func_020ce618();
-    func_020ce618();
-    func_020ce1a0(ownerStatus, 0, 2, macAddress, clockValue);
+    ownerStatus = &GetOwnerStatus()->mTimeStamp;
+    MeasureSecondsSinceOwnerStamp();
+    MeasureSecondsSinceOwnerStamp();
+    NopCompareMacAddress(ownerStatus, 0, 2, macAddress, clockValue);
 }
 
 struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
@@ -125,7 +125,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     s16 index;
     s16 npcIndex;
     s32 kind;
-    struct Unk020ce154B *npcRecord;
+    struct WalkNpcEntry *npcRecord;
     s16 slotIndex;
     struct Unk020d9938C *dogSlot;
     s32 slotFlags;
@@ -181,9 +181,9 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     kind = gFieldSetup->mUnk_00;
     switch (kind) {
         case 0xc:
-            npcRecord = func_020ce154(gWalkData->mNpcRecordIndices[0]);
+            npcRecord = GetWalkNpcEntry(gWalkData->mNpcRecordIndices[0]);
             work->mUnk_20 = 1;
-            work->mUnk_24[0] = LoadNpcDog(heap, npcRecord->mUnk_00);
+            work->mUnk_24[0] = LoadNpcDog(heap, npcRecord->mNpcDogIndex);
             dogSlot = gFieldSetup->mUnk_20;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
                 slotFlags = dogSlot->mUnk_00;
@@ -200,7 +200,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             while (npcIndex < 2) {
                 recordIndex = gWalkData->mNpcRecordIndices[npcIndex];
                 if (recordIndex >= 0) {
-                    work->mUnk_24[npcIndex] = LoadNpcDog(heap, func_020ce154(recordIndex)->mUnk_00);
+                    work->mUnk_24[npcIndex] = LoadNpcDog(heap, GetWalkNpcEntry(recordIndex)->mNpcDogIndex);
                 }
                 npcIndex++;
             }
@@ -632,7 +632,7 @@ void ReleaseField(void) {
         ReleaseConsole();
     }
     ClearCompeLogoPointer();
-    func_020cbd60();
+    ClearMessageFiles();
     ReleaseSceneDirArchive();
     kind = gFieldSetup->mUnk_00;
     switch (kind) {
@@ -713,7 +713,7 @@ s32 LoadField(void *args) {
     s32 slotValue;
     s32 eventKind;
     struct Unk020068b4Z groupInfo;
-    struct Unk02131554 item;
+    struct ItemKey item;
 
     heap = GetHeap(GetCurrentHeapCall());
     overlayEntry = gFieldSetup->mUnk_02;
@@ -749,28 +749,28 @@ s32 LoadField(void *args) {
             break;
         case 1:
         case 0x8003:
-            func_020cbea0(heap, 4);
-            func_020cbea0(heap, 0xd);
+            LoadMessageFile(heap, 4);
+            LoadMessageFile(heap, 0xd);
             LoadSceneDirArchive(heap, 3);
             break;
         case 3:
-            func_020cbea0(heap, 6);
-            func_020cbea0(heap, 0xd);
+            LoadMessageFile(heap, 6);
+            LoadMessageFile(heap, 0xd);
             LoadSceneDirArchive(heap, 7);
             break;
         case 4:
-            func_020cbea0(heap, 5);
-            func_020cbea0(heap, 0xa);
-            func_020cbea0(heap, 0xd);
+            LoadMessageFile(heap, 5);
+            LoadMessageFile(heap, 0xa);
+            LoadMessageFile(heap, 0xd);
             LoadSceneDirArchive(heap, 8);
             break;
         case 6:
-            func_020cbea0(heap, 9);
-            func_020cbea0(heap, 3);
+            LoadMessageFile(heap, 9);
+            LoadMessageFile(heap, 3);
             LoadSceneDirArchive(heap, 2);
             break;
         case 7:
-            func_020cbea0(heap, 9);
+            LoadMessageFile(heap, 9);
             LoadSceneDirArchive(heap, 2);
             break;
         case 2:
@@ -778,21 +778,21 @@ s32 LoadField(void *args) {
             break;
         case 9:
         case 0xc:
-            func_020cbea0(heap, 2);
-            func_020cbea0(heap, 7);
-            func_020cbea0(heap, 3);
-            func_020cbea0(heap, 0xd);
+            LoadMessageFile(heap, 2);
+            LoadMessageFile(heap, 7);
+            LoadMessageFile(heap, 3);
+            LoadMessageFile(heap, 0xd);
             break;
         case 0xd:
             LoadSceneDirArchive(heap, 2);
-            func_020cbea0(heap, 2);
-            func_020cbea0(heap, 8);
+            LoadMessageFile(heap, 2);
+            LoadMessageFile(heap, 8);
             break;
         case 0xe:
             LoadSceneDirArchive(heap, 2);
-            func_020cbea0(heap, 2);
-            func_020cbea0(heap, 8);
-            func_020cbea0(heap, 1);
+            LoadMessageFile(heap, 2);
+            LoadMessageFile(heap, 8);
+            LoadMessageFile(heap, 1);
             for (recordIndex = 0; recordIndex < 5; recordIndex++) {
                 LoadSaveBlock(heap, 4, recordIndex);
                 LoadSaveBlock(heap, 5, recordIndex);
@@ -802,18 +802,18 @@ s32 LoadField(void *args) {
         case 0x12:
         case 0x8005:
             LoadSceneDirArchive(heap, 2);
-            func_020cbea0(heap, 2);
-            func_020cbea0(heap, 3);
-            func_020cbea0(heap, 0xb);
-            func_020cbea0(heap, 0xd);
-            func_020cbea0(heap, 8);
+            LoadMessageFile(heap, 2);
+            LoadMessageFile(heap, 3);
+            LoadMessageFile(heap, 0xb);
+            LoadMessageFile(heap, 0xd);
+            LoadMessageFile(heap, 8);
             break;
         default:
             LoadSceneDirArchive(heap, 2);
-            func_020cbea0(heap, 2);
-            func_020cbea0(heap, 3);
-            func_020cbea0(heap, 0xb);
-            func_020cbea0(heap, 8);
+            LoadMessageFile(heap, 2);
+            LoadMessageFile(heap, 3);
+            LoadMessageFile(heap, 0xb);
+            LoadMessageFile(heap, 8);
             break;
     }
     CreateFieldDisplay(heap);
@@ -954,8 +954,8 @@ s32 LoadField(void *args) {
     hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : 0;
     if (hasBathOverlay != 0) {
         itemId = gFieldSetup->mUnk_10;
-        item.mUnk_00 = 0;
-        item.mUnk_02 = itemId;
+        item.mKind = 0;
+        item.mItemId = itemId;
         AddItem(&item, -1);
         bathSetup = gFieldSetup;
         SetupBathForDog(bathSetup->mUnk_0e, bathSetup->mUnk_10);

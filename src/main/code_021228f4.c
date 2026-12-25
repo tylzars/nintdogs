@@ -68,8 +68,8 @@ struct SceneHandlers gFriendInfoSceneHandlers = {0,
 
 void InitFriendInfoScene(struct FriendInfoScene *scene) {
     struct FriendInfoScene *self = scene;
-    struct FriendProfile *profile = func_020cd9cc(scene->mFriendIndex);
-    struct FriendProfile *dogSource = func_020cd9cc(self->mFriendIndex);
+    struct FriendProfile *profile = GetFriendRecord(scene->mFriendIndex);
+    struct FriendProfile *dogSource = GetFriendRecord(self->mFriendIndex);
     NNSG2dBinaryFileHeader *rects;
     void *cellLayout;
     void *nceData;
@@ -107,8 +107,8 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
         struct FriendInfoIds labelIds = {{0, 1, 2, 3, 4, 5}};
 
         for (i = 0; i < 3; i++) {
-            if (dogSource->mUnk_68[i].mBreed != 0xffff) {
-                dogs[dogCount++] = &dogSource->mUnk_68[i];
+            if (dogSource->mDogs[i].mBreed != 0xffff) {
+                dogs[dogCount++] = &dogSource->mDogs[i];
             }
         }
         for (i = 0; i < 6; i++) {
@@ -138,9 +138,9 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
                     PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i], commentFirstLine);
                     break;
                 case 5:
-                    messages = data_02159e30->mUnk_04[11];
+                    messages = gMessageFiles->mUnk_04[11];
                     PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i],
-                                 func_020cbbe8(messages, GetTrainerRank(profile->mUnk_00.mUnk_08) + 0x2f45, NULL));
+                                 GetMessageTextById(messages, GetTrainerRank(profile->mUnk_00.mUnk_08) + 0x2f45, NULL));
                     break;
             }
         }
@@ -235,7 +235,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             }
             if (enterDone != 0) {
                 scene->mNextState = FRIEND_INFO_STATE_MAIN;
-                if (IsLastProfileId(&func_020cd9cc(*friendIndex)->mUnk_00.mUnk_00) != 0) {
+                if (IsLastProfileId(&GetFriendRecord(*friendIndex)->mUnk_00.mUnk_00) != 0) {
                     PlayFriendInfoVoice();
                 }
             }
@@ -296,7 +296,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
                 RequestFriendListScene();
                 StopPartnerVoice();
                 if (scene->mErasePending != 0) {
-                    func_020cd974(*friendIndex);
+                    ClearFriendRecord(*friendIndex);
                 }
             }
             break;

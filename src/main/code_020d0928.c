@@ -18,7 +18,7 @@ struct RTCTime gBootTime;
 struct RTCDate gBootDate;
 
 BOOL gSaveCardOk = TRUE;
-struct Unk02159e38B *gSaveData;
+struct SaveData *gSaveData;
 
 u16 gSaveLockId;
 void *gSaveHeap;
@@ -36,23 +36,23 @@ static inline void ResetSaveBlock(struct SaveArea *block) {
     }
 }
 
-void ResetSaveBlocks(struct Unk02159e38B *save) {
+void ResetSaveBlocks(struct SaveData *save) {
     s16 i;
 
     for (i = 0; i < 3; i++) {
-        ResetSaveBlock(&save->mUnk_143c[i]);
-        ResetSaveBlock(&(&save->mUnk_143c[3])[i]);
+        ResetSaveBlock(&save->mDogAndSoundColBlocks[i]);
+        ResetSaveBlock(&(&save->mDogAndSoundColBlocks[3])[i]);
     }
-    ResetSaveBlock(&save->mUnk_140c);
-    ResetSaveBlock(&save->mUnk_14cc);
+    ResetSaveBlock(&save->mRegistryBlock);
+    ResetSaveBlock(&save->mVoiceBlock);
     for (i = 0; i < 5; i++) {
-        ResetSaveBlock(&save->mUnk_14e4[i]);
-        ResetSaveBlock(&save->mUnk_155c[i]);
+        ResetSaveBlock(&save->mHotelDogBlocks[i]);
+        ResetSaveBlock(&save->mHotelSoundColBlocks[i]);
     }
 }
 
 void InitSaveData(NNSFndHeapHandle heap) {
-    struct Unk02159e38B *save;
+    struct SaveData *save;
 
     save = HeapAlloc(heap, 0x15d4);
     save->mUnk_00 = 0;
@@ -204,15 +204,15 @@ static inline void ResetTempSaveBlock(struct SaveArea *block) {
 void ResetTempSaveBlocks(void) {
     s16 i;
 
-    ResetTempSaveBlock(&gSaveData->mUnk_140c);
+    ResetTempSaveBlock(&gSaveData->mRegistryBlock);
     for (i = 0; i < 3; i++) {
-        ResetTempSaveBlock(&gSaveData->mUnk_143c[i]);
-        ResetTempSaveBlock(&(&gSaveData->mUnk_143c[3])[i]);
+        ResetTempSaveBlock(&gSaveData->mDogAndSoundColBlocks[i]);
+        ResetTempSaveBlock(&(&gSaveData->mDogAndSoundColBlocks[3])[i]);
     }
-    ResetTempSaveBlock(&gSaveData->mUnk_14cc);
+    ResetTempSaveBlock(&gSaveData->mVoiceBlock);
     for (i = 0; i < 5; i++) {
-        ResetTempSaveBlock(&gSaveData->mUnk_14e4[i]);
-        ResetTempSaveBlock(&gSaveData->mUnk_155c[i]);
+        ResetTempSaveBlock(&gSaveData->mHotelDogBlocks[i]);
+        ResetTempSaveBlock(&gSaveData->mHotelSoundColBlocks[i]);
     }
 }
 
@@ -230,7 +230,7 @@ s32 QueueSaveEntry(s32 kind, s32 index, s32 entry, s32 always) {
 
 s32 QueueAllSaveData(s32 always) {
     s32 registryInvalid;
-    struct Unk02159e38B *save;
+    struct SaveData *save;
     s32 queued;
     struct SaveArea *registry;
     struct SaveArea *again;

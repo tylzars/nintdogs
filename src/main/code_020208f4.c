@@ -2667,7 +2667,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
                 if (dog->mSaveData->mUnk_72 == 0) {
                     dog->mState = 0x256;
                 } else if (data_02139a48 != 0) {
-                    ApplyElapsedTimeToDog(dog, func_020ce618());
+                    ApplyElapsedTimeToDog(dog, MeasureSecondsSinceOwnerStamp());
                     SetRandomDogPos(dog);
                     SetDogConditionState(dog);
                 } else if (GetInitFieldDogSlot(dog->mDogIndex)->mUnk_00 & 4) {

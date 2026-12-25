@@ -165,7 +165,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
             v27->mKeep.mOtherButtonsHidden = 0;
         }
     } else {
-        v29 = func_020ce6b4();
+        v29 = GetHomeUnlockLevel();
         switch (v29) {
             case 0:
             case 1:

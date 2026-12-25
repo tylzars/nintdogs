@@ -343,13 +343,13 @@ BOOL RepairSaveData(struct BootScreen *screen) {
         if (LoadSaveBlock(screen->mSaveHeap, 4, (u16) v22) == 1) {
             intact = 0;
         }
-        v25 = func_020ce084(v22);
+        v25 = GetHotelDog(v22);
         if (v25->mBreed != 0xffff) {
             for (v26 = 0; v26 < 3; v26++) {
                 v27 = GetDog(v26);
                 if (v25->mUnk_640.mUnk_00 == v27->mUnk_640.mUnk_00 && v25->mUnk_640.mUnk_04 == v27->mUnk_640.mUnk_04) {
                     if (v25->mUnk_648 == v27->mUnk_640B.mUnk_08 && v25->mUnk_64a == v27->mUnk_640B.mUnk_0a) {
-                        func_020cdfd4(v22);
+                        ResetHotelDog(v22);
                         intact = 0;
                     }
                 }
@@ -357,10 +357,10 @@ BOOL RepairSaveData(struct BootScreen *screen) {
         }
     }
     for (v28 = 0; v28 < 5; v28++) {
-        v29 = func_020ce084(v28);
+        v29 = GetHotelDog(v28);
         v30 = LoadSaveBlock(screen->mSaveHeap, 5, (u16) v28);
         if (v29->mBreed != 0xffff && v30 == 1) {
-            func_020cdfd4(v28);
+            ResetHotelDog(v28);
             intact = 0;
         }
     }
@@ -380,14 +380,14 @@ void ApplySaveData(struct BootScreen *screen) {
         dog = GetDog(i);
         if (dog->mBreed != 0xffff) {
             ReadRtcDateAndTime(&date, &time);
-            if (func_020cd6bc(&dog->mContestStamp) != 0) {
-                func_020cd01c(&dog->mContestStamp, &date, &time);
+            if (IsTimeStampValid(&dog->mContestStamp) != 0) {
+                MeasureSecondsSinceStamp(&dog->mContestStamp, &date, &time);
             }
-            if (func_020cd6bc(&dog->mWalkStamp) != 0) {
-                func_020cd01c(&dog->mWalkStamp, &date, &time);
+            if (IsTimeStampValid(&dog->mWalkStamp) != 0) {
+                MeasureSecondsSinceStamp(&dog->mWalkStamp, &date, &time);
             }
-            if (func_020cd6bc(&dog->mLessonStamp) != 0) {
-                func_020cd01c(&dog->mLessonStamp, &date, &time);
+            if (IsTimeStampValid(&dog->mLessonStamp) != 0) {
+                MeasureSecondsSinceStamp(&dog->mLessonStamp, &date, &time);
             }
         }
     }
@@ -395,7 +395,7 @@ void ApplySaveData(struct BootScreen *screen) {
     if (TryFinishInteriorOrder() != 0) {
         RequestInteriorNotice();
     }
-    func_020ce0e8(gVoice);
+    CopyStoredVoice(gVoice);
     SetVoiceMicGain(GetMicGain());
     if (IsBacklightAutoOffEnabled() != 0) {
         gSleepState->mFlags |= SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
@@ -514,7 +514,7 @@ void InitBootScreen(s32 *result) {
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
     LoadSceneDirArchive(heap, 0);
-    func_020cbea0(heap, 1);
+    LoadMessageFile(heap, 1);
     display = CreateBootScreenDisplay(heap);
     CreateVramTransferQueue(heap);
     gBootScreen = CreateBootScreen(heap, result);
@@ -763,7 +763,7 @@ BOOL RunBootScreen(s32 *result) {
     ResetTempSaveBlocks();
     ResetMessageWindow();
     ClearVramTransferQueuePointer();
-    func_020cbd60();
+    ClearMessageFiles();
     ReleaseSceneDirArchive();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();

@@ -77,7 +77,7 @@ void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
     recordNumber = gBestRecordsRecordNumbers;
     rowCells = gBestRecordsRankCellIds;
     for (row = 0; row < 4; row++) {
-        place = func_020cd92c(scene->mKind, *recordNumber)->mPlace;
+        place = GetContestRecord(scene->mKind, *recordNumber)->mPlace;
         if (place >= 1 && place <= 3) {
             SetCellVisible(2, rowCells->mIds[place - 1], TRUE);
         }

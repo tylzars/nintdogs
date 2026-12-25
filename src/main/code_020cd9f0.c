@@ -16,190 +16,191 @@
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
 
-void func_020ce1a0(struct Unk020cd6bc *a0, s32 a1, s32 a2, u8 *a3) {
-    s16 v1;
+void NopCompareMacAddress(struct Unk020cd6bc *stamp, s32 unused, s32 unused2, u8 *mac) {
+    s16 i;
 
-    for (v1 = 0; v1 < 6; v1++) {
-        if (*a3 != a0->mUnk_08[v1]) {
+    for (i = 0; i < 6; i++) {
+        if (*mac != stamp->mUnk_08[i]) {
             return;
         }
-        a3++;
+        mac++;
     }
 }
 
-void func_020ce174(struct Unk020ce174 *a0) {
-    MIi_CpuCopy16(&gSaveData->mMainData->mWalkData, a0, 0x44);
+void CopyWalkData(struct Unk020ce174 *outData) {
+    MIi_CpuCopy16(&gSaveData->mMainData->mWalkData, outData, sizeof(struct Unk020ce174));
 }
 
-struct Unk020ce154B *func_020ce154(s32 a0) {
-    return &gSaveData->mMainData->mWalkData.mUnk_04[a0];
+struct WalkNpcEntry *GetWalkNpcEntry(s32 index) {
+    return &gSaveData->mMainData->mWalkData.mUnk_04[index];
 }
 
-void func_020ce118(struct Unk020ce174 *a0) {
-    struct Unk020ce118 *v1;
+void SetWalkData(struct Unk020ce174 *source) {
+    struct RegistrySaveData *data;
 
-    v1 = gSaveData->mMainData;
-    MIi_CpuCopy16(a0, &v1->mWalkData, 0x44);
-    v1->mDirtyFlags |= 1;
+    data = gSaveData->mMainData;
+    MIi_CpuCopy16(source, &data->mWalkData, sizeof(struct Unk020ce174));
+    data->mDirtyFlags |= 1;
 }
 
-void func_020ce0e8(struct VoiceClip *a0) {
-    MIi_CpuCopy16(&gSaveData->mUnk_14dc->mUnk_04, a0, 0x4e38);
+void CopyStoredVoice(struct VoiceClip *outVoice) {
+    MIi_CpuCopy16(&gSaveData->mVoiceData->mVoice, outVoice, 0x4e38);
 }
 
-void func_020ce0a8(struct VoiceClip *a0) {
-    struct Unk020ce0a8 *v1;
+void SetStoredVoice(struct VoiceClip *voice) {
+    struct VoiceSaveData *data;
 
-    v1 = gSaveData->mUnk_14dc;
-    MIi_CpuCopy16(a0, &v1->mUnk_04, 0x4e38);
-    v1->mDirtyFlags |= 1;
+    data = gSaveData->mVoiceData;
+    MIi_CpuCopy16(voice, &data->mVoice, 0x4e38);
+    data->mDirtyFlags |= 1;
 }
 
-struct DogSaveData *func_020ce084(s32 a0) {
-    struct Unk020cdfd4Z *v1;
+struct DogSaveData *GetHotelDog(s32 slot) {
+    struct HotelDogData *block;
 
-    v1 = gSaveData->mUnk_14e4[(s16) a0].mBuffers[0];
-    return &v1->mUnk_04;
+    block = gSaveData->mHotelDogBlocks[(s16) slot].mBuffers[0];
+    return &block->mDog;
 }
 
-void func_020ce03c(struct DogSaveData *a0, s32 a1) {
-    struct Unk020cdfd4Z *v1;
+void SetHotelDog(struct DogSaveData *dog, s32 slot) {
+    struct HotelDogData *block;
 
-    v1 = gSaveData->mUnk_14e4[(s16) a1].mBuffers[0];
-    MIi_CpuCopy16(a0, &v1->mUnk_04, 0x85c);
-    v1->mUnk_8fe |= 1;
+    block = gSaveData->mHotelDogBlocks[(s16) slot].mBuffers[0];
+    MIi_CpuCopy16(dog, &block->mDog, sizeof(struct DogSaveData));
+    block->mDirtyFlags |= 1;
 }
 
-void func_020cdfd4(s32 a0) {
-    struct Unk020cdfd4Z *v1;
-    volatile u16 b0;
+void ResetHotelDog(s32 slot) {
+    struct HotelDogData *block;
+    volatile u16 zero;
 
-    v1 = gSaveData->mUnk_14e4[(s16) a0].mBuffers[0];
-    b0 = 0;
-    MIi_CpuClear16(b0, &v1->mUnk_04, 0x85c);
-    v1->mUnk_04.mBreed = 0xffff;
-    v1->mUnk_8fe |= 1;
+    block = gSaveData->mHotelDogBlocks[(s16) slot].mBuffers[0];
+    zero = 0;
+    MIi_CpuClear16(zero, &block->mDog, sizeof(struct DogSaveData));
+    block->mDog.mBreed = EMPTY_DOG_BREED;
+    block->mDirtyFlags |= 1;
 }
 
-s32 func_020cdf80(void) {
-    s16 v1;
-    s16 v3;
-    struct Unk020cdfd4Z *v4;
+s32 CountHotelDogs(void) {
+    s16 count;
+    s16 i;
+    struct HotelDogData *block;
 
-    v1 = 0;
-    for (v3 = 0; v3 < 5; v3++) {
-        v4 = gSaveData->mUnk_14e4[v3].mBuffers[0];
-        if (v4->mUnk_04.mBreed != 0xffff) {
-            v1++;
+    count = 0;
+    for (i = 0; i < 5; i++) {
+        block = gSaveData->mHotelDogBlocks[i].mBuffers[0];
+        if (block->mDog.mBreed != EMPTY_DOG_BREED) {
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
-s32 func_020cdf30(void) {
-    s32 v1;
-    s16 v2;
-    struct Unk020cdfd4Z *v3;
+s32 FindFreeHotelDogSlot(void) {
+    s32 found;
+    s16 i;
+    struct HotelDogData *block;
 
-    v1 = -1;
-    for (v2 = 0; v2 < 5; v2++) {
-        v3 = gSaveData->mUnk_14e4[v2].mBuffers[0];
-        if (v3->mUnk_04.mBreed == 0xffff) {
-            v1 = v2;
+    found = -1;
+    for (i = 0; i < 5; i++) {
+        block = gSaveData->mHotelDogBlocks[i].mBuffers[0];
+        if (block->mDog.mBreed == EMPTY_DOG_BREED) {
+            found = i;
             break;
         }
     }
-    return v1;
+    return found;
 }
 
-void func_020cdee8(struct FriendDog *a0, struct DogSaveData *a1) {
-    a0->mBreed = a1->mBreed;
-    a0->mVariant = a1->mVariant;
-    a0->mMarkKind = a1->mSex;
-    MIi_CpuCopy16(a1->mName, a0->mName, 0x10);
+void CopyToFriendDog(struct FriendDog *friendDog, struct DogSaveData *dog) {
+    friendDog->mBreed = dog->mBreed;
+    friendDog->mVariant = dog->mVariant;
+    friendDog->mMarkKind = dog->mSex;
+    MIi_CpuCopy16(dog->mName, friendDog->mName, 0x10);
 }
 
-static inline void func_020cd9f0_inline3(u8 *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    a0[5] = a1->mYear;
-    a0[4] = a1->mMonth;
-    a0[3] = a1->mDay;
-    a0[2] = a2->mHour;
-    a0[1] = a2->mMinute;
-    a0[0] = a2->mSecond;
+static inline void WriteDateTimeBytes(u8 *bytes, struct RTCDate *date, struct RTCTime *time) {
+    bytes[5] = date->mYear;
+    bytes[4] = date->mMonth;
+    bytes[3] = date->mDay;
+    bytes[2] = time->mHour;
+    bytes[1] = time->mMinute;
+    bytes[0] = time->mSecond;
 }
 
-static inline void func_020cd9f0_inline(struct FriendProfile *a0, struct FriendProfile *a1) {
-    s16 v1;
+static inline void WriteFriendRecord(struct FriendProfile *record, struct FriendProfile *profile) {
+    s16 i;
 
-    if (a0->mUnk_00.mUnk_00.mUnk_00 == a1->mUnk_00.mUnk_00.mUnk_00 &&
-        a0->mUnk_00.mUnk_00.mUnk_04 == a1->mUnk_00.mUnk_00.mUnk_04) {
-        a0->mUnk_00 = a1->mUnk_00;
-        if (a0->mUnk_5c < 0x63) {
-            a0->mUnk_5c++;
+    if (record->mUnk_00.mUnk_00.mUnk_00 == profile->mUnk_00.mUnk_00.mUnk_00 &&
+        record->mUnk_00.mUnk_00.mUnk_04 == profile->mUnk_00.mUnk_00.mUnk_04) {
+        record->mUnk_00 = profile->mUnk_00;
+        if (record->mMeetCount < 0x63) {
+            record->mMeetCount++;
         }
     } else {
-        a0->mUnk_00 = a1->mUnk_00;
-        a0->mUnk_5c = 1;
+        record->mUnk_00 = profile->mUnk_00;
+        record->mMeetCount = 1;
     }
-    a0->mUnk_5e = 0;
-    func_020cd9f0_inline3(a0->mUnk_60, &gClockAndTouch->mUnk_1c, &gClockAndTouch->mUnk_2c);
-    a0->mUnk_60[6] = 0;
-    a0->mUnk_60[7] = 0;
-    for (v1 = 0; v1 < 3; v1++) {
-        a0->mUnk_68[v1] = a1->mUnk_68[v1];
+    record->mUnk_5e = 0;
+    WriteDateTimeBytes(record->mLastMetTime, &gClockAndTouch->mUnk_1c, &gClockAndTouch->mUnk_2c);
+    record->mLastMetTime[6] = 0;
+    record->mLastMetTime[7] = 0;
+    for (i = 0; i < 3; i++) {
+        record->mDogs[i] = profile->mDogs[i];
     }
 }
 
-static inline s32 func_020cd9f0_inline2(struct FriendProfile *a0) {
-    s32 v1;
+static inline s32 IsFriendRecordUsed(struct FriendProfile *record) {
+    BOOL used;
 
-    v1 = 1;
-    if (a0->mUnk_00.mUnk_00.mUnk_00 == 0 && a0->mUnk_00.mUnk_00.mUnk_04 == 0) {
-        v1 = 0;
+    used = TRUE;
+    if (record->mUnk_00.mUnk_00.mUnk_00 == 0 && record->mUnk_00.mUnk_00.mUnk_04 == 0) {
+        used = FALSE;
     }
-    return v1;
+    return used;
 }
 
-void func_020cd9f0(struct FriendProfile *a0) {
-    s16 v1;
-    s16 v4;
-    s16 v2;
-    struct Unk020cd974 *v3;
-    s16 v6;
-    struct FriendProfile *v7;
-    struct Unk020d0668 b4;
+void AddFriendRecord(struct FriendProfile *profile) {
+    s16 sameIndex;
+    s16 i;
+    s16 freeIndex;
+    struct FriendSaveData *data;
+    s16 oldestIndex;
+    struct FriendProfile *record;
+    struct Unk020d0668 oldestTime;
 
-    v1 = -1;
-    v2 = -1;
-    v3 = gSaveData->mRecordData;
-    v6 = -1;
-    b4.mUnk_00 = 0;
-    b4.mUnk_04 = 0;
-    for (v4 = 0; v4 < 0x32; v4++) {
-        v7 = &v3->mRecords[v4];
-        if (func_020cd9f0_inline2(v7) != 0) {
-            if (a0->mUnk_00.mUnk_00.mUnk_00 == v7->mUnk_00.mUnk_00.mUnk_00 &&
-                a0->mUnk_00.mUnk_00.mUnk_04 == v7->mUnk_00.mUnk_00.mUnk_04) {
-                v1 = v4;
+    sameIndex = -1;
+    freeIndex = -1;
+    data = gSaveData->mRecordData;
+    oldestIndex = -1;
+    oldestTime.mUnk_00 = 0;
+    oldestTime.mUnk_04 = 0;
+    for (i = 0; i < 0x32; i++) {
+        record = &data->mRecords[i];
+        if (IsFriendRecordUsed(record) != 0) {
+            if (profile->mUnk_00.mUnk_00.mUnk_00 == record->mUnk_00.mUnk_00.mUnk_00 &&
+                profile->mUnk_00.mUnk_00.mUnk_04 == record->mUnk_00.mUnk_00.mUnk_04) {
+                sameIndex = i;
                 break;
             }
-            if ((b4.mUnk_00 == 0 && b4.mUnk_04 == 0) || IsDateTimeBefore(&v7->mUnk_60D, &b4) != 0) {
-                v6 = v4;
-                b4 = v7->mUnk_60D;
+            if ((oldestTime.mUnk_00 == 0 && oldestTime.mUnk_04 == 0) ||
+                IsDateTimeBefore(&record->mUnk_60D, &oldestTime) != 0) {
+                oldestIndex = i;
+                oldestTime = record->mUnk_60D;
             }
-        } else if (v2 < 0) {
-            v2 = v4;
+        } else if (freeIndex < 0) {
+            freeIndex = i;
         }
     }
-    if (v1 >= 0) {
-        v7 = &v3->mRecords[v1];
-        func_020cd9f0_inline(v7, a0);
-    } else if (v2 >= 0) {
-        v7 = &v3->mRecords[v2];
-        func_020cd9f0_inline(v7, a0);
+    if (sameIndex >= 0) {
+        record = &data->mRecords[sameIndex];
+        WriteFriendRecord(record, profile);
+    } else if (freeIndex >= 0) {
+        record = &data->mRecords[freeIndex];
+        WriteFriendRecord(record, profile);
     } else {
-        v7 = &v3->mRecords[v6];
-        func_020cd9f0_inline(v7, a0);
+        record = &data->mRecords[oldestIndex];
+        WriteFriendRecord(record, profile);
     }
-    v3->mDirtyFlags |= 1;
+    data->mDirtyFlags |= 1;
 }

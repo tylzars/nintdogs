@@ -103,7 +103,7 @@ void InitGame(void) {
     NNS_G3dGeUseFastDma(1);
     func_020c0e24();
     LoadFont(heap);
-    func_020cbdac(heap);
+    InitMessageFiles(heap);
     InitMessageWindow(heap);
     CARD_SetPulledOutCallback(NopCardRemoval);
     SetFrameCallback(FRAME_CALLBACK_PREPARE, UpdateFrameStart);

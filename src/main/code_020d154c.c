@@ -43,19 +43,19 @@ static inline void SetStampClockOffset(struct OptionSettings *record, s64 clockV
     mask = func_020d1bd4_enum;
     low = (s32) clockValue & mask;
     high = (s32) (clockValue >> 32) & mask;
-    record->mUnk_00.mUnk_00 = low;
-    record->mUnk_00.mUnk_04 = high;
+    record->mTimeStamp.mUnk_00 = low;
+    record->mTimeStamp.mUnk_04 = high;
 }
 
 static inline void InitStampClockOffset(struct OptionSettings *record, s64 clockValue) {
     s64 mask = -1;
 
-    record->mUnk_00.mUnk_00 = clockValue & mask;
-    record->mUnk_00.mUnk_04 = (clockValue >> 32) & mask;
+    record->mTimeStamp.mUnk_00 = clockValue & mask;
+    record->mTimeStamp.mUnk_04 = (clockValue >> 32) & mask;
 }
 
 static inline void AddSaveEntry(s32 offset, void *data, void *mirrorData, s32 size, s32 hasChecksum) {
-    struct Unk02159e38B *saveData;
+    struct SaveData *saveData;
     struct SaveEntry *entry;
 
     saveData = gSaveData;
@@ -107,7 +107,7 @@ static inline BOOL IsSaveEntryIntact(const struct BlockFooter *footer, u8 *data,
 void InitOwnerProfileIfEmpty(void) {
     struct OwnerProfile *profileWords;
 
-    profileWords = &gSaveData->mMainData->mUnk_04;
+    profileWords = &gSaveData->mMainData->mOwnerID;
     if (profileWords->mUnk_00.mUnk_00 == 0 && profileWords->mUnk_00.mUnk_04 == 0) {
         InitOwnerProfile(profileWords);
     }
@@ -117,14 +117,14 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     s32 size;
     void *entry;
     struct BlockFooter *footer;
-    struct Unk020ce118 *registry;
-    struct Unk020cdfd4Z *dogEntry;
+    struct RegistrySaveData *registry;
+    struct HotelDogData *dogEntry;
     struct OptionSettings *ownerStatus;
     s64 clockValue;
     s16 fillIndex;
     s32 startId;
     struct Unk020ce174 *walkData;
-    struct Unk020ce154B *walkRecord;
+    struct WalkNpcEntry *walkRecord;
     struct Unk020ce1d4 *unlock;
     s16 contestRow;
     s32 v14;
@@ -144,7 +144,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     volatile u16 blockFill;
     volatile u16 dogFill;
     volatile u16 hotelFill;
-    struct Unk02131554 item;
+    struct ItemKey item;
     struct RTCDate date;
     struct RTCTime time;
     OwnerInfo ownerInfo;
@@ -159,35 +159,35 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
         case 1:
             dogEntry = entry;
             dogFill = 0;
-            MIi_CpuClear16(dogFill, &dogEntry->mUnk_04, 0x85c);
-            dogEntry->mUnk_04.mBreed = 0xffff;
+            MIi_CpuClear16(dogFill, &dogEntry->mDog, 0x85c);
+            dogEntry->mDog.mBreed = 0xffff;
             return;
         case 0:
             registry = entry;
-            ownerStatus = &registry->mUnk_60;
+            ownerStatus = &registry->mOwnerStatus;
             ReadRtcDateAndTime(&date, &time);
             clockValue = GetClockOffset();
             OS_GetOwnerInfo(&ownerInfo);
             InitStampClockOffset(ownerStatus, clockValue);
-            OS_GetMacAddress(ownerStatus->mUnk_00.mUnk_08);
-            ownerStatus->mUnk_00.mUnk_0e = time.mSecond;
-            ownerStatus->mUnk_00.mUnk_0f = time.mMinute;
-            ownerStatus->mUnk_00.mUnk_10 = time.mHour;
-            ownerStatus->mUnk_00.mUnk_11 = date.mDay;
-            ownerStatus->mUnk_00.mUnk_12 = date.mMonth;
-            ownerStatus->mUnk_00.mUnk_13 = date.mYear;
-            ownerStatus->mUnk_18 = data_021314ec;
+            OS_GetMacAddress(ownerStatus->mTimeStamp.mUnk_08);
+            ownerStatus->mTimeStamp.mUnk_0e = time.mSecond;
+            ownerStatus->mTimeStamp.mUnk_0f = time.mMinute;
+            ownerStatus->mTimeStamp.mUnk_10 = time.mHour;
+            ownerStatus->mTimeStamp.mUnk_11 = date.mDay;
+            ownerStatus->mTimeStamp.mUnk_12 = date.mMonth;
+            ownerStatus->mTimeStamp.mUnk_13 = date.mYear;
+            ownerStatus->mMoney = data_021314ec;
             startId = data_021314e0;
-            ownerStatus->mUnk_1c = startId;
-            ownerStatus->mUnk_1e = -1;
-            ownerStatus->mUnk_20 = 0xffff;
-            ownerStatus->mUnk_22 = 0;
-            ownerStatus->mUnk_24 = 3;
-            ownerStatus->mUnk_25 = 0;
+            ownerStatus->mInterior = startId;
+            ownerStatus->mSelectedDisc = -1;
+            ownerStatus->mOrderedInterior = 0xffff;
+            ownerStatus->mDogSerial = 0;
+            ownerStatus->mMicGain = 3;
+            ownerStatus->mClockDesign = 0;
             ownerStatus->mShowClock = 1;
-            ownerStatus->mUnk_27 = 0;
-            ownerStatus->mUnk_28 = 0;
-            ownerStatus->mUnk_29 = 0;
+            ownerStatus->mTutorialStage = 0;
+            ownerStatus->mPictoChatSearch = 0;
+            ownerStatus->mBacklightAutoOff = 0;
             ownerStatus->pad_2b[0] = 0;
             walkData = &registry->mWalkData;
             for (fillIndex = 0; fillIndex < 4; fillIndex++) {
@@ -195,7 +195,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             }
             walkRecord = walkData->mUnk_04;
             for (walkIndex = 0; walkIndex < 8; walkIndex++) {
-                walkRecord->mUnk_00 = -1;
+                walkRecord->mNpcDogIndex = -1;
                 walkRecord->mUnk_02 = 0;
                 walkRecord->mUnk_04 = 0;
                 walkRecord++;
@@ -205,34 +205,34 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
                     registry->mContestRecords[contestRow][contestCol].mDogBreed = 0xffff;
                 }
             }
-            itemSlot = registry->mUnk_248;
+            itemSlot = registry->mItems;
             zero = 0;
             for (slotIndex = 0; slotIndex < 0xc8; slotIndex++, itemSlot++) {
                 itemSlot->mId = -1;
                 itemSlot->mKind = -1;
                 itemSlot->mCount = zero;
             }
-            item.mUnk_00 = 2;
-            item.mUnk_02 = zero;
+            item.mKind = 2;
+            item.mItemId = zero;
             AddItem(&item, 1);
-            item.mUnk_00 = 3;
-            item.mUnk_02 = startId;
+            item.mKind = 3;
+            item.mItemId = startId;
             AddItem(&item, 2);
             itemTotal = data_021314dc;
             for (itemPos = 0; itemPos < itemTotal; itemPos++) {
                 itemId = data_021314f0[itemPos];
-                item.mUnk_00 = 3;
-                item.mUnk_02 = itemId;
+                item.mKind = 3;
+                item.mItemId = itemId;
                 AddItem(&item, 1);
             }
             otherTotal = data_021314d4;
             for (otherPos = 0; otherPos < otherTotal; otherPos++) {
                 otherId = data_021314f8[otherPos];
-                item.mUnk_00 = 4;
-                item.mUnk_02 = otherId;
+                item.mKind = 4;
+                item.mItemId = otherId;
                 AddItem(&item, 1);
             }
-            unlock = registry->mUnk_568;
+            unlock = registry->mUnlocks;
             zero = 0;
             for (unlockIndex = 0; unlockIndex < 0x14; unlockIndex++, unlock++) {
                 unlock->mUnk_0e = zero;
@@ -242,8 +242,8 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
         case 4:
             dogEntry = entry;
             hotelFill = 0;
-            MIi_CpuClear16(hotelFill, &dogEntry->mUnk_04, 0x85c);
-            dogEntry->mUnk_04.mBreed = 0xffff;
+            MIi_CpuClear16(hotelFill, &dogEntry->mDog, 0x85c);
+            dogEntry->mDog.mBreed = 0xffff;
             return;
         case 2:
         case 3:
@@ -279,7 +279,7 @@ void WriteSaveFooter(struct SaveArea *block, s32 index, s32 isValid) {
 
 void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isValid) {
     struct Unk0214d750B *system;
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OptionSettings *ownerStatus;
     struct RTCTime *time;
     struct RTCDate *date;
@@ -292,17 +292,17 @@ void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isVali
         registry = gSaveData->mMainData;
         time = &system->mUnk_2c;
         date = &system->mUnk_1c;
-        ownerStatus = &registry->mUnk_60;
+        ownerStatus = &registry->mOwnerStatus;
         clockValue = GetClockOffset();
         OS_GetOwnerInfo(&ownerInfo);
         SetStampClockOffset(ownerStatus, clockValue);
-        OS_GetMacAddress(ownerStatus->mUnk_00.mUnk_08);
-        ownerStatus->mUnk_00.mUnk_0e = time->mSecond;
-        ownerStatus->mUnk_00.mUnk_0f = time->mMinute;
-        ownerStatus->mUnk_00.mUnk_10 = system->mUnk_2c.mHour;
-        ownerStatus->mUnk_00.mUnk_11 = date->mDay;
-        ownerStatus->mUnk_00.mUnk_12 = date->mMonth;
-        ownerStatus->mUnk_00.mUnk_13 = system->mUnk_1c.mYear;
+        OS_GetMacAddress(ownerStatus->mTimeStamp.mUnk_08);
+        ownerStatus->mTimeStamp.mUnk_0e = time->mSecond;
+        ownerStatus->mTimeStamp.mUnk_0f = time->mMinute;
+        ownerStatus->mTimeStamp.mUnk_10 = system->mUnk_2c.mHour;
+        ownerStatus->mTimeStamp.mUnk_11 = date->mDay;
+        ownerStatus->mTimeStamp.mUnk_12 = date->mMonth;
+        ownerStatus->mTimeStamp.mUnk_13 = system->mUnk_1c.mYear;
         registry->mDirtyFlags |= 1;
     }
     block = GetSaveBlock(kind, blockIndex);

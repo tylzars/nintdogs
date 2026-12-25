@@ -20,7 +20,7 @@
 #include "code_02080b4c.h"
 
 void StartSaveQueue(void) {
-    struct Unk02159e38B *save;
+    struct SaveData *save;
 
     gSaveData->mUnk_00 = 1;
     save = gSaveData;
@@ -158,12 +158,12 @@ void ResetDogRecord(struct DogSaveData *dog) {
 s32 CountDogs(void) {
     s32 count;
     s16 i;
-    struct Unk020cdfd4Z *block;
+    struct HotelDogData *block;
 
     count = 0;
     for (i = 0; i < 3; i++) {
-        block = gSaveData->mUnk_143c[i].mBuffers[0];
-        if (block->mUnk_04.mBreed != 0xffff) {
+        block = gSaveData->mDogAndSoundColBlocks[i].mBuffers[0];
+        if (block->mDog.mBreed != 0xffff) {
             count = (s16) (count + 1);
         }
     }
@@ -171,86 +171,86 @@ s32 CountDogs(void) {
 }
 
 void CopyDog(void *dest, s32 dogSlot) {
-    struct Unk020cdfd4Z *block;
+    struct HotelDogData *block;
 
-    block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
-    MIi_CpuCopy16(&block->mUnk_04, dest, 0x85c);
+    block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
+    MIi_CpuCopy16(&block->mDog, dest, 0x85c);
 }
 
 struct DogSaveData *GetDog(s32 dogSlot) {
-    struct Unk020cdfd4Z *block;
+    struct HotelDogData *block;
 
-    block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
-    return &block->mUnk_04;
+    block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
+    return &block->mDog;
 }
 
 void SetDog(void *dog, s32 dogSlot) {
-    struct Unk020cdfd4Z *block;
+    struct HotelDogData *block;
 
-    block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
-    MIi_CpuCopy16(dog, &block->mUnk_04, 0x85c);
-    block->mUnk_8fe |= 1;
+    block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
+    MIi_CpuCopy16(dog, &block->mDog, 0x85c);
+    block->mDirtyFlags |= 1;
 }
 
 void ResetDog(s32 dogSlot) {
-    struct Unk020cdfd4Z *block;
+    struct HotelDogData *block;
     volatile u16 zero;
 
-    block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
+    block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
     zero = 0;
-    MIi_CpuClear16(zero, &block->mUnk_04, 0x85c);
-    block->mUnk_04.mBreed = 0xffff;
-    block->mUnk_8fe |= 1;
+    MIi_CpuClear16(zero, &block->mDog, 0x85c);
+    block->mDog.mBreed = 0xffff;
+    block->mDirtyFlags |= 1;
 }
 
 enum func_020d03b4_inline_enum { func_020d03b4_inline_enum_0, func_020d03b4_inline_enum_1 };
 
 void RemoveDogAccessory(s32 dogSlot) {
-    struct Unk020cdfd4Z *none;
-    struct Unk020cdfd4Z *block;
+    struct HotelDogData *none;
+    struct HotelDogData *block;
     enum func_020d03b4_inline_enum noItem;
     none = NULL;
-    block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
+    block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
     noItem = (enum func_020d03b4_inline_enum)(-1);
-    block->mUnk_04.mWornItemId = noItem;
-    block->mUnk_8fe |= 1;
+    block->mDog.mWornItemId = noItem;
+    block->mDirtyFlags |= 1;
 }
 
 static inline s16 AllocDogSerial(void) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OptionSettings *status;
     s32 serial;
 
     registry = gSaveData->mMainData;
-    status = &registry->mUnk_60;
-    serial = status->mUnk_22;
-    status->mUnk_22 = serial + 1;
+    status = &registry->mOwnerStatus;
+    serial = status->mDogSerial;
+    status->mDogSerial = serial + 1;
     registry->mDirtyFlags = registry->mDirtyFlags | 1;
     return serial;
 }
 
 void AddDog(struct DogSaveData *source, s32 dogSlot) {
-    struct Unk020cdfd4Z *block;
+    struct HotelDogData *block;
     struct DogSaveData *dog;
     struct Unk020d0304 *tag;
     u32 tick;
 
-    block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
-    dog = &block->mUnk_04;
+    block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
+    dog = &block->mDog;
     MIi_CpuCopy16(source, dog, 0x85c);
     tag = &dog->mUnk_640B;
     tick = OS_GetTick();
-    tag->mUnk_00 = gSaveData->mMainData->mUnk_04.mUnk_00;
+    tag->mUnk_00 = gSaveData->mMainData->mOwnerID.mUnk_00;
     tag->mUnk_08 = AllocDogSerial();
     tag->mUnk_0a = tick * 0x10dcd + 1;
-    block->mUnk_8fe |= 1;
+    block->mDirtyFlags |= 1;
 }
 
 enum func_020d0298_enum { func_020d0298_enum_0 };
 
 BOOL IsOwnDog(struct DogSaveData *dog) {
     struct OwnerProfile *ownId;
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     BOOL hasOwner;
     enum func_020d0298_enum none;
     struct Unk020c8d14 *ownerId;
@@ -267,8 +267,8 @@ BOOL IsOwnDog(struct DogSaveData *dog) {
         return none;
     }
     registry = gSaveData->mMainData;
-    ownId = &registry->mUnk_04;
-    if (owner == registry->mUnk_04.mUnk_00.mUnk_00 && ownerId->mUnk_04 == ownId->mUnk_00.mUnk_04) {
+    ownId = &registry->mOwnerID;
+    if (owner == registry->mOwnerID.mUnk_00.mUnk_00 && ownerId->mUnk_04 == ownId->mUnk_00.mUnk_04) {
         return TRUE;
     }
     return FALSE;
@@ -277,12 +277,12 @@ BOOL IsOwnDog(struct DogSaveData *dog) {
 s32 FindFreeDogSlot(void) {
     s32 freeSlot;
     s16 i;
-    struct Unk020cdfd4Z *block;
+    struct HotelDogData *block;
 
     freeSlot = -1;
     for (i = 0; i < 3; i++) {
-        block = gSaveData->mUnk_143c[i].mBuffers[0];
-        if (block->mUnk_04.mBreed == 0xffff) {
+        block = gSaveData->mDogAndSoundColBlocks[i].mBuffers[0];
+        if (block->mDog.mBreed == 0xffff) {
             freeSlot = i;
             break;
         }
@@ -293,12 +293,12 @@ s32 FindFreeDogSlot(void) {
 BOOL HasAnyDog(void) {
     BOOL found;
     s16 i;
-    struct Unk020cdfd4Z *block;
+    struct HotelDogData *block;
 
     found = FALSE;
     for (i = 0; i < 3; i++) {
-        block = gSaveData->mUnk_143c[i].mBuffers[0];
-        if (block->mUnk_04.mBreed != 0xffff) {
+        block = gSaveData->mDogAndSoundColBlocks[i].mBuffers[0];
+        if (block->mDog.mBreed != 0xffff) {
             found = TRUE;
             break;
         }

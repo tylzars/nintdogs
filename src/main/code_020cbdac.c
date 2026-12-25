@@ -16,58 +16,59 @@
 #include "main/code_020cc580.h"
 #include "main/code_020cce14.h"
 
-struct Unk02159e30B *data_02159e30 = NULL;
-char *data_02143b9c[14] = {"stat.bmg",    "etc.bmg",     "main.bmg",    "item.bmg",  "event.bmg",
-                           "dogshow.bmg", "agility.bmg", "walking.bmg", "shop.bmg",  "net.bmg",
-                           "video.bmg",   "option.bmg",  "test.bmg",    "npcdog.bmg"};
+struct Unk02159e30B *gMessageFiles = NULL;
+// Message file names, by message file index.
+char *gMessageFileNames[14] = {"stat.bmg",    "etc.bmg",     "main.bmg",    "item.bmg",  "event.bmg",
+                               "dogshow.bmg", "agility.bmg", "walking.bmg", "shop.bmg",  "net.bmg",
+                               "video.bmg",   "option.bmg",  "test.bmg",    "npcdog.bmg"};
 
-void func_020cbea0(NNSFndHeapHandle a0, s32 a1) {
-    struct Unk020cb9f8 *v1;
-    enum { func_020cbea0_enum } v3;
-    s32 v2;
-    char b4[0x40];
+void LoadMessageFile(NNSFndHeapHandle heap, s32 fileIndex) {
+    struct Unk020cb9f8 *file;
+    enum { func_020cbea0_enum } subDir;
+    s32 name;
+    char path[0x40];
 
-    if (data_02159e30->mUnk_04[a1] != 0) {
+    if (gMessageFiles->mUnk_04[fileIndex] != NULL) {
         return;
     }
-    v1 = HeapAlloc(a0, sizeof(struct Unk020cb9f8));
-    v2 = (s32) data_02143b9c[a1];
-    v3 = func_020cbea0_enum;
-    if (v3 != 0) {
-        snprintf(b4, sizeof(b4), "/Message/%s/%s", v3, v2);
+    file = HeapAlloc(heap, sizeof(struct Unk020cb9f8));
+    name = (s32) gMessageFileNames[fileIndex];
+    subDir = func_020cbea0_enum;
+    if (subDir != 0) {
+        snprintf(path, sizeof(path), "/Message/%s/%s", subDir, name);
     } else {
-        snprintf(b4, sizeof(b4), "/Message/%s", v2);
+        snprintf(path, sizeof(path), "/Message/%s", name);
     }
-    func_020cbc38(v1, LoadFileToHeap(a0, b4));
-    data_02159e30->mUnk_04[a1] = v1;
+    LocateMessageSections(file, LoadFileToHeap(heap, path));
+    gMessageFiles->mUnk_04[fileIndex] = file;
 }
 
-void func_020cbdac(void *a0) {
-    struct Unk02159e30B *v1;
-    s16 v2;
-    struct Unk020cb9f8 *v4;
-    enum { func_020cbdac_enum } v3;
-    s32 v5;
-    char b4[0x40];
+void InitMessageFiles(void *heap) {
+    struct Unk02159e30B *set;
+    s16 i;
+    struct Unk020cb9f8 *file;
+    enum { func_020cbdac_enum } subDir;
+    s32 name;
+    char path[0x40];
 
-    v1 = HeapAlloc(a0, sizeof(struct Unk02159e30B));
-    v1->mUnk_00 = 0;
-    for (v2 = 0; v2 < 0xe; v2++) {
-        v1->mUnk_04[v2] = 0;
+    set = HeapAlloc(heap, sizeof(struct Unk02159e30B));
+    set->mUnk_00 = 0;
+    for (i = 0; i < 0xe; i++) {
+        set->mUnk_04[i] = NULL;
     }
-    data_02159e30 = v1;
-    if (data_02159e30->mUnk_04[0] != 0) {
+    gMessageFiles = set;
+    if (gMessageFiles->mUnk_04[0] != NULL) {
         return;
     }
-    v4 = HeapAlloc(a0, sizeof(struct Unk020cb9f8));
-    v5 = (s32) data_02143b9c[0];
-    v3 = func_020cbdac_enum;
-    if (v3 != 0) {
-        snprintf(b4, sizeof(b4), "/Message/%s/%s", v3, v5);
+    file = HeapAlloc(heap, sizeof(struct Unk020cb9f8));
+    name = (s32) gMessageFileNames[0];
+    subDir = func_020cbdac_enum;
+    if (subDir != 0) {
+        snprintf(path, sizeof(path), "/Message/%s/%s", subDir, name);
     } else {
-        snprintf(b4, sizeof(b4), "/Message/%s", v5);
+        snprintf(path, sizeof(path), "/Message/%s", name);
     }
-    func_020cbc38(v4, LoadFileToHeap(a0, b4));
-    data_02159e30->mUnk_04[0] = v4;
-    data_02159e30->mUnk_00 |= 1;
+    LocateMessageSections(file, LoadFileToHeap(heap, path));
+    gMessageFiles->mUnk_04[0] = file;
+    gMessageFiles->mUnk_00 |= 1;
 }

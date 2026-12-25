@@ -34,7 +34,7 @@ struct Unk0213d2e0 {
     /* 00 */ u16 mUnk_00[5][2];
 };
 
-struct Unk020cb9f8B;
+struct FlowNode;
 struct SceneHandlers;
 
 struct Unk020cb9f8 {
@@ -44,7 +44,7 @@ struct Unk020cb9f8 {
     /* 0c */ struct Unk020cba74 *mUnk_0c;
     /* 10 */ s32 *mUnk_10;
     /* 14 */ u8 *mUnk_14;
-    /* 18 */ struct Unk020cb9f8B *mUnk_18;
+    /* 18 */ struct FlowNode *mUnk_18;
     /* 1c */ u16 *mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ struct Unk020cba04 *mUnk_24;
@@ -87,7 +87,7 @@ extern const struct BgFileNames gReformUpBg06Names;
 extern const struct BgFileNames gReformUpBg07Names;
 extern const struct BgFileNames gReformUpBg08Names;
 extern const struct ShopDetailFileNames gShopDetailFileNames[];
-extern struct Unk02159e30B *data_02159e30;
+extern struct Unk02159e30B *gMessageFiles;
 extern struct SceneHandlers gShopDetailSceneHandlers;
 
 void SetupShopDetailSceneMain(struct ShopDetailScene *scene);

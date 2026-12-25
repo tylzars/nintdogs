@@ -79,8 +79,8 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     if (fileIndex == 0xffff) {
         return noRequest;
     }
-    window->mMessages = data_02159e30->mUnk_04[fileIndex];
-    text = func_020cbbe8(window->mMessages, window->mMessageId, window->mUnk_80);
+    window->mMessages = gMessageFiles->mUnk_04[fileIndex];
+    text = GetMessageTextById(window->mMessages, window->mMessageId, window->mUnk_80);
     canvas = window->mUnk_5c;
     fill = 0xffff;
     MIi_CpuClear16(fill, canvas->mUnk_00.mCharBase, canvas->mUnk_10);
@@ -90,7 +90,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
 
         textPosY = zeroPosY;
     }
-    textPosY.mPosition = (0x50 - func_020cb534(gFont, text, 5, window->mUnk_84)) / 2;
+    textPosY.mPosition = (0x50 - GetTaggedTextHeight(gFont, text, 5, window->mUnk_84)) / 2;
     window->mUnk_a0 = DrawTaggedTextProportional(&tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5, text, 9,
                                                  window->mUnk_84);
     window->mUnk_78 = 0;
@@ -105,13 +105,13 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     switch (tagKind) {
         case 0:
             window->mUnk_94 = 0;
-            window->mUnk_98 = tagResult.mUnk_02;
+            window->mUnk_98 = tagResult.mEndWaitFrameCount;
             waitScreen = gMessageWindow->mUnk_04;
             QueuePromptRows(window->mUnk_74, waitScreen, 0x480);
             break;
         case 3:
             window->mUnk_94 = 5;
-            window->mUnk_98 = tagResult.mUnk_02;
+            window->mUnk_98 = tagResult.mEndWaitFrameCount;
             window->mUnk_70 = 0;
             window->mUnk_72 = 0;
             animChars = gMessageWindow->mUnk_00;
@@ -187,7 +187,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
 
                     window->mUnk_94 = 4;
                     singleCanvas = window->mUnk_68;
-                    singleText = func_020cbc18(window->mMessages, tagResult.mArgs[0]);
+                    singleText = GetMessageText(window->mMessages, tagResult.mArgs[0]);
                     singlePosX.mValue = gSingleChoicePosX;
                     singlePosY.mValue = gSingleChoicePosY;
                     singleFill =
@@ -215,7 +215,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                         struct TextAnchor choicePosY;
 
                         choiceCanvas = (&window->mUnk_60)[choiceIndex];
-                        choiceText = func_020cbc18(window->mMessages, tagResult.mArgs[choiceIndex]);
+                        choiceText = GetMessageText(window->mMessages, tagResult.mArgs[choiceIndex]);
                         choicePosX.mValue = gChoicePosX;
                         choicePosY.mValue = gChoicePosY;
                         colorIndex = gChoiceColorIndices[choiceIndex];
@@ -257,7 +257,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     } else {
         NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, window->mUnk_1c, 0x40);
     }
-    soundKind = tagResult.mUnk_06;
+    soundKind = tagResult.mSoundIndex;
     switch (soundKind) {
         case 0:
             PlayCommonSound(9);
@@ -622,7 +622,7 @@ void UpdateMessageWindow(void) {
             nextText = window->mUnk_a0;
             textPosX.mValue = gNextPagePosX;
             textPosY = GetZeroTextAnchor();
-            textPosY.mPosition = (0x50 - func_020cb534(gFont, nextText, 5, window->mUnk_84)) / 2;
+            textPosY.mPosition = (0x50 - GetTaggedTextHeight(gFont, nextText, 5, window->mUnk_84)) / 2;
             window->mUnk_a0 = DrawTaggedTextProportional(tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5,
                                                          nextText, 9, window->mUnk_84);
         }

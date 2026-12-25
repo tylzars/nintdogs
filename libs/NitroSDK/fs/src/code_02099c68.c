@@ -155,7 +155,7 @@ s32 GetNthHotelDogSlot(s32 rank) {
     count = 0;
     slot = -1;
     do {
-        for (slot++; slot < 5 && func_020ce084(slot)->mBreed == 0xffff; slot++) {
+        for (slot++; slot < 5 && GetHotelDog(slot)->mBreed == 0xffff; slot++) {
         }
     } while (count++ < rank);
     if (slot >= 5) {
@@ -173,14 +173,14 @@ struct DogSaveData *GetNthHotelDog(s32 rank) {
     count = 0;
     slot = -1;
     do {
-        for (slot++; slot < 5 && func_020ce084(slot)->mBreed == 0xffff; slot++) {
+        for (slot++; slot < 5 && GetHotelDog(slot)->mBreed == 0xffff; slot++) {
         }
     } while (count++ < rank);
     if (slot >= 5) {
         slot = -1;
     }
     if (slot >= 0) {
-        dog = func_020ce084(slot);
+        dog = GetHotelDog(slot);
     }
     return dog;
 }

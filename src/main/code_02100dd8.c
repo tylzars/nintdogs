@@ -334,7 +334,7 @@ void PrintDogSelectText(void) {
             SetDogColumnVisible(i, FALSE);
         }
     }
-    messages = data_02159e30->mUnk_04[0];
+    messages = gMessageFiles->mUnk_04[0];
     record = data_02159e74->mUnk_04;
     messageIndex = 0;
     if (record->mKind != 7) {
@@ -359,7 +359,7 @@ void PrintDogSelectText(void) {
             messageIndex = 2;
             break;
     }
-    func_020cbaf0(messages, 0x44c, messageIndex, gConsole->mTextBuffer, 0x200);
+    CopyMessageText(messages, 0x44c, messageIndex, gConsole->mTextBuffer, 0x200);
     messageSlot = FindOrCreateObjTextBox(0, nceData, cellLayout, 6, charNo);
     FillObjTextBox(messageSlot, 0);
     SetObjTextBoxPalette(0, messageSlot, 0);

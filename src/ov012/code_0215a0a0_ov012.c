@@ -156,7 +156,7 @@ void InitConsoleTestScreen(void) {
     display = CreateConsoleTestDisplay(heap);
     InitConsoleTestWork(heap, 2);
     if (gConsoleTestWork->mKind == 0) {
-        func_020cbea0(heap, 7);
+        LoadMessageFile(heap, 7);
     }
     InitDisplayFromSettings(display);
     gConsoleTestWork->mScene = CreateConsoleTestScene(heap);
@@ -258,7 +258,7 @@ s32 RunConsoleTestScreen(void) {
     ReleaseConsole();
     ReleaseG3dManager();
     ReleaseSceneDirArchive();
-    func_020cbd60();
+    ClearMessageFiles();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
     gConsoleTestWork = NULL;

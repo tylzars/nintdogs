@@ -131,10 +131,10 @@ void PrintBgTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxIndex, s3
     switch (label->mUnk_00_c) {
         case 1:
             alignX.mPosition +=
-                ((box->mWidth << 3) - func_020cb244(font, text, spaceX, GetScriptTagTextWrapper) + 1) / 2;
+                ((box->mWidth << 3) - GetTaggedTextWidth(font, text, spaceX, GetScriptTagTextWrapper) + 1) / 2;
             break;
         case 2:
-            alignX.mPosition += (box->mWidth << 3) - func_020cb244(font, text, spaceX, GetScriptTagTextWrapper);
+            alignX.mPosition += (box->mWidth << 3) - GetTaggedTextWidth(font, text, spaceX, GetScriptTagTextWrapper);
             break;
     }
     switch (label->mUnk_02_c) {

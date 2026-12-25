@@ -90,36 +90,37 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             break;
         case 0x30006:
             item = &data_02159e94->mUnk_104;
-            text = func_020cbbe8(data_02159e30->mUnk_04[3], FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, NULL);
+            text =
+                GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, NULL);
             break;
         case 0x30014:
             item = &data_02159e94->mUnk_104;
-            text = func_020cbbe8(data_02159e30->mUnk_04[3], FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, 1);
+            text = GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, 1);
             break;
         case 0x30015:
             item = &data_02159e94->mUnk_104;
             kind = FindItem(item->mUnk_00, item->mUnk_02)->mCategory;
             switch (kind) {
                 case 0:
-                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 1);
+                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 1);
                     break;
                 case 1:
-                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 3);
+                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 3);
                     break;
                 case 2:
-                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 4);
+                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 4);
                     break;
                 case 3:
-                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 0);
+                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 0);
                     break;
                 case 4:
-                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 2);
+                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 2);
                     break;
                 case 5:
-                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 5);
+                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 5);
                     break;
                 case 6:
-                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 6);
+                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 6);
                     break;
                 default:
                     text = gEmptyItemKindText;
@@ -146,8 +147,8 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
             text = GetBreedName(data_02159e94->mUnk_13c->mUnk_02);
             break;
         case 0x30006:
-            text =
-                func_020cbbe8(data_02159e30->mUnk_04[0], data_02130fb0[data_02159e94->mUnk_13c->mUnk_02].mUnk_00, NULL);
+            text = GetMessageTextById(gMessageFiles->mUnk_04[0],
+                                      data_02130fb0[data_02159e94->mUnk_13c->mUnk_02].mUnk_00, NULL);
             break;
     }
     return text;
@@ -195,23 +196,23 @@ BOOL TryStartNewItem(void *control) {
 BOOL TryShowNewUnlock(struct Unk0203b934_108 *control) {
     s32 found;
     struct Unk020ce1d4 *unlock;
-    const struct Unk02131554 *unlockItem;
+    const struct ItemKey *unlockItem;
     s32 kind;
     s32 itemKind;
     s32 otherItemKind;
 
     found = 0;
     if (gFieldSetup->mUnk_00 == 0) {
-        unlock = func_020ce1f0();
+        unlock = FindNewUnlock();
         if (unlock != NULL) {
-            unlockItem = func_020ce1d4(unlock);
+            unlockItem = GetUnlockItem(unlock);
             control->mUnk_13c = (struct Unk020ea1a0 *) unlockItem;
             control->mUnk_140 = unlock;
             kind = unlock->mUnk_0e;
             switch (kind) {
                 case 1:
                     if (FindFriendByUnlock(data_02159e94->mUnk_140) != NULL) {
-                        itemKind = unlockItem->mUnk_00;
+                        itemKind = unlockItem->mKind;
                         switch (itemKind) {
                             case 3:
                                 OpenMessageWindow(2, 0xd23, 0, GetUnlockMessageInsert, 0);
@@ -223,7 +224,7 @@ BOOL TryShowNewUnlock(struct Unk0203b934_108 *control) {
                     }
                     break;
                 case 2:
-                    otherItemKind = unlockItem->mUnk_00;
+                    otherItemKind = unlockItem->mKind;
                     switch (otherItemKind) {
                         case 3:
                             OpenMessageWindow(2, 0xd2b, 0, GetUnlockMessageInsert, 0);

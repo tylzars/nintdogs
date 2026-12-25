@@ -83,8 +83,8 @@ void PrintTrainingPageText(void) {
     label = GetLayoutLabel(gTrainingBook->mUnk_c168, 0);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     font = gFont;
-    text = func_020cbbe8(data_02159e30->mUnk_04[10], gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5,
-                         0);
+    text = GetMessageTextById(gMessageFiles->mUnk_04[10],
+                              gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 0);
     DrawTaggedTextProportional(&printer, font, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text,
                                (u8) label->mUnk_06, 0);
     FormatDecimal(gTrainingPageCounts[gTrainingBook->mUnk_00], digits[0]);
@@ -101,9 +101,9 @@ void PrintTrainingPageText(void) {
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mBlockAlign = 0;
     labelY.mLineAlign = 0;
-    text = func_020cbbe8(data_02159e30->mUnk_04[10], gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5,
-                         1);
-    CenterTrainingLabel(&labelY, func_020cb514(gFont, text, label->mUnk_05));
+    text = GetMessageTextById(gMessageFiles->mUnk_04[10],
+                              gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 1);
+    CenterTrainingLabel(&labelY, GetTextHeight(gFont, text, label->mUnk_05));
     DrawTaggedTextProportional(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, 1, 0);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, gTrainingBook->mUnk_34, 0x6000);
 }

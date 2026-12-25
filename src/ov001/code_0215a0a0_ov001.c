@@ -189,8 +189,8 @@ void InitTrainingScreen(s32 category) {
     SetDebugMonitorCallback(3, NopTrainingCallback3);
     InitDisplayFromSettings(CreateTrainingDisplay(heap));
     reg_GX_POWCNT |= 0x8000;
-    func_020cbea0(heap, 0xa);
-    func_020cbea0(heap, 0);
+    LoadMessageFile(heap, 0xa);
+    LoadMessageFile(heap, 0);
     CreateConsole(0xd, heap);
     mainOam = CreateOamBuffer(heap, 0x80);
     subOam = CreateOamBuffer(heap, 0x80);
@@ -239,7 +239,7 @@ s32 RunTrainingBook(s32 category) {
     ClearVramTransferQueuePointer();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
-    func_020cbd60();
+    ClearMessageFiles();
     HideKeepBackAndNumber();
     ReleaseConsole();
     return 0;

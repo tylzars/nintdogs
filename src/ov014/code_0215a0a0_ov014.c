@@ -99,9 +99,9 @@ void InitEventMessageScreen(void) {
     screen->mSelectedChoice = -1;
     screen->mView3d = NULL;
     screen->mMessageFile = FindSceneDirFile("/event.bmg");
-    func_020cbc38(&screen->mMessages, screen->mMessageFile);
-    func_020cce14(&screen->mWindowState);
-    func_020ccd00(&screen->mWindowState, &screen->mMessages, 0x13f5, 1);
+    LocateMessageSections(&screen->mMessages, screen->mMessageFile);
+    InitScriptWindowState(&screen->mWindowState);
+    StartScriptWindow(&screen->mWindowState, &screen->mMessages, 0x13f5, 1);
     screen->mTextChars = CreateTextCanvas(heap, 0x20, 0x18, 0);
     gEventMessageScreen = screen;
     InitDisplayFromSettings(display);
@@ -143,7 +143,7 @@ static inline void ClearEventMessageChars(void *dest, u32 size) {
 
 static inline void DrawEventMessageChoice(struct TextCanvas *chars, struct Font *font, struct TextAnchor specX,
                                           struct TextAnchor specY, s32 messageId) {
-    DrawAlignedText(font, chars, specX, specY, 1, 1, func_020cbc18(&gEventMessageScreen->mMessages, messageId),
+    DrawAlignedText(font, chars, specX, specY, 1, 1, GetMessageText(&gEventMessageScreen->mMessages, messageId),
                     gEventMessageScreen->mWindowState.mUnk_14);
 }
 
@@ -164,9 +164,9 @@ void UpdateEventMessageScreen(void) {
     }
     DrawView3d(gEventMessageScreen->mView3d);
     if (gTouchState.mFlags & 2) {
-        func_020ccdc8(&gEventMessageScreen->mWindowState);
+        TryHurryScriptWindow(&gEventMessageScreen->mWindowState);
     }
-    value = func_020cbf5c(&gEventMessageScreen->mWindowState);
+    value = UpdateScriptWindow(&gEventMessageScreen->mWindowState);
     if (gEventMessageScreen->mWindowState.mUnk_00 == 3) {
         if (gTouchState.mFlags & 1) {
             gEventMessageScreen->mWindowState.mUnk_44 = 1;
@@ -178,7 +178,7 @@ void UpdateEventMessageScreen(void) {
         }
     } else if (gEventMessageScreen->mWindowState.mUnk_00 == 2) {
         if ((u16) (gKeyState.mDown & 1) != 0) {
-            func_020ccc5c(&gEventMessageScreen->mWindowState);
+            ResetScriptWindow(&gEventMessageScreen->mWindowState);
         }
     } else {
         switch (gEventMessageScreen->mWindowState.mUnk_02) {

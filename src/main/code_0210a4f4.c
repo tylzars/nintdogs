@@ -109,13 +109,13 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
     u16 nextVariant;
     s32 nextVarResult;
 
-    texts = data_02159e30->mUnk_04[7];
+    texts = gMessageFiles->mUnk_04[7];
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
         nextId = scene->mMessageId;
         do {
             if (nextId < 0x226a) {
                 nextId++;
-                nextResult = func_020cba74(texts, nextId, NULL);
+                nextResult = FindMessageIndex(texts, nextId, NULL);
             } else {
                 nextId = scene->mMessageId;
                 nextResult = 0;
@@ -128,7 +128,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
         do {
             if (prevId > 0x1f41) {
                 prevId--;
-                prevResult = func_020cba74(texts, prevId, NULL);
+                prevResult = FindMessageIndex(texts, prevId, NULL);
             } else {
                 prevId = scene->mMessageId;
                 prevResult = 0;
@@ -143,7 +143,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
         do {
             if (nextVariant < 5) {
                 nextVariant++;
-                nextVarResult = func_020cba74(texts, nextVarId, nextVariant);
+                nextVarResult = FindMessageIndex(texts, nextVarId, nextVariant);
             } else {
                 nextVariant = scene->mVariant;
                 nextVarResult = 0;
@@ -158,7 +158,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
             switch (prevVariant) {
                 default:
                     prevVariant--;
-                    prevVarResult = func_020cba74(texts, prevVarId, prevVariant);
+                    prevVarResult = FindMessageIndex(texts, prevVarId, prevVariant);
                     break;
                 case 0:
                     prevVariant = scene->mVariant;
@@ -402,23 +402,23 @@ u16 *GetRecordClassText(void) {
     u16 *text;
 
     recordClass = gRecordClass;
-    texts = data_02159e30->mUnk_04[0];
+    texts = gMessageFiles->mUnk_04[0];
     text = NULL;
     switch (recordClass) {
         case 1:
-            text = func_020cbbe8(texts, 0x57b, 0);
+            text = GetMessageTextById(texts, 0x57b, 0);
             break;
         case 2:
-            text = func_020cbbe8(texts, 0x57c, 0);
+            text = GetMessageTextById(texts, 0x57c, 0);
             break;
         case 3:
-            text = func_020cbbe8(texts, 0x57d, 0);
+            text = GetMessageTextById(texts, 0x57d, 0);
             break;
         case 4:
-            text = func_020cbbe8(texts, 0x57e, 0);
+            text = GetMessageTextById(texts, 0x57e, 0);
             break;
         case 5:
-            text = func_020cbbe8(texts, 0x57f, 0);
+            text = GetMessageTextById(texts, 0x57f, 0);
             break;
     }
     return text;
@@ -470,14 +470,14 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             break;
         case 0x30005:
             text = NULL;
-            wordTexts = data_02159e30->mUnk_04[0];
+            wordTexts = gMessageFiles->mUnk_04[0];
             wordKind = GetDogSex(GetDogObject(info->mUnk_0e));
             switch (wordKind) {
                 case 0:
-                    text = func_020cbbe8(wordTexts, 0x546, tagIndex);
+                    text = GetMessageTextById(wordTexts, 0x546, tagIndex);
                     break;
                 case 1:
-                    text = func_020cbbe8(wordTexts, 0x547, tagIndex);
+                    text = GetMessageTextById(wordTexts, 0x547, tagIndex);
                     break;
             }
             break;
@@ -495,17 +495,17 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             break;
         case 0x3000e:
             recordIndex = gRecordIndex;
-            recordTexts = data_02159e30->mUnk_04[0];
+            recordTexts = gMessageFiles->mUnk_04[0];
             text = NULL;
             switch (recordIndex) {
                 case 0:
-                    text = func_020cbbe8(recordTexts, 0x579, 0);
+                    text = GetMessageTextById(recordTexts, 0x579, 0);
                     break;
                 case 1:
-                    text = func_020cbbe8(recordTexts, 0x57a, 0);
+                    text = GetMessageTextById(recordTexts, 0x57a, 0);
                     break;
                 case 2:
-                    text = func_020cbbe8(recordTexts, 0x578, 0);
+                    text = GetMessageTextById(recordTexts, 0x578, 0);
                     break;
             }
             break;
@@ -518,10 +518,10 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             break;
         case 0x30000:
             if (tagIndex == 1) {
-                nameTexts = data_02159e30->mUnk_04[13];
-                text = func_020cbbe8(
+                nameTexts = gMessageFiles->mUnk_04[13];
+                text = GetMessageTextById(
                     nameTexts,
-                    ((struct NpcDogEntry *) gNpcDogs)[func_020ce154(gWalkData->mNpcRecordIndices[0])->mUnk_00]
+                    ((struct NpcDogEntry *) gNpcDogs)[GetWalkNpcEntry(gWalkData->mNpcRecordIndices[0])->mNpcDogIndex]
                         .mNameMessageId,
                     1);
             }

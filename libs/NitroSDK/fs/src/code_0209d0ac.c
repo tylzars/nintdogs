@@ -462,7 +462,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             SetKeepTouchEnabled(0);
-            *(struct Unk02131554 *) &params->mItemKind = *(struct Unk02131554 *) &scene->mItems[itemIndex];
+            *(struct ItemKey *) &params->mItemKind = *(struct ItemKey *) &scene->mItems[itemIndex];
             params->mScroll = scene->mList.mScroll;
             scene->mState = 2;
             return;

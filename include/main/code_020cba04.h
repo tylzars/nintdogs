@@ -6,15 +6,18 @@ struct Unk02081174;
 struct Unk020cb9f8;
 struct Unk020cbf5c;
 struct Unk020cc510;
-struct Unk020cb9f8B;
+struct FlowNode;
 struct Unk02159e30B;
 
-struct Unk020cb9f8B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct FlowNode {
+    /* 0 */ u8 mKind;
+// Branch node: its branch count. Event node: the event kind.
+    /* 1 */ u8 mVariant;
+// Message node: index of its text. Event node: index into the link table.
+    /* 2 */ u16 mMessageIndex;
+// Next node (message node), condition (branch node) or argument (event node).
+    /* 4 */ u16 mParam;
+    /* 6 */ u16 mFirstLinkIndex;
 };
 
 struct MessageFileHeader {
@@ -22,14 +25,14 @@ struct MessageFileHeader {
     /* 0c */ u32 mSectionCount;
 };
 
-extern const s16 data_02130da4[];
-extern char *data_02143b9c[];
+extern const s16 gCharFrameCounts[];
+extern char *gMessageFileNames[];
 
-s32 func_020cba04(struct Unk020cb9f8 *a0, s32 a1, s32 a2);
-s32 func_020cba74(struct Unk020cb9f8 *a0, s32 a1, s32 a2);
-void func_020cbaf0(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, s32 a4);
-void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, u32 a4, s32 a5);
-u16 *func_020cbbe8(struct Unk020cb9f8 *a0, s32 a1, s32 a2);
-u16 *func_020cbc18(struct Unk020cb9f8 *a0, s32 a1);
-void func_020cbc38(void *a0, void *a1);
-s32 func_020cbd60(void);
+s32 FindFlowNodeIndex(struct Unk020cb9f8 *file, s32 groupId, s32 labelId);
+s32 FindMessageIndex(struct Unk020cb9f8 *file, s32 messageId, s32 variant);
+void CopyMessageText(struct Unk020cb9f8 *file, s32 messageId, s32 variant, void *buffer, s32 size);
+void CopyMessageTextEx(struct Unk020cb9f8 *file, s32 messageId, s32 variant, void *buffer, u32 size, s32 maxChars);
+u16 *GetMessageTextById(struct Unk020cb9f8 *file, s32 messageId, s32 variant);
+u16 *GetMessageText(struct Unk020cb9f8 *file, s32 index);
+void LocateMessageSections(void *outFile, void *fileData);
+s32 ClearMessageFiles(void);

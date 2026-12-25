@@ -353,5 +353,5 @@ void PrintTextBoxMessage(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey,
     label = GetLayoutLabel(labelLayout, labelIndex);
     PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05,
-                    func_020cbbe8(messages, messageId, args), label->mUnk_06, -1, -1, insertFunc);
+                    GetMessageTextById(messages, messageId, args), label->mUnk_06, -1, -1, insertFunc);
 }

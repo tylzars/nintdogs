@@ -101,7 +101,7 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
     s16 *lastLevel;
 
     lastLevel = &home->mStatus.mUnlockLevel;
-    level = func_020ce6b4();
+    level = GetHomeUnlockLevel();
     if (level != home->mStatus.mUnlockLevel) {
         switch (level) {
             case 0:

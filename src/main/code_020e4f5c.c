@@ -227,9 +227,9 @@ void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct Unk020e85f4B *i
     }
     SetNetDataItem_inline(data, item);
     CopyOwnerProfile(&data->mUnk_2614.mUnk_00);
-    friendDog = data->mUnk_2614.mUnk_68;
+    friendDog = data->mUnk_2614.mDogs;
     for (friendIndex = 0; friendIndex < 3; friendIndex++) {
-        func_020cdee8(friendDog, GetDog(friendIndex));
+        CopyToFriendDog(friendDog, GetDog(friendIndex));
         friendDog++;
     }
     MIi_CpuCopy16(gVoice, &data->mUnk_26b8, 0x4e38);
@@ -441,7 +441,7 @@ static inline void SetWalkNpcRecord_inline(s16 slot, s16 record, s32 value) {
 }
 
 static inline void WriteDogWalkTime_inline(struct Unk020cd6bc *stamp) {
-    func_020cd624(stamp, &gClockAndTouch->mUnk_1c, &gClockAndTouch->mUnk_2c);
+    WriteTimeStamp(stamp, &gClockAndTouch->mUnk_1c, &gClockAndTouch->mUnk_2c);
 }
 
 void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {

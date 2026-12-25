@@ -24,14 +24,14 @@ const s32 gTrainerRankMaxPoints[15] = {0x63,   0x12b,  0x3e7,   0x7cf,   0xbb7,
                                        0x752f, 0xc34f, 0x1116f, 0x1869e, TRAINER_POINTS_MAX};
 
 void CopyOwnerProfile(struct OwnerProfile *dest) {
-    MIi_CpuCopy16(&gSaveData->mMainData->mUnk_04, dest, 0x5c);
+    MIi_CpuCopy16(&gSaveData->mMainData->mOwnerID, dest, 0x5c);
 }
 
 void SetOwnerProfile(struct OwnerProfile *profile) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
 
     registry = gSaveData->mMainData;
-    MIi_CpuCopy16(profile, &registry->mUnk_04, 0x5c);
+    MIi_CpuCopy16(profile, &registry->mOwnerID, 0x5c);
     registry->mDirtyFlags |= 1;
 }
 
@@ -82,14 +82,14 @@ struct FriendProfile *FindFriendByUnlock(struct Unk020ce1d4 *unlock) {
 }
 
 void CopyOwnerStatus(struct OptionSettings *dest) {
-    MIi_CpuCopy16(&gSaveData->mMainData->mUnk_60, dest, 0x54);
+    MIi_CpuCopy16(&gSaveData->mMainData->mOwnerStatus, dest, 0x54);
 }
 
 void SetOwnerStatus(struct OptionSettings *status) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
 
     registry = gSaveData->mMainData;
-    MIi_CpuCopy16(status, &registry->mUnk_60, 0x54);
+    MIi_CpuCopy16(status, &registry->mOwnerStatus, 0x54);
     registry->mDirtyFlags |= 1;
 }
 
@@ -97,47 +97,47 @@ BOOL IsMoneyBelowStart(void) {
     BOOL below;
 
     below = FALSE;
-    if (gSaveData->mMainData->mUnk_60.mUnk_18 < data_021314ec) {
+    if (gSaveData->mMainData->mOwnerStatus.mMoney < data_021314ec) {
         below = TRUE;
     }
     return below;
 }
 
 s32 GetMoney(void) {
-    return gSaveData->mMainData->mUnk_60.mUnk_18;
+    return gSaveData->mMainData->mOwnerStatus.mMoney;
 }
 
 void SetMoney(s32 money) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OptionSettings *status;
 
     registry = gSaveData->mMainData;
-    status = &registry->mUnk_60;
-    if (status->mUnk_18 == money) {
+    status = &registry->mOwnerStatus;
+    if (status->mMoney == money) {
         return;
     }
-    status->mUnk_18 = money;
-    if (status->mUnk_18 > MONEY_MAX) {
-        status->mUnk_18 = MONEY_MAX;
+    status->mMoney = money;
+    if (status->mMoney > MONEY_MAX) {
+        status->mMoney = MONEY_MAX;
     }
     registry->mDirtyFlags |= 1;
 }
 
 void AddMoney(s32 amount) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OptionSettings *status;
 
     registry = gSaveData->mMainData;
-    status = &registry->mUnk_60;
-    status->mUnk_18 += amount;
-    if (status->mUnk_18 > MONEY_MAX) {
-        status->mUnk_18 = MONEY_MAX;
+    status = &registry->mOwnerStatus;
+    status->mMoney += amount;
+    if (status->mMoney > MONEY_MAX) {
+        status->mMoney = MONEY_MAX;
     }
     registry->mDirtyFlags |= 1;
 }
 
 void OrderInterior(u16 interiorId) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OptionSettings *status;
     u64 rtcOffset;
     struct RTCDate date;
@@ -145,41 +145,41 @@ void OrderInterior(u16 interiorId) {
     OwnerInfo ownerInfo;
 
     registry = gSaveData->mMainData;
-    status = &registry->mUnk_60;
-    if (status->mUnk_20 == interiorId) {
+    status = &registry->mOwnerStatus;
+    if (status->mOrderedInterior == interiorId) {
         return;
     }
-    status->mUnk_20 = interiorId;
+    status->mOrderedInterior = interiorId;
     ReadRtcDateAndTime(&date, &time);
     rtcOffset = GetClockOffset();
     OS_GetOwnerInfo(&ownerInfo);
-    status->mUnk_2c.mUnk_00 = rtcOffset & 0xffffffff;
-    status->mUnk_2c.mUnk_04 = (rtcOffset >> 32) & 0xffffffff;
-    OS_GetMacAddress(status->mUnk_2c.mUnk_08);
-    status->mUnk_2c.mUnk_0e = time.mSecond;
-    status->mUnk_2c.mUnk_0f = time.mMinute;
-    status->mUnk_2c.mUnk_10 = time.mHour;
-    status->mUnk_2c.mUnk_11 = date.mDay;
-    status->mUnk_2c.mUnk_12 = date.mMonth;
-    status->mUnk_2c.mUnk_13 = date.mYear;
+    status->mOrderStamp.mUnk_00 = rtcOffset & 0xffffffff;
+    status->mOrderStamp.mUnk_04 = (rtcOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(status->mOrderStamp.mUnk_08);
+    status->mOrderStamp.mUnk_0e = time.mSecond;
+    status->mOrderStamp.mUnk_0f = time.mMinute;
+    status->mOrderStamp.mUnk_10 = time.mHour;
+    status->mOrderStamp.mUnk_11 = date.mDay;
+    status->mOrderStamp.mUnk_12 = date.mMonth;
+    status->mOrderStamp.mUnk_13 = date.mYear;
     registry->mDirtyFlags |= 1;
 }
 
 BOOL TryFinishInteriorOrder(void) {
     BOOL finished;
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OptionSettings *status;
     struct RTCDate date;
     struct RTCTime time;
 
     finished = FALSE;
     registry = gSaveData->mMainData;
-    status = &registry->mUnk_60;
-    if (status->mUnk_20 != 0xffff) {
+    status = &registry->mOwnerStatus;
+    if (status->mOrderedInterior != 0xffff) {
         ReadRtcDateAndTime(&date, &time);
-        if ((func_020cd01c(&status->mUnk_2c, &date, &time)) >= (INTERIOR_ORDER_SECONDS)) {
-            status->mUnk_1c = status->mUnk_20;
-            status->mUnk_20 = 0xffff;
+        if ((MeasureSecondsSinceStamp(&status->mOrderStamp, &date, &time)) >= (INTERIOR_ORDER_SECONDS)) {
+            status->mInterior = status->mOrderedInterior;
+            status->mOrderedInterior = 0xffff;
             finished = TRUE;
             registry->mDirtyFlags |= 1;
         }
@@ -191,14 +191,14 @@ BOOL IsInteriorOrderPending(void) {
     BOOL pending;
 
     pending = FALSE;
-    if (gSaveData->mMainData->mUnk_60.mUnk_20 != 0xffff) {
+    if (gSaveData->mMainData->mOwnerStatus.mOrderedInterior != 0xffff) {
         pending = TRUE;
     }
     return pending;
 }
 
 s32 GetInteriorId(void) {
-    return gSaveData->mMainData->mUnk_60.mUnk_1c;
+    return gSaveData->mMainData->mOwnerStatus.mInterior;
 }
 
 s32 ReturnFalseSaveData(void) {
@@ -210,27 +210,27 @@ s32 NopSaveData(s32 value) {
 }
 
 void SetDiscId(s32 discId) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
 
     registry = gSaveData->mMainData;
-    registry->mUnk_60.mUnk_1e = discId;
+    registry->mOwnerStatus.mSelectedDisc = discId;
     registry->mDirtyFlags |= 1;
 }
 
 s32 GetWirelessSearch(void) {
-    return gSaveData->mMainData->mUnk_60.mUnk_28;
+    return gSaveData->mMainData->mOwnerStatus.mPictoChatSearch;
 }
 
 void DisableWirelessSearch(void) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
 
     registry = gSaveData->mMainData;
-    registry->mUnk_60.mUnk_28 = 0;
+    registry->mOwnerStatus.mPictoChatSearch = 0;
     registry->mDirtyFlags |= 1;
 }
 
 s32 GetMicGain(void) {
-    return gSaveData->mMainData->mUnk_60.mUnk_24;
+    return gSaveData->mMainData->mOwnerStatus.mMicGain;
 }
 
 static inline s32 CountItem(s32 kind, s32 itemId) {
@@ -239,9 +239,9 @@ static inline s32 CountItem(s32 kind, s32 itemId) {
 
     count = 0;
     for (i = 0; i < 0xc8; i++) {
-        s32 slotId = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mId;
-        s32 slotKind = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mKind;
-        s32 slotCount = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mCount;
+        s32 slotId = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mItems + i * 4))->mId;
+        s32 slotKind = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mItems + i * 4))->mKind;
+        s32 slotCount = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mItems + i * 4))->mCount;
 
         if (slotCount > 0 && slotKind == kind && slotId == itemId) {
             count = slotCount;
@@ -252,44 +252,44 @@ static inline s32 CountItem(s32 kind, s32 itemId) {
 }
 
 s32 RefreshClockDesign(void) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OptionSettings *status;
     s32 count;
 
     registry = gSaveData->mMainData;
-    status = &registry->mUnk_60;
-    count = CountItem(2, status->mUnk_25);
+    status = &registry->mOwnerStatus;
+    count = CountItem(2, status->mClockDesign);
     if (count <= 0) {
-        status->mUnk_25 = 0;
+        status->mClockDesign = 0;
         registry->mDirtyFlags |= 1;
     }
-    return status->mUnk_25;
+    return status->mClockDesign;
 }
 
 void SetClockDesign(s32 design) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OptionSettings *status;
 
     registry = gSaveData->mMainData;
-    status = &registry->mUnk_60;
-    if (status->mUnk_25 == design) {
+    status = &registry->mOwnerStatus;
+    if (status->mClockDesign == design) {
         return;
     }
-    status->mUnk_25 = design;
+    status->mClockDesign = design;
     registry->mDirtyFlags |= 1;
 }
 
 BOOL IsClockShown(void) {
-    return gSaveData->mMainData->mUnk_60.mShowClock != 0;
+    return gSaveData->mMainData->mOwnerStatus.mShowClock != 0;
 }
 
 BOOL IsBacklightAutoOffEnabled(void) {
-    return gSaveData->mMainData->mUnk_60.mUnk_29 != 0;
+    return gSaveData->mMainData->mOwnerStatus.mBacklightAutoOff != 0;
 }
 
-static inline void SetItemKey(struct Unk02131554 *key, s16 kind, s16 itemId) {
-    key->mUnk_00 = kind;
-    key->mUnk_02 = itemId;
+static inline void SetItemKey(struct ItemKey *key, s16 kind, s16 itemId) {
+    key->mKind = kind;
+    key->mItemId = itemId;
 }
 
 static inline void SetUnlock(struct Unk020ce1d4 *unlock, struct Unk020c8d14 *sender, const u8 *mac, s32 state,
@@ -315,7 +315,7 @@ static inline void SetUnlock(struct Unk020ce1d4 *unlock, struct Unk020c8d14 *sen
 }
 
 void AddTrainerPoints(s32 amount) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OwnerProfile *profile;
     s32 oldPoints;
     s16 index;
@@ -324,14 +324,14 @@ void AddTrainerPoints(s32 amount) {
     s16 i;
     s32 limit;
     s16 level;
-    const struct Unk02131554 *key;
+    const struct ItemKey *key;
     struct Unk020ce1d4 *unlock;
-    struct Unk02131554 itemKey;
+    struct ItemKey itemKey;
     enum { func_020ce8e0_enum } sender;
     u8 *mac;
 
     registry = gSaveData->mMainData;
-    profile = &registry->mUnk_04;
+    profile = &registry->mOwnerID;
     oldPoints = profile->mUnk_08;
     profile->mUnk_08 += amount;
     if (profile->mUnk_08 > TRAINER_POINTS_MAX) {
@@ -339,7 +339,7 @@ void AddTrainerPoints(s32 amount) {
     } else if (profile->mUnk_08 < 0) {
         profile->mUnk_08 = 0;
     }
-    level = registry->mUnk_60.mUnk_16;
+    level = registry->mOwnerStatus.mPointsUnlockLevel;
     if (level < 0x14) {
         newLevel = 0;
         points = profile->mUnk_08;
@@ -357,13 +357,13 @@ void AddTrainerPoints(s32 amount) {
             index = level + 1;
             if (index <= newLevel) {
                 key = &data_02131554[index];
-                unlock = &registry->mUnk_568[index];
+                unlock = &registry->mUnlocks[index];
                 do {
-                    if (index < 0x14 && key->mUnk_00 != -1 && unlock->mUnk_0e == 0) {
+                    if (index < 0x14 && key->mKind != -1 && unlock->mUnk_0e == 0) {
                         sender = 0;
                         mac = NULL;
                         SetUnlock(unlock, (struct Unk020c8d14 *) sender, mac, 2, index);
-                        SetItemKey(&itemKey, key->mUnk_00, key->mUnk_02);
+                        SetItemKey(&itemKey, key->mKind, key->mItemId);
                         AddItem(&itemKey, 1);
                     }
                     index++;
@@ -371,7 +371,7 @@ void AddTrainerPoints(s32 amount) {
                     unlock++;
                 } while (index <= newLevel);
             }
-            registry->mUnk_60.mUnk_16 = newLevel;
+            registry->mOwnerStatus.mPointsUnlockLevel = newLevel;
             registry->mDirtyFlags |= 1;
         }
     }
@@ -381,7 +381,7 @@ void AddTrainerPoints(s32 amount) {
 }
 
 s32 GetTrainerPoints(void) {
-    return gSaveData->mMainData->mUnk_04.mUnk_08;
+    return gSaveData->mMainData->mOwnerID.mUnk_08;
 }
 
 s32 GetTrainerRank(s32 points) {
@@ -399,7 +399,7 @@ s32 GetTrainerRank(s32 points) {
 }
 
 void *GetOwnerName(void) {
-    return gSaveData->mMainData->mUnk_04.mNickName;
+    return gSaveData->mMainData->mOwnerID.mNickName;
 }
 
 void SetOwnerName(u16 *name) {
@@ -407,7 +407,7 @@ void SetOwnerName(u16 *name) {
     s16 i;
     s16 j;
 
-    profile = &gSaveData->mMainData->mUnk_04;
+    profile = &gSaveData->mMainData->mOwnerID;
     for (i = 0; i < 0xb; i++) {
         profile->mNickName[i] = 0;
     }
@@ -420,7 +420,7 @@ void SetOwnerName(u16 *name) {
 }
 
 u16 *GetOwnerComment(void) {
-    return gSaveData->mMainData->mUnk_04.mComment;
+    return gSaveData->mMainData->mOwnerID.mComment;
 }
 
 void SetOwnerComment(u16 *comment) {
@@ -428,7 +428,7 @@ void SetOwnerComment(u16 *comment) {
     s16 i;
     s16 j;
 
-    profile = &gSaveData->mMainData->mUnk_04;
+    profile = &gSaveData->mMainData->mOwnerID;
     for (i = 0; i < 0x1b; i++) {
         profile->mComment[i] = 0;
     }
@@ -441,22 +441,22 @@ void SetOwnerComment(u16 *comment) {
 }
 
 struct OwnerProfile *GetOwnerProfile(void) {
-    return &gSaveData->mMainData->mUnk_04;
+    return &gSaveData->mMainData->mOwnerID;
 }
 
 s32 GetTutorialStage(void) {
-    return gSaveData->mMainData->mUnk_60.mUnk_27;
+    return gSaveData->mMainData->mOwnerStatus.mTutorialStage;
 }
 
 void RaiseTutorialStage(s32 stage) {
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     struct OptionSettings *status;
 
     registry = gSaveData->mMainData;
-    status = &registry->mUnk_60;
-    if (stage <= status->mUnk_27) {
+    status = &registry->mOwnerStatus;
+    if (stage <= status->mTutorialStage) {
         return;
     }
-    status->mUnk_27 = stage;
+    status->mTutorialStage = stage;
     registry->mDirtyFlags |= 1;
 }

@@ -93,7 +93,7 @@ void InitDogHotelTopScene(void) {
                       "/ht_shopUp_bg_04.NSCR");
     SetConsoleMessageFile(2, 1, 8);
     ResetTextBoxes();
-    text = func_020cbbe8(data_02159e30->mUnk_04[8], 0x251d, 0);
+    text = GetMessageTextById(gMessageFiles->mUnk_04[8], 0x251d, 0);
     FindOrCreateObjTextBox(0, nceData, cellLayout, 8, 0);
     ClearTextBoxByKey(0, 8);
     PrintTextBox(0, labelLayout, 8, 0, text);
@@ -103,7 +103,7 @@ void InitDogHotelTopScene(void) {
     chars[1] = 0;
     chars[2] = 0;
     chars[3] = 0;
-    countText.mCount = func_020cdf80() + 0x30;
+    countText.mCount = CountHotelDogs() + 0x30;
     countText.mSlash = 0x2f;
     countText.mCapacity = 0x35;
     countText.mEnd = 0;
@@ -173,7 +173,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             if ((gTouchState.mFlags & 2) != 0) {
                 switch (rect) {
                     case 0:
-                        if (func_020cdf80() == 0) {
+                        if (CountHotelDogs() == 0) {
                             scene->mIsRefused = TRUE;
                             OpenMessageWindow(8, 0x2520, 0, 0, 0);
                         }
@@ -184,7 +184,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                         if (CountDogs() <= 1) {
                             scene->mIsRefused = TRUE;
                             OpenMessageWindow(8, 0x251e, 0, 0, 0);
-                        } else if (func_020cdf80() >= 5) {
+                        } else if (CountHotelDogs() >= 5) {
                             scene->mIsRefused = TRUE;
                             OpenMessageWindow(8, 0x251f, 0, 0, 0);
                         }
@@ -192,7 +192,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                         *choice = HOTEL_ACTION_BOARD;
                         break;
                     case 2:
-                        if (func_020cdf80() == 0) {
+                        if (CountHotelDogs() == 0) {
                             scene->mIsRefused = TRUE;
                             OpenMessageWindow(8, 0x2520, 0, 0, 0);
                         } else if (CountDogs() >= 3) {
@@ -203,7 +203,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                         *choice = HOTEL_ACTION_PICK_UP;
                         break;
                     case 3:
-                        if (CountDogs() <= 1 && func_020cdf80() == 0) {
+                        if (CountDogs() <= 1 && CountHotelDogs() == 0) {
                             scene->mIsRefused = TRUE;
                             OpenMessageWindow(8, 0x2522, 0, 0, 0);
                         }

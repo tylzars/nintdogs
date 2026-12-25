@@ -16,237 +16,241 @@
 #include "main/code_020cc580.h"
 #include "main/code_020cce14.h"
 
-const s16 data_02130da4[12] = {1, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 0};
+#define FLOW_NODE_MESSAGE 1
+#define FLOW_NODE_BRANCH 2
+#define FLOW_NODE_EVENT 3
+const s16 gCharFrameCounts[12] = {1, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 0};
 
-struct Unk020cc510 *func_020cc510(struct Unk020cbf5c *a0, struct Unk020cb9f8B *a1) {
-    struct Unk020cc510 *v5;
-    s32 v3;
-    struct Unk020cc510 *v2;
-    s32 v1;
-    struct Unk020cc510 *v4;
+// Which random branches this node has already taken.
+struct Unk020cc510 *FindOrAddNodePicks(struct Unk020cbf5c *window, struct FlowNode *node) {
+    struct Unk020cc510 *table;
+    s32 i;
+    struct Unk020cc510 *found;
+    s32 count;
+    struct Unk020cc510 *entry;
 
-    v1 = a0->mUnk_18;
-    v1 = (s16) v1;
-    v2 = 0;
-    v3 = 0;
-    if (v1 > 0) {
-        v4 = a0->mUnk_25c;
+    count = window->mUnk_18;
+    count = (s16) count;
+    found = NULL;
+    i = 0;
+    if (count > 0) {
+        entry = window->mUnk_25c;
         do {
-            if (v4->mUnk_00 == a1) {
-                v2 = v4;
+            if (entry->mUnk_00 == node) {
+                found = entry;
                 break;
             }
-            v3++;
-            v4++;
-        } while (v3 < v1);
+            i++;
+            entry++;
+        } while (i < count);
     }
-    if (!v2) {
-        v5 = a0->mUnk_25c;
-        v5[v1].mUnk_00 = a1;
-        v2 = &v5[v1];
-        v2->mUnk_04 = 0;
-        a0->mUnk_18++;
+    if (!found) {
+        table = window->mUnk_25c;
+        table[count].mUnk_00 = node;
+        found = &table[count];
+        found->mUnk_04 = 0;
+        window->mUnk_18++;
     }
-    return v2;
+    return found;
 }
 
-s32 func_020cc404(struct Unk020cbf5c *a0, u16 a1) {
-    struct Unk020cc510 *v2;
-    s32 v1;
+s32 PickRandomBranch(struct Unk020cbf5c *window, u16 branchCount) {
+    struct Unk020cc510 *picks;
+    s32 branch;
     u16 i;
-    u16 v3;
-    u16 v4;
-    s32 v5;
+    u16 unusedCount;
+    u16 target;
+    s32 seed;
 
-    v1 = 0xffff;
-    v2 = func_020cc510(a0, a0->mUnk_30);
-    v3 = 0;
-    for (i = 0; i < a1; i++) {
-        if ((v2->mUnk_04 & (1 << i)) == 0) {
-            v3++;
+    branch = 0xffff;
+    picks = FindOrAddNodePicks(window, window->mUnk_30);
+    unusedCount = 0;
+    for (i = 0; i < branchCount; i++) {
+        if ((picks->mUnk_04 & (1 << i)) == 0) {
+            unusedCount++;
         }
     }
-    if (v3 == 0) {
-        v2->mUnk_04 = 0;
-        v3 = a1;
+    if (unusedCount == 0) {
+        picks->mUnk_04 = 0;
+        unusedCount = branchCount;
     }
-    v5 = a0->mUnk_40 * 0x10dcd + 1;
-    a0->mUnk_40 = v5;
-    v4 = (u32) (v3 * (u16) v5) >> 0x10;
-    v3 = 0;
-    for (i = 0; i < a1; i++) {
-        if ((v2->mUnk_04 & (1 << i)) == 0) {
-            if (v3 == v4) {
-                v1 = i;
-                v2->mUnk_04 |= 1 << i;
+    seed = window->mUnk_40 * 0x10dcd + 1;
+    window->mUnk_40 = seed;
+    target = (u32) (unusedCount * (u16) seed) >> 0x10;
+    unusedCount = 0;
+    for (i = 0; i < branchCount; i++) {
+        if ((picks->mUnk_04 & (1 << i)) == 0) {
+            if (unusedCount == target) {
+                branch = i;
+                picks->mUnk_04 |= 1 << i;
                 break;
             }
-            v3++;
+            unusedCount++;
         }
     }
-    return v1;
+    return branch;
 }
 
-void func_020cc288(struct Unk020cbf5c *a0) {
-    struct Unk020cb9f8B *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u16 v6;
-    u16 v7;
-    struct Unk020cb9f8 *v8;
-    s32 v12;
+void ProcessScriptWindowBranch(struct Unk020cbf5c *window) {
+    struct FlowNode *node;
+    s32 branch;
+    s32 condition;
+    s32 branchCount;
+    u16 linkCount;
+    u16 i;
+    struct Unk020cb9f8 *file;
+    s32 nextNode;
 
-    v1 = a0->mUnk_30;
-    v2 = 0xffff;
-    v3 = v1->mUnk_04;
-    v4 = v1->mUnk_01;
-    switch (v3) {
+    node = window->mUnk_30;
+    branch = 0xffff;
+    condition = node->mParam;
+    branchCount = node->mVariant;
+    switch (condition) {
         case 2:
         case 3:
-            v2 = (u16) a0->mUnk_48;
+            branch = (u16) window->mUnk_48;
             break;
         case 1:
-            v6 = 0;
-            v8 = a0->mUnk_2c;
-            for (v7 = 0; v7 < v4; v7++) {
-                if (v8->mUnk_1c[v1->mUnk_06 + v7] == v2) {
+            linkCount = 0;
+            file = window->mUnk_2c;
+            for (i = 0; i < branchCount; i++) {
+                if (file->mUnk_1c[node->mFirstLinkIndex + i] == branch) {
                     break;
                 }
-                v6++;
+                linkCount++;
             }
-            v2 = func_020cc404(a0, v6);
+            branch = PickRandomBranch(window, linkCount);
             break;
         default:
-            if (a0->mUnk_24 != 0) {
-                v2 = a0->mUnk_24(a0, v3, v4);
+            if (window->mUnk_24 != NULL) {
+                branch = window->mUnk_24(window, condition, branchCount);
             }
             break;
     }
-    if (v2 == 0xffff) {
+    if (branch == 0xffff) {
         return;
     }
-    v8 = a0->mUnk_2c;
-    v12 = v8->mUnk_1c[v1->mUnk_06 + v2];
-    if (v12 != 0xffff) {
-        a0->mUnk_30 = func_020cb9f8(v8, v12);
-        ResetScriptWindowText_inline(a0);
+    file = window->mUnk_2c;
+    nextNode = file->mUnk_1c[node->mFirstLinkIndex + branch];
+    if (nextNode != 0xffff) {
+        window->mUnk_30 = GetFlowNode(file, nextNode);
+        ResetScriptWindowText_inline(window);
     } else {
-        a0->mUnk_00 = 2;
+        window->mUnk_00 = 2;
     }
 }
 
-void func_020cc168(struct Unk020cbf5c *a0) {
-    struct Unk020cb9f8B *v1;
-    s32 v2;
-    struct Unk020cb9f8 *v3;
-    s32 v4;
+void ProcessScriptWindowEvent(struct Unk020cbf5c *window) {
+    struct FlowNode *node;
+    s32 eventKind;
+    struct Unk020cb9f8 *file;
+    s32 nextNode;
 
-    v1 = a0->mUnk_30;
-    v2 = v1->mUnk_01;
-    switch (v2) {
+    node = window->mUnk_30;
+    eventKind = node->mVariant;
+    switch (eventKind) {
         case 0:
-            a0->mUnk_02 = 6;
+            window->mUnk_02 = 6;
             break;
         case 1:
-            a0->mUnk_02 = 0xb;
+            window->mUnk_02 = 0xb;
             break;
         case 2:
-            a0->mUnk_02 = 8;
+            window->mUnk_02 = 8;
             break;
         case 3:
-            a0->mUnk_02 = 0xc;
-            a0->mUnk_16 = v1->mUnk_04;
+            window->mUnk_02 = 0xc;
+            window->mUnk_16 = node->mParam;
             break;
     }
-    v3 = a0->mUnk_2c;
-    v4 = v3->mUnk_1c[v1->mUnk_02];
-    if (v4 != 0xffff) {
-        a0->mUnk_30 = func_020cb9f8(v3, v4);
-        ResetScriptWindowText_inline(a0);
+    file = window->mUnk_2c;
+    nextNode = file->mUnk_1c[node->mMessageIndex];
+    if (nextNode != 0xffff) {
+        window->mUnk_30 = GetFlowNode(file, nextNode);
+        ResetScriptWindowText_inline(window);
     } else {
-        a0->mUnk_00 = 2;
+        window->mUnk_00 = 2;
     }
 }
 
-s32 func_020cbf5c(struct Unk020cbf5c *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v7;
+s32 UpdateScriptWindow(struct Unk020cbf5c *window) {
+    BOOL typed;
+    s32 hurryTimer;
+    s32 state;
+    s32 nodeKind;
+    s32 i;
+    s32 clearIndex;
 
-    v1 = 0;
-    a0->mUnk_02 = v1;
-    v2 = a0->mUnk_0e;
-    if (v2 > 0) {
-        a0->mUnk_0e = v2 - 1;
+    typed = FALSE;
+    window->mUnk_02 = typed;
+    hurryTimer = window->mUnk_0e;
+    if (hurryTimer > 0) {
+        window->mUnk_0e = hurryTimer - 1;
     }
-    v3 = a0->mUnk_00;
-    switch (v3) {
+    state = window->mUnk_00;
+    switch (state) {
         case 1:
-            v1 = 0;
-            v4 = a0->mUnk_30->mUnk_00;
-            switch (v4) {
-                case 1:
-                    v1 = func_020cc580(a0);
+            typed = FALSE;
+            nodeKind = window->mUnk_30->mKind;
+            switch (nodeKind) {
+                case FLOW_NODE_MESSAGE:
+                    typed = UpdateScriptWindowText(window);
                     break;
-                case 2:
-                    func_020cc288(a0);
+                case FLOW_NODE_BRANCH:
+                    ProcessScriptWindowBranch(window);
                     break;
-                case 3:
-                    func_020cc168(a0);
+                case FLOW_NODE_EVENT:
+                    ProcessScriptWindowEvent(window);
                     break;
             }
             break;
         case 3:
-            if (a0->mUnk_44 != 0) {
-                a0->mUnk_00 = 1;
-                a0->mUnk_08 &= ~1;
-                a0->mUnk_08 &= ~2;
-                a0->mUnk_02 = 2;
-                for (v5 = 0; v5 < a0->mUnk_58; v5++) {
-                    a0->mUnk_5a[v5] = 0;
+            if (window->mUnk_44 != 0) {
+                window->mUnk_00 = 1;
+                window->mUnk_08 &= ~1;
+                window->mUnk_08 &= ~2;
+                window->mUnk_02 = 2;
+                for (i = 0; i < window->mUnk_58; i++) {
+                    window->mUnk_5a[i] = 0;
                 }
-                a0->mUnk_58 = 0;
-                a0->mUnk_04 = data_02130da4[5];
+                window->mUnk_58 = 0;
+                window->mUnk_04 = gCharFrameCounts[5];
             }
             break;
         case 4:
-            a0->mUnk_0a--;
-            if (a0->mUnk_0a <= 0) {
-                a0->mUnk_00 = 1;
+            window->mUnk_0a--;
+            if (window->mUnk_0a <= 0) {
+                window->mUnk_00 = 1;
             }
             break;
         case 5:
-            if (a0->mUnk_48 >= 0) {
-                a0->mUnk_00 = 1;
+            if (window->mUnk_48 >= 0) {
+                window->mUnk_00 = 1;
             }
             break;
         case 6:
-            a0->mUnk_0a--;
-            if (a0->mUnk_0a <= 0) {
-                a0->mUnk_00 = 1;
-                a0->mUnk_1a = 0;
+            window->mUnk_0a--;
+            if (window->mUnk_0a <= 0) {
+                window->mUnk_00 = 1;
+                window->mUnk_1a = 0;
             }
             break;
         case 7:
-            a0->mUnk_0a--;
-            if (a0->mUnk_0a <= 0) {
-                a0->mUnk_00 = 1;
-                a0->mUnk_08 = 0;
-                a0->mUnk_1a = 1;
-                a0->mUnk_0c = 0x1e;
-                a0->mUnk_04 = data_02130da4[5];
-                a0->mUnk_02 = 2;
-                for (v7 = 0; v7 < a0->mUnk_58; v7++) {
-                    a0->mUnk_5a[v7] = 0;
+            window->mUnk_0a--;
+            if (window->mUnk_0a <= 0) {
+                window->mUnk_00 = 1;
+                window->mUnk_08 = 0;
+                window->mUnk_1a = 1;
+                window->mUnk_0c = 0x1e;
+                window->mUnk_04 = gCharFrameCounts[5];
+                window->mUnk_02 = 2;
+                for (clearIndex = 0; clearIndex < window->mUnk_58; clearIndex++) {
+                    window->mUnk_5a[clearIndex] = 0;
                 }
-                a0->mUnk_58 = 0;
+                window->mUnk_58 = 0;
             }
             break;
     }
-    a0->mUnk_44 = 0;
-    return v1;
+    window->mUnk_44 = 0;
+    return typed;
 }

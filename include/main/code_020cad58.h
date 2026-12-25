@@ -9,8 +9,11 @@ struct TextStack;
 struct MessageTag;
 struct TagResult;
 struct Unk020cb9f8;
-struct Unk020cb9f8B;
+struct FlowNode;
 
+// starts a tag inside a message
+#define MESSAGE_CHAR_TAG 0x1a
+#define MESSAGE_CHAR_NEWLINE 0xa
 struct TextStack {
     /* 0 */ u16 mDepth;
     /* 2 */ u8 pad_02[0x2];
@@ -19,29 +22,33 @@ struct TextStack {
 
 struct MessageTag {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-    /* c */ u16 mUnk_0c;
+    /* 2 */ u16 mGroupAndLength;
+    /* 4 */ u16 mType;
+    /* 6 */ u16 mFirstArg;
+    /* 8 */ u16 mFirstArgLow;
+    /* a */ u16 mSecondArgHigh;
+    /* c */ u16 mSecondArgLow;
 };
 
 struct TagResult {
     /* 00 */ s16 mKind;
-    /* 02 */ s16 mUnk_02;
+    /* 02 */ s16 mEndWaitFrameCount;
     /* 04 */ s16 mArgCount;
-    /* 06 */ s16 mUnk_06;
+    /* 06 */ s16 mSoundIndex;
     /* 08 */ s32 mArgs[3];
 };
 
-u16 *func_020cad58(struct TagResult *a0, struct Font *a1, struct TextCanvas *a2, struct TextAnchor a3,
-                   struct TextAnchor a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10);
-s32 func_020cb204(u32 a0);
-s32 func_020cb244(struct Font *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32));
-u16 *func_020cb2b0(struct Font *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(s32, s32), s32 a5);
-s32 func_020cb514(struct Font *a0, u16 *a1, s32 a2);
-s32 func_020cb534(struct Font *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32));
-s32 func_020cb554(struct Font *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32), s32 a4);
-u16 *func_020cb784(struct TagResult *a0, struct MessageTag *a1, s32 a2, s32 *a3, s32 *a4, u16 *(*a5)(s32, s32));
-struct Unk020cb9f8B *func_020cb9f8(struct Unk020cb9f8 *a0, s32 a1);
+u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanvas *canvas, struct TextAnchor alignX,
+                    struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing, u16 *text, s32 baseColor,
+                    u16 *(*getTagText)(s32, s32), s32 fixedWidth);
+s32 GetUpperCaseChar(u32 code);
+s32 GetTaggedTextWidth(struct Font *font, u16 *text, s32 charSpacing, u16 *(*getTagText)(s32, s32));
+u16 *FindNextLineAndWidth(struct Font *font, u16 *text, s32 *outWidth, s32 charSpacing, u16 *(*getTagText)(s32, s32),
+                          s32 fixedWidth);
+s32 GetTextHeight(struct Font *font, u16 *text, s32 lineSpacing);
+s32 GetTaggedTextHeight(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*getTagText)(s32, s32));
+s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*getTagText)(s32, s32),
+                          s32 skipBlankLines);
+u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 baseColor, s32 *color, s32 *capitalize,
+                       u16 *(*getTagText)(s32, s32));
+struct FlowNode *GetFlowNode(struct Unk020cb9f8 *file, s32 index);

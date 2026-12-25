@@ -63,7 +63,7 @@ void UpdateSaveScreen(void) {
             screen->mState = SAVE_SCREEN_SAVING;
             screen->mStateFrames = 0;
             if (voice != NULL) {
-                func_020ce0a8(voice);
+                SetStoredVoice(voice);
             }
             WriteAllSaveFooters(FALSE);
             QueueAllSaveData(1);
@@ -130,7 +130,7 @@ s32 RunSaveScreen(void) {
                     screen->mState = SAVE_SCREEN_SAVING;
                     screen->mStateFrames = 0;
                     if (voice != NULL) {
-                        func_020ce0a8(voice);
+                        SetStoredVoice(voice);
                     }
                     WriteAllSaveFooters(FALSE);
                     QueueAllSaveData(1);
@@ -181,7 +181,7 @@ s32 RunSaveScreen(void) {
     ResetTempSaveBlocksWrapper();
     ResetMessageWindow();
     ReleaseSceneDirArchive();
-    func_020cbd60();
+    ClearMessageFiles();
     ClearVramTransferQueuePointer();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();

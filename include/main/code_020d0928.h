@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_02071e20.h"
-struct Unk02159e38B;
+struct SaveData;
 struct SaveArea;
 
 s32 OS_GetLockID(void);
@@ -23,4 +23,4 @@ BOOL IsSaveCardOk(void);
 BOOL IsSaveQueueBusy(void);
 void InitSaveSystem(NNSFndHeapHandle heap);
 void InitSaveData(NNSFndHeapHandle heap);
-void ResetSaveBlocks(struct Unk02159e38B *save);
+void ResetSaveBlocks(struct SaveData *save);

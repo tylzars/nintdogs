@@ -100,7 +100,7 @@ void DrawTextFixedPitch(struct Font *font, struct TextCanvas *canvas, struct Tex
         length = wcslen(text);
         textWidth = length * charWidth + (length - 1) * spaceY;
     } else {
-        textWidth = func_020cb244(font, text, spaceY, GetScriptTagTextWrapper);
+        textWidth = GetTaggedTextWidth(font, text, spaceY, GetScriptTagTextWrapper);
     }
     textHeight = ComputeTextBlockHeight(font, text, spaceY);
     penX = GetTextStartX(alignX, textWidth);
@@ -176,7 +176,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAncho
                 centerLength = wcslen(text);
                 centerWidth = pitch * centerLength + (centerLength - 1) * spaceX;
             } else {
-                centerWidth = func_020cb244(font, text, spaceX, insertFunc);
+                centerWidth = GetTaggedTextWidth(font, text, spaceX, insertFunc);
             }
             alignX.mPosition += box->mWidth - centerWidth + 1 >> 1;
             break;
@@ -185,7 +185,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAncho
                 rightLength = wcslen(text);
                 rightWidth = pitch * rightLength + (rightLength - 1) * spaceX;
             } else {
-                rightWidth = func_020cb244(font, text, spaceX, insertFunc);
+                rightWidth = GetTaggedTextWidth(font, text, spaceX, insertFunc);
             }
             alignX.mPosition += box->mWidth - rightWidth;
             break;

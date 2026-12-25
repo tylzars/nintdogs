@@ -154,7 +154,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
                 break;
         }
         PrintTextBox(0, labelLayout, *entryBox, *entryLabel,
-                     func_020cbbe8(data_02159e30->mUnk_04[0], messageId, noInsert));
+                     GetMessageTextById(gMessageFiles->mUnk_04[0], messageId, noInsert));
         if (entry->mUnk_00 == 5 && (count = entry->mUnk_04) > 1) {
             FormatDecimal(count, digits);
             PrintTextBox(0, labelLayout, *countBox, *countLabel, digits);

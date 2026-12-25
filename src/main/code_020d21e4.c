@@ -257,25 +257,25 @@ struct SaveArea *GetSaveBlock(s32 kind, s32 index) {
     block = NULL;
     switch (kind) {
         case 1:
-            block = &gSaveData->mUnk_143c[index];
+            block = &gSaveData->mDogAndSoundColBlocks[index];
             break;
         case 2:
-            block = &(&gSaveData->mUnk_143c[3])[index];
+            block = &(&gSaveData->mDogAndSoundColBlocks[3])[index];
             break;
         case 0:
-            block = &gSaveData->mUnk_140c;
+            block = &gSaveData->mRegistryBlock;
             break;
         case 6:
-            block = &gSaveData->mUnk_1424;
+            block = &gSaveData->mFriendBlock;
             break;
         case 3:
-            block = &gSaveData->mUnk_14cc;
+            block = &gSaveData->mVoiceBlock;
             break;
         case 4:
-            block = &gSaveData->mUnk_14e4[index];
+            block = &gSaveData->mHotelDogBlocks[index];
             break;
         case 5:
-            block = &gSaveData->mUnk_155c[index];
+            block = &gSaveData->mHotelSoundColBlocks[index];
             break;
     }
     return block;
@@ -286,26 +286,26 @@ void WriteSaveDataAsync(s32 cardOffset, void *data, s32 size, void (*callback)(v
 }
 
 s32 UpdateSaveQueue(s32 noWait) {
-    struct Unk02159e38B *saveData;
+    struct SaveData *saveData;
     s32 writeState;
     struct SaveEntry *entry;
     struct SaveArea *block;
     s32 isWritten;
-    struct Unk02159e38B *advanceData;
-    struct Unk02159e38B *indexData;
+    struct SaveData *advanceData;
+    struct SaveData *indexData;
     s32 nextIndex;
-    struct Unk02159e38B *restartData;
+    struct SaveData *restartData;
     struct SaveEntry *firstEntry;
     struct SaveArea *firstBlock;
     struct SaveEntry *nextEntry;
     struct SaveArea *nextBlock;
     s32 isMirrorWritten;
-    struct Unk02159e38B *mirrorAdvanceData;
-    struct Unk02159e38B *mirrorIndexData;
+    struct SaveData *mirrorAdvanceData;
+    struct SaveData *mirrorIndexData;
     s32 mirrorIndex;
     struct SaveEntry *mirrorEntry;
     struct SaveArea *mirrorBlock;
-    struct Unk02159e38B *endData;
+    struct SaveData *endData;
 
     saveData = gSaveData;
     if (saveData->mUnk_00 == 0) {

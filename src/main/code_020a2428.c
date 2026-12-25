@@ -109,7 +109,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     scene->mHomeDogCount = CountDogs();
-    scene->mHotelDogCount = func_020cdf80();
+    scene->mHotelDogCount = CountHotelDogs();
     scene->mHotelDogIndex = -1;
     scene->mHomeDogIndex = scene->mHotelDogIndex;
     row = 0;
@@ -194,11 +194,11 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     }
     SetConsoleMessageFile(2, 1, 8);
     ResetTextBoxes();
-    firstHeading = func_020cbbe8(data_02159e30->mUnk_04[8], 0x251d, 1);
+    firstHeading = GetMessageTextById(gMessageFiles->mUnk_04[8], 0x251d, 1);
     FindOrCreateObjTextBox(0, nceData, cellLayout, 0x18, 0);
     ClearTextBoxByKey(0, 0x18);
     PrintTextBox(0, labelLayout, 0x18, 8, firstHeading);
-    secondHeading = func_020cbbe8(data_02159e30->mUnk_04[8], 0x251d, NULL);
+    secondHeading = GetMessageTextById(gMessageFiles->mUnk_04[8], 0x251d, NULL);
     FindOrCreateObjTextBox(0, nceData, cellLayout, 0x19, 0);
     ClearTextBoxByKey(0, 0x19);
     PrintTextBox(0, labelLayout, 0x19, 9, secondHeading);

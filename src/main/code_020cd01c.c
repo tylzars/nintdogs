@@ -14,300 +14,301 @@
 
 const s32 gDaysInMonth[13] = {0, 0x1f, 0x1c, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f};
 
-struct FriendProfile *func_020cd9cc(s32 a0) {
-    return &gSaveData->mRecordData->mRecords[(s16) a0];
+struct FriendProfile *GetFriendRecord(s32 index) {
+    return &gSaveData->mRecordData->mRecords[(s16) index];
 }
 
-void func_020cd974(s32 a0) {
-    struct Unk020cd974 *v1;
-    volatile u16 v2;
+void ClearFriendRecord(s32 index) {
+    struct FriendSaveData *data;
+    volatile u16 zero;
 
-    v1 = gSaveData->mRecordData;
-    v2 = 0;
-    MIi_CpuClear16(v2, &v1->mRecords[(s16) a0], sizeof(struct FriendProfile));
-    v1->mDirtyFlags |= 1;
+    data = gSaveData->mRecordData;
+    zero = 0;
+    MIi_CpuClear16(zero, &data->mRecords[(s16) index], sizeof(struct FriendProfile));
+    data->mDirtyFlags |= 1;
 }
 
-struct ContestRecord *func_020cd92c(s32 a0, s32 a1) {
-    struct ContestRecord *v1;
+struct ContestRecord *GetContestRecord(s32 contest, s32 contestClass) {
+    struct ContestRecord *record;
 
-    v1 = 0;
-    if (a1 >= 2 && a1 <= 5) {
-        v1 = &gSaveData->mMainData->mContestRecords[(s16) a0][(s16) (a1 - 2)];
+    record = NULL;
+    if (contestClass >= 2 && contestClass <= 5) {
+        record = &gSaveData->mMainData->mContestRecords[(s16) contest][(s16) (contestClass - 2)];
     }
-    return v1;
+    return record;
 }
 
-s32 func_020cd884(struct ContestRecord *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
-    s32 v1;
+s32 IsBetterContestResult(struct ContestRecord *record, s32 contest, s32 place, s32 score, s16 time) {
+    BOOL better;
 
-    v1 = 0;
-    if (a0->mDogBreed == 0xffff || a2 < a0->mPlace) {
-        v1 = 1;
-    } else if (a2 == a0->mPlace) {
-        switch (a1) {
+    better = FALSE;
+    if (record->mDogBreed == EMPTY_DOG_BREED || place < record->mPlace) {
+        better = TRUE;
+    } else if (place == record->mPlace) {
+        switch (contest) {
             case 0:
-                if (a3 > a0->mScore) {
-                    v1 = 1;
+                if (score > record->mScore) {
+                    better = TRUE;
                 }
                 break;
             case 1:
-                if (a3 > a0->mScore) {
-                    v1 = 1;
-                } else if (a3 == a0->mScore && a4 < a0->mTime) {
-                    v1 = 1;
+                if (score > record->mScore) {
+                    better = TRUE;
+                } else if (score == record->mScore && time < record->mTime) {
+                    better = TRUE;
                 }
                 break;
             case 2:
-                if (a3 > a0->mScore) {
-                    v1 = 1;
+                if (score > record->mScore) {
+                    better = TRUE;
                 }
                 break;
         }
     }
-    return v1;
+    return better;
 }
 
-void func_020cd76c(struct DogSaveData *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a5) {
-    struct ContestRecord *v1;
+void SetBestContestRecord(struct DogSaveData *dog, s32 contest, s32 contestClass, s32 place, s16 score, s16 time) {
+    struct ContestRecord *record;
     s16 i;
-    u16 v2;
+    u16 letter;
 
-    if (a2 < 2) {
+    if (contestClass < 2) {
         return;
     }
-    if (a2 > 5) {
+    if (contestClass > 5) {
         return;
     }
-    v1 = &gSaveData->mMainData->mContestRecords[(s16) a1][(s16) (a2 - 2)];
-    if (func_020cd884(v1, a1, a3, a4, a5) == 0) {
+    record = &gSaveData->mMainData->mContestRecords[(s16) contest][(s16) (contestClass - 2)];
+    if (IsBetterContestResult(record, contest, place, score, time) == 0) {
         return;
     }
-    v1->mDogBreed = a0->mBreed;
-    v1->mUnk_02 = a0->mVariant;
-    v1->mUnk_03 = a0->mSex;
+    record->mDogBreed = dog->mBreed;
+    record->mUnk_02 = dog->mVariant;
+    record->mUnk_03 = dog->mSex;
     for (i = 0; i < 8; i++) {
-        v1->mDogName[i] = 0;
+        record->mDogName[i] = 0;
     }
     for (i = 0; i < 7; i++) {
-        v2 = a0->mName[i];
-        if (v2 == 0) {
+        letter = dog->mName[i];
+        if (letter == 0) {
             break;
         }
-        v1->mDogName[i] = v2;
+        record->mDogName[i] = letter;
     }
-    v1->mPlace = a3;
-    v1->mScore = a4;
-    v1->mTime = a5;
+    record->mPlace = place;
+    record->mScore = score;
+    record->mTime = time;
 }
 
-s32 func_020cd6bc(struct Unk020cd6bc *a0) {
-    s32 v1;
-    s16 v2;
-    struct RTCDate b0;
-    struct RTCTime b16;
-
-    v1 = 0;
-    for (v2 = 0; v2 < 6; v2++) {
-        if (a0->mUnk_08[v2] != 0) {
-            v1 = 1;
-            break;
-        }
-    }
-    if (v1 != 0) {
-        b0.mYear = a0->mUnk_13;
-        b0.mMonth = a0->mUnk_12;
-        b0.mDay = a0->mUnk_11;
-        b0.mWeek = 0;
-        b16.mHour = a0->mUnk_10;
-        b16.mMinute = a0->mUnk_0f;
-        b16.mSecond = a0->mUnk_0e;
-        v1 = IsRtcDateValid(&b0) != 0 && IsRtcTimeValid(&b16) != 0;
-    }
-    return v1;
-}
-
-static inline void func_020cd624_inline(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    s64 v1;
-    OwnerInfo b0;
-
-    v1 = GetClockOffset();
-    OS_GetOwnerInfo(&b0);
-    a0->mUnk_00 = v1 & 0xffffffff;
-    a0->mUnk_04 = (v1 >> 32) & 0xffffffff;
-    OS_GetMacAddress(a0->mUnk_08);
-    a0->mUnk_0e = a2->mSecond;
-    a0->mUnk_0f = a2->mMinute;
-    a0->mUnk_10 = a2->mHour;
-    a0->mUnk_11 = a1->mDay;
-    a0->mUnk_12 = a1->mMonth;
-    a0->mUnk_13 = a1->mYear;
-}
-
-void func_020cd624(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    func_020cd624_inline(a0, a1, a2);
-}
-
-static inline s32 func_020cd418_inline(s32 a0) {
-    s32 v1;
-    u32 v2;
-
-    v1 = 0;
-    v2 = a0 + 0x7d0;
-    if ((v2 & 3) == 0 && v2 % 0x64 != 0 || v2 % 0x190 == 0) {
-        v1 = 1;
-    }
-    return v1;
-}
-
-static inline s32 func_020cd418_inline2(struct RTCDate *a0) {
-    s32 v1;
-    s32 v2;
-    u32 i;
-
-    v1 = func_020cd418_inline(a0->mYear) != 0 ? 1 : 0;
-    v2 = 0;
-    for (i = 1; i <= a0->mMonth - 1; i++) {
-        v2 += gDaysInMonth[i];
-        if (i == 2) {
-            v2 += v1;
-        }
-    }
-    return v2;
-}
-
-static inline s32 func_020cd418_inline4(struct RTCDate *a0) {
-    s32 v2;
-    u32 i;
-    s32 v1;
-
-    if (func_020cd418_inline(a0->mYear)) {
-        v1 = 1;
-    } else {
-        v1 = 0;
-    }
-    v2 = 0;
-    for (i = 1; i <= a0->mMonth - 1; i++) {
-        v2 += gDaysInMonth[i];
-        if (i == 2) {
-            v2 += v1;
-        }
-    }
-    return v2;
-}
-
-static inline s32 func_020cd418_inline3(u32 a0, u32 a1) {
-    u32 i;
-    s32 v1;
-    s32 v2;
-
-    i = a0 + 0x7d0;
-    v1 = 0;
-    v2 = a1 + 0x7d0;
-    if (a0 < a1) {
-        for (; i <= v2 - 1; i++) {
-            v1 += 0x16d;
-            if (func_020cd418_inline(i)) {
-                v1++;
-            }
-        }
-    }
-    return v1;
-}
-
-s32 func_020cd418(struct RTCDate *a0, struct RTCDate *a1) {
-    u32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-
-    v3 = a0->mDay + func_020cd418_inline2(a0);
-    v1 = a0->mYear;
-    v2 = a1->mYear;
-    v4 = func_020cd418_inline3(v1, v2);
-    v5 = a1->mDay + func_020cd418_inline4(a1);
-    return v4 + v5 - v3;
-}
-
-static inline s32 func_020cd01c_inline(struct RTCDate *a0) {
-    return a0->mDay - 1 + (a0->mYear * 0x180 + (a0->mMonth - 1) * 0x20);
-}
-
-static inline s32 func_020cd01c_inline2(struct RTCTime *a0) {
-    s32 v1;
-
-    v1 = a0->mSecond;
-    v1 += a0->mMinute * 0x3c + a0->mHour * 0xe10;
-    return v1;
-}
-
-static inline s64 func_020cd01c_inline3(struct RTCDate *a0, struct RTCTime *a1, struct RTCDate *a2,
-                                        struct RTCTime *a3) {
-    s64 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    if (func_020cd01c_inline(a2) >= func_020cd01c_inline(a0)) {
-        v2 = func_020cd418(a0, a2);
-        v3 = func_020cd01c_inline2(a3);
-        v4 = func_020cd01c_inline2(a1);
-        v1 = v2 * 0x15180 + (v3 - v4);
-    } else {
-        v1 = 0;
-    }
-    return v1;
-}
-
-s64 func_020cd01c(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    s32 v1;
+s32 IsTimeStampValid(struct Unk020cd6bc *stamp) {
+    BOOL valid;
     s16 i;
-    s64 v2;
-    s64 v3;
-    s64 v4;
-    s64 v5;
-    u8 b0[6];
-    struct RTCDate b1;
-    struct RTCTime b2;
+    struct RTCDate date;
+    struct RTCTime time;
 
-    OS_GetMacAddress(b0);
-    v1 = 1;
+    valid = FALSE;
     for (i = 0; i < 6; i++) {
-        if (b0[i] != a0->mUnk_08[i]) {
-            v1 = 0;
+        if (stamp->mUnk_08[i] != 0) {
+            valid = TRUE;
             break;
         }
     }
-    if (v1 != 0) {
-        v2 = GetClockOffset();
-        v3 = (s64) a0->mUnk_04 << 32 | (u32) a0->mUnk_00;
-        b1.mYear = a0->mUnk_13;
-        b1.mMonth = a0->mUnk_12;
-        b1.mDay = a0->mUnk_11;
-        b2.mHour = a0->mUnk_10;
-        b2.mMinute = a0->mUnk_0f;
-        b2.mSecond = a0->mUnk_0e;
-        if (v2 == v3) {
-            v4 = func_020cd01c_inline3(&b1, &b2, a1, a2);
-        } else {
-            v5 = v2 - v3;
-            if (v5 < 0) {
-                v5 = 0;
+    if (valid != 0) {
+        date.mYear = stamp->mUnk_13;
+        date.mMonth = stamp->mUnk_12;
+        date.mDay = stamp->mUnk_11;
+        date.mWeek = 0;
+        time.mHour = stamp->mUnk_10;
+        time.mMinute = stamp->mUnk_0f;
+        time.mSecond = stamp->mUnk_0e;
+        valid = IsRtcDateValid(&date) != 0 && IsRtcTimeValid(&time) != 0;
+    }
+    return valid;
+}
+
+static inline void FillTimeStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time) {
+    s64 clockOffset;
+    OwnerInfo owner;
+
+    clockOffset = GetClockOffset();
+    OS_GetOwnerInfo(&owner);
+    stamp->mUnk_00 = clockOffset & 0xffffffff;
+    stamp->mUnk_04 = (clockOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(stamp->mUnk_08);
+    stamp->mUnk_0e = time->mSecond;
+    stamp->mUnk_0f = time->mMinute;
+    stamp->mUnk_10 = time->mHour;
+    stamp->mUnk_11 = date->mDay;
+    stamp->mUnk_12 = date->mMonth;
+    stamp->mUnk_13 = date->mYear;
+}
+
+void WriteTimeStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time) {
+    FillTimeStamp(stamp, date, time);
+}
+
+static inline s32 IsLeapYear(s32 year) {
+    BOOL leap;
+    u32 fullYear;
+
+    leap = FALSE;
+    fullYear = year + CLOCK_BASE_YEAR;
+    if ((fullYear & 3) == 0 && fullYear % 0x64 != 0 || fullYear % 0x190 == 0) {
+        leap = TRUE;
+    }
+    return leap;
+}
+
+static inline s32 SumStartMonthDays(struct RTCDate *date) {
+    s32 leapDay;
+    s32 days;
+    u32 i;
+
+    leapDay = IsLeapYear(date->mYear) != 0 ? 1 : 0;
+    days = 0;
+    for (i = 1; i <= date->mMonth - 1; i++) {
+        days += gDaysInMonth[i];
+        if (i == 2) {
+            days += leapDay;
+        }
+    }
+    return days;
+}
+
+static inline s32 SumEndMonthDays(struct RTCDate *date) {
+    s32 days;
+    u32 i;
+    s32 leapDay;
+
+    if (IsLeapYear(date->mYear)) {
+        leapDay = 1;
+    } else {
+        leapDay = 0;
+    }
+    days = 0;
+    for (i = 1; i <= date->mMonth - 1; i++) {
+        days += gDaysInMonth[i];
+        if (i == 2) {
+            days += leapDay;
+        }
+    }
+    return days;
+}
+
+static inline s32 SumYearDays(u32 fromYear, u32 toYear) {
+    u32 i;
+    s32 days;
+    s32 endYear;
+
+    i = fromYear + CLOCK_BASE_YEAR;
+    days = 0;
+    endYear = toYear + CLOCK_BASE_YEAR;
+    if (fromYear < toYear) {
+        for (; i <= endYear - 1; i++) {
+            days += 0x16d;
+            if (IsLeapYear(i)) {
+                days++;
             }
-            v4 = func_020cd01c_inline3(&b1, &b2, a1, a2);
-            v4 -= v5;
-            if (v4 < 0) {
-                v4 = 0;
+        }
+    }
+    return days;
+}
+
+s32 ComputeDaysBetween(struct RTCDate *fromDate, struct RTCDate *toDate) {
+    u32 fromYear;
+    u32 toYear;
+    s32 fromDay;
+    s32 yearDays;
+    s32 endDay;
+
+    fromDay = fromDate->mDay + SumStartMonthDays(fromDate);
+    fromYear = fromDate->mYear;
+    toYear = toDate->mYear;
+    yearDays = SumYearDays(fromYear, toYear);
+    endDay = toDate->mDay + SumEndMonthDays(toDate);
+    return yearDays + endDay - fromDay;
+}
+
+static inline s32 ComputeDateKey(struct RTCDate *date) {
+    return date->mDay - 1 + (date->mYear * 0x180 + (date->mMonth - 1) * 0x20);
+}
+
+static inline s32 ComputeDaySeconds(struct RTCTime *time) {
+    s32 seconds;
+
+    seconds = time->mSecond;
+    seconds += time->mMinute * SECONDS_PER_MINUTE + time->mHour * SECONDS_PER_HOUR;
+    return seconds;
+}
+
+static inline s64 ComputeSecondsBetween(struct RTCDate *fromDate, struct RTCTime *fromTime, struct RTCDate *toDate,
+                                        struct RTCTime *toTime) {
+    s64 seconds;
+    s32 days;
+    s32 toSeconds;
+    s32 fromSeconds;
+
+    if (ComputeDateKey(toDate) >= ComputeDateKey(fromDate)) {
+        days = ComputeDaysBetween(fromDate, toDate);
+        toSeconds = ComputeDaySeconds(toTime);
+        fromSeconds = ComputeDaySeconds(fromTime);
+        seconds = days * SECONDS_PER_DAY + (toSeconds - fromSeconds);
+    } else {
+        seconds = 0;
+    }
+    return seconds;
+}
+
+// Rewrites the stamp when it came from another console or no time has passed.
+s64 MeasureSecondsSinceStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time) {
+    BOOL sameConsole;
+    s16 i;
+    s64 clockOffset;
+    s64 stampOffset;
+    s64 seconds;
+    s64 offsetChange;
+    u8 mac[6];
+    struct RTCDate stampDate;
+    struct RTCTime stampTime;
+
+    OS_GetMacAddress(mac);
+    sameConsole = TRUE;
+    for (i = 0; i < 6; i++) {
+        if (mac[i] != stamp->mUnk_08[i]) {
+            sameConsole = FALSE;
+            break;
+        }
+    }
+    if (sameConsole != 0) {
+        clockOffset = GetClockOffset();
+        stampOffset = (s64) stamp->mUnk_04 << 32 | (u32) stamp->mUnk_00;
+        stampDate.mYear = stamp->mUnk_13;
+        stampDate.mMonth = stamp->mUnk_12;
+        stampDate.mDay = stamp->mUnk_11;
+        stampTime.mHour = stamp->mUnk_10;
+        stampTime.mMinute = stamp->mUnk_0f;
+        stampTime.mSecond = stamp->mUnk_0e;
+        if (clockOffset == stampOffset) {
+            seconds = ComputeSecondsBetween(&stampDate, &stampTime, date, time);
+        } else {
+            offsetChange = clockOffset - stampOffset;
+            if (offsetChange < 0) {
+                offsetChange = 0;
+            }
+            seconds = ComputeSecondsBetween(&stampDate, &stampTime, date, time);
+            seconds -= offsetChange;
+            if (seconds < 0) {
+                seconds = 0;
             }
         }
     } else {
-        func_020cd624_inline(a0, &gBootDate, &gBootTime);
-        v4 = func_020cd01c_inline3(&gBootDate, &gBootTime, a1, a2);
+        FillTimeStamp(stamp, &gBootDate, &gBootTime);
+        seconds = ComputeSecondsBetween(&gBootDate, &gBootTime, date, time);
     }
-    if (v4 <= 0) {
-        v4 = 0;
-        func_020cd624_inline(a0, a1, a2);
+    if (seconds <= 0) {
+        seconds = 0;
+        FillTimeStamp(stamp, date, time);
     }
-    return v4;
+    return seconds;
 }

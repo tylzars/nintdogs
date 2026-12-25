@@ -59,7 +59,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
     s32 messageArg;
     s32 messageId;
     s32 pressedCell;
-    struct Unk02131554 itemKey;
+    struct ItemKey itemKey;
 
     state = scene->mState;
     singleItem = &scene->mSingleItem;
@@ -112,8 +112,8 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             item = FindItem(params->mItemKind, params->mItemId);
             price = GetShopPrice(item, params->mShopKind);
             itemId = params->mItemId;
-            itemKey.mUnk_00 = params->mItemKind;
-            itemKey.mUnk_02 = itemId;
+            itemKey.mKind = params->mItemKind;
+            itemKey.mItemId = itemId;
             tradeKind = params->mShopKind;
             switch (tradeKind) {
                 case 2:
@@ -130,7 +130,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     if (HasSeveralOfItem(item) == 0) {
                         AddItem(&itemKey, (s16) scene->mQuantity);
                     }
-                    OrderInterior(itemKey.mUnk_02);
+                    OrderInterior(itemKey.mItemId);
                     StopBackgroundSounds(0x1e);
                     params->mExitRequested = TRUE;
                     scene->mState = -1;

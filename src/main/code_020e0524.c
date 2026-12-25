@@ -210,10 +210,10 @@ void UpdateDiscDogCompeState(struct Unk0203b934_108 *field) {
 }
 
 void AddItemById(s32 itemId, s32 count) {
-    struct Unk02131554 key;
+    struct ItemKey key;
 
-    key.mUnk_02 = itemId;
-    key.mUnk_00 = 0;
+    key.mItemId = itemId;
+    key.mKind = 0;
     AddItem(&key, count);
 }
 
@@ -238,7 +238,7 @@ s32 ReturnItemServings(struct Unk0203b934_108 *field) {
     s32 servings;
     struct ItemObject *item;
     s32 itemId;
-    struct Unk02131554 key;
+    struct ItemKey key;
 
     itemIndex = field->mUnk_7a;
     servings = 0;
@@ -246,16 +246,16 @@ s32 ReturnItemServings(struct Unk0203b934_108 *field) {
     if (item) {
         servings = GetBowlServings(item) << 4 >> 0x10;
         itemId = field->mUnk_7c;
-        key.mUnk_00 = 0;
-        key.mUnk_02 = itemId;
+        key.mKind = 0;
+        key.mItemId = itemId;
         AddItem(&key, servings);
     }
     return servings;
 }
 
-static inline void SetFieldItemKey(struct Unk02131554 *key, s32 category, s32 itemId) {
-    key->mUnk_00 = category;
-    key->mUnk_02 = itemId;
+static inline void SetFieldItemKey(struct ItemKey *key, s32 category, s32 itemId) {
+    key->mKind = category;
+    key->mItemId = itemId;
 }
 
 void ReturnFieldItem(struct Unk0203b934_108 *field) {
@@ -264,8 +264,8 @@ void ReturnFieldItem(struct Unk0203b934_108 *field) {
     s32 itemIndex;
     struct ItemObject *item;
     s32 servings;
-    struct Unk02131554 itemKey;
-    struct Unk02131554 servingKey;
+    struct ItemKey itemKey;
+    struct ItemKey servingKey;
 
     itemId = field->mUnk_7c;
     if (itemId != -1) {
@@ -309,9 +309,9 @@ void ResetAllDogReactions(void) {
     ResetFieldDogReactions();
 }
 
-static inline void AddItemWithKey(struct Unk02131554 *key, s32 itemId, s32 count) {
-    key->mUnk_00 = 0;
-    key->mUnk_02 = itemId;
+static inline void AddItemWithKey(struct ItemKey *key, s32 itemId, s32 count) {
+    key->mKind = 0;
+    key->mItemId = itemId;
     AddItem(key, count);
 }
 
@@ -379,10 +379,10 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
     s32 servings;
     s32 listOneScreenFade;
     s32 timeoutOneScreenFade;
-    struct Unk02131554 returnKey;
-    struct Unk02131554 takeKey;
-    struct Unk02131554 takeServingKey;
-    struct Unk02131554 returnServingKey;
+    struct ItemKey returnKey;
+    struct ItemKey takeKey;
+    struct ItemKey takeServingKey;
+    struct ItemKey returnServingKey;
 
     if (field->mUnk_10e >= 0) {
         RequestFieldState(field, 0x15);

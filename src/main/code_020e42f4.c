@@ -209,7 +209,7 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
     if (item->mUnk_00 != -1) {
         AddItem(item, 1);
     }
-    func_020cd9f0(GetNetDataOwnerProfile(data_02159e74->mUnk_1c));
+    AddFriendRecord(GetNetDataOwnerProfile(data_02159e74->mUnk_1c));
     data = data_02159e74->mUnk_1c;
     if (data->mUnk_26b8.mIsRecorded != 0) {
         voice = gPartnerVoice;
@@ -223,13 +223,13 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
     }
     profile = &GetNetDataOwnerProfile(data_02159e74->mUnk_1c)->mUnk_00.mUnk_00;
     address = GetNetDataMacAddress(data_02159e74->mUnk_1c);
-    if (func_020ce510(profile, address) != 0) {
+    if (IsNewUnlockSender(profile, address) != 0) {
         dogKind = GetNetDataDog(data_02159e74->mUnk_1c)->mBreed;
         senderKind = data_02159e74->mUnk_1c->mUnk_74f0;
         if (GetItemCount(4, (s16) dogKind) <= 0) {
-            func_020ce3dc(profile, address, dogKind, 1);
+            AddItemAndUnlock(profile, address, dogKind, 1);
         } else if (senderKind != 2 && dogKind != 0x12) {
-            func_020ce250(profile, address, senderKind, 1);
+            AddSenderKindUnlock(profile, address, senderKind, 1);
         }
     }
     work->mUnk_04 = NET_CONNECT_WORK_RECEIVED;

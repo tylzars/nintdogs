@@ -192,13 +192,13 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     compeKind = gFieldSetup->mUnk_06;
     switch (compeKind) {
         case 0:
-            func_020cd76c(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_08, 0);
+            SetBestContestRecord(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_08, 0);
             break;
         case 1:
-            func_020cd76c(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_0e, compe->mUnk_0c);
+            SetBestContestRecord(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_0e, compe->mUnk_0c);
             break;
         case 2:
-            func_020cd76c(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_10, 0);
+            SetBestContestRecord(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_10, 0);
             break;
     }
     clock = gClockAndTouch;

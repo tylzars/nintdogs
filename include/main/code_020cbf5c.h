@@ -4,9 +4,9 @@
 
 struct Unk020cc510;
 struct Unk020cbf5c;
-struct Unk020cb9f8B;
-struct Unk020cc510 *func_020cc510(struct Unk020cbf5c *a0, struct Unk020cb9f8B *a1);
-s32 func_020cc404(struct Unk020cbf5c *a0, u16 a1);
-void func_020cc288(struct Unk020cbf5c *a0);
-void func_020cc168(struct Unk020cbf5c *a0);
-s32 func_020cbf5c(struct Unk020cbf5c *a0);
+struct FlowNode;
+struct Unk020cc510 *FindOrAddNodePicks(struct Unk020cbf5c *window, struct FlowNode *node);
+s32 PickRandomBranch(struct Unk020cbf5c *window, u16 branchCount);
+void ProcessScriptWindowBranch(struct Unk020cbf5c *window);
+void ProcessScriptWindowEvent(struct Unk020cbf5c *window);
+s32 UpdateScriptWindow(struct Unk020cbf5c *window);

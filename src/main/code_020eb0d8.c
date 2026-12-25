@@ -101,7 +101,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            func_020ce674(1);
+            RaiseHomeUnlockLevel(1);
             func_02027cbc(GetDogObject(control->mUnk_11c), 1);
             control->mUnk_118 = 0x1f;
             control->mUnk_11c = -1;
@@ -485,7 +485,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 return;
             }
             trainedDog = GetDogObject(control->mUnk_11c);
-            func_020ce674(2);
+            RaiseHomeUnlockLevel(2);
             RaiseTutorialStage(1);
             func_02027cbc(trainedDog, 5);
             SetDogSavePending(trainedDog);

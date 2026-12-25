@@ -104,11 +104,11 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
 
     v1 = a0->mMessageId;
     if (v1 >= 0x1b62) {
-        a0->mMessages = data_02159e30->mUnk_04[6];
+        a0->mMessages = gMessageFiles->mUnk_04[6];
     } else if (v1 >= 0x1770) {
-        a0->mMessages = data_02159e30->mUnk_04[5];
+        a0->mMessages = gMessageFiles->mUnk_04[5];
     } else {
-        a0->mMessages = data_02159e30->mUnk_04[4];
+        a0->mMessages = gMessageFiles->mUnk_04[4];
     }
     v2 = gKeyState.mPressed;
     if ((u16) (v2 & 0x40) != 0) {
@@ -117,27 +117,27 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
         while (v6 == -1) {
             if (v5 < 0x280) {
                 v5++;
-                v6 = func_020cba74(a0->mMessages, v5, NULL);
+                v6 = FindMessageIndex(a0->mMessages, v5, NULL);
             } else if (v5 < 0x13fb) {
                 v5 = 0x13fb;
-                v6 = func_020cba74(a0->mMessages, 0x13fb, 0);
+                v6 = FindMessageIndex(a0->mMessages, 0x13fb, 0);
             } else if (v5 < 0x1446) {
                 v5++;
-                v6 = func_020cba74(a0->mMessages, v5, NULL);
+                v6 = FindMessageIndex(a0->mMessages, v5, NULL);
             } else if (v5 < 0x1770) {
-                a0->mMessages = data_02159e30->mUnk_04[5];
+                a0->mMessages = gMessageFiles->mUnk_04[5];
                 v5 = 0x1770;
-                v6 = func_020cba74(a0->mMessages, 0x1770, 0);
+                v6 = FindMessageIndex(a0->mMessages, 0x1770, 0);
             } else if (v5 < 0x1914) {
                 v5++;
-                v6 = func_020cba74(a0->mMessages, v5, NULL);
+                v6 = FindMessageIndex(a0->mMessages, v5, NULL);
             } else if (v5 < 0x1b62) {
                 v5 = 0x1b62;
-                a0->mMessages = data_02159e30->mUnk_04[6];
-                v6 = func_020cba74(a0->mMessages, 0x1b62, 0);
+                a0->mMessages = gMessageFiles->mUnk_04[6];
+                v6 = FindMessageIndex(a0->mMessages, 0x1b62, 0);
             } else if (v5 < 0x1b6c) {
                 v5++;
-                v6 = func_020cba74(a0->mMessages, v5, NULL);
+                v6 = FindMessageIndex(a0->mMessages, v5, NULL);
             } else {
                 v5 = a0->mMessageId;
                 v6 = 0;
@@ -152,27 +152,27 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
         while (v4 == -1) {
             if (v3 > 0x1b62) {
                 v3--;
-                v4 = func_020cba74(a0->mMessages, v3, NULL);
+                v4 = FindMessageIndex(a0->mMessages, v3, NULL);
             } else if (v3 == 0x1b62) {
-                a0->mMessages = data_02159e30->mUnk_04[5];
+                a0->mMessages = gMessageFiles->mUnk_04[5];
                 v3 = 0x1914;
-                v4 = func_020cba74(a0->mMessages, 0x1914, 0);
+                v4 = FindMessageIndex(a0->mMessages, 0x1914, 0);
             } else if (v3 > 0x1770) {
                 v3--;
-                v4 = func_020cba74(a0->mMessages, v3, NULL);
+                v4 = FindMessageIndex(a0->mMessages, v3, NULL);
             } else if (v3 == 0x1770) {
-                a0->mMessages = data_02159e30->mUnk_04[4];
+                a0->mMessages = gMessageFiles->mUnk_04[4];
                 v3 = 0x1446;
-                v4 = func_020cba74(a0->mMessages, 0x1446, 0);
+                v4 = FindMessageIndex(a0->mMessages, 0x1446, 0);
             } else if (v3 > 0x13fb) {
                 v3--;
-                v4 = func_020cba74(a0->mMessages, v3, NULL);
+                v4 = FindMessageIndex(a0->mMessages, v3, NULL);
             } else if (v3 == 0x13fb) {
                 v3 = 0x280;
-                v4 = func_020cba74(a0->mMessages, 0x280, 0);
+                v4 = FindMessageIndex(a0->mMessages, 0x280, 0);
             } else if (v3 > 0x1f4) {
                 v3--;
-                v4 = func_020cba74(a0->mMessages, v3, NULL);
+                v4 = FindMessageIndex(a0->mMessages, v3, NULL);
             } else {
                 v3 = a0->mMessageId;
                 v4 = 0;
@@ -190,7 +190,7 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
         while (v13 == -1) {
             if (v12 < 7) {
                 v12++;
-                v13 = func_020cba74(a0->mMessages, v11, v12);
+                v13 = FindMessageIndex(a0->mMessages, v11, v12);
             } else {
                 v12 = a0->mVariantIndex;
                 v13 = 0;
@@ -206,7 +206,7 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
         while (v10 == -1) {
             if (v9 > 0) {
                 v9--;
-                v10 = func_020cba74(a0->mMessages, v8, v9);
+                v10 = FindMessageIndex(a0->mMessages, v8, v9);
             } else {
                 v9 = a0->mVariantIndex;
                 v10 = 0;
@@ -219,7 +219,7 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
     if ((u16) (gKeyState.mPressed & 1) == 0) {
         return;
     }
-    v14 = func_020cbbe8(a0->mMessages, a0->mMessageId, a0->mVariantIndex);
+    v14 = GetMessageTextById(a0->mMessages, a0->mMessageId, a0->mVariantIndex);
     if (a0->mIsPaging != 0) {
         (a0->mPageIndex)++;
         v15 = a0->mPageCount - 1;
@@ -296,7 +296,8 @@ void StartScriptMessage(s32 fileSet, s32 fileIndex, s32 messageId, s32 variantIn
     struct Console *console;
 
     console = gConsole;
-    func_020ccd00(&console->mMessageWindow, console->mLayers[fileSet].mMessages[fileIndex], messageId, variantIndex);
+    StartScriptWindow(&console->mMessageWindow, console->mLayers[fileSet].mMessages[fileIndex], messageId,
+                      variantIndex);
 }
 
 void OpenScriptNext(void) {

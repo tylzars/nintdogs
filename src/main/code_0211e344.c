@@ -144,13 +144,13 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                     PrintTextBox(0, labelLayout, boxIds[box], labelIds[box], commentLine);
                     break;
                 case 0x15:
-                    messages = data_02159e30->mUnk_04[11];
+                    messages = gMessageFiles->mUnk_04[11];
                     PrintTextBox(0, labelLayout, boxIds[box], labelIds[box],
-                                 func_020cbbe8(messages, GetTrainerRank(scene->mProfile.mUnk_08) + 0x2f45, zero3));
+                                 GetMessageTextById(messages, GetTrainerRank(scene->mProfile.mUnk_08) + 0x2f45, zero3));
                     break;
                 case 0x3a:
                     PrintTextBox(0, labelLayout, boxIds[box], labelIds[box],
-                                 func_020cbbe8(data_02159e30->mUnk_04[11], 0x2f78, zero1));
+                                 GetMessageTextById(gMessageFiles->mUnk_04[11], 0x2f78, zero1));
                     break;
             }
         }

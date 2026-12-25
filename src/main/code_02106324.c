@@ -137,7 +137,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
         hasDog++;
     }
     unlock->mResult = 0;
-    unlock->mUnlockLevel = func_020ce6b4();
+    unlock->mUnlockLevel = GetHomeUnlockLevel();
     homeScene->mWindowResetPending = 1;
     InitHomeButtons(homeScene);
     ResetTextBoxes();

@@ -137,7 +137,7 @@ void InitWalkMap(void *heap) {
         gWalkMap->mUnk_33d4 = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.bncl");
         gWalkMap->mUnk_33d8 = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.nce.bncd");
         gWalkMap->mUnk_33dc = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.NCLR");
-        func_020ce174(&walkData);
+        CopyWalkData(&walkData);
         if (walkData.mUnk_00[0] == -1) {
             for (i = 0; i < 4; i++) {
                 walkData.mUnk_00[i] = InitWalkMap_inline(4);
@@ -152,20 +152,20 @@ void InitWalkMap(void *heap) {
             for (entry = 0; entry < 8; entry++) {
                 found = 0;
                 if (entry == 7) {
-                    walkData.mUnk_04[entry].mUnk_00 = 0x1f;
+                    walkData.mUnk_04[entry].mNpcDogIndex = 0x1f;
                 } else {
                     while (found == 0) {
                         pick = InitWalkMap_inline(0x1f);
                         if (npcUsed[pick] == 0 && breedUsed[((struct NpcDogEntry *) gNpcDogs)[pick].mBreed] == 0) {
                             npcUsed[pick] = 1;
                             breedUsed[((struct NpcDogEntry *) gNpcDogs)[pick].mBreed] = 1;
-                            walkData.mUnk_04[entry].mUnk_00 = pick;
+                            walkData.mUnk_04[entry].mNpcDogIndex = pick;
                             found = 1;
                         }
                     }
                 }
             }
-            func_020ce118(&walkData);
+            SetWalkData(&walkData);
         }
         for (i = 0; i < 4; i++) {
             snprintf(path, 0x40, "TakeWalk/Map2D/block_map%s.NSCR", blockNames.mNames[i][walkData.mUnk_00[i]]);

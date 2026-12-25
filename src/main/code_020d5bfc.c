@@ -228,11 +228,11 @@ void MoveDogToHotel(s32 dogIndex) {
     volatile u16 voiceFill;
     volatile u16 patternFill;
 
-    hotelSlot = func_020cdf30();
+    hotelSlot = FindFreeHotelDogSlot();
     buffer = data_02159e74->mUnk_30;
     CopyDog(buffer, dogIndex);
     buffer->mUnk_00.mWornItemId = -1;
-    func_020ce03c(&buffer->mUnk_00, hotelSlot);
+    SetHotelDog(&buffer->mUnk_00, hotelSlot);
     ResetDogRecord(&buffer->mUnk_00);
     SetDog(buffer, dogIndex);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
@@ -258,10 +258,10 @@ void MoveDogHome(s32 hotelSlot) {
 
     dogIndex = FindFreeDogSlot();
     buffer = data_02159e74->mUnk_30;
-    MIi_CpuCopy16(func_020ce084(hotelSlot), buffer, 0x85c);
+    MIi_CpuCopy16(GetHotelDog(hotelSlot), buffer, 0x85c);
     SetDog(buffer, dogIndex);
     ResetDogRecord(&buffer->mUnk_00);
-    func_020ce03c(&buffer->mUnk_00, hotelSlot);
+    SetHotelDog(&buffer->mUnk_00, hotelSlot);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
         GetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
         SetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
@@ -283,8 +283,8 @@ void SwapHotelDog(s32 dogIndex, s32 hotelSlot) {
     buffer = data_02159e74->mUnk_30;
     CopyDog(buffer, dogIndex);
     buffer->mUnk_00.mWornItemId = -1;
-    SetDog(func_020ce084(hotelSlot), dogIndex);
-    func_020ce03c(&buffer->mUnk_00, hotelSlot);
+    SetDog(GetHotelDog(hotelSlot), dogIndex);
+    SetHotelDog(&buffer->mUnk_00, hotelSlot);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
         GetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
         GetHotelTrickVoice(&buffer->mUnk_9d8, hotelSlot, trickIndex);
@@ -348,7 +348,7 @@ void LoadHotelDogIntoField(s32 hotelSlot) {
 
     dog = data_02159e74->mUnk_24[0];
     model = GetDogLoader(0);
-    MIi_CpuCopy16(func_020ce084(hotelSlot), dog, 0x85c);
+    MIi_CpuCopy16(GetHotelDog(hotelSlot), dog, 0x85c);
     SetDogSaveData(0, dog);
     if (!model) {
         return;

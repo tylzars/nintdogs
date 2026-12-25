@@ -15,92 +15,94 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-s32 func_020ccf24(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct RTCDate *v4;
-    s32 v9;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s64 v10;
-    s32 v11;
-    struct RTCDate b0;
-    struct RTCDate b16;
+// TRUE once the day the stamp was made on is over.
+s32 IsNewDaySinceStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct RTCTime *time) {
+    s32 year;
+    s32 month;
+    s32 day;
+    struct RTCDate *datePtr;
+    BOOL newDay;
+    s32 hour;
+    s32 minute;
+    s32 second;
+    s32 stampKey;
+    s64 secondsLeft;
+    s32 copyKey;
+    struct RTCDate stampDate;
+    struct RTCDate stampCopy;
 
-    v1 = a0->mUnk_13;
-    b0.mYear = v1;
-    v2 = a0->mUnk_12;
-    b0.mMonth = v2;
-    v3 = a0->mUnk_11;
-    v4 = &b0;
-    b0.mDay = v3;
-    v5 = a0->mUnk_10;
-    v6 = a0->mUnk_0f;
-    v7 = a0->mUnk_0e;
-    v8 = v3 - 1 + (v1 * 0x180 + (v2 - 1) * 0x20);
-    b16 = *v4;
-    v9 = 0;
-    v11 = b16.mDay - 1 + (b16.mYear * 0x180 + (b16.mMonth - 1) * 0x20);
-    if (v11 < v8) {
-        v10 = 0;
+    year = stamp->mUnk_13;
+    stampDate.mYear = year;
+    month = stamp->mUnk_12;
+    stampDate.mMonth = month;
+    day = stamp->mUnk_11;
+    datePtr = &stampDate;
+    stampDate.mDay = day;
+    hour = stamp->mUnk_10;
+    minute = stamp->mUnk_0f;
+    second = stamp->mUnk_0e;
+    stampKey = day - 1 + (year * 0x180 + (month - 1) * 0x20);
+    stampCopy = *datePtr;
+    newDay = FALSE;
+    copyKey = stampCopy.mDay - 1 + (stampCopy.mYear * 0x180 + (stampCopy.mMonth - 1) * 0x20);
+    if (copyKey < stampKey) {
+        secondsLeft = 0;
     } else {
-        v10 = (func_020cd418(v4, &b16) + 1) * 0x15180 - (v7 + (v6 * 0x3c + v5 * 0xe10));
+        secondsLeft = (ComputeDaysBetween(datePtr, &stampCopy) + 1) * SECONDS_PER_DAY -
+                      (second + (minute * SECONDS_PER_MINUTE + hour * SECONDS_PER_HOUR));
     }
-    if (v10 < func_020cd01c(a0, a1, a2)) {
-        v9 = 1;
+    if (secondsLeft < MeasureSecondsSinceStamp(stamp, date, time)) {
+        newDay = TRUE;
     }
-    return v9;
+    return newDay;
 }
 
-void func_020cce14(struct Unk020cbf5c *a0) {
-    s32 v1;
-    struct Unk020cc510 *v2;
-    u32 v3;
+void InitScriptWindowState(struct Unk020cbf5c *window) {
+    s32 i;
+    struct Unk020cc510 *entry;
+    u32 depth;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = 5;
-    a0->mUnk_06 = a0->mUnk_04;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0a = 0;
-    a0->mUnk_0c = 0x1e;
-    a0->mUnk_0e = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_12 = 0;
-    a0->mUnk_14 = 1;
-    a0->mUnk_16 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1a = 1;
-    a0->mUnk_1c = 0x64;
-    a0->mUnk_20 = -1;
-    a0->mUnk_24 = 0;
-    a0->mUnk_28 = 0;
-    a0->mUnk_2c = 0;
-    a0->mUnk_30 = 0;
-    a0->mUnk_34 = 0;
-    for (v3 = 0; v3 < 2; v3++) {
-        a0->mUnk_38[v3] = 0;
+    window->mUnk_00 = 0;
+    window->mUnk_02 = 0;
+    window->mUnk_04 = 5;
+    window->mUnk_06 = window->mUnk_04;
+    window->mUnk_08 = 0;
+    window->mUnk_0a = 0;
+    window->mUnk_0c = 0x1e;
+    window->mUnk_0e = 0;
+    window->mUnk_10 = 0;
+    window->mUnk_12 = 0;
+    window->mUnk_14 = 1;
+    window->mUnk_16 = 0;
+    window->mUnk_18 = 0;
+    window->mUnk_1a = 1;
+    window->mUnk_1c = 0x64;
+    window->mUnk_20 = -1;
+    window->mUnk_24 = NULL;
+    window->mUnk_28 = NULL;
+    window->mUnk_2c = NULL;
+    window->mUnk_30 = NULL;
+    window->mUnk_34 = 0;
+    for (depth = 0; depth < 2; depth++) {
+        window->mUnk_38[depth] = NULL;
     }
-    a0->mUnk_40 = OS_GetTick();
-    a0->mUnk_44 = 0;
-    a0->mUnk_46 = 0;
-    a0->mUnk_48 = -1;
-    for (v1 = 0; v1 < 3; v1++) {
-        a0->mUnk_4c[v1] = -1;
+    window->mUnk_40 = OS_GetTick();
+    window->mUnk_44 = 0;
+    window->mUnk_46 = 0;
+    window->mUnk_48 = -1;
+    for (i = 0; i < 3; i++) {
+        window->mUnk_4c[i] = -1;
     }
-    a0->mUnk_58 = 0;
-    for (v1 = 0; v1 < 0x100; v1++) {
-        a0->mUnk_5a[v1] = 0;
+    window->mUnk_58 = 0;
+    for (i = 0; i < 0x100; i++) {
+        window->mUnk_5a[i] = 0;
     }
-    v2 = a0->mUnk_25c;
-    for (v1 = 0; v1 < 0x20; v1++) {
-        v2->mUnk_00 = 0;
-        v2->mUnk_04 = 0;
-        v2->mUnk_06 = 0;
-        v2++;
+    entry = window->mUnk_25c;
+    for (i = 0; i < 0x20; i++) {
+        entry->mUnk_00 = NULL;
+        entry->mUnk_04 = 0;
+        entry->mUnk_06 = 0;
+        entry++;
     }
-    a0->mUnk_35c = 0;
+    window->mUnk_35c = 0;
 }

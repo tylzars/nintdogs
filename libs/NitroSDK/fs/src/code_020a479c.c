@@ -97,7 +97,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
     scene->mFriendCount = 0;
     count = &scene->mFriendCount;
     for (record = 0; record < 0x32; record++) {
-        profile = func_020cd9cc((s16) record);
+        profile = GetFriendRecord((s16) record);
         if (profile->mUnk_00.mUnk_00.mUnk_00 != 0 || profile->mUnk_00.mUnk_00.mUnk_04 != 0) {
             index = scene->mFriendCount;
             *count = *count + 1;

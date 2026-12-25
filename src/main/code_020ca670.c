@@ -39,23 +39,23 @@
 u16 *DrawTaggedTextProportional(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,
                                 struct TextAnchor alignX, struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing,
                                 u16 *text, s32 baseColor, u16 *(*getTagText)(s32, s32)) {
-    return func_020cad58(result, font, canvas, alignX, alignY, charSpacing, lineSpacing, text, baseColor, getTagText,
-                         0);
+    return DrawTaggedText(result, font, canvas, alignX, alignY, charSpacing, lineSpacing, text, baseColor, getTagText,
+                          0);
 }
 
 u16 *DrawTaggedTextWrapper(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,
                            struct TextAnchor alignX, struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing,
                            u16 *text, s32 baseColor, u16 *(*getTagText)(s32, s32), s32 fixedWidth) {
-    return func_020cad58(result, font, canvas, alignX, alignY, charSpacing, lineSpacing, text, baseColor, getTagText,
-                         fixedWidth);
+    return DrawTaggedText(result, font, canvas, alignX, alignY, charSpacing, lineSpacing, text, baseColor, getTagText,
+                          fixedWidth);
 }
 
 // Returns the breed's name from the message data
 u16 *GetBreedName(s32 breed) {
     struct Unk020cb9f8 *messages;
 
-    messages = data_02159e30->mUnk_04[0];
-    return (u16 *) (messages->mUnk_08 + messages->mUnk_04[func_020cba74(messages, breed + 0x514, NULL) & 0xffff]);
+    messages = gMessageFiles->mUnk_04[0];
+    return (u16 *) (messages->mUnk_08 + messages->mUnk_04[FindMessageIndex(messages, breed + 0x514, NULL) & 0xffff]);
 }
 
 // Returns the word for a dog's sex in the given form
@@ -72,8 +72,9 @@ u16 *GetDogSexWord(s32 sex, u32 form) {
     if (form <= 2) {
         variant = form;
     }
-    messages = data_02159e30->mUnk_04[0];
-    return (u16 *) (messages->mUnk_08 + messages->mUnk_04[func_020cba74(messages, sexIndex + 0x546, variant) & 0xffff]);
+    messages = gMessageFiles->mUnk_04[0];
+    return (u16 *) (messages->mUnk_08 +
+                    messages->mUnk_04[FindMessageIndex(messages, sexIndex + 0x546, variant) & 0xffff]);
 }
 
 // TRUE when the text starts with a space and holds only spaces

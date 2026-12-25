@@ -17,21 +17,21 @@
 #include "main/code_020cfe78.h"
 #include "main/data_021314d4.h"
 
-s32 func_020ce6b4(void) {
-    return gSaveData->mMainData->mUnk_60.mUnk_2a;
+s32 GetHomeUnlockLevel(void) {
+    return gSaveData->mMainData->mOwnerStatus.mHomeUnlockLevel;
 }
 
-void func_020ce674(s32 a0) {
-    struct Unk020ce118 *v1;
-    struct OptionSettings *v2;
+void RaiseHomeUnlockLevel(s32 level) {
+    struct RegistrySaveData *data;
+    struct OptionSettings *status;
 
-    v1 = gSaveData->mMainData;
-    v2 = &v1->mUnk_60;
-    if (a0 <= v2->mUnk_2a) {
+    data = gSaveData->mMainData;
+    status = &data->mOwnerStatus;
+    if (level <= status->mHomeUnlockLevel) {
         return;
     }
-    v2->mUnk_2a = a0;
-    v1->mDirtyFlags |= 1;
+    status->mHomeUnlockLevel = level;
+    data->mDirtyFlags |= 1;
 }
 
 // always 0
@@ -47,168 +47,170 @@ s32 NopRelayReceivedRecord(s32 block) {
 
 void NopUpdateRelayFinish(void) {}
 
-s64 func_020ce618(void) {
-    struct OptionSettings *v1;
-    struct RTCDate b0;
-    struct RTCTime b16;
+s64 MeasureSecondsSinceOwnerStamp(void) {
+    struct OptionSettings *status;
+    struct RTCDate date;
+    struct RTCTime time;
 
-    v1 = &gSaveData->mMainData->mUnk_60;
-    ReadRtcDateAndTime(&b0, &b16);
-    return func_020cd01c(&v1->mUnk_00, &b0, &b16);
+    status = &gSaveData->mMainData->mOwnerStatus;
+    ReadRtcDateAndTime(&date, &time);
+    return MeasureSecondsSinceStamp(&status->mTimeStamp, &date, &time);
 }
 
-struct OptionSettings *func_020ce5fc(void) {
-    return &gSaveData->mMainData->mUnk_60;
+struct OptionSettings *GetOwnerStatus(void) {
+    return &gSaveData->mMainData->mOwnerStatus;
 }
 
-static inline void func_020ce3dc_inline(struct Unk020ce1d4 *a0, struct Unk020c8d14 *a1, u8 *a2, s32 a3, s32 a4) {
-    s16 v1;
-    volatile u16 b0;
+static inline void SetSenderUnlock(struct Unk020ce1d4 *entry, struct Unk020c8d14 *sender, u8 *mac, s32 source,
+                                   s32 index) {
+    s16 i;
+    volatile u16 zero;
 
-    if (a1) {
-        a0->mUnk_00 = *a1;
+    if (sender) {
+        entry->mUnk_00 = *sender;
     } else {
-        b0 = 0;
-        MIi_CpuClear16(b0, a0, 8);
+        zero = 0;
+        MIi_CpuClear16(zero, entry, 8);
     }
-    for (v1 = 0; v1 < 6; v1++) {
-        if (a2) {
-            a0->mUnk_08[v1] = a2[v1];
+    for (i = 0; i < 6; i++) {
+        if (mac) {
+            entry->mUnk_08[i] = mac[i];
         } else {
-            a0->mUnk_08[v1] = 0;
+            entry->mUnk_08[i] = 0;
         }
     }
-    a0->mUnk_0e = a3;
-    a0->mUnk_0f = a4;
+    entry->mUnk_0e = source;
+    entry->mUnk_0f = index;
 }
 
-static inline s32 func_020ce510_inline(const struct Unk020ce1d4 *a0, const u8 *a1) {
-    s32 v2;
-    s16 v1;
+static inline s32 DoesSenderMacMatch(const struct Unk020ce1d4 *entry, const u8 *mac) {
+    BOOL same;
+    s16 i;
 
-    v2 = 1;
-    for (v1 = 0; v1 < 6; v1++) {
-        if (a0->mUnk_08[v1] != a1[v1]) {
-            v2 = 0;
+    same = TRUE;
+    for (i = 0; i < 6; i++) {
+        if (entry->mUnk_08[i] != mac[i]) {
+            same = FALSE;
             break;
         }
     }
-    return v2;
+    return same;
 }
 
-s32 func_020ce510(struct Unk020c8d14 *a0, u8 *a1) {
-    s32 v1;
-    s16 v2;
-    s32 v5;
-    struct Unk020ce1d4 *v3;
+// FALSE when a filled unlock entry already holds this sender id or MAC address.
+s32 IsNewUnlockSender(struct Unk020c8d14 *sender, u8 *mac) {
+    BOOL isNew;
+    s16 i;
+    BOOL known;
+    struct Unk020ce1d4 *entry;
 
-    v1 = 1;
-    for (v2 = 0; v2 < 0x14; v2++) {
-        v3 = &gSaveData->mMainData->mUnk_568[v2];
-        v5 = 0;
-        if (v3->mUnk_0e != 0) {
-            if ((a0->mUnk_00 == v3->mUnk_00.mUnk_00 && a0->mUnk_04 == v3->mUnk_00.mUnk_04) ||
-                func_020ce510_inline(v3, a1)) {
-                v5 = 1;
+    isNew = TRUE;
+    for (i = 0; i < 0x14; i++) {
+        entry = &gSaveData->mMainData->mUnlocks[i];
+        known = FALSE;
+        if (entry->mUnk_0e != 0) {
+            if ((sender->mUnk_00 == entry->mUnk_00.mUnk_00 && sender->mUnk_04 == entry->mUnk_00.mUnk_04) ||
+                DoesSenderMacMatch(entry, mac)) {
+                known = TRUE;
             }
         }
-        if (v5 != 0) {
-            v1 = 0;
+        if (known != 0) {
+            isNew = FALSE;
             break;
         }
     }
-    return v1;
+    return isNew;
 }
 
-s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, u16 a2, s32 a3) {
-    const struct Unk02131554 *v2;
-    struct Unk020ce1d4 *v4;
-    s32 v1;
-    s16 v3;
-    struct Unk02131554 b2;
+s32 AddItemAndUnlock(struct Unk020c8d14 *sender, u8 *mac, u16 itemId, s32 source) {
+    const struct ItemKey *item;
+    struct Unk020ce1d4 *entry;
+    BOOL added;
+    s16 i;
+    struct ItemKey key;
 
-    v1 = 0;
-    for (v3 = 0; v3 < 0x14; v3++) {
-        v2 = &data_02131554[v3];
-        v4 = &gSaveData->mMainData->mUnk_568[v3];
-        if (v2->mUnk_00 == 4 && v2->mUnk_02 == (s16) a2 && v4->mUnk_0e == 0) {
-            v1 = 1;
-            func_020ce3dc_inline(v4, a0, a1, a3, v3);
+    added = FALSE;
+    for (i = 0; i < 0x14; i++) {
+        item = &data_02131554[i];
+        entry = &gSaveData->mMainData->mUnlocks[i];
+        if (item->mKind == 4 && item->mItemId == (s16) itemId && entry->mUnk_0e == 0) {
+            added = TRUE;
+            SetSenderUnlock(entry, sender, mac, source, i);
             break;
         }
     }
-    b2.mUnk_00 = 4;
-    b2.mUnk_02 = a2;
-    AddItem(&b2, 1);
-    return v1;
+    key.mKind = 4;
+    key.mItemId = itemId;
+    AddItem(&key, 1);
+    return added;
 }
 
-s32 func_020ce250(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
-    u16 v2;
-    const struct Unk02131554 *v3;
-    struct Unk020ce1d4 *v4;
-    s32 v1;
-    s16 v5;
-    s32 v6;
-    struct Unk02131554 b2;
+s32 AddSenderKindUnlock(struct Unk020c8d14 *sender, u8 *mac, s32 senderKind, s32 source) {
+    u16 itemId;
+    const struct ItemKey *item;
+    struct Unk020ce1d4 *entry;
+    BOOL added;
+    s16 i;
+    s32 addedId;
+    struct ItemKey key;
 
-    v1 = 0;
-    v2 = 0xffff;
-    switch (a2) {
+    added = FALSE;
+    itemId = 0xffff;
+    switch (senderKind) {
         default:
-            if (a2 == 2) {
-                v2 = data_021314e4;
+            if (senderKind == 2) {
+                itemId = data_021314e4;
             }
             break;
         case 0:
-            v2 = data_021314d8;
+            itemId = data_021314d8;
             break;
         case 1:
-            v2 = data_021314e8;
+            itemId = data_021314e8;
             break;
     }
-    if (v2 != 0xffff) {
-        for (v5 = 0; v5 < 0x14; v5++) {
-            v3 = &data_02131554[v5];
-            v4 = &gSaveData->mMainData->mUnk_568[v5];
-            if (v3->mUnk_00 == 3 && v3->mUnk_02 == (s16) v2 && v4->mUnk_0e == 0) {
-                v1 = 1;
-                func_020ce3dc_inline(v4, a0, a1, a3, v5);
-                v6 = v3->mUnk_02;
-                b2.mUnk_00 = 3;
-                b2.mUnk_02 = v6;
-                AddItem(&b2, 1);
+    if (itemId != 0xffff) {
+        for (i = 0; i < 0x14; i++) {
+            item = &data_02131554[i];
+            entry = &gSaveData->mMainData->mUnlocks[i];
+            if (item->mKind == 3 && item->mItemId == (s16) itemId && entry->mUnk_0e == 0) {
+                added = TRUE;
+                SetSenderUnlock(entry, sender, mac, source, i);
+                addedId = item->mItemId;
+                key.mKind = 3;
+                key.mItemId = addedId;
+                AddItem(&key, 1);
                 break;
             }
         }
     }
-    return v1;
+    return added;
 }
 
-struct Unk020ce1d4 *func_020ce1f0(void) {
-    struct Unk020ce1d4 *v0;
-    s16 v1;
-    struct Unk020ce1d4 *v2;
+struct Unk020ce1d4 *FindNewUnlock(void) {
+    struct Unk020ce1d4 *found;
+    s16 i;
+    struct Unk020ce1d4 *entry;
 
-    v0 = NULL;
-    v2 = gSaveData->mMainData->mUnk_568;
-    for (v1 = 0; v1 < 0x14; v1++, v2++) {
-        if (v2->mUnk_0e != 0 && v2->mUnk_0f >= 0) {
-            v0 = v2;
+    found = NULL;
+    entry = gSaveData->mMainData->mUnlocks;
+    for (i = 0; i < 0x14; i++, entry++) {
+        if (entry->mUnk_0e != 0 && entry->mUnk_0f >= 0) {
+            found = entry;
             break;
         }
     }
-    return v0;
+    return found;
 }
 
-const struct Unk02131554 *func_020ce1d4(struct Unk020ce1d4 *a0) {
-    s32 v1;
-    const struct Unk02131554 *v2;
+const struct ItemKey *GetUnlockItem(struct Unk020ce1d4 *entry) {
+    s32 index;
+    const struct ItemKey *item;
 
-    v1 = a0->mUnk_0f;
-    v2 = NULL;
-    if (v1 >= 0) {
-        v2 = &data_02131554[v1];
+    index = entry->mUnk_0f;
+    item = NULL;
+    if (index >= 0) {
+        item = &data_02131554[index];
     }
-    return v2;
+    return item;
 }

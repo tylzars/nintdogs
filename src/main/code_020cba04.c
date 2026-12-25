@@ -16,166 +16,171 @@
 #include "main/code_020cc580.h"
 #include "main/code_020cce14.h"
 
-s32 func_020cbd60(void) {
-    s32 v1;
-    struct Unk020cb9f8 *v2;
-    struct Unk02159e30B *v3;
-    s32 v4;
+#define MESSAGE_SECTION_INF1 0x31464e49
+#define MESSAGE_SECTION_DAT1 0x31544144
+#define MESSAGE_SECTION_MID1 0x3144494d
+#define MESSAGE_SECTION_FLW1 0x31574c46
+#define MESSAGE_SECTION_FLI1 0x31494c46
+s32 ClearMessageFiles(void) {
+    s32 index;
+    struct Unk020cb9f8 *empty;
+    struct Unk02159e30B *set;
+    s32 next;
 
-    v1 = 0;
-    v2 = 0;
-    while (v1 < 0xe) {
-        v3 = data_02159e30;
-        if ((v3->mUnk_00 & (1 << v1)) == 0) {
-            v3->mUnk_04[v1] = v2;
+    index = 0;
+    empty = NULL;
+    while (index < 0xe) {
+        set = gMessageFiles;
+        if ((set->mUnk_00 & (1 << index)) == 0) {
+            set->mUnk_04[index] = empty;
         }
-        v4 = v1 + 1 << 0x10;
-        v1 = v4 >> 0x10;
+        next = index + 1 << 0x10;
+        index = next >> 0x10;
     }
-    return v4;
+    return next;
 }
 
-static inline void *func_020cbc38_inline(u8 *a0, s32 a1) {
-    return a0 + a1;
+static inline void *AddByteOffset(u8 *base, s32 offset) {
+    return base + offset;
 }
 
-void func_020cbc38(void *a0, void *a1) {
-    u32 v3;
-    u8 *v2;
-    struct Unk020cb9f8 *v1;
+void LocateMessageSections(void *outFile, void *fileData) {
+    u32 i;
+    u8 *section;
+    struct Unk020cb9f8 *file;
     struct MessageFileHeader *v4;
 
-    v4 = a1;
-    v1 = a0;
-    v3 = 0;
-    v1->mUnk_00 = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_10 = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_18 = 0;
-    v1->mUnk_1c = 0;
-    v1->mUnk_20 = 0;
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v2 = a1;
-    v2 += 0x20;
-    for (; v3 < v4->mSectionCount; v3++) {
-        switch (*(u32 *) v2) {
-            case 0x31464e49:
-                v1->mUnk_00 = v2;
-                v1->mUnk_04 = func_020cbc38_inline(v2, 0x10);
+    v4 = fileData;
+    file = outFile;
+    i = 0;
+    file->mUnk_00 = NULL;
+    file->mUnk_04 = NULL;
+    file->mUnk_08 = NULL;
+    file->mUnk_0c = NULL;
+    file->mUnk_10 = NULL;
+    file->mUnk_14 = NULL;
+    file->mUnk_18 = NULL;
+    file->mUnk_1c = NULL;
+    file->mUnk_20 = 0;
+    file->mUnk_24 = NULL;
+    file->mUnk_28 = NULL;
+    section = fileData;
+    section += 0x20;
+    for (; i < v4->mSectionCount; i++) {
+        switch (*(u32 *) section) {
+            case MESSAGE_SECTION_INF1:
+                file->mUnk_00 = section;
+                file->mUnk_04 = AddByteOffset(section, 0x10);
                 break;
-            case 0x31544144:
-                v1->mUnk_08 = v2 + 8;
+            case MESSAGE_SECTION_DAT1:
+                file->mUnk_08 = section + 8;
                 break;
-            case 0x3144494d:
-                v1->mUnk_0c = func_020cbc38_inline(v2, 0);
-                v1->mUnk_10 = func_020cbc38_inline(v2, 0x10);
+            case MESSAGE_SECTION_MID1:
+                file->mUnk_0c = AddByteOffset(section, 0);
+                file->mUnk_10 = AddByteOffset(section, 0x10);
                 break;
-            case 0x31574c46:
-                v1->mUnk_14 = v2;
-                v1->mUnk_18 = func_020cbc38_inline(v2, 0x10);
-                v1->mUnk_1c = (void *) (v1->mUnk_18 + *(u16 *) (v1->mUnk_14 + 8));
+            case MESSAGE_SECTION_FLW1:
+                file->mUnk_14 = section;
+                file->mUnk_18 = AddByteOffset(section, 0x10);
+                file->mUnk_1c = (void *) (file->mUnk_18 + *(u16 *) (file->mUnk_14 + 8));
                 break;
-            case 0x31494c46:
-                v1->mUnk_24 = func_020cbc38_inline(v2, 0);
-                v1->mUnk_28 = func_020cbc38_inline(v2, 0x10);
+            case MESSAGE_SECTION_FLI1:
+                file->mUnk_24 = AddByteOffset(section, 0);
+                file->mUnk_28 = AddByteOffset(section, 0x10);
                 break;
         }
-        v2 += *(u32 *) (v2 + 4);
+        section += *(u32 *) (section + 4);
     }
 }
 
-u16 *func_020cbc18(struct Unk020cb9f8 *a0, s32 a1) {
-    return (u16 *) (a0->mUnk_08 + a0->mUnk_04[a1 & 0xffff]);
+u16 *GetMessageText(struct Unk020cb9f8 *file, s32 index) {
+    return (u16 *) (file->mUnk_08 + file->mUnk_04[index & 0xffff]);
 }
 
-u16 *func_020cbbe8(struct Unk020cb9f8 *a0, s32 a1, s32 a2) {
-    return (u16 *) (a0->mUnk_08 + a0->mUnk_04[func_020cba74(a0, a1, a2) & 0xffff]);
+u16 *GetMessageTextById(struct Unk020cb9f8 *file, s32 messageId, s32 variant) {
+    return (u16 *) (file->mUnk_08 + file->mUnk_04[FindMessageIndex(file, messageId, variant) & 0xffff]);
 }
 
-static inline u16 *func_020cbb18_inline(struct Unk020cb9f8 *a0, s32 a1, s32 a2) {
-    s32 v1;
+static inline u16 *GetCopySourceText(struct Unk020cb9f8 *file, s32 messageId, s32 variant) {
+    s32 index;
 
-    v1 = func_020cba74(a0, a1, a2) & 0xffff;
-    return (u16 *) (a0->mUnk_08 + a0->mUnk_04[v1]);
+    index = FindMessageIndex(file, messageId, variant) & 0xffff;
+    return (u16 *) (file->mUnk_08 + file->mUnk_04[index]);
 }
 
-void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, u32 a4, s32 a5) {
-    u16 *v1;
-    u16 *v2;
-    u32 v3;
+void CopyMessageTextEx(struct Unk020cb9f8 *file, s32 messageId, s32 variant, void *buffer, u32 size, s32 maxChars) {
+    u16 *dest;
+    u16 *source;
+    u32 i;
 
-    v2 = func_020cbb18_inline(a0, a1, a2);
-    v1 = a3;
-    (v1 + a4)[-1] = 0;
-    for (v3 = 0; v3 < a4 - 1; v3++) {
-        while (*v2 == 0x1a) {
-            v2 += (u8) v2[1];
+    source = GetCopySourceText(file, messageId, variant);
+    dest = buffer;
+    (dest + size)[-1] = 0;
+    for (i = 0; i < size - 1; i++) {
+        while (*source == MESSAGE_CHAR_TAG) {
+            source += (u8) source[1];
         }
-        v1[v3] = *v2;
-        if (v1[v3] == 0) {
+        dest[i] = *source;
+        if (dest[i] == 0) {
             return;
         }
-        v2++;
-        if (a5 >= 0 && (s32) (v3 + 1) >= a5) {
-            (v1 + v3)[1] = 0;
+        source++;
+        if (maxChars >= 0 && (s32) (i + 1) >= maxChars) {
+            (dest + i)[1] = 0;
             return;
         }
     }
 }
 
-void func_020cbaf0(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, s32 a4) {
-    func_020cbb18(a0, a1, a2, a3, a4, -1);
+void CopyMessageText(struct Unk020cb9f8 *file, s32 messageId, s32 variant, void *buffer, s32 size) {
+    CopyMessageTextEx(file, messageId, variant, buffer, size, -1);
 }
 
-s32 func_020cba74(struct Unk020cb9f8 *a0, s32 a1, s32 a2) {
-    s32 v2;
-    u32 v7;
-    s32 v5;
-    u32 v4;
-    s32 v8;
-    s32 v9;
+s32 FindMessageIndex(struct Unk020cb9f8 *file, s32 messageId, s32 variant) {
+    s32 found;
+    u32 entry;
+    s32 unused;
+    u32 i;
+    s32 entryId;
+    s32 entryVariant;
 
-    v2 = -1;
-    for (v4 = 0; v4 < a0->mUnk_0c->mUnk_08; v4++) {
-        v7 = a0->mUnk_10[v4];
-        switch (a0->mUnk_0c->mUnk_0b) {
+    found = -1;
+    for (i = 0; i < file->mUnk_0c->mUnk_08; i++) {
+        entry = file->mUnk_10[i];
+        switch (file->mUnk_0c->mUnk_0b) {
             case 1:
-                v8 = v7 >> 8;
-                v9 = v7 & 0xff;
+                entryId = entry >> 8;
+                entryVariant = entry & 0xff;
                 break;
             case 2:
-                v8 = v7 >> 0x10;
-                v9 = v7 & 0xffff;
+                entryId = entry >> 0x10;
+                entryVariant = entry & 0xffff;
                 break;
         }
-        if (v8 == a1 && v9 == a2) {
-            v2 = v4;
+        if (entryId == messageId && entryVariant == variant) {
+            found = i;
             break;
         }
     }
-    return v2;
+    return found;
 }
 
-s32 func_020cba04(struct Unk020cb9f8 *a0, s32 a1, s32 a2) {
-    struct Unk020cba04B *v5;
-    s32 v2;
-    s32 v3;
-    u32 v4;
-    u32 v1;
+s32 FindFlowNodeIndex(struct Unk020cb9f8 *file, s32 groupId, s32 labelId) {
+    struct Unk020cba04B *label;
+    s32 key;
+    s32 node;
+    u32 i;
+    u32 count;
 
-    v1 = a0->mUnk_24->mUnk_08;
-    v2 = (-0x10000 & (a1 << 0x10)) | (a2 & 0xffff);
-    v3 = -1;
-    for (v4 = 0; v4 < v1; v4++) {
-        v5 = &a0->mUnk_28[v4];
-        if (v5->mUnk_00 == v2) {
-            v3 = v5->mUnk_04;
+    count = file->mUnk_24->mUnk_08;
+    key = (-0x10000 & (groupId << 0x10)) | (labelId & 0xffff);
+    node = -1;
+    for (i = 0; i < count; i++) {
+        label = &file->mUnk_28[i];
+        if (label->mUnk_00 == key) {
+            node = label->mUnk_04;
             break;
         }
     }
-    return v3;
+    return node;
 }

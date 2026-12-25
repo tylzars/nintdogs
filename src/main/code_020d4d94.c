@@ -389,7 +389,7 @@ void UpdateSleep(void) {
             delayFrames = kind == 0 ? 0xb4 : 0x3c;
             MuteSound(delayFrames);
             system = gClockAndTouch;
-            func_020cd624(&gSleepState->mSleepStamp, &system->mUnk_1c, &system->mUnk_2c);
+            WriteTimeStamp(&gSleepState->mSleepStamp, &system->mUnk_1c, &system->mUnk_2c);
             if (gDogManager == NULL) {
                 return;
             }
@@ -437,7 +437,7 @@ s64 GetSleepSeconds(void) {
     struct RTCTime time;
 
     ReadRtcDateAndTime(&date, &time);
-    return func_020cd01c(&gSleepState->mSleepStamp, &date, &time);
+    return MeasureSecondsSinceStamp(&gSleepState->mSleepStamp, &date, &time);
 }
 
 s32 *SetSleeping(void) {

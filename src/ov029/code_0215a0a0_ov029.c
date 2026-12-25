@@ -65,9 +65,9 @@ struct DisplaySettings *CreateCompeKind5Display(NNSFndHeapHandle heap) {
 void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
     struct CompeKind5Screen *screen;
 
-    func_020cbea0(heap, 4);
-    func_020cbea0(heap, 5);
-    func_020cbea0(heap, 6);
+    LoadMessageFile(heap, 4);
+    LoadMessageFile(heap, 5);
+    LoadMessageFile(heap, 6);
     LoadSceneDirArchive(heap, archiveIndex);
     screen = HeapAlloc(heap, 0x20);
     screen->mUnk_00 = 0;
@@ -158,7 +158,7 @@ s32 RunCompeKind5Screen(void) {
     ReleaseConsole();
     ReleaseG3dManager();
     ReleaseSceneDirArchive();
-    func_020cbd60();
+    ClearMessageFiles();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
     *(&gCompeKind5Screen) = NULL;

@@ -123,8 +123,8 @@ void InitShopScreen(s32 shopKind) {
     CreateItemView3d(heap, sceneAgain);
     InitItemView3dVram();
     AddItemView3dDrawList();
-    func_020cbea0(heap, 3);
-    func_020cbea0(heap, 8);
+    LoadMessageFile(heap, 3);
+    LoadMessageFile(heap, 8);
     oam = HeapAlloc(heap, 8);
     oam->mMainOam = CreateOamBuffer(heap, 0x80);
     oam->mSubOam = CreateOamBuffer(heap, 0x80);
@@ -218,7 +218,7 @@ s32 RunShopScreen(s32 shopKind) {
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
     ReleaseSceneDirArchive();
-    func_020cbd60();
+    ClearMessageFiles();
     ResetTempSaveBlocksWrapper();
     HideKeepBackAndNumber();
     ReleaseConsole();

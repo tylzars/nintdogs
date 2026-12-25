@@ -82,7 +82,7 @@ u16 *GetTrickNameText(s32 trickBit) {
             variant = NULL;
             break;
     }
-    return func_020cbbe8(data_02159e30->mUnk_04[0], messageId, variant);
+    return GetMessageTextById(gMessageFiles->mUnk_04[0], messageId, variant);
 }
 
 // Formats the score of the own entry (place 0) or of the entry in a place.
@@ -243,7 +243,7 @@ u16 *GetCompeClassText(s32 source) {
             messageId = 0x57f;
             break;
     }
-    return func_020cbbe8(data_02159e30->mUnk_04[0], messageId, NULL);
+    return GetMessageTextById(gMessageFiles->mUnk_04[0], messageId, NULL);
 }
 
 // Formats how many first places in a row the dog has in class 5 of this competition.
@@ -291,8 +291,8 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             } else {
                 isAlternate = 0;
             }
-            return func_020cbbe8(
-                data_02159e30->mUnk_04[13],
+            return GetMessageTextById(
+                gMessageFiles->mUnk_04[13],
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 1);
         case 0x30002:
             if (entry == 0) {
@@ -303,8 +303,8 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             } else {
                 isAlternate = 0;
             }
-            return func_020cbbe8(
-                data_02159e30->mUnk_04[13],
+            return GetMessageTextById(
+                gMessageFiles->mUnk_04[13],
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, NULL);
         case 0x30003:
             if (entry == 0) {
@@ -338,7 +338,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                     messageId = 0x57a;
                     break;
             }
-            return func_020cbbe8(data_02159e30->mUnk_04[0], messageId, NULL);
+            return GetMessageTextById(gMessageFiles->mUnk_04[0], messageId, NULL);
         case 0x3000f:
             return GetCompeClassText(entry);
         case 0x30010:
@@ -383,7 +383,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
 }
 
 void InitScriptWindow(void) {
-    func_020cce14(&gConsole->mMessageWindow);
+    InitScriptWindowState(&gConsole->mMessageWindow);
     gConsole->mMessageWindow.mUnk_24 = GetScriptBranchIndex;
     gConsole->mMessageWindow.mUnk_28 = (u16 * (*) (u32, u32)) GetScriptTagText;
 }

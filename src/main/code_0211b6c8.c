@@ -111,7 +111,7 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
         FindOrCreateObjTextBox(0, buttonImages, buttonLayout, gOptionSystemBoxIds[loopIndex], 0);
         ClearTextBoxByKey(0, gOptionSystemBoxIds[loopIndex]);
         PrintTextBox(0, labelLayout, gOptionSystemBoxIds[loopIndex], gOptionSystemLabelIds[loopIndex],
-                     func_020cbbe8(data_02159e30->mUnk_04[11], 0xc9, loopIndex));
+                     GetMessageTextById(gMessageFiles->mUnk_04[11], 0xc9, loopIndex));
     }
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
@@ -129,13 +129,13 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
     for (index = 0; index < 4; index++) {
         switch (index) {
             case 0:
-                scene->mRowChoices[index] = scene->mSettings.mUnk_29;
+                scene->mRowChoices[index] = scene->mSettings.mBacklightAutoOff;
                 break;
             case 3:
-                scene->mRowChoices[index] = scene->mSettings.mUnk_28;
+                scene->mRowChoices[index] = scene->mSettings.mPictoChatSearch;
                 break;
             case 1:
-                scene->mRowChoices[index] = scene->mSettings.mUnk_24 - 1;
+                scene->mRowChoices[index] = scene->mSettings.mMicGain - 1;
                 break;
             case 2:
                 scene->mRowChoices[index] = scene->mSettings.mShowClock;
@@ -243,13 +243,13 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
             if (row != -1) {
                 switch (row) {
                     case 0:
-                        choice = scene->mSettings.mUnk_29;
+                        choice = scene->mSettings.mBacklightAutoOff;
                         break;
                     case 3:
-                        choice = scene->mSettings.mUnk_28;
+                        choice = scene->mSettings.mPictoChatSearch;
                         break;
                     case 1:
-                        choice = scene->mSettings.mUnk_24 - 1;
+                        choice = scene->mSettings.mMicGain - 1;
                         break;
                     case 2:
                         choice = scene->mSettings.mShowClock;
@@ -264,14 +264,14 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 }
                 switch (row) {
                     case 0:
-                        scene->mSettings.mUnk_29 = choice;
+                        scene->mSettings.mBacklightAutoOff = choice;
                         break;
                     case 3:
-                        scene->mSettings.mUnk_28 = choice;
+                        scene->mSettings.mPictoChatSearch = choice;
                         break;
                     case 1:
-                        scene->mSettings.mUnk_24 = choice + 1;
-                        SetVoiceMicGain(scene->mSettings.mUnk_24);
+                        scene->mSettings.mMicGain = choice + 1;
+                        SetVoiceMicGain(scene->mSettings.mMicGain);
                         break;
                     case 2:
                         scene->mSettings.mShowClock = choice;
@@ -320,8 +320,8 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
         case 4:
             if (scene->mExitButtonIndex != -1) {
                 if (UpdateButton(&scene->mButton) != NULL) {
-                    if (scene->mExitButtonIndex == 0 && scene->mSavedSettings.mUnk_28 == 0 &&
-                        (u32) ((s8) (scene->mSettings.mUnk_28 - 1) & 0xff) <= 1) {
+                    if (scene->mExitButtonIndex == 0 && scene->mSavedSettings.mPictoChatSearch == 0 &&
+                        (u32) ((s8) (scene->mSettings.mPictoChatSearch - 1) & 0xff) <= 1) {
                         if (IsMacAddressSet() != 0 && func_020c0ab8() != 0) {
                             OpenMessageWindow(0xb, 0x30a2, NULL, NULL, NULL);
                             scene->mNextState = 5;
@@ -330,8 +330,8 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                             scene->mNextState = 6;
                         }
                     } else {
-                        if ((scene->mExitButtonIndex == 0 && scene->mSettings.mUnk_28 == 0) ||
-                            (scene->mExitButtonIndex == 1 && scene->mSavedSettings.mUnk_28 == 0)) {
+                        if ((scene->mExitButtonIndex == 0 && scene->mSettings.mPictoChatSearch == 0) ||
+                            (scene->mExitButtonIndex == 1 && scene->mSavedSettings.mPictoChatSearch == 0)) {
                             func_020c0aec();
                             gSystemFlags.mUnk_02 = 0;
                         }
@@ -346,7 +346,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
         case 5:
             if (gMessageWindow->mIsClosed != 0) {
                 if (gMessageWindow->mChoice != 0) {
-                    scene->mSettings.mUnk_28 = 0;
+                    scene->mSettings.mPictoChatSearch = 0;
                 } else {
                     func_020c0b00();
                     gSystemFlags.mUnk_02 = 1;
@@ -358,7 +358,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
         case 6:
             if (gMessageWindow->mIsClosed != 0) {
                 scene->mNextState = 7;
-                scene->mSettings.mUnk_28 = 0;
+                scene->mSettings.mPictoChatSearch = 0;
                 PlayCommonSound(0x3d);
             }
             break;
@@ -392,7 +392,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 *k = -1;
                 if (scene->mExitButtonIndex == 0) {
                     SetOwnerStatus(&scene->mSettings);
-                    if (scene->mSettings.mUnk_29 == 0) {
+                    if (scene->mSettings.mBacklightAutoOff == 0) {
                         gSleepState->mFlags &= ~SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
                     } else {
                         gSleepState->mFlags |= SLEEP_FLAG_BACKLIGHT_AUTO_OFF;

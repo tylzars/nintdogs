@@ -15,169 +15,169 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-s32 func_020ccdc8(struct Unk020cbf5c *a0) {
-    s32 v1;
+s32 TryHurryScriptWindow(struct Unk020cbf5c *window) {
+    BOOL hurried;
 
-    v1 = 0;
-    if (a0->mUnk_0e <= 0 && a0->mUnk_35c == 0) {
-        v1 = 1;
-        a0->mUnk_04 = data_02130da4[10];
-        a0->mUnk_0e = 0x1e;
-        a0->mUnk_08 |= 2;
+    hurried = FALSE;
+    if (window->mUnk_0e <= 0 && window->mUnk_35c == 0) {
+        hurried = TRUE;
+        window->mUnk_04 = gCharFrameCounts[10];
+        window->mUnk_0e = 0x1e;
+        window->mUnk_08 |= 2;
     }
-    return v1;
+    return hurried;
 }
 
-void func_020ccd00(struct Unk020cbf5c *a0, struct Unk020cb9f8 *a1, s32 a2, s32 a3) {
-    s32 v1;
+void StartScriptWindow(struct Unk020cbf5c *window, struct Unk020cb9f8 *file, s32 groupId, s32 labelId) {
+    s32 node;
 
-    v1 = func_020cba04(a1, a2, a3);
-    a0->mUnk_00 = 1;
-    a0->mUnk_2c = a1;
-    a0->mUnk_20 = v1;
-    a0->mUnk_30 = func_020cb9f8(a1, v1);
-    ResetScriptWindowText_inline(a0);
+    node = FindFlowNodeIndex(file, groupId, labelId);
+    window->mUnk_00 = 1;
+    window->mUnk_2c = file;
+    window->mUnk_20 = node;
+    window->mUnk_30 = GetFlowNode(file, node);
+    ResetScriptWindowText_inline(window);
 }
 
-void func_020ccc5c(struct Unk020cbf5c *a0) {
-    a0->mUnk_00 = 1;
-    a0->mUnk_30 = func_020cb9f8(a0->mUnk_2c, a0->mUnk_20);
-    ResetScriptWindowText_inline(a0);
+void ResetScriptWindow(struct Unk020cbf5c *window) {
+    window->mUnk_00 = 1;
+    window->mUnk_30 = GetFlowNode(window->mUnk_2c, window->mUnk_20);
+    ResetScriptWindowText_inline(window);
 }
 
-void func_020cc778(struct Unk020cbf5c *a0) {
-    u16 *v1;
-    u32 v2;
-    u32 v4;
-    u32 v5;
-    u32 v3;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u16 *v9;
-    s32 v10;
-    s32 v11;
-    u32 v12;
+void ProcessScriptWindowTag(struct Unk020cbf5c *window) {
+    u16 *tag;
+    u32 head;
+    u32 firstWord;
+    u32 tagLength;
+    u32 code;
+    s32 firstArg;
+    s32 secondArg;
+    s32 thirdArg;
+    u16 *insert;
+    s32 advance;
+    s32 i;
+    u32 firstByte;
 
-    v10 = 1;
-    v1 = a0->mUnk_38[a0->mUnk_34];
-    v2 = v1[1];
-    v4 = v1[3];
-    v3 = ((u16) (v2 >> 8) << 16) | v1[2];
-    v5 = v2 & 0xff;
-    v12 = v4 & 0xff;
-    v6 = (v4 << 16) | v1[4];
-    v7 = (v1[5] << 16) | v1[6];
-    v8 = (v1[7] << 16) | v1[8];
+    advance = 1;
+    tag = window->mUnk_38[window->mUnk_34];
+    head = tag[1];
+    firstWord = tag[3];
+    code = ((u16) (head >> 8) << 16) | tag[2];
+    tagLength = head & 0xff;
+    firstByte = firstWord & 0xff;
+    firstArg = (firstWord << 16) | tag[4];
+    secondArg = (tag[5] << 16) | tag[6];
+    thirdArg = (tag[7] << 16) | tag[8];
 
-    switch (v3) {
+    switch (code) {
         case 0:
-            a0->mUnk_00 = 3;
-            a0->mUnk_02 = v10;
-            a0->mUnk_1a = 0;
+            window->mUnk_00 = 3;
+            window->mUnk_02 = advance;
+            window->mUnk_1a = 0;
             break;
         case 1:
-            if (a0->mUnk_1a != 1) {
-                a0->mUnk_02 = 2;
-                for (v11 = 0; v11 < a0->mUnk_58; v11++) {
-                    a0->mUnk_5a[v11] = 0;
+            if (window->mUnk_1a != 1) {
+                window->mUnk_02 = 2;
+                for (i = 0; i < window->mUnk_58; i++) {
+                    window->mUnk_5a[i] = 0;
                 }
-                a0->mUnk_58 = 0;
+                window->mUnk_58 = 0;
             } else {
-                a0->mUnk_00 = 7;
-                a0->mUnk_0a = a0->mUnk_0c;
+                window->mUnk_00 = 7;
+                window->mUnk_0a = window->mUnk_0c;
             }
             break;
         case 2:
-            if ((a0->mUnk_08 & 2) == 0) {
-                a0->mUnk_00 = 4;
-                a0->mUnk_0a = v4;
+            if ((window->mUnk_08 & 2) == 0) {
+                window->mUnk_00 = 4;
+                window->mUnk_0a = firstWord;
             }
             break;
         case 8:
-            a0->mUnk_00 = 4;
-            a0->mUnk_0a = v4;
+            window->mUnk_00 = 4;
+            window->mUnk_0a = firstWord;
             break;
         case 3:
-            if (v12 != 0 && v12 < 11) {
-                a0->mUnk_04 = data_02130da4[v12];
+            if (firstByte != 0 && firstByte < 11) {
+                window->mUnk_04 = gCharFrameCounts[firstByte];
             }
             break;
         case 4:
-            a0->mUnk_0c = v4;
+            window->mUnk_0c = firstWord;
             break;
         case 7:
-            switch (v4) {
+            switch (firstWord) {
                 case 0:
-                    a0->mUnk_02 = 6;
+                    window->mUnk_02 = 6;
                     break;
                 case 1:
-                    a0->mUnk_02 = 7;
+                    window->mUnk_02 = 7;
                     break;
                 case 2:
-                    a0->mUnk_02 = 8;
+                    window->mUnk_02 = 8;
                     break;
             }
             break;
         case 9:
-            a0->mUnk_10 = v10;
+            window->mUnk_10 = advance;
             break;
         case 0x60000:
-            a0->mUnk_02 = 9;
-            a0->mUnk_1c = v4;
+            window->mUnk_02 = 9;
+            window->mUnk_1c = firstWord;
             break;
         case 0x10000:
-            a0->mUnk_02 = 4;
-            a0->mUnk_12 = v10;
+            window->mUnk_02 = 4;
+            window->mUnk_12 = advance;
             break;
         case 0x10001:
-            a0->mUnk_02 = 4;
-            a0->mUnk_12 = 2;
+            window->mUnk_02 = 4;
+            window->mUnk_12 = 2;
             break;
         case 0x10002:
-            a0->mUnk_02 = 4;
-            a0->mUnk_12 = 3;
+            window->mUnk_02 = 4;
+            window->mUnk_12 = 3;
             break;
         case 0x10003:
-            a0->mUnk_02 = 4;
-            a0->mUnk_12 = 4;
+            window->mUnk_02 = 4;
+            window->mUnk_12 = 4;
             break;
         case 0x40000:
-            a0->mUnk_08 |= 1;
+            window->mUnk_08 |= 1;
             break;
         case 0x60001:
-            a0->mUnk_02 = 10;
-            a0->mUnk_1c = v4;
+            window->mUnk_02 = 10;
+            window->mUnk_1c = firstWord;
             break;
         case 0x70000:
-            a0->mUnk_00 = 5;
-            a0->mUnk_02 = 5;
-            a0->mUnk_46 = 2;
-            a0->mUnk_48 = -1;
-            a0->mUnk_4c[0] = v6;
-            a0->mUnk_4c[1] = v7;
-            a0->mUnk_4c[2] = -1;
+            window->mUnk_00 = 5;
+            window->mUnk_02 = 5;
+            window->mUnk_46 = 2;
+            window->mUnk_48 = -1;
+            window->mUnk_4c[0] = firstArg;
+            window->mUnk_4c[1] = secondArg;
+            window->mUnk_4c[2] = -1;
             break;
         case 0x70001:
-            a0->mUnk_00 = 5;
-            a0->mUnk_02 = 5;
-            a0->mUnk_48 = -1;
-            a0->mUnk_46 = 3;
-            a0->mUnk_4c[0] = v6;
-            a0->mUnk_4c[1] = v7;
-            a0->mUnk_4c[2] = v8;
+            window->mUnk_00 = 5;
+            window->mUnk_02 = 5;
+            window->mUnk_48 = -1;
+            window->mUnk_46 = 3;
+            window->mUnk_4c[0] = firstArg;
+            window->mUnk_4c[1] = secondArg;
+            window->mUnk_4c[2] = thirdArg;
             break;
         case 0x70002:
-            a0->mUnk_00 = 5;
-            a0->mUnk_02 = 5;
-            a0->mUnk_46 = v10;
-            a0->mUnk_48 = -1;
-            a0->mUnk_4c[0] = v6;
-            a0->mUnk_4c[1] = -1;
-            a0->mUnk_4c[2] = -1;
+            window->mUnk_00 = 5;
+            window->mUnk_02 = 5;
+            window->mUnk_46 = advance;
+            window->mUnk_48 = -1;
+            window->mUnk_4c[0] = firstArg;
+            window->mUnk_4c[1] = -1;
+            window->mUnk_4c[2] = -1;
             break;
         case 0xff0000:
-            a0->mUnk_14 = v12 + 1;
+            window->mUnk_14 = firstByte + 1;
             break;
         case 0x30000:
         case 0x30002:
@@ -197,87 +197,87 @@ void func_020cc778(struct Unk020cbf5c *a0) {
         case 0x30013:
         case 0x30014:
         case 0x30015:
-            v9 = a0->mUnk_28(v3, v12);
-            v10 = 0;
-            a0->mUnk_38[a0->mUnk_34] = (u16 *) (v5 + (u32) a0->mUnk_38[a0->mUnk_34]);
-            a0->mUnk_34++;
-            a0->mUnk_38[a0->mUnk_34] = v9;
+            insert = window->mUnk_28(code, firstByte);
+            advance = 0;
+            window->mUnk_38[window->mUnk_34] = (u16 *) (tagLength + (u32) window->mUnk_38[window->mUnk_34]);
+            window->mUnk_34++;
+            window->mUnk_38[window->mUnk_34] = insert;
             break;
     }
-    if (v10 == 0) {
+    if (advance == 0) {
         return;
     }
-    a0->mUnk_38[a0->mUnk_34] = (u16 *) (v5 + (u32) a0->mUnk_38[a0->mUnk_34]);
-    switch (v3) {
+    window->mUnk_38[window->mUnk_34] = (u16 *) (tagLength + (u32) window->mUnk_38[window->mUnk_34]);
+    switch (code) {
         case 0:
         case 1:
-            v9 = a0->mUnk_38[a0->mUnk_34];
-            if (*v9 == 10) {
-                a0->mUnk_38[a0->mUnk_34] = v9 + 1;
+            insert = window->mUnk_38[window->mUnk_34];
+            if (*insert == MESSAGE_CHAR_NEWLINE) {
+                window->mUnk_38[window->mUnk_34] = insert + 1;
             }
             break;
     }
 }
 
-s32 func_020cc580(struct Unk020cbf5c *a0) {
-    s32 v1;
-    struct Unk020cb9f8B *v3;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+s32 UpdateScriptWindowText(struct Unk020cbf5c *window) {
+    BOOL ready;
+    struct FlowNode *node;
+    BOOL typed;
+    s32 code;
+    s32 depth;
+    s32 nextNode;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = a0->mUnk_30;
-    if (!a0->mUnk_38[a0->mUnk_34]) {
-        a0->mUnk_02 = 3;
-        a0->mUnk_38[a0->mUnk_34] = func_020cbc18(a0->mUnk_2c, v3->mUnk_02);
-        return v2;
+    ready = FALSE;
+    typed = FALSE;
+    node = window->mUnk_30;
+    if (!window->mUnk_38[window->mUnk_34]) {
+        window->mUnk_02 = 3;
+        window->mUnk_38[window->mUnk_34] = GetMessageText(window->mUnk_2c, node->mMessageIndex);
+        return typed;
     } else {
-        a0->mUnk_06++;
-        if (a0->mUnk_06 >= a0->mUnk_04) {
-            a0->mUnk_06 = v1;
-            v1 = 1;
+        window->mUnk_06++;
+        if (window->mUnk_06 >= window->mUnk_04) {
+            window->mUnk_06 = ready;
+            ready = TRUE;
         }
-        if (v1 != 0) {
-            v4 = *a0->mUnk_38[a0->mUnk_34];
-            if (v4 == 0x1a) {
-                func_020cc778(a0);
+        if (ready != 0) {
+            code = *window->mUnk_38[window->mUnk_34];
+            if (code == MESSAGE_CHAR_TAG) {
+                ProcessScriptWindowTag(window);
             } else {
-                if (a0->mUnk_10 != 0) {
-                    v4 = func_020cb204(v4);
-                    a0->mUnk_10 = 0;
+                if (window->mUnk_10 != 0) {
+                    code = GetUpperCaseChar(code);
+                    window->mUnk_10 = 0;
                 }
-                if (v4 != 0) {
-                    a0->mUnk_5a[a0->mUnk_58] = v4;
-                    a0->mUnk_58++;
+                if (code != 0) {
+                    window->mUnk_5a[window->mUnk_58] = code;
+                    window->mUnk_58++;
                 }
-                v2 = 1;
-                if (v4 == 0) {
-                    v5 = a0->mUnk_34;
-                    if (v5 == 0) {
-                        if (a0->mUnk_1a != 1) {
-                            v6 = v3->mUnk_04;
-                            if (v6 != 0xffff) {
-                                a0->mUnk_30 = func_020cb9f8(a0->mUnk_2c, v6);
-                                ResetScriptWindowText_inline(a0);
+                typed = TRUE;
+                if (code == 0) {
+                    depth = window->mUnk_34;
+                    if (depth == 0) {
+                        if (window->mUnk_1a != 1) {
+                            nextNode = node->mParam;
+                            if (nextNode != 0xffff) {
+                                window->mUnk_30 = GetFlowNode(window->mUnk_2c, nextNode);
+                                ResetScriptWindowText_inline(window);
                             } else {
-                                a0->mUnk_00 = 2;
+                                window->mUnk_00 = 2;
                             }
                         } else {
-                            a0->mUnk_00 = 6;
-                            a0->mUnk_0a = a0->mUnk_0c;
+                            window->mUnk_00 = 6;
+                            window->mUnk_0a = window->mUnk_0c;
                         }
                     } else {
-                        a0->mUnk_38[v5] = 0;
-                        a0->mUnk_34--;
+                        window->mUnk_38[depth] = NULL;
+                        window->mUnk_34--;
                     }
                 } else {
-                    (*(u16 **) ((u8 *) a0 + a0->mUnk_34 * 4 + 0x38))++;
+                    (*(u16 **) ((u8 *) window + window->mUnk_34 * 4 + 0x38))++;
                 }
             }
         }
     }
-    return v2;
+    return typed;
 }

@@ -47,7 +47,7 @@ void UpdateFriendInfoCells(struct FriendInfoScene *scene) {
     u8 firstMark;
     u8 secondMark;
 
-    profile = func_020cd9cc(scene->mFriendIndex);
+    profile = GetFriendRecord(scene->mFriendIndex);
     for (i = 0; i < 0x16; i++) {
         if (scene->mState != FRIEND_INFO_STATE_BG_IN && scene->mState != FRIEND_INFO_STATE_BG_OUT) {
             SetCellVisible(2, gFriendInfoCellIds[i], TRUE);
@@ -77,10 +77,10 @@ void UpdateFriendInfoCells(struct FriendInfoScene *scene) {
         return;
     }
     for (i = 0; i < 3; i++) {
-        if (profile->mUnk_68[i].mBreed != 0xffff) {
+        if (profile->mDogs[i].mBreed != 0xffff) {
             SetCellVisible(2, gFriendDogCellIds[dogSlot], TRUE);
             SetCellShift(2, gFriendDogCellIds[dogSlot], scene->mCellShiftX << 4 >> 0x10, 0);
-            if (profile->mUnk_68[i].mMarkKind == 0) {
+            if (profile->mDogs[i].mMarkKind == 0) {
                 SetCellVisible(2, gFriendDogMarkCellIds[dogSlot][0], TRUE);
                 SetCellVisible(2, gFriendDogMarkCellIds[dogSlot][1], FALSE);
             } else {

@@ -51,8 +51,8 @@ BOOL IsDogRestedForWalk(struct DogSaveData *dog, struct RTCDate *date, struct RT
     BOOL rested;
 
     rested = FALSE;
-    if (func_020cd6bc(&dog->mWalkStamp) != 0) {
-        if (func_020cd01c(&dog->mWalkStamp, date, time) >= WALK_REST_SECONDS) {
+    if (IsTimeStampValid(&dog->mWalkStamp) != 0) {
+        if (MeasureSecondsSinceStamp(&dog->mWalkStamp, date, time) >= WALK_REST_SECONDS) {
             rested = TRUE;
         }
     } else {
@@ -75,8 +75,8 @@ s32 GetTrickLessonRefusal(struct DogSaveData *dog, struct RTCDate *date, struct 
 
     stamp = &dog->mLessonStamp;
     refusal = TRICK_REFUSAL_NONE;
-    if (func_020cd6bc(stamp) != 0) {
-        if (func_020ccf24(stamp, date, time) == 0) {
+    if (IsTimeStampValid(stamp) != 0) {
+        if (IsNewDaySinceStamp(stamp, date, time) == 0) {
             if (dog->mLessonCount >= dog->mLessonMax) {
                 refusal = TRICK_REFUSAL_LESSONS;
             } else {
@@ -122,8 +122,8 @@ void AddTrickLesson(struct DogSaveData *dog, struct RTCDate *date, struct RTCTim
     OwnerInfo ownerInfo;
 
     stamp = &dog->mLessonStamp;
-    if (func_020cd6bc(stamp) != 0) {
-        if (func_020ccf24(stamp, date, time) != 0) {
+    if (IsTimeStampValid(stamp) != 0) {
+        if (IsNewDaySinceStamp(stamp, date, time) != 0) {
             extra = PickRandomBelow(OS_GetTick(), 2);
             dog->mLessonCount = 1;
             dog->mLessonMax = extra + 3;
@@ -155,7 +155,7 @@ BOOL IsContestLimitReached(struct DogSaveData *dog, struct RTCDate *date, struct
 
     stamp = &dog->mContestStamp;
     reached = FALSE;
-    if (func_020cd6bc(stamp) != 0 && func_020ccf24(stamp, date, time) == 0 && dog->mContestCount >= 3) {
+    if (IsTimeStampValid(stamp) != 0 && IsNewDaySinceStamp(stamp, date, time) == 0 && dog->mContestCount >= 3) {
         reached = TRUE;
     }
     return reached;
@@ -168,8 +168,8 @@ void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTi
     OwnerInfo ownerInfo;
 
     stamp = &dog->mContestStamp;
-    if (func_020cd6bc(stamp) != 0) {
-        if (func_020ccf24(stamp, date, time) != 0) {
+    if (IsTimeStampValid(stamp) != 0) {
+        if (IsNewDaySinceStamp(stamp, date, time) != 0) {
             dog->mContestCount = 1;
         } else {
             entries = &dog->mContestCount;
@@ -205,7 +205,7 @@ void GetDogTrickVoice(void *dest, s32 dogSlot, s32 trickIndex) {
     struct SaveArea *block;
     struct TrickSound *sound;
 
-    block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
+    block = &(&gSaveData->mDogAndSoundColBlocks[3])[(s16) dogSlot];
     sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(sound->mVoice, dest, 0x13c);
 }
@@ -214,7 +214,7 @@ void GetHotelTrickVoice(void *dest, s32 hotelSlot, s32 trickIndex) {
     struct SaveArea *block;
     struct TrickSound *sound;
 
-    block = &gSaveData->mUnk_155c[(s16) hotelSlot];
+    block = &gSaveData->mHotelSoundColBlocks[(s16) hotelSlot];
     sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(sound->mVoice, dest, 0x13c);
 }
@@ -223,7 +223,7 @@ void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex) {
     struct SaveArea *block;
     struct TrickSound *sound;
 
-    block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
+    block = &(&gSaveData->mDogAndSoundColBlocks[3])[(s16) dogSlot];
     sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(voice, sound->mVoice, 0x13c);
     sound->mSaveFlags |= 1;
@@ -233,7 +233,7 @@ void SetHotelTrickVoice(struct Unk020d5e78B *voice, s32 hotelSlot, s32 trickInde
     struct SaveArea *block;
     struct TrickSound *sound;
 
-    block = &gSaveData->mUnk_155c[(s16) hotelSlot];
+    block = &gSaveData->mHotelSoundColBlocks[(s16) hotelSlot];
     sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(voice, sound->mVoice, 0x13c);
     sound->mSaveFlags |= 1;
@@ -243,7 +243,7 @@ void GetDogTrickPattern(void *dest, s32 dogSlot, s32 trickIndex) {
     struct SaveArea *block;
     struct TrickSound *sound;
 
-    block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
+    block = &(&gSaveData->mDogAndSoundColBlocks[3])[(s16) dogSlot];
     sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(sound->mPattern, dest, 0x40);
 }
@@ -252,7 +252,7 @@ void GetHotelTrickPattern(void *dest, s32 hotelSlot, s32 trickIndex) {
     struct SaveArea *block;
     struct TrickSound *sound;
 
-    block = &gSaveData->mUnk_155c[(s16) hotelSlot];
+    block = &gSaveData->mHotelSoundColBlocks[(s16) hotelSlot];
     sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(sound->mPattern, dest, 0x40);
 }
@@ -261,7 +261,7 @@ void SetDogTrickPattern(void *pattern, s32 dogSlot, s32 trickIndex) {
     struct SaveArea *block;
     struct TrickSound *sound;
 
-    block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
+    block = &(&gSaveData->mDogAndSoundColBlocks[3])[(s16) dogSlot];
     sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(pattern, sound->mPattern, 0x40);
     sound->mSaveFlags |= 1;
@@ -271,7 +271,7 @@ void SetHotelTrickPattern(struct Unk020d5e78C *pattern, s32 hotelSlot, s32 trick
     struct SaveArea *block;
     struct TrickSound *sound;
 
-    block = &gSaveData->mUnk_155c[(s16) hotelSlot];
+    block = &gSaveData->mHotelSoundColBlocks[(s16) hotelSlot];
     sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(pattern, sound->mPattern, 0x40);
     sound->mSaveFlags |= 1;
@@ -285,7 +285,7 @@ BOOL HasGiftableItem(void) {
 
     found = FALSE;
     for (i = 0; i < 0xc8; i++) {
-        slot = &gSaveData->mMainData->mUnk_248[i];
+        slot = &gSaveData->mMainData->mItems[i];
         if (slot->mCount > 0) {
             item = FindItem(slot->mKind, slot->mId);
             if (item->mCategory != 7 && item->mShopBits != 0x80) {
@@ -306,13 +306,13 @@ s32 RefreshDiscId(void) {
     s8 kind;
     s16 itemId;
     struct OwnedItem *slot;
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
 
     owned = 0;
-    discId = gSaveData->mMainData->mUnk_60.mUnk_1e;
+    discId = gSaveData->mMainData->mOwnerStatus.mSelectedDisc;
     lowestId = 0x89;
     for (i = 0; i < 0xc8; i++) {
-        slot = &gSaveData->mMainData->mUnk_248[i];
+        slot = &gSaveData->mMainData->mItems[i];
         count = slot->mCount;
         itemId = slot->mId;
         kind = slot->mKind;
@@ -329,7 +329,7 @@ s32 RefreshDiscId(void) {
     if (owned == 0) {
         discId = lowestId;
         registry = gSaveData->mMainData;
-        registry->mUnk_60.mUnk_1e = lowestId;
+        registry->mOwnerStatus.mSelectedDisc = lowestId;
         registry->mDirtyFlags |= 1;
     }
     return discId;
@@ -348,9 +348,9 @@ static inline s32 CountItem2(s32 kind, s32 itemId) {
         s32 slotCount;
 
         if (i != 0) {
-            slot = (struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + offset);
+            slot = (struct OwnedItem *) ((u8 *) gSaveData->mMainData->mItems + offset);
         } else {
-            slot = (struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4);
+            slot = (struct OwnedItem *) ((u8 *) gSaveData->mMainData->mItems + i * 4);
         }
         slotId = slot->mId;
         slotKind = slot->mKind;
@@ -377,7 +377,7 @@ BOOL HasDisc(void) {
 
     found = FALSE;
     for (i = 0; i < 0xc8; i++) {
-        slot = &gSaveData->mMainData->mUnk_248[i];
+        slot = &gSaveData->mMainData->mItems[i];
         count = slot->mCount;
         itemId = slot->mId;
         kind = slot->mKind;
@@ -390,7 +390,7 @@ BOOL HasDisc(void) {
 }
 
 struct OwnedItem *GetItemSlot(s32 index) {
-    return &gSaveData->mMainData->mUnk_248[index];
+    return &gSaveData->mMainData->mItems[index];
 }
 
 static inline void SetItemSlot(struct OwnedItem *slot, s16 itemId, s32 kind, s8 count) {
@@ -412,17 +412,17 @@ static inline void SetItemSlot(struct OwnedItem *slot, s16 itemId, s32 kind, s8 
 }
 
 void AddItem(void *item, s32 amount) {
-    struct Unk02131554 *key;
+    struct ItemKey *key;
     s32 foundIndex;
     s32 freeIndex;
-    struct Unk020ce118 *registry;
+    struct RegistrySaveData *registry;
     s16 i;
     struct OwnedItem *slot;
     s32 oldCount;
     s16 newCount;
     s32 slotId;
-    struct Unk02131554 bonusKey;
-    struct Unk02131554 bonusKey2;
+    struct ItemKey bonusKey;
+    struct ItemKey bonusKey2;
 
     if (amount == 0) {
         return;
@@ -432,10 +432,10 @@ void AddItem(void *item, s32 amount) {
     freeIndex = -1;
     registry = gSaveData->mMainData;
     for (i = 0; i < 0xc8; i++) {
-        slot = &registry->mUnk_248[i];
+        slot = &registry->mItems[i];
         if (slot->mCount > 0) {
             slotId = slot->mId;
-            if (key->mUnk_00 == slot->mKind && key->mUnk_02 == slotId) {
+            if (key->mKind == slot->mKind && key->mItemId == slotId) {
                 foundIndex = i;
                 break;
             }
@@ -444,7 +444,7 @@ void AddItem(void *item, s32 amount) {
         }
     }
     if (foundIndex >= 0) {
-        slot = &registry->mUnk_248[foundIndex];
+        slot = &registry->mItems[foundIndex];
         oldCount = slot->mCount;
         if (amount > 0) {
             newCount = oldCount + amount;
@@ -460,19 +460,19 @@ void AddItem(void *item, s32 amount) {
             SetItemSlot(slot, -1, -1, newCount);
         }
     } else {
-        slot = &registry->mUnk_248[freeIndex];
-        SetItemSlot(slot, key->mUnk_02, key->mUnk_00, amount);
-        if (key->mUnk_00 == 0 && key->mUnk_02 == 0x1c) {
+        slot = &registry->mItems[freeIndex];
+        SetItemSlot(slot, key->mItemId, key->mKind, amount);
+        if (key->mKind == 0 && key->mItemId == 0x1c) {
             if (CountItem2(4, 0x12) <= 0) {
-                bonusKey.mUnk_00 = 4;
-                bonusKey.mUnk_02 = 0x12;
+                bonusKey.mKind = 4;
+                bonusKey.mItemId = 0x12;
                 AddItem(&bonusKey, 1);
             }
         }
-        if (key->mUnk_00 == 1 && key->mUnk_02 == 0x3a) {
+        if (key->mKind == 1 && key->mItemId == 0x3a) {
             if (CountItem2(4, 0x13) <= 0) {
-                bonusKey2.mUnk_00 = 4;
-                bonusKey2.mUnk_02 = 0x13;
+                bonusKey2.mKind = 4;
+                bonusKey2.mItemId = 0x13;
                 AddItem(&bonusKey2, 1);
             }
         }

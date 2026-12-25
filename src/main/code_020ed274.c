@@ -107,16 +107,16 @@ u16 *CopyConsoleMessage(s32 layer, s32 fileIndex, s32 messageId, s32 args) {
     struct Console *console;
 
     console = gConsole;
-    func_020cbaf0(console->mLayers[layer].mMessages[fileIndex], messageId, args, console->mTextBuffer, 0x200);
+    CopyMessageText(console->mLayers[layer].mMessages[fileIndex], messageId, args, console->mTextBuffer, 0x200);
     return gConsole->mTextBuffer;
 }
 
 u16 *GetConsoleMessage(s32 layer, s32 fileIndex, s32 messageId, s32 args) {
-    return func_020cbbe8(gConsole->mLayers[layer].mMessages[fileIndex], messageId, args);
+    return GetMessageTextById(gConsole->mLayers[layer].mMessages[fileIndex], messageId, args);
 }
 
 void SetConsoleMessageFile(s32 layer, s32 fileIndex, s32 sourceIndex) {
-    gConsole->mLayers[layer].mMessages[fileIndex] = data_02159e30->mUnk_04[sourceIndex];
+    gConsole->mLayers[layer].mMessages[fileIndex] = gMessageFiles->mUnk_04[sourceIndex];
 }
 
 void SetConsoleMainOamBuffer(struct Unk02006cb4 *oam) {
