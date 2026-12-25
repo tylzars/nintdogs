@@ -78,7 +78,7 @@ void func_020aa02c(struct ItemObject *a0) {
     v4 = func_02044980(a0->mStatus.mUnk_10);
     func_020bd064(v3, 1, &b12);
     func_020bd064(v3, 2, &b24);
-    v5 = func_020dc3d4(v4, &b12, 0xe66) != 0 ? 1 : func_020dc3d4(v4, &b24, 0xe66) != 0;
+    v5 = IsTouchPressedNear(v4, &b12, 0xe66) != 0 ? 1 : IsTouchPressedNear(v4, &b24, 0xe66) != 0;
     if (v5 != 0) {
         func_020afa38(a0, 0x2ccc);
         return;
@@ -101,7 +101,7 @@ s32 func_020a9f20(struct ItemObject *a0) {
     v2 = func_02044980(a0->mStatus.mUnk_10);
     v3 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_020a80bc(a0, &b24, 0x8000);
-    func_020dc53c(v2, b0, &b24);
+    GetTouchPointFacingCamera(v2, b0, &b24);
     func_020a8ac8(a0, v3, b12);
     if (v1->mUnk_1c == 0) {
         func_020aa73c(a0, b0, b12);
@@ -207,7 +207,7 @@ void func_020a9ae4(struct ItemObject *a0) {
             v4 = func_02044980(a0->mStatus.mUnk_10);
             func_020bd064(v3, 1, &b12);
             func_020bd064(v3, 2, b24);
-            v5 = func_020dc3d4(v4, &b12, 0xe66) != 0 ? 1 : func_020dc3d4(v4, b24, 0xe66) != 0;
+            v5 = IsTouchPressedNear(v4, &b12, 0xe66) != 0 ? 1 : IsTouchPressedNear(v4, b24, 0xe66) != 0;
             if (v5 == 0) {
                 return;
             }

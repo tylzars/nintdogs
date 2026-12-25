@@ -118,7 +118,7 @@ void func_020b27dc(struct ItemObject *a0) {
         func_020afbc4(a0);
         return;
     }
-    if (func_020dc3d4(v2, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
+    if (IsTouchPressedNear(v2, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
         return;
     }
     func_020afbf4(a0);
@@ -135,7 +135,7 @@ void func_020b2748(struct ItemObject *a0, s32 a1) {
         func_020afbc4(a0);
         return;
     }
-    if (func_020dc3d4(v1, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
+    if (IsTouchPressedNear(v1, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
         return;
     }
     func_020afbf4(a0);
@@ -157,7 +157,7 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
 
     v1 = func_02044980(0);
     func_020a80bc(a0, &b20, a7);
-    func_020dc53c(v1, &a0->mMotion.mPos, &b20);
+    GetTouchPointFacingCamera(v1, &a0->mMotion.mPos, &b20);
     func_020a7fdc(a0, &a0->mMotion.mRotation);
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0) {
         return;

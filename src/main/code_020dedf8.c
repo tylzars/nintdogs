@@ -39,9 +39,9 @@
 #include "ov006/code_021625d0.h"
 #include "registers.h"
 
-void func_020dedf8(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
+void EnterNextFieldState(struct Unk0203b934_108 *control) {
+    s32 prevState;
+    s32 state;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -53,14 +53,14 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
     s32 v11;
     u32 v12;
 
-    v1 = a0->mUnk_26;
-    a0->mUnk_26 = a0->mUnk_28;
-    a0->mUnk_28 = 0;
-    a0->mUnk_2a = 0;
-    a0->mUnk_2e = 0;
-    a0->mUnk_30 = 0;
-    v2 = a0->mUnk_26;
-    switch (v2) {
+    prevState = control->mUnk_26;
+    control->mUnk_26 = control->mUnk_28;
+    control->mUnk_28 = 0;
+    control->mUnk_2a = 0;
+    control->mUnk_2e = 0;
+    control->mUnk_30 = 0;
+    state = control->mUnk_26;
+    switch (state) {
         case 2:
             reg_GX_POWCNT |= 0x8000;
             RequestHomeScene();
@@ -72,38 +72,38 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             break;
         case 9:
             reg_GX_POWCNT |= 0x8000;
-            OpenMessageWindow(0, 0x4c4, 0, 0, 0);
+            OpenMessageWindow(0, 0x4c4, NULL, NULL, NULL);
             break;
         case 0xa:
             v3 = data_02159e7c->mUnk_00;
             switch (v3) {
                 case 0xa:
-                    if (a0->mUnk_134 != -3) {
-                        OpenMessageWindow(2, 0xd50, 0, 0, 0);
+                    if (control->mUnk_134 != -3) {
+                        OpenMessageWindow(2, 0xd50, NULL, NULL, NULL);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                        OpenMessageWindow(2, 0xd50, 1, func_020df894, 0);
+                        OpenMessageWindow(2, 0xd50, 1, func_020df894, NULL);
                     } else {
                         OpenMessageWindow(2, 0xd50, 1, func_020df894, 1);
                     }
                     break;
                 case 3:
-                    if (a0->mUnk_134 != -3) {
-                        OpenMessageWindow(6, 0x1edd, 0, 0, 1);
+                    if (control->mUnk_134 != -3) {
+                        OpenMessageWindow(6, 0x1edd, NULL, NULL, 1);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                        OpenMessageWindow(6, 0x1ede, 0, func_020df894, 0);
+                        OpenMessageWindow(6, 0x1ede, NULL, func_020df894, NULL);
                     } else {
                         OpenMessageWindow(6, 0x1ede, 0, func_020df894, 1);
                     }
                     break;
                 case 0xb:
-                    if (a0->mUnk_130 != -3) {
-                        OpenMessageWindow(2, 0xd16, 0, 0, 0);
+                    if (control->mUnk_130 != -3) {
+                        OpenMessageWindow(2, 0xd16, NULL, NULL, NULL);
                     } else {
-                        OpenMessageWindow(2, 0xd17, 0, func_020df8dc, 0);
+                        OpenMessageWindow(2, 0xd17, NULL, func_020df8dc, NULL);
                     }
                     break;
                 case 0x12:
-                    OpenMessageWindow(2, 0xc8b, 0, 0, 0);
+                    OpenMessageWindow(2, 0xc8b, NULL, NULL, NULL);
                     break;
             }
             break;
@@ -111,61 +111,61 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             v4 = data_02159e7c->mUnk_00;
             switch (v4) {
                 case 9:
-                    if (a0->mUnk_7c == -1) {
-                        a0->mUnk_7c = 0x70;
-                        if (a0->mUnk_7c != -1) {
-                            if (a0->mUnk_76 == 0) {
-                                a0->mUnk_76 = 1;
+                    if (control->mUnk_7c == -1) {
+                        control->mUnk_7c = 0x70;
+                        if (control->mUnk_7c != -1) {
+                            if (control->mUnk_76 == 0) {
+                                control->mUnk_76 = 1;
                             } else {
-                                func_020dc1e8(a0);
+                                RequestFieldItemCreate(control);
                             }
                         }
                     }
                     break;
                 case 0xb:
-                    OpenMessageWindow(2, 0xcf9, 0, func_020ea260, 0);
+                    OpenMessageWindow(2, 0xcf9, NULL, func_020ea260, NULL);
                     func_020b95a0(&func_020a5fcc()->mUnk_88, 2);
-                    a0->mUnk_7c = 0x71;
-                    if (a0->mUnk_7c != -1) {
-                        if (a0->mUnk_76 == 0) {
-                            a0->mUnk_76 = 1;
+                    control->mUnk_7c = 0x71;
+                    if (control->mUnk_7c != -1) {
+                        if (control->mUnk_76 == 0) {
+                            control->mUnk_76 = 1;
                         } else {
-                            func_020dc1e8(a0);
+                            RequestFieldItemCreate(control);
                         }
                     }
                     break;
                 default:
-                    OpenMessageWindow(2, 0xce4, 0, func_020ea260, 0);
+                    OpenMessageWindow(2, 0xce4, NULL, func_020ea260, NULL);
                     func_020426ec();
                     func_020b95a0(&func_020a5fcc()->mUnk_88, 2);
-                    a0->mUnk_7c = 0x70;
-                    if (a0->mUnk_7c != -1) {
-                        if (a0->mUnk_76 == 0) {
-                            a0->mUnk_76 = 1;
+                    control->mUnk_7c = 0x70;
+                    if (control->mUnk_7c != -1) {
+                        if (control->mUnk_76 == 0) {
+                            control->mUnk_76 = 1;
                         } else {
-                            func_020dc1e8(a0);
+                            RequestFieldItemCreate(control);
                         }
                     }
                     break;
             }
-            a0->mUnk_102 = 0;
+            control->mUnk_102 = 0;
             break;
         case 0x11:
-            OpenMessageWindow(2, 0xcfb, 0, func_020e9510, 0);
+            OpenMessageWindow(2, 0xcfb, NULL, func_020e9510, NULL);
             break;
         case 0x12:
             reg_GX_POWCNT |= 0x8000;
-            v5 = a0->mUnk_118;
+            v5 = control->mUnk_118;
             switch (v5) {
                 case 0:
                     if (GetTutorialStage() >= 1) {
-                        OpenMessageWindow(2, 0xc26, 1, func_020ec610, 0);
+                        OpenMessageWindow(2, 0xc26, 1, func_020ec610, NULL);
                     } else {
-                        OpenMessageWindow(2, 0xc26, 0, func_020ec610, 0);
+                        OpenMessageWindow(2, 0xc26, NULL, func_020ec610, NULL);
                     }
                     break;
                 case 0x18:
-                    OpenMessageWindow(2, 0xc54, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc54, NULL, func_020ec610, NULL);
                     break;
                 case 0x19:
                     RequestWallpaperScene();
@@ -183,21 +183,21 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             break;
         case 0x14:
             reg_GX_POWCNT &= ~0x8000;
-            v6 = a0->mUnk_118;
+            v6 = control->mUnk_118;
             switch (v6) {
                 case 0x11:
-                    OpenMessageWindow(2, 0xc4e, 1, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc4e, 1, func_020ec610, NULL);
                     break;
                 case 0x16:
-                    OpenMessageWindow(2, 0xc52, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc52, NULL, func_020ec610, NULL);
                     break;
                 case 0x1a:
-                    OpenMessageWindow(2, 0xc58, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc58, NULL, func_020ec610, NULL);
                     break;
             }
             break;
         case 0x13:
-            RequestKeyboardScene(8, 0, 0);
+            RequestKeyboardScene(8, 0, NULL);
             break;
         case 7:
             reg_GX_POWCNT |= 0x8000;
@@ -221,10 +221,10 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             ResetKeepButtons();
             break;
         case 6:
-            if (v1 == 2) {
+            if (prevState == 2) {
                 func_02034f60();
             }
-            v8 = a0->mUnk_7c - 0x4f;
+            v8 = control->mUnk_7c - 0x4f;
             switch (v8) {
                 case 0:
                 case 1:
@@ -289,22 +289,22 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             break;
         case 0x15:
             reg_GX_POWCNT |= 0x8000;
-            RequestKeyboardScene(0xb, 0, 0);
+            RequestKeyboardScene(0xb, 0, NULL);
             break;
         case 0x19:
-            OpenMessageWindow(2, 0xc20, 0, func_020eac04, 0);
+            OpenMessageWindow(2, 0xc20, NULL, func_020eac04, NULL);
             break;
         case 0x28:
             func_ov004_0215a8bc();
             reg_GX_POWCNT |= 0x8000;
-            OpenMessageWindow(7, 0x1f41, 0, 0, 1);
+            OpenMessageWindow(7, 0x1f41, NULL, NULL, 1);
             func_ov004_0215a10c();
             func_ov004_0216c78c();
             break;
         case 0x29:
             reg_GX_POWCNT &= ~0x8000;
             ResetMessageWindow();
-            OpenMessageWindow(7, 0x1f42, 0, 0, 1);
+            OpenMessageWindow(7, 0x1f42, NULL, NULL, 1);
             func_ov004_0215a174();
             func_ov004_0216c680();
             break;
@@ -314,26 +314,26 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
         case 0x2b:
             v10 = GetTrainerPoints();
             if (v10 <= 0x77) {
-                OpenMessageWindow(7, 0x1f5e, 0, func_020e5f6c, 0);
+                OpenMessageWindow(7, 0x1f5e, NULL, func_020e5f6c, NULL);
             } else if (v10 <= 0x12b) {
-                OpenMessageWindow(7, 0x1f5f, 0, func_020e5f6c, 0);
+                OpenMessageWindow(7, 0x1f5f, NULL, func_020e5f6c, NULL);
             } else if (v10 <= 0x1f3) {
-                OpenMessageWindow(7, 0x1f60, 0, func_020e5f6c, 0);
+                OpenMessageWindow(7, 0x1f60, NULL, func_020e5f6c, NULL);
             } else {
                 v11 = func_ov004_0215a0c8();
                 if (v11 != 0) {
                     v12 = func_ov004_0215a0a0();
                     if (v12 >= 6) {
-                        OpenMessageWindow(7, 0x1f57, 0, func_020e5f6c, 0);
+                        OpenMessageWindow(7, 0x1f57, NULL, func_020e5f6c, NULL);
                     } else if (v12 >= 5) {
-                        OpenMessageWindow(7, 0x1f56, 0, func_020e5f6c, 0);
+                        OpenMessageWindow(7, 0x1f56, NULL, func_020e5f6c, NULL);
                     } else if (v12 >= 1) {
-                        OpenMessageWindow(7, 0x1f55, 0, func_020e5f6c, 0);
+                        OpenMessageWindow(7, 0x1f55, NULL, func_020e5f6c, NULL);
                     } else {
-                        OpenMessageWindow(7, 0x1f58, 0, func_020e5f6c, 0);
+                        OpenMessageWindow(7, 0x1f58, NULL, func_020e5f6c, NULL);
                     }
                 } else {
-                    OpenMessageWindow(7, 0x1f59, 0, func_020e5f6c, 0);
+                    OpenMessageWindow(7, 0x1f59, NULL, func_020e5f6c, NULL);
                 }
             }
             break;
@@ -353,5 +353,5 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
     } else if (func_02003a34() != 0) {
         func_02003d80(0x14);
     }
-    a0->mUnk_2c = 0;
+    control->mUnk_2c = 0;
 }

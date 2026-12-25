@@ -132,12 +132,12 @@ void func_020ae5b4(struct ItemObject *a0) {
         func_020a80bc(a0, &b0, 0xb000);
         if (a0->mStatus.mState == 2) {
             v1->mUnk_00[0] = b0;
-            if (func_020dc3d4(v2, v1->mUnk_00, 0x4000) != 0) {
+            if (IsTouchPressedNear(v2, v1->mUnk_00, 0x4000) != 0) {
                 func_020afbf4(a0);
                 func_0208b9c8(&a0->mSound, 5);
             }
         } else {
-            func_020dc53c(v2, v1, &b0);
+            GetTouchPointFacingCamera(v2, v1, &b0);
             if (v1->mUnk_00[0].y < 0) {
                 v1->mUnk_00[0].y = 0;
             }
@@ -1126,7 +1126,7 @@ void func_020ac8bc(struct ItemObject *a0, Vec3 *a1) {
     } else {
         func_020b1314(a0, a1, data_0213ea88, data_0213ea84, -1);
     }
-    func_020dc688(0);
+    ScoreDiscCatch(0);
 }
 
 void func_020ac82c(struct ItemObject *a0, Vec3 *a1) {
@@ -1174,9 +1174,9 @@ void func_020ac754(struct ItemObject *a0, s32 a1) {
         case 1:
         case 3:
             if (func_02033f30(v1) != 0 || func_02033ee8(v1) != 0) {
-                func_020dc688(2);
+                ScoreDiscCatch(2);
             } else {
-                func_020dc688(1);
+                ScoreDiscCatch(1);
             }
             func_020afb54(a0, a1);
             data_02159e94->mUnk_50 = 0;
@@ -1302,7 +1302,7 @@ s32 func_020ac014(struct ItemObject *a0) {
 
         func_020a99c0((s32) v1, &a0->mMotion.mPos, &b0, &b1, &b2);
         func_020a80bc(a0, &b3, 0x7000);
-        func_020dc53c(v1, &a0->mMotion.mPos, &b3);
+        GetTouchPointFacingCamera(v1, &a0->mMotion.mPos, &b3);
         v4 = FX_Div((data_02159e94->mUnk_86 << 12) / 127, data_0213ea14);
         if (v4 > 0x1000) {
             v4 = 0x1000;
@@ -2272,7 +2272,7 @@ void func_020aa218(struct ItemObject *a0) {
     v1 = func_02044980(a0->mStatus.mUnk_10);
     v2 = a0->mWork;
     func_020a80bc(a0, &b20, 0x8000);
-    func_020dc53c(v1, b8, &b20);
+    GetTouchPointFacingCamera(v1, b8, &b20);
     if (v2->mUnk_1c == 0) {
         func_020aa73c(a0, b8, 0);
     } else {

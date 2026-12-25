@@ -90,7 +90,7 @@ void func_020f45a8(struct KeepState *a0) {
     }
     v2 = 0;
     if (gItemManager != NULL) {
-        v2 = func_020dc654();
+        v2 = GetFieldItemState();
     }
     switch (v2) {
         case 0:

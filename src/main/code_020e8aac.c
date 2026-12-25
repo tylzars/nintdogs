@@ -60,14 +60,14 @@
 
 struct Unk02159eb0B *data_02159eb0;
 
-s32 func_020e8aac(struct Unk020d9518 *a0) {
+s32 func_020e8aac(struct DogSelectArgs *a0) {
     struct Unk02159eb0B *v1;
     enum { func_020e8aac_enum } v3;
     s32 v2;
     struct Unk02002e48 b0;
-    struct Unk020d9440 b28;
+    struct NetFieldArgs b28;
 
-    func_020d9440(&b28);
+    InitNetFieldArgs(&b28);
     v1 = func_020038a8(func_02002e48(func_02002e50()), 0x2610);
     func_020e559c(v1);
     v3 = (s32) &v1->mUnk_260c;
@@ -75,7 +75,7 @@ s32 func_020e8aac(struct Unk020d9518 *a0) {
     ((struct Unk020e85f4B *) v3)->mUnk_02 = -1;
     data_02159eb0 = v1;
     if (HasGiftableItem() != 0) {
-        func_020d93e0(a0->mUnk_06);
+        SetupNetItemField(a0->mDogIndex);
         func_02002fc0(&b0, RunField);
         func_02002e60(&b0, &b28);
     }
@@ -83,11 +83,11 @@ s32 func_020e8aac(struct Unk020d9518 *a0) {
         func_02002fc0(&b0, func_020ec9bc);
         func_02002e60(&b0, 0);
     }
-    func_020d9380(a0->mUnk_06);
+    SetupNetConnectField(a0->mDogIndex);
     func_02002fc0(&b0, RunField);
     v2 = func_02002e60(&b0, &b28);
     if (v2 == 0xc) {
-        func_020d9018(a0->mUnk_06, data_02159eb0);
+        SetupNetPlayField(a0->mDogIndex, data_02159eb0);
         func_02002fc0(&b0, RunField);
         func_02002e60(&b0, &b28);
     }

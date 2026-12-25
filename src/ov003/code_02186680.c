@@ -87,7 +87,7 @@ void func_ov003_02186e50(struct DogObject *a0, s32 a1, s32 a2) {
     a0->mUnk_b9 = 1;
     v5 = (s16) a2;
     b0 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-    func_020dc53c(data_0214da80, &a0->mUnk_3c0[v5], &a0->mTouchPoints[v5]);
+    GetTouchPointFacingCamera(data_0214da80, &a0->mUnk_3c0[v5], &a0->mTouchPoints[v5]);
     VEC_Subtract(&a0->mUnk_3c0[v5], &a0->mUnk_2dc, &b12);
     v10 = b12.y;
     v11 = b12.z;
@@ -100,9 +100,9 @@ void func_ov003_02186e50(struct DogObject *a0, s32 a1, s32 a2) {
     }
     v16 = func_02028120(a0);
     func_01ff832c(MUL_FIXED12_ROUNDED(v16, -0x280a), &b0, &a0->mPos, &b12);
-    func_020dc53c(data_0214da80, &a0->mLookTargetPos, &b12);
+    GetTouchPointFacingCamera(data_0214da80, &a0->mLookTargetPos, &b12);
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0 ||
-        func_020dc448(
+        IsTouchHeldNear(
             data_0214da80, &a0->mTouchPoints[v5],
             MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(func_02028120(a0), func_02028120(a0)), 0x334)) == 0) {
         if (PickRandomBelow_inline(4) == 0) {

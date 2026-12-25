@@ -180,9 +180,9 @@ s32 func_020e3a7c(struct Unk020d9b88 *a0, s16 a1, s16 a2) {
     a0->mUnk_0e = v6;
     a0->mUnk_0c = a2;
     if (v2 <= 1) {
-        func_020d9bb0(a0, v2, a1, a2, v3);
+        SetCompeFirstEntrant(a0, v2, a1, a2, v3);
     } else if (v2 < 4) {
-        func_020d9b88(a0, v2, a1, a2);
+        SetCompeEntrant(a0, v2, a1, a2);
     }
     return v2;
 }

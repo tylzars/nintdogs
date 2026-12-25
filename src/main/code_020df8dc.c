@@ -58,7 +58,7 @@ void func_020e0418(struct Unk0203b934_108 *a0) {
         default:
             return;
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
             v2 = 0;
@@ -68,8 +68,8 @@ void func_020e0418(struct Unk0203b934_108 *a0) {
                 v3 = 0;
                 if (a0->mUnk_134 == -3) {
                     v3 = 1;
-                    func_020decd0(a0, 0xa);
-                    func_020dec04(a0, v2);
+                    RequestFieldState(a0, 0xa);
+                    StartFieldLeave(a0, v2);
                 }
                 if (v3 != 0) {
                     v2 = 1;
@@ -78,14 +78,14 @@ void func_020e0418(struct Unk0203b934_108 *a0) {
             if (v2 != 0) {
                 return;
             }
-            func_020dca0c(a0);
+            UpdateFieldMessageTimer(a0);
             func_020e0524(a0);
             return;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             gItemManager->mUnk_24 = 1;
             if (func_020a7150(a0->mUnk_7c) == 0) {
                 return;
@@ -193,7 +193,7 @@ void func_020e004c(struct Unk0203b934_108 *a0, s32 a1) {
                     func_020e0cb0(a1, (s16) -func_020e03ac(a0, a1));
                     break;
             }
-            func_020decd0(a0, 6);
+            RequestFieldState(a0, 6);
             func_020e0c84(a0);
             a0->mUnk_7c = a1;
             a0->mUnk_7e = -1;
@@ -229,10 +229,10 @@ void func_020e004c(struct Unk0203b934_108 *a0, s32 a1) {
                     break;
             }
             if (v5 != 0) {
-                func_020dec04(a0, 1);
+                StartFieldLeave(a0, 1);
                 return;
             }
-            func_020dec04(a0, 2);
+            StartFieldLeave(a0, 2);
             return;
     }
 }
@@ -260,13 +260,13 @@ void func_020dff0c(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 6:
-                    func_020decd0(a0, 6);
-                    func_020dec04(a0, 1);
+                    RequestFieldState(a0, 6);
+                    StartFieldLeave(a0, 1);
                     func_020f9a28();
                     return;
                 case 2:
-                    func_020decd0(a0, 2);
-                    func_020dec04(a0, 0);
+                    RequestFieldState(a0, 2);
+                    StartFieldLeave(a0, 0);
                     func_020f9a28();
                     return;
             }
@@ -308,12 +308,12 @@ void func_020dfe10(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
             v2 = 0;
             if (gConsole->mScene != 0xc) {
-                v2 = func_020dc9d0(a0);
+                v2 = TryLeaveIdleField(a0);
             }
             if (v2 != 0) {
                 return;
@@ -330,10 +330,10 @@ void func_020dfe10(struct Unk0203b934_108 *a0) {
             func_020dff0c(a0);
             return;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             if (a0->mUnk_26 != 6) {
                 return;
             }
@@ -352,8 +352,8 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
 
     v1 = gConsole;
     if (v1->mKeepPressDone == 1) {
-        func_020decd0(a0, 2);
-        func_020dec04(a0, 0);
+        RequestFieldState(a0, 2);
+        StartFieldLeave(a0, 0);
         func_020f9a28();
         return;
     }
@@ -371,12 +371,12 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
             OpenMessageWindow(0, 0x44e, 0, 0, 0);
             return;
         case 2:
-            func_020decd0(a0, 0xc);
-            func_020dec04(a0, 0);
+            RequestFieldState(a0, 0xc);
+            StartFieldLeave(a0, 0);
             return;
         case 3:
-            func_020decd0(a0, 7);
-            func_020dec04(a0, 0);
+            RequestFieldState(a0, 7);
+            StartFieldLeave(a0, 0);
             return;
         case 4:
             if (IsMacAddressSet() == 0) {
@@ -396,8 +396,8 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
             return;
         case 5:
             if (func_020dcaec() != 0) {
-                func_020decd0(a0, 8);
-                func_020dec04(a0, 0);
+                RequestFieldState(a0, 8);
+                StartFieldLeave(a0, 0);
                 return;
             }
             a0->mUnk_2a = 1;
@@ -412,10 +412,10 @@ void func_020dfb3c(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
-            if (func_020dc9d0(a0) != 0) {
+            if (TryLeaveIdleField(a0) != 0) {
                 return;
             }
             if (a0->mUnk_2a == 1) {
@@ -429,10 +429,10 @@ void func_020dfb3c(struct Unk0203b934_108 *a0) {
             func_020dfbf0(a0);
             return;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:

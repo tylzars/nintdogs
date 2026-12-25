@@ -65,7 +65,7 @@ void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint) {
     SetLayerCellLayout(0, cellLayout);
     SetLayerNceData(0, nceData);
     SetLayerPalette(0, paletteData);
-    distance = func_020dc900();
+    distance = GetDiscThrowDistance();
     framesLeft = data_02159e74->mUnk_04->mUnk_02;
     totalPoints = (u16) data_02159e94->mUnk_56;
     func_020ecdcc(&dcPoint->mNoticeNumber, 0, 0, 0x17, 2, 0xa, 1, 0);

@@ -159,7 +159,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     if (forcedLevel != -1) {
         work->mUnk_00 = forcedLevel;
     }
-    work->mUnk_04 = func_020dbe24(heap, data_02159e7c->mUnk_00, work->mUnk_00, args);
+    work->mUnk_04 = CreateFieldModeWork(heap, data_02159e7c->mUnk_00, work->mUnk_00, args);
     work->mUnk_08 = NULL;
     work->mUnk_0c = func_02006cb4(heap, 0x80);
     work->mUnk_10 = func_02006cb4(heap, 0x80);
@@ -427,7 +427,7 @@ void *CreateFieldView3d(void *heap) {
     }
     SetColAModel(heap, LoadDebugColAModel(heap));
     SetColBModel(heap, LoadDebugColBModel(heap));
-    func_020d8a40(heap, data_02159e7c->mUnk_04, data_02159e74->mUnk_00);
+    CreateField(heap, data_02159e7c->mUnk_04, data_02159e74->mUnk_00);
     LoadFieldColFile(heap, data_02159e78->mUnk_06, data_02159e74->mUnk_00);
     if (data_02159e78->mUnk_06 == 0x18) {
         if (data_02159e7c->mUnk_00 == 0xc) {
@@ -436,7 +436,7 @@ void *CreateFieldView3d(void *heap) {
             LoadRoad(heap, ROAD_AREA_ALL);
         }
     }
-    func_020c81b8(heap, func_020d8e00());
+    func_020c81b8(heap, CountFieldDogs());
     func_0204386c(heap);
     func_020a6854(heap);
     func_02115658(heap);
@@ -565,13 +565,13 @@ void *CreateFieldView3d(void *heap) {
     func_020437e0(dogHeap);
     func_020034bc(dogHeap);
     fieldHeap = func_02003558(heap);
-    func_020d890c(fieldHeap);
+    LoadFieldModelFiles(fieldHeap);
     func_020034bc(fieldHeap);
     SetupModelResList();
     firstNode = func_020ca5d4(view, 0);
     func_02042120(heap, firstNode);
     modelHeap = func_02003558(heap);
-    func_020d8674(modelHeap, firstNode);
+    CreateFieldModels(modelHeap, firstNode);
     func_020034bc(modelHeap);
     if (IsRoadLoaded() != 0) {
         AddRoadDrawList(view);
@@ -622,13 +622,13 @@ void ReleaseField(void) {
     }
     func_02115630();
     func_020a6818();
-    func_020dcbdc();
+    ClearFieldControlPointer();
     func_02041de0();
     func_020c81a4();
     if (IsRoadLoaded() != 0) {
         ReleaseRoad();
     }
-    func_020d8a2c();
+    ClearFieldPointer();
     if (IsTakeWalkActive() != 0) {
         func_ov004_0216279c();
     }
@@ -670,7 +670,7 @@ void ReleaseField(void) {
     ResetTempSaveBlocksWrapper();
     ReleaseG3dManager();
     ReleaseBlockExchange();
-    func_020dbab8();
+    ReleaseFieldDisplay();
     func_020e3c5c();
     func_020075a4();
     func_02006894();
@@ -820,7 +820,7 @@ s32 LoadField(void *args) {
             func_020cbea0(heap, 8);
             break;
     }
-    func_020dbb00(heap);
+    CreateFieldDisplay(heap);
     work = CreateFieldWork(heap, args);
     setup = data_02159e7c;
     data_02159e74 = work;
@@ -935,7 +935,7 @@ s32 LoadField(void *args) {
         SetConsoleMainOamBuffer(data_02159e74->mUnk_0c);
         SetConsoleSubOamBuffer(data_02159e74->mUnk_10);
     }
-    func_020dba70();
+    ApplyFieldDisplay();
     func_020e3018();
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         gMessageWindow->mUnk_a8 = 0;
@@ -1004,7 +1004,7 @@ s32 LoadField(void *args) {
                 case 6:
                 case 7:
                 default:
-                    if (func_020d8e58() >= 0) {
+                    if (GetLastActivityDogSlot() >= 0) {
                         func_0208d438(0x1f, 0x7f);
                     }
                     break;

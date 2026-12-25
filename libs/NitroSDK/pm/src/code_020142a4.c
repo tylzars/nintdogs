@@ -1762,7 +1762,7 @@ void func_0201d4c4(struct DogObject *a0) {
     func_02026a9c(a0);
     func_02025594(a0);
     a0->mUnk_948 |= 1;
-    func_020dc2bc(data_0214da80, a0->mDogIndex);
+    AddFrontDog(data_0214da80, a0->mDogIndex);
 }
 
 void func_0201d474(struct DogObject *a0) {

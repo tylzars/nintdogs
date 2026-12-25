@@ -486,7 +486,7 @@ void UpdateRoadEffect(void) {
                 touchIndex = 1;
             }
         }
-        if (func_020dc3d4(touch, &gRoad->mUnk_1c, 0x1000) != 0) {
+        if (IsTouchPressedNear(touch, &gRoad->mUnk_1c, 0x1000) != 0) {
             SPLManager_DeleteEmitter(GetRoadParticleSystem(), gRoad->mUnk_2c);
             gRoad->mUnk_1c.y = 0;
             gRoad->mUnk_2c = SPLManager_CreateEmitter(particles, 0x30, &gRoad->mUnk_1c);

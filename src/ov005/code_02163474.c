@@ -216,7 +216,7 @@ void func_ov005_021639d8(struct ItemObject *a0) {
     b12.z = 0x1000;
     func_02027658(v2, &b24);
     func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165f1c, func_02028120(v2)), &b12, &b24, &b0);
-    func_020dc4bc(func_02044980(0), &a0->mMotion.mPos, &b0, &b12);
+    GetTouchPointOnPlane(func_02044980(0), &a0->mMotion.mPos, &b0, &b12);
     v4 = func_02028120(func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00));
     if (a0->mMotion.mPos.y < MUL_FIXED12_ROUNDED(data_ov005_02165f14, v4)) {
         v5 = func_02028120(func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00));

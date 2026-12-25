@@ -69,7 +69,7 @@ struct Unk020dc008 *func_020e1d20(struct Unk0207d42cB **a0, void *a1) {
     struct Unk020dc008 *v1;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_14 = func_020e202c;
     v1->mUnk_10 = func_020e1d68;
     v1->mUnk_1c = a1;
@@ -136,9 +136,9 @@ s32 func_020e1be0(struct Unk020d9b88 *a0, s32 a1) {
     a0->mUnk_06 = 0;
     a0->mUnk_08 = a1;
     if (v2 <= 1) {
-        func_020d9bb0(a0, v2, a1, 0, v3);
+        SetCompeFirstEntrant(a0, v2, a1, 0, v3);
     } else if (v2 < 4) {
-        func_020d9b88(a0, v2, a1, 0);
+        SetCompeEntrant(a0, v2, a1, 0);
     }
     return v2;
 }
@@ -411,7 +411,7 @@ struct Unk020dc008 *func_020e1328(struct Unk0207d42cB **a0, s32 a1, struct Unk02
     struct Unk020d9b88 *v2;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 2;
     v1->mUnk_10 = func_020e16d8;
     v1->mUnk_14 = func_020e1d1c;

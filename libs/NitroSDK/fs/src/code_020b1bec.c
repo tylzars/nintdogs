@@ -64,7 +64,7 @@ void func_020b2360(struct ItemObject *a0, s32 a1) {
     v2 = func_02044980(0);
     func_020a83c0(a0);
     v3 = a0->mHitRadius;
-    if (func_020dc3d4(v2, &a0->mMotion.mPos, (v3 >> 1) + (v3 >> 3)) != 0) {
+    if (IsTouchPressedNear(v2, &a0->mMotion.mPos, (v3 >> 1) + (v3 >> 3)) != 0) {
         func_020afa9c(a0, a1);
         return;
     }

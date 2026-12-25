@@ -250,7 +250,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
                 PressKeepBackButton(1, keep, touchX, touchY);
                 break;
             case 1:
-                if (keep->mOtherButtonsHidden == 0 && func_020dc654() != 0) {
+                if (keep->mOtherButtonsHidden == 0 && GetFieldItemState() != 0) {
                     if (keep->mItemIconVisible != 0) {
                         func_020f4f64(0x23);
                     } else {

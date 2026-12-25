@@ -93,7 +93,7 @@ void func_020e88d4(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            if (func_020dec84(a0) == 0) {
+            if (TryFinishFieldEnter(a0) == 0) {
                 return;
             }
             OpenMessageWindow(9, 0x2711, 0, func_020e8a10, 0);
@@ -108,8 +108,8 @@ void func_020e88d4(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 0:
-                    func_020decd0(a0, 0x24);
-                    func_020dec04(a0, 2);
+                    RequestFieldState(a0, 0x24);
+                    StartFieldLeave(a0, 2);
                     OpenMessageWindow(9, 0x2712, 0, 0, 1);
                     return;
                 case 1:
@@ -120,10 +120,10 @@ void func_020e88d4(struct Unk0203b934_108 *a0) {
             }
             break;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:
@@ -143,7 +143,7 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            if (func_020dec84(a0) != 0) {
+            if (TryFinishFieldEnter(a0) != 0) {
                 a0->mUnk_2a = 0;
             }
             return;
@@ -161,8 +161,8 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
                         default:
                             return;
                         case 1:
-                            func_020decd0(a0, 0x23);
-                            func_020dec04(a0, 2);
+                            RequestFieldState(a0, 0x23);
+                            StartFieldLeave(a0, 2);
                             func_020f9a28();
                             CloseMessageWindow();
                             return;
@@ -200,11 +200,11 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
             }
             break;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
             a0->mUnk_2a = 0;
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:
@@ -256,7 +256,7 @@ struct Unk020dc008 *func_020e859c(struct Unk0207d42cB **a0, void *a1) {
     struct Unk020dc008 *v1;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 0xd;
     v1->mUnk_10 = func_020e85f4;
     v1->mUnk_14 = func_020e86b0;
@@ -291,7 +291,7 @@ struct Unk020dc008 *func_020e8504(struct Unk0207d42cB **a0) {
     struct Unk020dc008 *v1;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 0xc;
     v1->mUnk_14 = func_020e8598;
     v1->mUnk_10 = func_020e8544;
@@ -305,21 +305,21 @@ void func_020e8424(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
-            if (func_020dc9d0(a0) != 0) {
+            if (TryLeaveIdleField(a0) != 0) {
                 return;
             }
             v2 = gConsole->mUnk_1d54 + 1;
             switch (v2) {
                 case 0:
-                    func_020decd0(a0, 4);
-                    func_020dec04(a0, 0);
+                    RequestFieldState(a0, 4);
+                    StartFieldLeave(a0, 0);
                     return;
                 case 1:
-                    func_020decd0(a0, 0xd);
-                    func_020dec04(a0, 0);
+                    RequestFieldState(a0, 0xd);
+                    StartFieldLeave(a0, 0);
                     return;
                 case 2:
                 case 3:
@@ -329,10 +329,10 @@ void func_020e8424(struct Unk0203b934_108 *a0) {
             }
             break;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:
@@ -348,25 +348,25 @@ void func_020e8324(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
-            if (func_020dc9d0(a0) != 0) {
+            if (TryLeaveIdleField(a0) != 0) {
                 return;
             }
             v2 = gConsole->mUnk_1d5c + 1;
             switch (v2) {
                 case 0:
-                    func_020decd0(a0, 0xc);
-                    func_020dec04(a0, 0);
+                    RequestFieldState(a0, 0xc);
+                    StartFieldLeave(a0, 0);
                     return;
                 case 2:
-                    func_020decd0(a0, 0xe);
-                    func_020dec04(a0, 0);
+                    RequestFieldState(a0, 0xe);
+                    StartFieldLeave(a0, 0);
                     return;
                 case 4:
-                    func_020decd0(a0, 0xf);
-                    func_020dec04(a0, 0);
+                    RequestFieldState(a0, 0xf);
+                    StartFieldLeave(a0, 0);
                     return;
                 case 1:
                 case 3:
@@ -375,10 +375,10 @@ void func_020e8324(struct Unk0203b934_108 *a0) {
             }
             break;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:
@@ -401,7 +401,7 @@ void func_020e81fc(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
             v2 = GetKeyboardResult();
@@ -429,14 +429,14 @@ void func_020e81fc(struct Unk0203b934_108 *a0) {
             if (v3 == 0) {
                 return;
             }
-            func_020decd0(a0, 0xd);
-            func_020dec04(a0, 2);
+            RequestFieldState(a0, 0xd);
+            StartFieldLeave(a0, 2);
             return;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:
@@ -453,7 +453,7 @@ void func_020e814c(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
             v2 = GetKeyboardResult();
@@ -469,14 +469,14 @@ void func_020e814c(struct Unk0203b934_108 *a0) {
             if (v3 == 0) {
                 return;
             }
-            func_020decd0(a0, 0xd);
-            func_020dec04(a0, 2);
+            RequestFieldState(a0, 0xd);
+            StartFieldLeave(a0, 2);
             return;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:

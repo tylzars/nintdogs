@@ -257,7 +257,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b0.y = v1;
     b0.z = v2;
-    func_020dc53c(v3, &b12, &a0->mUnk_2dc);
+    GetTouchPointFacingCamera(v3, &b12, &a0->mUnk_2dc);
     v4 = &b12;
     VEC_Subtract(v4, &a0->mUnk_2dc, v4);
     v5 = &b24;
@@ -274,7 +274,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     v7 = func_02028120(a0);
     v8 = func_02028120(a0);
     v9 = MUL_FIXED12_ROUNDED(v8, v7);
-    if (func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v9, 0x1004)) == 0) {
+    if (IsTouchHeldNear(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v9, 0x1004)) == 0) {
         a0->mCounters.mUnk_1c++;
     } else {
         a0->mCounters.mUnk_1c = 0;

@@ -182,7 +182,7 @@ void func_0210cfec(struct ItemObject *a0) {
         return;
     }
     v4 = a0->mModelObject.mScale.x;
-    if (func_020dc3d4(v1, &a0->mMotion.mPos, MUL_FIXED12_ROUNDED(v4, 0x166c)) != 0) {
+    if (IsTouchPressedNear(v1, &a0->mMotion.mPos, MUL_FIXED12_ROUNDED(v4, 0x166c)) != 0) {
         func_020afbf4(a0);
         func_0208b9c8(&a0->mSound, 5);
     }

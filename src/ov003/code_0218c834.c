@@ -2467,7 +2467,7 @@ void func_ov003_02191cf4(struct DogObject *a0) {
         if (v2->mStatus.mState != 3) {
             a0->mLookTargetPos = *v4;
         } else {
-            func_020dc574(data_0214da80, &a0->mLookTargetPos);
+            GetTouchTargetPos(data_0214da80, &a0->mLookTargetPos);
         }
         VEC_Subtract(&b12, &a0->mPos, &b24);
         VEC_Subtract(&b0, &a0->mPos, &b36);
@@ -3223,7 +3223,7 @@ static inline s32 func_ov003_0218e274_inline3(struct DogObject *a0) {
     v1 = func_02028120(a0);
     v2 = func_02028120(a0);
     v3 = MUL_FIXED12_ROUNDED(v2, v1);
-    return func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v3, 0x1004));
+    return IsTouchHeldNear(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v3, 0x1004));
 }
 
 static inline s32 func_ov003_0218f8c0_inline4(void) {
@@ -3275,7 +3275,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
             b16.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
             b16.y = v4;
             b16.z = v5;
-            func_020dc53c(v6, &b28, &a0->mUnk_2dc);
+            GetTouchPointFacingCamera(v6, &b28, &a0->mUnk_2dc);
             v7 = &b28;
             VEC_Subtract(v7, &a0->mUnk_2dc, v7);
             func_01ff832c(0x3000, &b28, &b4, &a0->mLookTargetPos);
@@ -3908,7 +3908,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b0.y = v2;
     b0.z = v3;
-    func_020dc53c(v4, &b12, &a0->mUnk_2dc);
+    GetTouchPointFacingCamera(v4, &b12, &a0->mUnk_2dc);
     v5 = &b12;
     VEC_Subtract(v5, &a0->mUnk_2dc, v5);
     v6 = &b24;
@@ -3924,7 +3924,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     v8 = func_02028120(a0);
     v9 = func_02028120(a0);
     v10 = MUL_FIXED12_ROUNDED(v9, v8);
-    if (func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v10, 0x1004)) == 0) {
+    if (IsTouchHeldNear(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v10, 0x1004)) == 0) {
         a0->mStep++;
     } else {
         a0->mStep = 0;
@@ -4113,7 +4113,7 @@ void func_ov003_0218d81c(struct DogObject *a0) {
     if (v1) {
         func_02039128(a0);
         a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-        func_020dc53c(data_0214da80, &a0->mLookTargetPos, &a0->mUnk_2e8);
+        GetTouchPointFacingCamera(data_0214da80, &a0->mLookTargetPos, &a0->mUnk_2e8);
         a0->mLookTargetPos.y += 0x4000;
         func_02037130(a0, 0x300);
     }
@@ -4152,7 +4152,7 @@ void func_ov003_0218d548(struct DogObject *a0, s32 a1, s32 a2) {
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b0.y = v2;
         b0.z = v3;
-        func_01ff832c(-0xe - (s16) func_020dc3c8(data_0214da80, a0->mDogIndex) * 6 << 0xc, &b0, &a0->mFaceTargetPos,
+        func_01ff832c(-0xe - (s16) GetFrontDogOrder(data_0214da80, a0->mDogIndex) * 6 << 0xc, &b0, &a0->mFaceTargetPos,
                       &a0->mMoveTargetPos);
         func_02037130(a0, 0x392);
         if (a2 != -1 && a0->mMoveState == 0) {

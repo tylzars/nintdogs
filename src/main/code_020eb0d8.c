@@ -72,8 +72,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 func_02027cbc(func_01ffdb08(a0->mUnk_11c), 1);
                 a0->mUnk_118 = 0x1f;
                 a0->mUnk_11c = -1;
-                func_020decd0(a0, 2);
-                func_020dec04(a0, 0);
+                RequestFieldState(a0, 2);
+                StartFieldLeave(a0, 0);
                 return;
             }
             a0->mUnk_118 = 1;
@@ -104,8 +104,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             func_02027cbc(func_01ffdb08(a0->mUnk_11c), 1);
             a0->mUnk_118 = 0x1f;
             a0->mUnk_11c = -1;
-            func_020decd0(a0, 2);
-            func_020dec04(a0, 0);
+            RequestFieldState(a0, 2);
+            StartFieldLeave(a0, 0);
             return;
         case 3:
             if (gMessageWindow->mIsClosed == 0) {
@@ -202,8 +202,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             a0->mUnk_118 = 0xb;
-            func_020decd0(a0, 0x13);
-            func_020dec04(a0, 2);
+            RequestFieldState(a0, 0x13);
+            StartFieldLeave(a0, 2);
             ResetKeyboardInput();
             return;
         case 0xb:
@@ -303,8 +303,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            func_020decd0(a0, 0x14);
-            func_020dec04(a0, 1);
+            RequestFieldState(a0, 0x14);
+            StartFieldLeave(a0, 1);
             a0->mUnk_118 = 0x11;
             a0->mUnk_30 = 0;
             return;
@@ -330,8 +330,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            func_020decd0(a0, 0x12);
-            func_020dec04(a0, 1);
+            RequestFieldState(a0, 0x12);
+            StartFieldLeave(a0, 1);
             a0->mUnk_118 = 0x13;
             a0->mUnk_30 = 0;
             SetKeepBlink(0);
@@ -358,16 +358,16 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            func_020decd0(a0, 0x14);
-            func_020dec04(a0, 1);
+            RequestFieldState(a0, 0x14);
+            StartFieldLeave(a0, 1);
             a0->mUnk_118 = 0x16;
             a0->mUnk_30 = 0;
             return;
         case 0x16:
             a0->mUnk_30++;
             if (a0->mUnk_10e >= 0) {
-                func_020decd0(a0, 0x15);
-                func_020dec04(a0, 1);
+                RequestFieldState(a0, 0x15);
+                StartFieldLeave(a0, 1);
                 a0->mUnk_118 = 0x19;
                 a0->mUnk_30 = 0;
                 a0->mUnk_11e = a0->mUnk_110;
@@ -376,8 +376,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             if (a0->mUnk_30 >= 0x2a30) {
                 v18 = func_01ffdb08(data_02159e94->mUnk_11c);
-                func_020decd0(a0, 0x12);
-                func_020dec04(a0, 1);
+                RequestFieldState(a0, 0x12);
+                StartFieldLeave(a0, 1);
                 a0->mUnk_118 = 0x18;
                 a0->mUnk_30 = 0;
                 CloseMessageWindow();
@@ -406,8 +406,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             v19 = func_01ffdb08(data_02159e94->mUnk_11c);
-            func_020decd0(a0, 0x12);
-            func_020dec04(a0, 1);
+            RequestFieldState(a0, 0x12);
+            StartFieldLeave(a0, 1);
             a0->mUnk_118 = 0x18;
             a0->mUnk_30 = 0;
             CloseMessageWindow();
@@ -417,8 +417,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            func_020decd0(a0, 0x14);
-            func_020dec04(a0, 1);
+            RequestFieldState(a0, 0x14);
+            StartFieldLeave(a0, 1);
             a0->mUnk_118 = 0x11;
             a0->mUnk_30 = 0;
             return;
@@ -428,8 +428,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             v20 = data_02159e94;
             v20->mUnk_20 &= ~1;
-            func_020decd0(a0, 0x14);
-            func_020dec04(a0, 1);
+            RequestFieldState(a0, 0x14);
+            StartFieldLeave(a0, 1);
             a0->mUnk_118 = 0x1a;
             a0->mUnk_30 = 0;
             func_02021f98();
@@ -441,15 +441,15 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             v23 = func_02022d68(v22);
             v24 = func_02022d18(v22);
             if (v23 != 0 && func_0203b8e8(v23, v24)->mUnk_00 == 1 && (u32) func_02027478(v22) > 0x3c) {
-                func_020decd0(a0, 0x12);
-                func_020dec04(a0, 1);
+                RequestFieldState(a0, 0x12);
+                StartFieldLeave(a0, 1);
                 a0->mUnk_118 = 0x1c;
                 a0->mUnk_30 = v21;
                 v21 = 1;
             }
             if (v21 == 0 && a0->mUnk_30 >= 0xe10) {
-                func_020decd0(a0, 0x12);
-                func_020dec04(a0, 1);
+                RequestFieldState(a0, 0x12);
+                StartFieldLeave(a0, 1);
                 a0->mUnk_118 = 0x1b;
                 a0->mUnk_30 = 0;
             }
@@ -464,8 +464,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             v25 = func_01ffdb08(data_02159e94->mUnk_11c);
-            func_020decd0(a0, 0x14);
-            func_020dec04(a0, 1);
+            RequestFieldState(a0, 0x14);
+            StartFieldLeave(a0, 1);
             a0->mUnk_118 = 0x1a;
             a0->mUnk_30 = 0;
             func_02021f98();

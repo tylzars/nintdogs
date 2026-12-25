@@ -51,7 +51,7 @@ static inline void func_ov006_0215f7d8_inline3(s32 a0, s32 a1, s32 a2) {
 }
 
 static inline s32 func_ov006_0215f7d8_inline4(struct Unk0203b934_108 *a0, struct Unkov006_0215e870 *a1, s32 a2) {
-    return func_020dc448(a0, &a1->mUnk_08, func_ov006_021601fc(a1->mUnk_30, a2));
+    return IsTouchHeldNear(a0, &a1->mUnk_08, func_ov006_021601fc(a1->mUnk_30, a2));
 }
 
 static inline void func_ov006_0215f7d8_inline5(Vec3 *a0, s32 a1) {
@@ -161,7 +161,7 @@ void func_ov006_0215f7d8(void) {
         v3 = func_02027e3c(v2, 0) << 12;
         {
             Vec3 b40 = data_ov006_02163e48;
-            func_020dc4f0(data_0214da80, &gDogManager->mUnk_74, &b40);
+            GetTouchPointAtHeight(data_0214da80, &gDogManager->mUnk_74, &b40);
         }
         func_ov006_0215f7d8_inline3(data_02159e78->mUnk_0c, (&gDogManager->mUnk_74)->x, (&gDogManager->mUnk_74)->z);
         if (data_02159e94->mUnk_82.mFlags & 2) {
@@ -223,7 +223,7 @@ void func_ov006_0215f7d8(void) {
                     if (v14 && v5->mUnk_2c == v14->mUnk_20) {
                         v6 = func_ov006_02161328((s16) v14->mUnk_20);
                         SetVec3_inline(&b88, v6->mRows[1].x, v6->mRows[1].y, v6->mRows[1].z);
-                        func_020dc4bc(data_0214da80, &b64, &v2->mPos, &b88);
+                        GetTouchPointOnPlane(data_0214da80, &b64, &v2->mPos, &b88);
                         b76 = b64;
                         b76.y = 0xa000;
                         b64.y = 0;
@@ -292,7 +292,7 @@ void func_ov006_0215f524(struct DogObject *a0, s32 *a1, s32 a2, s32 a3) {
         }
         v4 = MUL_FIXED12_ROUNDED(b0.x, b0.x) + MUL_FIXED12_ROUNDED(b0.z, b0.z);
         v5 = data_0214da80;
-        if (func_020dc448(v5, &v1->mUnk_08, func_ov006_021601fc(v1->mUnk_30, 1)) != 0) {
+        if (IsTouchHeldNear(v5, &v1->mUnk_08, func_ov006_021601fc(v1->mUnk_30, 1)) != 0) {
             if (data_02159e94->mUnk_82.mFlags & 2) {
                 if (((struct DogObject *) a0)->mUnk_89 == func_ov006_0215f524_inline(a0, v1)) {
                     gDogManager->mUnk_a4[v2] += 0x1f40000;
@@ -917,7 +917,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
 
     v2 = func_02036188(a0);
     if (func_ov006_0215dc14_inline2(v2, a3, &v5, &v8) != 0) {
-        v11 = func_020dc448(data_0214da80, v8, 0x19000);
+        v11 = IsTouchHeldNear(data_0214da80, v8, 0x19000);
         switch (a0->mUnk_46c) {
             case 0:
                 a0->mMoveTargetPos = *(Vec3 *) v8;
@@ -1500,7 +1500,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
                 if (v10 == v17) {
                     b20 = *v11;
                 }
-                if (func_020dc448(data_0214da80, v11, 0x9000) != 0) {
+                if (IsTouchHeldNear(data_0214da80, v11, 0x9000) != 0) {
                     v18 = data_02159e94;
                     v3 = 1;
                     if ((v18->mUnk_82.mFlags & 2) != 0) {

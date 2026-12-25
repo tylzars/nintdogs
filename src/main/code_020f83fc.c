@@ -103,28 +103,28 @@ void StartDsFreeRound(void) {
     roundParams->mUnk_20 = TRUE;
 }
 
-static inline s16 GetFirstJudgeTotal(struct Unk020f6d34 *result) {
+static inline s16 GetFirstJudgeTotal(struct CompeFieldArgs *result) {
     if (result) {
         return result->mUnk_12;
     }
     return 0;
 }
 
-static inline s16 GetSecondJudgeTotal(struct Unk020f6d34 *result) {
+static inline s16 GetSecondJudgeTotal(struct CompeFieldArgs *result) {
     if (result) {
         return result->mUnk_14;
     }
     return 0;
 }
 
-static inline s16 GetThirdJudgeTotal(struct Unk020f6d34 *result) {
+static inline s16 GetThirdJudgeTotal(struct CompeFieldArgs *result) {
     if (result) {
         return result->mUnk_16;
     }
     return 0;
 }
 
-static inline s16 GetJudgeAverage(struct Unk020f6d34 *result) {
+static inline s16 GetJudgeAverage(struct CompeFieldArgs *result) {
     if (result) {
         return result->mUnk_10;
     }
@@ -138,7 +138,7 @@ void OpenDsJudge(void) {
     u32 thirdScore;
     u32 secondScore;
     u32 firstScore;
-    struct Unk020f6d34 *result;
+    struct CompeFieldArgs *result;
 
     result = data_02159e74->mUnk_34;
     firstScore = GetFirstJudgeTotal(result);

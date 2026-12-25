@@ -87,17 +87,17 @@ u16 *func_020f75b0(s32 a0) {
 
 void *func_020f73ec(s32 a0) {
     s32 v1;
-    struct Unk020f6d34 *v2;
+    struct CompeFieldArgs *v2;
     s32 v3;
     s32 v4;
-    struct Unk020f6d34 *v5;
+    struct CompeFieldArgs *v5;
     s16 v6;
     s32 v7;
     struct Unk020e3708B *v8;
     s32 v9;
     s16 v10;
     s32 v11;
-    struct Unk020f6d34 *v12;
+    struct CompeFieldArgs *v12;
     s32 v13;
     s32 v14;
 
@@ -277,7 +277,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
     s32 value;
     s16 hundredths;
     s32 messageId;
-    struct Unk020f6d34 *record;
+    struct CompeFieldArgs *record;
 
     text = (u8 *) L"[\x30ab\x30cd\x3061\x3083\x3093]";
     switch (tag) {

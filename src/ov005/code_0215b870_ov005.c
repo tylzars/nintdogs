@@ -71,7 +71,7 @@ s32 func_ov005_0215b870(struct DogObject *a0) {
     struct Unk0200c360 *v11;
     s32 v14;
 
-    func_020dc574(data_0214da80, &a0->mLookTargetPos);
+    GetTouchTargetPos(data_0214da80, &a0->mLookTargetPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a++;
     } else {

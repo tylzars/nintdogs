@@ -25,5 +25,5 @@ void func_020df848(struct Unk0203b934_108 *a0) {
         a0->mUnk_76 = 1;
         return;
     }
-    func_020dc1e8(a0);
+    RequestFieldItemCreate(a0);
 }

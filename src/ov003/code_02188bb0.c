@@ -58,7 +58,7 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
             if (a0->mUnk_f0 == 4) {
                 a0->mLookTargetPos = (data_02159e94->mUnk_1c)->mUnk_00.mPos;
             } else {
-                func_020dc574(data_0214da80, &a0->mLookTargetPos);
+                GetTouchTargetPos(data_0214da80, &a0->mLookTargetPos);
             }
             break;
         case 1:
@@ -219,7 +219,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     v2 = func_02028120(a0);
     v3 = func_02028120(a0);
     v4 = MUL_FIXED12_ROUNDED(v3, v2);
-    if (func_020dc448(data_0214da80, a3, MUL_FIXED12_ROUNDED(v4, a4)) == 0) {
+    if (IsTouchHeldNear(data_0214da80, a3, MUL_FIXED12_ROUNDED(v4, a4)) == 0) {
         a0->mCounters.mUnk_1c++;
     } else {
         a0->mCounters.mUnk_1c = 0;

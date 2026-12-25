@@ -4,4 +4,4 @@
 
 struct Unk0203b934_108;
 
-void func_020dedf8(struct Unk0203b934_108 *a0);
+void EnterNextFieldState(struct Unk0203b934_108 *control);

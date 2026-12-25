@@ -92,7 +92,7 @@ static inline s32 func_ov003_02183c34_inline(struct DogObject *a0) {
     v10 = func_02028120(a0);
     v11 = func_02028120(a0);
     v12 = MUL_FIXED12_ROUNDED(v11, v10);
-    return func_020dc448(data_0214da80, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v12, 0x802));
+    return IsTouchHeldNear(data_0214da80, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v12, 0x802));
 }
 
 static inline s32 func_ov003_02183c34_inline3(struct DogObject *a0) {
@@ -161,7 +161,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
     u16 v27;
     struct Unkov003_02183c34Z b0;
 
-    func_020dc53c(data_0214da80, &a0->mUnk_420, &a0->mUnk_360);
+    GetTouchPointFacingCamera(data_0214da80, &a0->mUnk_420, &a0->mUnk_360);
     VEC_Subtract(&a0->mUnk_420, a0->mUnk_348, &b0.mUnk_00);
     v1 = b0.mUnk_00.z;
     v2 = b0.mUnk_00.x;

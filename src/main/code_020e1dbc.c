@@ -115,7 +115,7 @@ struct Unk020e2820 *func_020e27d8(struct Unk0207d42cB **a0) {
     struct Unk020e2820 *v1;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 3;
     v1->mUnk_10 = func_020e2820;
     v1->mUnk_14 = func_020e2a90;
@@ -323,16 +323,16 @@ void func_020e2220(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
             func_020e2284(a0);
             return;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:
@@ -433,7 +433,7 @@ struct Unk020dc008 *func_020e2030(struct Unk0207d42cB **a0, void *a1) {
     struct Unk020dc008 *v1;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 7;
     v1->mUnk_14 = func_020e221c;
     v1->mUnk_10 = func_020e20ec;

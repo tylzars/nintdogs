@@ -241,7 +241,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
     b32.z = 0x1000;
     func_02027658(v2, &b44);
     func_01ff832c(MulFixedRounded_inline(data_ov005_02165f38, func_02028120(v2)), &b32, &b44, &b20);
-    func_020dc4bc(func_02044980(0), &a0->mMotion.mPos, &b20, &b32);
+    GetTouchPointOnPlane(func_02044980(0), &a0->mMotion.mPos, &b20, &b32);
     if (a0->mMotion.mPos.y <
         MulFixedRounded_inline(data_ov005_02165f3c,
                                func_02028120(func_01ffdb08(func_ov005_02164100_inline2(a0)->mUnk_00)))) {

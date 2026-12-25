@@ -87,7 +87,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         Vec3 b36 = {0, 0, 0x1000};
         Vec3 b48 = {0, 0, 0x1000};
 
-        func_020dc4bc(v2, &a0->mUnk_a8, &b36, &b48);
+        GetTouchPointOnPlane(v2, &a0->mUnk_a8, &b36, &b48);
         if ((data_02159e94->mUnk_82.mFlags & 1) == 0 || func_ov004_0216c5e0() == 0) {
             a0->mUnk_a4 = 0;
         }
@@ -153,7 +153,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
                 }
             }
         }
-        if (a0->mUnk_e0 == 0 && func_ov004_0216c5e0() != 0 && func_020dc3d4(v2, &a0->mUnk_a8, 0xccd) != 0) {
+        if (a0->mUnk_e0 == 0 && func_ov004_0216c5e0() != 0 && IsTouchPressedNear(v2, &a0->mUnk_a8, 0xccd) != 0) {
             Vec3 b216;
 
             ComputeViewPos(func_020a5fcc(), &a0->mUnk_a8, &b216);

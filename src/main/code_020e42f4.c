@@ -68,7 +68,7 @@ struct Unk020dc008 *func_020e4ec8(struct Unk0207d42cB **a0) {
     struct Unk020dc008 *v1;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 0xa;
     v1->mUnk_14 = func_020e5184;
     v1->mUnk_10 = func_020e4f08;
@@ -122,7 +122,7 @@ struct Unk020e4db4 *func_020e4d5c(struct Unk0207d42cB **a0, void *a1) {
     struct Unk020e4db4 *v1;
 
     v1 = func_020038a8(a0, 0x24);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 9;
     v1->mUnk_14 = func_020e4ec4;
     v1->mUnk_10 = func_020e4db4;
@@ -137,13 +137,13 @@ void func_020e4d04(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 1:
         case 2:
@@ -392,7 +392,7 @@ struct Unk020dc008 *func_020e44d8(struct Unk0207d42cB **a0, void *a1) {
     struct Unk020dc008 *v1;
 
     v1 = func_020038a8(a0, 0x24);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 8;
     v1->mUnk_14 = func_020e4d00;
     v1->mUnk_10 = func_020e4538;
@@ -410,10 +410,10 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
-            if (func_020dc9d0(a0) != 0) {
+            if (TryLeaveIdleField(a0) != 0) {
                 return;
             }
             if (a0->mUnk_2a == 1) {
@@ -429,8 +429,8 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
             }
             v2 = gConsole;
             if (v2->mKeepPressDone == 1) {
-                func_020decd0(a0, 4);
-                func_020dec04(a0, 0);
+                RequestFieldState(a0, 4);
+                StartFieldLeave(a0, 0);
                 func_020f9a28();
                 return;
             }
@@ -462,10 +462,10 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
             }
             break;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:

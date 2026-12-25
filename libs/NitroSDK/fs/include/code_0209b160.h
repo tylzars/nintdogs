@@ -38,7 +38,7 @@ struct Unk020e251c;
 struct KeepState;
 struct Unk0214cf5cB;
 struct Unk020cb9f8;
-struct Unk020f6d34;
+struct CompeFieldArgs;
 struct TouchButton;
 struct CellSlide;
 struct Unk0211e344B;
@@ -213,8 +213,8 @@ struct Unk020e251c {
     /* 4 */ s16 mUnk_04;
 };
 
-struct Unk020f6d34 {
-    /* 00 */ s32 mUnk_00;
+struct CompeFieldArgs {
+    /* 00 */ s32 mTag;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
     /* 08 */ s16 mUnk_08;
@@ -225,7 +225,7 @@ struct Unk020f6d34 {
     /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;
     /* 16 */ s16 mUnk_16;
-    /* 18 */ struct Unk020e3708B mUnk_18[4];
+    /* 18 */ struct Unk020e3708B mEntrants[4];
 };
 
 struct Unk0211e344F {
@@ -326,7 +326,7 @@ struct Unk02159e74B {
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ struct Unk020cf098 *mUnk_24[3];
     /* 30 */ struct Unk020d5e78 *mUnk_30;
-    /* 34 */ struct Unk020f6d34 *mUnk_34;
+    /* 34 */ struct CompeFieldArgs *mUnk_34;
     /* 38 */ struct Unk020dcbf0C *mUnk_38;
 };
 

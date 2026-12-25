@@ -88,61 +88,61 @@ struct Unk02159e74B *data_02159e74;
 
 struct Unk02159e80B *data_02159e80;
 
-s32 func_020dbab8(void) {
-    s32 v1;
+s32 ReleaseFieldDisplay(void) {
+    s32 value;
 
-    data_02159e88 = 0;
+    data_02159e88 = NULL;
     func_02004270();
-    v1 = (reg_GX_POWCNT & 0x8000) >> 0xf;
-    if (v1 == 0) {
-        v1 = reg_GX_POWCNT | 0x8000;
-        reg_GX_POWCNT = v1;
+    value = (reg_GX_POWCNT & 0x8000) >> 0xf;
+    if (value == 0) {
+        value = reg_GX_POWCNT | 0x8000;
+        reg_GX_POWCNT = value;
     }
-    return v1;
+    return value;
 }
 
-s32 func_020dba70(void) {
-    s32 v1;
+s32 ApplyFieldDisplay(void) {
+    s32 disp3dControl;
 
     func_020042d8(data_02159e88->mUnk_00);
-    v1 = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-    reg_G3X_DISP3DCNT = v1;
-    return v1;
+    disp3dControl = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
+    reg_G3X_DISP3DCNT = disp3dControl;
+    return disp3dControl;
 }
 
-void func_020db9a8(void) {
-    s32 v1;
-    s32 v2;
-    s32 v5;
-    s32 v7;
-    struct OamEntry b8;
+void DrawSubScreenCaptureObjs(void) {
+    s32 y;
+    s32 charRow;
+    s32 x;
+    s32 charCol;
+    struct OamEntry obj;
 
     if (data_02159e88->mSwapTimer == 0) {
         return;
     }
-    for (v1 = 0, v2 = 0; v1 < 0xc0; v1 += 0x40, v2 += 8) {
-        for (v5 = 0, v7 = 0; v5 < 0x100; v5 += 0x40, v7 += 8) {
-            b8.mUnk_00B = (v1 & 0xff) | 0xc0000c00 | (v5 & 0x1ff) << 0x10;
-            b8.mCharAttr = (v7 + ((u32) v2 << 5) + 0x100) | 0xfc00;
-            func_02006c64(data_02159e74->mUnk_10, &b8);
+    for (y = 0, charRow = 0; y < 0xc0; y += 0x40, charRow += 8) {
+        for (x = 0, charCol = 0; x < 0x100; x += 0x40, charCol += 8) {
+            obj.mUnk_00B = (y & 0xff) | 0xc0000c00 | (x & 0x1ff) << 0x10;
+            obj.mCharAttr = (charCol + ((u32) charRow << 5) + 0x100) | 0xfc00;
+            func_02006c64(data_02159e74->mUnk_10, &obj);
         }
     }
 }
 
-void func_020db7fc(struct ScreenSwap *a0) {
-    s32 v1;
+void ToggleFieldCaptureScreen(struct ScreenSwap *fieldDisplay) {
+    s32 screen;
 
-    v1 = a0->mSwapped;
-    func_020a5fcc()->mUnk_00.mScreenHalfBits = v1;
-    a0->mSwapped ^= 1;
-    if (a0->mSwapped == 0) {
+    screen = fieldDisplay->mSwapped;
+    func_020a5fcc()->mUnk_00.mScreenHalfBits = screen;
+    fieldDisplay->mSwapped ^= 1;
+    if (fieldDisplay->mSwapped == 0) {
         reg_GX_POWCNT |= 0x8000;
         GX_SetBankForSubOBJ(8);
         GX_ResetBankForSubBG();
         GX_SetBankForLCDC(4);
         *(volatile s32 *) 0x4000064 = 0x80360010;
         GX_SetGraphicsMode(1, 0, 1);
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mMainPlaneMask << 8);
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (fieldDisplay->mMainPlaneMask << 8);
         reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
         GXS_SetGraphicsMode(3);
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
@@ -154,7 +154,7 @@ void func_020db7fc(struct ScreenSwap *a0) {
     GX_SetBankForLCDC(8);
     *(volatile s32 *) 0x4000064 = 0x80370010;
     GX_SetGraphicsMode(1, 0, 1);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mMainPlaneMask << 8);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (fieldDisplay->mMainPlaneMask << 8);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
     GXS_SetGraphicsMode(3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
@@ -163,36 +163,36 @@ void func_020db7fc(struct ScreenSwap *a0) {
     reg_G2S_DB_BG3CNT &= ~0x40;
 }
 
-s32 func_020db69c(void) {
-    s32 v2;
-    s32 v3;
-    struct ScreenSwap *v4;
-    s32 v6;
-    s32 v7;
-    struct Unk021555f4 *v8;
+s32 UpdateFieldCapture(void) {
+    s32 layerPending;
+    s32 layout;
+    struct ScreenSwap *doneDisplay;
+    s32 frames;
+    s32 framesLeft;
+    struct Unk021555f4 *camera;
 
     if (data_02159e88->mSwapTimer != 0) {
-        func_020db7fc(data_02159e88);
-        v6 = data_02159e88->mSwapTimer;
-        if (v6 <= 0) {
+        ToggleFieldCaptureScreen(data_02159e88);
+        frames = data_02159e88->mSwapTimer;
+        if (frames <= 0) {
             return (s32) &data_02159e88;
         }
-        data_02159e88->mSwapTimer = v6 - 1;
-        v7 = data_02159e88->mSwapTimer;
-        if (v7 != 0) {
-            return v7;
+        data_02159e88->mSwapTimer = frames - 1;
+        framesLeft = data_02159e88->mSwapTimer;
+        if (framesLeft != 0) {
+            return framesLeft;
         }
-        v8 = func_020a5fcc();
-        v8->mUnk_00.mScreenHalfBits ^= 1;
-        return (s32) v8;
+        camera = func_020a5fcc();
+        camera->mUnk_00.mScreenHalfBits ^= 1;
+        return (s32) camera;
     }
-    v2 = data_02159e88->mRestorePending;
-    if (v2 == 0) {
-        return v2;
+    layerPending = data_02159e88->mRestorePending;
+    if (layerPending == 0) {
+        return layerPending;
     }
     GX_SetBankForSubOBJ(8);
-    v3 = data_02159e88->mRestoreMode;
-    switch (v3) {
+    layout = data_02159e88->mRestoreMode;
+    switch (layout) {
         case 1:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1300;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xc00;
@@ -205,54 +205,54 @@ s32 func_020db69c(void) {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xf00;
-    v4 = data_02159e88;
-    v4->mRestorePending = 0;
-    return (s32) v4;
+    doneDisplay = data_02159e88;
+    doneDisplay->mRestorePending = 0;
+    return (s32) doneDisplay;
 }
 
-void func_020db638(s32 a0) {
-    struct ScreenSwap *v1;
-    struct Unk021555f4 *v2;
+void StopFieldCapture(s32 layout) {
+    struct ScreenSwap *fieldDisplay;
+    struct Unk021555f4 *camera;
 
     data_02159e88->mRestorePending = 1;
-    data_02159e88->mRestoreMode = a0;
-    v1 = data_02159e88;
-    if (v1->mSwapped != 1) {
-        v1->mSwapTimer = 1;
+    data_02159e88->mRestoreMode = layout;
+    fieldDisplay = data_02159e88;
+    if (fieldDisplay->mSwapped != 1) {
+        fieldDisplay->mSwapTimer = 1;
         return;
     }
-    v1->mSwapTimer = 0;
-    v2 = func_020a5fcc();
-    v2->mUnk_00.mScreenHalfBits ^= 1;
+    fieldDisplay->mSwapTimer = 0;
+    camera = func_020a5fcc();
+    camera->mUnk_00.mScreenHalfBits ^= 1;
 }
 
-void func_020db600(void) {
-    struct Unk021555f4 *v1;
+void StartFieldCapture(void) {
+    struct Unk021555f4 *camera;
 
     data_02159e88->mSwapTimer = -1;
-    v1 = func_020a5fcc();
-    v1->mUnk_00.mScreenHalfBits ^= 1;
+    camera = func_020a5fcc();
+    camera->mUnk_00.mScreenHalfBits ^= 1;
 }
 
-static inline void func_020db208_inline(struct Unk020db208Z *a0) {
-    s16 v1;
-    s16 v2;
+static inline void ResetItemUseCounts(struct ItemUseCount *counts) {
+    s16 i;
+    s16 zero;
 
-    v2 = 0;
-    for (v1 = 0; v1 < 3; v1++) {
-        a0->mUnk_02 = 1;
-        a0->mUnk_00 = -1;
-        a0->mUnk_03 = v2;
-        a0++;
+    zero = 0;
+    for (i = 0; i < 3; i++) {
+        counts->mUnk_02 = 1;
+        counts->mItemId = -1;
+        counts->mCount = zero;
+        counts++;
     }
 }
 
-s32 func_020db208(struct Unk02159e84 *a0) {
-    s32 v1;
-    s16 v3;
-    s16 v4;
-    struct Unk020cf098 *v5;
-    s32 v6;
+BOOL RepairSaveData(struct BootScreen *screen) {
+    s32 intact;
+    s16 i;
+    s16 j;
+    struct Unk020cf098 *dog;
+    s32 broken;
     s16 v9;
     struct Unk020cf098 *v11;
     s32 v13;
@@ -261,7 +261,7 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     s16 v16;
     s32 v12;
     s16 v17;
-    struct Unk020db208Z *v18;
+    struct ItemUseCount *v18;
     s32 v19;
     s16 v20;
     struct Unk020cf098 *v21;
@@ -273,39 +273,39 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     s16 v28;
     struct Unk020cf098 *v29;
     s32 v30;
-    struct Unk020db208Z b4[4];
+    struct ItemUseCount b4[4];
 
-    v1 = 1;
+    intact = 1;
     if (LoadRegistryBlock() == 1) {
-        a0->mUnk_0c = v1;
+        screen->mSaveBroken = intact;
         return 0;
     }
     if (LoadFriendBlock() == 1) {
-        v1 = 0;
+        intact = 0;
     }
-    if (LoadSaveBlock(a0->mUnk_2c, 3, 0) == 1) {
-        v1 = 0;
+    if (LoadSaveBlock(screen->mSaveHeap, 3, 0) == 1) {
+        intact = 0;
     }
-    for (v3 = 0; v3 < 3; v3++) {
-        if (LoadDogBlock(v3) == 1) {
-            v1 = 0;
+    for (i = 0; i < 3; i++) {
+        if (LoadDogBlock(i) == 1) {
+            intact = 0;
         }
     }
-    for (v4 = 0; v4 < 3; v4++) {
-        v5 = GetDog(v4);
-        v6 = LoadSoundColBlock(v4);
-        if (v5->mUnk_00 != 0xffff && v6 == 1) {
-            ResetDog(v4);
-            v1 = 0;
+    for (j = 0; j < 3; j++) {
+        dog = GetDog(j);
+        broken = LoadSoundColBlock(j);
+        if (dog->mUnk_00 != 0xffff && broken == 1) {
+            ResetDog(j);
+            intact = 0;
         }
     }
-    func_020db208_inline(b4);
+    ResetItemUseCounts(b4);
     for (v9 = 0; v9 < 3; v9++) {
         v11 = GetDog(v9);
         if (v11->mUnk_00 != 0xffff && (v12 = v11->mUnk_06) >= 0) {
             v13 = -1;
             for (v14 = 0; v14 < 3; v14++) {
-                if (v12 == b4[v14].mUnk_00) {
+                if (v12 == b4[v14].mItemId) {
                     v13 = v14;
                     break;
                 }
@@ -313,25 +313,25 @@ s32 func_020db208(struct Unk02159e84 *a0) {
             if (v13 < 0) {
                 v15 = -1;
                 for (v16 = 0; v16 < 3; v16++) {
-                    if (b4[v16].mUnk_00 == -1) {
+                    if (b4[v16].mItemId == -1) {
                         v15 = v16;
                         break;
                     }
                 }
-                b4[v15].mUnk_00 = v12;
-                b4[v15].mUnk_03 = 1;
+                b4[v15].mItemId = v12;
+                b4[v15].mCount = 1;
             } else {
-                b4[v13].mUnk_03++;
+                b4[v13].mCount++;
             }
         }
     }
     v18 = b4;
     for (v17 = 0; v17 < 3; v17++) {
-        v19 = v18->mUnk_00;
-        if (v19 >= 0 && v18->mUnk_03 > GetItemCount(1, v19)) {
+        v19 = v18->mItemId;
+        if (v19 >= 0 && v18->mCount > GetItemCount(1, v19)) {
             for (v20 = 0; v20 < 3; v20++) {
                 v21 = GetDog(v20);
-                if (v21->mUnk_00 != 0xffff && v21->mUnk_06 == v18->mUnk_00) {
+                if (v21->mUnk_00 != 0xffff && v21->mUnk_06 == v18->mItemId) {
                     RemoveDogAccessory(v20);
                 }
             }
@@ -340,8 +340,8 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     }
     v23 = 0;
     for (v22 = 0; v22 < 5; v22++) {
-        if (LoadSaveBlock(a0->mUnk_2c, 4, (u16) v22) == 1) {
-            v1 = 0;
+        if (LoadSaveBlock(screen->mSaveHeap, 4, (u16) v22) == 1) {
+            intact = 0;
         }
         v25 = func_020ce084(v22);
         if (v25->mUnk_00 != 0xffff) {
@@ -350,7 +350,7 @@ s32 func_020db208(struct Unk02159e84 *a0) {
                 if (v25->mUnk_640.mUnk_00 == v27->mUnk_640.mUnk_00 && v25->mUnk_640.mUnk_04 == v27->mUnk_640.mUnk_04) {
                     if (v25->mUnk_648 == v27->mUnk_640B.mUnk_08 && v25->mUnk_64a == v27->mUnk_640B.mUnk_0a) {
                         func_020cdfd4(v22);
-                        v1 = 0;
+                        intact = 0;
                     }
                 }
             }
@@ -358,36 +358,36 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     }
     for (v28 = 0; v28 < 5; v28++) {
         v29 = func_020ce084(v28);
-        v30 = LoadSaveBlock(a0->mUnk_2c, 5, (u16) v28);
+        v30 = LoadSaveBlock(screen->mSaveHeap, 5, (u16) v28);
         if (v29->mUnk_00 != 0xffff && v30 == 1) {
             func_020cdfd4(v28);
-            v1 = 0;
+            intact = 0;
         }
     }
     if (HasAnyDog() == 0 && IsMoneyBelowStart() != 0) {
         SetMoney(data_021314ec);
     }
-    return v1;
+    return intact;
 }
 
-void func_020db09c(struct Unk02159e84 *a0) {
-    s16 v2;
-    struct Unk020cf098 *v5;
-    struct RTCDate b4;
-    struct RTCTime b20;
+void ApplySaveData(struct BootScreen *screen) {
+    s16 i;
+    struct Unk020cf098 *dog;
+    struct RTCDate date;
+    struct RTCTime time;
 
-    for (v2 = 0; v2 < 3; v2++) {
-        v5 = GetDog(v2);
-        if (v5->mUnk_00 != 0xffff) {
-            func_0200718c(&b4, &b20);
-            if (func_020cd6bc(&v5->mUnk_7f8) != 0) {
-                func_020cd01c(&v5->mUnk_7f8, &b4, &b20);
+    for (i = 0; i < 3; i++) {
+        dog = GetDog(i);
+        if (dog->mUnk_00 != 0xffff) {
+            func_0200718c(&date, &time);
+            if (func_020cd6bc(&dog->mUnk_7f8) != 0) {
+                func_020cd01c(&dog->mUnk_7f8, &date, &time);
             }
-            if (func_020cd6bc(&v5->mUnk_834) != 0) {
-                func_020cd01c(&v5->mUnk_834, &b4, &b20);
+            if (func_020cd6bc(&dog->mUnk_834) != 0) {
+                func_020cd01c(&dog->mUnk_834, &date, &time);
             }
-            if (func_020cd6bc(&v5->mUnk_848) != 0) {
-                func_020cd01c(&v5->mUnk_848, &b4, &b20);
+            if (func_020cd6bc(&dog->mUnk_848) != 0) {
+                func_020cd01c(&dog->mUnk_848, &date, &time);
             }
         }
     }
@@ -403,189 +403,189 @@ void func_020db09c(struct Unk02159e84 *a0) {
     } else {
         gSleepState->mFlags &= ~SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
     }
-    a0->mUnk_28 = HasAnyDog();
-    a0->mUnk_04 = 0xd;
-    a0->mUnk_06 = 0;
+    screen->mHasDog = HasAnyDog();
+    screen->mState = 0xd;
+    screen->mStateFrames = 0;
 }
 
-void func_020dafd8(struct Unk02159e84 *a0) {
-    struct MessageWindow *v1;
-    s32 v2;
+void UpdateBootScreenPrompt(struct BootScreen *screen) {
+    struct MessageWindow *window;
+    s32 choice;
 
-    v1 = gMessageWindow;
-    if (v1->mIsClosed == 0) {
+    window = gMessageWindow;
+    if (window->mIsClosed == 0) {
         return;
     }
-    v2 = v1->mChoice;
-    switch (v2) {
+    choice = window->mChoice;
+    switch (choice) {
         default:
             return;
         case 0:
             if (IsMacAddressSet() == 0) {
-                a0->mUnk_04 = 0xf;
-                a0->mUnk_06 = 0;
-                OpenMessageWindow(1, 0x837, 0, 0, 0);
+                screen->mState = 0xf;
+                screen->mStateFrames = 0;
+                OpenMessageWindow(1, 0x837, NULL, NULL, NULL);
                 return;
             }
-            a0->mUnk_04 = 0x10;
-            a0->mUnk_06 = 0;
+            screen->mState = 0x10;
+            screen->mStateFrames = 0;
             return;
         case 1:
-            a0->mUnk_04 = 0x11;
-            a0->mUnk_06 = 0;
+            screen->mState = 0x11;
+            screen->mStateFrames = 0;
             DisableWirelessSearch();
             return;
     }
 }
 
-struct Unk0200562c *func_020daf08(struct Unk0207d42cB **a0) {
-    struct Unk0200562c *v1;
-    struct Unk02005e08 b12;
+struct Unk0200562c *CreateBootScreenDisplay(struct Unk0207d42cB **heap) {
+    struct Unk0200562c *display;
+    struct Unk02005e08 params;
 
-    func_02005e08(&b12);
-    b12.mUnk_02 = 4;
-    b12.mUnk_04 = 4;
-    b12.mUnk_06 = 1;
-    b12.mUnk_08 = 0;
-    b12.mUnk_0a = 0;
-    b12.mUnk_0c = 0;
-    EnableMessageWindowPlanes(&b12);
-    b12.mUnk_0e = 3;
-    b12.mUnk_1c = 4;
-    b12.mUnk_10 = 0x40;
-    v1 = func_0200562c(a0, &b12);
-    func_020055a4(&v1->mUnk_2c, 3, 0, 0, 0, 6, 1);
-    func_020055a4(&v1->mUnk_78, 3, 0, 0, 0, 6, 1);
-    SetMessageWindowBgs(v1);
-    return v1;
+    func_02005e08(&params);
+    params.mUnk_02 = 4;
+    params.mUnk_04 = 4;
+    params.mUnk_06 = 1;
+    params.mUnk_08 = 0;
+    params.mUnk_0a = 0;
+    params.mUnk_0c = 0;
+    EnableMessageWindowPlanes(&params);
+    params.mUnk_0e = 3;
+    params.mUnk_1c = 4;
+    params.mUnk_10 = 0x40;
+    display = func_0200562c(heap, &params);
+    func_020055a4(&display->mUnk_2c, 3, 0, 0, 0, 6, 1);
+    func_020055a4(&display->mUnk_78, 3, 0, 0, 0, 6, 1);
+    SetMessageWindowBgs(display);
+    return display;
 }
 
-struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1) {
-    struct Unk02159e84 *v1;
-    volatile u16 b0;
-    volatile u16 b2;
+struct BootScreen *CreateBootScreen(struct Unk0207d42cB **heap, s32 *result) {
+    struct BootScreen *screen;
+    volatile u16 zero;
+    volatile u16 zero2;
 
-    v1 = func_020038a8(a0, 0x1ac);
-    v1->mUnk_00 = a1;
-    v1->mUnk_04 = 0;
-    v1->mUnk_06 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_10 = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_18 = 0;
-    v1->mUnk_1c = 0;
-    v1->mUnk_20 = 0;
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2c = func_020034f0(a0, 0x40000);
-    b0 = 0;
-    MIi_CpuClear16(b0, v1->mUnk_30, 0x13c);
-    b2 = 0;
-    MIi_CpuClear16(b2, v1->mUnk_16c, 0x40);
-    return v1;
+    screen = func_020038a8(heap, 0x1ac);
+    screen->mUnk_00 = result;
+    screen->mState = 0;
+    screen->mStateFrames = 0;
+    screen->mDone = 0;
+    screen->mSaveBroken = 0;
+    screen->mMainChars = NULL;
+    screen->mMainPalette = NULL;
+    screen->mMainScreenMap = NULL;
+    screen->mSubChars = NULL;
+    screen->mSubPalette = NULL;
+    screen->mSubScreenMap = NULL;
+    screen->mHasDog = 0;
+    screen->mSaveHeap = func_020034f0(heap, 0x40000);
+    zero = 0;
+    MIi_CpuClear16(zero, screen->mUnk_30, 0x13c);
+    zero2 = 0;
+    MIi_CpuClear16(zero2, screen->mUnk_16c, 0x40);
+    return screen;
 }
 
-char data_02144448[16] = "/ninlogo_d.NCGR";
-char data_02144458[16] = "/ninlogo_d.NCLR";
-char data_02144468[16] = "/ninlogo_d.NSCR";
-char data_02144418[] = "/ninlogo.NCGR";
-char data_02144428[] = "/ninlogo.NCLR";
-char data_02144438[] = "/ninlogo.NSCR";
-s32 data_02144414 = 0x199;
+char gNinlogoDNcgrName[16] = "/ninlogo_d.NCGR";
+char gNinlogoDNclrName[16] = "/ninlogo_d.NCLR";
+char gNinlogoDNscrName[16] = "/ninlogo_d.NSCR";
+char gNinlogoNcgrName[] = "/ninlogo.NCGR";
+char gNinlogoNclrName[] = "/ninlogo.NCLR";
+char gNinlogoNscrName[] = "/ninlogo.NSCR";
+s32 gFieldModelDrop = 0x199;
 
-void func_020dac24(s32 *a0) {
-    struct Unk0207d42cB **v1;
-    struct Unk0200562c *v2;
-    void *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
-    void *v6;
-    void *v7;
-    NNSG2dBinaryFileHeader *v8;
-    struct Unk020068b4Z b0;
+void InitBootScreen(s32 *result) {
+    struct Unk0207d42cB **heap;
+    struct Unk0200562c *display;
+    void *charFile;
+    void *plttFile;
+    NNSG2dBinaryFileHeader *screenFile;
+    void *subCharFile;
+    void *subPlttFile;
+    NNSG2dBinaryFileHeader *subScreenFile;
+    struct Unk020068b4Z heapParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b0.mUnk_00 = 0xff;
-    b0.mUnk_02 = 0;
-    func_020068b4(v1, &b0);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapParams.mUnk_00 = 0xff;
+    heapParams.mUnk_02 = 0;
+    func_020068b4(heap, &heapParams);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    LoadSceneDirArchive(v1, 0);
-    func_020cbea0(v1, 1);
-    v2 = func_020daf08(v1);
-    func_020075b8(v1);
-    data_02159e84 = func_020dae68(v1, a0);
-    v3 = FindSceneDirFile(data_02144418);
-    v4 = FindSceneDirFile(data_02144428);
-    v5 = FindSceneDirFile(data_02144438);
-    data_02159e84->mUnk_10 = func_02006b9c(v3);
-    data_02159e84->mUnk_14 = func_02006b68(v4);
-    NNS_G2dGetUnpackedScreenData(v5, &data_02159e84->mUnk_18);
-    v6 = FindSceneDirFile(data_02144448);
-    v7 = FindSceneDirFile(data_02144458);
-    v8 = FindSceneDirFile(data_02144468);
-    data_02159e84->mUnk_1c = func_02006b9c(v6);
-    data_02159e84->mUnk_20 = func_02006b68(v7);
-    NNS_G2dGetUnpackedScreenData(v8, &data_02159e84->mUnk_24);
-    func_020042d8(v2);
-    GX_LoadBG2Char(data_02159e84->mUnk_10->mUnk_14, 0, 0x8000);
-    GX_LoadBG2Scr(&data_02159e84->mUnk_18->mUnk_0c, 0, 0x800);
-    GX_LoadBGPltt(data_02159e84->mUnk_14->mRawData, 0, 0x40);
-    GXS_LoadBG2Char(data_02159e84->mUnk_1c->mUnk_14, 0, 0x8000);
-    GXS_LoadBG2Scr(&data_02159e84->mUnk_24->mUnk_0c, 0, 0x800);
-    GXS_LoadBGPltt(data_02159e84->mUnk_20->mRawData, 0, 0x1c0);
+    LoadSceneDirArchive(heap, 0);
+    func_020cbea0(heap, 1);
+    display = CreateBootScreenDisplay(heap);
+    func_020075b8(heap);
+    gBootScreen = CreateBootScreen(heap, result);
+    charFile = FindSceneDirFile(gNinlogoNcgrName);
+    plttFile = FindSceneDirFile(gNinlogoNclrName);
+    screenFile = FindSceneDirFile(gNinlogoNscrName);
+    gBootScreen->mMainChars = func_02006b9c(charFile);
+    gBootScreen->mMainPalette = func_02006b68(plttFile);
+    NNS_G2dGetUnpackedScreenData(screenFile, &gBootScreen->mMainScreenMap);
+    subCharFile = FindSceneDirFile(gNinlogoDNcgrName);
+    subPlttFile = FindSceneDirFile(gNinlogoDNclrName);
+    subScreenFile = FindSceneDirFile(gNinlogoDNscrName);
+    gBootScreen->mSubChars = func_02006b9c(subCharFile);
+    gBootScreen->mSubPalette = func_02006b68(subPlttFile);
+    NNS_G2dGetUnpackedScreenData(subScreenFile, &gBootScreen->mSubScreenMap);
+    func_020042d8(display);
+    GX_LoadBG2Char(gBootScreen->mMainChars->mUnk_14, 0, 0x8000);
+    GX_LoadBG2Scr(&gBootScreen->mMainScreenMap->mUnk_0c, 0, 0x800);
+    GX_LoadBGPltt(gBootScreen->mMainPalette->mRawData, 0, 0x40);
+    GXS_LoadBG2Char(gBootScreen->mSubChars->mUnk_14, 0, 0x8000);
+    GXS_LoadBG2Scr(&gBootScreen->mSubScreenMap->mUnk_0c, 0, 0x800);
+    GXS_LoadBGPltt(gBootScreen->mSubPalette->mRawData, 0, 0x1c0);
     UploadMessageWindow();
     func_020058f0();
 }
 
-static inline void func_020da558_inline(struct Unk02159e84 *a0) {
-    LoadAllSaveBlocks(a0->mUnk_2c);
+static inline void StartSaveDataReset(struct BootScreen *screen) {
+    LoadAllSaveBlocks(screen->mSaveHeap);
     if (IsSaveCardOk() != 0) {
-        a0->mUnk_04 = 5;
-        a0->mUnk_06 = 0;
-        OpenMessageWindow(1, 0x835, 1, 0, 0);
+        screen->mState = 5;
+        screen->mStateFrames = 0;
+        OpenMessageWindow(1, 0x835, 1, NULL, NULL);
         func_0208ff8c(0x43);
         InvalidateSaveEntry(0, 0, 0);
         StartSaveQueue();
         QueueSaveEntry(0, 0, 0, 1);
     } else {
-        a0->mUnk_04 = 9;
-        a0->mUnk_06 = 0;
-        OpenMessageWindow(1, 0x838, 0, 0, 0);
+        screen->mState = 9;
+        screen->mStateFrames = 0;
+        OpenMessageWindow(1, 0x838, NULL, NULL, NULL);
     }
 }
 
-void func_020da558(void) {
-    struct Unk02159e84 *v1;
+void UpdateBootScreen(void) {
+    struct BootScreen *screen;
 
-    v1 = data_02159e84;
-    switch (v1->mUnk_04) {
+    screen = gBootScreen;
+    switch (screen->mState) {
         case 0:
             if (func_02003a00() == 0) {
                 return;
             }
-            v1->mUnk_04 = 1;
-            v1->mUnk_06 = 0;
+            screen->mState = 1;
+            screen->mStateFrames = 0;
             func_02090988();
             break;
         case 1:
             func_020c82a0();
-            v1->mUnk_04 = 2;
-            v1->mUnk_06 = 0;
+            screen->mState = 2;
+            screen->mStateFrames = 0;
             break;
         case 2:
             if ((u16) (gKeyState.mDown & 0xf03) == 0xf03) {
-                v1->mUnk_04 = 3;
-                v1->mUnk_06 = 0;
-                OpenMessageWindow(1, 0x834, 0, 0, 0);
-            } else if (v1->mUnk_06 >= 10) {
-                v1->mUnk_04 = 8;
-                v1->mUnk_06 = 0;
+                screen->mState = 3;
+                screen->mStateFrames = 0;
+                OpenMessageWindow(1, 0x834, NULL, NULL, NULL);
+            } else if (screen->mStateFrames >= 10) {
+                screen->mState = 8;
+                screen->mStateFrames = 0;
             } else {
-                v1->mUnk_06++;
+                screen->mStateFrames++;
             }
             break;
         case 3:
@@ -594,13 +594,13 @@ void func_020da558(void) {
             }
             switch (gMessageWindow->mChoice) {
                 case 0:
-                    v1->mUnk_04 = 4;
-                    v1->mUnk_06 = 0;
-                    OpenMessageWindow(1, 0x835, 0, 0, 0);
+                    screen->mState = 4;
+                    screen->mStateFrames = 0;
+                    OpenMessageWindow(1, 0x835, NULL, NULL, NULL);
                     break;
                 case 1:
-                    v1->mUnk_04 = 8;
-                    v1->mUnk_06 = 0;
+                    screen->mState = 8;
+                    screen->mStateFrames = 0;
                     break;
             }
             break;
@@ -610,155 +610,155 @@ void func_020da558(void) {
             }
             switch (gMessageWindow->mChoice) {
                 case 0:
-                    func_020da558_inline(v1);
+                    StartSaveDataReset(screen);
                     break;
                 case 1:
-                    v1->mUnk_04 = 8;
-                    v1->mUnk_06 = 0;
+                    screen->mState = 8;
+                    screen->mStateFrames = 0;
                     break;
             }
             break;
         case 5:
-            if (AdvanceSaveQueue() == 0) {
+            if (AdvanceSaveQueue() == NULL) {
                 return;
             }
-            v1->mUnk_04 = 6;
-            v1->mUnk_06 = 0;
+            screen->mState = 6;
+            screen->mStateFrames = 0;
             ResetAllSaveData();
             QueueAllSaveData(1);
             break;
         case 6:
-            if (AdvanceSaveQueue() == 0) {
+            if (AdvanceSaveQueue() == NULL) {
                 return;
             }
             if (IsRegistryValid() != 0) {
-                v1->mUnk_04 = 10;
-                v1->mUnk_06 = 0;
+                screen->mState = 10;
+                screen->mStateFrames = 0;
                 CloseMessageWindow();
                 func_0208ff28(0x43, 0x1e);
             } else {
-                v1->mUnk_04 = 7;
-                v1->mUnk_06 = 0;
+                screen->mState = 7;
+                screen->mStateFrames = 0;
                 ResetSaveEntry(0, 0, 0);
                 StartSaveQueue();
                 QueueSaveEntry(0, 0, 0, 1);
             }
             break;
         case 7:
-            if (AdvanceSaveQueue() == 0) {
+            if (AdvanceSaveQueue() == NULL) {
                 return;
             }
-            v1->mUnk_04 = 10;
-            v1->mUnk_06 = 0;
+            screen->mState = 10;
+            screen->mStateFrames = 0;
             CloseMessageWindow();
             func_0208ff28(0x43, 0x1e);
             break;
         case 8: {
-            s32 v2;
+            s32 intact;
 
-            v2 = func_020db208(v1);
+            intact = RepairSaveData(screen);
             if (IsSaveCardOk() != 0) {
-                if (v2 != 0) {
-                    v1->mUnk_04 = 10;
-                    v1->mUnk_06 = 0;
+                if (intact != 0) {
+                    screen->mState = 10;
+                    screen->mStateFrames = 0;
                     return;
                 }
-                v1->mUnk_04 = 11;
-                v1->mUnk_06 = 0;
-                OpenMessageWindow(0, 0x4ba, 0, 0, 0);
+                screen->mState = 11;
+                screen->mStateFrames = 0;
+                OpenMessageWindow(0, 0x4ba, NULL, NULL, NULL);
             } else {
-                v1->mUnk_04 = 9;
-                v1->mUnk_06 = 0;
-                OpenMessageWindow(1, 0x838, 0, 0, 0);
+                screen->mState = 9;
+                screen->mStateFrames = 0;
+                OpenMessageWindow(1, 0x838, NULL, NULL, NULL);
             }
             break;
         }
         case 11:
-            v1->mUnk_06++;
-            if (v1->mUnk_06 < 0xf0) {
+            screen->mStateFrames++;
+            if (screen->mStateFrames < 0xf0) {
                 return;
             }
-            v1->mUnk_04 = 12;
-            v1->mUnk_06 = 0;
-            OpenMessageWindow(0, 0x4bb, 0, 0, 0);
+            screen->mState = 12;
+            screen->mStateFrames = 0;
+            OpenMessageWindow(0, 0x4bb, NULL, NULL, NULL);
             break;
         case 12:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            if (v1->mUnk_0c != 0) {
-                func_020da558_inline(v1);
+            if (screen->mSaveBroken != 0) {
+                StartSaveDataReset(screen);
             } else {
-                v1->mUnk_04 = 6;
-                v1->mUnk_06 = 0;
+                screen->mState = 6;
+                screen->mStateFrames = 0;
                 WriteAllSaveFooters(TRUE);
-                OpenMessageWindow(1, 0x835, 1, 0, 0);
+                OpenMessageWindow(1, 0x835, 1, NULL, NULL);
                 func_0208ff8c(0x43);
                 QueueAllSaveData(1);
             }
             break;
         case 10:
-            func_020db09c(v1);
+            ApplySaveData(screen);
             break;
         case 13:
             if (GetWirelessSearch() == 0) {
-                v1->mUnk_04 = 17;
-                v1->mUnk_06 = 0;
+                screen->mState = 17;
+                screen->mStateFrames = 0;
                 return;
             }
-            v1->mUnk_04 = 14;
-            v1->mUnk_06 = 0;
-            OpenMessageWindow(1, 0x836, 0, 0, 0);
+            screen->mState = 14;
+            screen->mStateFrames = 0;
+            OpenMessageWindow(1, 0x836, NULL, NULL, NULL);
             break;
         case 14:
-            func_020dafd8(v1);
+            UpdateBootScreenPrompt(screen);
             break;
         case 15:
             if (gMessageWindow->mIsClosed != 0) {
-                v1->mUnk_04 = 17;
-                v1->mUnk_06 = 0;
+                screen->mState = 17;
+                screen->mStateFrames = 0;
             }
             break;
         case 16:
             func_020c0b00();
             gSystemFlags.mUnk_02 = 1;
-            v1->mUnk_04 = 17;
-            v1->mUnk_06 = 0;
+            screen->mState = 17;
+            screen->mStateFrames = 0;
             break;
         case 17:
-            v1->mUnk_04 = 18;
-            v1->mUnk_06 = 0;
-            v1->mUnk_08 = 1;
+            screen->mState = 18;
+            screen->mStateFrames = 0;
+            screen->mDone = 1;
             break;
         case 18:
             break;
     }
 }
 
-struct Unk02159e84 *data_02159e84;
+struct BootScreen *gBootScreen;
 
-void func_020da54c(void) {
+void TransferBootScreenVram(void) {
     NNS_GfdDoVramTransfer();
 }
 
-s32 func_020da4a0(s32 *a0) {
-    s32 v1;
+BOOL RunBootScreen(s32 *result) {
+    s32 noDogs;
 
-    *a0 = 0;
-    func_020dac24(a0);
+    *result = 0;
+    InitBootScreen(result);
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020da558();
+        UpdateBootScreen();
         func_02003fa4();
         NNS_GfdDoVramTransfer();
         func_02003eec();
-    } while (data_02159e84->mUnk_08 == 0);
+    } while (gBootScreen->mDone == 0);
     func_02003c90(0x3c);
-    func_02003aa0(func_020da558, func_020da54c);
-    v1 = 0;
-    if (data_02159e84->mUnk_28 == 0) {
-        v1 = 1;
+    func_02003aa0(UpdateBootScreen, TransferBootScreenVram);
+    noDogs = 0;
+    if (gBootScreen->mHasDog == 0) {
+        noDogs = 1;
     }
     ResetTempSaveBlocks();
     ResetMessageWindow();
@@ -767,301 +767,301 @@ s32 func_020da4a0(s32 *a0) {
     ReleaseSceneDirArchive();
     func_02004270();
     func_02006894();
-    data_02159e84 = 0;
-    return v1;
+    gBootScreen = NULL;
+    return noDogs;
 }
 
 s32 func_020da498(void) {
     return 0;
 }
 
-s32 func_020da3c8(void) {
-    s32 v1;
-    s32 v2;
-    struct Unk02002e48 b0;
-    struct Unk020d9518 b28;
-    struct Unk020f6d34 b40;
+s32 RunDiscDogCompe(void) {
+    s32 picked;
+    s32 dog;
+    struct Unk02002e48 task;
+    struct DogSelectArgs select;
+    struct CompeFieldArgs compe;
 
-    v1 = -1;
-    func_020d9518(&b28, 1);
-    func_02002fc0(&b0, RunField);
-    func_02002e60(&b0, &b28);
-    v2 = b28.mUnk_06;
-    if (v2 >= 0) {
-        v1 = v2;
-        func_020d94d0(1, 0, b28.mUnk_08);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, 0);
-        func_020d9744(&b40, b28.mUnk_06, b28.mUnk_08);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, &b40);
-        func_020d9464(b28.mUnk_06, 0, b28.mUnk_08, 1);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, &b40);
+    picked = -1;
+    SetupDogSelectField(&select, 1);
+    func_02002fc0(&task, RunField);
+    func_02002e60(&task, &select);
+    dog = select.mDogIndex;
+    if (dog >= 0) {
+        picked = dog;
+        SetupCompeLogoField(1, 0, select.mClass);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, NULL);
+        SetupDiscDogCompeField(&compe, select.mDogIndex, select.mClass);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, &compe);
+        SetupCompeEndField(select.mDogIndex, 0, select.mClass, 1);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, &compe);
     }
-    return v1;
+    return picked;
 }
 
-s32 func_020da2f8(void) {
-    s32 v1;
-    s32 v2;
-    struct Unk02002e48 b0;
-    struct Unk020d9518 b28;
-    struct Unk020f6d34 b40;
+s32 RunAgilityCompe(void) {
+    s32 picked;
+    s32 dog;
+    struct Unk02002e48 task;
+    struct DogSelectArgs select;
+    struct CompeFieldArgs compe;
 
-    v1 = -1;
-    func_020d9518(&b28, 2);
-    func_02002fc0(&b0, RunField);
-    func_02002e60(&b0, &b28);
-    v2 = b28.mUnk_06;
-    if (v2 >= 0) {
-        v1 = v2;
-        func_020d94d0(2, 1, b28.mUnk_08);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, 0);
-        func_020d96b8(&b40, b28.mUnk_06, b28.mUnk_08);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, &b40);
-        func_020d9464(b28.mUnk_06, 1, b28.mUnk_08, 2);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, &b40);
+    picked = -1;
+    SetupDogSelectField(&select, 2);
+    func_02002fc0(&task, RunField);
+    func_02002e60(&task, &select);
+    dog = select.mDogIndex;
+    if (dog >= 0) {
+        picked = dog;
+        SetupCompeLogoField(2, 1, select.mClass);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, NULL);
+        SetupAgilityCompeField(&compe, select.mDogIndex, select.mClass);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, &compe);
+        SetupCompeEndField(select.mDogIndex, 1, select.mClass, 2);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, &compe);
     }
-    return v1;
+    return picked;
 }
 
-s32 func_020da228(void) {
-    s32 v1;
-    s32 v2;
-    struct Unk02002e48 b0;
-    struct Unk020d9518 b28;
-    struct Unk020f6d34 b40;
+s32 RunDogShow(void) {
+    s32 picked;
+    s32 dog;
+    struct Unk02002e48 task;
+    struct DogSelectArgs select;
+    struct CompeFieldArgs compe;
 
-    v1 = -1;
-    func_020d9518(&b28, 3);
-    func_02002fc0(&b0, RunField);
-    func_02002e60(&b0, &b28);
-    v2 = b28.mUnk_06;
-    if (v2 >= 0) {
-        v1 = v2;
-        func_020d94d0(3, 2, b28.mUnk_08);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, 0);
-        func_020d9598(&b40, b28.mUnk_06, b28.mUnk_08);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, &b40);
-        func_020d9464(b28.mUnk_06, 2, b28.mUnk_08, 3);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, &b40);
+    picked = -1;
+    SetupDogSelectField(&select, 3);
+    func_02002fc0(&task, RunField);
+    func_02002e60(&task, &select);
+    dog = select.mDogIndex;
+    if (dog >= 0) {
+        picked = dog;
+        SetupCompeLogoField(3, 2, select.mClass);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, NULL);
+        SetupDogShowField(&compe, select.mDogIndex, select.mClass);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, &compe);
+        SetupCompeEndField(select.mDogIndex, 2, select.mClass, 3);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, &compe);
     }
-    return v1;
+    return picked;
 }
 
-static inline void func_020d9d10_inline(struct Unk020d9938B *a0) {
-    a0->mUnk_00 = -1;
-    a0->mUnk_02 = -1;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0a = -1;
+static inline void ResetActivityResult(struct ActivityResult *result) {
+    result->mDogIndex = -1;
+    result->mActivity = -1;
+    result->mUnk_04 = 0;
+    result->mStat7 = 0;
+    result->mUnk_08 = 0;
+    result->mUnk_0a = -1;
 }
 
-static inline void func_020d9d10_inline2(struct Unk020d9938B *a0, s16 a1, s32 a2, s32 a3,
-                                         const struct Unk020d9938 *a4) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_02 = a2;
-    a0->mUnk_04 = 1;
-    if (a1 >= 0) {
-        a0->mUnk_06 = a3;
+static inline void SetActivityResult(struct ActivityResult *result, s16 dog, s32 activity, s32 stat,
+                                     const struct HomeFieldArgs *homeArgs) {
+    result->mDogIndex = dog;
+    result->mActivity = activity;
+    result->mUnk_04 = 1;
+    if (dog >= 0) {
+        result->mStat7 = stat;
     }
-    a0->mUnk_0a = a4->mUnk_08;
+    result->mUnk_0a = homeArgs->mUnk_08;
 }
 
-void func_020d9d10(void) {
-    s32 v9;
-    struct Unk020d92fc b5;
-    struct Unk020d927c b8;
-    struct Unk02002e48 b0;
-    struct Unk020d9938B b1;
-    struct Unk020d9938 b2;
-    struct Unk020d9518 b3;
-    struct Unk02002e48 b6;
-    struct Unk020d9518 b4;
-    struct Unk02002e48 b9;
-    struct Unk020d9518 b7;
-    struct Unk02002e48 b10;
-    struct Unk02002e48 b12;
-    struct Unk020d9518 b11;
+void RunGameLoop(void) {
+    s32 netPlayed;
+    struct BathFieldArgs bathArgs;
+    struct BrushingFieldArgs brushArgs;
+    struct Unk02002e48 task;
+    struct ActivityResult result;
+    struct HomeFieldArgs homeArgs;
+    struct DogSelectArgs walkSelect;
+    struct Unk02002e48 bathTask;
+    struct DogSelectArgs bathSelect;
+    struct Unk02002e48 brushTask;
+    struct DogSelectArgs brushSelect;
+    struct Unk02002e48 eventTask;
+    struct Unk02002e48 netTask;
+    struct DogSelectArgs netSelect;
 
-    func_020d9d10_inline(&b1);
-    func_020d9a3c(func_02002e48(func_02002e50()));
+    ResetActivityResult(&result);
+    CreateFieldSetup(func_02002e48(func_02002e50()));
     while (TRUE) {
-        s32 v1;
+        s32 request;
 
-        func_02002fc0(&b0, RunField);
-        func_020d9938(&b2, &b1);
-        v1 = func_02002e60(&b0, &b2);
-        func_020d9d10_inline(&b1);
-        switch (v1) {
+        func_02002fc0(&task, RunField);
+        SetupHomeField(&homeArgs, &result);
+        request = func_02002e60(&task, &homeArgs);
+        ResetActivityResult(&result);
+        switch (request) {
             case 2:
-                func_02002fc0(&b0, func_020e7b6c);
-                func_02002e60(&b0, 0);
+                func_02002fc0(&task, func_020e7b6c);
+                func_02002e60(&task, NULL);
                 break;
             case 5:
-                b1.mUnk_00 = func_020da3c8();
-                b1.mUnk_02 = 0;
-                b1.mUnk_04 = 1;
+                result.mDogIndex = RunDiscDogCompe();
+                result.mActivity = 0;
+                result.mUnk_04 = 1;
                 break;
             case 6:
-                b1.mUnk_00 = func_020da2f8();
-                b1.mUnk_02 = 1;
-                b1.mUnk_04 = 1;
+                result.mDogIndex = RunAgilityCompe();
+                result.mActivity = 1;
+                result.mUnk_04 = 1;
                 break;
             case 7:
-                b1.mUnk_00 = func_020da228();
-                b1.mUnk_02 = 2;
-                b1.mUnk_04 = 1;
+                result.mDogIndex = RunDogShow();
+                result.mActivity = 2;
+                result.mUnk_04 = 1;
                 break;
             case 0xd: {
-                func_020d9518(&b3, 6);
-                func_02002fc0(&b0, RunField);
-                func_02002e60(&b0, &b3);
-                b1.mUnk_00 = -1;
-                b1.mUnk_02 = 3;
-                b1.mUnk_04 = 0;
-                if (b3.mUnk_06 >= 0) {
-                    func_02002fc0(&b0, func_020e5984);
-                    if (func_02002e60(&b0, &b3) != 0) {
-                        b1.mUnk_00 = b3.mUnk_06;
-                        b1.mUnk_02 = 3;
-                        b1.mUnk_04 = 1;
+                SetupDogSelectField(&walkSelect, 6);
+                func_02002fc0(&task, RunField);
+                func_02002e60(&task, &walkSelect);
+                result.mDogIndex = -1;
+                result.mActivity = 3;
+                result.mUnk_04 = 0;
+                if (walkSelect.mDogIndex >= 0) {
+                    func_02002fc0(&task, func_020e5984);
+                    if (func_02002e60(&task, &walkSelect) != 0) {
+                        result.mDogIndex = walkSelect.mDogIndex;
+                        result.mActivity = 3;
+                        result.mUnk_04 = 1;
                     }
                 }
                 break;
             }
             case 0xa: {
-                s32 v4;
-                s16 v2;
-                s32 v3;
+                s32 bathArg;
+                s16 bathDog;
+                s32 bathStat;
 
-                v4 = b2.mUnk_08;
-                v2 = -1;
-                v3 = 0;
-                func_020d9518(&b4, 4);
-                func_02002fc0(&b6, RunField);
-                func_02002e60(&b6, &b4);
-                if (b4.mUnk_06 >= 0) {
-                    v2 = b4.mUnk_06;
-                    func_020d92fc(&b5, v2, v4);
-                    func_02002fc0(&b6, RunField);
-                    func_02002e60(&b6, &b5);
-                    v3 = b5.mUnk_04;
+                bathArg = homeArgs.mUnk_08;
+                bathDog = -1;
+                bathStat = 0;
+                SetupDogSelectField(&bathSelect, 4);
+                func_02002fc0(&bathTask, RunField);
+                func_02002e60(&bathTask, &bathSelect);
+                if (bathSelect.mDogIndex >= 0) {
+                    bathDog = bathSelect.mDogIndex;
+                    SetupBathField(&bathArgs, bathDog, bathArg);
+                    func_02002fc0(&bathTask, RunField);
+                    func_02002e60(&bathTask, &bathArgs);
+                    bathStat = bathArgs.mStat7;
                 }
-                func_020d9d10_inline2(&b1, v2, 4, v3, &b2);
+                SetActivityResult(&result, bathDog, 4, bathStat, &homeArgs);
                 break;
             }
             case 0xb: {
-                s32 v7;
-                s16 v5;
-                s32 v6;
+                s32 brushArg;
+                s16 brushDog;
+                s32 brushStat;
 
-                v7 = b2.mUnk_08;
-                v5 = -1;
-                v6 = 0;
-                func_020d9518(&b7, 5);
-                func_02002fc0(&b9, RunField);
-                func_02002e60(&b9, &b7);
-                if (b7.mUnk_06 >= 0) {
-                    v5 = b7.mUnk_06;
-                    func_020d927c(&b8, v5, v7);
-                    func_02002fc0(&b9, RunField);
-                    func_02002e60(&b9, &b8);
-                    v6 = b8.mUnk_04;
+                brushArg = homeArgs.mUnk_08;
+                brushDog = -1;
+                brushStat = 0;
+                SetupDogSelectField(&brushSelect, 5);
+                func_02002fc0(&brushTask, RunField);
+                func_02002e60(&brushTask, &brushSelect);
+                if (brushSelect.mDogIndex >= 0) {
+                    brushDog = brushSelect.mDogIndex;
+                    SetupBrushingField(&brushArgs, brushDog, brushArg);
+                    func_02002fc0(&brushTask, RunField);
+                    func_02002e60(&brushTask, &brushArgs);
+                    brushStat = brushArgs.mStat7;
                 }
-                func_020d9d10_inline2(&b1, v5, 5, v6, &b2);
+                SetActivityResult(&result, brushDog, 5, brushStat, &homeArgs);
                 break;
             }
             case 0x18:
-                RunOverlayEntry(0x19, (void *) b2.mUnk_08);
-                b1.mUnk_00 = -1;
-                b1.mUnk_02 = 0xc;
-                b1.mUnk_04 = 1;
-                b1.mUnk_0a = b2.mUnk_08;
+                RunOverlayEntry(0x19, (void *) homeArgs.mUnk_08);
+                result.mDogIndex = -1;
+                result.mActivity = 0xc;
+                result.mUnk_04 = 1;
+                result.mUnk_0a = homeArgs.mUnk_08;
                 break;
             case 0x16: {
-                func_020d921c(b2.mUnk_04, b2.mUnk_06);
-                func_02002fc0(&b10, RunField);
-                func_02002e60(&b10, 0);
-                b1.mUnk_00 = -1;
-                b1.mUnk_02 = 0xd;
-                b1.mUnk_04 = 1;
+                SetupEventDogField(homeArgs.mUnk_04, homeArgs.mUnk_06);
+                func_02002fc0(&eventTask, RunField);
+                func_02002e60(&eventTask, NULL);
+                result.mDogIndex = -1;
+                result.mActivity = 0xd;
+                result.mUnk_04 = 1;
                 break;
             }
             case 8: {
-                s16 v8;
+                s16 netDog;
 
-                v8 = -1;
-                v9 = 0;
-                func_020d9518(&b11, 7);
-                func_02002fc0(&b12, RunField);
-                func_02002e60(&b12, &b11);
-                if (b11.mUnk_06 >= 0) {
-                    func_02002fc0(&b12, func_020e8aac);
-                    if (func_02002e60(&b12, &b11) == 0xc) {
-                        v9 = 1;
+                netDog = -1;
+                netPlayed = 0;
+                SetupDogSelectField(&netSelect, 7);
+                func_02002fc0(&netTask, RunField);
+                func_02002e60(&netTask, &netSelect);
+                if (netSelect.mDogIndex >= 0) {
+                    func_02002fc0(&netTask, func_020e8aac);
+                    if (func_02002e60(&netTask, &netSelect) == 0xc) {
+                        netPlayed = 1;
                     }
-                    v8 = b11.mUnk_06;
+                    netDog = netSelect.mDogIndex;
                 }
-                b1.mUnk_00 = v8;
-                b1.mUnk_02 = 6;
-                b1.mUnk_04 = 1;
-                if (v8 >= 0) {
-                    b1.mUnk_08 = v9;
+                result.mDogIndex = netDog;
+                result.mActivity = 6;
+                result.mUnk_04 = 1;
+                if (netDog >= 0) {
+                    result.mUnk_08 = netPlayed;
                 }
                 break;
             }
             case 0xf:
                 RunOverlayEntry(0x15, (void *) 3);
-                b1.mUnk_00 = -1;
-                b1.mUnk_02 = 7;
-                b1.mUnk_04 = 1;
+                result.mDogIndex = -1;
+                result.mActivity = 7;
+                result.mUnk_04 = 1;
                 break;
             case 0x10:
-                RunOverlayEntry(0x15, 0);
-                b1.mUnk_00 = -1;
-                b1.mUnk_02 = 8;
-                b1.mUnk_04 = 1;
+                RunOverlayEntry(0x15, NULL);
+                result.mDogIndex = -1;
+                result.mActivity = 8;
+                result.mUnk_04 = 1;
                 break;
             case 0x11:
                 RunOverlayEntry(0x15, (void *) 2);
-                b1.mUnk_00 = -1;
-                b1.mUnk_02 = 9;
-                b1.mUnk_04 = 1;
+                result.mDogIndex = -1;
+                result.mActivity = 9;
+                result.mUnk_04 = 1;
                 break;
             case 0x13: {
-                s32 v10;
+                s32 kennelDone;
 
-                v10 = 0;
-                func_02002fc0(&b0, func_020eacb8);
-                if (func_02002e60(&b0, 0) != 0) {
-                    v10 = 1;
+                kennelDone = 0;
+                func_02002fc0(&task, func_020eacb8);
+                if (func_02002e60(&task, NULL) != 0) {
+                    kennelDone = 1;
                 }
-                b1.mUnk_00 = -1;
-                b1.mUnk_02 = 0xa;
-                b1.mUnk_04 = v10;
+                result.mDogIndex = -1;
+                result.mActivity = 0xa;
+                result.mUnk_04 = kennelDone;
                 break;
             }
             case 0x14: {
-                s32 v11;
+                s32 hotelDone;
 
-                v11 = 0;
-                func_020d8e9c();
-                func_02002fc0(&b0, RunField);
-                if (func_02002e60(&b0, 0) != 1) {
-                    v11 = 1;
+                hotelDone = 0;
+                SetupDogHotelField();
+                func_02002fc0(&task, RunField);
+                if (func_02002e60(&task, NULL) != 1) {
+                    hotelDone = 1;
                 }
-                b1.mUnk_00 = -1;
-                b1.mUnk_02 = 0xb;
-                b1.mUnk_04 = v11;
+                result.mDogIndex = -1;
+                result.mActivity = 0xb;
+                result.mUnk_04 = hotelDone;
                 break;
             }
         }
@@ -1070,102 +1070,102 @@ void func_020d9d10(void) {
 
 struct ScreenSwap *data_02159e88;
 
-static inline void func_020d9cb4_inline(void) {
-    s16 v2;
+static inline void ResetWalkDataFields(void) {
+    s16 i;
 
     data_02159e80->mUnk_00 = -1;
-    v2 = 0;
+    i = 0;
     do {
-        data_02159e80->mNpcRecordIndices[v2] = -1;
-        data_02159e80->mUnk_08[v2] = 1;
-        v2++;
-    } while (v2 < 2);
+        data_02159e80->mNpcRecordIndices[i] = -1;
+        data_02159e80->mUnk_08[i] = 1;
+        i++;
+    } while (i < 2);
 }
 
-void func_020d9cb4(void) {
-    func_020d9cb4_inline();
+void ResetWalkData(void) {
+    ResetWalkDataFields();
 }
 
-void func_020d9c50(struct Unk0207d42cB **a0) {
-    data_02159e80 = func_020038a8(a0, 0x10);
-    func_020d9cb4_inline();
+void CreateWalkData(struct Unk0207d42cB **heap) {
+    data_02159e80 = func_020038a8(heap, 0x10);
+    ResetWalkDataFields();
 }
 
-void func_020d9c3c(void) {
-    data_02159e80 = 0;
+void ClearWalkDataPointer(void) {
+    data_02159e80 = NULL;
 }
 
-void func_020d9c28(s32 a0) {
-    data_02159e80->mUnk_00 = a0;
+void SetWalkRoadId(s32 roadId) {
+    data_02159e80->mUnk_00 = roadId;
 }
 
-void func_020d9bb0(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk020e3708B *v1;
-    s16 v3;
+void SetCompeFirstEntrant(struct Unk020d9b88 *compe, s32 place, s32 value4, s32 value6, s32 keepIds) {
+    struct Unk020e3708B *entry;
+    s16 i;
 
-    a0->mUnk_18[0].mUnk_00 = a1;
-    v1 = a0->mUnk_18;
-    v1->mUnk_02 = -2;
-    v1->mUnk_04 = a2;
-    v1->mUnk_06 = a3;
-    if (a4 == 0) {
-        for (v3 = 1; v3 < 4; v3++) {
-            a0->mUnk_18[v3].mUnk_00++;
+    compe->mUnk_18[0].mUnk_00 = place;
+    entry = compe->mUnk_18;
+    entry->mUnk_02 = -2;
+    entry->mUnk_04 = value4;
+    entry->mUnk_06 = value6;
+    if (keepIds == 0) {
+        for (i = 1; i < 4; i++) {
+            compe->mUnk_18[i].mUnk_00++;
         }
     } else {
-        a0->mUnk_06 = 1;
+        compe->mUnk_06 = 1;
     }
 }
 
-void func_020d9b88(struct Unk020d9b88 *a0, s16 a1, s32 a2, s32 a3) {
-    struct Unk020e3708B *v1;
-    struct Unk020e3708B *v2;
+void SetCompeEntrant(struct Unk020d9b88 *compe, s16 index, s32 value4, s32 value6) {
+    struct Unk020e3708B *entrants;
+    struct Unk020e3708B *entry;
 
-    v1 = a0->mUnk_18;
-    v1[a1].mUnk_00 = a1;
-    v2 = &v1[a1];
-    v2->mUnk_02 = -2;
-    v2->mUnk_04 = a2;
-    v2->mUnk_06 = a3;
+    entrants = compe->mUnk_18;
+    entrants[index].mUnk_00 = index;
+    entry = &entrants[index];
+    entry->mUnk_02 = -2;
+    entry->mUnk_04 = value4;
+    entry->mUnk_06 = value6;
 }
 
-void func_020d9a6c(struct Unk02159e7cB *a0, s32 a1) {
-    s32 v1;
-    struct Unk020d9938C *v2;
+void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode) {
+    s32 i;
+    struct Unk020d9938C *dogSlot;
 
-    a0->mUnk_00 = a1;
-    a0->mUnk_02 = 0xffff;
-    a0->mUnk_04 = 0xffff;
-    a0->mUnk_06 = -1;
-    a0->mUnk_08 = -1;
-    a0->mUnk_0a = -1;
-    a0->mUnk_0c = -1;
-    a0->mUnk_0e = -1;
-    a0->mUnk_10 = -1;
-    a0->mUnk_12 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_16 = 0;
-    a0->mUnk_18 = -1;
-    a0->mUnk_1a = 0;
-    a0->mUnk_1c = -1;
-    a0->mUnk_1e = 0;
-    v2 = a0->mUnk_20;
-    for (v1 = 0; v1 < 3; v1++) {
-        func_020d8dd4(v2);
-        v2++;
+    setup->mUnk_00 = mode;
+    setup->mUnk_02 = 0xffff;
+    setup->mUnk_04 = 0xffff;
+    setup->mUnk_06 = -1;
+    setup->mUnk_08 = -1;
+    setup->mUnk_0a = -1;
+    setup->mUnk_0c = -1;
+    setup->mUnk_0e = -1;
+    setup->mUnk_10 = -1;
+    setup->mUnk_12 = 0;
+    setup->mUnk_14 = 0;
+    setup->mUnk_16 = 0;
+    setup->mUnk_18 = -1;
+    setup->mUnk_1a = 0;
+    setup->mUnk_1c = -1;
+    setup->mUnk_1e = 0;
+    dogSlot = setup->mUnk_20;
+    for (i = 0; i < 3; i++) {
+        ResetFieldDogSlot(dogSlot);
+        dogSlot++;
     }
-    switch (a1) {
+    switch (mode) {
         case 7:
         case 9:
         case 0xc:
-            a0->mUnk_02 = 0x16;
+            setup->mUnk_02 = 0x16;
             return;
         case 8:
         case 0x10:
-            a0->mUnk_02 = 0x17;
+            setup->mUnk_02 = 0x17;
             return;
         case 3:
-            a0->mUnk_02 = 0x18;
+            setup->mUnk_02 = 0x18;
             return;
         case 0:
         case 1:
@@ -1179,102 +1179,102 @@ void func_020d9a6c(struct Unk02159e7cB *a0, s32 a1) {
         case 0xe:
         case 0xf:
         default:
-            a0->mUnk_02 = 0x1a;
+            setup->mUnk_02 = 0x1a;
             return;
     }
 }
 
-struct Unk02159e7cB *func_020d9a3c(struct Unk0207d42cB **a0) {
-    struct Unk02159e7cB *v1;
+struct Unk02159e7cB *CreateFieldSetup(struct Unk0207d42cB **heap) {
+    struct Unk02159e7cB *setup;
 
-    v1 = func_020038a8(a0, 0x5c);
-    func_020d9a6c(v1, 0);
-    data_02159e7c = v1;
-    return v1;
+    setup = func_020038a8(heap, 0x5c);
+    ResetFieldSetup(setup, 0);
+    data_02159e7c = setup;
+    return setup;
 }
 
-void func_020d9a10(void) {
-    struct Unk02159e7cB *v1;
+void SetupKennelIntroField(void) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0xc000);
-    v1->mUnk_04 = 9;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0xc000);
+    setup->mUnk_04 = 9;
 }
 
-void func_020d9938(struct Unk020d9938 *a0, struct Unk020d9938B *a1) {
-    struct Unk02159e7cB *v1;
-    s32 v2;
-    struct Unk020d9938C *v3;
-    s32 v4;
-    s32 v5;
-    struct Unk020d9938C *v6;
+void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
+    struct Unk02159e7cB *setup;
+    s32 i;
+    struct Unk020d9938C *slot;
+    s32 dog;
+    s32 dogIndex;
+    struct Unk020d9938C *slots;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0);
-    v1->mUnk_04 = 0;
-    v3 = v1->mUnk_20;
-    v1->mUnk_0c = a1->mUnk_02;
-    v1->mUnk_12 = a1->mUnk_04;
-    v1->mUnk_14 = a1->mUnk_06;
-    v1->mUnk_16 = a1->mUnk_08;
-    v1->mUnk_18 = a1->mUnk_0a;
-    for (v2 = 0; v2 < 3; v2++) {
-        v3->mUnk_00 |= 1;
-        v3->mUnk_02 = v2;
-        v3++;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0);
+    setup->mUnk_04 = 0;
+    slot = setup->mUnk_20;
+    setup->mUnk_0c = result->mActivity;
+    setup->mUnk_12 = result->mUnk_04;
+    setup->mUnk_14 = result->mStat7;
+    setup->mUnk_16 = result->mUnk_08;
+    setup->mUnk_18 = result->mUnk_0a;
+    for (i = 0; i < 3; i++) {
+        slot->mUnk_00 |= 1;
+        slot->mUnk_02 = i;
+        slot++;
     }
-    v4 = a1->mUnk_00;
-    if (v4 >= 0) {
-        v5 = (s16) v4;
-        v6 = data_02159e7c->mUnk_20;
-        v6[v5].mUnk_00 |= 4;
+    dog = result->mDogIndex;
+    if (dog >= 0) {
+        dogIndex = (s16) dog;
+        slots = data_02159e7c->mUnk_20;
+        slots[dogIndex].mUnk_00 |= 4;
     }
-    if (!a0) {
+    if (!args) {
         return;
     }
-    a0->mUnk_00 = 0x434e5454;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = -1;
-    a0->mUnk_08 = -1;
+    args->mTag = 0x434e5454;
+    args->mUnk_04 = 0;
+    args->mUnk_06 = -1;
+    args->mUnk_08 = -1;
 }
 
-static inline void func_020d9844_inline(struct Unk02159e7cB *a0) {
-    s16 v2;
-    struct Unk020d9938C *v3;
+static inline void AddSelectedFieldDog(struct Unk02159e7cB *setup) {
+    s16 dog;
+    struct Unk020d9938C *slot;
 
-    v2 = a0->mUnk_0e;
-    v3 = a0->mUnk_20 + v2;
-    v3->mUnk_00 |= 1;
-    v3->mUnk_02 = v2;
+    dog = setup->mUnk_0e;
+    slot = setup->mUnk_20 + dog;
+    slot->mUnk_00 |= 1;
+    slot->mUnk_02 = dog;
 }
 
-void func_020d9844(s32 a0) {
-    struct Unk02159e7cB *v1;
-    struct Unk020d9938C *v3;
-    s16 v8;
-    s16 v9;
+void SetupWalkParkField(s32 dog) {
+    struct Unk02159e7cB *setup;
+    struct Unk020d9938C *slot;
+    s16 guest;
+    s16 guest2;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0xa);
-    v1->mUnk_04 = 6;
-    v1->mUnk_0e = a0;
-    func_020d9844_inline(v1);
-    v8 = (v1->mUnk_0e + 1) % 3;
-    v9 = (v1->mUnk_0e + 2) % 3;
-    v3 = data_02159e7c->mUnk_20 + v8;
-    v3->mUnk_00 |= 1;
-    v3->mUnk_00 |= 2;
-    v3 = data_02159e7c->mUnk_20 + v9;
-    v3->mUnk_00 |= 1;
-    v3->mUnk_00 |= 2;
-    v1->mUnk_1c = v8;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0xa);
+    setup->mUnk_04 = 6;
+    setup->mUnk_0e = dog;
+    AddSelectedFieldDog(setup);
+    guest = (setup->mUnk_0e + 1) % 3;
+    guest2 = (setup->mUnk_0e + 2) % 3;
+    slot = data_02159e7c->mUnk_20 + guest;
+    slot->mUnk_00 |= 1;
+    slot->mUnk_00 |= 2;
+    slot = data_02159e7c->mUnk_20 + guest2;
+    slot->mUnk_00 |= 1;
+    slot->mUnk_00 |= 2;
+    setup->mUnk_1c = guest;
 }
 
-void func_020d97d0(struct Unk020f6d34 *a0) {
+void InitCompeFieldArgs(struct CompeFieldArgs *a0) {
     s16 v1;
     struct Unk020e3708B *v2;
 
-    a0->mUnk_00 = 0x434d5045;
+    a0->mTag = 0x434d5045;
     a0->mUnk_04 = 0;
     a0->mUnk_06 = 0;
     a0->mUnk_08 = 0;
@@ -1285,7 +1285,7 @@ void func_020d97d0(struct Unk020f6d34 *a0) {
     a0->mUnk_12 = 0;
     a0->mUnk_14 = 0;
     a0->mUnk_16 = 0;
-    v2 = a0->mUnk_18;
+    v2 = a0->mEntrants;
     for (v1 = 0; v1 < 4; v1++) {
         v2->mUnk_00 = 0;
         v2->mUnk_02 = -1;
@@ -1296,677 +1296,677 @@ void func_020d97d0(struct Unk020f6d34 *a0) {
     }
 }
 
-void func_020d9744(void *a0, s32 a1, s32 a2) {
-    struct Unk02159e7cB *v1;
+void SetupDiscDogCompeField(void *args, s32 dog, s32 dogClass) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 1);
-    v1->mUnk_04 = 1;
-    v1->mUnk_06 = 0;
-    v1->mUnk_08 = a2;
-    v1->mUnk_0e = a1;
-    func_020d9844_inline(v1);
-    if (a0 == 0) {
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 1);
+    setup->mUnk_04 = 1;
+    setup->mUnk_06 = 0;
+    setup->mUnk_08 = dogClass;
+    setup->mUnk_0e = dog;
+    AddSelectedFieldDog(setup);
+    if (args == NULL) {
         return;
     }
-    func_020d97d0(a0);
+    InitCompeFieldArgs(args);
 }
 
-void func_020d96b8(void *a0, s32 a1, s32 a2) {
-    struct Unk02159e7cB *v1;
+void SetupAgilityCompeField(void *args, s32 dog, s32 dogClass) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 3);
-    v1->mUnk_04 = 2;
-    v1->mUnk_06 = 1;
-    v1->mUnk_08 = a2;
-    v1->mUnk_0e = a1;
-    func_020d9844_inline(v1);
-    if (a0 == 0) {
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 3);
+    setup->mUnk_04 = 2;
+    setup->mUnk_06 = 1;
+    setup->mUnk_08 = dogClass;
+    setup->mUnk_0e = dog;
+    AddSelectedFieldDog(setup);
+    if (args == NULL) {
         return;
     }
-    func_020d97d0(a0);
+    InitCompeFieldArgs(args);
 }
 
-void func_020d9624(struct Unk020f6d34 *a0, s32 a1, s32 a2) {
-    struct Unk02159e7cB *v1;
+void SetupWalkAgilityField(struct CompeFieldArgs *args, s32 dog, s32 dogClass) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 3);
-    v1->mUnk_04 = 2;
-    v1->mUnk_06 = 1;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0a = a2;
-    v1->mUnk_0e = a1;
-    func_020d9844_inline(v1);
-    if (a0 == 0) {
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 3);
+    setup->mUnk_04 = 2;
+    setup->mUnk_06 = 1;
+    setup->mUnk_08 = 0;
+    setup->mUnk_0a = dogClass;
+    setup->mUnk_0e = dog;
+    AddSelectedFieldDog(setup);
+    if (args == NULL) {
         return;
     }
-    func_020d97d0(a0);
+    InitCompeFieldArgs(args);
 }
 
-void func_020d9598(void *a0, s32 a1, s32 a2) {
-    struct Unk02159e7cB *v1;
+void SetupDogShowField(void *args, s32 dog, s32 dogClass) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 4);
-    v1->mUnk_04 = 3;
-    v1->mUnk_06 = 2;
-    v1->mUnk_08 = a2;
-    v1->mUnk_0e = a1;
-    func_020d9844_inline(v1);
-    if (a0 == 0) {
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 4);
+    setup->mUnk_04 = 3;
+    setup->mUnk_06 = 2;
+    setup->mUnk_08 = dogClass;
+    setup->mUnk_0e = dog;
+    AddSelectedFieldDog(setup);
+    if (args == NULL) {
         return;
     }
-    func_020d97d0(a0);
+    InitCompeFieldArgs(args);
 }
 
-void func_020d9518(struct Unk020d9518 *a0, s32 a1) {
-    struct Unk02159e7cB *v1;
-    s32 v2;
-    struct Unk020d9938C *v3;
+void SetupDogSelectField(struct DogSelectArgs *args, s32 purpose) {
+    struct Unk02159e7cB *setup;
+    s32 i;
+    struct Unk020d9938C *slot;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 2);
-    v1->mUnk_04 = 0;
-    v3 = v1->mUnk_20;
-    for (v2 = 0; v2 < 3; v2++) {
-        v3->mUnk_00 |= 1;
-        v3->mUnk_02 = v2;
-        v3++;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 2);
+    setup->mUnk_04 = 0;
+    slot = setup->mUnk_20;
+    for (i = 0; i < 3; i++) {
+        slot->mUnk_00 |= 1;
+        slot->mUnk_02 = i;
+        slot++;
     }
-    if (!a0) {
+    if (!args) {
         return;
     }
-    a0->mUnk_00 = 0x4453454c;
-    a0->mUnk_04 = a1;
-    a0->mUnk_06 = -1;
-    a0->mUnk_08 = -1;
+    args->mTag = 0x4453454c;
+    args->mPurpose = purpose;
+    args->mDogIndex = -1;
+    args->mClass = -1;
 }
 
-void func_020d94d0(s32 a0, s32 a1, s32 a2) {
-    struct Unk02159e7cB *v1;
+void SetupCompeLogoField(s32 fieldKind, s32 compeKind, s32 dogClass) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0xc002);
-    v1->mUnk_04 = a0;
-    v1->mUnk_06 = a1;
-    v1->mUnk_08 = a2;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0xc002);
+    setup->mUnk_04 = fieldKind;
+    setup->mUnk_06 = compeKind;
+    setup->mUnk_08 = dogClass;
 }
 
-void func_020d9464(s32 a0, s32 a1, s32 a2, s32 a3) {
-    struct Unk02159e7cB *v1;
+void SetupCompeEndField(s32 dog, s32 compeKind, s32 dogClass, s32 fieldKind) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0x8003);
-    v1->mUnk_04 = a3;
-    v1->mUnk_0e = a0;
-    v1->mUnk_06 = a1;
-    v1->mUnk_08 = a2;
-    func_020d9844_inline(v1);
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0x8003);
+    setup->mUnk_04 = fieldKind;
+    setup->mUnk_0e = dog;
+    setup->mUnk_06 = compeKind;
+    setup->mUnk_08 = dogClass;
+    AddSelectedFieldDog(setup);
 }
 
 enum func_020d9440_inline_enum { func_020d9440_inline_enum_0, func_020d9440_inline_enum_1 };
 
-struct Unk020d9440 *func_020d9440(struct Unk020d9440 *a0) {
+struct NetFieldArgs *InitNetFieldArgs(struct NetFieldArgs *args) {
     enum { K0 } a;
     enum func_020d9440_inline_enum v2;
-    a0->mUnk_00 = 0x4e455457;
-    a0->mUnk_04 = 0;
+    args->mTag = 0x4e455457;
+    args->mUnk_04 = 0;
     v2 = (enum func_020d9440_inline_enum)(-1);
-    a0->mUnk_08 = (s16) v2;
+    args->mUnk_08 = (s16) v2;
     a = -1;
-    a0->mUnk_0a = a;
-    return a0;
+    args->mUnk_0a = a;
+    return args;
 }
 
-void func_020d93e0(s32 a0) {
-    struct Unk02159e7cB *v1;
+void SetupNetItemField(s32 dog) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 6);
-    v1->mUnk_04 = 0;
-    v1->mUnk_0e = a0;
-    func_020d9844_inline(v1);
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 6);
+    setup->mUnk_04 = 0;
+    setup->mUnk_0e = dog;
+    AddSelectedFieldDog(setup);
 }
 
-void func_020d9380(s32 a0) {
-    struct Unk02159e7cB *v1;
+void SetupNetConnectField(s32 dog) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 7);
-    v1->mUnk_04 = 4;
-    v1->mUnk_0e = a0;
-    func_020d9844_inline(v1);
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 7);
+    setup->mUnk_04 = 4;
+    setup->mUnk_0e = dog;
+    AddSelectedFieldDog(setup);
 }
 
-void func_020d92fc(struct Unk020d92fc *a0, s32 a1, s32 a2) {
-    struct Unk02159e7cB *v1;
+void SetupBathField(struct BathFieldArgs *args, s32 dog, s32 value10) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 8);
-    v1->mUnk_04 = 7;
-    v1->mUnk_0e = a1;
-    v1->mUnk_10 = a2;
-    func_020d9844_inline(v1);
-    if (a0) {
-        a0->mUnk_00 = 0x42415448;
-        a0->mUnk_04 = 0;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 8);
+    setup->mUnk_04 = 7;
+    setup->mUnk_0e = dog;
+    setup->mUnk_10 = value10;
+    AddSelectedFieldDog(setup);
+    if (args) {
+        args->mTag = 0x42415448;
+        args->mStat7 = 0;
     }
 }
 
-void func_020d927c(struct Unk020d927c *a0, s32 a1, s32 a2) {
-    struct Unk02159e7cB *v1;
+void SetupBrushingField(struct BrushingFieldArgs *args, s32 dog, s32 value10) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0x10);
-    v1->mUnk_04 = 0;
-    v1->mUnk_0e = a1;
-    v1->mUnk_10 = a2;
-    func_020d9844_inline(v1);
-    if (a0) {
-        a0->mUnk_00 = 0x42415448;
-        a0->mUnk_04 = 0;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0x10);
+    setup->mUnk_04 = 0;
+    setup->mUnk_0e = dog;
+    setup->mUnk_10 = value10;
+    AddSelectedFieldDog(setup);
+    if (args) {
+        args->mTag = 0x42415448;
+        args->mStat7 = 0;
     }
 }
 
-void func_020d921c(s32 a0, s32 a1) {
-    struct Unk02159e7cB *v1;
+void SetupEventDogField(s32 eventKind, s32 dog) {
+    struct Unk02159e7cB *setup;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0x11);
-    v1->mUnk_04 = 0;
-    v1->mUnk_1a = a0;
-    v1->mUnk_0e = a1;
-    func_020d9844_inline(v1);
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0x11);
+    setup->mUnk_04 = 0;
+    setup->mUnk_1a = eventKind;
+    setup->mUnk_0e = dog;
+    AddSelectedFieldDog(setup);
 }
 
 struct Unk02159e7cB *data_02159e7c;
 
 struct Unk02159e78B *data_02159e78;
 
-static inline const struct Unk02130fb0 *func_020d8594_inline(s32 i) {
+static inline const struct Unk02130fb0 *GetFieldTableEntry(s32 i) {
     return &data_02130fb0[i];
 }
 
-void func_020d91bc(s32 a0) {
-    struct Unk02159e7cB *v1;
-    s16 v2;
-    struct Unk020d9938C *v3;
+void SetupWalkField(s32 dog) {
+    struct Unk02159e7cB *setup;
+    s16 index;
+    struct Unk020d9938C *slot;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 9);
-    v1->mUnk_04 = 4;
-    v1->mUnk_0e = a0;
-    v2 = v1->mUnk_0e;
-    v3 = v1->mUnk_20 + v2;
-    v3->mUnk_00 |= 1;
-    v3->mUnk_02 = v2;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 9);
+    setup->mUnk_04 = 4;
+    setup->mUnk_0e = dog;
+    index = setup->mUnk_0e;
+    slot = setup->mUnk_20 + index;
+    slot->mUnk_00 |= 1;
+    slot->mUnk_02 = index;
 }
 
-void func_020d9104(s32 a0) {
-    struct Unk02159e7cB *v1;
-    s16 v2;
-    struct Unk020d9938C *v3;
-    s16 v6;
+void SetupWalkMeetField(s32 dog) {
+    struct Unk02159e7cB *setup;
+    s16 index;
+    struct Unk020d9938C *slot;
+    s16 guest;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0xc);
-    v1->mUnk_04 = 4;
-    v1->mUnk_0e = a0;
-    v2 = v1->mUnk_0e;
-    v3 = data_02159e7c->mUnk_20 + v2;
-    v3->mUnk_00 |= 1;
-    v3->mUnk_02 = v2;
-    v6 = (v1->mUnk_0e + 1) % 3;
-    v3 = data_02159e7c->mUnk_20 + v6;
-    v3->mUnk_00 |= 1;
-    v3->mUnk_00 |= 2;
-    v1->mUnk_1c = v6;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0xc);
+    setup->mUnk_04 = 4;
+    setup->mUnk_0e = dog;
+    index = setup->mUnk_0e;
+    slot = data_02159e7c->mUnk_20 + index;
+    slot->mUnk_00 |= 1;
+    slot->mUnk_02 = index;
+    guest = (setup->mUnk_0e + 1) % 3;
+    slot = data_02159e7c->mUnk_20 + guest;
+    slot->mUnk_00 |= 1;
+    slot->mUnk_00 |= 2;
+    setup->mUnk_1c = guest;
 }
 
-void func_020d9018(s32 a0, struct Unk02159eb0B *a1) {
-    struct Unk02159e7cB *v1;
-    s16 v2;
-    struct Unk020d9938C *v3;
-    s16 v6;
+void SetupNetPlayField(s32 dog, struct Unk02159eb0B *received) {
+    struct Unk02159e7cB *setup;
+    s16 index;
+    struct Unk020d9938C *slot;
+    s16 guest;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0xb);
-    v1->mUnk_04 = 5;
-    v1->mUnk_0e = a0;
-    v2 = v1->mUnk_0e;
-    v3 = data_02159e7c->mUnk_20 + v2;
-    v3->mUnk_00 |= 1;
-    v3->mUnk_02 = v2;
-    v6 = (v1->mUnk_0e + 1) % 3;
-    v3 = data_02159e7c->mUnk_20 + v6;
-    v3->mUnk_00 |= 1;
-    v3->mUnk_00 |= 2;
-    v3->mUnk_04 = a1->mUnk_00;
-    v3->mUnk_08 = a1->mUnk_85c;
-    v3->mUnk_0c = a1->mUnk_210c;
-    v1->mUnk_1c = v6;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0xb);
+    setup->mUnk_04 = 5;
+    setup->mUnk_0e = dog;
+    index = setup->mUnk_0e;
+    slot = data_02159e7c->mUnk_20 + index;
+    slot->mUnk_00 |= 1;
+    slot->mUnk_02 = index;
+    guest = (setup->mUnk_0e + 1) % 3;
+    slot = data_02159e7c->mUnk_20 + guest;
+    slot->mUnk_00 |= 1;
+    slot->mUnk_00 |= 2;
+    slot->mUnk_04 = received->mUnk_00;
+    slot->mUnk_08 = received->mUnk_85c;
+    slot->mUnk_0c = received->mUnk_210c;
+    setup->mUnk_1c = guest;
 }
 
-void func_020d8f84(void) {
-    struct Unk02159e7cB *v1;
-    struct Unk02159e7cB *v2;
-    struct Unk020d9938C *v3;
+void SetupKennelField(void) {
+    struct Unk02159e7cB *setup;
+    struct Unk02159e7cB *current;
+    struct Unk020d9938C *slots;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0xd);
-    v1->mUnk_04 = 8;
-    v2 = data_02159e7c;
-    v2->mUnk_20[0].mUnk_00 |= 1;
-    v2->mUnk_20[0].mUnk_00 |= 2;
-    v3 = data_02159e7c->mUnk_20;
-    v3[1].mUnk_00 |= 1;
-    v3[1].mUnk_00 |= 2;
-    v3 = data_02159e7c->mUnk_20;
-    v3[2].mUnk_00 |= 1;
-    v3[2].mUnk_00 |= 2;
-    v1->mUnk_1c = 0;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0xd);
+    setup->mUnk_04 = 8;
+    current = data_02159e7c;
+    current->mUnk_20[0].mUnk_00 |= 1;
+    current->mUnk_20[0].mUnk_00 |= 2;
+    slots = data_02159e7c->mUnk_20;
+    slots[1].mUnk_00 |= 1;
+    slots[1].mUnk_00 |= 2;
+    slots = data_02159e7c->mUnk_20;
+    slots[2].mUnk_00 |= 1;
+    slots[2].mUnk_00 |= 2;
+    setup->mUnk_1c = 0;
 }
 
-void func_020d8ef0(void) {
-    struct Unk02159e7cB *v1;
-    struct Unk02159e7cB *v2;
-    struct Unk020d9938C *v3;
+void SetupKennelHomeField(void) {
+    struct Unk02159e7cB *setup;
+    struct Unk02159e7cB *current;
+    struct Unk020d9938C *slots;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0x12);
-    v1->mUnk_04 = 8;
-    v2 = data_02159e7c;
-    v2->mUnk_20[0].mUnk_00 |= 1;
-    v2->mUnk_20[0].mUnk_00 |= 2;
-    v3 = data_02159e7c->mUnk_20;
-    v3[1].mUnk_00 |= 1;
-    v3[1].mUnk_00 |= 2;
-    v3 = data_02159e7c->mUnk_20;
-    v3[2].mUnk_00 |= 1;
-    v3[2].mUnk_00 |= 2;
-    v1->mUnk_1c = 0;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0x12);
+    setup->mUnk_04 = 8;
+    current = data_02159e7c;
+    current->mUnk_20[0].mUnk_00 |= 1;
+    current->mUnk_20[0].mUnk_00 |= 2;
+    slots = data_02159e7c->mUnk_20;
+    slots[1].mUnk_00 |= 1;
+    slots[1].mUnk_00 |= 2;
+    slots = data_02159e7c->mUnk_20;
+    slots[2].mUnk_00 |= 1;
+    slots[2].mUnk_00 |= 2;
+    setup->mUnk_1c = 0;
 }
 
-void func_020d8e9c(void) {
-    struct Unk02159e7cB *v1;
-    struct Unk02159e7cB *v2;
+void SetupDogHotelField(void) {
+    struct Unk02159e7cB *setup;
+    struct Unk02159e7cB *current;
 
-    v1 = data_02159e7c;
-    func_020d9a6c(v1, 0xe);
-    v1->mUnk_04 = 0xa;
-    v2 = data_02159e7c;
-    v2->mUnk_20[0].mUnk_00 |= 1;
-    v2->mUnk_20[0].mUnk_00 |= 2;
-    v1->mUnk_1c = 0;
+    setup = data_02159e7c;
+    ResetFieldSetup(setup, 0xe);
+    setup->mUnk_04 = 0xa;
+    current = data_02159e7c;
+    current->mUnk_20[0].mUnk_00 |= 1;
+    current->mUnk_20[0].mUnk_00 |= 2;
+    setup->mUnk_1c = 0;
 }
 
-s32 func_020d8e58(void) {
-    s16 v1;
-    struct Unk020d9938C *v2;
-    s32 v3;
+s32 GetLastActivityDogSlot(void) {
+    s16 i;
+    struct Unk020d9938C *slot;
+    s32 found;
 
-    v2 = data_02159e7c->mUnk_20;
-    v3 = -1;
-    for (v1 = 0; v1 < 3; v1++) {
-        if ((v2->mUnk_00 & 4) != 0) {
-            v3 = v1;
+    slot = data_02159e7c->mUnk_20;
+    found = -1;
+    for (i = 0; i < 3; i++) {
+        if ((slot->mUnk_00 & 4) != 0) {
+            found = i;
             break;
         }
-        v2++;
+        slot++;
     }
-    return v3;
+    return found;
 }
 
-void func_020d8e44(void) {
-    data_02159e7c = 0;
+void ClearFieldSetupPointer(void) {
+    data_02159e7c = NULL;
 }
 
-s32 func_020d8e00(void) {
-    s16 v1;
-    s16 v2;
+s32 CountFieldDogs(void) {
+    s16 i;
+    s16 count;
 
-    v2 = 0;
-    for (v1 = 0; v1 < 3; v1++) {
-        if ((data_02159e7c->mUnk_20[v1].mUnk_00 & 1) != 0) {
-            v2++;
+    count = 0;
+    for (i = 0; i < 3; i++) {
+        if ((data_02159e7c->mUnk_20[i].mUnk_00 & 1) != 0) {
+            count++;
         }
     }
-    return v2;
+    return count;
 }
 
-void func_020d8dd4(struct Unk020d9938C *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_02 = 0xffff;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 1;
+void ResetFieldDogSlot(struct Unk020d9938C *slot) {
+    slot->mUnk_00 = 0;
+    slot->mUnk_02 = 0xffff;
+    slot->mUnk_04 = NULL;
+    slot->mUnk_08 = NULL;
+    slot->mUnk_0c = NULL;
+    slot->mUnk_10 = 1;
 }
 
-void func_020d8d8c(struct Unk020d8674 *a0, s32 a1) {
-    struct Unk0210efa4B *v1;
-    struct Unk0210efa4B *v2;
+void DrawFieldModel(struct Unk020d8674 *model, s32 unused) {
+    struct Unk0210efa4B *renderObj;
+    struct Unk0210efa4B *renderObj2;
 
-    if (a0->mUnk_88 != 0) {
-        v1 = a0->mUnk_00.mModel;
-        v1->mUnk_04.mFlag |= 1;
+    if (model->mUnk_88 != 0) {
+        renderObj = model->mUnk_00.mModel;
+        renderObj->mUnk_04.mFlag |= 1;
     }
-    func_01ffdfe4(a0);
-    v2 = a0->mUnk_00.mModel;
-    v2->mUnk_04.mFlag &= ~1;
-    a0->mUnk_88 = 0;
+    func_01ffdfe4(model);
+    renderObj2 = model->mUnk_00.mModel;
+    renderObj2->mUnk_04.mFlag &= ~1;
+    model->mUnk_88 = 0;
 }
 
-s32 func_020d8d2c(s32 a0) {
-    s32 v1;
+s32 LookupParkFieldIndex(s32 dogClass) {
+    s32 fieldIndex;
 
-    v1 = 0xffff;
-    switch (a0) {
+    fieldIndex = 0xffff;
+    switch (dogClass) {
         case 0:
-            v1 = 8;
+            fieldIndex = 8;
             break;
         case 1:
-            v1 = 8;
+            fieldIndex = 8;
             break;
         case 2:
-            v1 = 9;
+            fieldIndex = 9;
             break;
         case 3:
-            v1 = 0xa;
+            fieldIndex = 0xa;
             break;
         case 4:
-            v1 = 0xb;
+            fieldIndex = 0xb;
             break;
         case 5:
-            v1 = 0xc;
+            fieldIndex = 0xc;
             break;
     }
-    return v1;
+    return fieldIndex;
 }
 
-s32 func_020d8ccc(s32 a0) {
-    s32 v1;
+s32 LookupArenaFieldIndex(s32 dogClass) {
+    s32 fieldIndex;
 
-    v1 = 0xffff;
-    switch (a0) {
+    fieldIndex = 0xffff;
+    switch (dogClass) {
         case 0:
-            v1 = 0xd;
+            fieldIndex = 0xd;
             break;
         case 1:
-            v1 = 0xd;
+            fieldIndex = 0xd;
             break;
         case 2:
-            v1 = 0xe;
+            fieldIndex = 0xe;
             break;
         case 3:
-            v1 = 0xf;
+            fieldIndex = 0xf;
             break;
         case 4:
-            v1 = 0x10;
+            fieldIndex = 0x10;
             break;
         case 5:
-            v1 = 0x11;
+            fieldIndex = 0x11;
             break;
     }
-    return v1;
+    return fieldIndex;
 }
 
-s32 func_020d8c6c(s32 a0) {
-    s32 v1;
+s32 LookupTheaterFieldIndex(s32 dogClass) {
+    s32 fieldIndex;
 
-    v1 = 0xffff;
-    switch (a0) {
+    fieldIndex = 0xffff;
+    switch (dogClass) {
         case 0:
-            v1 = 0x12;
+            fieldIndex = 0x12;
             break;
         case 1:
-            v1 = 0x12;
+            fieldIndex = 0x12;
             break;
         case 2:
-            v1 = 0x13;
+            fieldIndex = 0x13;
             break;
         case 3:
-            v1 = 0x14;
+            fieldIndex = 0x14;
             break;
         case 4:
-            v1 = 0x15;
+            fieldIndex = 0x15;
             break;
         case 5:
-            v1 = 0x16;
+            fieldIndex = 0x16;
             break;
     }
-    return v1;
+    return fieldIndex;
 }
 
-s32 func_020d8ba4(s32 a0, s32 a1) {
-    s32 v1;
+s32 LookupFieldIndex(s32 fieldKind, s32 dogClass) {
+    s32 fieldIndex;
 
-    v1 = 0xffff;
-    switch (a0) {
+    fieldIndex = 0xffff;
+    switch (fieldKind) {
         case 0:
-            v1 = GetInteriorId();
+            fieldIndex = GetInteriorId();
             break;
         case 1:
-            v1 = func_020d8d2c(a1);
+            fieldIndex = LookupParkFieldIndex(dogClass);
             break;
         case 2:
-            v1 = func_020d8ccc(a1);
+            fieldIndex = LookupArenaFieldIndex(dogClass);
             break;
         case 3:
-            v1 = func_020d8c6c(a1);
+            fieldIndex = LookupTheaterFieldIndex(dogClass);
             break;
         case 4:
-            v1 = 0x18;
+            fieldIndex = 0x18;
             break;
         case 5:
-            v1 = 0x19;
+            fieldIndex = 0x19;
             break;
         case 6:
-            v1 = 0x1a;
+            fieldIndex = 0x1a;
             break;
         case 7:
-            v1 = 0x1c;
+            fieldIndex = 0x1c;
             break;
         case 8:
-            v1 = 0x1d;
+            fieldIndex = 0x1d;
             break;
         case 9:
-            v1 = 0x1b;
+            fieldIndex = 0x1b;
             break;
         case 0xa:
-            v1 = 0x1e;
+            fieldIndex = 0x1e;
             break;
     }
-    return v1;
+    return fieldIndex;
 }
 
-void func_020d8abc(struct Unk02159e78B *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void InitField(struct Unk02159e78B *field, s32 fieldKind, s32 dogClass) {
+    s32 fieldIndex;
+    s32 mode;
+    s32 depth;
+    s32 scale;
 
-    v1 = func_020d8ba4(a1, a2);
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 8;
-    a0->mUnk_06 = v1;
-    a0->mUnk_08 = 0x1000;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_24 = 0;
-    a0->mUnk_28 = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = func_020d8594_inline(v1)->mUnk_14;
-    v2 = data_02159e7c->mUnk_00;
-    switch (v2) {
+    fieldIndex = LookupFieldIndex(fieldKind, dogClass);
+    field->mUnk_00 = NULL;
+    field->mUnk_04 = 8;
+    field->mUnk_06 = fieldIndex;
+    field->mUnk_08 = 0x1000;
+    field->mUnk_18 = NULL;
+    field->mUnk_1c = NULL;
+    field->mUnk_20 = NULL;
+    field->mUnk_24 = NULL;
+    field->mUnk_28 = 0;
+    field->mUnk_10 = 0;
+    field->mUnk_14 = GetFieldTableEntry(fieldIndex)->mUnk_14;
+    mode = data_02159e7c->mUnk_00;
+    switch (mode) {
         case 0xc:
-            a0->mUnk_14 = 0xa000;
+            field->mUnk_14 = 0xa000;
             break;
         case 0x8003:
-            if (a0->mUnk_14 > 0x13000) {
-                a0->mUnk_14 = 0x13000;
+            if (field->mUnk_14 > 0x13000) {
+                field->mUnk_14 = 0x13000;
             }
             break;
     }
-    a0->mUnk_08 = 0x1000;
-    if (v1 == 0x1b) {
-        a0->mUnk_10 = 0x5000;
+    field->mUnk_08 = 0x1000;
+    if (fieldIndex == 0x1b) {
+        field->mUnk_10 = 0x5000;
     }
-    v3 = a0->mUnk_14;
-    v4 = a0->mUnk_08;
-    a0->mUnk_0c = MUL_FIXED12_ROUNDED(v3, v4);
+    depth = field->mUnk_14;
+    scale = field->mUnk_08;
+    field->mUnk_0c = MUL_FIXED12_ROUNDED(depth, scale);
 }
 
-struct Unk02159e78B *func_020d8a40(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
-    struct Unk02159e78B *v1;
+struct Unk02159e78B *CreateField(struct Unk0207d42cB **heap, s32 fieldKind, s32 dogClass) {
+    struct Unk02159e78B *field;
 
-    v1 = func_020038a8(a0, 0x2c);
-    func_020d8abc(v1, a1, a2);
+    field = func_020038a8(heap, 0x2c);
+    InitField(field, fieldKind, dogClass);
     if (data_02159e7c->mUnk_00 == 0xd && HasAnyDog() == 0) {
         func_020893f8(0);
     } else {
-        func_02089640(v1->mUnk_06);
+        func_02089640(field->mUnk_06);
     }
-    data_02159e78 = v1;
-    return v1;
+    data_02159e78 = field;
+    return field;
 }
 
-struct Unk02159e78B **func_020d8a2c(void) {
-    data_02159e78 = 0;
+struct Unk02159e78B **ClearFieldPointer(void) {
+    data_02159e78 = NULL;
     return &data_02159e78;
 }
 
-void func_020d890c(struct Unk0207d42cB **a0) {
-    NNSG3dResFileHeader *v1;
-    struct Unk02159e78B *v2;
-    struct Unk020ca3a8 *v3;
-    NNSG3dResFileHeader *v4;
-    struct Unk02159e78B *v5;
-    struct Unk020ca3a8 *v6;
-    struct Unk02159e78B *v7;
-    struct Unk02159e78B *v8;
+void LoadFieldModelFiles(struct Unk0207d42cB **heap) {
+    NNSG3dResFileHeader *modelFile;
+    struct Unk02159e78B *modelField;
+    struct Unk020ca3a8 *model;
+    NNSG3dResFileHeader *vrModelFile;
+    struct Unk02159e78B *vrField;
+    struct Unk020ca3a8 *vrModel;
+    struct Unk02159e78B *animField;
+    struct Unk02159e78B *matAnimField;
 
-    v1 = LoadFieldModel(a0, data_02159e78->mUnk_06);
-    if (v1 != 0) {
-        SetupResAndFreeTexData(v1, a0);
-        v2 = data_02159e78;
-        v2->mUnk_18 = func_020ca3a8(a0, v1);
-        v3 = data_02159e78->mUnk_18;
-        v3->mUnk_04 |= 2;
+    modelFile = LoadFieldModel(heap, data_02159e78->mUnk_06);
+    if (modelFile != NULL) {
+        SetupResAndFreeTexData(modelFile, heap);
+        modelField = data_02159e78;
+        modelField->mUnk_18 = func_020ca3a8(heap, modelFile);
+        model = data_02159e78->mUnk_18;
+        model->mUnk_04 |= 2;
     } else {
-        data_02159e78->mUnk_18 = 0;
+        data_02159e78->mUnk_18 = NULL;
     }
-    v4 = LoadFieldVrModel(a0, data_02159e78->mUnk_06);
-    if (v4 != 0) {
-        SetupResAndFreeTexData(v4, a0);
-        v5 = data_02159e78;
-        v5->mUnk_1c = func_020ca3a8(a0, v4);
-        v6 = data_02159e78->mUnk_1c;
-        v6->mUnk_04 |= 2;
+    vrModelFile = LoadFieldVrModel(heap, data_02159e78->mUnk_06);
+    if (vrModelFile != NULL) {
+        SetupResAndFreeTexData(vrModelFile, heap);
+        vrField = data_02159e78;
+        vrField->mUnk_1c = func_020ca3a8(heap, vrModelFile);
+        vrModel = data_02159e78->mUnk_1c;
+        vrModel->mUnk_04 |= 2;
     } else {
-        data_02159e78->mUnk_1c = 0;
+        data_02159e78->mUnk_1c = NULL;
     }
-    v7 = data_02159e78;
-    v7->mUnk_20 = LoadFieldNsbca(a0, v7->mUnk_06);
-    v8 = data_02159e78;
-    v8->mUnk_24 = LoadFieldNsbma(a0, v8->mUnk_06);
+    animField = data_02159e78;
+    animField->mUnk_20 = LoadFieldNsbca(heap, animField->mUnk_06);
+    matAnimField = data_02159e78;
+    matAnimField->mUnk_24 = LoadFieldNsbma(heap, matAnimField->mUnk_06);
     data_02159e78->mUnk_28 = 0;
 }
 
-void func_020d8674(struct Unk0207d42cB **a0, struct GroupNode *a1) {
-    void *v1;
-    struct Unk020d8674 *v2;
-    struct Unk020c95fcV *v3;
-    struct Unk020c93d4 *v4;
-    s32 v5;
-    void *v6;
-    struct ModelObject *v7;
-    u8 b0[20];
+void CreateFieldModels(struct Unk0207d42cB **heap, struct GroupNode *parent) {
+    void *model;
+    struct Unk020d8674 *modelObject;
+    struct Unk020c95fcV *jointAnim;
+    struct Unk020c93d4 *matAnim;
+    s32 scale;
+    void *vrModel;
+    struct ModelObject *vrObject;
+    u8 allocator[20];
 
-    v1 = data_02159e78->mUnk_18;
-    if (v1 != 0) {
-        v2 = func_020caa6c(a0, 0x90, v1);
+    model = data_02159e78->mUnk_18;
+    if (model != NULL) {
+        modelObject = func_020caa6c(heap, 0x90, model);
         if (data_02159e78->mUnk_06 == 0x1f) {
-            func_020782bc(v2->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x3f000000);
-            func_020782bc(v2->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
+            func_020782bc(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x3f000000);
+            func_020782bc(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
         }
-        func_02003908(b0, a0, 4);
-        v2->mUnk_88 = 1;
-        v2->mUnk_8c = func_02077f1c(b0, v2->mUnk_00.mModel->mUnk_04.mResMdl);
-        v2->mUnk_00.mModel->mUnk_04.mRecMatAnm = v2->mUnk_8c;
-        if (data_02159e78->mUnk_20 != 0) {
-            func_020ca9b8(&v2->mUnk_00, a0, 1);
-            func_020ca7c8(&v2->mUnk_00, data_02159e78->mUnk_20);
-            v3 = v2->mUnk_00.mNsbcaAnims;
+        func_02003908(allocator, heap, 4);
+        modelObject->mUnk_88 = 1;
+        modelObject->mUnk_8c = func_02077f1c(allocator, modelObject->mUnk_00.mModel->mUnk_04.mResMdl);
+        modelObject->mUnk_00.mModel->mUnk_04.mRecMatAnm = modelObject->mUnk_8c;
+        if (data_02159e78->mUnk_20 != NULL) {
+            func_020ca9b8(&modelObject->mUnk_00, heap, 1);
+            func_020ca7c8(&modelObject->mUnk_00, data_02159e78->mUnk_20);
+            jointAnim = modelObject->mUnk_00.mNsbcaAnims;
             if (data_02159e78->mUnk_06 == 0x1b) {
-                v3->mUnk_14.mUnk_00 = 1;
-                v3->mUnk_14.mUnk_08 = 0;
+                jointAnim->mUnk_14.mUnk_00 = 1;
+                jointAnim->mUnk_14.mUnk_08 = 0;
             } else {
-                v3->mUnk_14.mUnk_00 = 0;
+                jointAnim->mUnk_14.mUnk_00 = 0;
             }
         }
-        if (data_02159e78->mUnk_24 != 0) {
-            func_020ca918(&v2->mUnk_00, a0, 1);
-            v4 = v2->mUnk_00.mNsbmaAnims;
-            SetMatAnim(v4, data_02159e78->mUnk_24);
-            v4->mUnk_00 = 1;
+        if (data_02159e78->mUnk_24 != NULL) {
+            func_020ca918(&modelObject->mUnk_00, heap, 1);
+            matAnim = modelObject->mUnk_00.mNsbmaAnims;
+            SetMatAnim(matAnim, data_02159e78->mUnk_24);
+            matAnim->mUnk_00 = 1;
             if (func_02112160() == 3) {
-                v4->mUnk_0c = 0x1000;
+                matAnim->mUnk_0c = 0x1000;
             }
-            v4->mUnk_08 = 0;
+            matAnim->mUnk_08 = 0;
         }
-        func_020ca4a8(&v2->mUnk_00.mNode, (void (*)()) func_020d8d8c);
-        v5 = data_02159e78->mUnk_08;
-        v2->mUnk_00.mScale.x = v5;
-        v2->mUnk_00.mScale.y = v5;
-        v2->mUnk_00.mScale.z = v5;
-        v2->mUnk_00.mPos.y = -data_02144414;
-        v2->mUnk_00.mPos.z += data_02159e78->mUnk_10;
-        func_020ca4f4(a1, &v2->mUnk_00.mNode);
-        func_020ca7a0(&v2->mUnk_00, TakePolygonId(3));
-        data_02159e78->mUnk_00 = v2;
+        func_020ca4a8(&modelObject->mUnk_00.mNode, (void (*)()) DrawFieldModel);
+        scale = data_02159e78->mUnk_08;
+        modelObject->mUnk_00.mScale.x = scale;
+        modelObject->mUnk_00.mScale.y = scale;
+        modelObject->mUnk_00.mScale.z = scale;
+        modelObject->mUnk_00.mPos.y = -gFieldModelDrop;
+        modelObject->mUnk_00.mPos.z += data_02159e78->mUnk_10;
+        func_020ca4f4(parent, &modelObject->mUnk_00.mNode);
+        func_020ca7a0(&modelObject->mUnk_00, TakePolygonId(3));
+        data_02159e78->mUnk_00 = modelObject;
     }
-    v6 = data_02159e78->mUnk_1c;
-    if (v6 == 0) {
+    vrModel = data_02159e78->mUnk_1c;
+    if (vrModel == NULL) {
         return;
     }
-    v7 = func_020caa6c(a0, 0x88, v6);
-    func_020ca4f4(a1, &v7->mNode);
-    func_020ca7a0(v7, TakePolygonId(3));
+    vrObject = func_020caa6c(heap, 0x88, vrModel);
+    func_020ca4f4(parent, &vrObject->mNode);
+    func_020ca7a0(vrObject, TakePolygonId(3));
     if (data_02159e78->mUnk_28 == 0) {
         return;
     }
-    func_020ca9b8(v7, a0, 1);
-    func_020ca7c8(v7, data_02159e78->mUnk_28);
-    v7->mNsbcaAnims->mUnk_14.mUnk_00 = 0;
+    func_020ca9b8(vrObject, heap, 1);
+    func_020ca7c8(vrObject, data_02159e78->mUnk_28);
+    vrObject->mNsbcaAnims->mUnk_14.mUnk_00 = 0;
 }
 
 s32 func_020d85bc(void) {
-    struct Unk021555f4 *v1;
-    s32 v2;
-    s32 v3;
-    Vec3 b0;
-    Vec3 b12;
+    struct Unk021555f4 *camera;
+    s32 depth;
+    s32 depth2;
+    Vec3 pos;
+    Vec3 worldPos;
 
     data_02159e78->mUnk_00->mUnk_00.mNsbcaAnims->mUnk_14.mUnk_08 = 0x1000;
-    v1 = func_020a5fcc();
-    v2 = data_02159e78->mUnk_10;
-    b0.x = 0x5000;
-    b0.y = 0x9000;
-    b0.z = v2;
-    ComputeViewPos(v1, &b0, &b12);
-    func_0208fc74(0x31, 2, &b12);
-    v3 = data_02159e78->mUnk_10;
-    b0.x = -0x6000;
-    b0.y = 0;
-    b0.z = v3;
-    ComputeViewPos(v1, &b0, &b12);
-    return func_0208fc74(0x31, 3, &b12);
+    camera = func_020a5fcc();
+    depth = data_02159e78->mUnk_10;
+    pos.x = 0x5000;
+    pos.y = 0x9000;
+    pos.z = depth;
+    ComputeViewPos(camera, &pos, &worldPos);
+    func_0208fc74(0x31, 2, &worldPos);
+    depth2 = data_02159e78->mUnk_10;
+    pos.x = -0x6000;
+    pos.y = 0;
+    pos.z = depth2;
+    ComputeViewPos(camera, &pos, &worldPos);
+    return func_0208fc74(0x31, 3, &worldPos);
 }
 
 s32 func_020d8594(void) {
-    return func_020d8594_inline(data_02159e78->mUnk_06)->mUnk_18;
+    return GetFieldTableEntry(data_02159e78->mUnk_06)->mUnk_18;
 }

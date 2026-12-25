@@ -57,13 +57,13 @@ void RunGame(void) {
     struct Unk02002e48 task;
 
     InitGame();
-    func_02002fc0(&task, func_020da4a0);
+    func_02002fc0(&task, RunBootScreen);
     if (func_02002e60(&task, &bootOutput) == 1) {
         func_02002fc0(&task, func_020eacb8);
         func_02002e60(&task, (void *) 1);
     }
     while (TRUE) {
-        func_02002fc0(&task, (s32(*)()) func_020d9d10);
+        func_02002fc0(&task, (s32(*)()) RunGameLoop);
         if (func_02002e60(&task, bootOutput) != 3) {
             continue;
         }

@@ -88,7 +88,7 @@ void UploadFieldFrame(void) {
     NNS_GfdDoVramTransfer();
     func_020422d8();
     if ((data_02159e88->mUnk_04 & 1) != 0) {
-        func_020db69c();
+        UpdateFieldCapture();
     }
     UpdateConsoleAfterTransfer();
 }
@@ -125,7 +125,7 @@ s32 RunField(void *args) {
         NNS_GfdDoVramTransfer();
         func_020422d8();
         if ((data_02159e88->mUnk_04 & 1) != 0) {
-            func_020db69c();
+            UpdateFieldCapture();
         }
         UpdateConsoleAfterTransfer();
         func_02003eec();
@@ -307,7 +307,7 @@ struct Unk020e3708B *FindCompeEntrant(s32 key, s32 sameIndex) {
 
     found = NULL;
     groupPos = 0;
-    entrant = data_02159e74->mUnk_34->mUnk_18;
+    entrant = data_02159e74->mUnk_34->mEntrants;
     groupKey = -1;
     for (index = 0; index < 4; index++) {
         entrantKey = entrant->mUnk_00;

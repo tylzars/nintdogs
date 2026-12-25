@@ -59,7 +59,7 @@ void func_020e5b50(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
             if (gMessageWindow->mIsClosed == 0) {
@@ -70,10 +70,10 @@ void func_020e5b50(struct Unk0203b934_108 *a0) {
             a0->mUnk_100 = 2;
             return;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
         case 2:
         case 3:
@@ -82,7 +82,7 @@ void func_020e5b50(struct Unk0203b934_108 *a0) {
     }
 }
 
-s32 func_020e5984(struct Unk020d9518 *a0) {
+s32 func_020e5984(struct DogSelectArgs *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -92,7 +92,7 @@ s32 func_020e5984(struct Unk020d9518 *a0) {
     u32 v8;
     u8 b4[32];
 
-    v1 = a0->mUnk_06;
+    v1 = a0->mDogIndex;
     v2 = 0;
     v3 = 1;
     v4 = func_02002e48(func_02002e50());
@@ -101,12 +101,12 @@ s32 func_020e5984(struct Unk020d9518 *a0) {
     v5->mUnk_02 = v1;
     v5->mUnk_04 = 0;
     data_02159ea8 = v5;
-    func_020d9c50(v4);
+    CreateWalkData(v4);
     ResetNpcMessages();
     v6 = b4;
     do {
-        func_020d9cb4();
-        func_020d91bc(a0->mUnk_06);
+        ResetWalkData();
+        SetupWalkField(a0->mDogIndex);
         func_02002fc0(v6, RunField);
         v8 = func_02002e60(v6, 0);
         data_02159ea8->mUnk_00 = 0;
@@ -120,17 +120,17 @@ s32 func_020e5984(struct Unk020d9518 *a0) {
                 v2 = 1;
                 break;
             case 6:
-                func_020d9624(0, a0->mUnk_06, a0->mUnk_08);
+                SetupWalkAgilityField(0, a0->mDogIndex, a0->mClass);
                 func_02002fc0(v6, RunField);
                 func_02002e60(v6, 0);
                 break;
             case 0xe:
-                func_020d9844(a0->mUnk_06);
+                SetupWalkParkField(a0->mDogIndex);
                 func_02002fc0(v6, RunField);
                 func_02002e60(v6, 0);
                 break;
             case 0x15:
-                func_020d9104(a0->mUnk_06);
+                SetupWalkMeetField(a0->mDogIndex);
                 func_02002fc0(v6, RunField);
                 func_02002e60(v6, 0);
                 data_02159ea8->mUnk_04 = (s16) ((void *) 1);
@@ -140,7 +140,7 @@ s32 func_020e5984(struct Unk020d9518 *a0) {
                 break;
         }
     } while (v3 != 0);
-    func_020d9c3c();
+    ClearWalkDataPointer();
     data_02159ea8 = 0;
     return v2;
 }
@@ -291,7 +291,7 @@ struct Unk020dc008 *func_020e5504(struct Unk0207d42cB **a0) {
     struct Unk020dc008 *v1;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 0xb;
     v1->mUnk_14 = func_020e5598;
     v1->mUnk_10 = func_020e5544;
@@ -321,7 +321,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
         case 2:
             return;
         case 0:
-            if (func_020dec84(a0) != 0) {
+            if (TryFinishFieldEnter(a0) != 0) {
                 a0->mUnk_2a = 0;
             }
             return;
@@ -390,7 +390,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
         case 2:
             return;
         case 0:
-            if (func_020dec84(a0) != 0) {
+            if (TryFinishFieldEnter(a0) != 0) {
                 a0->mUnk_2a = 0;
             }
             return;
@@ -474,7 +474,7 @@ void func_020e4f5c(struct Unk020e4f08 *a0) {
                 func_ov004_0215a948(v5, &b0, &b4);
                 func_020e4f5c_inline(v5, b0, b4);
             }
-            func_020d9c28(-1);
+            SetWalkRoadId(-1);
             return;
         case 4:
             a0->mUnk_04 = 1;
@@ -491,7 +491,7 @@ void func_020e4f5c(struct Unk020e4f08 *a0) {
             a0->mUnk_0c = 1;
             a0->mUnk_18 = 0x15;
             func_ov004_0215aaa4(b1, &b8);
-            func_020d9c28(func_ov004_0215a93c());
+            SetWalkRoadId(func_ov004_0215a93c());
             v2 = b8;
             data_02159e80->mNpcRecordIndices[0] = b1[0];
             data_02159e80->mUnk_08[0] = v2;

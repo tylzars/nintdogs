@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk020cf098;
-struct Unk020d9518;
+struct DogSelectArgs;
 struct Unk0203b934_108;
 struct Unk0207d42cB;
 struct FriendProfile;
@@ -39,5 +39,5 @@ struct Unk020cf098 *func_020e5654(struct Unk020e565c *a0);
 void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e85f4B *a2);
 void func_020e5830(struct Unk020e565c *a0, s32 a1);
 void func_020e58c4(struct Unk020e565c *a0);
-s32 func_020e5984(struct Unk020d9518 *a0);
+s32 func_020e5984(struct DogSelectArgs *a0);
 void func_020e5b50(struct Unk0203b934_108 *a0);

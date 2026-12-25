@@ -37,10 +37,10 @@
 void func_020e4110(struct Unk0203b934_108 *a0) {
     switch (a0->mUnk_2e) {
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             break;
         case 1:
-            if (func_020dc9d0(a0) != 0) {
+            if (TryLeaveIdleField(a0) != 0) {
                 return;
             }
             if (a0->mUnk_2a == 1) {
@@ -52,8 +52,8 @@ void func_020e4110(struct Unk0203b934_108 *a0) {
                 return;
             }
             if (gConsole->mKeepPressDone == 1) {
-                func_020decd0(a0, 4);
-                func_020dec04(a0, 0);
+                RequestFieldState(a0, 4);
+                StartFieldLeave(a0, 0);
                 func_020f9a28();
                 return;
             }
@@ -84,8 +84,8 @@ void func_020e4110(struct Unk0203b934_108 *a0) {
         case 3:
             break;
         case 4:
-            if (func_020deb98(a0) != 0) {
-                func_020dedf8(a0);
+            if (IsFieldLeaveDone(a0) != 0) {
+                EnterNextFieldState(a0);
             }
             break;
     }

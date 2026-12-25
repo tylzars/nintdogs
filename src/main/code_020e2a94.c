@@ -186,7 +186,7 @@ struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk02
     struct Unk020d9b88 *v2;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 5;
     v1->mUnk_10 = func_020e3708;
     v1->mUnk_14 = func_020e3c2c;
@@ -419,7 +419,7 @@ struct Unk020dc008 *func_020e2b64(struct Unk0207d42cB **a0) {
     struct Unk020dc008 *v1;
 
     v1 = func_020038a8(a0, 0x20);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 4;
     v1->mUnk_10 = func_020e2ba4;
     v1->mUnk_14 = func_020e2db4;
@@ -436,7 +436,7 @@ void func_020e2a94(struct Unk0203b934_108 *a0) {
         default:
             return;
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
             if (IsScriptTextDone() == 0) {
@@ -447,8 +447,8 @@ void func_020e2a94(struct Unk0203b934_108 *a0) {
                 case 1:
                     v3 = data_02159e94;
                     v3->mUnk_20 |= 2;
-                    func_020decd0(a0, 4);
-                    func_020dec04(a0, 0);
+                    RequestFieldState(a0, 4);
+                    StartFieldLeave(a0, 0);
                     CloseScriptScene();
                     func_0208df28(0x4c);
                     return;
@@ -462,7 +462,7 @@ void func_020e2a94(struct Unk0203b934_108 *a0) {
             if (IsIdleScene() == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
     }
 }

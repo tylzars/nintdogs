@@ -64,7 +64,7 @@ void func_020e10cc(struct Unk020e0e90 *a0) {
     a0->mUnk_04 = 0x104;
     a0->mUnk_06 = 0;
     func_020d85bc();
-    func_020db600();
+    StartFieldCapture();
 }
 
 void func_020e0e90(struct Unk020e0e90 *a0) {
@@ -98,7 +98,7 @@ void func_020e0e90(struct Unk020e0e90 *a0) {
             }
             a0->mUnk_04 = 0x102;
             a0->mUnk_06 = 0;
-            func_020db638(1);
+            StopFieldCapture(1);
             return;
         case 0x102:
             a0->mUnk_06++;
@@ -143,7 +143,7 @@ struct Unk020e0e90 *func_020e0e38(struct Unk0207d42cB **a0) {
     struct Unk020e0e90 *v1;
 
     v1 = func_020038a8(a0, 0x28);
-    func_020dc008(v1);
+    InitFieldModeWork(v1);
     v1->mUnk_00 = 1;
     v1->mUnk_10 = func_020e0e90;
     v1->mUnk_14 = func_020e1324;
@@ -178,7 +178,7 @@ void func_020e0cd8(struct Unk0203b934_108 *a0) {
         default:
             return;
         case 0:
-            func_020dec84(a0);
+            TryFinishFieldEnter(a0);
             return;
         case 1:
             v2 = data_02159e94->mUnk_7a;
@@ -201,10 +201,10 @@ void func_020e0cd8(struct Unk0203b934_108 *a0) {
             SetScriptLine(8);
             return;
         case 4:
-            if (func_020deb98(a0) == 0) {
+            if (IsFieldLeaveDone(a0) == 0) {
                 return;
             }
-            func_020dedf8(a0);
+            EnterNextFieldState(a0);
             return;
     }
 }
@@ -356,13 +356,13 @@ static inline s32 IsOneScreenFadeItem(s32 a0) {
 }
 
 static inline void func_020e0524_inline4(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
-    func_020decd0(a0, a1);
+    RequestFieldState(a0, a1);
     func_020e0abc_inline();
     if (a2 != 0) {
-        func_020dec04(a0, 2);
+        StartFieldLeave(a0, 2);
         return;
     }
-    func_020dec04(a0, 1);
+    StartFieldLeave(a0, 1);
     func_020f9a28();
 }
 
@@ -385,8 +385,8 @@ void func_020e0524(struct Unk0203b934_108 *a0) {
     struct Unk02131554 b12;
 
     if (a0->mUnk_10e >= 0) {
-        func_020decd0(a0, 0x15);
-        func_020dec04(a0, 1);
+        RequestFieldState(a0, 0x15);
+        StartFieldLeave(a0, 1);
         func_020f9a28();
         return;
     }

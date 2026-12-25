@@ -1517,7 +1517,7 @@ void func_02042120(struct Unk0207d42cB **a0, struct GroupNode *a1) {
     s32 v2;
     struct DogManager *v3;
 
-    v1 = func_020dcbf0(a0, 0);
+    v1 = CreateFieldControl(a0, 0);
     data_0214da80 = v1;
     func_020ca4f4(a1, &v1->mUnk_00);
     v2 = data_02159e7c->mUnk_00;
@@ -2652,7 +2652,7 @@ void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
                         v5->mPos.y = 0;
                         v5->mPos.z = MulFixedRounded_inline(v11, FX_SinCosTable_[v14 * 2 + 1]);
                         v5->mTargetId = 0xa;
-                        func_020dc2bc(data_0214da80, v5->mDogIndex);
+                        AddFrontDog(data_0214da80, v5->mDogIndex);
                         func_0203ec80_inline11(v5->mDogIndex);
                         v5->mState = 0xec;
                         break;
@@ -7304,7 +7304,7 @@ s32 func_02033e94(struct DogObject *a0) {
 }
 
 void func_02033e78(struct DogObject *a0) {
-    func_020dc2bc(data_0214da80, a0->mDogIndex);
+    AddFrontDog(data_0214da80, a0->mDogIndex);
 }
 
 void func_02033dd4(struct DogObject *a0) {
@@ -7312,13 +7312,13 @@ void func_02033dd4(struct DogObject *a0) {
     struct Unk020b89fc *v3;
     s32 v1;
 
-    func_020dc250(data_0214da80, a0->mDogIndex);
+    RemoveFrontDog(data_0214da80, a0->mDogIndex);
     if (func_020a5d38() == 0) {
         return;
     }
     v1 = 1;
     for (v2 = 0; v2 < 3; v2++) {
-        if (func_020dc3c8(data_0214da80, v2) != -1) {
+        if (GetFrontDogOrder(data_0214da80, v2) != -1) {
             v1 = 0;
             break;
         }
@@ -11486,7 +11486,7 @@ s32 func_0202a3a0(struct DogObject *a0, s32 a1) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && gDogManager->mUnk_07 == -1) {
         v1 = a0->mSaveData->mUnk_08;
         v2 = MUL_FIXED12_ROUNDED(v1, v1);
-        if (func_020dc3d4(data_0214da80, &a0->mUnk_36c, MUL_FIXED12_ROUNDED(v2, 0x19a)) != 0) {
+        if (IsTouchPressedNear(data_0214da80, &a0->mUnk_36c, MUL_FIXED12_ROUNDED(v2, 0x19a)) != 0) {
             v7 = a0->mDogIndex;
             v8 = gDogManager;
             if (v8->mUnk_07 == -1) {
@@ -11497,7 +11497,7 @@ s32 func_0202a3a0(struct DogObject *a0, s32 a1) {
         }
         v3 = a0->mSaveData->mUnk_08;
         v4 = MUL_FIXED12_ROUNDED(v3, v3);
-        if (func_020dc448(data_0214da80, &a0->mUnk_2dc, MUL_FIXED12_ROUNDED(v4, 0x1004)) != 0) {
+        if (IsTouchHeldNear(data_0214da80, &a0->mUnk_2dc, MUL_FIXED12_ROUNDED(v4, 0x1004)) != 0) {
             v5 = a0->mDogIndex;
             v6 = gDogManager;
             if (v6->mUnk_07 == -1) {
@@ -11599,7 +11599,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a2 & 1) != 0 && v3 != 3) {
                     v6 = a0->mSaveData->mUnk_08;
                     v7 = MUL_FIXED12_ROUNDED(v6, v6);
-                    if (func_020dc3d4(data_0214da80, &a0->mUnk_36c, MUL_FIXED12_ROUNDED(v7, 0x19a)) != 0) {
+                    if (IsTouchPressedNear(data_0214da80, &a0->mUnk_36c, MUL_FIXED12_ROUNDED(v7, 0x19a)) != 0) {
                         func_0202a0bc(a0);
                         a0->mState = a1 + 0x146;
                         return 1;
@@ -11608,7 +11608,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a2 & 2) != 0 && v3 != 2) {
                     v8 = a0->mSaveData->mUnk_08;
                     v9 = MUL_FIXED12_ROUNDED(v8, v8);
-                    if (func_020dc3d4(data_0214da80, &a0->mTouchPoints, MUL_FIXED12_ROUNDED(v9, 0x334)) != 0) {
+                    if (IsTouchPressedNear(data_0214da80, &a0->mTouchPoints, MUL_FIXED12_ROUNDED(v9, 0x334)) != 0) {
                         func_0202a0bc(a0);
                         a0->mState = a1 + 0x14f;
                         return 1;
@@ -11617,7 +11617,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a2 & 4) != 0 && v3 != 1) {
                     v10 = a0->mSaveData->mUnk_08;
                     v11 = MUL_FIXED12_ROUNDED(v10, v10);
-                    if (func_020dc3d4(data_0214da80, &a0->mTouchPoints[1], MUL_FIXED12_ROUNDED(v11, 0x334)) != 0) {
+                    if (IsTouchPressedNear(data_0214da80, &a0->mTouchPoints[1], MUL_FIXED12_ROUNDED(v11, 0x334)) != 0) {
                         func_0202a0bc(a0);
                         a0->mState = a1 + 0x158;
                         return 1;
@@ -11626,7 +11626,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a2 & 8) != 0 && v2 != 2 && v2 != 3) {
                     v12 = a0->mSaveData->mUnk_08;
                     v13 = MUL_FIXED12_ROUNDED(v12, v12);
-                    if (func_020dc3d4(data_0214da80, &a0->mUnk_30c[0], MUL_FIXED12_ROUNDED(v13, 0x334)) != 0) {
+                    if (IsTouchPressedNear(data_0214da80, &a0->mUnk_30c[0], MUL_FIXED12_ROUNDED(v13, 0x334)) != 0) {
                         func_0202a0bc(a0);
                         a0->mState = a1 + 0x185;
                         return 1;
@@ -11635,7 +11635,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a2 & 0x10) != 0 && v2 != 1 && v2 != 3) {
                     v14 = a0->mSaveData->mUnk_08;
                     v15 = MUL_FIXED12_ROUNDED(v14, v14);
-                    if (func_020dc3d4(data_0214da80, &a0->mUnk_30c[1], MUL_FIXED12_ROUNDED(v15, 0x334)) != 0) {
+                    if (IsTouchPressedNear(data_0214da80, &a0->mUnk_30c[1], MUL_FIXED12_ROUNDED(v15, 0x334)) != 0) {
                         func_0202a0bc(a0);
                         a0->mState = a1 + 0x18e;
                         return 1;
@@ -11644,7 +11644,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a2 & 0x20) != 0 && v3 != 2 && v3 != 0) {
                     v16 = a0->mSaveData->mUnk_08;
                     v17 = MUL_FIXED12_ROUNDED(v16, v16);
-                    if (func_020dc3d4(data_0214da80, &a0->mUnk_324[0], MUL_FIXED12_ROUNDED(v17, 0x19a)) != 0) {
+                    if (IsTouchPressedNear(data_0214da80, &a0->mUnk_324[0], MUL_FIXED12_ROUNDED(v17, 0x19a)) != 0) {
                         func_0202a0bc(a0);
                         a0->mState = a1 + 0x1ab;
                         return 1;
@@ -11653,7 +11653,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a2 & 0x40) != 0 && v3 != 1 && v3 != 0) {
                     v18 = a0->mSaveData->mUnk_08;
                     v19 = MUL_FIXED12_ROUNDED(v18, v18);
-                    if (func_020dc3d4(data_0214da80, &a0->mUnk_324[1], MUL_FIXED12_ROUNDED(v19, 0x19a)) != 0) {
+                    if (IsTouchPressedNear(data_0214da80, &a0->mUnk_324[1], MUL_FIXED12_ROUNDED(v19, 0x19a)) != 0) {
                         func_0202a0bc(a0);
                         a0->mState = a1 + 0x1b4;
                         return 1;
@@ -11662,7 +11662,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a2 & 0x80) != 0 && v3 != 0) {
                     v20 = a0->mSaveData->mUnk_08;
                     v21 = MUL_FIXED12_ROUNDED(v20, v20);
-                    if (func_020dc3d4(data_0214da80, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v21, 0x802)) != 0) {
+                    if (IsTouchPressedNear(data_0214da80, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v21, 0x802)) != 0) {
                         func_0202a0bc(a0);
                         a0->mState = 0x1c6;
                         return 1;
@@ -11671,7 +11671,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a2 & 0x100) != 0 && v2 != 0) {
                     v22 = a0->mSaveData->mUnk_08;
                     v23 = MUL_FIXED12_ROUNDED(v22, v22);
-                    if (func_020dc3d4(data_0214da80, &a0->mUnk_348[1], MUL_FIXED12_ROUNDED(v23, 0x334)) != 0) {
+                    if (IsTouchPressedNear(data_0214da80, &a0->mUnk_348[1], MUL_FIXED12_ROUNDED(v23, 0x334)) != 0) {
                         func_0202a0bc(a0);
                         a0->mState = 0x1c7;
                         return 1;
@@ -11682,7 +11682,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a3 & 1) != 0) {
                     v24 = a0->mSaveData->mUnk_08;
                     v25 = MUL_FIXED12_ROUNDED(v24, v24);
-                    if (func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v25, 0x1004)) != 0) {
+                    if (IsTouchHeldNear(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v25, 0x1004)) != 0) {
                         a0->mStep = 0;
                         a0->mUnk_12a = 0;
                         a0->mState = a1 + 0xf5;
@@ -11692,7 +11692,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a3 & 2) != 0) {
                     v26 = a0->mSaveData->mUnk_08;
                     v27 = MUL_FIXED12_ROUNDED(v26, v26);
-                    if (func_020dc448(data_0214da80, &a0->mUnk_384, MUL_FIXED12_ROUNDED(v27, 0x14d2)) != 0) {
+                    if (IsTouchHeldNear(data_0214da80, &a0->mUnk_384, MUL_FIXED12_ROUNDED(v27, 0x14d2)) != 0) {
                         a0->mStep = 0;
                         a0->mUnk_12a = 0;
                         a0->mState = a1 + 0xfe;
@@ -11702,7 +11702,7 @@ s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a3 & 4) != 0) {
                     v28 = a0->mSaveData->mUnk_08;
                     v29 = MUL_FIXED12_ROUNDED(v28, v28);
-                    if (func_020dc448(data_0214da80, &a0->mUnk_348, MUL_FIXED12_ROUNDED(v29, 0x14d2)) != 0) {
+                    if (IsTouchHeldNear(data_0214da80, &a0->mUnk_348, MUL_FIXED12_ROUNDED(v29, 0x14d2)) != 0) {
                         a0->mStep = 0;
                         a0->mUnk_12a = 0;
                         a0->mState = a1 + 0x107;
@@ -11740,15 +11740,20 @@ static inline s32 func_0202938c_inline3(s32 a0) {
 
 s32 func_0202958c(struct DogObject *a0) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && func_0202938c_inline3(a0->mDogIndex)) {
-        if (func_020dc3d4(data_0214da80, &a0->mUnk_378, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x1004)) != 0 ||
-            func_020dc3d4(data_0214da80, &a0->mUnk_384, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x14d2)) != 0) {
+        if (IsTouchPressedNear(data_0214da80, &a0->mUnk_378, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x1004)) !=
+                0 ||
+            IsTouchPressedNear(data_0214da80, &a0->mUnk_384, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x14d2)) !=
+                0) {
             a0->mState = a0->mUnk_484 + 0x220;
             return 1;
         }
-        if (func_020dc448(data_0214da80, a0->mUnk_348, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x14d2)) != 0 ||
-            func_020dc3d4(data_0214da80, &a0->mUnk_324[0], func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x19a)) != 0 ||
-            func_020dc3d4(data_0214da80, &a0->mUnk_324[1], func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x19a)) != 0 ||
-            func_020dc3d4(data_0214da80, &a0->mUnk_360, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x802)) != 0) {
+        if (IsTouchHeldNear(data_0214da80, a0->mUnk_348, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x14d2)) != 0 ||
+            IsTouchPressedNear(data_0214da80, &a0->mUnk_324[0], func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x19a)) !=
+                0 ||
+            IsTouchPressedNear(data_0214da80, &a0->mUnk_324[1], func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x19a)) !=
+                0 ||
+            IsTouchPressedNear(data_0214da80, &a0->mUnk_360, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x802)) !=
+                0) {
             a0->mState = 0x217;
             return 1;
         }
@@ -11758,17 +11763,18 @@ s32 func_0202958c(struct DogObject *a0) {
 
 s32 func_0202938c(struct DogObject *a0) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && func_0202938c_inline3(a0->mDogIndex)) {
-        if (func_020dc3d4(data_0214da80, &(&a0->mUnk_30c[0])[a0->mUnk_484],
-                          func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x334)) != 0) {
+        if (IsTouchPressedNear(data_0214da80, &(&a0->mUnk_30c[0])[a0->mUnk_484],
+                               func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x334)) != 0) {
             a0->mState = a0->mUnk_484 + 0x21c;
             return 1;
         }
-        if (func_020dc3d4(data_0214da80, &(&a0->mUnk_324[0])[a0->mUnk_484],
-                          func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x19a)) != 0) {
+        if (IsTouchPressedNear(data_0214da80, &(&a0->mUnk_324[0])[a0->mUnk_484],
+                               func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x19a)) != 0) {
             a0->mState = a0->mUnk_484 + 0x21e;
             return 1;
         }
-        if (func_020dc3d4(data_0214da80, &a0->mUnk_360, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x802)) != 0) {
+        if (IsTouchPressedNear(data_0214da80, &a0->mUnk_360, func_0202938c_inline2(a0->mSaveData->mUnk_08, 0x802)) !=
+            0) {
             a0->mState = a0->mUnk_484 + 0x213;
             return 1;
         }
@@ -12143,12 +12149,12 @@ void func_020285d8(struct DogObject *a0, Vec3 *a1, Vec3 *a2) {
     s32 v5;
     Vec3 b0;
 
-    if (func_020dc3c8(data_0214da80, a0->mDogIndex) != -1) {
-        func_020dc38c(data_0214da80, a1, a0->mDogIndex);
+    if (GetFrontDogOrder(data_0214da80, a0->mDogIndex) != -1) {
+        GetFrontDogPos(data_0214da80, a1, a0->mDogIndex);
         if (!a2) {
             return;
         }
-        func_020dc378(data_0214da80, a2);
+        GetFrontPos(data_0214da80, a2);
         return;
     }
     func_020a5c2c(&b0);
@@ -12184,7 +12190,7 @@ void func_02028490(struct DogObject *a0, Vec3 *a1) {
         b12.x = MUL_FIXED12_ROUNDED(b0.x, v3);
         b12.y = MUL_FIXED12_ROUNDED(b0.y, v3);
         b12.z = MUL_FIXED12_ROUNDED(b0.z, v3);
-        func_020dc53c(data_0214da80, a1, &b12);
+        GetTouchPointFacingCamera(data_0214da80, a1, &b12);
     } else {
         *a1 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     }
@@ -13079,17 +13085,17 @@ s32 func_02026e58(void *a0) {
     v0 = a0;
     v1 = v0->mSaveData->mUnk_08;
     v2 = MUL_FIXED12_ROUNDED(v1, v1);
-    if (func_020dc448(data_0214da80, &v0->mUnk_378, MUL_FIXED12_ROUNDED(v2, 0x1004)) != 0) {
+    if (IsTouchHeldNear(data_0214da80, &v0->mUnk_378, MUL_FIXED12_ROUNDED(v2, 0x1004)) != 0) {
         return 1;
     }
     v1 = v0->mSaveData->mUnk_08;
     v2 = MUL_FIXED12_ROUNDED(v1, v1);
-    if (func_020dc448(data_0214da80, &v0->mUnk_384, MUL_FIXED12_ROUNDED(v2, 0x14d2)) != 0) {
+    if (IsTouchHeldNear(data_0214da80, &v0->mUnk_384, MUL_FIXED12_ROUNDED(v2, 0x14d2)) != 0) {
         return 2;
     }
     v1 = v0->mSaveData->mUnk_08;
     v2 = MUL_FIXED12_ROUNDED(v1, v1);
-    return func_020dc448(data_0214da80, v0->mUnk_348, MUL_FIXED12_ROUNDED(v2, 0x14d2)) != 0 ? 3 : 0;
+    return IsTouchHeldNear(data_0214da80, v0->mUnk_348, MUL_FIXED12_ROUNDED(v2, 0x14d2)) != 0 ? 3 : 0;
 }
 
 s32 func_02026de0(struct DogObject *a0) {
@@ -16561,7 +16567,7 @@ static inline void func_01ffb34c_inline6(void) {
     if (func_020a5d38()) {
         v1 = 1;
         for (i = 0; i < 3; i++) {
-            if (func_020dc3c8(data_0214da80, i) != -1) {
+            if (GetFrontDogOrder(data_0214da80, i) != -1) {
                 v1 = 0;
                 break;
             }
@@ -16715,7 +16721,7 @@ void func_01ffb34c(void *a0) {
         if (func_01ffb34c_inline2(v45)) {
             func_02009220(a0);
             data_0213a1a4[v45->mPendingEventKind](v45);
-            func_020dc250(data_0214da80, v45->mDogIndex);
+            RemoveFrontDog(data_0214da80, v45->mDogIndex);
             func_01ffb34c_inline6();
             func_01ffb34c_inline14(v45->mDogIndex);
             if (func_01ffb34c_inline3(v45->mUnk_f0)) {
@@ -17292,8 +17298,8 @@ void func_01ffb34c(void *a0) {
     v44 = gDogManager;
     if (v45->mDogIndex == v44->mUnk_07) {
         if (!func_01ffb34c_inline8(v45)) {
-            if (func_020dc3c8(data_0214da80, v45->mDogIndex) != -1) {
-                func_020dc250(data_0214da80, v45->mDogIndex);
+            if (GetFrontDogOrder(data_0214da80, v45->mDogIndex) != -1) {
+                RemoveFrontDog(data_0214da80, v45->mDogIndex);
                 func_01ffb34c_inline6();
             }
             if (func_01ffb34c_inline9(v45)) {

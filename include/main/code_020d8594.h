@@ -10,177 +10,177 @@ struct Unk020d9938C;
 struct Unk02159eb0B;
 struct Unk02159e78B;
 
-extern s32 data_02144414;
+extern s32 gFieldModelDrop;
 
 s32 func_020d8594(void);
 s32 func_020d85bc(void);
-void func_020d8674(struct Unk0207d42cB **a0, struct GroupNode *a1);
-void func_020d890c(struct Unk0207d42cB **a0);
-struct Unk02159e78B **func_020d8a2c(void);
-struct Unk02159e78B *func_020d8a40(struct Unk0207d42cB **a0, s32 a1, s32 a2);
-void func_020d8abc(struct Unk02159e78B *a0, s32 a1, s32 a2);
-s32 func_020d8ba4(s32 a0, s32 a1);
-s32 func_020d8c6c(s32 a0);
-s32 func_020d8ccc(s32 a0);
-s32 func_020d8d2c(s32 a0);
-void func_020d8d8c(struct Unk020d8674 *a0, s32 a1);
-void func_020d8dd4(struct Unk020d9938C *a0);
-s32 func_020d8e00(void);
-void func_020d8e44(void);
-s32 func_020d8e58(void);
-void func_020d8e9c(void);
-void func_020d8ef0(void);
-void func_020d8f84(void);
-void func_020d9018(s32 a0, struct Unk02159eb0B *a1);
-void func_020d9104(s32 a0);
-void func_020d91bc(s32 a0);
+void CreateFieldModels(struct Unk0207d42cB **heap, struct GroupNode *parent);
+void LoadFieldModelFiles(struct Unk0207d42cB **heap);
+struct Unk02159e78B **ClearFieldPointer(void);
+struct Unk02159e78B *CreateField(struct Unk0207d42cB **heap, s32 fieldKind, s32 dogClass);
+void InitField(struct Unk02159e78B *field, s32 fieldKind, s32 dogClass);
+s32 LookupFieldIndex(s32 fieldKind, s32 dogClass);
+s32 LookupTheaterFieldIndex(s32 dogClass);
+s32 LookupArenaFieldIndex(s32 dogClass);
+s32 LookupParkFieldIndex(s32 dogClass);
+void DrawFieldModel(struct Unk020d8674 *model, s32 unused);
+void ResetFieldDogSlot(struct Unk020d9938C *slot);
+s32 CountFieldDogs(void);
+void ClearFieldSetupPointer(void);
+s32 GetLastActivityDogSlot(void);
+void SetupDogHotelField(void);
+void SetupKennelHomeField(void);
+void SetupKennelField(void);
+void SetupNetPlayField(s32 dog, struct Unk02159eb0B *received);
+void SetupWalkMeetField(s32 dog);
+void SetupWalkField(s32 dog);
 
 #include "main/code_020e11cc.h"
 
-struct Unk020d927c;
-struct Unk020d92fc;
-struct Unk020d9440;
-struct Unk020d9518;
-struct Unk020d9938;
-struct Unk020d9938B;
+struct BrushingFieldArgs;
+struct BathFieldArgs;
+struct NetFieldArgs;
+struct DogSelectArgs;
+struct HomeFieldArgs;
+struct ActivityResult;
 struct Unk020d9b88;
 struct Unk02159e7cB;
-struct Unk020f6d34;
+struct CompeFieldArgs;
 
-struct Unk020d927c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
+struct BrushingFieldArgs {
+    /* 0 */ s32 mTag;
+    /* 4 */ s16 mStat7;
     /* 6 */ u8 pad_06[0x2];
 };
 
-struct Unk020d92fc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
+struct BathFieldArgs {
+    /* 00 */ s32 mTag;
+    /* 04 */ s16 mStat7;
     /* 06 */ u8 pad_06[0x2];
 };
 
-struct Unk020d9440 {
-    /* 0 */ s32 mUnk_00;
+struct NetFieldArgs {
+    /* 0 */ s32 mTag;
     /* 4 */ s32 mUnk_04;
     /* 8 */ u16 mUnk_08;
     /* a */ u16 mUnk_0a;
 };
 
-struct Unk020d9518 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
+struct DogSelectArgs {
+    /* 0 */ s32 mTag;
+    /* 4 */ u16 mPurpose;
+    /* 6 */ s16 mDogIndex;
+    /* 8 */ s16 mClass;
     /* a */ u8 pad_0a[0x2];
 };
 
-struct Unk020d9938 {
-    /* 0 */ s32 mUnk_00;
+struct HomeFieldArgs {
+    /* 0 */ s32 mTag;
     /* 4 */ s16 mUnk_04;
     /* 6 */ s16 mUnk_06;
     /* 8 */ s16 mUnk_08;
     /* a */ u8 pad_0a[0x2];
 };
 
-struct Unk020d9938B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct ActivityResult {
+    /* 0 */ s16 mDogIndex;
+    /* 2 */ s16 mActivity;
     /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+    /* 6 */ s16 mStat7;
     /* 8 */ s16 mUnk_08;
     /* a */ s16 mUnk_0a;
 };
 
-void func_020d921c(s32 a0, s32 a1);
-void func_020d927c(struct Unk020d927c *a0, s32 a1, s32 a2);
-void func_020d92fc(struct Unk020d92fc *a0, s32 a1, s32 a2);
-void func_020d9380(s32 a0);
-void func_020d93e0(s32 a0);
-struct Unk020d9440 *func_020d9440(struct Unk020d9440 *a0);
-void func_020d9464(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_020d94d0(s32 a0, s32 a1, s32 a2);
-void func_020d9518(struct Unk020d9518 *a0, s32 a1);
-void func_020d9598(void *a0, s32 a1, s32 a2);
-void func_020d9624(struct Unk020f6d34 *a0, s32 a1, s32 a2);
-void func_020d96b8(void *a0, s32 a1, s32 a2);
-void func_020d9744(void *a0, s32 a1, s32 a2);
-void func_020d97d0(struct Unk020f6d34 *a0);
-void func_020d9844(s32 a0);
-void func_020d9938(struct Unk020d9938 *a0, struct Unk020d9938B *a1);
-void func_020d9a10(void);
-struct Unk02159e7cB *func_020d9a3c(struct Unk0207d42cB **a0);
-void func_020d9a6c(struct Unk02159e7cB *a0, s32 a1);
-void func_020d9b88(struct Unk020d9b88 *a0, s16 a1, s32 a2, s32 a3);
-void func_020d9bb0(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_020d9c28(s32 a0);
-void func_020d9c3c(void);
-void func_020d9c50(struct Unk0207d42cB **a0);
-void func_020d9cb4(void);
+void SetupEventDogField(s32 eventKind, s32 dog);
+void SetupBrushingField(struct BrushingFieldArgs *args, s32 dog, s32 value10);
+void SetupBathField(struct BathFieldArgs *args, s32 dog, s32 value10);
+void SetupNetConnectField(s32 dog);
+void SetupNetItemField(s32 dog);
+struct NetFieldArgs *InitNetFieldArgs(struct NetFieldArgs *args);
+void SetupCompeEndField(s32 dog, s32 compeKind, s32 dogClass, s32 fieldKind);
+void SetupCompeLogoField(s32 fieldKind, s32 compeKind, s32 dogClass);
+void SetupDogSelectField(struct DogSelectArgs *args, s32 purpose);
+void SetupDogShowField(void *args, s32 dog, s32 dogClass);
+void SetupWalkAgilityField(struct CompeFieldArgs *args, s32 dog, s32 dogClass);
+void SetupAgilityCompeField(void *args, s32 dog, s32 dogClass);
+void SetupDiscDogCompeField(void *args, s32 dog, s32 dogClass);
+void InitCompeFieldArgs(struct CompeFieldArgs *a0);
+void SetupWalkParkField(s32 dog);
+void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result);
+void SetupKennelIntroField(void);
+struct Unk02159e7cB *CreateFieldSetup(struct Unk0207d42cB **heap);
+void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode);
+void SetCompeEntrant(struct Unk020d9b88 *compe, s16 index, s32 value4, s32 value6);
+void SetCompeFirstEntrant(struct Unk020d9b88 *compe, s32 place, s32 value4, s32 value6, s32 keepIds);
+void SetWalkRoadId(s32 roadId);
+void ClearWalkDataPointer(void);
+void CreateWalkData(struct Unk0207d42cB **heap);
+void ResetWalkData(void);
 
 struct Unk0214cf5cB;
-struct Unk02159e84;
+struct BootScreen;
 struct Unkov006_02162ef8C;
 
-struct Unk02159e84 {
+struct BootScreen {
     /* 000 */ s32 *mUnk_00;
-    /* 004 */ s16 mUnk_04;
-    /* 006 */ s16 mUnk_06;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Unk0214cf5cB *mUnk_10;
-    /* 014 */ NNSG2dPaletteData *mUnk_14;
-    /* 018 */ struct Unkov006_02162ef8C *mUnk_18;
-    /* 01c */ struct Unk0214cf5cB *mUnk_1c;
-    /* 020 */ NNSG2dPaletteData *mUnk_20;
-    /* 024 */ struct Unkov006_02162ef8C *mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ void *mUnk_2c;
+    /* 004 */ s16 mState;
+    /* 006 */ s16 mStateFrames;
+    /* 008 */ s32 mDone;
+    /* 00c */ s32 mSaveBroken;
+    /* 010 */ struct Unk0214cf5cB *mMainChars;
+    /* 014 */ NNSG2dPaletteData *mMainPalette;
+    /* 018 */ struct Unkov006_02162ef8C *mMainScreenMap;
+    /* 01c */ struct Unk0214cf5cB *mSubChars;
+    /* 020 */ NNSG2dPaletteData *mSubPalette;
+    /* 024 */ struct Unkov006_02162ef8C *mSubScreenMap;
+    /* 028 */ s32 mHasDog;
+    /* 02c */ void *mSaveHeap;
     /* 030 */ u8 mUnk_30[0x13c];
     /* 16c */ u8 mUnk_16c[0x40];
 };
 
-extern struct Unk02159e84 *data_02159e84;
+extern struct BootScreen *gBootScreen;
 
-void func_020d9d10(void);
-s32 func_020da228(void);
-s32 func_020da2f8(void);
-s32 func_020da3c8(void);
+void RunGameLoop(void);
+s32 RunDogShow(void);
+s32 RunAgilityCompe(void);
+s32 RunDiscDogCompe(void);
 s32 func_020da498(void);
-s32 func_020da4a0(s32 *a0);
-void func_020da54c(void);
+BOOL RunBootScreen(s32 *result);
+void TransferBootScreenVram(void);
 
-void func_020da558(void);
+void UpdateBootScreen(void);
 
 struct Unk0200562c;
 
-extern char data_02144418[];
-extern char data_02144428[];
-extern char data_02144438[];
-extern char data_02144448[];
-extern char data_02144458[];
-extern char data_02144468[];
+extern char gNinlogoNcgrName[];
+extern char gNinlogoNclrName[];
+extern char gNinlogoNscrName[];
+extern char gNinlogoDNcgrName[];
+extern char gNinlogoDNclrName[];
+extern char gNinlogoDNscrName[];
 
-void func_020dac24(s32 *a0);
+void InitBootScreen(s32 *result);
 
-void func_020dafd8(struct Unk02159e84 *a0);
-struct Unk0200562c *func_020daf08(struct Unk0207d42cB **a0);
-struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1);
+void UpdateBootScreenPrompt(struct BootScreen *screen);
+struct Unk0200562c *CreateBootScreenDisplay(struct Unk0207d42cB **heap);
+struct BootScreen *CreateBootScreen(struct Unk0207d42cB **heap, s32 *result);
 
-struct Unk020db208Z;
+struct ItemUseCount;
 struct ScreenSwap;
 
-struct Unk020db208Z {
-    /* 0 */ s16 mUnk_00;
+struct ItemUseCount {
+    /* 0 */ s16 mItemId;
     /* 2 */ u8 mUnk_02;
-    /* 3 */ s8 mUnk_03;
+    /* 3 */ s8 mCount;
 };
 
-void func_020db09c(struct Unk02159e84 *a0);
-s32 func_020db208(struct Unk02159e84 *a0);
-void func_020db600(void);
-void func_020db638(s32 a0);
-s32 func_020db69c(void);
-void func_020db7fc(struct ScreenSwap *a0);
-void func_020db9a8(void);
-s32 func_020dba70(void);
-s32 func_020dbab8(void);
+void ApplySaveData(struct BootScreen *screen);
+BOOL RepairSaveData(struct BootScreen *screen);
+void StartFieldCapture(void);
+void StopFieldCapture(s32 layout);
+s32 UpdateFieldCapture(void);
+void ToggleFieldCaptureScreen(struct ScreenSwap *fieldDisplay);
+void DrawSubScreenCaptureObjs(void);
+s32 ApplyFieldDisplay(void);
+s32 ReleaseFieldDisplay(void);

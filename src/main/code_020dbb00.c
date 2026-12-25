@@ -40,28 +40,28 @@
 
 struct Unk020dc008 *data_02159e8c;
 
-void func_020dc688(s32 a0) {
-    struct Unk0203b934_108 *v1;
-    s32 v2;
+void ScoreDiscCatch(s32 catchKind) {
+    struct Unk0203b934_108 *control;
+    s32 oldPoints;
     struct Unk0203b934_108 *v3;
     struct Unk0203b934_108 *v4;
     struct Unk0203b934_108 *v5;
     struct Unk0203b934_108 *v6;
     s32 v7;
     s32 v8;
-    s32 b0;
+    s32 rank;
 
-    v1 = data_02159e94;
-    v2 = v1->mUnk_56;
-    b0 = 0;
-    if (v1->mUnk_58 != -2) {
+    control = data_02159e94;
+    oldPoints = control->mUnk_56;
+    rank = 0;
+    if (control->mUnk_58 != -2) {
         return;
     }
-    v1->mUnk_58 = a0;
+    control->mUnk_58 = catchKind;
     data_02159e94->mUnk_5e = 0;
     v3 = data_02159e94;
     if (v3->mUnk_58 > 0) {
-        data_02159e94->mUnk_5c = func_020dc7dc(a0, &b0, &v3->mUnk_60);
+        data_02159e94->mUnk_5c = ComputeDiscCatchPoints(catchKind, &rank, &v3->mUnk_60);
         v4 = data_02159e94;
         v4->mUnk_56 += v4->mUnk_5c;
         v5 = data_02159e94;
@@ -69,19 +69,19 @@ void func_020dc688(s32 a0) {
             v5->mUnk_56 = 0x270f;
         }
     } else {
-        func_020dc7dc(a0, &b0, &v3->mUnk_60);
+        ComputeDiscCatchPoints(catchKind, &rank, &v3->mUnk_60);
     }
     v6 = data_02159e94;
     if ((v6->mUnk_20 & 0x10) == 0) {
         return;
     }
     v7 = v6->mUnk_58 + 1;
-    v8 = v6->mUnk_56 - v2;
+    v8 = v6->mUnk_56 - oldPoints;
     switch (v7) {
         case 0:
         case 1:
             ShowDcPoints(3, v8);
-            func_0208f08c(8, b0);
+            func_0208f08c(8, rank);
             break;
         case 2:
             ShowDcPoints(2, v8);
@@ -95,27 +95,27 @@ void func_020dc688(s32 a0) {
     SetScriptLine(9);
 }
 
-s32 func_020dc654(void) {
-    struct Unk0203b934_108 *v1;
-    s32 v2;
+s32 GetFieldItemState(void) {
+    struct Unk0203b934_108 *control;
+    s32 state;
 
-    v1 = data_02159e94;
-    v2 = 0;
-    if (v1->mUnk_7c != -1) {
+    control = data_02159e94;
+    state = 0;
+    if (control->mUnk_7c != -1) {
         return 1;
     }
-    if (v1->mUnk_7e != -1) {
-        v2 = 2;
+    if (control->mUnk_7e != -1) {
+        state = 2;
     }
-    return v2;
+    return state;
 }
 
-void func_020dc5cc(s32 a0) {
-    struct Unk0203b934_108 *v1;
+void func_020dc5cc(s32 number) {
+    struct Unk0203b934_108 *control;
 
-    switch (a0) {
+    switch (number) {
         default:
-            if (a0 == 3) {
+            if (number == 3) {
                 data_02159e94->mUnk_7c = 0x6d;
             }
             break;
@@ -126,229 +126,229 @@ void func_020dc5cc(s32 a0) {
             data_02159e94->mUnk_7c = 0x6c;
             break;
     }
-    v1 = data_02159e94;
-    if (v1->mUnk_7c == -1) {
+    control = data_02159e94;
+    if (control->mUnk_7c == -1) {
         return;
     }
-    func_020df848(v1);
+    func_020df848(control);
 }
 
-s32 func_020dc574(struct Unk0203b934_108 *a0, Vec3 *a1) {
-    s32 v1;
+BOOL GetTouchTargetPos(struct Unk0203b934_108 *control, Vec3 *out) {
+    s32 touchTimer;
 
-    v1 = a0->mUnk_b8;
-    if (v1 == 0) {
-        *a1 = a0->mUnk_1c->mUnk_00.mPos;
+    touchTimer = control->mUnk_b8;
+    if (touchTimer == 0) {
+        *out = control->mUnk_1c->mUnk_00.mPos;
         return 0;
     }
-    if (v1 < 0x3c) {
-        *a1 = a0->mUnk_1c->mUnk_00.mPos;
+    if (touchTimer < 0x3c) {
+        *out = control->mUnk_1c->mUnk_00.mPos;
         return 1;
     }
-    *a1 = a0->mUnk_9c;
+    *out = control->mUnk_9c;
     return 1;
 }
 
-void func_020dc53c(struct Unk0203b934_108 *a0, void *a1, void *a2) {
-    struct Unk021555f4 *v1;
+void GetTouchPointFacingCamera(struct Unk0203b934_108 *control, void *out, void *planePoint) {
+    struct Unk021555f4 *camera;
 
-    v1 = a0->mUnk_1c;
-    func_0200b634(a1, &v1->mUnk_00.mPos, &a0->mUnk_9c, a2, &v1->mUnk_00.mForward);
+    camera = control->mUnk_1c;
+    func_0200b634(out, &camera->mUnk_00.mPos, &control->mUnk_9c, planePoint, &camera->mUnk_00.mForward);
 }
 
-void func_020dc4f0(struct Unk0203b934_108 *a0, void *a1, void *a2) {
-    Vec3 b4;
+void GetTouchPointAtHeight(struct Unk0203b934_108 *control, void *out, void *planePoint) {
+    Vec3 normal;
 
-    b4.x = 0;
-    b4.y = 0x1000;
-    b4.z = 0;
-    func_0200b634(a1, &a0->mUnk_1c->mUnk_00.mPos, &a0->mUnk_9c, a2, &b4);
+    normal.x = 0;
+    normal.y = 0x1000;
+    normal.z = 0;
+    func_0200b634(out, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c, planePoint, &normal);
 }
 
-void func_020dc4bc(struct Unk0203b934_108 *a0, void *a1, void *a2, void *a3) {
-    func_0200b634(a1, &a0->mUnk_1c->mUnk_00.mPos, &a0->mUnk_9c, a2, a3);
+void GetTouchPointOnPlane(struct Unk0203b934_108 *control, void *out, void *planePoint, void *normal) {
+    func_0200b634(out, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c, planePoint, normal);
 }
 
-s32 func_020dc448(struct Unk0203b934_108 *a0, void *a1, s32 a2) {
-    struct Unk0203b934_108 *v1;
-    Vec3 b0;
+BOOL IsTouchHeldNear(struct Unk0203b934_108 *control, void *point, s32 radiusSquared) {
+    struct Unk0203b934_108 *fieldControl;
+    Vec3 touchPos;
 
-    v1 = data_02159e94;
-    if ((v1->mUnk_82.mFlags & 1) != 0) {
-        b0 = v1->mUnk_9c;
-        if (func_0200b890(a1, &a0->mUnk_1c->mUnk_00.mPos, &b0) < a2) {
+    fieldControl = data_02159e94;
+    if ((fieldControl->mUnk_82.mFlags & 1) != 0) {
+        touchPos = fieldControl->mUnk_9c;
+        if (func_0200b890(point, &control->mUnk_1c->mUnk_00.mPos, &touchPos) < radiusSquared) {
             return 1;
         }
     }
     return 0;
 }
 
-s32 func_020dc3d4(struct Unk0203b934_108 *a0, void *a1, s32 a2) {
-    struct Unk0203b934_108 *v1;
-    Vec3 b0;
+BOOL IsTouchPressedNear(struct Unk0203b934_108 *control, void *point, s32 radiusSquared) {
+    struct Unk0203b934_108 *fieldControl;
+    Vec3 touchPos;
 
-    v1 = data_02159e94;
-    if ((v1->mUnk_82.mFlags & 2) != 0) {
-        b0 = v1->mUnk_9c;
-        if (func_0200b890(a1, &a0->mUnk_1c->mUnk_00.mPos, &b0) < a2) {
+    fieldControl = data_02159e94;
+    if ((fieldControl->mUnk_82.mFlags & 2) != 0) {
+        touchPos = fieldControl->mUnk_9c;
+        if (func_0200b890(point, &control->mUnk_1c->mUnk_00.mPos, &touchPos) < radiusSquared) {
             return 1;
         }
     }
     return 0;
 }
 
-s32 func_020dc3c8(struct Unk0203b934_108 *a0, s32 a1) {
-    return a0->mUnk_c6[a1];
+s32 GetFrontDogOrder(struct Unk0203b934_108 *control, s32 dog) {
+    return control->mUnk_c6[dog];
 }
 
-void func_020dc38c(struct Unk0203b934_108 *a0, Vec3 *a1, s32 a2) {
-    s32 v1;
+void GetFrontDogPos(struct Unk0203b934_108 *control, Vec3 *pos, s32 dog) {
+    s32 order;
 
-    v1 = a0->mUnk_c6[a2];
-    if (v1 == -1) {
-        *a1 = a0->mUnk_d0[2];
+    order = control->mUnk_c6[dog];
+    if (order == -1) {
+        *pos = control->mUnk_d0[2];
         return;
     }
-    *a1 = a0->mUnk_d0[(s16) v1];
+    *pos = control->mUnk_d0[(s16) order];
 }
 
-void func_020dc378(struct Unk0203b934_108 *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_f4;
+void GetFrontPos(struct Unk0203b934_108 *control, Vec3 *pos) {
+    *pos = control->mUnk_f4;
 }
 
-void func_020dc2bc(struct Unk0203b934_108 *a0, s32 a1) {
-    s16 v1;
-    s32 v2;
+void AddFrontDog(struct Unk0203b934_108 *control, s32 dog) {
+    s16 i;
+    s32 order;
 
     if (data_02159e94->mUnk_86 > 0) {
-        if (a0->mUnk_c6[a1] != -1) {
+        if (control->mUnk_c6[dog] != -1) {
             return;
         }
-        for (v1 = 0; v1 < 3; v1++) {
-            v2 = a0->mUnk_c6[v1];
-            if (v2 != -1) {
-                a0->mUnk_c6[v1] = v2 + 1;
+        for (i = 0; i < 3; i++) {
+            order = control->mUnk_c6[i];
+            if (order != -1) {
+                control->mUnk_c6[i] = order + 1;
             }
         }
-        a0->mUnk_cc++;
-        a0->mUnk_c6[a1] = 0;
-    } else if (a0->mUnk_c6[a1] == -1) {
-        a0->mUnk_cc++;
-        a0->mUnk_c6[a1] = a0->mUnk_cc;
+        control->mUnk_cc++;
+        control->mUnk_c6[dog] = 0;
+    } else if (control->mUnk_c6[dog] == -1) {
+        control->mUnk_cc++;
+        control->mUnk_c6[dog] = control->mUnk_cc;
     }
 }
 
-struct Unk0203b934_108 *func_020dc250(struct Unk0203b934_108 *a0, s32 a1) {
-    s16 v1;
-    s32 v2;
+struct Unk0203b934_108 *RemoveFrontDog(struct Unk0203b934_108 *control, s32 dog) {
+    s16 i;
+    s32 order;
 
-    if (a0->mUnk_c6[a1] == -1) {
-        return a0;
+    if (control->mUnk_c6[dog] == -1) {
+        return control;
     }
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = a0->mUnk_c6[v1];
-        if (v2 > a0->mUnk_c6[a1]) {
-            a0->mUnk_c6[v1] = v2 - 1;
+    for (i = 0; i < 3; i++) {
+        order = control->mUnk_c6[i];
+        if (order > control->mUnk_c6[dog]) {
+            control->mUnk_c6[i] = order - 1;
         }
     }
-    a0->mUnk_cc--;
-    a0->mUnk_c6[a1] = -1;
-    return a0;
+    control->mUnk_cc--;
+    control->mUnk_c6[dog] = -1;
+    return control;
 }
 
-void func_020dc1f4(s32 a0) {
+void func_020dc1f4(s32 itemId) {
     s32 v1;
 
-    v1 = func_020a6b10(a0);
-    if ((v1 == 2 || v1 == 7 || v1 == 0xf) && GetItemCount(0, a0) > 0) {
-        data_02159e94->mUnk_7e = a0;
+    v1 = func_020a6b10(itemId);
+    if ((v1 == 2 || v1 == 7 || v1 == 0xf) && GetItemCount(0, itemId) > 0) {
+        data_02159e94->mUnk_7e = itemId;
     }
     data_02159e94->mUnk_7c = -1;
 }
 
-void func_020dc1e8(struct Unk0203b934_108 *a0) {
-    a0->mUnk_78 = 1;
+void RequestFieldItemCreate(struct Unk0203b934_108 *control) {
+    control->mUnk_78 = 1;
 }
 
-void func_020dc0fc(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void CreateFieldItems(struct Unk0203b934_108 *control) {
+    s32 itemId;
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_7c;
-    if (a0->mUnk_78 == 0) {
+    itemId = control->mUnk_7c;
+    if (control->mUnk_78 == 0) {
         return;
     }
     if (func_020a61e0() == 0) {
         return;
     }
-    v2 = func_020a6d78(a0->mUnk_7c);
+    v2 = func_020a6d78(control->mUnk_7c);
     switch (v2) {
         case 0:
-            a0->mUnk_7a = func_020a6080(0, v1, 2);
+            control->mUnk_7a = func_020a6080(0, itemId, 2);
             break;
         case 1:
-            a0->mUnk_7a = func_020a6080(0, v1, 1);
+            control->mUnk_7a = func_020a6080(0, itemId, 1);
             break;
         case 2:
-            a0->mUnk_7a = 0;
-            for (v3 = 0; v3 < func_020a6d60(v1); v3++) {
-                func_020a6080(0, v1, 2);
+            control->mUnk_7a = 0;
+            for (v3 = 0; v3 < func_020a6d60(itemId); v3++) {
+                func_020a6080(0, itemId, 2);
             }
             break;
         case 3:
-            a0->mUnk_7a = func_020a6080(0, v1, 1);
+            control->mUnk_7a = func_020a6080(0, itemId, 1);
             break;
     }
-    a0->mUnk_78 = 0;
+    control->mUnk_78 = 0;
 }
 
-void func_020dc074(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateFieldItemLoad(struct Unk0203b934_108 *control) {
+    s32 loadState;
     s32 v2;
 
-    v1 = a0->mUnk_76;
-    switch (v1) {
+    loadState = control->mUnk_76;
+    switch (loadState) {
         default:
             return;
         case 1:
             if (func_020a61c0() == 0) {
                 return;
             }
-            func_020a6200(0, a0->mUnk_7c);
-            v2 = func_020a6d78(a0->mUnk_7c);
+            func_020a6200(0, control->mUnk_7c);
+            v2 = func_020a6d78(control->mUnk_7c);
             switch (v2) {
                 case 0:
                 case 1:
                 case 2:
                 case 3:
-                    a0->mUnk_78 = 1;
+                    control->mUnk_78 = 1;
                     break;
             }
-            a0->mUnk_76 = 2;
+            control->mUnk_76 = 2;
             return;
         case 2:
-            func_020dc0fc(a0);
+            CreateFieldItems(control);
             return;
     }
 }
 
-void func_020dc03c(void) {
-    struct Unk020dc008 *v1;
-    void (*v2)();
+void RunFieldModeWorkCallback(void) {
+    struct Unk020dc008 *work;
+    void (*callback)();
 
-    v1 = data_02159e8c;
-    v2 = v1->mUnk_14;
-    if (v2 == 0) {
+    work = data_02159e8c;
+    callback = work->mUnk_14;
+    if (callback == NULL) {
         return;
     }
-    v2(v1);
+    callback(work);
 }
 
 enum func_020dc008_inline_enum { func_020dc008_inline_enum_0, func_020dc008_inline_enum_1 };
 
-void func_020dc008(void *a0) {
-    struct Unk020dc008 *v2 = a0;
+void InitFieldModeWork(void *work) {
+    struct Unk020dc008 *v2 = work;
     enum func_020dc008_inline_enum v1;
     v2->mUnk_00 = 0;
     v2->mUnk_02 = 0;
@@ -359,166 +359,166 @@ void func_020dc008(void *a0) {
     v2->mUnk_0a = v1;
     v2->mUnk_0c = 0;
     v2->mUnk_18 = 0;
-    v2->mUnk_10 = 0;
-    v2->mUnk_14 = 0;
+    v2->mUnk_10 = NULL;
+    v2->mUnk_14 = NULL;
 }
 
-void *func_020dbe24(struct Unk0207d42cB **a0, s32 a1, s32 a2, void *a3) {
-    void *v1;
+void *CreateFieldModeWork(struct Unk0207d42cB **heap, s32 mode, s32 compeArgs, void *args) {
+    void *work;
 
-    v1 = 0;
-    switch (a1) {
+    work = NULL;
+    switch (mode) {
         case 0xc000:
-            v1 = func_020e0e38(a0);
+            work = func_020e0e38(heap);
             break;
         case 0:
         case 0xa:
         case 0xf:
         case 0x12:
-            v1 = func_020e1d20(a0, a3);
+            work = func_020e1d20(heap, args);
             break;
         case 0xc:
-            v1 = func_020e8504(a0);
+            work = func_020e8504(heap);
             break;
         case 1:
-            v1 = func_020e1328(a0, a2, a3);
+            work = func_020e1328(heap, compeArgs, args);
             break;
         case 3:
-            v1 = func_020e328c(a0, a2, a3);
+            work = func_020e328c(heap, compeArgs, args);
             break;
         case 4:
-            v1 = func_020e6438(a0, a2, a3);
+            work = func_020e6438(heap, compeArgs, args);
             break;
         case 2:
-            v1 = func_020e2030(a0, a3);
+            work = func_020e2030(heap, args);
             break;
         case 0xc002:
-            v1 = func_020e27d8(a0);
+            work = func_020e27d8(heap);
             break;
         case 6:
-            v1 = func_020e859c(a0, a3);
+            work = func_020e859c(heap, args);
             break;
         case 7:
-            v1 = func_020e44d8(a0, a3);
+            work = func_020e44d8(heap, args);
             break;
         case 0x8003:
-            v1 = func_020e2b64(a0);
+            work = func_020e2b64(heap);
             break;
         case 8:
         case 0x10:
-            v1 = func_020e4d5c(a0, a3);
+            work = func_020e4d5c(heap, args);
             break;
         case 9:
-            v1 = func_020e4ec8(a0);
+            work = func_020e4ec8(heap);
             break;
         case 0xb:
-            v1 = func_020e5504(a0);
+            work = func_020e5504(heap);
             break;
         case 0xd:
-            v1 = func_020e91bc(a0);
+            work = func_020e91bc(heap);
             break;
         case 0xe:
-            v1 = func_020ead7c(a0);
+            work = func_020ead7c(heap);
             break;
         case 0x11:
-            v1 = func_020ec730(a0);
+            work = func_020ec730(heap);
             break;
         case 0x8005:
-            v1 = func_020ecadc(a0);
+            work = func_020ecadc(heap);
             break;
     }
-    func_020066f0(0xa, func_020dc03c);
-    data_02159e8c = v1;
-    return v1;
+    func_020066f0(0xa, RunFieldModeWorkCallback);
+    data_02159e8c = work;
+    return work;
 }
 
-void func_020dbb00(void *a0) {
-    struct ScreenSwap *v1;
-    struct Unk02159e7cB *v2;
-    s32 v3;
-    s32 v5;
-    struct Unk0200562c *v6;
-    s32 v7;
-    s32 v8;
-    struct Unk02005e08 b16;
+void CreateFieldDisplay(void *heap) {
+    struct ScreenSwap *fieldDisplay;
+    struct Unk02159e7cB *setup;
+    s32 mode;
+    s32 displayMode;
+    struct Unk0200562c *display;
+    s32 planeMode;
+    s32 flagMode;
+    struct Unk02005e08 params;
 
-    v1 = func_020038a8(a0, 0x14);
-    v1->mUnk_00 = 0;
-    v1->mUnk_04 = 0;
-    v1->mSwapped = 0;
-    v1->mSwapTimer = -1;
-    v1->mRestorePending = 0;
-    v1->mRestoreMode = 0;
-    v1->mMainPlaneMask = 3;
+    fieldDisplay = func_020038a8(heap, 0x14);
+    fieldDisplay->mUnk_00 = NULL;
+    fieldDisplay->mUnk_04 = 0;
+    fieldDisplay->mSwapped = 0;
+    fieldDisplay->mSwapTimer = -1;
+    fieldDisplay->mRestorePending = 0;
+    fieldDisplay->mRestoreMode = 0;
+    fieldDisplay->mMainPlaneMask = 3;
     if (data_02159e7c->mUnk_00 == 0xc002) {
-        v1->mMainPlaneMask = 0x13;
+        fieldDisplay->mMainPlaneMask = 0x13;
     }
-    func_02005e08(&b16);
-    v2 = data_02159e7c;
-    b16.mUnk_02 = 0x11;
-    b16.mUnk_06 = 1;
-    b16.mUnk_0a = 1;
-    b16.mUnk_08 = 0;
-    v3 = v2->mUnk_00;
-    if (v3 == 9 || v3 == 0xc) {
-        b16.mUnk_04 = 0x16;
+    func_02005e08(&params);
+    setup = data_02159e7c;
+    params.mUnk_02 = 0x11;
+    params.mUnk_06 = 1;
+    params.mUnk_0a = 1;
+    params.mUnk_08 = 0;
+    mode = setup->mUnk_00;
+    if (mode == 9 || mode == 0xc) {
+        params.mUnk_04 = 0x16;
     } else {
-        b16.mUnk_04 = 0x14;
+        params.mUnk_04 = 0x14;
     }
-    b16.mUnk_0c = 0;
-    if ((v2->mUnk_00 & 0x4000) != 0) {
-        b16.mUnk_04 = 0x18;
-        b16.mUnk_0c = 3;
+    params.mUnk_0c = 0;
+    if ((setup->mUnk_00 & 0x4000) != 0) {
+        params.mUnk_04 = 0x18;
+        params.mUnk_0c = 3;
     }
-    if ((v2->mUnk_00 & 0x4000) == 0) {
-        EnableMessageWindowPlanes(&b16);
+    if ((setup->mUnk_00 & 0x4000) == 0) {
+        EnableMessageWindowPlanes(&params);
     }
-    b16.mUnk_16 = 3;
-    b16.mUnk_18 = 0x10;
-    v5 = data_02159e7c->mUnk_00;
-    if ((v5 & 0x4000) == 0) {
-        if (v5 == 9 || v5 == 0xc) {
-            b16.mUnk_0e = 8;
-            b16.mUnk_10 = 0x60;
-            b16.mUnk_1c = 4;
-            b16.mUnk_1e = 0x100;
+    params.mUnk_16 = 3;
+    params.mUnk_18 = 0x10;
+    displayMode = data_02159e7c->mUnk_00;
+    if ((displayMode & 0x4000) == 0) {
+        if (displayMode == 9 || displayMode == 0xc) {
+            params.mUnk_0e = 8;
+            params.mUnk_10 = 0x60;
+            params.mUnk_1c = 4;
+            params.mUnk_1e = 0x100;
         } else {
-            b16.mUnk_0e = 4;
-            b16.mUnk_10 = 0x60;
-            b16.mUnk_1c = 0x180;
-            b16.mUnk_1e = 8;
+            params.mUnk_0e = 4;
+            params.mUnk_10 = 0x60;
+            params.mUnk_1c = 0x180;
+            params.mUnk_1e = 8;
         }
     } else {
-        b16.mUnk_0e = 0x20;
-        b16.mUnk_10 = 0x40;
-        b16.mUnk_1c = 0x180;
-        b16.mUnk_26 = 0xc;
+        params.mUnk_0e = 0x20;
+        params.mUnk_10 = 0x40;
+        params.mUnk_1c = 0x180;
+        params.mUnk_26 = 0xc;
     }
-    v6 = func_0200562c(a0, &b16);
-    func_020054dc(v6, 1, 1);
-    func_020055fc(&v6->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
-    v7 = data_02159e7c->mUnk_00;
-    if (v7 == 9 || v7 == 0xc) {
-        func_020055cc(&v6->mUnk_78, 1, 0, 3, 0, 8, 2, 0);
-        func_020055a4(&v6->mUnk_78, 2, 0, 3, 0, 0xc, 2);
+    display = func_0200562c(heap, &params);
+    func_020054dc(display, 1, 1);
+    func_020055fc(&display->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
+    planeMode = data_02159e7c->mUnk_00;
+    if (planeMode == 9 || planeMode == 0xc) {
+        func_020055cc(&display->mUnk_78, 1, 0, 3, 0, 8, 2, 0);
+        func_020055a4(&display->mUnk_78, 2, 0, 3, 0, 0xc, 2);
     } else {
-        func_020055a4(&v6->mUnk_78, 2, 0, 0, 0, 2, 1);
-        func_02005504(&v6->mUnk_78, 0, 0, 1, 0, 0);
+        func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
+        func_02005504(&display->mUnk_78, 0, 0, 1, 0, 0);
     }
     if ((data_02159e7c->mUnk_00 & 0x4000) == 0) {
-        SetMessageWindowBgs(v6);
+        SetMessageWindowBgs(display);
     }
-    func_020054cc(v6, 0x10);
-    func_020054c4(v6, 0x200010);
-    v8 = data_02159e7c->mUnk_00;
-    if ((v8 & 0x8000) != 0 && (v8 & 0x4000) != 0) {
-        func_020054d4(v6, 0x20);
+    func_020054cc(display, 0x10);
+    func_020054c4(display, 0x200010);
+    flagMode = data_02159e7c->mUnk_00;
+    if ((flagMode & 0x8000) != 0 && (flagMode & 0x4000) != 0) {
+        func_020054d4(display, 0x20);
     }
-    data_02159e88 = v1;
-    v1->mUnk_00 = v6;
+    data_02159e88 = fieldDisplay;
+    fieldDisplay->mUnk_00 = display;
     if ((data_02159e7c->mUnk_00 & 0x4000) != 0) {
-        v1->mUnk_04 |= 1;
+        fieldDisplay->mUnk_04 |= 1;
     } else {
-        v1->mUnk_04 &= ~1;
+        fieldDisplay->mUnk_04 &= ~1;
     }
 }

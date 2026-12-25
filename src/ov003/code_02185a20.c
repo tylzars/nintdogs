@@ -237,7 +237,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
     v6 = &(&a0->mTouchPoints[2])[(s16) a6];
     v7 = (s64) v5 * v4;
     v9 = (v7 + 0x800) >> 12;
-    if (func_020dc448(data_0214da80, v6, MUL_FIXED12_ROUNDED(v9, 0xcd)) == 0) {
+    if (IsTouchHeldNear(data_0214da80, v6, MUL_FIXED12_ROUNDED(v9, 0xcd)) == 0) {
         a0->mCounters.mUnk_1c++;
     } else {
         a0->mCounters.mUnk_1c = 0;
