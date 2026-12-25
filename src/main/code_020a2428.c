@@ -178,7 +178,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     ResetKeepButtons();
     SetKeepTouchEnabled(FALSE);
     homeName = scene->mHomeDogNames;
-    gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;
+    gConsole->mLayers[0].mBgImage.mPriority = 3;
     for (homeSlot = 0; homeSlot < 3; homeSlot++) {
         homeDog = GetNthHomeDog(homeSlot);
         if (homeDog != NULL) {

@@ -345,7 +345,7 @@ void InitShopScene(struct ShopScene *scene) {
             console->mFadeLevel = 0x10;
         }
     }
-    gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;
+    gConsole->mLayers[0].mBgImage.mPriority = 3;
 }
 
 void NopUpdateShopScene(void) {}

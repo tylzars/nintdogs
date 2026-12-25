@@ -16,12 +16,12 @@
 #define DISPLAY_LAYER_OBJ 0x10
 
 struct Bg23CntFields {
-    /* 0 */ u16 mBgCntLow2;
-    /* 2 */ u16 mBgCntMosaic;
-    /* 4 */ u16 mBgCntVal14;
-    /* 6 */ u16 mBgCntVal7Or13;
-    /* 8 */ u16 mBgCntVal8;
-    /* a */ u16 mBgCntVal2;
+    /* 0 */ u16 mPriority;
+    /* 2 */ u16 mMosaic;
+    /* 4 */ u16 mScreenSize;
+    /* 6 */ u16 mColorModeOrOverflowMode;
+    /* 8 */ u16 mScreenBase;
+    /* a */ u16 mCharBase;
 };
 
 struct Bg23Cnt {
@@ -44,13 +44,13 @@ struct FrameCallbacks {
 };
 
 struct Bg01Cnt {
-    /* 0 */ u16 mBgCntLow2;
-    /* 2 */ u16 mBgCntMosaic;
-    /* 4 */ u16 mBgCntVal14;
-    /* 6 */ u16 mBgCntVal7;
-    /* 8 */ u16 mBgCntVal8;
-    /* a */ u16 mBgCntVal2;
-    /* c */ u16 mBgCntVal13;
+    /* 0 */ u16 mPriority;
+    /* 2 */ u16 mMosaic;
+    /* 4 */ u16 mScreenSize;
+    /* 6 */ u16 mColorMode;
+    /* 8 */ u16 mScreenBase;
+    /* a */ u16 mCharBase;
+    /* c */ u16 mExtPaletteSlot;
 };
 
 struct DisplaySettingsDesc {
@@ -143,20 +143,20 @@ s32 WaitIrqAndTurnOnDisplays(void);
 void InitDisplayBgRecords(struct DisplayBgRecords *records, s32 bgMode);
 void InitDisplaySettings(struct DisplaySettings *settings, struct DisplaySettingsDesc *desc);
 struct DisplaySettings *CreateDisplaySettings(NNSFndHeapHandle heap, struct DisplaySettingsDesc *desc);
-void SetBg0Record(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7, s32 cntVal8,
-                  s32 cntVal2, s32 cntVal13);
-void SetBg1Record(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7, s32 cntVal8,
-                  s32 cntVal2, s32 cntVal13);
-void SetBg2RecordParams(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                        s32 cntVal8, s32 cntVal2);
-void SetBg3RecordParams(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                        s32 cntVal8, s32 cntVal2);
-void SetBg2RecordMode4(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                       s32 cntVal8);
-void SetBg3RecordMode4(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                       s32 cntVal8);
-void SetBg3RecordMode5(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                       s32 cntVal8);
+void SetBg0Record(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize, s32 colorMode,
+                  s32 screenBase, s32 charBase, s32 extPaletteSlot);
+void SetBg1Record(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize, s32 colorMode,
+                  s32 screenBase, s32 charBase, s32 extPaletteSlot);
+void SetBg2RecordParams(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                        s32 colorModeOrOverflowMode, s32 screenBase, s32 charBase);
+void SetBg3RecordParams(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                        s32 colorModeOrOverflowMode, s32 screenBase, s32 charBase);
+void SetBg2RecordMode4(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                       s32 colorModeOrOverflowMode, s32 screenBase);
+void SetBg3RecordMode4(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                       s32 colorModeOrOverflowMode, s32 screenBase);
+void SetBg3RecordMode5(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                       s32 colorModeOrOverflowMode, s32 screenBase);
 void SetG3xClearColor(struct DisplaySettings *settings, s32 clearColor);
 void SetG3xSwapBits(struct DisplaySettings *settings, s32 sortMode, s32 bufferMode);
 void SetSubObjVRamModeBmp(struct DisplaySettings *settings, s32 value);

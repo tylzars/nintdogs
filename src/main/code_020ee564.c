@@ -255,7 +255,7 @@ void ChangeConsoleScene(s32 sceneId) {
     }
     ClearLayer(2);
     ResetCellPriorities();
-    gConsole->mLayers[0].mBgImage.mBgCntLow2 = 1;
+    gConsole->mLayers[0].mBgImage.mPriority = 1;
     handlers->mInit(&gConsole->mSceneWork);
     gConsole->mState = CONSOLE_STATE_ENTER;
     gConsole->mSetupEnterPending = TRUE;

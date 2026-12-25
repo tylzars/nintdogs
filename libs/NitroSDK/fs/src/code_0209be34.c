@@ -633,7 +633,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     SetCellVisible(CELL_LAYER_SUB, buttonCell, value);
     HideKeepBackAndNumber();
     ShowMoneyCounter();
-    gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;
+    gConsole->mLayers[0].mBgImage.mPriority = 3;
 }
 
 void NopUpdateShopDetailScene(void) {}

@@ -311,20 +311,20 @@ void InitDisplayBgRecords(struct DisplayBgRecords *records, s32 bgMode) {
     s32 bg2Mode;
     s32 bg3Mode;
 
-    records->mBg0.mBgCntLow2 = DISPLAY_BG0_DEFAULT_PRIORITY;
-    records->mBg0.mBgCntMosaic = 0;
-    records->mBg0.mBgCntVal14 = 0;
-    records->mBg0.mBgCntVal7 = 0;
-    records->mBg0.mBgCntVal8 = 0;
-    records->mBg0.mBgCntVal2 = 0;
-    records->mBg0.mBgCntVal13 = 0;
-    records->mBg1.mBgCntLow2 = DISPLAY_BG1_DEFAULT_PRIORITY;
-    records->mBg1.mBgCntVal14 = 0;
-    records->mBg1.mBgCntVal7 = 0;
-    records->mBg1.mBgCntMosaic = 0;
-    records->mBg1.mBgCntVal8 = 0;
-    records->mBg1.mBgCntVal2 = 0;
-    records->mBg1.mBgCntVal13 = 0;
+    records->mBg0.mPriority = DISPLAY_BG0_DEFAULT_PRIORITY;
+    records->mBg0.mMosaic = 0;
+    records->mBg0.mScreenSize = 0;
+    records->mBg0.mColorMode = 0;
+    records->mBg0.mScreenBase = 0;
+    records->mBg0.mCharBase = 0;
+    records->mBg0.mExtPaletteSlot = 0;
+    records->mBg1.mPriority = DISPLAY_BG1_DEFAULT_PRIORITY;
+    records->mBg1.mScreenSize = 0;
+    records->mBg1.mColorMode = 0;
+    records->mBg1.mMosaic = 0;
+    records->mBg1.mScreenBase = 0;
+    records->mBg1.mCharBase = 0;
+    records->mBg1.mExtPaletteSlot = 0;
     bg2Mode = BG23_MODE_NONE;
     switch (bgMode) {
         case 0:
@@ -345,27 +345,27 @@ void InitDisplayBgRecords(struct DisplayBgRecords *records, s32 bgMode) {
     records->mBg2.mMode = bg2Mode;
     switch (bg2Mode) {
         case BG23_MODE_TEXT:
-            records->mBg2.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
-            records->mBg2.mFields.mBgCntVal14 = 0;
-            records->mBg2.mFields.mBgCntVal7Or13 = 0;
-            records->mBg2.mFields.mBgCntMosaic = 0;
-            records->mBg2.mFields.mBgCntVal8 = 0;
-            records->mBg2.mFields.mBgCntVal2 = 0;
+            records->mBg2.mFields.mPriority = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg2.mFields.mScreenSize = 0;
+            records->mBg2.mFields.mColorModeOrOverflowMode = 0;
+            records->mBg2.mFields.mMosaic = 0;
+            records->mBg2.mFields.mScreenBase = 0;
+            records->mBg2.mFields.mCharBase = 0;
             break;
         case BG23_MODE_AFFINE:
-            records->mBg2.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
-            records->mBg2.mFields.mBgCntVal14 = 0;
-            records->mBg2.mFields.mBgCntMosaic = 0;
-            records->mBg2.mFields.mBgCntVal7Or13 = 0;
-            records->mBg2.mFields.mBgCntVal8 = 0;
-            records->mBg2.mFields.mBgCntVal2 = 0;
+            records->mBg2.mFields.mPriority = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg2.mFields.mScreenSize = 0;
+            records->mBg2.mFields.mMosaic = 0;
+            records->mBg2.mFields.mColorModeOrOverflowMode = 0;
+            records->mBg2.mFields.mScreenBase = 0;
+            records->mBg2.mFields.mCharBase = 0;
             break;
         case BG23_MODE_AFFINE_NO_CHAR_BASE:
-            records->mBg2.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
-            records->mBg2.mFields.mBgCntMosaic = 0;
-            records->mBg2.mFields.mBgCntVal14 = 0;
-            records->mBg2.mFields.mBgCntVal7Or13 = 0;
-            records->mBg2.mFields.mBgCntVal8 = 0;
+            records->mBg2.mFields.mPriority = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg2.mFields.mMosaic = 0;
+            records->mBg2.mFields.mScreenSize = 0;
+            records->mBg2.mFields.mColorModeOrOverflowMode = 0;
+            records->mBg2.mFields.mScreenBase = 0;
             break;
     }
     bg3Mode = BG23_MODE_NONE;
@@ -388,27 +388,27 @@ void InitDisplayBgRecords(struct DisplayBgRecords *records, s32 bgMode) {
     records->mBg3.mMode = bg3Mode;
     switch (bg3Mode) {
         case BG23_MODE_TEXT:
-            records->mBg3.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
-            records->mBg3.mFields.mBgCntVal14 = 0;
-            records->mBg3.mFields.mBgCntVal7Or13 = 0;
-            records->mBg3.mFields.mBgCntMosaic = 0;
-            records->mBg3.mFields.mBgCntVal8 = 0;
-            records->mBg3.mFields.mBgCntVal2 = 0;
+            records->mBg3.mFields.mPriority = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg3.mFields.mScreenSize = 0;
+            records->mBg3.mFields.mColorModeOrOverflowMode = 0;
+            records->mBg3.mFields.mMosaic = 0;
+            records->mBg3.mFields.mScreenBase = 0;
+            records->mBg3.mFields.mCharBase = 0;
             break;
         case BG23_MODE_AFFINE:
-            records->mBg3.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
-            records->mBg3.mFields.mBgCntVal14 = 0;
-            records->mBg3.mFields.mBgCntMosaic = 0;
-            records->mBg3.mFields.mBgCntVal7Or13 = 0;
-            records->mBg3.mFields.mBgCntVal8 = 0;
-            records->mBg3.mFields.mBgCntVal2 = 0;
+            records->mBg3.mFields.mPriority = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg3.mFields.mScreenSize = 0;
+            records->mBg3.mFields.mMosaic = 0;
+            records->mBg3.mFields.mColorModeOrOverflowMode = 0;
+            records->mBg3.mFields.mScreenBase = 0;
+            records->mBg3.mFields.mCharBase = 0;
             break;
         case BG23_MODE_AFFINE_NO_CHAR_BASE:
-            records->mBg3.mFields.mBgCntLow2 = DISPLAY_BG23_DEFAULT_PRIORITY;
-            records->mBg3.mFields.mBgCntMosaic = 0;
-            records->mBg3.mFields.mBgCntVal14 = 0;
-            records->mBg3.mFields.mBgCntVal7Or13 = 0;
-            records->mBg3.mFields.mBgCntVal8 = 0;
+            records->mBg3.mFields.mPriority = DISPLAY_BG23_DEFAULT_PRIORITY;
+            records->mBg3.mFields.mMosaic = 0;
+            records->mBg3.mFields.mScreenSize = 0;
+            records->mBg3.mFields.mColorModeOrOverflowMode = 0;
+            records->mBg3.mFields.mScreenBase = 0;
             break;
     }
     records->mObjVRamModeChar = 0;
@@ -445,76 +445,76 @@ struct DisplaySettings *CreateDisplaySettings(NNSFndHeapHandle heap, struct Disp
     return settings;
 }
 
-void SetBg0Record(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7, s32 cntVal8,
-                  s32 cntVal2, s32 cntVal13) {
-    records->mBg0.mBgCntLow2 = cntLow2;
-    records->mBg0.mBgCntVal14 = cntVal14;
-    records->mBg0.mBgCntVal7 = cntVal7;
-    records->mBg0.mBgCntMosaic = cntMosaic;
-    records->mBg0.mBgCntVal8 = cntVal8;
-    records->mBg0.mBgCntVal2 = cntVal2;
-    records->mBg0.mBgCntVal13 = cntVal13;
+void SetBg0Record(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize, s32 colorMode,
+                  s32 screenBase, s32 charBase, s32 extPaletteSlot) {
+    records->mBg0.mPriority = priority;
+    records->mBg0.mScreenSize = screenSize;
+    records->mBg0.mColorMode = colorMode;
+    records->mBg0.mMosaic = mosaic;
+    records->mBg0.mScreenBase = screenBase;
+    records->mBg0.mCharBase = charBase;
+    records->mBg0.mExtPaletteSlot = extPaletteSlot;
 }
 
-void SetBg1Record(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7, s32 cntVal8,
-                  s32 cntVal2, s32 cntVal13) {
-    records->mBg1.mBgCntLow2 = cntLow2;
-    records->mBg1.mBgCntVal14 = cntVal14;
-    records->mBg1.mBgCntVal7 = cntVal7;
-    records->mBg1.mBgCntMosaic = cntMosaic;
-    records->mBg1.mBgCntVal8 = cntVal8;
-    records->mBg1.mBgCntVal2 = cntVal2;
-    records->mBg1.mBgCntVal13 = cntVal13;
+void SetBg1Record(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize, s32 colorMode,
+                  s32 screenBase, s32 charBase, s32 extPaletteSlot) {
+    records->mBg1.mPriority = priority;
+    records->mBg1.mScreenSize = screenSize;
+    records->mBg1.mColorMode = colorMode;
+    records->mBg1.mMosaic = mosaic;
+    records->mBg1.mScreenBase = screenBase;
+    records->mBg1.mCharBase = charBase;
+    records->mBg1.mExtPaletteSlot = extPaletteSlot;
 }
 
-void SetBg2RecordParams(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                        s32 cntVal8, s32 cntVal2) {
-    records->mBg2.mFields.mBgCntLow2 = cntLow2;
-    records->mBg2.mFields.mBgCntMosaic = cntMosaic;
-    records->mBg2.mFields.mBgCntVal14 = cntVal14;
-    records->mBg2.mFields.mBgCntVal7Or13 = cntVal7Or13;
-    records->mBg2.mFields.mBgCntVal8 = cntVal8;
-    records->mBg2.mFields.mBgCntVal2 = cntVal2;
+void SetBg2RecordParams(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                        s32 colorModeOrOverflowMode, s32 screenBase, s32 charBase) {
+    records->mBg2.mFields.mPriority = priority;
+    records->mBg2.mFields.mMosaic = mosaic;
+    records->mBg2.mFields.mScreenSize = screenSize;
+    records->mBg2.mFields.mColorModeOrOverflowMode = colorModeOrOverflowMode;
+    records->mBg2.mFields.mScreenBase = screenBase;
+    records->mBg2.mFields.mCharBase = charBase;
 }
 
-void SetBg3RecordParams(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                        s32 cntVal8, s32 cntVal2) {
-    records->mBg3.mFields.mBgCntLow2 = cntLow2;
-    records->mBg3.mFields.mBgCntMosaic = cntMosaic;
-    records->mBg3.mFields.mBgCntVal14 = cntVal14;
-    records->mBg3.mFields.mBgCntVal7Or13 = cntVal7Or13;
-    records->mBg3.mFields.mBgCntVal8 = cntVal8;
-    records->mBg3.mFields.mBgCntVal2 = cntVal2;
+void SetBg3RecordParams(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                        s32 colorModeOrOverflowMode, s32 screenBase, s32 charBase) {
+    records->mBg3.mFields.mPriority = priority;
+    records->mBg3.mFields.mMosaic = mosaic;
+    records->mBg3.mFields.mScreenSize = screenSize;
+    records->mBg3.mFields.mColorModeOrOverflowMode = colorModeOrOverflowMode;
+    records->mBg3.mFields.mScreenBase = screenBase;
+    records->mBg3.mFields.mCharBase = charBase;
 }
 
-void SetBg2RecordMode4(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                       s32 cntVal8) {
+void SetBg2RecordMode4(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                       s32 colorModeOrOverflowMode, s32 screenBase) {
     records->mBg2.mMode = BG23_MODE_256_BMP;
-    records->mBg2.mFields.mBgCntLow2 = cntLow2;
-    records->mBg2.mFields.mBgCntMosaic = cntMosaic;
-    records->mBg2.mFields.mBgCntVal14 = cntVal14;
-    records->mBg2.mFields.mBgCntVal7Or13 = cntVal7Or13;
-    records->mBg2.mFields.mBgCntVal8 = cntVal8;
+    records->mBg2.mFields.mPriority = priority;
+    records->mBg2.mFields.mMosaic = mosaic;
+    records->mBg2.mFields.mScreenSize = screenSize;
+    records->mBg2.mFields.mColorModeOrOverflowMode = colorModeOrOverflowMode;
+    records->mBg2.mFields.mScreenBase = screenBase;
 }
 
-void SetBg3RecordMode4(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                       s32 cntVal8) {
+void SetBg3RecordMode4(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                       s32 colorModeOrOverflowMode, s32 screenBase) {
     records->mBg3.mMode = BG23_MODE_256_BMP;
-    records->mBg3.mFields.mBgCntLow2 = cntLow2;
-    records->mBg3.mFields.mBgCntMosaic = cntMosaic;
-    records->mBg3.mFields.mBgCntVal14 = cntVal14;
-    records->mBg3.mFields.mBgCntVal7Or13 = cntVal7Or13;
-    records->mBg3.mFields.mBgCntVal8 = cntVal8;
+    records->mBg3.mFields.mPriority = priority;
+    records->mBg3.mFields.mMosaic = mosaic;
+    records->mBg3.mFields.mScreenSize = screenSize;
+    records->mBg3.mFields.mColorModeOrOverflowMode = colorModeOrOverflowMode;
+    records->mBg3.mFields.mScreenBase = screenBase;
 }
 
-void SetBg3RecordMode5(struct DisplayBgRecords *records, s32 cntLow2, s32 cntMosaic, s32 cntVal14, s32 cntVal7Or13,
-                       s32 cntVal8) {
+void SetBg3RecordMode5(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
+                       s32 colorModeOrOverflowMode, s32 screenBase) {
     records->mBg3.mMode = BG23_MODE_DC_BMP;
-    records->mBg3.mFields.mBgCntLow2 = cntLow2;
-    records->mBg3.mFields.mBgCntMosaic = cntMosaic;
-    records->mBg3.mFields.mBgCntVal14 = cntVal14;
-    records->mBg3.mFields.mBgCntVal7Or13 = cntVal7Or13;
-    records->mBg3.mFields.mBgCntVal8 = cntVal8;
+    records->mBg3.mFields.mPriority = priority;
+    records->mBg3.mFields.mMosaic = mosaic;
+    records->mBg3.mFields.mScreenSize = screenSize;
+    records->mBg3.mFields.mColorModeOrOverflowMode = colorModeOrOverflowMode;
+    records->mBg3.mFields.mScreenBase = screenBase;
 }
 
 void SetG3xClearColor(struct DisplaySettings *settings, s32 clearColor) {
@@ -539,8 +539,8 @@ void SetSubObjVRamModeChar(struct DisplaySettings *settings, s32 value) {
 }
 
 static inline void SetBgPriorityAndMosaic(vu16 *cntReg, struct Bg23CntFields *fields) {
-    *cntReg = (*cntReg & ~3) | fields->mBgCntLow2;
-    if (fields->mBgCntMosaic) {
+    *cntReg = (*cntReg & ~3) | fields->mPriority;
+    if (fields->mMosaic) {
         *cntReg = *cntReg | 0x40;
     } else {
         *cntReg = *cntReg & ~0x40;
@@ -564,72 +564,74 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
             if (isMainScreen) {
                 reg_G2_BG2OFS = 0;
                 SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
-                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | (fields->mBgCntVal7Or13 << 7) |
-                                (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
+                reg_G2_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG2CNT & 0x43) |
+                                (fields->mColorModeOrOverflowMode << 7) | (fields->mScreenBase << 8) |
+                                (fields->mCharBase << 2);
                 return;
             }
             reg_G2S_DB_BG2OFS = 0;
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
-            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) |
-                                (fields->mBgCntVal7Or13 << 7) | (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
+            reg_G2S_DB_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) |
+                                (fields->mColorModeOrOverflowMode << 7) | (fields->mScreenBase << 8) |
+                                (fields->mCharBase << 2);
             return;
         case BG23_MODE_AFFINE:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
                 SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
-                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | (fields->mBgCntVal8 << 8) |
-                                (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
+                reg_G2_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG2CNT & 0x43) | (fields->mScreenBase << 8) |
+                                (fields->mCharBase << 2) | (fields->mColorModeOrOverflowMode << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
-            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (fields->mBgCntVal8 << 8) |
-                                (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
+            reg_G2S_DB_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (fields->mScreenBase << 8) |
+                                (fields->mCharBase << 2) | (fields->mColorModeOrOverflowMode << 0xd);
             return;
         case BG23_MODE_AFFINE_NO_CHAR_BASE:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
                 SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
-                screenBase = fields->mBgCntVal8;
-                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+                screenBase = fields->mScreenBase;
+                reg_G2_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG2CNT & 0x43) | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
-            screenBase = fields->mBgCntVal8;
-            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+            screenBase = fields->mScreenBase;
+            reg_G2S_DB_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
             return;
         case BG23_MODE_256_BMP:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
                 SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
-                screenBase = fields->mBgCntVal8;
-                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x80 | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+                screenBase = fields->mScreenBase;
+                reg_G2_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x80 | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
-            screenBase = fields->mBgCntVal8;
-            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x80 | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+            screenBase = fields->mScreenBase;
+            reg_G2S_DB_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x80 | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
             return;
         case BG23_MODE_DC_BMP:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
                 SetBgPriorityAndMosaic(&reg_G2_BG2CNT, fields);
-                screenBase = fields->mBgCntVal8;
-                reg_G2_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x84 | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+                screenBase = fields->mScreenBase;
+                reg_G2_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x84 | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, matrix, 0, 0, 0, 0);
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG2CNT, fields);
-            screenBase = fields->mBgCntVal8;
-            reg_G2S_DB_BG2CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+            screenBase = fields->mScreenBase;
+            reg_G2S_DB_BG2CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
             return;
         case 0:
         default:
@@ -654,72 +656,74 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
             if (isMainScreen) {
                 reg_G2_BG3OFS = 0;
                 SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
-                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (fields->mBgCntVal7Or13 << 7) |
-                                (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
+                reg_G2_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG3CNT & 0x43) |
+                                (fields->mColorModeOrOverflowMode << 7) | (fields->mScreenBase << 8) |
+                                (fields->mCharBase << 2);
                 return;
             }
             reg_G2S_DB_BG3OFS = 0;
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
-            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) |
-                                (fields->mBgCntVal7Or13 << 7) | (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
+            reg_G2S_DB_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) |
+                                (fields->mColorModeOrOverflowMode << 7) | (fields->mScreenBase << 8) |
+                                (fields->mCharBase << 2);
             return;
         case BG23_MODE_AFFINE:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
                 SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
-                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (fields->mBgCntVal8 << 8) |
-                                (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
+                reg_G2_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG3CNT & 0x43) | (fields->mScreenBase << 8) |
+                                (fields->mCharBase << 2) | (fields->mColorModeOrOverflowMode << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
-            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (fields->mBgCntVal8 << 8) |
-                                (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
+            reg_G2S_DB_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (fields->mScreenBase << 8) |
+                                (fields->mCharBase << 2) | (fields->mColorModeOrOverflowMode << 0xd);
             return;
         case BG23_MODE_AFFINE_NO_CHAR_BASE:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
                 SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
-                screenBase = fields->mBgCntVal8;
-                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+                screenBase = fields->mScreenBase;
+                reg_G2_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG3CNT & 0x43) | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
-            screenBase = fields->mBgCntVal8;
-            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+            screenBase = fields->mScreenBase;
+            reg_G2S_DB_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
             return;
         case BG23_MODE_256_BMP:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
                 SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
-                screenBase = fields->mBgCntVal8;
-                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x80 | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+                screenBase = fields->mScreenBase;
+                reg_G2_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x80 | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
-            screenBase = fields->mBgCntVal8;
-            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x80 | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+            screenBase = fields->mScreenBase;
+            reg_G2S_DB_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x80 | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
             return;
         case BG23_MODE_DC_BMP:
             if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
                 SetBgPriorityAndMosaic(&reg_G2_BG3CNT, fields);
-                screenBase = fields->mBgCntVal8;
-                reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x84 | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+                screenBase = fields->mScreenBase;
+                reg_G2_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x84 | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, matrix, 0, 0, 0, 0);
             SetBgPriorityAndMosaic(&reg_G2S_DB_BG3CNT, fields);
-            screenBase = fields->mBgCntVal8;
-            reg_G2S_DB_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x84 | (screenBase << 8) |
-                                (fields->mBgCntVal7Or13 << 0xd);
+            screenBase = fields->mScreenBase;
+            reg_G2S_DB_BG3CNT = (fields->mScreenSize << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x84 | (screenBase << 8) |
+                                (fields->mColorModeOrOverflowMode << 0xd);
             return;
         case 0:
         default:
@@ -745,11 +749,11 @@ static inline void ClearBgPalettes(void) {
 
 enum DisplayRegisterField { DISPLAY_REGISTER_FIELD_0, DISPLAY_REGISTER_FIELD_1 };
 
-static inline void SetBg01Control(vu16 *cntReg, enum DisplayRegisterField cntVal14, enum DisplayRegisterField colorMode,
-                                  enum DisplayRegisterField screenBase, enum DisplayRegisterField charBase,
-                                  enum DisplayRegisterField overflowMode) {
-    *cntReg = (u16) ((*cntReg & 0x43) | (cntVal14 << 0xe) | (colorMode << 7) | (screenBase << 8) | (charBase << 2) |
-                     (overflowMode << 0xd));
+static inline void SetBg01Control(vu16 *cntReg, enum DisplayRegisterField screenSize,
+                                  enum DisplayRegisterField colorMode, enum DisplayRegisterField screenBase,
+                                  enum DisplayRegisterField charBase, enum DisplayRegisterField extPaletteSlot) {
+    *cntReg = (u16) ((*cntReg & 0x43) | (screenSize << 0xe) | (colorMode << 7) | (screenBase << 8) | (charBase << 2) |
+                     (extPaletteSlot << 0xd));
 }
 
 static inline void SetSwapBufferBits(enum DisplayRegisterField sortMode, enum DisplayRegisterField bufferMode) {
@@ -869,8 +873,8 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
     }
     if (settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG0) {
         mainBg0 = &settings->mMainBgRecords.mBg0;
-        reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | settings->mMainBgRecords.mBg0.mBgCntLow2;
-        if (mainBg0->mBgCntMosaic) {
+        reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | settings->mMainBgRecords.mBg0.mPriority;
+        if (mainBg0->mMosaic) {
             reg_G2_BG0CNT |= 0x40;
         } else {
             reg_G2_BG0CNT &= ~0x40;
@@ -879,45 +883,45 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
             G2Bg0OfsWrite(0);
         } else {
             reg_G2_BG0OFS = 0;
-            SetBg01Control(&reg_G2_BG0CNT, mainBg0->mBgCntVal14, mainBg0->mBgCntVal7, mainBg0->mBgCntVal8,
-                           mainBg0->mBgCntVal2, mainBg0->mBgCntVal13);
+            SetBg01Control(&reg_G2_BG0CNT, mainBg0->mScreenSize, mainBg0->mColorMode, mainBg0->mScreenBase,
+                           mainBg0->mCharBase, mainBg0->mExtPaletteSlot);
         }
     }
     if (settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG0) {
         reg_G2S_DB_BG0OFS = 0;
         subBg0 = &settings->mSubBgRecords.mBg0;
-        reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | settings->mSubBgRecords.mBg0.mBgCntLow2;
-        if (subBg0->mBgCntMosaic) {
+        reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | settings->mSubBgRecords.mBg0.mPriority;
+        if (subBg0->mMosaic) {
             reg_G2S_DB_BG0CNT |= 0x40;
         } else {
             reg_G2S_DB_BG0CNT &= ~0x40;
         }
-        SetBg01Control(&reg_G2S_DB_BG0CNT, subBg0->mBgCntVal14, subBg0->mBgCntVal7, subBg0->mBgCntVal8,
-                       subBg0->mBgCntVal2, subBg0->mBgCntVal13);
+        SetBg01Control(&reg_G2S_DB_BG0CNT, subBg0->mScreenSize, subBg0->mColorMode, subBg0->mScreenBase,
+                       subBg0->mCharBase, subBg0->mExtPaletteSlot);
     }
     if (settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG1) {
         reg_G2_BG1OFS = 0;
         mainBg1 = &settings->mMainBgRecords.mBg1;
-        reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | settings->mMainBgRecords.mBg1.mBgCntLow2;
-        if (mainBg1->mBgCntMosaic) {
+        reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | settings->mMainBgRecords.mBg1.mPriority;
+        if (mainBg1->mMosaic) {
             reg_G2_BG1CNT |= 0x40;
         } else {
             reg_G2_BG1CNT &= ~0x40;
         }
-        SetBg01Control(&reg_G2_BG1CNT, mainBg1->mBgCntVal14, mainBg1->mBgCntVal7, mainBg1->mBgCntVal8,
-                       mainBg1->mBgCntVal2, mainBg1->mBgCntVal13);
+        SetBg01Control(&reg_G2_BG1CNT, mainBg1->mScreenSize, mainBg1->mColorMode, mainBg1->mScreenBase,
+                       mainBg1->mCharBase, mainBg1->mExtPaletteSlot);
     }
     if (settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_BG1) {
         reg_G2S_DB_BG1OFS = 0;
         subBg1 = &settings->mSubBgRecords.mBg1;
-        reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | settings->mSubBgRecords.mBg1.mBgCntLow2;
-        if (subBg1->mBgCntMosaic) {
+        reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | settings->mSubBgRecords.mBg1.mPriority;
+        if (subBg1->mMosaic) {
             reg_G2S_DB_BG1CNT |= 0x40;
         } else {
             reg_G2S_DB_BG1CNT &= ~0x40;
         }
-        SetBg01Control(&reg_G2S_DB_BG1CNT, subBg1->mBgCntVal14, subBg1->mBgCntVal7, subBg1->mBgCntVal8,
-                       subBg1->mBgCntVal2, subBg1->mBgCntVal13);
+        SetBg01Control(&reg_G2S_DB_BG1CNT, subBg1->mScreenSize, subBg1->mColorMode, subBg1->mScreenBase,
+                       subBg1->mCharBase, subBg1->mExtPaletteSlot);
     }
     if (settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_BG2) {
         ApplyBg2Cnt(&settings->mMainBgRecords.mBg2, TRUE);

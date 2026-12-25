@@ -10,7 +10,7 @@ struct BgImage {
     /* 08 */ void *mChars;
     /* 0c */ void *mPalette;
     /* 10 */ u16 *mScreenMaps[4];
-    /* 20 */ s32 mBgCntLow2;
+    /* 20 */ s32 mPriority;
 };
 
 void SetupSubBg123Chars16Kb(struct BgImage *image);
