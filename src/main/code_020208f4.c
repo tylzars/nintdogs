@@ -4883,7 +4883,7 @@ void SetDogFaceByCondition(struct DogObject *dog) {
     }
 }
 
-s32 SetDogStateToPrev(struct DogObject *dog) {
+BOOL SetDogStateToPrev(struct DogObject *dog) {
     dog->mState = dog->mPrevState;
     dog->mOtherDogIndex = -1;
     return TRUE;
@@ -4932,7 +4932,7 @@ void AddAvoidOffset(Vec3 *target, Vec3 *pos, Vec3 *obstaclePos, s32 dirX, s32 di
     }
 }
 
-s32 TryStopDogRun(struct DogObject *dog) {
+BOOL TryStopDogRun(struct DogObject *dog) {
     s32 animId;
 
     animId = dog->mNextAnimIds[0];
@@ -4955,7 +4955,7 @@ static inline u8 GetDodgeKindBias(struct DogObject *dog) {
     return data_02139e0c[0][dog->mCurrentKind];
 }
 
-s32 SetDogDodgeState(void *dogObject, void *otherVec, s32 otherDogIndex) {
+BOOL SetDogDodgeState(void *dogObject, void *otherVec, s32 otherDogIndex) {
     struct DogObject *dog;
     Vec3 *otherPos;
     s16 side;
@@ -5677,7 +5677,7 @@ void EaseDogTurnAngle(struct DogObject *dog, s32 turnAngle) {
     dog->mIsYawSet = 1;
 }
 
-static inline s32 IsDogMoveAnimAtEnd(struct DogObject *dog) {
+static inline BOOL IsDogMoveAnimAtEnd(struct DogObject *dog) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mModelObject.mNsbcaAnims) {
         if (dog->mAnimSpeeds[0] > 0) {
             if (dog->mAnimFrameIndex >= dog->mModelObject.mNsbcaAnims->mUnk_14.mFrameCount - 1) {
@@ -6342,11 +6342,11 @@ struct Unkov006_0215e870 *GetDogTargetSpot(struct DogObject *dog) {
     return GetMapToolEntry(0xb, (s16) (dog->mTargetId - 0xd));
 }
 
-s32 IsDogTargetingCamera(struct DogObject *dog) {
+BOOL IsDogTargetingCamera(struct DogObject *dog) {
     return dog->mTargetId == 0xa;
 }
 
-s32 IsDogTargetNotRecent(struct DogObject *dog, s32 targetId) {
+BOOL IsDogTargetNotRecent(struct DogObject *dog, s32 targetId) {
     s16 slot;
 
     for (slot = 0; slot < 2; slot++) {
@@ -6404,7 +6404,7 @@ void SetDogTarget(struct DogObject *dog, s32 targetId) {
     dog->mTargetId = targetId;
 }
 
-static inline s32 IsNewDogTarget(struct DogObject *dog, s16 targetId) {
+static inline BOOL IsNewDogTarget(struct DogObject *dog, s16 targetId) {
     s16 slot;
 
     for (slot = 0; slot < 2; slot++) {
@@ -6454,7 +6454,7 @@ void PickDogTargetDog(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL set
     }
 }
 
-static inline s32 IsItemUntargetable(struct ItemObject *item) {
+static inline BOOL IsItemUntargetable(struct ItemObject *item) {
     if (item->mStatus.mState == 0 || item->mStatus.mState == 2) {
         return TRUE;
     }
@@ -6578,7 +6578,7 @@ void UpdateDogTarget(struct DogObject *dog, BOOL setLook) {
     }
 }
 
-static inline s32 DoesDogActionKeepTarget(s32 action) {
+static inline BOOL DoesDogActionKeepTarget(s32 action) {
     if (action >= 0xa && action < 0x6f) {
         return TRUE;
     }
@@ -6650,22 +6650,22 @@ void UpdateDogLookTarget(struct DogObject *dog) {
     dog->mTargetId = oldTarget;
 }
 
-s32 IsDogCondition5High(struct DogObject *dog) {
+BOOL IsDogCondition5High(struct DogObject *dog) {
     struct DogSaveData *saveData;
 
     saveData = dog->mSaveData;
     return saveData->mStats[2] > data_02139acc[saveData->mTraits[1] - 1] + 0x3e8;
 }
 
-s32 IsDogCondition3VeryHigh(struct DogObject *dog) {
+BOOL IsDogCondition3VeryHigh(struct DogObject *dog) {
     return dog->mSaveData->mStats[6] > data_02139bbc[dog->mCurrentKind] + 0x168;
 }
 
-s32 IsDogCondition3High(struct DogObject *dog) {
+BOOL IsDogCondition3High(struct DogObject *dog) {
     return dog->mSaveData->mStats[6] > data_02139bbc[dog->mCurrentKind] + 0xf0;
 }
 
-static inline s32 IsDogConditionExemptItem(struct ItemObject *item) {
+static inline BOOL IsDogConditionExemptItem(struct ItemObject *item) {
     if (item) {
         switch (item->mStatus.mCategory) {
             case 0:
@@ -6678,7 +6678,7 @@ static inline s32 IsDogConditionExemptItem(struct ItemObject *item) {
     return FALSE;
 }
 
-s32 TrySetDogConditionState(struct DogObject *dog, struct ItemObject *item) {
+BOOL TrySetDogConditionState(struct DogObject *dog, struct ItemObject *item) {
     s32 mode;
     s32 kind;
     s32 didSet;
@@ -6722,7 +6722,7 @@ static inline struct DogObject *GetUnflaggedTargetDog(s32 index) {
     return 0;
 }
 
-s32 TryStartDogTargetState(struct DogObject *dog, s32 allowAll) {
+BOOL TryStartDogTargetState(struct DogObject *dog, s32 allowAll) {
     s32 targetId;
     struct DogObject *other;
 
@@ -6762,28 +6762,28 @@ s32 TryStartDogTargetState(struct DogObject *dog, s32 allowAll) {
     return FALSE;
 }
 
-s32 IsDogAnimFrame(struct DogObject *dog, s32 frame) {
+BOOL IsDogAnimFrame(struct DogObject *dog, s32 frame) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex == frame) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsDogAnimFrameAtLeast(struct DogObject *dog, s32 frame) {
+BOOL IsDogAnimFrameAtLeast(struct DogObject *dog, s32 frame) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= frame) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsDogAnimFrameAtMost(struct DogObject *dog, s32 frame) {
+BOOL IsDogAnimFrameAtMost(struct DogObject *dog, s32 frame) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex <= frame) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsDogAnimNearEnd(struct DogObject *dog, s32 margin) {
+BOOL IsDogAnimNearEnd(struct DogObject *dog, s32 margin) {
     struct NsbcaAnim *anim;
 
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && (anim = dog->mModelObject.mNsbcaAnims)) {
@@ -6798,7 +6798,7 @@ s32 IsDogAnimNearEnd(struct DogObject *dog, s32 margin) {
     return FALSE;
 }
 
-s32 IsDogAnimAtEnd(struct DogObject *dog) {
+BOOL IsDogAnimAtEnd(struct DogObject *dog) {
     struct NsbcaAnim *anim;
 
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && (anim = dog->mModelObject.mNsbcaAnims)) {
@@ -6813,7 +6813,7 @@ s32 IsDogAnimAtEnd(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 IsDogLayerAnimFrameAtLeast(struct DogObject *dog, s32 layer, s32 frame) {
+BOOL IsDogLayerAnimFrameAtLeast(struct DogObject *dog, s32 layer, s32 frame) {
     struct NsbcaAnim *anim;
 
     anim = &dog->mModelObject.mNsbcaAnims[data_02139b78[layer].mUnk_00];
@@ -6823,7 +6823,7 @@ s32 IsDogLayerAnimFrameAtLeast(struct DogObject *dog, s32 layer, s32 frame) {
     return FALSE;
 }
 
-s32 IsDogLayerAnimAtEnd(struct DogObject *dog, s32 layer) {
+BOOL IsDogLayerAnimAtEnd(struct DogObject *dog, s32 layer) {
     struct NsbcaAnim *anim;
 
     if (dog->mAnimIds[layer] == dog->mNextAnimIds[layer] &&
@@ -6839,22 +6839,22 @@ s32 IsDogLayerAnimAtEnd(struct DogObject *dog, s32 layer) {
     return FALSE;
 }
 
-s32 IsDogInCondition5(struct DogObject *dog) {
+BOOL IsDogInCondition5(struct DogObject *dog) {
     return dog->mConditionKind == 5;
 }
 
-s32 IsDogInCondition4(struct DogObject *dog) {
+BOOL IsDogInCondition4(struct DogObject *dog) {
     return dog->mConditionKind == 4;
 }
 
-static inline s32 IsDogIdleState(s32 state, s32 ownState) {
+static inline BOOL IsDogIdleState(s32 state, s32 ownState) {
     if (state >= 1 && state <= 0xc) {
         return TRUE;
     }
     return state == ownState;
 }
 
-s32 IsDogIdleInCondition5(struct DogObject *dog) {
+BOOL IsDogIdleInCondition5(struct DogObject *dog) {
     s32 state;
     s32 prevState;
 
@@ -6874,7 +6874,7 @@ s32 IsDogIdleInCondition5(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 IsDogIdleInCondition4(struct DogObject *dog) {
+BOOL IsDogIdleInCondition4(struct DogObject *dog) {
     s32 state;
     s32 prevState;
 
@@ -6944,7 +6944,7 @@ void ShiftDogsAndEndStates(void) {
     }
 }
 
-s32 func_02034e8c(struct DogObject *dog) {
+BOOL func_02034e8c(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
@@ -6979,11 +6979,11 @@ s32 GetDogBreedEarAnimId(void *dogObject) {
     }
 }
 
-s32 IsDogIkakuState(struct DogObject *dog) {
+BOOL IsDogIkakuState(struct DogObject *dog) {
     return (u16) (s16) (dog->mState + 0xfffffc22) <= 2;
 }
 
-s32 IsDogUpState(struct DogObject *dog) {
+BOOL IsDogUpState(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
@@ -6999,14 +6999,14 @@ s32 IsDogUpState(struct DogObject *dog) {
     return FALSE;
 }
 
-static inline s32 IsDogSwingAnimFrame(struct DogObject *dog, s32 frame) {
+static inline BOOL IsDogSwingAnimFrame(struct DogObject *dog, s32 frame) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex == frame) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsDogSwingFlingFrame(struct DogObject *dog) {
+BOOL IsDogSwingFlingFrame(struct DogObject *dog) {
     if (dog->mState == 0x3d9) {
         if (IsDogSwingAnimFrame(dog, 0x12) || IsDogSwingAnimFrame(dog, 0x21) || IsDogSwingAnimFrame(dog, 0x2e)) {
             return TRUE;
@@ -7030,15 +7030,15 @@ s32 GetDogSwingIndex(struct DogObject *dog) {
     }
 }
 
-s32 IsDogRunOrJumpState(struct DogObject *dog) {
+BOOL IsDogRunOrJumpState(struct DogObject *dog) {
     return (u16) (s16) (dog->mState + 0xfffffbd6) <= 3;
 }
 
-s32 IsDogJumpState(struct DogObject *dog) {
+BOOL IsDogJumpState(struct DogObject *dog) {
     return (u16) (s16) (dog->mState + 0xfffffbd4) <= 1;
 }
 
-s32 IsDogJustLanded(struct DogObject *dog) {
+BOOL IsDogJustLanded(struct DogObject *dog) {
     if ((u16) (s16) (dog->mPrevState + 0xfffffbd4) <= 1 && (u16) (s16) (dog->mState + 0xfffffbd4) > 1 &&
         dog->mStateFrames == 1) {
         return TRUE;

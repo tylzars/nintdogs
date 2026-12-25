@@ -503,33 +503,33 @@ struct Unk02139b78 {
 extern struct Unk02139b78 data_02139b78[];
 
 s32 func_02034b38(struct DogObject *a0);
-s32 IsDogJustLanded(struct DogObject *dog);
-s32 IsDogJumpState(struct DogObject *dog);
-s32 IsDogRunOrJumpState(struct DogObject *dog);
+BOOL IsDogJustLanded(struct DogObject *dog);
+BOOL IsDogJumpState(struct DogObject *dog);
+BOOL IsDogRunOrJumpState(struct DogObject *dog);
 s32 GetDogSwingIndex(struct DogObject *dog);
-s32 IsDogSwingFlingFrame(struct DogObject *dog);
-s32 IsDogUpState(struct DogObject *dog);
-s32 IsDogIkakuState(struct DogObject *dog);
+BOOL IsDogSwingFlingFrame(struct DogObject *dog);
+BOOL IsDogUpState(struct DogObject *dog);
+BOOL IsDogIkakuState(struct DogObject *dog);
 s32 GetDogBreedEarAnimId(void *dogObject);
-s32 func_02034e8c(struct DogObject *dog);
+BOOL func_02034e8c(struct DogObject *dog);
 void ShiftDogsAndEndStates(void);
 void ShiftDogAndEndState(struct DogObject *dog);
 void *GetDogHeldItem(struct DogObject *dog);
-s32 IsDogIdleInCondition4(struct DogObject *dog);
-s32 IsDogIdleInCondition5(struct DogObject *dog);
-s32 IsDogInCondition4(struct DogObject *dog);
-s32 IsDogInCondition5(struct DogObject *dog);
-s32 IsDogLayerAnimAtEnd(struct DogObject *dog, s32 layer);
-s32 IsDogLayerAnimFrameAtLeast(struct DogObject *dog, s32 layer, s32 frame);
-s32 IsDogAnimAtEnd(struct DogObject *dog);
-s32 IsDogAnimNearEnd(struct DogObject *dog, s32 margin);
-s32 IsDogAnimFrameAtMost(struct DogObject *dog, s32 frame);
-s32 IsDogAnimFrameAtLeast(struct DogObject *dog, s32 frame);
-s32 IsDogAnimFrame(struct DogObject *dog, s32 frame);
-s32 TryStartDogTargetState(struct DogObject *dog, s32 allowAll);
-s32 TrySetDogConditionState(struct DogObject *dog, struct ItemObject *item);
-s32 IsDogCondition3High(struct DogObject *dog);
-s32 IsDogCondition3VeryHigh(struct DogObject *dog);
+BOOL IsDogIdleInCondition4(struct DogObject *dog);
+BOOL IsDogIdleInCondition5(struct DogObject *dog);
+BOOL IsDogInCondition4(struct DogObject *dog);
+BOOL IsDogInCondition5(struct DogObject *dog);
+BOOL IsDogLayerAnimAtEnd(struct DogObject *dog, s32 layer);
+BOOL IsDogLayerAnimFrameAtLeast(struct DogObject *dog, s32 layer, s32 frame);
+BOOL IsDogAnimAtEnd(struct DogObject *dog);
+BOOL IsDogAnimNearEnd(struct DogObject *dog, s32 margin);
+BOOL IsDogAnimFrameAtMost(struct DogObject *dog, s32 frame);
+BOOL IsDogAnimFrameAtLeast(struct DogObject *dog, s32 frame);
+BOOL IsDogAnimFrame(struct DogObject *dog, s32 frame);
+BOOL TryStartDogTargetState(struct DogObject *dog, s32 allowAll);
+BOOL TrySetDogConditionState(struct DogObject *dog, struct ItemObject *item);
+BOOL IsDogCondition3High(struct DogObject *dog);
+BOOL IsDogCondition3VeryHigh(struct DogObject *dog);
 
 struct Unkov006_0215e870;
 
@@ -552,7 +552,7 @@ struct Unkov006_0215e870 {
 
 extern s16 gDogRecentTargetFrameCounts[];
 
-s32 IsDogCondition5High(struct DogObject *dog);
+BOOL IsDogCondition5High(struct DogObject *dog);
 void UpdateDogLookTarget(struct DogObject *dog);
 void UpdateDogItemTarget(void *dogObject);
 void UpdateDogTarget(struct DogObject *dog, BOOL setLook);
@@ -562,8 +562,8 @@ void PickDogTargetDog(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL set
 void SetDogTarget(struct DogObject *dog, s32 targetId);
 void FinishDogTarget(void *dogObject);
 void RemoveDogRecentItems(void);
-s32 IsDogTargetNotRecent(struct DogObject *dog, s32 targetId);
-s32 IsDogTargetingCamera(struct DogObject *dog);
+BOOL IsDogTargetNotRecent(struct DogObject *dog, s32 targetId);
+BOOL IsDogTargetingCamera(struct DogObject *dog);
 struct Unkov006_0215e870 *GetDogTargetSpot(struct DogObject *dog);
 struct Unkov006_0215e870 *GetDogTargetGroup9Entry(struct DogObject *dog);
 struct ItemObject *GetDogTargetItem(struct DogObject *dog);
@@ -620,11 +620,11 @@ void TurnDogTowardPos(struct DogObject *dog, Vec3 *pos, s32 *outTurnAngle, s32 *
 void TurnDogFrontAxis(struct DogObject *dogObject, s32 angle);
 void SetDogFaceTargetAhead(void *dogObject);
 void SetDogMoveTargetToPos(struct DogObject *dog);
-s32 SetDogDodgeState(void *dogObject, void *otherVec, s32 otherDogIndex);
+BOOL SetDogDodgeState(void *dogObject, void *otherVec, s32 otherDogIndex);
 void AddAvoidOffset(Vec3 *target, Vec3 *pos, Vec3 *obstaclePos, s32 dirX, s32 dirZ, s32 targetDistance,
                     s32 targetDistanceSq, s32 radius);
-s32 TryStopDogRun(struct DogObject *dog);
-s32 SetDogStateToPrev(struct DogObject *dog);
+BOOL TryStopDogRun(struct DogObject *dog);
+BOOL SetDogStateToPrev(struct DogObject *dog);
 void SetDogFaceByCondition(struct DogObject *dog);
 void SetDogFaceForCondition5(struct DogObject *dog);
 void SetDogFaceForCondition4(struct DogObject *dog);
