@@ -61,7 +61,7 @@ void UpdateBubbleMoveLevel(struct ItemObject *item) {
 }
 
 void InitBalloonItem(struct ItemObject *item, s32 *heap) {
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
     struct EffectSystem *system;
     struct SPLManager *particles;
 
@@ -77,8 +77,8 @@ void InitBalloonItem(struct ItemObject *item, s32 *heap) {
     }
     system = gEffects;
     particles = system ? system->mManager : 0;
-    work->mUnk_18 = particles;
-    work->mUnk_10 = 0;
+    work->mParticles = particles;
+    work->mFlightFrames = 0;
 }
 
 void RemoveBalloon(struct ItemObject *item) {
@@ -88,7 +88,7 @@ void RemoveBalloon(struct ItemObject *item) {
 void EnterBalloonInView(struct ItemObject *item) {
     struct ItemManager *random;
     s32 seed;
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
     u16 look;
     Vec3 *eye;
     Vec3 *flat;
@@ -105,13 +105,13 @@ void EnterBalloonInView(struct ItemObject *item) {
     item->mModelObject.mModelFlags |= 8;
     item->mModelObject.mMatId = look;
     item->mModelObject.mShpId = look;
-    work->mUnk_00 = look;
-    work->mUnk_04 = 0;
-    work->mUnk_08 = 0;
+    work->mKind = look;
+    work->mShrinking = 0;
+    work->mBurstProgress = 0;
     item->mModelObject.mScale.x = BALLOON_SCALE_MIN;
     item->mModelObject.mScale.y = BALLOON_SCALE_MIN;
     item->mModelObject.mScale.z = BALLOON_SCALE_MIN;
-    work->mUnk_14 = 0;
+    work->mBurst = 0;
     GetFieldControl(item->mStatus.mControlIndex);
     eye = &eyeCopy;
     *eye = gFieldControl->mCamera->mCamera.mPos;
@@ -139,7 +139,7 @@ void EnterBalloonInView(struct ItemObject *item) {
 
 void EnterBalloonState(struct ItemObject *item) {
     s32 state;
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
 
     state = item->mStatus.mState;
     switch (state) {
@@ -151,7 +151,7 @@ void EnterBalloonState(struct ItemObject *item) {
             return;
         case 1:
             work = item->mWork;
-            work->mUnk_10 = 0;
+            work->mFlightFrames = 0;
             item->mStatus.mReactionOverride = 2;
             return;
         case 3:
@@ -171,30 +171,30 @@ void PlaceBalloonBurstEmitter(struct ParticleEmitter *emitter) {
 }
 
 void BurstBalloon(struct ItemObject *item) {
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
     s32 look;
     Vec3 viewPos;
 
     work = item->mWork;
     ComputeViewPos(GetFieldCamera(), &item->mMotion.mPos, &viewPos);
     PlayItemSoundValueAt(&item->mSound, 6, item->mModelObject.mScale.x, &viewPos);
-    work->mUnk_14 = 1;
+    work->mBurst = 1;
     gBalloonBurstScale = item->mModelObject.mScale.x;
     gBalloonBurstPos.mPos = item->mMotion.mPos;
-    look = work->mUnk_00;
+    look = work->mKind;
     switch (look) {
         case 0:
-            CreateEmitterAtOrigin(work->mUnk_18, 1, PlaceBalloonBurstEmitter);
+            CreateEmitterAtOrigin(work->mParticles, 1, PlaceBalloonBurstEmitter);
             break;
         case 1:
-            CreateEmitterAtOrigin(work->mUnk_18, 2, PlaceBalloonBurstEmitter);
+            CreateEmitterAtOrigin(work->mParticles, 2, PlaceBalloonBurstEmitter);
             break;
         case 2:
-            CreateEmitterAtOrigin(work->mUnk_18, 0, PlaceBalloonBurstEmitter);
+            CreateEmitterAtOrigin(work->mParticles, 0, PlaceBalloonBurstEmitter);
             break;
     }
-    CreateEmitterAtOrigin(work->mUnk_18, 3, PlaceBalloonBurstEmitter);
-    CreateEmitterAtOrigin(work->mUnk_18, 4, PlaceBalloonBurstEmitter);
+    CreateEmitterAtOrigin(work->mParticles, 3, PlaceBalloonBurstEmitter);
+    CreateEmitterAtOrigin(work->mParticles, 4, PlaceBalloonBurstEmitter);
     RequestItemRemoval(item);
     RemoveFieldItem(item->mStatus.mKind);
 }
@@ -291,7 +291,7 @@ void PushBalloonFromItems(struct ItemObject *item, s32 radius) {
 }
 
 void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact) {
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
     s32 speed;
     s32 scale;
     s32 volume;
@@ -321,7 +321,7 @@ void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact) {
             GetAbsValue_inline(item->mMotion.mVelocity.z);
     scale = item->mModelObject.mScale.x;
     volume = MUL_FIXED12_ROUNDED(speed, scale);
-    if (work->mUnk_14 != 0) {
+    if (work->mBurst != 0) {
         return;
     }
     PlayItemSoundValue(&item->mSound, 2, volume);
@@ -329,7 +329,7 @@ void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact) {
 
 void BounceBalloonOnFloor(struct ItemObject *item, Vec3 *push) {
     Vec3 *pos;
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
     s32 fall;
     s32 velY;
     s32 scale;
@@ -342,7 +342,7 @@ void BounceBalloonOnFloor(struct ItemObject *item, Vec3 *push) {
         return;
     }
     item->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(fall, 0x1004);
-    if (work->mUnk_14 != 0) {
+    if (work->mBurst != 0) {
         return;
     }
     velY = item->mMotion.mVelocity.y;

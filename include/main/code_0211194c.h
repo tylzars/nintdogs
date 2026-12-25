@@ -6,12 +6,12 @@
 
 struct Unk02111dac;
 struct ItemObject;
-struct Unk020b114cB;
+struct RestRotation;
 void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void NopRemoveTreat(struct ItemObject *a0);
 void EnterTreatState(struct ItemObject *item);
 void BounceTreatOffDog(struct ItemObject *item, Vec3 *pushVec);
-void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct Unk020b114cB *rotation);
+void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct RestRotation *rotation);
 void BounceTreatOffWall(struct ItemObject *item, Vec3 *pushVec);
 void FeedTreatToDog(struct ItemObject *item, s32 dogIndex);
 void UpdateTreatFlight(struct ItemObject *item);

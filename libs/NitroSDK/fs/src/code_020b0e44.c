@@ -237,7 +237,7 @@ void PushAndBounceDisc(struct ItemObject *disc, Vec3 *push, s32 bounce, s32 side
 }
 
 // Floor bounce that lets a slow item come to rest at the passed rotation
-void BounceAndSettleItem(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation, s32 bounce,
+void BounceAndSettleItem(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation, s32 bounce,
                          s32 sideScale, s32 soundFlag) {
     Vec3 *pos;
     s32 velX;
@@ -303,7 +303,7 @@ void BounceAndSettleItem(struct ItemObject *item, Vec3 *push, struct Unk020b114c
     }
     fallSpeed = item->mMotion.mVelocity.y;
     item->mMotion.mVelocity.y = fallSpeed - (fallSpeed >> 2);
-    item->mMotion.mRotation = restRotation->mUnk_00;
+    item->mMotion.mRotation = restRotation->mRotation;
 }
 
 // Bounces an item back toward the middle of the field

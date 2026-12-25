@@ -6,7 +6,7 @@
 
 struct Unk020c4abc;
 struct ItemObject;
-struct Unk020b114cB;
+struct RestRotation;
 struct DogCamera;
 struct ItemHeldParams;
 
@@ -26,7 +26,7 @@ void UpdateToyBirdFlight(struct ItemObject *item);
 void UpdateDraggedToyBird(struct ItemObject *item);
 void CatchOrFreeToyBird(struct ItemObject *item, s32 dogIndex);
 void BounceToyBirdOffWall(struct ItemObject *item, Vec3 *normal);
-void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct Unk020b114cB *rotation);
+void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct RestRotation *rotation);
 void BounceToyBirdOffDog(struct ItemObject *item, Vec3 *push);
 void EnterToyBirdState(struct ItemObject *ptr);
 void RemoveToyBirdItem(struct ItemObject *item);

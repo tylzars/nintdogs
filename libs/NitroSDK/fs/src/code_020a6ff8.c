@@ -245,8 +245,8 @@ void UpdateItem(struct ItemObject *item) {
         UpdateMoveLevel(&item->mStatus.mMoveLevel, &moved, 0, addBoost, 0);
     }
     if (item->mModelObject.mModel != NULL && item) {
-        SetModelEmission(&item->mModelObject, (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) |
-                                                     (gEmissionColor.mUnk_02 << 0xa)));
+        SetModelEmission(&item->mModelObject,
+                         (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
     }
     item->mPrevPos = item->mMotion.mPos;
     UpdateModelAnims(item);
@@ -348,7 +348,7 @@ void ReleaseItem(struct ItemObject *item) {
 }
 
 BOOL IsDogBigEnoughForItem(void *dog, struct ItemObject *item) {
-    return GetDogScale(dog) > data_0212c05c[item->mStatus.mKind];
+    return GetDogScale(dog) > gItemMinDogScales[item->mStatus.mKind];
 }
 
 BOOL IsItemUpright(struct DogObject *dog, struct ItemObject *item) {
@@ -385,7 +385,7 @@ s32 GetPassedItemScaleMask(void *dog, struct ItemObject *item) {
     mask = 0;
     dogScale = GetDogScale(dog);
     for (i = 0; i < 4; i++) {
-        if (dogScale > data_0212c170[item->mStatus.mKind].mLimits[i]) {
+        if (dogScale > gItemDogScaleLimits[item->mStatus.mKind].mLimits[i]) {
             mask += 1 << i;
         }
     }

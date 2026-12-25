@@ -274,7 +274,7 @@ BOOL ShouldAcceptRelayParent(void) {
     u8 *bssid;
 
     skipBssid = gRelayP2pWork->mSkipBssid;
-    bssid = GetWirelessScanResult()->mUnk_04;
+    bssid = GetWirelessScanResult()->mMacAddress;
     return memcmp(bssid, skipBssid, 6) != 0;
 }
 

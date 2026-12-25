@@ -134,9 +134,9 @@ s32 ComputeLightColor(s32 lightSet, s32 lightIndex) {
 
     timeOfDay = gTimeOfDay;
     if (timeOfDay == TIME_OF_DAY_NIGHT || timeOfDay == TIME_OF_DAY_DAY) {
-        return (u16) (gTimeOfDayLightColors[lightSet][timeOfDay][lightIndex].mUnk_00 |
-                      (gTimeOfDayLightColors[lightSet][timeOfDay][lightIndex].mUnk_01 << 5) |
-                      (gTimeOfDayLightColors[lightSet][timeOfDay][lightIndex].mUnk_02 << 0xa));
+        return (u16) (gTimeOfDayLightColors[lightSet][timeOfDay][lightIndex].mRed |
+                      (gTimeOfDayLightColors[lightSet][timeOfDay][lightIndex].mGreen << 5) |
+                      (gTimeOfDayLightColors[lightSet][timeOfDay][lightIndex].mBlue << 0xa));
     }
     minute = gClockMinute;
     weight = minute << 7;
@@ -146,40 +146,40 @@ s32 ComputeLightColor(s32 lightSet, s32 lightIndex) {
     hour = gClockHour;
     if (hour == 6) {
         if (minute < 0x1e) {
-            fromColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_00;
-            fromColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_01;
-            fromColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_02;
-            destColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_00;
-            destColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_01;
-            destColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_02;
+            fromColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mRed;
+            fromColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mGreen;
+            fromColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mBlue;
+            destColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mRed;
+            destColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mGreen;
+            destColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mBlue;
         } else {
-            fromColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_00;
-            fromColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_01;
-            fromColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_02;
-            destColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_00;
-            destColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_01;
-            destColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_02;
+            fromColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mRed;
+            fromColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mGreen;
+            fromColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mBlue;
+            destColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mRed;
+            destColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mGreen;
+            destColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mBlue;
         }
     }
     if (hour == 0x12) {
         if (minute < 0x1e) {
-            fromColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_00;
-            fromColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_01;
-            fromColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_02;
-            destColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_00;
-            destColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_01;
-            destColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_02;
+            fromColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mRed;
+            fromColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mGreen;
+            fromColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mBlue;
+            destColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mRed;
+            destColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mGreen;
+            destColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mBlue;
         } else {
-            fromColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_00;
-            fromColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_01;
-            fromColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_02;
-            destColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_00;
-            destColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_01;
-            destColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_02;
+            fromColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mRed;
+            fromColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mGreen;
+            fromColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mBlue;
+            destColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mRed;
+            destColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mGreen;
+            destColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mBlue;
         }
     }
-    BlendColors(&fromColor.mUnk_00, &destColor.mUnk_00, &mixedColor.mUnk_00, weight);
-    return (u16) (mixedColor.mUnk_00 | (mixedColor.mUnk_01 << 5) | (mixedColor.mUnk_02 << 0xa));
+    BlendColors(&fromColor.mRed, &destColor.mRed, &mixedColor.mRed, weight);
+    return (u16) (mixedColor.mRed | (mixedColor.mGreen << 5) | (mixedColor.mBlue << 0xa));
 }
 
 // sets the emission color for the time of day, blended with the next one in the morning and evening
@@ -220,7 +220,7 @@ void UpdateEmissionColor(void) {
             destColor = gEmissionColors[TIME_OF_DAY_NIGHT];
         }
     }
-    BlendColors(&fromColor.mUnk_00, &destColor.mUnk_00, &gEmissionColor.mUnk_00, weight);
+    BlendColors(&fromColor.mRed, &destColor.mRed, &gEmissionColor.mRed, weight);
 }
 
 void UpdateTimeOfDayLight(struct LightNode *light) {

@@ -7,7 +7,7 @@
 struct Motion;
 struct ParticleEmitter;
 struct ItemObject;
-struct Unk020b114cB;
+struct RestRotation;
 struct DogCamera;
 struct TrophyWork;
 struct ItemHeldParams;
@@ -33,7 +33,7 @@ void CollideTrophy(struct ItemObject *item);
 void UpdateTrophyFlight(struct ItemObject *item);
 void CatchTrophyOnDogTouch(struct ItemObject *item, s32 dogIndex);
 void BounceTrophyOffWall(struct ItemObject *item, Vec3 *push);
-void BounceTrophyOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation);
+void BounceTrophyOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation);
 void PushTrophyOffDog(struct ItemObject *item, Vec3 *push);
 void EnterTrophyState(struct ItemObject *object);
 void RemoveTrophyItem(struct ItemObject *item);

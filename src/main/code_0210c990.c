@@ -53,12 +53,12 @@ void GrabBalloon(struct ItemObject *item, s32 dogIndex) {
     s32 keep;
     s32 flags;
     struct BalloonBurstChances chances;
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
 
     chances = gBalloonBurstChances;
     tier = 0;
     work = item->mWork;
-    frames = work->mUnk_10;
+    frames = work->mFlightFrames;
     if (frames > 0x12c) {
         tier = frames < 0x258 ? 1 : 2;
     }
@@ -87,7 +87,7 @@ void GrabBalloon(struct ItemObject *item, s32 dogIndex) {
 }
 
 void UpdateBalloonInflation(struct ItemObject *item) {
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
     s32 scale;
     s32 fraction;
     s32 growth;
@@ -97,11 +97,11 @@ void UpdateBalloonInflation(struct ItemObject *item) {
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
     if ((gFieldControl->mMicFlags & 2) != 0) {
-        if (work->mUnk_04 != 0) {
+        if (work->mShrinking != 0) {
             item->mModelObject.mScale.x -= 0x29;
             if (item->mModelObject.mScale.x < 0x17b4) {
-                work->mUnk_04 = 0;
-                work->mUnk_08++;
+                work->mShrinking = 0;
+                work->mBurstProgress++;
             }
         } else {
             scale = item->mModelObject.mScale.x;
@@ -111,18 +111,18 @@ void UpdateBalloonInflation(struct ItemObject *item) {
                 item->mModelObject.mScale.x += growth;
                 item->mModelObject.mScale.y += growth;
                 item->mModelObject.mScale.z += growth;
-            } else if (work->mUnk_08 <= 3) {
-                work->mUnk_04 = 1;
+            } else if (work->mBurstProgress <= 3) {
+                work->mShrinking = 1;
             } else {
                 BurstBalloon(item);
             }
         }
         PlayItemSoundLoop(&item->mSound, 7);
-        work->mUnk_0c = 0;
+        work->mNoBlowFrames = 0;
     } else {
-        work->mUnk_0c++;
-        if (work->mUnk_0c >= 0xa) {
-            work->mUnk_0c = 0xa;
+        work->mNoBlowFrames++;
+        if (work->mNoBlowFrames >= 0xa) {
+            work->mNoBlowFrames = 0xa;
             if (item->mStatus.mState != 3) {
                 item->mModelObject.mScale.x -= 0x29;
                 shrunk = item->mModelObject.mScale.x;
@@ -132,8 +132,8 @@ void UpdateBalloonInflation(struct ItemObject *item) {
                     PlayItemSoundLoopValue(&item->mSound, 8, shrunk);
                 }
             }
-            work->mUnk_04 = 0;
-            work->mUnk_08++;
+            work->mShrinking = 0;
+            work->mBurstProgress++;
         }
     }
     item->mModelObject.mScale.y = item->mModelObject.mScale.x;
@@ -278,7 +278,7 @@ BOOL IsBalloonVecOutside(struct Motion *vec, s32 limit) {
 }
 
 void UpdateBalloonFlight(struct ItemObject *item) {
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
     s32 damping;
     Vec3 *pos;
     s32 velX;
@@ -302,7 +302,7 @@ void UpdateBalloonFlight(struct ItemObject *item) {
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
-    work->mUnk_10++;
+    work->mFlightFrames++;
     damping = 8;
     if (IsBalloonVecOutside(&item->mMotion, 0x19a) != 0) {
         damping = 4;

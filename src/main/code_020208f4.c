@@ -17530,8 +17530,7 @@ void UpdateDog(void *object) {
     prevSwayKind = (dog->mSaveData->mStats[7] >> 9) + 0xb;
     SetModelDiffuse(object, (u16) (prevSwayKind | prevSwayKind << 5 | prevSwayKind << 10));
     if (object) {
-        SetModelEmission(object,
-                         (u16) (gEmissionColor.mUnk_00 | gEmissionColor.mUnk_01 << 5 | gEmissionColor.mUnk_02 << 10));
+        SetModelEmission(object, (u16) (gEmissionColor.mRed | gEmissionColor.mGreen << 5 | gEmissionColor.mBlue << 10));
     }
     ComputeViewPos(GetFieldCamera(), &dog->mPos, &dog->mSoundPos);
     {
@@ -17578,7 +17577,7 @@ void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 cha
     Vec3 worldPos;
     Vec3 toTarget;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     chainModes = dog->mAimModes;
     mode = chainModes[chain];
     modePtr = &chainModes[chain];
@@ -17684,7 +17683,7 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
     Vec3 zAxis;
     Vec3 worldPos;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     mode = dog->mAimModes[chain];
     posZ = jointMtx->mRows[3].z;
     posY = jointMtx->mRows[3].y;
@@ -17763,7 +17762,7 @@ void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
     Vec3 yAxis;
     Vec3 zAxis;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     mode = dog->mAimModes[chain];
     posZ = jointMtx->mRows[3].z;
     posY = jointMtx->mRows[3].y;
@@ -17812,7 +17811,7 @@ void PoseDogRightFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
 void StoreDogLeftHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
     struct DogObject *dog;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mHandPos[0]);
 }
 
@@ -17820,7 +17819,7 @@ void StoreDogRightHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
     struct DogObject *dog;
     s32 chain;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     chain = 1;
     TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mHandPos[chain]);
 }

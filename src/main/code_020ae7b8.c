@@ -82,7 +82,7 @@ void HitDogsWithRope(struct ItemObject *item) {
 }
 
 static inline s32 IsRopeSweepingFloor_inline(Vec3 *points, Vec3 *velocities) {
-    enum { func_020aef68_enum } point;
+    enum { ROPE_POINT_UNUSED } point;
     const Vec3 *velocity;
 
     point = (s32) &points[2];

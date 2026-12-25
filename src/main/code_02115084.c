@@ -73,8 +73,7 @@ void ClearWornAccessoryDogFlag(struct WornAccessory *accessory) {
 
 static inline void SetAccessoryEmission(struct WornAccessory *accessory, struct ColorBytes *color) {
     if (accessory != NULL) {
-        SetModelEmission(&accessory->mModelObject,
-                         (u16) (color->mUnk_00 | (color->mUnk_01 << 5) | (color->mUnk_02 << 10)));
+        SetModelEmission(&accessory->mModelObject, (u16) (color->mRed | (color->mGreen << 5) | (color->mBlue << 10)));
     }
 }
 

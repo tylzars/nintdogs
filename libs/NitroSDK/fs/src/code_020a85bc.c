@@ -106,7 +106,7 @@ void SwingHeldItem(struct ItemObject *item) {
     MtxFx43 flingMtx;
     Vec3 ballPush;
     Vec3 boxPush;
-    struct Unk020b114cB floorMtx;
+    struct RestRotation floorMtx;
     Vec3 dogPos;
     MtxFx43 dogMtx;
     Vec3 forward;

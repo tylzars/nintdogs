@@ -58,19 +58,19 @@
 #include "main/code_021024a8.h"
 #include "registers.h"
 
-static char data_0213dd44[] = "/ht_shopUp_bg_03.NCGR";
-static char data_0213dbe0[] = "/ht_shop_bg_05.NCGR";
-static char data_0213dd5c[] = "/ht_shopUp_bg_03.NSCR";
-static char data_0213dd74[] = "/ht_shopUp_bg_00.NCLR";
-static char data_0213db7c[] = "/ht_shop_bg_01.NCLR";
-static char data_0213dc6c[] = "/ht_shopUp_bg_00.NCGR";
-static char data_0213dcfc[] = "/ht_shopUp_bg_02.NSCR";
-static char data_0213dc84[] = "/ht_shopUp_bg_00.NSCR";
-static char data_0213dc54[] = "/ht_shop_obj_00.NCLR";
-static char data_0213dcb4[] = "/ht_shopUp_bg_02.NCLR";
-static char data_0213dccc[] = "/ht_shopUp_bg_02.NCGR";
-static char data_0213dce4[] = "/ht_shopUp_bg_05.NCGR";
-static char data_0213db54[] = "/ht_shop_bg_03.NCGR";
+static char gShopUpBg03NcgrName[] = "/ht_shopUp_bg_03.NCGR";
+static char gShopBg05NcgrName[] = "/ht_shop_bg_05.NCGR";
+static char gShopUpBg03NscrName[] = "/ht_shopUp_bg_03.NSCR";
+static char gShopUpBg00NclrName[] = "/ht_shopUp_bg_00.NCLR";
+static char gShopBg01NclrName[] = "/ht_shop_bg_01.NCLR";
+static char gShopUpBg00NcgrName[] = "/ht_shopUp_bg_00.NCGR";
+static char gShopUpBg02NscrName[] = "/ht_shopUp_bg_02.NSCR";
+static char gShopUpBg00NscrName[] = "/ht_shopUp_bg_00.NSCR";
+static char gShopBg00Obj00NclrName[] = "/ht_shop_obj_00.NCLR";
+static char gShopUpBg02NclrName[] = "/ht_shopUp_bg_02.NCLR";
+static char gShopUpBg02NcgrName[] = "/ht_shopUp_bg_02.NCGR";
+static char gShopUpBg05NcgrName[] = "/ht_shopUp_bg_05.NCGR";
+static char gShopBg03NcgrName[] = "/ht_shop_bg_03.NCGR";
 struct SceneHandlers gShopSceneHandlers = {0,
                                            '----',
                                            'Shop',
@@ -84,30 +84,30 @@ struct SceneHandlers gShopSceneHandlers = {0,
                                            UpdateShopSceneEnter,
                                            SetupShopSceneLeave,
                                            UpdateShopSceneLeave};
-const struct BgFileNames gShopUpBg00Names = {data_0213dd74, data_0213dc6c, data_0213dc84};
-static char data_0213dd14[] = "/ht_shopUp_bg_03.NCLR";
-const struct BgFileNames gShopUpBg02Names = {data_0213dcb4, data_0213dccc, data_0213dcfc};
-const struct BgFileNames gShopUpBg03Names = {data_0213dd14, data_0213dd44, data_0213dd5c};
+const struct BgFileNames gShopUpBg00Names = {gShopUpBg00NclrName, gShopUpBg00NcgrName, gShopUpBg00NscrName};
+static char gShopUpBg03NclrName[] = "/ht_shopUp_bg_03.NCLR";
+const struct BgFileNames gShopUpBg02Names = {gShopUpBg02NclrName, gShopUpBg02NcgrName, gShopUpBg02NscrName};
+const struct BgFileNames gShopUpBg03Names = {gShopUpBg03NclrName, gShopUpBg03NcgrName, gShopUpBg03NscrName};
 struct ScrollBarLayout gShopScrollBarLayout = {0x2c, 0, 0x4c, 0x8a};
-static char data_0213dbcc[] = "/ht_shop_bg_00.NCLR";
-static char data_0213dbb8[] = "/ht_shop_bg_02.NCLR";
-static char data_0213dc9c[] = "/ht_shopUp_bg_05.NCLR";
-static char data_0213dbf4[] = "/ht_shop_obj_03.NCLR";
-static char data_0213dc0c[] = "/ht_shop_obj_02.NCLR";
-static char data_0213db40[] = "/ht_shop_bg_03.NCLR";
-static char data_0213dd2c[] = "/ht_shopUp_bg_05.NSCR";
-const struct BgFileNames gShopUpBg05Names = {data_0213dc9c, data_0213dce4, data_0213dd2c};
-static char data_0213dba4[] = "/ht_shop_bg_01.NCGR";
-static char data_0213dc24[] = "/ht_shop_obj_00.NCLR";
-static char data_0213db2c[] = "/ht_shop_bg_02.NCGR";
-static char data_0213db68[] = "/ht_shop_bg_05.NCLR";
-static char data_0213db90[] = "/ht_shop_bg_00.NCGR";
-static char data_0213dc3c[] = "/ht_shop_obj_01.NCLR";
-const struct ShopListFileNames gShopListFileNames[5] = {{data_0213dc54, data_0213dbcc, data_0213db90},
-                                                        {data_0213dc24, data_0213db68, data_0213dbe0},
-                                                        {data_0213dc0c, data_0213dbb8, data_0213db2c},
-                                                        {data_0213dbf4, data_0213db40, data_0213db54},
-                                                        {data_0213dc3c, data_0213db7c, data_0213dba4}};
+static char gShopBg00NclrName[] = "/ht_shop_bg_00.NCLR";
+static char gShopBg02NclrName[] = "/ht_shop_bg_02.NCLR";
+static char gShopUpBg05NclrName[] = "/ht_shopUp_bg_05.NCLR";
+static char gShopObj03NclrName[] = "/ht_shop_obj_03.NCLR";
+static char gShopObj02NclrName[] = "/ht_shop_obj_02.NCLR";
+static char gShopBg03NclrName[] = "/ht_shop_bg_03.NCLR";
+static char gShopUpBg05NscrName[] = "/ht_shopUp_bg_05.NSCR";
+const struct BgFileNames gShopUpBg05Names = {gShopUpBg05NclrName, gShopUpBg05NcgrName, gShopUpBg05NscrName};
+static char gShopBg01NcgrName[] = "/ht_shop_bg_01.NCGR";
+static char gShopBg05Obj00NclrName[] = "/ht_shop_obj_00.NCLR";
+static char gShopBg02NcgrName[] = "/ht_shop_bg_02.NCGR";
+static char gShopBg05NclrName[] = "/ht_shop_bg_05.NCLR";
+static char gShopBg00NcgrName[] = "/ht_shop_bg_00.NCGR";
+static char gShopObj01NclrName[] = "/ht_shop_obj_01.NCLR";
+const struct ShopListFileNames gShopListFileNames[5] = {{gShopBg00Obj00NclrName, gShopBg00NclrName, gShopBg00NcgrName},
+                                                        {gShopBg05Obj00NclrName, gShopBg05NclrName, gShopBg05NcgrName},
+                                                        {gShopObj02NclrName, gShopBg02NclrName, gShopBg02NcgrName},
+                                                        {gShopObj03NclrName, gShopBg03NclrName, gShopBg03NcgrName},
+                                                        {gShopObj01NclrName, gShopBg01NclrName, gShopBg01NcgrName}};
 
 void InitShopScene(struct ShopScene *scene) {
     s32 v1;

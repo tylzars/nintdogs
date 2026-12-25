@@ -558,7 +558,7 @@ void BouncePhysicsItemOffDog(struct ItemObject *item, Vec3 *push) {
     BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
 }
 
-void BouncePhysicsItemOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
+void BouncePhysicsItemOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation) {
     struct ItemPhysicsParams *params;
 
     params = GetItemPhysicsWork_inline(item)->mUnk_00;
@@ -1059,7 +1059,7 @@ void BounceDollOffDog(struct ItemObject *item, Vec3 *push) {
     BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
 }
 
-void BounceDollOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
+void BounceDollOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation) {
     struct ItemPhysicsParams *params;
 
     params = GetItemPhysicsWork_inline(item)->mUnk_00;

@@ -153,7 +153,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     MIi_CpuClear16(blockFill, entry, size);
     footer = entry + size - 8;
     footer->mFlags |= 1;
-    switch (block->mUnk_00) {
+    switch (block->mKind) {
         case 1:
             dogEntry = entry;
             dogFill = 0;
@@ -411,11 +411,11 @@ s32 ReadSaveBlock(struct SaveArea *block, s32 *heap, s32 kind, s32 cardOffset) {
     result = 0;
     buffer = HeapAlloc(heap, (size << 1));
     CARD_LockBackup(gSaveLockId);
-    block->mUnk_00 = kind;
-    block->mUnk_02 = info->mCount;
+    block->mKind = kind;
+    block->mEntryCount = info->mCount;
     block->mEntrySize = info->mSize;
     block->mCardOffset = cardOffset;
-    block->mUnk_0c = heap;
+    block->mHeap = heap;
     block->mBuffers[0] = buffer;
     block->mBuffers[1] = buffer + size;
     ReadBackup(cardOffset, block->mBuffers[0], size, 0, 0, 1);
@@ -449,7 +449,7 @@ s32 RepairSaveBlock(struct SaveArea *block) {
 
     result = 0;
     size = block->mEntrySize;
-    for (index = 0; index < (u32) block->mUnk_02; index++) {
+    for (index = 0; index < (u32) block->mEntryCount; index++) {
         intactMask = 0;
         hasBadCopy = 0;
         offset = block->mEntrySize * index;

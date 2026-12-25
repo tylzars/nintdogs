@@ -158,7 +158,7 @@ void RotateDogViewerTailJoint(struct NNSG3dRS *unused, MtxFx43 *jointMtx, s32 jo
     viewer = gDogViewer;
     posY = jointMtx->mRows[3].y;
     posX = jointMtx->mRows[3].x;
-    ptr = data_027c0b64;
+    ptr = gCurrentModelObject;
     SetVec3_inline(&axisY, jointMtx->mRows[1].x, jointMtx->mRows[1].y, jointMtx->mRows[1].z);
     SetVec3_inline(&axisZ, jointMtx->mRows[2].x, jointMtx->mRows[2].y, jointMtx->mRows[2].z);
     turnY = (u16) ((struct DogViewerModel *) ptr)->mTailAngleY;

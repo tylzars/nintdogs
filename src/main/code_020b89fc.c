@@ -70,7 +70,7 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
     Vec3 orbitPos21;
     Vec3 orbitPos25;
     Vec3 orbitPos26;
-    enum { func_020b89fc_enum } mode;
+    enum { DOG_CAMERA_MODE_NONE } mode;
 
     mode = camera->mMode;
     if (mode != camera->mNextMode) {

@@ -76,7 +76,7 @@ void SwingTdogNode(NNSG3dRS *render, MtxFx43 *nodeMtx) {
     Vec3 direction;
     Vec3 movement;
 
-    item = (struct ItemObject *) data_027c0b64;
+    item = (struct ItemObject *) gCurrentModelObject;
     work = item->mWork;
     for (index = 0; index < 7; index++) {
         if (render->mC[1] == work->mNodeIds[index]) {

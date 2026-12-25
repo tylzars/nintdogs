@@ -58,7 +58,7 @@ void PrintItemDebug(void) {
     struct ItemObject *item;
     s16 i;
     u8 line;
-    enum { func_020a5fdc_enum } firstLine;
+    enum { FIRST_LINE_UNUSED } firstLine;
 
     firstLine = 1;
     line = firstLine + 6;

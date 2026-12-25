@@ -224,7 +224,7 @@ void BounceWindUpToyOffDog(struct ItemObject *item, Vec3 *push) {
     PushItemOffDog(item, push, -2);
 }
 
-void BounceWindUpToyOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
+void BounceWindUpToyOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation) {
     struct WindUpToyWork *toy;
     struct ItemPhysicsParams *params;
 

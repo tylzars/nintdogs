@@ -567,7 +567,7 @@ void ComputeDogView19(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
 void RandomizeDogView(void) {
     s32 pick;
     s32 random;
-    enum { func_020b4230_enum } fraction;
+    enum { DOG_VIEW_YAW_UNUSED } fraction;
     s32 degrees;
     s64 scaled;
 
@@ -714,11 +714,11 @@ void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, vo
 
 void RandomizeItemView(void) {
     s32 random;
-    enum { func_020b3dac_enum } fraction;
+    enum { ITEM_VIEW_YAW_UNUSED } fraction;
     s32 degrees;
     s64 scaled;
     s32 heightRandom;
-    enum { func_020b3dac_enum2 } heightFraction;
+    enum { ITEM_VIEW_HEIGHT_UNUSED } heightFraction;
 
     random = rand();
     fraction = (random << 0xc) / 0x7fff;

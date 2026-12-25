@@ -6,11 +6,11 @@
 #include "code_02007de4.h"
 
 struct ItemObject;
-struct Unk020b114cB;
+struct RestRotation;
 struct BreedItemReach;
 
-struct Unk020b114cB {
-    /* 0 */ MtxFx43 mUnk_00;
+struct RestRotation {
+    /* 0 */ MtxFx43 mRotation;
 };
 
 struct BreedItemReach {

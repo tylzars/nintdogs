@@ -104,7 +104,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
             nodeBytes = dictBytes +
                         GetDictEntryValue_inline((NNSG3dResDictEntryHeader *) (dictBytes + entriesOffset), nodeIndex);
             translation = (Vec3 *) (nodeBytes + 4);
-            if (nodeIndex != 0 && (data_027c0b64->mModelFlags & 4) != 0) {
+            if (nodeIndex != 0 && (gCurrentModelObject->mModelFlags & 4) != 0) {
                 if ((((NNSG3dResNodeData *) nodeBytes)->mFlag & 1) != 0) {
                     jointResult->mFlag |= 4;
                 } else {
@@ -170,7 +170,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         renderState->mFuncJntMtx(renderState->mJntAnmResult);
     }
     renderState->mJntAnmResult = NULL;
-    joint = GetJointEntry_inline(data_027c0b64->mModel->mNodes, renderState->mC[1]);
+    joint = GetJointEntry_inline(gCurrentModelObject->mModel->mNodes, renderState->mC[1]);
     if (joint->mUnk_08 != NULL) {
         clipMtx = &gJointMtxPacket[0].mMtx;
         NNS_G3dGeFlushBuffer();
@@ -195,7 +195,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
 
 #pragma define_section DTCM ".dtcm" abs32 RWX
 #pragma section DTCM begin
-struct ModelObject *data_027c0b64 = NULL;
+struct ModelObject *gCurrentModelObject = NULL;
 struct JointMtxPacket gJointMtxPacket[1] = {
     {0x1b171012, 1, 2, {0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0}, {0x1000, 0x1000, 0x1000}},
 };

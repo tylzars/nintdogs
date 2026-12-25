@@ -26,11 +26,11 @@ void *gSaveHeap;
 static inline void ResetSaveBlock(struct SaveArea *block) {
     s16 i;
 
-    block->mUnk_00 = 0xffff;
-    block->mUnk_02 = 0;
+    block->mKind = 0xffff;
+    block->mEntryCount = 0;
     block->mEntrySize = 0;
     block->mCardOffset = 0;
-    block->mUnk_0c = NULL;
+    block->mHeap = NULL;
     for (i = 0; i < 2; i++) {
         block->mBuffers[i] = NULL;
     }
@@ -189,12 +189,12 @@ s32 LoadAllSaveBlocks(void *heap) {
 static inline void ResetTempSaveBlock(struct SaveArea *block) {
     s16 i;
 
-    if (block->mUnk_0c != gSaveHeap) {
-        block->mUnk_00 = 0xffff;
-        block->mUnk_02 = 0;
+    if (block->mHeap != gSaveHeap) {
+        block->mKind = 0xffff;
+        block->mEntryCount = 0;
         block->mEntrySize = 0;
         block->mCardOffset = 0;
-        block->mUnk_0c = NULL;
+        block->mHeap = NULL;
         for (i = 0; i < 2; i++) {
             block->mBuffers[i] = NULL;
         }
@@ -222,7 +222,7 @@ s32 QueueSaveEntry(s32 kind, s32 index, s32 entry, s32 always) {
 
     queued = 0;
     block = GetSaveBlock(kind, index);
-    if (block->mBuffers[0] && (always != 0 || block->mUnk_0c != gSaveHeap)) {
+    if (block->mBuffers[0] && (always != 0 || block->mHeap != gSaveHeap)) {
         queued = QueueSaveEntryWrite(block, entry, 0);
     }
     return queued;
@@ -259,7 +259,7 @@ s32 QueueAllSaveData(s32 always) {
     CARD_LockBackup(gSaveLockId);
     queued = 0;
     registry = GetSaveBlock(queued, queued);
-    if (registry->mBuffers[0] != NULL && (always != 0 || registry->mUnk_0c != gSaveHeap)) {
+    if (registry->mBuffers[0] != NULL && (always != 0 || registry->mHeap != gSaveHeap)) {
         queued = QueueSaveEntryWrite(registry, 0, 0);
     }
     if (queued != 0) {
@@ -271,29 +271,29 @@ s32 QueueAllSaveData(s32 always) {
     }
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dogBlock = GetSaveBlock(1, dogSlot);
-        if (dogBlock->mBuffers[0] != NULL && (always != 0 || dogBlock->mUnk_0c != gSaveHeap)) {
+        if (dogBlock->mBuffers[0] != NULL && (always != 0 || dogBlock->mHeap != gSaveHeap)) {
             QueueSaveEntryWrite(dogBlock, 0, 0);
         }
     }
     for (soundSlot = 0; soundSlot < 3; soundSlot++) {
         for (soundEntry = 0; soundEntry < 0x14; soundEntry++) {
             soundBlock = GetSaveBlock(2, soundSlot);
-            if (soundBlock->mBuffers[0] != NULL && (always != 0 || soundBlock->mUnk_0c != gSaveHeap)) {
+            if (soundBlock->mBuffers[0] != NULL && (always != 0 || soundBlock->mHeap != gSaveHeap)) {
                 QueueSaveEntryWrite(soundBlock, soundEntry, 0);
             }
         }
     }
     friends = GetSaveBlock(6, 0);
-    if (friends->mBuffers[0] != NULL && (always != 0 || friends->mUnk_0c != gSaveHeap)) {
+    if (friends->mBuffers[0] != NULL && (always != 0 || friends->mHeap != gSaveHeap)) {
         QueueSaveEntryWrite(friends, 0, 0);
     }
     voice = GetSaveBlock(3, 0);
-    if (voice->mBuffers[0] != NULL && (always != 0 || voice->mUnk_0c != gSaveHeap)) {
+    if (voice->mBuffers[0] != NULL && (always != 0 || voice->mHeap != gSaveHeap)) {
         QueueSaveEntryWrite(voice, 0, 0);
     }
     for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
         hotelBlock = GetSaveBlock(4, hotelSlot);
-        if (hotelBlock->mBuffers[0] != NULL && (always != 0 || hotelBlock->mUnk_0c != gSaveHeap)) {
+        if (hotelBlock->mBuffers[0] != NULL && (always != 0 || hotelBlock->mHeap != gSaveHeap)) {
             QueueSaveEntryWrite(hotelBlock, 0, 0);
         }
     }
@@ -301,7 +301,7 @@ s32 QueueAllSaveData(s32 always) {
     while (hotelSoundSlot < 5) {
         for (hotelSoundEntry = 0; hotelSoundEntry < 0x14; hotelSoundEntry++) {
             hotelSoundBlock = GetSaveBlock(5, hotelSoundSlot);
-            if (hotelSoundBlock->mBuffers[0] != NULL && (always != 0 || hotelSoundBlock->mUnk_0c != gSaveHeap)) {
+            if (hotelSoundBlock->mBuffers[0] != NULL && (always != 0 || hotelSoundBlock->mHeap != gSaveHeap)) {
                 QueueSaveEntryWrite(hotelSoundBlock, hotelSoundEntry, 0);
             }
         }

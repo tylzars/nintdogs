@@ -8,7 +8,7 @@
 
 struct ParticleEmitter;
 struct ItemObject;
-struct Unk020b114cB;
+struct RestRotation;
 struct DogShowCamera;
 struct ItemPhysicsParams;
 

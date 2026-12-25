@@ -7,7 +7,7 @@
 #include "code_020aa218.h"
 
 struct ItemObject;
-struct Unk020b114cB;
+struct RestRotation;
 struct ItemHeldParams;
 struct DollNodeLengths;
 struct DollHeldParams;
@@ -37,7 +37,7 @@ void CollideDoll(struct ItemObject *item);
 void UpdateDollFlight(struct ItemObject *item);
 void CatchOrFreeDollOnDogTouch(struct ItemObject *item, s32 dogIndex);
 void BounceDollOffWall(struct ItemObject *item, Vec3 *push);
-void BounceDollOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation);
+void BounceDollOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation);
 void BounceDollOffDog(struct ItemObject *item, Vec3 *push);
 void EnterDollState(struct ItemObject *object);
 void RemoveDollItem(struct ItemObject *item);
@@ -100,7 +100,7 @@ void UpdateHeldPhysicsItem(struct ItemObject *item);
 void TurnShuttleAround(struct ItemObject *item);
 void CatchOrFreePhysicsItemOnDogTouch(struct ItemObject *item, s32 dogIndex);
 void BouncePhysicsItemOffWall(struct ItemObject *item, Vec3 *push);
-void BouncePhysicsItemOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation);
+void BouncePhysicsItemOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation);
 void BouncePhysicsItemOffDog(struct ItemObject *item, Vec3 *push);
 void EnterPhysicsItemState(struct ItemObject *object);
 void RemovePhysicsItem(struct ItemObject *item);

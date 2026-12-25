@@ -102,7 +102,7 @@ void SwingDollNode(NNSG3dRS *render, MtxFx43 *nodeMtx) {
     Vec3 direction;
     Vec3 movement;
 
-    item = (struct ItemObject *) data_027c0b64;
+    item = (struct ItemObject *) gCurrentModelObject;
     work = item->mWork;
     for (i = 0; i < 6; i++) {
         if (render->mC[1] == work->mNodeIds[i]) {

@@ -167,7 +167,7 @@ void BounceToyBirdOffDog(struct ItemObject *item, Vec3 *push) {
     BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
 }
 
-void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct Unk020b114cB *rotation) {
+void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct RestRotation *rotation) {
     struct ItemPhysicsParams *physics;
 
     physics = GetItemPhysicsWork_inline(item)->mUnk_00;

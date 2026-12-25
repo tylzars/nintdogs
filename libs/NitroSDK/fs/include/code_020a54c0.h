@@ -68,7 +68,7 @@ struct DogShowCamera {
     /* 04 */ struct CameraView mView;
     /* 2c */ u8 mShotStep;
     /* 2d */ u8 pad_2d[0x3];
-    /* 30 */ s32 mUnk_30;
+    /* 30 */ s32 mStepAfterPull;
     /* 34 */ s32 mDistance;
     /* 38 */ u16 mAngle;
     /* 3a */ u8 pad_3a[0x2];
@@ -98,16 +98,16 @@ struct FieldCamera {
     /* 084 */ s16 mControl;
     /* 086 */ u16 mPrevControl;
     /* 088 */ struct DogCamera mDogCamera;
-    /* 100 */ struct CameraOrbitAngles mUnk_100;
-    /* 108 */ u8 mUnk_108[0x3c];
+    /* 100 */ struct CameraOrbitAngles mFreeCamera;
+    /* 108 */ u8 mCameraEditor[0x3c];
     /* 144 */ struct TitleCamera mTitleCamera;
     /* 1b4 */ struct CameraPath mOpeningCamera;
     /* 1f0 */ struct ItemCamera mItemCamera;
     /* 21c */ struct AgilityCamera mAgilityCamera;
     /* 27c */ struct DogShowCamera mDogShowCamera;
     /* 2c4 */ struct WalkCamera mWalkCamera;
-    /* 2f0 */ u8 mUnk_2f0[0x28];
-    /* 318 */ u8 mUnk_318[0x4];
+    /* 2f0 */ u8 mWalkMeetCamera[0x28];
+    /* 318 */ u8 mBathBrushCamera[0x4];
 };
 
 extern u16 gFieldCameraDebugSlot;

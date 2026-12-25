@@ -77,7 +77,7 @@ struct WirelessLinkWork {
 
 struct WirelessScanResult {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u8 mUnk_04[6];
+    /* 04 */ u8 mMacAddress[6];
     /* 0a */ u8 pad_0a[0x2c];
     /* 36 */ u16 mChannel;
     /* 38 */ u8 pad_38[0x4];
@@ -88,7 +88,7 @@ struct WirelessScanResult {
     /* 4b */ u8 mAttribute;
     /* 4c */ u8 pad_4c[0x2];
     /* 4e */ u16 mChildMaxSize;
-    /* 50 */ u8 mUnk_50[0x70];
+    /* 50 */ u8 mGameInfo[0x70];
 };
 
 extern struct WirelessLinkWork *gWirelessLink;

@@ -12,7 +12,7 @@ s32 IsScanGameInfoMatch(struct WirelessScanResult *a) {
     if (a->mGameInfoLength == 0) {
         return 0;
     }
-    MI_CpuCopy8(a->mUnk_50, t, 8);
+    MI_CpuCopy8(a->mGameInfo, t, 8);
     DC_StoreRange(t, 8);
     if (a->mGgid == 0 && (t[0] == 0x2348 || t[0] == 0xbd8a)) {
         if (t[3] == 4) {

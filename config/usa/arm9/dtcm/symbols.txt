@@ -7,7 +7,7 @@ gFftImag kind:data(any) addr:0x027c03e0
 gFftReal kind:data(any) addr:0x027c05e0
 gShortBitReversal kind:data(any) addr:0x027c07e0
 gGeBuffer kind:data(any) addr:0x027c0860
-data_027c0b64 kind:data(any) addr:0x027c0b64
+gCurrentModelObject kind:data(any) addr:0x027c0b64
 gJointMtxPacket kind:data(any) addr:0x027c0b68
 gPrevTimeOfDay kind:data(any) addr:0x027c0bb0
 gLightingMode kind:data(any) addr:0x027c0bb4

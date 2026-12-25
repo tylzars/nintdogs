@@ -303,21 +303,21 @@ void UpdateRopeMoveLevel(struct ItemObject *item) {
 }
 
 void SetDiscShape(s32 shapeIndex, struct ItemObject *item) {
-    struct Unk0213eac0 *shape;
+    struct DiscShape *shape;
     s32 radius;
     s32 halfHeight;
     s32 hitBase;
-    struct Unk0213eac0 *shapeAgain;
+    struct DiscShape *shapeAgain;
 
     shape = &gDiscShapes[shapeIndex];
     shapeAgain = &gDiscShapes[shapeIndex];
-    item->mRadius = shape->mUnk_08;
-    radius = shape->mUnk_08;
-    halfHeight = shapeAgain->mUnk_00;
+    item->mRadius = shape->mRadius;
+    radius = shape->mRadius;
+    halfHeight = shapeAgain->mHalfHeight;
     item->mHalfExtents.x = radius;
     item->mHalfExtents.y = halfHeight;
     item->mHalfExtents.z = radius;
-    hitBase = shape->mUnk_08;
+    hitBase = shape->mRadius;
     item->mHitRadius = MUL_FIXED12_ROUNDED(hitBase, 0x800);
     item->mFaceWeights[0] = 0x29;
     item->mFaceWeights[1] = 0x29;
@@ -325,12 +325,12 @@ void SetDiscShape(s32 shapeIndex, struct ItemObject *item) {
     item->mFaceWeights[3] = 0x5000;
     item->mFaceWeights[4] = 0x29;
     item->mFaceWeights[5] = 0x29;
-    item->mGripLength = shape->mUnk_0c;
-    item->mGripThickness = shapeAgain->mUnk_00;
+    item->mGripLength = shape->mGripLength;
+    item->mGripThickness = shapeAgain->mHalfHeight;
     item->mGripOffsetKind = 4;
     item->mUprightAxis = 0;
     item->mHoldKind = 0;
-    item->mStatus.mShadowScale = shape->mUnk_04;
+    item->mStatus.mShadowScale = shape->mShadowScale;
     item->mStatus.mReactionOverride = 2;
 }
 
@@ -471,7 +471,7 @@ void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -486,7 +486,7 @@ void InitFrisbeeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -501,7 +501,7 @@ void InitFrisbeeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -516,7 +516,7 @@ void InitFrisbeeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -531,7 +531,7 @@ void InitFrisbeeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -546,7 +546,7 @@ void InitFrisbeeFItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -561,7 +561,7 @@ void InitFrisbeeHItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -576,7 +576,7 @@ void InitFrisbeeIItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -591,7 +591,7 @@ void InitFrisbeeJItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -606,7 +606,7 @@ void InitFrisbeeKItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -621,7 +621,7 @@ void InitFrisbeeLItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -636,7 +636,7 @@ void InitFrisbeeMItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -651,7 +651,7 @@ void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -666,7 +666,7 @@ void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -681,7 +681,7 @@ void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = func_020abcf0;
+    item->mUnk_210 = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -1211,7 +1211,7 @@ static inline void SetDiscMinUpSlope_inline(struct DiscWork *disc, s32 rise, s32
     }
 }
 
-enum func_020ac014_enum { func_020ac014_enum_0 };
+enum DiscSwipeRate { DISC_SWIPE_RATE_NONE };
 
 static inline s32 AddDiscScaled_inline(s32 base, s32 rate, s32 amount) {
     return base + MulFixedRounded_inline(amount, rate);
@@ -1261,9 +1261,9 @@ static inline void ThrowDiscFixedScales_inline(struct ItemObject *item, void *co
     s32 forwardScale;
     s32 upScale;
     s32 sideScale;
-    enum func_020ac014_enum sideZero;
-    enum func_020ac014_enum upZero;
-    enum func_020ac014_enum forwardZero;
+    enum DiscSwipeRate sideZero;
+    enum DiscSwipeRate upZero;
+    enum DiscSwipeRate forwardZero;
     struct FieldControl *touch;
     s32 rawX;
     s32 rawY;
@@ -1277,9 +1277,9 @@ static inline void ThrowDiscFixedScales_inline(struct ItemObject *item, void *co
     rawY = touch->mTouchMoveY;
     swipeX = RemapThrowSwipe(rawX << 12);
     swipeY = RemapThrowSwipe(rawY << 12);
-    sideZero = func_020ac014_enum_0;
-    upZero = func_020ac014_enum_0;
-    forwardZero = func_020ac014_enum_0;
+    sideZero = DISC_SWIPE_RATE_NONE;
+    upZero = DISC_SWIPE_RATE_NONE;
+    forwardZero = DISC_SWIPE_RATE_NONE;
     ComputeDragVelocity(&sideDir, &upDir, &forwardDir, swipeX, swipeY,
                         AddDiscScaled_inline(sideScale, sideZero, swipeX),
                         AddDiscScaled_inline(upScale, upZero, swipeY),
@@ -1391,7 +1391,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
         s32 velZ = item->mMotion.mVelocity.z;
 
         disc->mSpinPerFrame = MulFixedRounded_inline(
-            gDiscSpinPerSpeed, FX_Div(GetDiscPlaneLength_inline(velX, velZ), disc->mShape->mUnk_08));
+            gDiscSpinPerSpeed, FX_Div(GetDiscPlaneLength_inline(velX, velZ), disc->mShape->mRadius));
     }
     disc->mFlightMode = DISC_FLIGHT_GLIDE;
     SetAllDogOnceFlags(PlayItemSoundValue(&item->mSound, 4, VEC_Mag(&item->mMotion.mVelocity)));
@@ -1489,7 +1489,7 @@ void UpdateDiscState(struct ItemObject *item) {
     }
 }
 
-struct Unk0213eac0 gDiscShapes[15] = {
+struct DiscShape gDiscShapes[15] = {
     {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
     {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
     {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
@@ -1497,7 +1497,7 @@ struct Unk0213eac0 gDiscShapes[15] = {
     {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x852, 0x1800, 0x1800},
 };
 
-s32 func_020abcf0(s32 item, s32 number) {
+s32 SkipFrisbeeDebugRows(s32 item, s32 number) {
     return (number + 2) & 0xff;
 }
 
@@ -1643,8 +1643,8 @@ void PlaceBowlOnFloor(struct ItemObject *item) {
     bowl->mContentsModel->mScale.y = 0;
     shownModel = bowl->mContentsModel;
     if (shownModel) {
-        SetModelEmission(shownModel, (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) |
-                                            (gEmissionColor.mUnk_02 << 0xa)));
+        SetModelEmission(shownModel,
+                         (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
     }
     SetModelDiffuse(bowl->mContentsModel, 0x7fff);
     SetModelLightFlags(bowl->mContentsModel, 3);
@@ -1770,8 +1770,8 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     model->mScale.y = height;
     model->mModelMtx = item->mMotion.mRotation;
     if (model) {
-        SetModelEmission(
-            model, (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
+        SetModelEmission(model,
+                         (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
     }
 }
 
@@ -1819,7 +1819,7 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     s32 temp;
     s32 posY;
 
-    item = (struct ItemObject *) data_027c0b64;
+    item = (struct ItemObject *) gCurrentModelObject;
     chain = item->mWork;
     dog = GetDogObject(item->mStatus.mHolderIndex);
     holder = NULL;
@@ -1900,7 +1900,7 @@ void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     s32 temp;
     s32 posY;
 
-    item = (struct ItemObject *) data_027c0b64;
+    item = (struct ItemObject *) gCurrentModelObject;
     chain = item->mWork;
     dog = GetDogObject(item->mStatus.mHolderIndex);
     holder = NULL;
@@ -1975,7 +1975,7 @@ void SetStringToySegment0Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     Vec3 startPos;
     Vec3 endPos;
 
-    chain = ((struct ItemObject *) data_027c0b64)->mWork;
+    chain = ((struct ItemObject *) gCurrentModelObject)->mWork;
     GetChainPointPos(chain, 0, &startPos);
     GetChainPointPos(chain, 1, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);
@@ -2002,7 +2002,7 @@ void SetStringToySegment1Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     Vec3 startPos;
     Vec3 endPos;
 
-    chain = ((struct ItemObject *) data_027c0b64)->mWork;
+    chain = ((struct ItemObject *) gCurrentModelObject)->mWork;
     GetChainPointPos(chain, 1, &startPos);
     GetChainPointPos(chain, 2, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);
@@ -2029,7 +2029,7 @@ void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     Vec3 startPos;
     Vec3 endPos;
 
-    chain = ((struct ItemObject *) data_027c0b64)->mWork;
+    chain = ((struct ItemObject *) gCurrentModelObject)->mWork;
     GetChainPointPos(chain, 2, &startPos);
     GetChainPointPos(chain, 3, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);

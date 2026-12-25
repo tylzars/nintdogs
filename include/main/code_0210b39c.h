@@ -45,7 +45,7 @@ void UpdateWindUpToyState(struct ItemObject *item);
 void CollideWindUpToy(struct ItemObject *item);
 void UpdateFreeWindUpToy(struct ItemObject *item);
 
-struct Unk020b114cB;
+struct RestRotation;
 struct Unk0210c360;
 
 extern const u8 gWindUpToyNejiName[];
@@ -54,7 +54,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item);
 void TurnWindUpToyByTouch(struct ItemObject *item);
 void CatchWindUpToyOnDogTouch(struct ItemObject *item, s32 dogIndex);
 void BounceWindUpToyOffWall(struct ItemObject *item, Vec3 *push);
-void BounceWindUpToyOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation);
+void BounceWindUpToyOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation);
 void BounceWindUpToyOffDog(struct ItemObject *item, Vec3 *push);
 void EnterWindUpToyState(struct ItemObject *object);
 void StartWindUpToyFree(struct ItemObject *item);

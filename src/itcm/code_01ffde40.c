@@ -125,7 +125,7 @@ BOOL BlendJointAnim(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 jointI
     MtxFx43 *keptMtx;
     s32 weight;
 
-    model = data_027c0b64->mModel;
+    model = gCurrentModelObject->mModel;
     joint = model->mNodes[(s16) jointIndex].mAnim;
     weight = joint->mBlendRatio;
     keptMtx = &model->mBlendMtxs[jointIndex];
@@ -151,7 +151,7 @@ void UpdateModelAnims(void *node) {
     s32 blending;
 
     object = node;
-    data_027c0b64 = object;
+    gCurrentModelObject = object;
     if (object->mNsbtpAnimCount > 0) {
         for (nsbtpIndex = 0; nsbtpIndex < object->mNsbtpAnimCount; nsbtpIndex++) {
             nsbtpAnim = &object->mNsbtpAnims[nsbtpIndex];
@@ -198,7 +198,7 @@ void UpdateModelAnims(void *node) {
             }
         }
     }
-    data_027c0b64 = NULL;
+    gCurrentModelObject = NULL;
 }
 
 static inline void SetMtxTranslation_inline(MtxFx43 *mtx, s32 x, s32 y, s32 z) {
@@ -214,7 +214,7 @@ void DrawModelObject(void *node) {
     void *scratch;
 
     object = node;
-    data_027c0b64 = object;
+    gCurrentModelObject = object;
     if (object->mModel != NULL && !(object->mModelFlags & 1)) {
         MI_Copy36B(&object->mModelMtx, &rotation);
         if (!(object->mModelFlags & 8)) {
@@ -245,7 +245,7 @@ void DrawModelObject(void *node) {
             NNS_G3dDraw1Mat1Shp(scratch, object->mMatId, object->mShpId, TRUE);
         }
     }
-    data_027c0b64 = NULL;
+    gCurrentModelObject = NULL;
 }
 
 // Calls the update and draw callbacks of each child node whose skip bit is clear.

@@ -18,7 +18,7 @@ struct PotWork;
 struct MatAnim;
 struct UpAxis;
 struct NsbcaAnim;
-struct Unk0213eac0;
+struct DiscShape;
 struct ItemPhysicsParams;
 struct CameraOrbit;
 
@@ -28,7 +28,7 @@ struct Unk020ad6fcB {
     /* 08 */ s32 pad_08[2];
     /* 10 */ u16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ struct Unk0213eac0 *mUnk_14;
+    /* 14 */ struct DiscShape *mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
 
@@ -42,11 +42,11 @@ struct UpAxis {
     /* 0 */ Vec3 mVec;
 };
 
-struct Unk0213eac0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+struct DiscShape {
+    /* 0 */ s32 mHalfHeight;
+    /* 4 */ s32 mShadowScale;
+    /* 8 */ s32 mRadius;
+    /* c */ s32 mGripLength;
 };
 
 struct CameraOrbit {

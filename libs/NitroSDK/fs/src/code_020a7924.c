@@ -90,8 +90,8 @@ void InitItem(struct ItemObject *item, s32 kind) {
         return;
     }
     if (item) {
-        SetModelEmission(&item->mModelObject, (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) |
-                                                     (gEmissionColor.mUnk_02 << 0xa)));
+        SetModelEmission(&item->mModelObject,
+                         (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
     }
     SetModelDiffuse(&item->mModelObject, 0x7fff);
     SetModelLightFlags(&item->mModelObject, 3);

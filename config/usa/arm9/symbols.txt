@@ -3516,7 +3516,7 @@ GetBowlServings kind:function(arm,size=0xc) addr:0x020abb3c
 RegisterBowlItemCallbacks kind:function(arm,size=0x28) addr:0x020abb48
 CreateBowlItem kind:function(arm,size=0x5c) addr:0x020abb70
 LoadBowlModels kind:function(arm,size=0x124) addr:0x020abbcc
-func_020abcf0 kind:function(arm,size=0xc) addr:0x020abcf0
+SkipFrisbeeDebugRows kind:function(arm,size=0xc) addr:0x020abcf0
 UpdateDiscState kind:function(arm,size=0x22c) addr:0x020abcfc
 CollideDisc kind:function(arm,size=0xec) addr:0x020abf28
 UpdateDiscDrag kind:function(arm,size=0x740) addr:0x020ac014
@@ -6430,8 +6430,8 @@ gRopeJoint06Name kind:data(any) addr:0x0212c01c
 gRopeJoint03Name kind:data(any) addr:0x0212c02c
 gRopeJoint07Name kind:data(any) addr:0x0212c03c
 gRopeJoint10Name kind:data(any) addr:0x0212c04c
-data_0212c05c kind:data(any) addr:0x0212c05c
-data_0212c170 kind:data(any) addr:0x0212c170
+gItemMinDogScales kind:data(any) addr:0x0212c05c
+gItemDogScaleLimits kind:data(any) addr:0x0212c170
 gWirelessTurnPatterns kind:data(any) addr:0x0212c5b8
 gBlockParentParam kind:data(any) addr:0x0212c5c8
 gVolumeDecibelTable kind:data(any) addr:0x0212c608
@@ -6998,33 +6998,33 @@ gShopDetailSceneHandlers kind:data(any) addr:0x0213dad4
 @6262 kind:data(any) addr:0x0213db08 local
 gShopScrollBarLayout kind:data(any) addr:0x0213db0c
 @5937 kind:data(any) addr:0x0213db1c local
-data_0213db2c kind:data(any) addr:0x0213db2c local
-data_0213db40 kind:data(any) addr:0x0213db40 local
-data_0213db54 kind:data(any) addr:0x0213db54 local
-data_0213db68 kind:data(any) addr:0x0213db68 local
-data_0213db7c kind:data(any) addr:0x0213db7c local
-data_0213db90 kind:data(any) addr:0x0213db90 local
-data_0213dba4 kind:data(any) addr:0x0213dba4 local
-data_0213dbb8 kind:data(any) addr:0x0213dbb8 local
-data_0213dbcc kind:data(any) addr:0x0213dbcc local
-data_0213dbe0 kind:data(any) addr:0x0213dbe0 local
-data_0213dbf4 kind:data(any) addr:0x0213dbf4 local
-data_0213dc0c kind:data(any) addr:0x0213dc0c local
-data_0213dc24 kind:data(any) addr:0x0213dc24 local
-data_0213dc3c kind:data(any) addr:0x0213dc3c local
-data_0213dc54 kind:data(any) addr:0x0213dc54 local
-data_0213dc6c kind:data(any) addr:0x0213dc6c local
-data_0213dc84 kind:data(any) addr:0x0213dc84 local
-data_0213dc9c kind:data(any) addr:0x0213dc9c local
-data_0213dcb4 kind:data(any) addr:0x0213dcb4 local
-data_0213dccc kind:data(any) addr:0x0213dccc local
-data_0213dce4 kind:data(any) addr:0x0213dce4 local
-data_0213dcfc kind:data(any) addr:0x0213dcfc local
-data_0213dd14 kind:data(any) addr:0x0213dd14 local
-data_0213dd2c kind:data(any) addr:0x0213dd2c local
-data_0213dd44 kind:data(any) addr:0x0213dd44 local
-data_0213dd5c kind:data(any) addr:0x0213dd5c local
-data_0213dd74 kind:data(any) addr:0x0213dd74 local
+gShopBg02NcgrName kind:data(any) addr:0x0213db2c local
+gShopBg03NclrName kind:data(any) addr:0x0213db40 local
+gShopBg03NcgrName kind:data(any) addr:0x0213db54 local
+gShopBg05NclrName kind:data(any) addr:0x0213db68 local
+gShopBg01NclrName kind:data(any) addr:0x0213db7c local
+gShopBg00NcgrName kind:data(any) addr:0x0213db90 local
+gShopBg01NcgrName kind:data(any) addr:0x0213dba4 local
+gShopBg02NclrName kind:data(any) addr:0x0213dbb8 local
+gShopBg00NclrName kind:data(any) addr:0x0213dbcc local
+gShopBg05NcgrName kind:data(any) addr:0x0213dbe0 local
+gShopObj03NclrName kind:data(any) addr:0x0213dbf4 local
+gShopObj02NclrName kind:data(any) addr:0x0213dc0c local
+gShopBg05Obj00NclrName kind:data(any) addr:0x0213dc24 local
+gShopObj01NclrName kind:data(any) addr:0x0213dc3c local
+gShopBg00Obj00NclrName kind:data(any) addr:0x0213dc54 local
+gShopUpBg00NcgrName kind:data(any) addr:0x0213dc6c local
+gShopUpBg00NscrName kind:data(any) addr:0x0213dc84 local
+gShopUpBg05NclrName kind:data(any) addr:0x0213dc9c local
+gShopUpBg02NclrName kind:data(any) addr:0x0213dcb4 local
+gShopUpBg02NcgrName kind:data(any) addr:0x0213dccc local
+gShopUpBg05NcgrName kind:data(any) addr:0x0213dce4 local
+gShopUpBg02NscrName kind:data(any) addr:0x0213dcfc local
+gShopUpBg03NclrName kind:data(any) addr:0x0213dd14 local
+gShopUpBg05NscrName kind:data(any) addr:0x0213dd2c local
+gShopUpBg03NcgrName kind:data(any) addr:0x0213dd44 local
+gShopUpBg03NscrName kind:data(any) addr:0x0213dd5c local
+gShopUpBg00NclrName kind:data(any) addr:0x0213dd74 local
 gShopSceneHandlers kind:data(any) addr:0x0213dd8c
 @6448 kind:data(any) addr:0x0213ddc0 local
 @6709 kind:data(any) addr:0x0213ddd4 local

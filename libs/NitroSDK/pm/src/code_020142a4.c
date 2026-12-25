@@ -4710,7 +4710,7 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     Vec3 zAxis;
     Vec3 toTarget;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     MI_Copy48B(jointMtx, &savedMtx);
     lookMode = dog->mLookMode;
     switch (lookMode) {
@@ -4951,7 +4951,7 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     Vec3 zAxis;
     MtxFx43 worldMtx;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     MI_Copy48B(jointMtx, &savedMtx);
     lookMode = dog->mLookMode;
     switch (lookMode) {
@@ -5127,7 +5127,7 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     MtxFx43 worldMtx;
     Vec3 breedOffset;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     savedZ = jointMtx->mRows[3].z;
     lookMode = dog->mLookMode;
     savedY = jointMtx->mRows[3].y;
@@ -5318,7 +5318,7 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
     Vec3 sideOffset;
     MtxFx43 worldMtx2;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     dragMode = dog->mEarDragModes[side];
     savedZ = jointMtx->mRows[3].z;
     savedY = jointMtx->mRows[3].y;
@@ -5466,7 +5466,7 @@ void PoseDogEarEndJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 sid
     Vec3 touchOffset;
     MtxFx43 worldMtx;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     savedZ = jointMtx->mRows[3].z;
     savedY = jointMtx->mRows[3].y;
     savedX = jointMtx->mRows[3].x;
@@ -5528,7 +5528,7 @@ void PoseDogRightEarEndJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
 }
 
 void StoreDogMouthJointMtx(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
-    MI_Copy48B(jointMtx, &((struct DogObject *) data_027c0b64)->mMouthJointMtx);
+    MI_Copy48B(jointMtx, &((struct DogObject *) gCurrentModelObject)->mMouthJointMtx);
 }
 
 void PoseDogWaistJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
@@ -5545,7 +5545,7 @@ void PoseDogWaistJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     Vec3 axis;
     MtxFx33 yawRot;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     savedZ = jointMtx->mRows[3].z;
     savedY = jointMtx->mRows[3].y;
     savedX = jointMtx->mRows[3].x;
@@ -5579,7 +5579,7 @@ void PoseDogWaistJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
 void StoreDogLeftFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mFootPos[0]);
 }
 
@@ -5587,7 +5587,7 @@ void StoreDogRightFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;
     s32 pointIndex;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     pointIndex = 1;
     TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mFootPos[pointIndex]);
 }
@@ -5648,7 +5648,7 @@ void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     Vec3 zAxis;
     Vec3 jointPos;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     reachMode = dog->mTailMode;
     savedZ = jointMtx->mRows[3].z;
     savedY = jointMtx->mRows[3].y;
@@ -5732,7 +5732,7 @@ void PoseDogTail2Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     Vec3 yAxis;
     Vec3 zAxis;
 
-    dog = (struct DogObject *) data_027c0b64;
+    dog = (struct DogObject *) gCurrentModelObject;
     reachMode = dog->mTailMode;
     savedZ = jointMtx->mRows[3].z;
     savedY = jointMtx->mRows[3].y;

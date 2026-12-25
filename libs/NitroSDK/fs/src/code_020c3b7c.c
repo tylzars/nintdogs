@@ -100,7 +100,7 @@ void BouncePotOffDog(struct ItemObject *item, Vec3 *push) {
 }
 
 // A pot that falls onto the floor breaks and pays its money.
-void CollidePotOnFloor(struct ItemObject *item, Vec3 *normal, struct Unk020b114cB *rotation) {
+void CollidePotOnFloor(struct ItemObject *item, Vec3 *normal, struct RestRotation *rotation) {
     struct PotWork *work;
     s32 fallSpeed;
     Vec3 effectPos;

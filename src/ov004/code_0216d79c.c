@@ -39,7 +39,7 @@ void SetLead01Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     s32 posY;
     u8 scaleMtx[52];
 
-    lead = (struct Unkov004_0216d678 *) data_027c0b64;
+    lead = (struct Unkov004_0216d678 *) gCurrentModelObject;
     mtx->mRows[0].x = lead->mUnk_b4.x;
     mtx->mRows[0].y = lead->mUnk_b4.y;
     mtx->mRows[0].z = lead->mUnk_b4.z;
@@ -79,7 +79,7 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     MtxFx43 yawMtx;
     MtxFx43 rollMtx;
 
-    lead = (struct Unkov004_0216d678 *) data_027c0b64;
+    lead = (struct Unkov004_0216d678 *) gCurrentModelObject;
     dog = GetLeadDogObject(lead->mUnk_dc);
     GetChainPointPos(&lead->mUnk_88, segment, &start);
     GetChainPointPos(&lead->mUnk_88, segment + 1, &end);

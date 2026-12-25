@@ -11,21 +11,21 @@ struct ItemObject;
 struct Motion;
 struct SoundEmitter;
 struct ItemPhysicsParams;
-struct Unk0210d178B;
+struct BalloonWork;
 struct ItemScaleLimits;
 struct SPLManager;
 struct ColorBytes;
 
-struct Unk0210d178B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
+struct BalloonWork {
+    /* 00 */ s32 mKind;
+    /* 04 */ s32 mShrinking;
+    /* 08 */ u8 mBurstProgress;
     /* 09 */ u8 pad_09[0x3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+    /* 0c */ s32 mNoBlowFrames;
+    /* 10 */ u16 mFlightFrames;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct SPLManager *mUnk_18;
+    /* 14 */ s32 mBurst;
+    /* 18 */ struct SPLManager *mParticles;
 };
 
 struct ItemScaleLimits {
@@ -33,9 +33,9 @@ struct ItemScaleLimits {
 };
 
 struct ColorBytes {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
+    /* 0 */ u8 mRed;
+    /* 1 */ u8 mGreen;
+    /* 2 */ u8 mBlue;
 };
 
 extern struct ColorBytes gEmissionColor;

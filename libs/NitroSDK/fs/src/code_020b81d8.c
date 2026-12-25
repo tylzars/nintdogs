@@ -260,7 +260,7 @@ s32 InterpolateHermite(s32 value0, s32 value1, s32 value2, s32 value3, s32 time0
     s32 ratio;
     s32 slope1;
     s32 slope2;
-    enum { func_020b81d8_enum } scale;
+    enum { CURVE_SCALE_UNUSED } scale;
     s32 square;
     s32 inverseSquare;
     s32 endFactor;

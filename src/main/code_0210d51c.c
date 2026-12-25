@@ -36,7 +36,7 @@ void BounceBalloonOffWall(struct ItemObject *item, Vec3 *push) {
     s32 absX;
     s32 scale;
     s32 absZ;
-    struct Unk0210d178B *work;
+    struct BalloonWork *work;
     Vec3 *pos;
 
     pos = &item->mMotion.mPos;
@@ -55,7 +55,7 @@ void BounceBalloonOffWall(struct ItemObject *item, Vec3 *push) {
     }
     speed = absX + absZ;
     scaled = MUL_FIXED12_ROUNDED(speed, scale);
-    if (work->mUnk_14 != 0) {
+    if (work->mBurst != 0) {
         return;
     }
     PlayItemSoundValue(&item->mSound, 1, MUL_FIXED12_ROUNDED(scaled, scale));

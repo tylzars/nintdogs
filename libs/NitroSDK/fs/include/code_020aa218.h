@@ -26,7 +26,7 @@ extern s32 gStringToyVelocityScale;
 extern s32 gStringToyFloorKeepScale;
 extern s32 gStringToyPointRadius;
 extern s32 gStringToyPushGain;
-extern struct ModelObject *data_027c0b64;
+extern struct ModelObject *gCurrentModelObject;
 
 void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin);
 void EnterStringToyState(struct ItemObject *item);
@@ -66,7 +66,7 @@ struct DiscWork {
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ s32 mGravity;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk0213eac0 *mShape;
+    /* 14 */ struct DiscShape *mShape;
 };
 
 struct ItemHeldParams {
@@ -103,7 +103,7 @@ s32 GetBowlServings(struct ItemObject *item);
 void RegisterBowlItemCallbacks(s32 kind);
 void CreateBowlItem(struct ModelLoader *loader);
 void LoadBowlModels(struct ModelLoader *loader);
-s32 func_020abcf0(s32 item, s32 number);
+s32 SkipFrisbeeDebugRows(s32 item, s32 number);
 void UpdateDiscState(struct ItemObject *item);
 void CollideDisc(struct ItemObject *item);
 
@@ -155,7 +155,7 @@ void UpdateDiscGlide(struct ItemObject *item);
 #include "code_020a7924.h"
 #include "code_020a7af4.h"
 
-struct Unk0213eac0;
+struct DiscShape;
 
 extern s32 gDiscThrowMaxSwipeX;
 extern s32 gDiscNearFlatSpeedLow;
@@ -169,7 +169,7 @@ extern s32 gDiscNearFlatUpY;
 extern s32 gDiscThrowMinSpeed;
 extern s32 gDiscFlatSpeedHigh;
 extern s32 gDiscNearFlatSpeedHigh;
-extern struct Unk0213eac0 gDiscShapes[];
+extern struct DiscShape gDiscShapes[];
 
 void EnterDiscState(struct ItemObject *item);
 void StartDiscCatch(struct ItemObject *item);

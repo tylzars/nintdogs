@@ -7,7 +7,7 @@
 #include "code_020a6ff8.h"
 
 struct ItemObject;
-struct Unk020b114cB;
+struct RestRotation;
 void BouncePotOffDog(struct ItemObject *item, Vec3 *push);
-void CollidePotOnFloor(struct ItemObject *item, Vec3 *normal, struct Unk020b114cB *rotation);
+void CollidePotOnFloor(struct ItemObject *item, Vec3 *normal, struct RestRotation *rotation);
 void EnterPotState(struct ItemObject *item);

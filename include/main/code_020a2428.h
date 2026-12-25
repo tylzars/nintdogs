@@ -41,7 +41,7 @@ struct DogRowCells {
 };
 
 struct DogName {
-    /* 0 */ u16 mUnk_00[8];
+    /* 0 */ u16 mChars[8];
 };
 
 struct HotelSelectScene {
@@ -70,11 +70,11 @@ struct HotelSelectScene {
 
 // Save records of one kind: mBuffers[0] is the data, mBuffers[1] its mirror.
 struct SaveArea {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 00 */ u16 mKind;
+    /* 02 */ u16 mEntryCount;
     /* 04 */ s32 mEntrySize;
     /* 08 */ s32 mCardOffset;
-    /* 0c */ s32 *mUnk_0c;
+    /* 0c */ s32 *mHeap;
     /* 10 */ void *mBuffers[2];
 };
 

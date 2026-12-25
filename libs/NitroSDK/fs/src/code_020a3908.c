@@ -76,7 +76,7 @@ u16 *GetTrickListTagText(s32 tag, s32 a1) {
 
 void PrintTrickListRow(s32 row, s32 entry) {
     struct TrickListConsoleView *view;
-    enum { func_020a4680_enum } sceneAddress;
+    enum { SCENE_ADDRESS_UNUSED } sceneAddress;
     void *dog;
     struct Trick *trick;
 
@@ -370,17 +370,17 @@ u16 *GetHotelSelectTagText(s32 tag, s32 a1) {
         default:
             return name;
         case PICK_SOURCE_HOME:
-            return view->mHomeDogNames[view->mHomeDogIndex].mUnk_00;
+            return view->mHomeDogNames[view->mHomeDogIndex].mChars;
         case PICK_SOURCE_HOTEL:
-            return view->mHotelDogNames[view->mHotelDogIndex].mUnk_00;
+            return view->mHotelDogNames[view->mHotelDogIndex].mChars;
         case PICK_SOURCE_BOTH:
             homeIndex = view->mHomeDogIndex;
             if (homeIndex >= 0) {
-                return view->mHomeDogNames[homeIndex].mUnk_00;
+                return view->mHomeDogNames[homeIndex].mChars;
             }
             hotelIndex = view->mHotelDogIndex;
             if (hotelIndex >= 0) {
-                name = view->mHotelDogNames[hotelIndex].mUnk_00;
+                name = view->mHotelDogNames[hotelIndex].mChars;
             }
             return name;
     }
@@ -393,8 +393,8 @@ u16 *GetHotelSwapTagText(s32 tag, s32 occurrence) {
     view = GetHotelSelectSceneWork(gConsole);
     name = NULL;
     if (tag == 0x30002) {
-        name = occurrence == 0 ? view->mHomeDogNames[view->mHomeDogIndex].mUnk_00
-                               : view->mHotelDogNames[view->mHotelDogIndex].mUnk_00;
+        name = occurrence == 0 ? view->mHomeDogNames[view->mHomeDogIndex].mChars
+                               : view->mHotelDogNames[view->mHotelDogIndex].mChars;
     }
     return name;
 }

@@ -318,7 +318,7 @@ void PushTrophyOffDog(struct ItemObject *item, Vec3 *push) {
     PushItemOffDog(item, pushCopyPtr, -3);
 }
 
-void BounceTrophyOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
+void BounceTrophyOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation) {
     BounceAndSettleItem(item, push, restRotation, 0x99c, 0x99c, 0);
 }
 

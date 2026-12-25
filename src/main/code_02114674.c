@@ -149,8 +149,7 @@ void AddDogAcceDrawList(struct DogObject *view) {
 
 static inline void SetDogAcceEmission(struct ItemObject *object, struct ColorBytes *color) {
     if (object != NULL) {
-        SetModelEmission(&object->mModelObject,
-                         (u16) (color->mUnk_00 | (color->mUnk_01 << 5) | (color->mUnk_02 << 10)));
+        SetModelEmission(&object->mModelObject, (u16) (color->mRed | (color->mGreen << 5) | (color->mBlue << 10)));
     }
 }
 

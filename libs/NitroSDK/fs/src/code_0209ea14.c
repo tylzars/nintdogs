@@ -51,7 +51,7 @@
 #include "main/code_020d5bfc.h"
 
 static inline void ShowDogColorSelectDogs(void) {
-    struct Unk0209f304T cells = {{9, 0xa, 0xb}};
+    struct CellTriple cells = {{9, 0xa, 0xb}};
     s32 firstCell;
     s32 secondCell;
     void *dog;
@@ -64,7 +64,7 @@ static inline void ShowDogColorSelectDogs(void) {
         dog = GetDogObject((s16) dogIndex);
         if (dog != NULL) {
             icon = GetDogLoader(GetDogIndex(dog));
-            cell = cells.mUnk_00[dogIndex];
+            cell = cells.mCells[dogIndex];
             QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mCellLayout, icon->mNceData, icon->mPalette, 1,
                                  1);
             isFirstShown = GetDogSex(dog) == 0 ? 1 : 0;
@@ -106,11 +106,11 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     gConsole->mTextBoxPool.mUnk_7354 = 1;
     SetConsoleMessageFile(2, 1, 8);
     {
-        struct Unk0209f304T textCells = {{0, 1, 2}};
+        struct CellTriple textCells = {{0, 1, 2}};
 
         ResetTextBoxes();
         for (boxIndex = 0; boxIndex < 3; boxIndex++) {
-            cell = textCells.mUnk_00[boxIndex];
+            cell = textCells.mCells[boxIndex];
             FindOrCreateObjTextBox(0, nceData, cellLayout, cell, 0);
             ClearTextBoxByKey(0, cell);
         }

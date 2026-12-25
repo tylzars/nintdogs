@@ -354,10 +354,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
                 InitDogCamera(&camera->mDogCamera, camera);
                 break;
             case 2:
-                InitFreeCamera(&camera->mUnk_100, camera);
+                InitFreeCamera(&camera->mFreeCamera, camera);
                 break;
             case 3:
-                InitCameraEditor(camera->mUnk_108, camera);
+                InitCameraEditor(camera->mCameraEditor, camera);
                 break;
             case FIELD_CAMERA_CONTROL_TITLE:
                 InitTitleCamera(&camera->mTitleCamera, camera);
@@ -378,10 +378,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
                 InitWalkCamera(&camera->mWalkCamera, camera);
                 break;
             case 0xa:
-                NopInitWalkMeetCamera(camera->mUnk_2f0, camera);
+                NopInitWalkMeetCamera(camera->mWalkMeetCamera, camera);
                 break;
             case 0xb:
-                NopInitBathBrushCamera(camera->mUnk_318, camera);
+                NopInitBathBrushCamera(camera->mBathBrushCamera, camera);
                 break;
         }
     }
@@ -391,10 +391,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
             UpdateDogCamera(&camera->mDogCamera, camera);
             break;
         case 2:
-            UpdateFreeCamera(&camera->mUnk_100, camera);
+            UpdateFreeCamera(&camera->mFreeCamera, camera);
             break;
         case 3:
-            UpdateCameraEditor(camera->mUnk_108, camera);
+            UpdateCameraEditor(camera->mCameraEditor, camera);
             break;
         case FIELD_CAMERA_CONTROL_TITLE:
             UpdateTitleCamera(&camera->mTitleCamera, camera);
@@ -415,10 +415,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
             UpdateWalkCamera(&camera->mWalkCamera, camera);
             break;
         case 0xa:
-            UpdateWalkMeetCamera(camera->mUnk_2f0, camera);
+            UpdateWalkMeetCamera(camera->mWalkMeetCamera, camera);
             break;
         case 0xb:
-            UpdateBathBrushCamera(camera->mUnk_318, camera);
+            UpdateBathBrushCamera(camera->mBathBrushCamera, camera);
             break;
     }
     UpdateCamera(camera);
@@ -435,10 +435,10 @@ void PrintFieldCameraDebug(void) {
             PrintDogCameraDebug(&camera->mDogCamera, 4);
             return;
         case 2:
-            NopPrintFreeCameraDebug(&camera->mUnk_100, 4);
+            NopPrintFreeCameraDebug(&camera->mFreeCamera, 4);
             return;
         case 3:
-            PrintCameraEditorDebug(camera->mUnk_108, 4);
+            PrintCameraEditorDebug(camera->mCameraEditor, 4);
             return;
         case FIELD_CAMERA_CONTROL_TITLE:
             PrintTitleCameraDebug(&camera->mTitleCamera, 4);
@@ -459,10 +459,10 @@ void PrintFieldCameraDebug(void) {
             PrintWalkCameraDebug(&camera->mWalkCamera, 4);
             return;
         case 0xa:
-            PrintWalkMeetCameraDebug(camera->mUnk_2f0, 4);
+            PrintWalkMeetCameraDebug(camera->mWalkMeetCamera, 4);
             return;
         case 0xb:
-            PrintBathBrushCameraDebug(camera->mUnk_318, 4);
+            PrintBathBrushCameraDebug(camera->mBathBrushCamera, 4);
             return;
         case 0:
         default:
