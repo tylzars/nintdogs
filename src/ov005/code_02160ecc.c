@@ -228,7 +228,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
     Vec3 frontAxis3;
 
     switch (emitterPoint) {
-        case 0:
+        case BATH_POINT_CYLINDER_START:
             dogSize = GetDogScale(dog);
             GetDogJointWorldMtx(dog, &boneMtx0, 0xb);
             SetVec3_inline(outPos, boneMtx0.mRows[3].x, boneMtx0.mRows[3].y, boneMtx0.mRows[3].z);
@@ -237,7 +237,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             boneAxis0.z = boneMtx0.mRows[0].z;
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint0Offset, dogSize), &boneAxis0, outPos, outPos);
             return;
-        case 1:
+        case BATH_POINT_CYLINDER_END:
             dogSize = GetDogScale(dog);
             GetDogJointWorldMtx(dog, &boneMtx1, 0xb);
             SetVec3_inline(outPos, boneMtx1.mRows[3].x, boneMtx1.mRows[3].y, boneMtx1.mRows[3].z);
@@ -246,7 +246,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             boneAxis1.z = boneMtx1.mRows[0].z;
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint1Offset, dogSize), &boneAxis1, outPos, outPos);
             return;
-        case 2:
+        case BATH_POINT_SIDE_FACES_LEFT:
             dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx2);
             sideAxis2.x = headMtx2.mRows[0].x;
@@ -263,7 +263,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetY, dogSize), &upAxis2, outPos, outPos);
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetZ, dogSize), &frontAxis2, outPos, outPos);
             return;
-        case 3:
+        case BATH_POINT_SIDE_FACES_RIGHT:
             dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx3);
             sideAxis3.x = headMtx3.mRows[0].x;
@@ -280,7 +280,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetY, dogSize), &upAxis3, outPos, outPos);
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetZ, dogSize), &frontAxis3, outPos, outPos);
             return;
-        case 4:
+        case BATH_POINT_UPPER_FACES_LEFT:
             dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx4);
             headAxis4.x = headMtx4.mRows[1].x;
@@ -289,7 +289,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             GetDogLeftFootPos(dog, outPos);
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint4Offset, dogSize), &headAxis4, outPos, outPos);
             return;
-        case 5:
+        case BATH_POINT_UPPER_FACES_RIGHT:
             dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx5);
             headAxis5.x = headMtx5.mRows[1].x;
@@ -298,7 +298,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             GetDogRightFootPos(dog, outPos);
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint4Offset, dogSize), &headAxis5, outPos, outPos);
             return;
-        case 6:
+        case BATH_POINT_BREED_OFFSET:
             dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx6);
             GetDogWaistPos(dog, &offset);
@@ -699,7 +699,7 @@ void UpdateBathEmitter42(struct ParticleEmitter *emitter) {
     Vec3 frontAxis;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    GetBathEmitterPoint(dog, 6, &basePos);
+    GetBathEmitterPoint(dog, BATH_POINT_BREED_OFFSET, &basePos);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     frontAxis.x = dogMtx.mRows[2].x;
@@ -737,7 +737,7 @@ void UpdateBathEmitter43Part1(struct ParticleEmitter *emitter) {
     Vec3 frontAxis;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    GetBathEmitterPoint(dog, 6, &basePos);
+    GetBathEmitterPoint(dog, BATH_POINT_BREED_OFFSET, &basePos);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     frontAxis.x = dogMtx.mRows[2].x;
@@ -776,7 +776,7 @@ void UpdateBathEmitter43Part2(struct ParticleEmitter *emitter) {
     struct BathAxisVec frontAxis;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    GetBathEmitterPoint(dog, 6, &basePos);
+    GetBathEmitterPoint(dog, BATH_POINT_BREED_OFFSET, &basePos);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     frontAxis.mAxis.x = dogMtx.mRows[2].x;

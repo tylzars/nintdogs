@@ -102,14 +102,14 @@ void UpdateDogBathShowerTail(struct DogObject *dog) {
 }
 
 static inline BOOL IsSpongeItemInUse_inline(struct ItemObject *item) {
-    if (item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SPONGE && item->mStatus.mState == ITEM_STATE_DRAG) {
         return TRUE;
     }
     return FALSE;
 }
 
 static inline BOOL IsShowerItem_inline(struct ItemObject *item) {
-    if (item != NULL && item->mStatus.mCategory == 0xa) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SHOWER) {
         return TRUE;
     }
     return FALSE;

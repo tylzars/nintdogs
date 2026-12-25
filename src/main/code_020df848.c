@@ -14,7 +14,7 @@ u16 *GetFieldDogNameInsert(s32 tag, s32 variant) {
 }
 
 void RequestFieldItemLoad(struct FieldControl *field) {
-    if (field->mItemId == -1) {
+    if (field->mItemId == ITEM_KIND_NONE) {
         return;
     }
     if (field->mItemLoadState == 0) {

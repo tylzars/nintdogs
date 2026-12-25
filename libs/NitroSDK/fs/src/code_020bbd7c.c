@@ -109,22 +109,22 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
 }
 
 static inline BOOL IsItemJustLetGo_inline(const struct ItemObject *item) {
-    if (item->mStatus.mPrevUpdateState == 3 && item->mStatus.mState == 1) {
+    if (item->mStatus.mPrevUpdateState == ITEM_STATE_DRAG && item->mStatus.mState == ITEM_STATE_FREE) {
         return TRUE;
     }
     return FALSE;
 }
 
 static inline BOOL IsOtherItemViewChange_inline(const struct ItemObject *item) {
-    if ((item->mStatus.mPrevUpdateState == 3 || item->mStatus.mPrevUpdateState == 6 ||
-         item->mStatus.mPrevUpdateState == 8) &&
-        item->mStatus.mState == 4) {
+    if ((item->mStatus.mPrevUpdateState == ITEM_STATE_DRAG || item->mStatus.mPrevUpdateState == ITEM_STATE_DRAG_GRAB ||
+         item->mStatus.mPrevUpdateState == ITEM_STATE_PEN_GRAB) &&
+        item->mStatus.mState == ITEM_STATE_DOG_CATCH) {
         return TRUE;
     }
-    if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 7) {
+    if (item->mStatus.mPrevUpdateState == ITEM_STATE_DOG_HOLD && item->mStatus.mState == ITEM_STATE_DOGS_GRAB) {
         return TRUE;
     }
-    if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 1) {
+    if (item->mStatus.mPrevUpdateState == ITEM_STATE_DOG_HOLD && item->mStatus.mState == ITEM_STATE_FREE) {
         return TRUE;
     }
     return FALSE;
@@ -136,7 +136,8 @@ void UpdateItemStateCamera(struct DogCamera *camera, s32 holdFrames, s32 blend, 
 
     item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
-    if (item->mStatus.mState == 2 || item->mStatus.mState == 3 || item->mStatus.mState == 6) {
+    if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH || item->mStatus.mState == ITEM_STATE_DRAG ||
+        item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
         RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
@@ -171,7 +172,7 @@ void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 ble
         RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (item->mStatus.mState == 6) {
+    if (item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
         holderIndex = item->mStatus.mHolderIndex;
         if (gItemCategory6CameraHold[1] != 0) {
             RequestDogCameraState(camera, DOG_CAMERA_STATE_DOG_SIZED_NEAR, holderIndex, CAMERA_BLEND_DEFAULT);

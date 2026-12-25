@@ -25,16 +25,16 @@ void UpdateShowerItemState(struct ItemObject *item) {
     s32 itemState;
 
     itemState = item->mStatus.mState;
-    if (itemState == 0) {
+    if (itemState == ITEM_STATE_HIDDEN) {
         return;
     }
     switch (itemState) {
         default:
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             UpdateShowerItemAwaitTouch(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateShowerItemDrag(item);
             return;
     }
@@ -47,7 +47,7 @@ void UpdateSpongeEmitter40(struct ParticleEmitter *emitter) {
 void InitSpongeItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct SpongeWork *work;
 
-    InitItem(item, 0x6e);
+    InitItem(item, ITEM_KIND_SPONGE);
     item->mEnterStateCallback = EnterSpongeItemState;
     item->mUpdateStateCallback = UpdateSpongeItemState;
     item->mRemoveCallback = RemoveSpongeItem;
@@ -124,14 +124,14 @@ void EnterSpongeItemState(struct ItemObject *item) {
     s32 itemState;
 
     itemState = item->mStatus.mState;
-    if (itemState == 0) {
+    if (itemState == ITEM_STATE_HIDDEN) {
         return;
     }
     switch (itemState) {
-        case 3:
+        case ITEM_STATE_DRAG:
             item->mStatus.mMoveLevel = 0;
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             EnterSpongeItemAwaitTouch(item);
             return;
     }
@@ -264,16 +264,16 @@ void UpdateSpongeItemState(struct ItemObject *item) {
     s32 itemState;
 
     itemState = item->mStatus.mState;
-    if (itemState == 0) {
+    if (itemState == ITEM_STATE_HIDDEN) {
         return;
     }
     switch (itemState) {
         default:
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             UpdateSpongeItemAwaitTouch(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateSpongeItemDrag(item);
             return;
     }

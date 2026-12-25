@@ -8,11 +8,11 @@
 #include "code_020a7924.h"
 
 void InitHeliAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitHeliItem(item, heap, 0x43);
+    InitHeliItem(item, heap, ITEM_KIND_HELICOPTER);
 }
 
 void InitHeliBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitHeliItem(item, heap, 0x44);
+    InitHeliItem(item, heap, ITEM_KIND_COMBAT_HELICOPTER);
 }
 
 void EnterHeliState(struct ItemObject *item) {
@@ -20,12 +20,12 @@ void EnterHeliState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             break;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             item->mMotion.mPos.x = 0;
             item->mMotion.mPos.y = 0;
             item->mMotion.mPos.z = 0;

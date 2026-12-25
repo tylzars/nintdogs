@@ -46,7 +46,8 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
     FillVec3_inline(&dogPush, 0);
     pushPtr = &dogPush;
     state = item->mStatus.mState;
-    if (state != 0 && state != 2 && state != 6 && state != 8) {
+    if (state != ITEM_STATE_HIDDEN && state != ITEM_STATE_AWAIT_TOUCH && state != ITEM_STATE_DRAG_GRAB &&
+        state != ITEM_STATE_PEN_GRAB) {
         catchRadius = radius * 3;
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
@@ -62,7 +63,7 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
                     onCatch(item, i);
                     touched = TRUE;
                 }
-                if (item->mStatus.mState == 4 || item->mNextState == 4) {
+                if (item->mStatus.mState == ITEM_STATE_DOG_CATCH || item->mNextState == ITEM_STATE_DOG_CATCH) {
                     dogPush.x = 0;
                     dogPush.y = 0;
                     dogPush.z = 0;
@@ -73,7 +74,7 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
             onDog(item, &dogPush);
         }
     }
-    if (item->mStatus.mState == 1 && item->mNextState != 4) {
+    if (item->mStatus.mState == ITEM_STATE_FREE && item->mNextState != ITEM_STATE_DOG_CATCH) {
         floorPushPtr = (Vec3 *) &floorPush.x;
         floorPushPtr->x = 0;
         floorPushPtr->y = 0;
@@ -87,7 +88,7 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
         }
     }
     newState = item->mStatus.mState;
-    if (newState != 1) {
+    if (newState != ITEM_STATE_FREE) {
         return newState;
     }
     wallPushPtr = &wallPush;
@@ -100,28 +101,28 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
 }
 
 BOOL RequestItemHide(struct ItemObject *item) {
-    return RequestItemState(item, 0, -1, -1) != 0;
+    return RequestItemState(item, ITEM_STATE_HIDDEN, -1, -1) != 0;
 }
 
 BOOL RequestItemAwaitTouch(struct ItemObject *item) {
-    return RequestItemState(item, 2, -1, -1) != 0;
+    return RequestItemState(item, ITEM_STATE_AWAIT_TOUCH, -1, -1) != 0;
 }
 
 BOOL RequestItemDrag(struct ItemObject *item) {
-    return RequestItemState(item, 3, -1, -1) != 0;
+    return RequestItemState(item, ITEM_STATE_DRAG, -1, -1) != 0;
 }
 
 BOOL RequestItemFree(struct ItemObject *item) {
-    return RequestItemState(item, 1, -1, -1) != 0;
+    return RequestItemState(item, ITEM_STATE_FREE, -1, -1) != 0;
 }
 
 BOOL RequestItemDogCatch(struct ItemObject *item, s32 dogIndex) {
     void *dog;
 
-    if (RequestItemState(item, 4, dogIndex, -1)) {
+    if (RequestItemState(item, ITEM_STATE_DOG_CATCH, dogIndex, -1)) {
         dog = GetDogObject(dogIndex);
         switch (item->mStatus.mState) {
-            case 6:
+            case ITEM_STATE_DRAG_GRAB:
                 RequestDogEvent(dog, DOG_EVENT_ITEM_DRAG_CATCH);
                 break;
             default:
@@ -134,8 +135,8 @@ BOOL RequestItemDogCatch(struct ItemObject *item, s32 dogIndex) {
 }
 
 BOOL RequestItemDogHold(struct ItemObject *item) {
-    if (RequestItemState(item, 5, item->mStatus.mHolderIndex, -1)) {
-        if (item->mStatus.mState == 8) {
+    if (RequestItemState(item, ITEM_STATE_DOG_HOLD, item->mStatus.mHolderIndex, -1)) {
+        if (item->mStatus.mState == ITEM_STATE_PEN_GRAB) {
             RequestDogEvent(GetDogObject(item->mStatus.mHolderIndex), DOG_EVENT_PEN_LET_GO);
         }
         return TRUE;
@@ -146,7 +147,7 @@ BOOL RequestItemDogHold(struct ItemObject *item) {
 BOOL RequestItemPenGrab(struct ItemObject *item, s32 eventValue) {
     void *dog;
 
-    if (!RequestItemState(item, 8, item->mStatus.mHolderIndex, -1)) {
+    if (!RequestItemState(item, ITEM_STATE_PEN_GRAB, item->mStatus.mHolderIndex, -1)) {
         return FALSE;
     }
     dog = GetDogObject(item->mStatus.mHolderIndex);
@@ -158,7 +159,7 @@ BOOL RequestItemPenGrab(struct ItemObject *item, s32 eventValue) {
 BOOL RequestStringToyPenGrab(struct ItemObject *item, s32 eventValue) {
     void *dog;
 
-    if (!RequestItemState(item, 8, item->mStatus.mHolderIndex, -1)) {
+    if (!RequestItemState(item, ITEM_STATE_PEN_GRAB, item->mStatus.mHolderIndex, -1)) {
         return FALSE;
     }
     dog = GetDogObject(item->mStatus.mHolderIndex);
@@ -170,7 +171,7 @@ BOOL RequestStringToyPenGrab(struct ItemObject *item, s32 eventValue) {
 BOOL RequestItemDragGrab(struct ItemObject *item, s32 eventValue, s32 dogIndex) {
     void *dog;
 
-    if (!RequestItemState(item, 6, dogIndex, -1)) {
+    if (!RequestItemState(item, ITEM_STATE_DRAG_GRAB, dogIndex, -1)) {
         return FALSE;
     }
     dog = GetDogObject(dogIndex);
@@ -183,7 +184,7 @@ BOOL RequestItemDogsGrab(struct ItemObject *item, s32 eventValue, s32 otherDogIn
     void *dog;
     void *otherDog;
 
-    if (RequestItemState(item, 7, item->mStatus.mHolderIndex, otherDogIndex)) {
+    if (RequestItemState(item, ITEM_STATE_DOGS_GRAB, item->mStatus.mHolderIndex, otherDogIndex)) {
         dog = GetDogObject(item->mStatus.mHolderIndex);
         otherDog = GetDogObject(otherDogIndex);
         RequestDogEvent(dog, DOG_EVENT_ITEM_SHARED_GRAB);
@@ -297,7 +298,7 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
     s16 point;
     Vec3 *points;
 
-    InitItem(item, 0x4e);
+    InitItem(item, ITEM_KIND_ROPE);
     item->mEnterStateCallback = EnterRopeItemState;
     item->mUpdateStateCallback = UpdateRopeItemState;
     item->mRemoveCallback = NopRemoveRopeItem;

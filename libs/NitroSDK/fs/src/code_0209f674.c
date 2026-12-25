@@ -57,7 +57,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
                 return;
             }
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mState = 2;
                 return;
             }
@@ -67,41 +67,41 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
             rect = FindRectAtPoint(2, touchX, touchY);
-            scene->mItemGroup = -1;
+            scene->mItemGroup = ITEM_CATEGORY_NONE;
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             switch (rect) {
                 case 1:
-                    scene->mItemGroup = 0;
+                    scene->mItemGroup = ITEM_CATEGORY_TOY;
                     scene->mPressCell = 0xf;
                     break;
                 case 3:
-                    scene->mItemGroup = 1;
+                    scene->mItemGroup = ITEM_CATEGORY_CARE;
                     scene->mPressCell = 0x11;
                     break;
                 case 4:
-                    scene->mItemGroup = 2;
+                    scene->mItemGroup = ITEM_CATEGORY_MUSIC;
                     scene->mPressCell = 0x12;
                     break;
                 case 0:
-                    scene->mItemGroup = 3;
+                    scene->mItemGroup = ITEM_CATEGORY_SPORTS;
                     scene->mPressCell = 0xe;
                     break;
                 case 2:
-                    scene->mItemGroup = 4;
+                    scene->mItemGroup = ITEM_CATEGORY_ACCESSORY;
                     scene->mPressCell = 0x10;
                     break;
                 case 5:
-                    scene->mItemGroup = 5;
+                    scene->mItemGroup = ITEM_CATEGORY_CLOCK;
                     scene->mPressCell = 0x13;
                     break;
                 case 6:
-                    scene->mItemGroup = 6;
+                    scene->mItemGroup = ITEM_CATEGORY_DUST;
                     scene->mPressCell = 0x14;
                     break;
             }
-            if (scene->mItemGroup == -1) {
+            if (scene->mItemGroup == ITEM_CATEGORY_NONE) {
                 return;
             }
             scene->mTouchX = touchX;
@@ -121,7 +121,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             RequestRecycleShopScene(scene->mItemGroup);
             return;
         case 2:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             StopBackgroundSounds(0x1e);

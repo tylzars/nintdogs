@@ -338,7 +338,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             break;
         case 2:
             SetKeepTouchEnabled(TRUE);
-            if (gConsole->mKeepPress == 1) {
+            if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mNextState = 3;
                 return;
             }
@@ -389,7 +389,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             PlayCommonSound(COMMON_SOUND_SELECT);
             break;
         case 3:
-            if (gConsole->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 scene->mNextState = 9;
                 StartKeepBackSlideOut();
                 PlayCommonSound(COMMON_SOUND_OWNER_INFO_LEAVE);
@@ -473,7 +473,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             break;
         case 6:
             SetKeepTouchEnabled(TRUE);
-            if (gConsole->mKeepPress == 1) {
+            if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 PlayCommonSound(COMMON_SOUND_OWNER_EDIT_BACK);
                 scene->mNextState = 8;
                 return;
@@ -523,7 +523,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             break;
         case 8:
-            if (gConsole->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 scene->mNextState = 0xb;
                 SetKeepTouchEnabled(FALSE);
             }

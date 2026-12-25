@@ -34,7 +34,7 @@ s32 GetPianoCameraDog(struct ItemObject *item) {
 }
 
 void InitBallCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 1);
+    InitItem(item, ITEM_KIND_SOCCER_BALL);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallCState;
     item->mRemoveCallback = RemoveBallItem;
@@ -45,7 +45,7 @@ void InitBallCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mRadius = 0xe6a;
     item->mHitRadius = 0xe6a;
     item->mGripLength = 0xe6a;
-    item->mModelObject.mModelFlags |= 8;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_SINGLE_SHAPE;
     item->mModelObject.mMatId = 0;
     item->mModelObject.mShpId = 0;
 }
@@ -142,23 +142,23 @@ void UpdateBallCState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateBallCFlight(item);
             break;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             break;
-        case 3:
+        case ITEM_STATE_DRAG:
             DragOrThrowItem(item, 0x40, 0x40, 0x60, 0x1ec, 0x802, 4);
             CollideItem(item, item->mRadius, NULL, NULL,
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), PushBallCOffDog,
                         BounceBallCOnFloor, NULL, (s32(*)()) BounceBallCOffWall, NopCatchBallC);
             break;
-        case 0:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_DOG_CATCH:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
         default:
             break;
     }
@@ -186,7 +186,7 @@ void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
         work->mFlightFrames = manager;
         trophyKind = item->mStatus.mKind;
         switch (trophyKind) {
-            case 0x6b:
+            case ITEM_KIND_TROPHY_GD:
                 goldPos = &item->mMotion.mPos;
                 goldEffects = gEffects;
                 if (goldEffects) {
@@ -194,7 +194,7 @@ void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
                 }
                 work->mEmitter = SPLManager_CreateEmitter(manager, 9, goldPos);
                 break;
-            case 0x6c:
+            case ITEM_KIND_TROPHY_SV:
                 silverPos = &item->mMotion.mPos;
                 silverEffects = gEffects;
                 if (silverEffects) {
@@ -202,7 +202,7 @@ void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
                 }
                 work->mEmitter = SPLManager_CreateEmitter(manager, 0xa, silverPos);
                 break;
-            case 0x6d:
+            case ITEM_KIND_TROPHY_BR:
                 bronzePos = &item->mMotion.mPos;
                 bronzeEffects = gEffects;
                 if (bronzeEffects) {
@@ -269,23 +269,23 @@ void EnterTrophyState(struct ItemObject *object) {
 
     state = object->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(object);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             ShowItem(object);
             object->mMotion.mPos.y = 0x1806;
             object->mStatus.mReactionOverride = DOG_ITEM_REACTION_NEUTRAL;
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             StartItemGrip(object);
             return;
-        case 2:
-        case 3:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case ITEM_STATE_AWAIT_TOUCH:
+        case ITEM_STATE_DRAG:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
+        case ITEM_STATE_PEN_GRAB:
         default:
             return;
     }
@@ -318,12 +318,12 @@ void CatchTrophyOnDogTouch(struct ItemObject *item, s32 dogIndex) {
     }
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             RequestItemDogCatch(item, dogIndex);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             return;
     }
 }
@@ -402,25 +402,25 @@ void UpdateTrophyState(struct ItemObject *item) {
     state = item->mStatus.mState;
     work = item->mWork;
     switch (state) {
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateTrophyFlight(item);
             break;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             heldParamsPtr = &heldParams;
             *heldParamsPtr = gTrophyHeldParams.mParams;
             UpdateCaughtItem(item, CollideTrophy, heldParamsPtr);
             break;
-        case 0:
-        case 2:
-        case 3:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_AWAIT_TOUCH:
+        case ITEM_STATE_DRAG:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
+        case ITEM_STATE_PEN_GRAB:
             break;
     }
     stateAfter = item->mStatus.mState;
-    if (stateAfter != 1 && stateAfter != 4) {
+    if (stateAfter != ITEM_STATE_FREE && stateAfter != ITEM_STATE_DOG_CATCH) {
         return;
     }
     yAxisZ = item->mMotion.mRotation.mRows[1].z;

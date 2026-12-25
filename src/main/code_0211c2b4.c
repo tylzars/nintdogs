@@ -8,11 +8,12 @@
 #include "code_020b1bec.h"
 #include "main/code_021143e8.h"
 #include "code_020a60fc.h"
+#include "code_020a6ff8.h"
 
 struct BallBHeldParams gBallBHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
 
 void InitBallBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 3);
+    InitItem(item, ITEM_KIND_MUSHROOM_BALL);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallBState;
     item->mRemoveCallback = RemoveBallItem;
@@ -23,7 +24,7 @@ void InitBallBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mGripThickness = 0x333;
     item->mGripOffsetKind = 1;
     item->mStatus.mShadowScale = 0x2bc;
-    item->mModelObject.mModelFlags |= 8;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_SINGLE_SHAPE;
     item->mModelObject.mMatId = 0;
     item->mModelObject.mShpId = 0;
 }
@@ -150,32 +151,32 @@ void UpdateBallBState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             DragOrThrowItem(item, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
             CollideItem(item, item->mRadius, NULL, NULL,
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceBallBOffDog,
                         BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateBallBFlight(item);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             params = &paramsCopy;
             *params = gBallBHeldParams.mParams;
             UpdateCaughtItem(item, CollideBallB, params);
             return;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             UpdatePenGrabbedItem(item);
             return;
-        case 0:
-        case 6:
-        case 7:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
         default:
             return;
     }

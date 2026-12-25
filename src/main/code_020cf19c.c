@@ -275,7 +275,7 @@ BOOL HasGiftableItem(void) {
         slot = &gSaveData->mMainData->mItems[i];
         if (slot->mCount > 0) {
             item = FindItem(slot->mKind, slot->mId);
-            if (item->mCategory != 7 && item->mShopBits != 0x80) {
+            if (item->mCategory != ITEM_CATEGORY_UNGROUPED && item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
                 found = TRUE;
                 break;
             }
@@ -449,14 +449,14 @@ void AddItem(void *item, s32 amount) {
     } else {
         slot = &registry->mItems[freeIndex];
         SetItemSlot(slot, key->mItemId, key->mKind, amount);
-        if (key->mKind == 0 && key->mItemId == 0x1c) {
+        if (key->mKind == 0 && key->mItemId == ITEM_KIND_BOOK_A) {
             if (CountItem2(4, 0x12) <= 0) {
                 bonusKey.mKind = 4;
                 bonusKey.mItemId = 0x12;
                 AddItem(&bonusKey, 1);
             }
         }
-        if (key->mKind == 1 && key->mItemId == 0x3a) {
+        if (key->mKind == 1 && key->mItemId == ACCESSORY_ID_HEAD_Q) {
             if (CountItem2(4, 0x13) <= 0) {
                 bonusKey2.mKind = 4;
                 bonusKey2.mItemId = 0x13;

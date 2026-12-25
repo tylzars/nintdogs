@@ -111,7 +111,7 @@ void SwingTdogNode(NNSG3dRS *render, MtxFx43 *nodeMtx) {
     if (node != 5) {
         direction.y -= gTdogNodeLengths[node] >> 3;
     }
-    if (item->mStatus.mState == 1 && node != 5) {
+    if (item->mStatus.mState == ITEM_STATE_FREE && node != 5) {
         depth = position.y + direction.y;
         if (depth < 0) {
             depth = -depth;

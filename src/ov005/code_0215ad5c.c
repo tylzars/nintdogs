@@ -28,7 +28,7 @@ void UpdateDogBathWaitA(struct DogObject *dog) {
     } else {
         item = gItemManager->mItems[itemIndex];
     }
-    if (item != NULL && item->mStatus.mCategory == 0xa) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SHOWER) {
         isShower = TRUE;
     } else {
         isShower = FALSE;
@@ -191,14 +191,14 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     } else {
         item = gItemManager->mItems[itemIndex];
     }
-    isSponge = item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3;
+    isSponge = item != NULL && item->mStatus.mCategory == ITEM_CLASS_SPONGE && item->mStatus.mState == ITEM_STATE_DRAG;
     if (isSponge == FALSE) {
         if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
             item2 = NULL;
         } else {
             item2 = gItemManager->mItems[itemIndex];
         }
-        isShower = item2 != NULL && item2->mStatus.mCategory == 0xa;
+        isShower = item2 != NULL && item2->mStatus.mCategory == ITEM_CLASS_SHOWER;
         if (isShower == FALSE) {
             return;
         }
@@ -275,7 +275,7 @@ void UpdateDogBathTouchChest(struct DogObject *dog) {
     cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     control2 = gFieldControl;
     item = GetItemOrNull_inline2(control2->mItemIndex);
-    if (item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SPONGE && item->mStatus.mState == ITEM_STATE_DRAG) {
         isSponge = TRUE;
     } else {
         isSponge = FALSE;
@@ -337,7 +337,7 @@ void UpdateDogBathTouchWaist(struct DogObject *dog) {
     cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     control2 = gFieldControl;
     item = GetItemOrNull_inline2(control2->mItemIndex);
-    if (item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SPONGE && item->mStatus.mState == ITEM_STATE_DRAG) {
         isSponge = TRUE;
     } else {
         isSponge = FALSE;

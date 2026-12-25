@@ -48,17 +48,17 @@ BOOL ShouldDogWaitForDraggedItem(struct DogObject *dog, struct ItemObject *item,
     s32 scaledFrames;
     s32 delayFrames;
 
-    if (item->mStatus.mState != 3) {
+    if (item->mStatus.mState != ITEM_STATE_DRAG) {
         return FALSE;
     }
     category = item->mStatus.mCategory;
-    if (category == 6) {
+    if (category == ITEM_CLASS_STRING_TOY) {
         return FALSE;
     }
-    if (category == 0x11) {
+    if (category == ITEM_CLASS_PIANO) {
         return TRUE;
     }
-    if (category == 0xe) {
+    if (category == ITEM_CLASS_ROPE) {
         return FALSE;
     }
     if (!IsDogBigEnoughForItem(dog, item)) {
@@ -202,7 +202,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
 
     if (item != NULL) {
         value = item->mStatus.mState;
-        if (!(value == 0 || value == 2 ? 1 : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0)) {
+        if (!(value == 0 || value == 2 ? 1 : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0)) {
             reaction = GetDogItemReaction(dog, item);
             if (IsItemFarFromCamera(dog, item, TRUE)) {
                 if (TryClearDogOnceFlag_inline(dog, 2)) {
@@ -211,11 +211,11 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                 }
             }
             category = item->mStatus.mCategory;
-            if (category == 0xe && item->mStatus.mState == 6) {
+            if (category == ITEM_CLASS_ROPE && item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
                 SetDogState(dog, DOG_STATE_ROPE_ITEM_RUN_TO_CAMERA);
                 return TRUE;
             }
-            if ((u16) category <= 1) {
+            if ((u16) category <= ITEM_CLASS_DRINK) {
                 value = GetBowlRadius(item);
                 value = MUL_FIXED12_ROUNDED(value, 0xc00);
                 if (distanceSq >= MUL_FIXED12_ROUNDED(value, value)) {
@@ -224,7 +224,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                 StartDogItemState(dog, item);
                 return TRUE;
             }
-            if (category == 5 && item->mStatus.mState != 3) {
+            if (category == ITEM_CLASS_FRISBEE && item->mStatus.mState != ITEM_STATE_DRAG) {
                 velocity = item->mMotion.mVelocity;
                 pos = item->mMotion.mPos;
                 if (velocity.y <= 0) {
@@ -312,7 +312,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                     }
                     return FALSE;
                 }
-            } else if (category == 3) {
+            } else if (category == ITEM_CLASS_TROPHY) {
                 switch (reaction) {
                     case 2:
                         value = GetDogBodySize(dog);
@@ -422,7 +422,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                                         SetDogState(dog, DOG_STATE_CATCH_JUMP_E_SLOW);
                                         return TRUE;
                                     case 4:
-                                        if (item->mStatus.mState == 3) {
+                                        if (item->mStatus.mState == ITEM_STATE_DRAG) {
                                             value = GetDogBodySize(dog);
                                             value = MUL_FIXED12_ROUNDED(radius + 0x4000, value);
                                             if (distanceSq >= MUL_FIXED12_ROUNDED(value, value)) {
@@ -550,10 +550,10 @@ BOOL TryStartDogRandomItemState(struct DogObject *dog, s32 distanceSq, s32 radiu
             return FALSE;
         }
         category = item->mStatus.mCategory;
-        if (category == 5) {
+        if (category == ITEM_CLASS_FRISBEE) {
             return FALSE;
         }
-        if ((u16) category <= 1) {
+        if ((u16) category <= ITEM_CLASS_DRINK) {
             return FALSE;
         }
         roll = PickRandomBelow_inline((u16) (6 - gDogKindLevels[0][dog->mCurrentKind]) * 0x32);
@@ -927,11 +927,11 @@ BOOL TryEndDogCatchState(struct DogObject *dog, BOOL canEnd) {
         if (heldItem != NULL) {
             category = heldItem->mStatus.mCategory;
             switch (category) {
-                case 3:
+                case ITEM_CLASS_TROPHY:
                     SetDogState(dog, DOG_STATE_CARRY_TROPHY_TO_SPOT);
                     dog->mPendingEventKind = DOG_EVENT_NONE;
                     return TRUE;
-                case 0xe:
+                case ITEM_CLASS_ROPE:
                     SetDogState(dog, DOG_STATE_CATCH_BRING_RUN);
                     dog->mPendingEventKind = DOG_EVENT_NONE;
                     return TRUE;
@@ -1002,9 +1002,10 @@ void UpdateDogTargetPlacedItem(struct DogObject *dog) {
 
     item = GetItemOrNull_inline(gFieldControl->mItemIndex);
     if (item != NULL && !IsItemUnavailable_inline(item)) {
-        if (item->mStatus.mCategory == 0 && (GetBowlServings(item) == 0 || GetDogStat(dog, DOG_STAT_HUNGER) <= 0x12c)) {
+        if (item->mStatus.mCategory == ITEM_CLASS_FOOD &&
+            (GetBowlServings(item) == 0 || GetDogStat(dog, DOG_STAT_HUNGER) <= 0x12c)) {
             SetDogRoamState(dog);
-        } else if (item->mStatus.mCategory == 1 &&
+        } else if (item->mStatus.mCategory == ITEM_CLASS_DRINK &&
                    (GetBowlServings(item) == 0 || GetDogStat(dog, DOG_STAT_THIRST) <= 0x96)) {
             SetDogRoamState(dog);
         } else {
@@ -1030,10 +1031,10 @@ static inline BOOL IsDogHeldItemUnusable_inline(struct ItemObject *item) {
     s32 itemState;
 
     itemState = item->mStatus.mState;
-    if (itemState == 0 || itemState == 2) {
+    if (itemState == ITEM_STATE_HIDDEN || itemState == ITEM_STATE_AWAIT_TOUCH) {
         return TRUE;
     }
-    if (item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0) {
+    if (item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0) {
         return TRUE;
     }
     return FALSE;
@@ -1192,7 +1193,7 @@ void UpdateDogPushPriority(struct DogObject *dog, struct ItemObject *item) {
     BOOL noOtherChaser;
     u16 category = item->mStatus.mCategory;
 
-    if (category > 1) {
+    if (category > ITEM_CLASS_DRINK) {
         return;
     }
     if (dog->mStateFrames <= 0xc8) {
@@ -1440,7 +1441,7 @@ void UpdateDogAwaitDraggedItemState(struct DogObject *dog) {
         VEC_Subtract(&cameraPos, &dog->mPos, &toCamera);
         awayFromCamera = IsFloorDotPositive(&toItem, &toCamera) == 0;
         nearGround = itemPosition.y < 0x800;
-        if (item->mStatus.mState != 3) {
+        if (item->mStatus.mState != ITEM_STATE_DRAG) {
             dog->mStep++;
         }
     }
@@ -1464,7 +1465,7 @@ void UpdateDogAwaitDraggedItemState(struct DogObject *dog) {
     if (dog->mTurnKind != DOG_TURN_NONE) {
         return;
     }
-    if (item->mStatus.mCategory == 0x11) {
+    if (item->mStatus.mCategory == ITEM_CLASS_PIANO) {
         SetDogState(dog, DOG_STATE_PIANO_SIT_DOWN);
         return;
     }
@@ -1871,7 +1872,7 @@ void UpdateDogTugWithPartnerThreaten(struct DogObject *dog) {
         SetDogPartnerIndex(dog, -1);
         return;
     }
-    if (item->mStatus.mState == 1) {
+    if (item->mStatus.mState == ITEM_STATE_FREE) {
         PickDogConditionState(dog);
         FinishDogTarget(dog);
         dog->mPendingEventKind = DOG_EVENT_NONE;
@@ -1939,7 +1940,7 @@ void UpdateDogTugWithPartnerMoveState(struct DogObject *dog) {
         SetDogPartnerIndex(dog, -1);
         return;
     }
-    if (item->mStatus.mState == 1) {
+    if (item->mStatus.mState == ITEM_STATE_FREE) {
         PickDogConditionState(dog);
         FinishDogTarget(dog);
         dog->mPendingEventKind = DOG_EVENT_NONE;
@@ -2456,7 +2457,7 @@ void UpdateDogCatchSit(struct DogObject *dog) {
         SetDogMoveTargetToPos(dog);
         itemPosPtr = &itemPos;
         *itemPosPtr = item->mMotion.mPos;
-        if (item->mStatus.mState != 3) {
+        if (item->mStatus.mState != ITEM_STATE_DRAG) {
             dog->mLookTargetPos = *itemPosPtr;
         } else {
             GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
@@ -2470,7 +2471,7 @@ void UpdateDogCatchSit(struct DogObject *dog) {
             isAwayFromCamera = FALSE;
         }
         itemState = item->mStatus.mState;
-        if (itemState == 3) {
+        if (itemState == ITEM_STATE_DRAG) {
             dog->mFaceTargetPos = cameraPos;
         } else {
             if (dog->mNextAnimIds[2] != DOG_MOUTH_ANIM_MOUTH_A_STILL) {
@@ -3527,7 +3528,7 @@ void UpdateDogTugItemState(struct DogObject *dog, BOOL randomSubAnim, BOOL jumps
     item = GetDogTargetItem(dog);
     slack = dog->mEventValue >> 3;
     TurnDogToCamera(dog);
-    if (item->mStatus.mCategory == 6) {
+    if (item->mStatus.mCategory == ITEM_CLASS_STRING_TOY) {
         GetStringToyPlayerEndPos(item, &endPos);
     } else {
         endPos = gFieldControl->mTouchPos;
@@ -3683,7 +3684,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altD
         dog->mFaceTargetPos = item->mMotion.mPos;
         UpdateDogWalkToTarget(dog, DOG_WALK_IN_FIELD);
         distanceSquared = PredictDogItemPos(dog, item, &dog->mFaceTargetPos, &itemPos, motionKind);
-        if ((u16) item->mStatus.mCategory <= 1) {
+        if ((u16) item->mStatus.mCategory <= ITEM_CLASS_DRINK) {
             bowlRadius = GetBowlRadius(item);
             reach = MUL_FIXED12_ROUNDED(bowlRadius, 0x1200);
         }
@@ -4132,8 +4133,9 @@ void UpdateDogCatchBringSit(struct DogObject *dog) {
     }
     if (item != NULL) {
         itemState = item->mStatus.mState;
-        isUnavailable =
-            itemState == 0 || itemState == 2 ? TRUE : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
+        isUnavailable = itemState == ITEM_STATE_HIDDEN || itemState == ITEM_STATE_AWAIT_TOUCH
+                            ? TRUE
+                            : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
         if (!isUnavailable) {
             return;
         }

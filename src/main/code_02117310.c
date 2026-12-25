@@ -14,6 +14,8 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020fbc5c.h"
 #include "code_0208cc84.h"
+#include "main/code_020dc7dc.h"
+#include "main/data_021314d4.h"
 
 static inline s32 GetRecordSliderX(const struct RecordPlayer *player) {
     return player->mSpeedSliderX;
@@ -85,7 +87,7 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
         if ((u32) (cellIndex - 1) <= 1) {
             player->mCells[cellIndex].mVisible = FALSE;
         }
-        if (item->mStatus.mKind == 0x64) {
+        if (item->mStatus.mKind == ITEM_KIND_RECORD_WHITE) {
             if (cellIndex == 9 || (u32) (cellIndex - 5) <= 1) {
                 player->mCells[cellIndex].mVisible = FALSE;
             }
@@ -156,7 +158,7 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     player->mIsSoundPaused = FALSE;
     player->mArmTipX = gRecordArmTip.mX - gRecordPivots.mArmCenterX;
     player->mArmTipY = gRecordArmTip.mY - gRecordPivots.mArmCenterY;
-    if (item->mStatus.mKind != 0x64) {
+    if (item->mStatus.mKind != ITEM_KIND_RECORD_WHITE) {
         return;
     }
     OpenMessageWindow(2, 0xdac, 1, NULL, TRUE);

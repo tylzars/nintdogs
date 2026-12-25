@@ -192,13 +192,13 @@ static inline BOOL TryDogHeldItemEvent_inline(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = item->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 condition = dog->mConditionKind;
                 if (condition != DOG_CONDITION_SLEEPY && condition != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 condition2 = dog->mConditionKind;
                 if (condition2 != DOG_CONDITION_SLEEPY && condition2 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;

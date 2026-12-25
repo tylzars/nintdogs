@@ -5,6 +5,7 @@
 #include "main/data_02132260.h"
 #include "main/code_02111ea4.h"
 #include "code_020a7924.h"
+#include "code_020a6ff8.h"
 #define WORN_ACCE_NONE 0
 #define WORN_ACCE_REQUESTED 1
 #define WORN_ACCE_LOADED 2
@@ -195,7 +196,7 @@ void UpdateWornAccessories(void) {
         if (!record->mAccessories[i]) {
             state = record->mStates[i];
             if (state != WORN_ACCE_NONE && state == WORN_ACCE_LOADED) {
-                record->mStates[i] = 0;
+                record->mStates[i] = WORN_ACCE_NONE;
                 removed = gWornAccessories->mAccessories[i];
                 if (removed) {
                     ClearWornAccessoryDogFlag(removed);
@@ -261,7 +262,7 @@ void ShowWornAccessories(s32 dogIndex) {
     for (i = 0; i < 3; i++) {
         accessory = gWornAccessories->mAccessories[i];
         if (accessory && dogIndex == accessory->mDogIndex) {
-            accessory->mModelObject.mModelFlags &= ~1;
+            accessory->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
         }
     }
 }
@@ -273,7 +274,7 @@ void HideWornAccessories(s32 dogIndex) {
     for (i = 0; i < 3; i++) {
         accessory = gWornAccessories->mAccessories[i];
         if (accessory && dogIndex == accessory->mDogIndex) {
-            accessory->mModelObject.mModelFlags |= 1;
+            accessory->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
         }
     }
 }

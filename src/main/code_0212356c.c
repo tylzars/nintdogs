@@ -62,7 +62,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
         case BEST_RECORDS_STATE_MAIN:
             SetKeepTouchEnabled(TRUE);
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mNextState = BEST_RECORDS_STATE_BACK;
                 return;
             }
@@ -94,7 +94,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             }
             break;
         case BEST_RECORDS_STATE_BACK:
-            if (gConsole->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 scene->mNextState = BEST_RECORDS_STATE_LEAVE;
                 StartKeepBackSlideOut();
                 NNS_FndFreeByStateToFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
@@ -161,13 +161,13 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             }
             break;
         case BEST_RECORDS_STATE_SHOWN:
-            if (gConsole->mKeepPress == 1) {
+            if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mKeepTouchEnabled = FALSE;
             }
             if (scene->mKeepTouchEnabled) {
                 SetKeepTouchEnabled(TRUE);
             }
-            if (gConsole->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 scene->mNextState = BEST_RECORDS_STATE_CLOSE_OBJ;
                 StartKeepBackSlideOut();
                 SetKeepTouchEnabled(FALSE);

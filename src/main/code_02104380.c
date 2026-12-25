@@ -122,7 +122,7 @@ void UpdateCompeSelectSceneMain(struct CompeSelectScene *scene) {
     s32 touchX;
     s32 touchY;
 
-    if (gConsole->mKeepPress == 1) {
+    if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
         DisableButton(&scene->mButton0);
         DisableButton(&scene->mButton1);
         DisableButton(&scene->mButton2);

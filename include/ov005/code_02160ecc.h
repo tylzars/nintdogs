@@ -2,6 +2,14 @@
 
 #include "types.h"
 
+#define BATH_POINT_CYLINDER_START 0
+#define BATH_POINT_CYLINDER_END 1
+#define BATH_POINT_SIDE_FACES_LEFT 2
+#define BATH_POINT_SIDE_FACES_RIGHT 3
+#define BATH_POINT_UPPER_FACES_LEFT 4
+#define BATH_POINT_UPPER_FACES_RIGHT 5
+#define BATH_POINT_BREED_OFFSET 6
+
 struct ParticleEmitter;
 
 struct BathAxisVec {

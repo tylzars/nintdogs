@@ -56,7 +56,7 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct ShowerWork *work;
     char path[68];
 
-    InitItem(item, 0x6f);
+    InitItem(item, ITEM_KIND_SHOWER);
     item->mEnterStateCallback = EnterShowerItemState;
     item->mUpdateStateCallback = UpdateShowerItemState;
     item->mRemoveCallback = RemoveShowerItem;
@@ -124,12 +124,12 @@ void EnterShowerItemState(struct ItemObject *item) {
     Vec3 *zeroPos;
 
     switch (item->mStatus.mState) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             item->mStatus.mMoveLevel = 0;
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             work = item->mWork;
             ShowItem(item);
             work->mDogIndex = GetNextDogIndex(-1);

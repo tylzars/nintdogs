@@ -173,5 +173,7 @@ static inline BOOL IsItemUnavailable_inline(struct ItemObject *item) {
     s32 state;
 
     state = item->mStatus.mState;
-    return state == 0 || state == 2 ? TRUE : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
+    return state == ITEM_STATE_HIDDEN || state == ITEM_STATE_AWAIT_TOUCH
+               ? TRUE
+               : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
 }

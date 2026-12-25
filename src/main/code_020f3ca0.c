@@ -292,7 +292,7 @@ void SetupKeep(struct KeepState *keep) {
         PlaceSlideIn(&keep->mMainBackSlide);
         PlaceSlideIn(&keep->mSubItemSlide);
         PlaceSlideIn(&keep->mMainItemSlide);
-        SetKeepBlink(0);
+        SetKeepBlink(KEEP_BLINK_NONE);
         return;
     }
     SetLayerVisible(1, FALSE);

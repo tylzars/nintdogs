@@ -187,7 +187,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             if (gMessageWindow->mIsClosed) {
                 OpenMessageWindow(2, 0xf6f, NULL, GetTrickListTagText, TRUE);
             }
-            if (gConsole->mKeepPress == 1) {
+            if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mState = TRICK_LIST_STATE_BACK;
                 return;
             }
@@ -248,7 +248,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             scene->mState = TRICK_LIST_STATE_CONFIRM;
             return;
         case TRICK_LIST_STATE_BACK:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             RequestDogInfoScene(*params);
@@ -285,7 +285,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             return;
         case TRICK_LIST_STATE_VIEW_ONLY:
             UpdateScrollList(&scene->mScrollList);
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             RequestDogInfoScene(*params);

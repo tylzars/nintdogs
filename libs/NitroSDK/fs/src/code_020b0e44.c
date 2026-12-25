@@ -90,7 +90,7 @@ void BounceItemOffDog(struct ItemObject *item, Vec3 *push, s32 restitution) {
     if (item->mMotion.mVelocity.z < -0x99a) {
         item->mMotion.mVelocity.z = -0x99a;
     }
-    if (item->mStatus.mState != 1) {
+    if (item->mStatus.mState != ITEM_STATE_FREE) {
         return;
     }
     speedY = item->mMotion.mVelocity.y;
@@ -351,7 +351,7 @@ static inline BOOL ShouldDogTakeItem_inline(struct ItemObject *item, s32 dogInde
             return TRUE;
         }
         if (RollDogCatch(dog)) {
-            if (item->mStatus.mState == 3) {
+            if (item->mStatus.mState == ITEM_STATE_DRAG) {
                 if (StepItemRandom_inline() < 0x4000) {
                     return TRUE;
                 }
@@ -376,16 +376,16 @@ void CatchOrFreeItemOnDogTouch(struct ItemObject *item, s32 dogIndex) {
         return;
     }
     switch (item->mStatus.mState) {
-        case 4:
-        case 5:
+        case ITEM_STATE_DOG_CATCH:
+        case ITEM_STATE_DOG_HOLD:
             RequestItemFree(item);
             return;
-        case 1:
-        case 3:
+        case ITEM_STATE_FREE:
+        case ITEM_STATE_DRAG:
             RequestItemDogCatch(item, dogIndex);
             gFieldControl->mMoveLevel = 0;
             break;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             break;
     }
 }

@@ -921,7 +921,7 @@ void ComputeItemFollowView(struct CameraView *view, struct ItemObject *item) {
         return;
     }
     kind = item->mStatus.mKind;
-    if (kind != 0x40 && kind != 0x41 && kind != 0x42) {
+    if (kind != ITEM_KIND_CAR && kind != ITEM_KIND_CAR_KUPPA && kind != ITEM_KIND_CAR_PEACH) {
         return;
     }
     if (IsBubblePresent(item)) {

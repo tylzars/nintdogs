@@ -75,25 +75,25 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             item = &gFieldControl->mNewItem;
             kind = FindItem(item->mKind, item->mItemId)->mCategory;
             switch (kind) {
-                case 0:
+                case ITEM_CATEGORY_TOY:
                     text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 1);
                     break;
-                case 1:
+                case ITEM_CATEGORY_CARE:
                     text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 3);
                     break;
-                case 2:
+                case ITEM_CATEGORY_MUSIC:
                     text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 4);
                     break;
-                case 3:
+                case ITEM_CATEGORY_SPORTS:
                     text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 0);
                     break;
-                case 4:
+                case ITEM_CATEGORY_ACCESSORY:
                     text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 2);
                     break;
-                case 5:
+                case ITEM_CATEGORY_CLOCK:
                     text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 5);
                     break;
-                case 6:
+                case ITEM_CATEGORY_DUST:
                     text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 6);
                     break;
                 default:
@@ -233,12 +233,12 @@ void RequestHomeNextState(struct FieldControl *control) {
         return;
     }
     keepPress = gConsole->mKeepPressDone;
-    if (keepPress == 1) {
+    if (keepPress == KEEP_PRESS_BACK) {
         RequestFieldState(control, 0xa);
         StartFieldLeave(control, 0);
         return;
     }
-    if (keepPress == 4) {
+    if (keepPress == KEEP_PRESS_ITEM) {
         RequestFieldState(control, 5);
         StartFieldLeave(control, 0);
         return;

@@ -199,7 +199,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     if (IsNewUnlockSender(profile, address)) {
         dogKind = GetNetDataDog(gFieldWork->mReceivedNetData)->mBreed;
         senderKind = gFieldWork->mReceivedNetData->mSenderKind;
-        if (GetItemCount(4, (s16) dogKind) <= 0) {
+        if (GetItemCount(ITEM_TYPE_BREED, (s16) dogKind) <= 0) {
             AddItemAndUnlock(profile, address, dogKind, 1);
         } else if (senderKind != 2 && dogKind != 0x12) {
             AddSenderKindUnlock(profile, address, senderKind, 1);
@@ -412,7 +412,7 @@ void UpdateMapFieldState(struct FieldControl *control) {
                 return;
             }
             console = gConsole;
-            if (console->mKeepPressDone == 1) {
+            if (console->mKeepPressDone == KEEP_PRESS_BACK) {
                 RequestFieldState(control, 4);
                 StartFieldLeave(control, 0);
                 HideKeepBackAndNumber();

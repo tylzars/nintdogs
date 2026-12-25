@@ -173,7 +173,7 @@ void UpdateModelAnims(void *node) {
     if (object->mNsbcaAnimCount > 0) {
         for (nsbcaIndex = 0; nsbcaIndex < object->mNsbcaAnimCount; nsbcaIndex++) {
             nsbcaAnim = &object->mNsbcaAnims[nsbcaIndex];
-            blending = (object->mModelFlags & 2) ? TRUE : FALSE;
+            blending = (object->mModelFlags & MODEL_FLAG_BLEND_JOINTS) ? TRUE : FALSE;
             AdvanceAnimFrame(&nsbcaAnim->mFrameState);
             if (blending) {
                 nsbcaAnim->mBlendFrames++;
@@ -206,9 +206,9 @@ void DrawModelObject(void *node) {
 
     object = node;
     gCurrentModelObject = object;
-    if (object->mModel != NULL && !(object->mModelFlags & 1)) {
+    if (object->mModel != NULL && !(object->mModelFlags & MODEL_FLAG_HIDDEN)) {
         MI_Copy36B(&object->mModelMtx, &rotation);
-        if (!(object->mModelFlags & 8)) {
+        if (!(object->mModelFlags & MODEL_FLAG_SINGLE_SHAPE)) {
             scratch = &object->mScale;
             NNS_G3dGlbSetBaseScale(scratch);
             MI_Copy36B(&rotation, &NNS_G3dGlb.mPrmBaseRot);

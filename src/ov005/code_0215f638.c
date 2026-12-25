@@ -81,7 +81,7 @@ void UpdateBathEmitter56And57(struct ParticleEmitter *emitter) {
     Vec3 axis;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    GetBathEmitterPoint(dog, 6, &center);
+    GetBathEmitterPoint(dog, BATH_POINT_BREED_OFFSET, &center);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     axis.x = dogMtx.mRows[2].x;

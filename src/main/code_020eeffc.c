@@ -132,7 +132,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
     s16 touchX;
     s16 touchY;
 
-    if (gConsole->mKeepPress == 1) {
+    if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
         DisableButton(&work->mButton0);
         DisableButton(&work->mButton1);
         DisableButton(&work->mButton2);

@@ -1015,28 +1015,28 @@ void UpdateItemPlayState(void) {
     if (item) {
         if ((reg_GX_POWCNT & 0x8000) >> 15) {
             switch (item->mStatus.mState) {
-                case 0:
-                case 1:
-                case 2:
-                case 3:
+                case ITEM_STATE_HIDDEN:
+                case ITEM_STATE_FREE:
+                case ITEM_STATE_AWAIT_TOUCH:
+                case ITEM_STATE_DRAG:
                 default:
                     SetItemPlayState_inline(0, 0);
                     return;
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
+                case ITEM_STATE_DOG_CATCH:
+                case ITEM_STATE_DOG_HOLD:
+                case ITEM_STATE_DRAG_GRAB:
+                case ITEM_STATE_DOGS_GRAB:
+                case ITEM_STATE_PEN_GRAB:
                     SetItemPlayState_inline(2, 0);
                     return;
             }
         }
         switch (item->mStatus.mState) {
-            case 0:
+            case ITEM_STATE_HIDDEN:
                 SetItemPlayState_inline(0, 0);
                 return;
-            case 2:
-            case 3:
+            case ITEM_STATE_AWAIT_TOUCH:
+            case ITEM_STATE_DRAG:
                 SetItemPlayState_inline(2, 0x1f4);
                 return;
         }
@@ -1537,7 +1537,7 @@ void CreateDogShadowsAndTan(NNSFndHeapHandle heap, struct GroupNode *node) {
     AddChildNode(node, collisionNode);
     for (i = 0; i < 3; i++) {
         shadow = CreateModelObject(heap, 0x8c, gDogManager->mShadowModelRes);
-        shadow->mModelObject.mModelFlags |= 8;
+        shadow->mModelObject.mModelFlags |= MODEL_FLAG_SINGLE_SHAPE;
         shadow->mModelObject.mMatId = 0;
         shadow->mModelObject.mShpId = 0;
         SetNodeUpdateCallback(&shadow->mModelObject.mNode, UpdateDogShadow);
@@ -2259,7 +2259,7 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
                 SetModelNodeCallback(&dog->mModelObject, 0x1d, PoseDogTail3Joint);
                 break;
         }
-        dog->mModelObject.mModelFlags |= 4;
+        dog->mModelObject.mModelFlags |= MODEL_FLAG_NODE_DATA_TRANS;
         dog->mModelObject.mModelFlags |= MODEL_FLAG_CAMERA_WITH_BASE;
         SetModelDiffuse(&dog->mModelObject, 0x5294);
         SetModelAmbient(&dog->mModelObject, 0);
@@ -3021,7 +3021,7 @@ void UpdateDogShadow(struct DogShadow *shadow) {
     dog = GetVoiceDog_inline(dogIndex);
     if (dog != NULL && (state = dog->mState) != 0x47a && state != DOG_STATE_HOTEL_SELECT) {
         isLevel = FALSE;
-        shadow->mModelObject.mModelFlags &= ~1;
+        shadow->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
         dogScale = dog->mSaveData->mScale;
         shadowScale = MUL_FIXED12_ROUNDED(dogScale, 0xb54);
         shadow->mModelObject.mScale.x = shadowScale;
@@ -3058,7 +3058,7 @@ void UpdateDogShadow(struct DogShadow *shadow) {
         VEC_Add(shadowPos, pushPtr, shadowPos);
         shadow->mModelObject.mPos.y = dog->mFloorHeight;
     } else {
-        shadow->mModelObject.mModelFlags |= 1;
+        shadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     }
     UpdateModelAnims(shadow);
 }
@@ -3088,7 +3088,7 @@ void UpdateDogTan(struct DogTan *tan) {
         tan->mMouthKind = dog->mMouthKind;
         if (tan->mMouthKind != 0) {
             anim = GetDogTanAnims(tan);
-            tan->mModelObject.mModelFlags &= ~1;
+            tan->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
             tan->mModelObject.mScale = gDogBreedParams[dog->mSaveData->mBreed].mTanScale;
             GetDogJointMtx(dog, &tan->mModelObject.mModelMtx, 0x11);
             jointMtx = &tan->mModelObject.mModelMtx;
@@ -3117,12 +3117,12 @@ void UpdateDogTan(struct DogTan *tan) {
         } else {
             tan->mDogIndex = -1;
             tan->mMouthKind = 0;
-            tan->mModelObject.mModelFlags |= 1;
+            tan->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
         }
     } else {
         tan->mDogIndex = -1;
         tan->mMouthKind = 0;
-        tan->mModelObject.mModelFlags |= 1;
+        tan->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     }
     UpdateModelAnims(tan);
 }
@@ -3744,7 +3744,7 @@ static inline BOOL IsDogShowingCondition4(struct DogObject *dog) {
 }
 
 static inline BOOL IsItemHeld(const struct ItemObject *item) {
-    if (item->mStatus.mState == 4 || item->mStatus.mState == 5) {
+    if (item->mStatus.mState == ITEM_STATE_DOG_CATCH || item->mStatus.mState == ITEM_STATE_DOG_HOLD) {
         return TRUE;
     }
     return FALSE;
@@ -3884,7 +3884,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
                 struct ItemObject *item = GetItemOrNullShort_inline(control->mItemIndex);
 
                 if (item != NULL) {
-                    if (item->mStatus.mState == 3) {
+                    if (item->mStatus.mState == ITEM_STATE_DRAG) {
                         isItemDragged = TRUE;
                     }
                     if (IsItemHeld(item)) {
@@ -5207,11 +5207,11 @@ s32 ComputeDogItemScore(struct DogObject *dog, struct ItemObject *item) {
     s32 scaled;
 
     score = 0;
-    if (item->mStatus.mCategory == 0 &&
+    if (item->mStatus.mCategory == ITEM_CLASS_FOOD &&
         (GetBowlServings(item) == 0 || dog->mSaveData->mStats[3] <= DOG_HUNGER_EAT_LIMIT)) {
         return 0;
     }
-    if (item->mStatus.mCategory == 1 &&
+    if (item->mStatus.mCategory == ITEM_CLASS_DRINK &&
         (GetBowlServings(item) == 0 || dog->mSaveData->mStats[4] <= DOG_THIRST_DRINK_LIMIT)) {
         return 0;
     }
@@ -6075,7 +6075,10 @@ s32 PredictDogItemPos(struct DogObject *dog, struct ItemObject *item, Vec3 *pos,
     Vec3 holderMove;
 
     itemState = item->mStatus.mState;
-    moveKind = itemState == 1 ? 1 : itemState == 4 ? 2 : itemState == 5 ? 2 : 0;
+    moveKind = itemState == ITEM_STATE_FREE        ? 1
+               : itemState == ITEM_STATE_DOG_CATCH ? 2
+               : itemState == ITEM_STATE_DOG_HOLD  ? 2
+                                                   : 0;
     *outKind = moveKind;
     kind = *outKind;
     switch (kind) {
@@ -6442,10 +6445,10 @@ void PickDogTargetDog(void *dogObject, s32 *bestScore, BOOL skipRecent, BOOL set
 }
 
 static inline BOOL IsItemUntargetable(struct ItemObject *item) {
-    if (item->mStatus.mState == 0 || item->mStatus.mState == 2) {
+    if (item->mStatus.mState == ITEM_STATE_HIDDEN || item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH) {
         return TRUE;
     }
-    if (item->mStatus.mKind == 0x35 && !GetBowlServings(item)) {
+    if (item->mStatus.mKind == ITEM_KIND_FOOD_A && !GetBowlServings(item)) {
         return TRUE;
     }
     return FALSE;
@@ -6655,10 +6658,10 @@ BOOL IsDogCondition3High(struct DogObject *dog) {
 static inline BOOL IsDogConditionExemptItem(struct ItemObject *item) {
     if (item) {
         switch (item->mStatus.mCategory) {
-            case 0:
-            case 1:
-            case 2:
-            case 0x11:
+            case ITEM_CLASS_FOOD:
+            case ITEM_CLASS_DRINK:
+            case ITEM_CLASS_SNACK:
+            case ITEM_CLASS_PIANO:
                 return TRUE;
         }
     }
@@ -7049,7 +7052,7 @@ BOOL IsDogSkippingItemContact(struct DogObject *dog) {
         if (item) {
             category = item->mStatus.mCategory;
             result = TRUE;
-            if (category != 0 && category != 1) {
+            if (category != ITEM_CLASS_FOOD && category != ITEM_CLASS_DRINK) {
                 result = FALSE;
             }
             return result;
@@ -11204,7 +11207,7 @@ void ProcessDogEvent6(struct DogObject *dog) {
             if (item) {
                 itemPos = item->mMotion.mPos;
             }
-            if (item && IsItemUnavailable_inline(item) == 0 && item->mStatus.mCategory == 0x13 &&
+            if (item && IsItemUnavailable_inline(item) == 0 && item->mStatus.mCategory == ITEM_CLASS_ITEM_BOX &&
                 (itemX = itemPos.x) < 0x6000 && itemX > -0xa000) {
                 dog->mState = DOG_STATE_WALK_ITEM_PULLED_CALL;
             } else {
@@ -11364,11 +11367,11 @@ BOOL StartDogItemState(struct DogObject *dog, void *target) {
         return FALSE;
     }
     category = item->mStatus.mCategory;
-    if (category == 0 && dog->mSaveData->mStats[3] > DOG_HUNGER_HIGH) {
+    if (category == ITEM_CLASS_FOOD && dog->mSaveData->mStats[3] > DOG_HUNGER_HIGH) {
         dog->mState = DOG_STATE_BOWL_EAT_A;
         return TRUE;
     }
-    if (category == 1 && dog->mSaveData->mStats[4] > DOG_THIRST_HIGH) {
+    if (category == ITEM_CLASS_DRINK && dog->mSaveData->mStats[4] > DOG_THIRST_HIGH) {
         dog->mState = DOG_STATE_BOWL_EAT_A;
         return TRUE;
     }
@@ -13158,11 +13161,11 @@ BOOL IsDogItemTimeUp(struct DogObject *dog, struct ItemObject *item) {
     Vec3 itemPos;
 
     category = item->mStatus.mCategory;
-    if (category == 0xe) {
+    if (category == ITEM_CLASS_ROPE) {
         return FALSE;
     }
     limit = 0x708;
-    if (category == -1 && item->mStatus.mState == 1) {
+    if (category == -1 && item->mStatus.mState == ITEM_STATE_FREE) {
         radius = gField->mRadius - 0x3000;
         itemPos = item->mMotion.mPos;
         if (MUL_FIXED12_ROUNDED(itemPos.x, itemPos.x) + MUL_FIXED12_ROUNDED(itemPos.z, itemPos.z) >

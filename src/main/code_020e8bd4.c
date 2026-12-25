@@ -420,7 +420,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     control->mStateFrames++;
                     if (control->mStateFrames >= 0x708) {
                         finished = TRUE;
-                    } else if (keepPress == 1) {
+                    } else if (keepPress == KEEP_PRESS_BACK) {
                         finished = TRUE;
                     }
                     if (!finished) {

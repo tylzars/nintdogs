@@ -23,7 +23,7 @@ void UpdateItemBoxState(struct ItemObject *item) {
     Vec3 pushedPos;
 
     switch (item->mStatus.mState) {
-        case 1:
+        case ITEM_STATE_FREE:
             dog = GetDogObject(gWalkRun->mDogIndex);
             item->mMotion.mPos.x -= GetRoadScrollPerFrame();
             if (dog != NULL && IsDogInCatchWindow(dog) &&
@@ -35,9 +35,9 @@ void UpdateItemBoxState(struct ItemObject *item) {
                 LoseWalkRoadItem();
             }
             break;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             break;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             UpdateHeldItem(item);
             break;
     }
@@ -87,22 +87,22 @@ void SetupDiscCompeCamera(void *camera) {
 }
 
 static inline BOOL IsDiscJustThrown_inline(struct ItemObject *item) {
-    if (item->mStatus.mPrevUpdateState == 3 && item->mStatus.mState == 1) {
+    if (item->mStatus.mPrevUpdateState == ITEM_STATE_DRAG && item->mStatus.mState == ITEM_STATE_FREE) {
         return TRUE;
     }
     return FALSE;
 }
 
 static inline BOOL IsDiscJustCaughtOrDropped_inline(struct ItemObject *item) {
-    if ((item->mStatus.mPrevUpdateState == 3 || item->mStatus.mPrevUpdateState == 6 ||
-         item->mStatus.mPrevUpdateState == 8) &&
-        item->mStatus.mState == 4) {
+    if ((item->mStatus.mPrevUpdateState == ITEM_STATE_DRAG || item->mStatus.mPrevUpdateState == ITEM_STATE_DRAG_GRAB ||
+         item->mStatus.mPrevUpdateState == ITEM_STATE_PEN_GRAB) &&
+        item->mStatus.mState == ITEM_STATE_DOG_CATCH) {
         return TRUE;
     }
-    if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 7) {
+    if (item->mStatus.mPrevUpdateState == ITEM_STATE_DOG_HOLD && item->mStatus.mState == ITEM_STATE_DOGS_GRAB) {
         return TRUE;
     }
-    if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 1) {
+    if (item->mStatus.mPrevUpdateState == ITEM_STATE_DOG_HOLD && item->mStatus.mState == ITEM_STATE_FREE) {
         return TRUE;
     }
     return FALSE;
@@ -121,7 +121,8 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
     if (item == NULL) {
         return;
     }
-    if (item->mStatus.mState == 2 || item->mStatus.mState == 3 || item->mStatus.mState == 6) {
+    if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH || item->mStatus.mState == ITEM_STATE_DRAG ||
+        item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
         RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         gDiscCameraTimers.mItemShotTimer = DISC_CAMERA_TIMER_UNSET;
         return;

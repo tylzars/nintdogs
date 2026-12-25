@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define ITEM_SHOP_BITS_STOCK_MASK 0x3f
+#define ITEM_SHOP_BIT_NO_TRADE 0x80
+#define ITEM_SHOP_BIT_INTERIOR 0x100
+
 struct ItemEntry {
     /* 00 */ s16 mKind;
     /* 02 */ s16 mId;

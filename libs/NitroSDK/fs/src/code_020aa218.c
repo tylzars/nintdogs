@@ -110,7 +110,7 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
     dog = GetDogObject(item->mStatus.mHolderIndex);
     if (control != NULL) {
         GetPosAheadOfCamera(item, &heldPos, 0xb000);
-        if (item->mStatus.mState == 2) {
+        if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH) {
             rope->mPoints[0] = heldPos;
             if (IsTouchPressedNear(control, rope->mPoints, 0x4000)) {
                 RequestItemDrag(item);
@@ -147,7 +147,7 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
         rope->mVelocities[10].z = 0;
     }
     UpdateRopeItemPoints(item);
-    if (item->mStatus.mState == 6) {
+    if (item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
         HitDogsWithRope(item);
         SignalRopeSweep(item);
         CheckRopeJumps(item);
@@ -171,10 +171,10 @@ void UpdateRopeItemState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             UpdateHeldRopeItem(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateHeldRopeItem(item);
             rope = item->mWork;
             push.x = 0;
@@ -184,18 +184,18 @@ void UpdateRopeItemState(struct ItemObject *item) {
                 dog = GetDogObject(dogIndex);
                 if (dog != NULL && IsDogInCatchWindow(dog) &&
                     PushOutOfDogFront(dog, &rope->mPoints[10], 0x4000, &push)) {
-                    RequestItemState(item, 6, dogIndex, -1);
+                    RequestItemState(item, ITEM_STATE_DRAG_GRAB, dogIndex, -1);
                     return;
                 }
             }
             return;
-        case 6:
+        case ITEM_STATE_DRAG_GRAB:
             UpdateHeldRopeItem(item);
             return;
-        case 0:
-        case 1:
-        case 4:
-        case 5:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_FREE:
+        case ITEM_STATE_DOG_CATCH:
+        case ITEM_STATE_DOG_HOLD:
         default:
             return;
     }
@@ -215,7 +215,7 @@ void PlaceRopeItem(struct ItemObject *item) {
     if (shadow == NULL) {
         return;
     }
-    shadow->mModelObject.mModelFlags |= 1;
+    shadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     shadowAgain = item->mShadow;
     shadowAgain->mModelObject.mNode.mListFlags |= 1;
 }
@@ -266,7 +266,7 @@ void UpdateRopeMoveLevel(struct ItemObject *item) {
             absZ = -absZ;
         }
         sumXY = absX + absY;
-        isDragged = item->mStatus.mState == 3;
+        isDragged = item->mStatus.mState == ITEM_STATE_DRAG;
         item->mStatus.mMoveLevel += (absZ + sumXY << isDragged + 6);
     }
     item->mStatus.mMoveLevel -= 0xa000;
@@ -445,7 +445,7 @@ void ClassifyDiscThrow(struct ItemObject *item, struct Motion *motion, Vec3 *upA
 void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x21);
+    InitItem(item, ITEM_KIND_FRISBEE_A);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -460,7 +460,7 @@ void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x22);
+    InitItem(item, ITEM_KIND_FRISBEE_B);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -475,7 +475,7 @@ void InitFrisbeeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x23);
+    InitItem(item, ITEM_KIND_FRISBEE_C);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -490,7 +490,7 @@ void InitFrisbeeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x24);
+    InitItem(item, ITEM_KIND_FRISBEE_D);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -505,7 +505,7 @@ void InitFrisbeeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x25);
+    InitItem(item, ITEM_KIND_FRISBEE_E);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -520,7 +520,7 @@ void InitFrisbeeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeFItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x26);
+    InitItem(item, ITEM_KIND_FRISBEE_F);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -535,7 +535,7 @@ void InitFrisbeeFItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeHItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x27);
+    InitItem(item, ITEM_KIND_FRISBEE_H);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -550,7 +550,7 @@ void InitFrisbeeHItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeIItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x28);
+    InitItem(item, ITEM_KIND_FRISBEE_I);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -565,7 +565,7 @@ void InitFrisbeeIItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeJItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x29);
+    InitItem(item, ITEM_KIND_FRISBEE_J);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -580,7 +580,7 @@ void InitFrisbeeJItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeKItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x2a);
+    InitItem(item, ITEM_KIND_FRISBEE_K);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -595,7 +595,7 @@ void InitFrisbeeKItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeLItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x2b);
+    InitItem(item, ITEM_KIND_FRISBEE_L);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -610,7 +610,7 @@ void InitFrisbeeLItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeMItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x2c);
+    InitItem(item, ITEM_KIND_FRISBEE_M);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -625,7 +625,7 @@ void InitFrisbeeMItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x2d);
+    InitItem(item, ITEM_KIND_FRISBEE_N);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -640,7 +640,7 @@ void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x2e);
+    InitItem(item, ITEM_KIND_FRISBEE_O);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -655,7 +655,7 @@ void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct DiscWork *disc;
 
-    InitItem(item, 0x2f);
+    InitItem(item, ITEM_KIND_FRISBEE_G);
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
@@ -724,28 +724,28 @@ void EnterDiscState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             disc = item->mWork;
             ShowItem(item);
             disc->mGravity = gDiscDefaultGravity;
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             heldDisc = item->mWork;
             GetCameraFacingMtx(item, &item->mMotion.mRotation);
             item->mStatus.mMoveLevel = 0;
             heldDisc->mGravity = gDiscDefaultGravity;
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             StartDiscCatch(item);
             return;
-        case 1:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case ITEM_STATE_FREE:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
+        case ITEM_STATE_PEN_GRAB:
         default:
             return;
     }
@@ -1150,15 +1150,15 @@ void CatchOrFreeDiscOnDogTouch(struct ItemObject *item, s32 dogIndex) {
     }
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
-        case 2:
-        case 4:
-        case 5:
-        case 8:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_AWAIT_TOUCH:
+        case ITEM_STATE_DOG_CATCH:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_PEN_GRAB:
             RequestItemFree(item);
             break;
-        case 1:
-        case 3:
+        case ITEM_STATE_FREE:
+        case ITEM_STATE_DRAG:
             if (IsDogInHighCatch(dog) || IsDogInCatchJumpJ(dog)) {
                 ScoreDiscCatch(2);
             } else {
@@ -1406,7 +1406,7 @@ void UpdateDiscState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 1:
+        case ITEM_STATE_FREE:
             if (item->mMotion.mVelocity.y > 0x1000) {
                 item->mMotion.mVelocity.y = 0x1000;
             }
@@ -1438,13 +1438,13 @@ void UpdateDiscState(struct ItemObject *item) {
             }
             item->mStatus.mMoveLevel += gDiscMoveLevelPerFrame;
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadAtDistance(item, 0x7000);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateDiscDrag(item);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             params = &paramsStore;
             {
                 struct ItemHeldParams defaultParams = {-1, 0, 0, -1, 0, 0};
@@ -1453,15 +1453,15 @@ void UpdateDiscState(struct ItemObject *item) {
             }
             UpdateCaughtItem(item, CollideDisc, params);
             return;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             UpdatePenGrabbedItem(item);
             return;
-        case 0:
-        case 6:
-        case 7:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
         default:
             return;
     }
@@ -1486,24 +1486,24 @@ void LoadBowlModels(struct ModelLoader *loader) {
     bowlIndex = gBowlItemKind - 0x35;
     switch (bowlIndex) {
         case 0:
-            AddItemModelRequest(loader, 0x2c, 1, 0x218);
-            AddItemModelRequest(loader, 0x2f, 1, 0x88);
+            AddItemModelRequest(loader, ITEM_MODEL_BOWL_A, 1, 0x218);
+            AddItemModelRequest(loader, ITEM_MODEL_FOOD_A, 1, 0x88);
             break;
         case 1:
-            AddItemModelRequest(loader, 0x2d, 1, 0x218);
-            AddItemModelRequest(loader, 0x30, 1, 0x88);
+            AddItemModelRequest(loader, ITEM_MODEL_BOWL_D, 1, 0x218);
+            AddItemModelRequest(loader, ITEM_MODEL_FOOD_B, 1, 0x88);
             break;
         case 2:
-            AddItemModelRequest(loader, 0x2e, 1, 0x218);
-            AddItemModelRequest(loader, 0x31, 1, 0x88);
+            AddItemModelRequest(loader, ITEM_MODEL_BOWL_E, 1, 0x218);
+            AddItemModelRequest(loader, ITEM_MODEL_FOOD_C, 1, 0x88);
             break;
         case 3:
-            AddItemModelRequest(loader, 0x2c, 1, 0x218);
-            AddItemModelRequest(loader, 0x32, 1, 0x88);
+            AddItemModelRequest(loader, ITEM_MODEL_BOWL_A, 1, 0x218);
+            AddItemModelRequest(loader, ITEM_MODEL_WATER, 1, 0x88);
             break;
         case 4:
-            AddItemModelRequest(loader, 0x2c, 1, 0x218);
-            AddItemModelRequest(loader, 0x33, 1, 0x88);
+            AddItemModelRequest(loader, ITEM_MODEL_BOWL_A, 1, 0x218);
+            AddItemModelRequest(loader, ITEM_MODEL_MILK, 1, 0x88);
             break;
     }
     StartModelLoad(loader);
@@ -1520,7 +1520,7 @@ void CreateBowlItem(struct ModelLoader *loader) {
     bowl = item->mWork;
     bowl->mContentsModel = &loader->mObjects[1].mObject->mModelObject;
     model = bowl->mContentsModel;
-    model->mModelFlags |= 1;
+    model->mModelFlags |= MODEL_FLAG_HIDDEN;
     HideItem(item);
     AddItemToManager(item);
 }
@@ -1599,7 +1599,7 @@ void RemoveBowlItem(struct ItemObject *item) {
 
     bowl = item->mWork;
     model = bowl->mContentsModel;
-    model->mModelFlags |= 1;
+    model->mModelFlags |= MODEL_FLAG_HIDDEN;
     HideItem(item);
 }
 
@@ -1618,7 +1618,7 @@ void PlaceBowlOnFloor(struct ItemObject *item) {
     ShowItem(item);
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
     model = bowl->mContentsModel;
-    model->mModelFlags &= ~1;
+    model->mModelFlags &= ~MODEL_FLAG_HIDDEN;
     SetVec3_inline(&bowl->mContentsModel->mScale, bowl->mScale, bowl->mScale, bowl->mScale);
     bowl->mContentsModel->mScale.y = 0;
     shownModel = bowl->mContentsModel;
@@ -1648,12 +1648,12 @@ void EnterBowlState(struct ItemObject *item) {
     switch (state) {
         default:
             return;
-        case 0:
+        case ITEM_STATE_HIDDEN:
             model = GetBowlWork_inline(item)->mContentsModel;
-            model->mModelFlags |= 1;
+            model->mModelFlags |= MODEL_FLAG_HIDDEN;
             HideItem(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             PlaceBowlOnFloor(item);
             return;
     }
@@ -1742,9 +1742,9 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     fill = FX_Div(bowlAgain->mServings, bowlAgain->mFullServings);
     height = MUL_FIXED12_ROUNDED_S64(fill, 0xb33) + 0x4cd;
     if (height <= 0x4cd) {
-        model->mModelFlags |= 1;
+        model->mModelFlags |= MODEL_FLAG_HIDDEN;
     } else {
-        model->mModelFlags &= ~1;
+        model->mModelFlags &= ~MODEL_FLAG_HIDDEN;
     }
     SetVec3_inline(&model->mPos, item->mMotion.mPos.x, 0xfffffe66, item->mMotion.mPos.z);
     model->mScale.y = height;
@@ -1759,10 +1759,10 @@ void UpdateBowlState(struct ItemObject *item) {
     s32 state;
 
     state = item->mStatus.mState;
-    if (state == 0) {
+    if (state == ITEM_STATE_HIDDEN) {
         return;
     }
-    if (state != 1) {
+    if (state != ITEM_STATE_FREE) {
         return;
     }
     UpdatePlacedBowl(item);
@@ -1805,7 +1805,7 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     holder = NULL;
     if (chain->mEndsSwapped == TRUE && dog) {
         holder = dog;
-    } else if (!chain->mEndsSwapped && item->mStatus.mState == 7 && dog != NULL) {
+    } else if (!chain->mEndsSwapped && item->mStatus.mState == ITEM_STATE_DOGS_GRAB && dog != NULL) {
         holder = GetDogObject(item->mStatus.mSecondHolderIndex);
     }
     if (holder != NULL) {
@@ -1886,7 +1886,7 @@ void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     holder = NULL;
     if (!chain->mEndsSwapped && dog != NULL) {
         holder = dog;
-    } else if (chain->mEndsSwapped == TRUE && item->mStatus.mState == 7 && dog) {
+    } else if (chain->mEndsSwapped == TRUE && item->mStatus.mState == ITEM_STATE_DOGS_GRAB && dog) {
         holder = GetDogObject(item->mStatus.mSecondHolderIndex);
     }
     if (holder != NULL) {
@@ -2028,7 +2028,7 @@ void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
 void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct PointChain *chain;
 
-    InitItem(item, 0x30);
+    InitItem(item, ITEM_KIND_STRING_TOY);
     item->mEnterStateCallback = EnterStringToyState;
     item->mUpdateStateCallback = UpdateStringToyItem;
     item->mRemoveCallback = NopRemoveStringItem;
@@ -2076,10 +2076,10 @@ void EnterStringToyState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             chain = item->mWork;
             ShowItem(item);
             item->mModelObject.mModelFlags |= MODEL_FLAG_CAMERA_WITH_BASE;
@@ -2087,11 +2087,11 @@ void EnterStringToyState(struct ItemObject *item) {
             PlacePointChain(chain, &frontPos);
             chain->mEndsSwapped = FALSE;
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             GetStringToyWork_inline(item)->mEndsSwapped = FALSE;
             item->mStatus.mMoveLevel = 0;
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             dog = GetDogObject(item->mStatus.mHolderIndex);
             if (!item->mIsHolderNotified) {
                 NopDogHoldItem(dog);
@@ -2099,19 +2099,19 @@ void EnterStringToyState(struct ItemObject *item) {
             }
             item->mPosCopy = item->mMotion.mPos;
             return;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             GetDogObject(item->mStatus.mHolderIndex);
             return;
-        case 6:
+        case ITEM_STATE_DRAG_GRAB:
             GetDogObject(item->mStatus.mHolderIndex);
             return;
-        case 7:
+        case ITEM_STATE_DOGS_GRAB:
             GetDogObject(item->mStatus.mHolderIndex);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             GetDogObject(item->mStatus.mHolderIndex);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
         default:
             return;
     }
@@ -2144,14 +2144,14 @@ void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin) {
     MovePointChain(chain, gStringToyVelocityScale, gStringToyGravity);
     if (CollideChainFloor(chain, gStringToyPointRadius, gStringToyFloorKeepScale)) {
         floorChain = item->mWork;
-        if (item->mStatus.mState == 1) {
+        if (item->mStatus.mState == ITEM_STATE_FREE) {
             GetChainPointVelocity(floorChain, 2, &floorVelocity);
             PlayItemSoundValue(&item->mSound, 0, VEC_Mag(&floorVelocity));
         }
     }
     if (CollideChainWall(chain, gStringToyPointRadius, ComputeItemWallRadius(item->mStatus.mActiveFrames, 0x1000))) {
         edgeChain = item->mWork;
-        if (item->mStatus.mState == 1) {
+        if (item->mStatus.mState == ITEM_STATE_FREE) {
             GetChainPointVelocity(edgeChain, 2, &edgeVelocity);
             PlayItemSoundValue(&item->mSound, 1, VEC_Mag(&edgeVelocity));
         }
@@ -2181,7 +2181,7 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
         if (dog != NULL && dogIndex != item->mStatus.mHolderIndex &&
             CollideChainDog(chain, dogIndex, gStringToyDogRadius)) {
             isHit = TRUE;
-            if (item->mStatus.mState == 1) {
+            if (item->mStatus.mState == ITEM_STATE_FREE) {
                 speedY = item->mMotion.mVelocity.y;
                 if (speedY <= 0) {
                     speedY = -speedY;
@@ -2194,7 +2194,7 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
     }
     if (isHit) {
         hitChain = item->mWork;
-        if (item->mStatus.mState == 1) {
+        if (item->mStatus.mState == ITEM_STATE_FREE) {
             GetChainPointVelocity(hitChain, 2, &velocity);
             PlayItemSoundValue(&item->mSound, 2, VEC_Mag(&velocity));
         }
@@ -2204,14 +2204,14 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
         if (dog != NULL && dogIndex != item->mStatus.mHolderIndex &&
             IsDogTouchingChain(chain, dogIndex, gStringToyGrabRadius) && IsDogInCatchWindow(dog) && RollDogCatch(dog)) {
             switch (item->mStatus.mState) {
-                case 3:
+                case ITEM_STATE_DRAG:
                     RequestItemDragGrab(item, 0x2ccc, dogIndex);
                     return;
-                case 1:
+                case ITEM_STATE_FREE:
                     RequestItemDogCatch(item, dogIndex);
                     return;
-                case 4:
-                case 5:
+                case ITEM_STATE_DOG_CATCH:
+                case ITEM_STATE_DOG_HOLD:
                     RequestItemDogsGrab(item, 0x2ccc, dogIndex);
                     return;
             }

@@ -166,12 +166,12 @@ void UpdateStringToyItem(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateStringToyPoints(item, NULL, NULL);
             CollideStringToyWithDogs(item);
             ComputeStringToyRotations(item);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             GetFieldControl(item->mStatus.mControlIndex);
             chain = item->mWork;
             GetPosAheadOfCamera(item, aheadPos, 0x8000);
@@ -197,16 +197,16 @@ void UpdateStringToyItem(struct ItemObject *item) {
             RequestItemDrag(item);
             PlayItemSound(&item->mSound, 5);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateStringToyDrag(item);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             UpdateCaughtStringToy(item);
             return;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             UpdateStringToyDogHeld(item);
             return;
-        case 6:
+        case ITEM_STATE_DRAG_GRAB:
             GetFieldControl(item->mStatus.mControlIndex);
             GetDogObject(item->mStatus.mHolderIndex);
             dragGrabResult = UpdateStringToyPulled(item);
@@ -225,10 +225,10 @@ void UpdateStringToyItem(struct ItemObject *item) {
                     return;
             }
             break;
-        case 7:
+        case ITEM_STATE_DOGS_GRAB:
             UpdateStringToyShared(item);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             GetFieldControl(item->mStatus.mControlIndex);
             GetDogObject(item->mStatus.mHolderIndex);
             holdGrabResult = UpdateStringToyPulled(item);
@@ -247,7 +247,7 @@ void UpdateStringToyItem(struct ItemObject *item) {
                     return;
             }
             break;
-        case 0:
+        case ITEM_STATE_HIDDEN:
         default:
             return;
     }
@@ -267,7 +267,7 @@ void PlaceStringToyItem(struct ItemObject *item) {
     if (shadow == NULL) {
         return;
     }
-    shadow->mModelObject.mModelFlags |= 1;
+    shadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     hiddenShadow = item->mShadow;
     hiddenShadow->mModelObject.mNode.mListFlags |= 1;
 }

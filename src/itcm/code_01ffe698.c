@@ -103,7 +103,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
             nodeBytes = dictBytes +
                         GetDictEntryValue_inline((NNSG3dResDictEntryHeader *) (dictBytes + entriesOffset), nodeIndex);
             translation = (Vec3 *) (nodeBytes + 4);
-            if (nodeIndex != 0 && (gCurrentModelObject->mModelFlags & 4) != 0) {
+            if (nodeIndex != 0 && (gCurrentModelObject->mModelFlags & MODEL_FLAG_NODE_DATA_TRANS) != 0) {
                 if ((((NNSG3dResNodeData *) nodeBytes)->mFlag & 1) != 0) {
                     jointResult->mFlag |= JOINT_RESULT_NO_MOVE;
                 } else {

@@ -8,7 +8,7 @@
 #include "main/data_021314d4.h"
 
 void InitBallAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0);
+    InitItem(item, ITEM_KIND_TENNIS_BALL);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallState;
     item->mRemoveCallback = RemoveBallItem;
@@ -19,7 +19,7 @@ void InitBallAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mHitRadius = 0x666;
     item->mGripThickness = 0x333;
     item->mGripOffsetKind = 1;
-    item->mModelObject.mModelFlags |= 8;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_SINGLE_SHAPE;
     item->mModelObject.mMatId = 0;
     item->mModelObject.mShpId = 0;
 }
@@ -36,7 +36,7 @@ void InitBallDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mHitRadius = 0x666;
     item->mGripThickness = 0x333;
     item->mGripOffsetKind = 1;
-    item->mModelObject.mModelFlags |= 8;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_SINGLE_SHAPE;
     item->mModelObject.mMatId = 0;
     item->mModelObject.mShpId = 0;
 }
@@ -59,16 +59,16 @@ void EnterBallState(struct ItemObject *itemArg) {
 
     state = itemArg->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(itemArg);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             ShowItem(itemArg);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             itemArg->mStatus.mMoveLevel = 0;
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             rightZ = itemArg->mMotion.mRotation.mRows[0].z;
             rightY = itemArg->mMotion.mRotation.mRows[0].y;
             right.x = itemArg->mMotion.mRotation.mRows[0].x;
@@ -95,13 +95,13 @@ void EnterBallState(struct ItemObject *itemArg) {
             itemArg->mMotion.mRotation.mRows[2].y = look.y;
             itemArg->mMotion.mRotation.mRows[2].z = look.z;
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             StartItemGrip(itemArg);
             return;
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
+        case ITEM_STATE_PEN_GRAB:
         default:
             return;
     }

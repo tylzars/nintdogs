@@ -20,14 +20,14 @@ void UpdateRecordState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             OpenRecordPlayer(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateRecordPlayer(item);
             return;
-        case 0:
-        case 1:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_FREE:
         default:
             return;
     }
@@ -36,7 +36,7 @@ void UpdateRecordState(struct ItemObject *item) {
 void DrawRecordPlayer(struct ItemObject *item) {
     struct RecordPlayer *player;
 
-    if (item->mStatus.mState != 3) {
+    if (item->mStatus.mState != ITEM_STATE_DRAG) {
         return;
     }
     player = item->mWork;

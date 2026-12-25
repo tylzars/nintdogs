@@ -2,6 +2,18 @@
 
 #include "types.h"
 
+#define ITEM_MODEL_BUBBLE 0x1d
+#define ITEM_MODEL_BUBBLE_COPY 0x1e
+#define ITEM_MODEL_BOWL_A 0x2c
+#define ITEM_MODEL_BOWL_D 0x2d
+#define ITEM_MODEL_BOWL_E 0x2e
+#define ITEM_MODEL_FOOD_A 0x2f
+#define ITEM_MODEL_FOOD_B 0x30
+#define ITEM_MODEL_FOOD_C 0x31
+#define ITEM_MODEL_WATER 0x32
+#define ITEM_MODEL_MILK 0x33
+#define ITEM_MODEL_SHADOW 0x5e
+
 struct ModelLoader;
 struct DogObject;
 

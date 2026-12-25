@@ -26,71 +26,71 @@ s32 GetItemObjectCount(s32 kind) {
 
 s32 GetItemCategory(s32 kind) {
     switch (kind) {
-        case 0:
-        case 1:
+        case ITEM_KIND_TENNIS_BALL:
+        case ITEM_KIND_SOCCER_BALL:
         case ITEM_KIND_SOUND_BALL:
-        case 3:
+        case ITEM_KIND_MUSHROOM_BALL:
             return 4;
-        case 0x35:
-        case 0x36:
-        case 0x37:
+        case ITEM_KIND_FOOD_A:
+        case ITEM_KIND_FOOD_B:
+        case ITEM_KIND_FOOD_C:
             return 0;
-        case 0x38:
-        case 0x39:
+        case ITEM_KIND_WATER:
+        case ITEM_KIND_MILK:
             return 1;
-        case 0x3a:
-        case 0x3b:
+        case ITEM_KIND_BISCUIT:
+        case ITEM_KIND_JERKY:
             return 2;
-        case 0x6b:
-        case 0x6c:
-        case 0x6d:
+        case ITEM_KIND_TROPHY_GD:
+        case ITEM_KIND_TROPHY_SV:
+        case ITEM_KIND_TROPHY_BR:
             return 3;
-        case 0x30:
+        case ITEM_KIND_STRING_TOY:
             return 6;
-        case 0x31:
+        case ITEM_KIND_BALLOON:
             return 7;
-        case 0x3e:
-        case 0x3f:
+        case ITEM_KIND_BRUSH_LONG:
+        case ITEM_KIND_BRUSH:
             return 8;
-        case 0x6e:
+        case ITEM_KIND_SPONGE:
             return 9;
-        case 0x6f:
+        case ITEM_KIND_SHOWER:
             return 0xa;
-        case 0x40:
-        case 0x41:
-        case 0x42:
+        case ITEM_KIND_CAR:
+        case ITEM_KIND_CAR_KUPPA:
+        case ITEM_KIND_CAR_PEACH:
             return 0xb;
-        case 0x43:
-        case 0x44:
+        case ITEM_KIND_HELICOPTER:
+        case ITEM_KIND_COMBAT_HELICOPTER:
             return 0xc;
-        case 0x4b:
+        case ITEM_KIND_WIND_UP_TOY:
         case 0x4c:
-        case 0x4d:
+        case ITEM_KIND_TOY_BIRD:
             return 0xd;
-        case 0x4e:
+        case ITEM_KIND_ROPE:
             return 0xe;
-        case 0x1d:
-        case 0x1e:
-        case 0x1f:
-        case 0x20:
+        case ITEM_KIND_POT_A:
+        case ITEM_KIND_POT_B:
+        case ITEM_KIND_POT_C:
+        case ITEM_KIND_POT_D:
             return 0xf;
-        case 0x4f:
+        case ITEM_KIND_PIANO:
             return 0x11;
-        case 0x70:
-        case 0x71:
+        case ITEM_KIND_ITEM_BOX_A:
+        case ITEM_KIND_ITEM_BOX_B:
             return 0x13;
-        case 0x72:
-        case 0x73:
-        case 0x74:
+        case ITEM_KIND_WALK_DUST_A:
+        case ITEM_KIND_WALK_DUST_B:
+        case ITEM_KIND_WALK_DUST_C:
             return 0x14;
         default:
-            if (kind >= 0x21 && kind <= 0x2f) {
+            if (kind >= ITEM_KIND_FRISBEE_A && kind <= ITEM_KIND_FRISBEE_G) {
                 return 5;
             }
-            if (kind >= 0x46 && kind <= 0x4a) {
+            if (kind >= ITEM_KIND_MBOX_A && kind <= ITEM_KIND_MBOX_C) {
                 return 0x10;
             }
-            if (kind >= 0x50 && kind <= 0x64) {
+            if (kind >= ITEM_KIND_RECORD_PERSONALITY_1 && kind <= ITEM_KIND_RECORD_WHITE) {
                 return 0x12;
             }
             return -1;
@@ -99,43 +99,43 @@ s32 GetItemCategory(s32 kind) {
 
 s32 GetItemHitClass(s32 kind) {
     switch (kind) {
-        case 0x1a:
-        case 0x3a:
-        case 0x3b:
+        case ITEM_KIND_DIAMOND:
+        case ITEM_KIND_BISCUIT:
+        case ITEM_KIND_JERKY:
             return 0;
-        case 1:
-        case 0xa:
-        case 0xe:
-        case 0xf:
-        case 0x10:
-        case 0x11:
-        case 0x12:
-        case 0x18:
-        case 0x32:
-        case 0x4d:
+        case ITEM_KIND_SOCCER_BALL:
+        case ITEM_KIND_DICE:
+        case ITEM_KIND_SHOE_A:
+        case ITEM_KIND_SHOE_B:
+        case ITEM_KIND_SHOE_C:
+        case ITEM_KIND_SHOE_D:
+        case ITEM_KIND_SHOE_E:
+        case ITEM_KIND_BEAR:
+        case ITEM_KIND_DOG_DOLL:
+        case ITEM_KIND_TOY_BIRD:
             return 2;
-        case 9:
-        case 0xd:
-        case 0x13:
-        case 0x1c:
-        case 0x43:
-        case 0x44:
-        case 0x4b:
+        case ITEM_KIND_SHUTTLE:
+        case ITEM_KIND_BOTTLE:
+        case ITEM_KIND_EARTH:
+        case ITEM_KIND_BOOK_A:
+        case ITEM_KIND_HELICOPTER:
+        case ITEM_KIND_COMBAT_HELICOPTER:
+        case ITEM_KIND_WIND_UP_TOY:
             return 3;
-        case 0x15:
-        case 0x16:
-        case 0x19:
-        case 0x1d:
-        case 0x1e:
-        case 0x1f:
-        case 0x20:
-        case 0x2e:
-        case 0x40:
-        case 0x41:
-        case 0x42:
+        case ITEM_KIND_MOAI:
+        case ITEM_KIND_METEO:
+        case ITEM_KIND_GOLD:
+        case ITEM_KIND_POT_A:
+        case ITEM_KIND_POT_B:
+        case ITEM_KIND_POT_C:
+        case ITEM_KIND_POT_D:
+        case ITEM_KIND_FRISBEE_O:
+        case ITEM_KIND_CAR:
+        case ITEM_KIND_CAR_KUPPA:
+        case ITEM_KIND_CAR_PEACH:
             return 4;
     }
-    if (kind >= 0x21 && kind <= 0x2f) {
+    if (kind >= ITEM_KIND_FRISBEE_A && kind <= ITEM_KIND_FRISBEE_G) {
         return 2;
     }
     return 1;
@@ -165,7 +165,7 @@ struct ItemManager *CreateItemManager(s32 *heap) {
     }
     gItemManager->mItemCount = 0;
     gItemManager->mLoadKind = -1;
-    gItemManager->mLoadStatus = 0;
+    gItemManager->mLoadStatus = ITEM_LOAD_IDLE;
     gItemManager->mFreeItemsRequested = FALSE;
     gItemManager->mLoader = CreateModelLoader(heap);
     gItemManager->mLoader->mModelCallback = ItemLoadCallback;
@@ -210,7 +210,9 @@ struct ItemObject *FindDogHeldItem(s32 dogIndex) {
         }
         if (item != NULL) {
             state = item->mStatus.mState;
-            isSkipped = state == 0 || state == 2 ? TRUE : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
+            isSkipped = state == ITEM_STATE_HIDDEN || state == ITEM_STATE_AWAIT_TOUCH
+                            ? TRUE
+                            : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
             if (!isSkipped) {
                 if (dogIndex == item->mStatus.mHolderIndex) {
                     return item;
@@ -295,7 +297,7 @@ BOOL IsAnyItemTouchHeld(void) {
         }
         if (item != NULL) {
             state = item->mStatus.mState;
-            if (state == 3 || state == 6 || state == 8) {
+            if (state == ITEM_STATE_DRAG || state == ITEM_STATE_DRAG_GRAB || state == ITEM_STATE_PEN_GRAB) {
                 isHeld = TRUE;
             } else {
                 isHeld = FALSE;
@@ -420,7 +422,7 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
             loader = gItemManager->mLoader;
             ResetModelRequests(loader);
             AddItemModelRequest(loader, modelIndex, objectCount, 0x218);
-            AddItemModelRequest(loader, 0x5e, objectCount, 0x88);
+            AddItemModelRequest(loader, ITEM_MODEL_SHADOW, objectCount, 0x88);
             StartModelLoad(loader);
         } else {
             plainLoader = gItemManager->mLoader;

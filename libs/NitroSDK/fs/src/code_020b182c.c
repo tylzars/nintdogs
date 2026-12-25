@@ -32,7 +32,7 @@ void HitDogWithItem(struct DogObject *dog, struct ItemObject *item) {
 }
 
 void RequestDogHitEvent(struct ItemObject *item, struct DogObject *dog, s32 level) {
-    if (item->mStatus.mState != 1) {
+    if (item->mStatus.mState != ITEM_STATE_FREE) {
         return;
     }
     if (gFieldSetup->mMode == 1) {
@@ -121,7 +121,7 @@ void PushItemOffDog(struct ItemObject *item, Vec3 *push, s32 shift) {
     if (item->mMotion.mVelocity.z < -0x99a) {
         item->mMotion.mVelocity.z = -0x99a;
     }
-    if (item->mStatus.mState != 1) {
+    if (item->mStatus.mState != ITEM_STATE_FREE) {
         return;
     }
     speedY = item->mMotion.mVelocity.y;

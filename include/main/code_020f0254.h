@@ -3,6 +3,16 @@
 #include "main/data_021479ec.h"
 #include "code_0209fc40.h"
 
+#define ITEM_LIST_STATE_INPUT 0
+#define ITEM_LIST_STATE_PRESSED 1
+#define ITEM_LIST_STATE_OPEN_DETAIL 2
+#define ITEM_LIST_STATE_BACK 3
+#define ITEM_LIST_STATE_DETAIL_IN 4
+#define ITEM_LIST_STATE_DETAIL 5
+#define ITEM_LIST_STATE_DETAIL_OUT 6
+#define ITEM_LIST_STATE_DETAIL_END 7
+#define ITEM_LIST_STATE_DONE (-1)
+
 struct ItemScrollTable {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u16 mScrollByKind[6];

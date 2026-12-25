@@ -41,7 +41,7 @@ void InitToyBirdItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     char jointPath[64];
     char patternPath[64];
 
-    InitItem(item, 0x4d);
+    InitItem(item, ITEM_KIND_TOY_BIRD);
     item->mEnterStateCallback = EnterToyBirdState;
     item->mUpdateStateCallback = UpdateToyBirdState;
     item->mRemoveCallback = RemoveToyBirdItem;
@@ -81,17 +81,17 @@ void EnterToyBirdState(struct ItemObject *ptr) {
     struct NsbcaAnim *jointAnim;
 
     switch (item->mStatus.mState) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(ptr);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             ShowItem(ptr);
             patternAnim = item->mModelObject.mNsbtpAnims;
             jointAnim = item->mModelObject.mNsbcaAnims;
             jointAnim->mFrameState.mFrameIndex = 0;
             patternAnim->mPlayMode.mFrameIndex = 0;
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             work = item->mWork;
             item->mStatus.mMoveLevel = 0;
             patternAnim = item->mModelObject.mNsbtpAnims;
@@ -101,7 +101,7 @@ void EnterToyBirdState(struct ItemObject *ptr) {
             work->mRecordingPlayed = FALSE;
             StartItemMicRecording(&item->mSound);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             rowXz = item->mMotion.mRotation.mRows[0].z;
             rowXy = item->mMotion.mRotation.mRows[0].y;
             axisX.x = item->mMotion.mRotation.mRows[0].x;
@@ -126,13 +126,13 @@ void EnterToyBirdState(struct ItemObject *ptr) {
             item->mMotion.mRotation.mRows[2].y = axisZ.y;
             item->mMotion.mRotation.mRows[2].z = axisZ.z;
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             StartItemGrip(ptr);
             return;
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
+        case ITEM_STATE_PEN_GRAB:
         default:
             return;
     }
@@ -189,7 +189,7 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
     OffsetToyBirdPos_inline(offsetY, &axisY, &item->mMotion.mPos);
     OffsetToyBirdPos_inline(gToyBirdOffsetZ, &axisZ, &item->mMotion.mPos);
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0 && !gItemManager->mFreeItemsRequested &&
-        item->mNextState == 3 && IsMicWaveRecording()) {
+        item->mNextState == ITEM_STATE_DRAG && IsMicWaveRecording()) {
         return;
     }
     if (work->mRecordingPlayed) {
@@ -274,7 +274,7 @@ void UpdateToyBirdState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             pos = &item->mMotion.mPos;
             rowYz = item->mMotion.mRotation.mRows[1].z;
@@ -292,26 +292,26 @@ void UpdateToyBirdState(struct ItemObject *item) {
             backPos = &item->mMotion.mPos;
             AddScaledVec3(-gToyBirdOffsetZ, &axisZ, backPos, backPos);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateDraggedToyBird(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateToyBirdFlight(item);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             pParams = &params;
             *pParams = gToyBirdCaughtParams;
             UpdateCaughtItem(item, CollideToyBird, pParams);
             return;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             UpdatePenGrabbedItem(item);
             return;
-        case 0:
-        case 6:
-        case 7:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
         default:
             return;
     }
@@ -320,7 +320,7 @@ void UpdateToyBirdState(struct ItemObject *item) {
 void InitPotAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct PotWork *work;
 
-    InitItem(item, 0x1d);
+    InitItem(item, ITEM_KIND_POT_A);
     item->mEnterStateCallback = EnterPotState;
     item->mUpdateStateCallback = UpdatePotState;
     item->mRemoveCallback = NopRemovePotItem;
@@ -333,7 +333,7 @@ void InitPotAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitPotBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct PotWork *work;
 
-    InitItem(item, 0x1e);
+    InitItem(item, ITEM_KIND_POT_B);
     item->mEnterStateCallback = EnterPotState;
     item->mUpdateStateCallback = UpdatePotState;
     item->mRemoveCallback = NopRemovePotItem;
@@ -346,7 +346,7 @@ void InitPotBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitPotCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct PotWork *work;
 
-    InitItem(item, 0x1f);
+    InitItem(item, ITEM_KIND_POT_C);
     item->mEnterStateCallback = EnterPotState;
     item->mUpdateStateCallback = UpdatePotState;
     item->mRemoveCallback = NopRemovePotItem;
@@ -359,7 +359,7 @@ void InitPotCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void InitPotDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct PotWork *work;
 
-    InitItem(item, 0x20);
+    InitItem(item, ITEM_KIND_POT_D);
     item->mEnterStateCallback = EnterPotState;
     item->mUpdateStateCallback = UpdatePotState;
     item->mRemoveCallback = NopRemovePotItem;
@@ -379,16 +379,16 @@ void RollPotMoney(struct ItemObject *item) {
     work = item->mWork;
     ShowItem(item);
     roll = OS_GetTick() % 100;
-    if (item->mStatus.mKind == 0x20) {
+    if (item->mStatus.mKind == ITEM_KIND_POT_D) {
         work->mMoney = roll * 1900 / 99 + 100;
         work->mPrizeTier = 1;
-    } else if (roll >= 99 && item->mStatus.mKind == 0x1f) {
+    } else if (roll >= 99 && item->mStatus.mKind == ITEM_KIND_POT_C) {
         work->mMoney = 1000000;
         work->mPrizeTier = 6;
-    } else if (roll >= 99 && item->mStatus.mKind == 0x1e) {
+    } else if (roll >= 99 && item->mStatus.mKind == ITEM_KIND_POT_B) {
         work->mMoney = 300000;
         work->mPrizeTier = 5;
-    } else if (roll >= 95 && item->mStatus.mKind == 0x1f) {
+    } else if (roll >= 95 && item->mStatus.mKind == ITEM_KIND_POT_C) {
         work->mMoney = (roll - 95) * 20000 + 100000;
         work->mPrizeTier = 4;
     } else if (roll >= 90 && (u16) (s16) (item->mStatus.mKind - 0x1e) <= 1) {

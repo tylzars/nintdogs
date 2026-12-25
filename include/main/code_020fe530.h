@@ -2,6 +2,9 @@
 
 #include "code_02071e20.h"
 
+#define ITEM_CATEGORY_UNGROUPED 7
+#define ITEM_CATEGORY_NONE (-1)
+
 struct KeyboardScene;
 
 // ItemGroupScene.mState

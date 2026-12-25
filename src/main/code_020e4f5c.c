@@ -300,7 +300,7 @@ void UpdateBathFieldState(struct FieldControl *control) {
                 default:
                     return;
                 case 0:
-                    if (gConsole->mKeepPressDone == 1) {
+                    if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                         control->mStep = 2;
                         control->mStateFrames = 0;
                         control->mExitCode = 7;
@@ -315,15 +315,15 @@ void UpdateBathFieldState(struct FieldControl *control) {
                         return;
                     }
                     modeChoice = GetShowerModeChoice();
-                    itemId = -1;
+                    itemId = ITEM_KIND_NONE;
                     if (modeChoice != 1) {
                         if (modeChoice == 2) {
-                            itemId = 0x6e;
+                            itemId = ITEM_KIND_SPONGE;
                         }
                     } else {
                         itemId = 0x6f;
                     }
-                    if (itemId == -1) {
+                    if (itemId == ITEM_KIND_NONE) {
                         return;
                     }
                     if (control->mItemId == itemId) {
@@ -371,7 +371,7 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
                 case 0:
                     itemManager = gItemManager;
                     brush = itemManager->mItemCount <= 0 ? NULL : itemManager->mItems[0];
-                    if (gConsole->mKeepPressDone == 1) {
+                    if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                         control->mStep = 2;
                         control->mStateFrames = 0;
                         control->mExitCode = 7;

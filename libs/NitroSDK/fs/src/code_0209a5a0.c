@@ -4,6 +4,7 @@
 #include "main/code_020cf19c.h"
 #include "main/data_021479ec.h"
 #include "main/code_020ee564.h"
+#include "main/code_020fe530.h"
 
 void NopSetupKennelTopSceneLeave(void) {}
 
@@ -141,7 +142,7 @@ s32 CollectShopItems(struct ItemEntry *out, s32 outSize, s32 shopBits) {
     item = gItemTable;
     dest = out;
     count = 0;
-    while (item->mCategory != -1) {
+    while (item->mCategory != ITEM_CATEGORY_NONE) {
         bits = item->mShopBits;
         isListed = FALSE;
         if ((bits & shopBits) != 0) {
@@ -197,7 +198,7 @@ s32 CollectUnwornItemsHeldCount(struct ItemEntry *out, s32 outSize, s32 category
     dest = out;
     count = 0;
     RefreshItemCounts();
-    while (item->mCategory != -1) {
+    while (item->mCategory != ITEM_CATEGORY_NONE) {
         wornCount = 0;
         if (category == 4) {
             for (dogIndex = 0; dogIndex < CountDogs(); dogIndex++) {
@@ -206,7 +207,8 @@ s32 CollectUnwornItemsHeldCount(struct ItemEntry *out, s32 outSize, s32 category
                 }
             }
         }
-        if (item->mCategory == category && (held = item->mCount) > wornCount && item->mShopBits != 0x80) {
+        if (item->mCategory == category && (held = item->mCount) > wornCount &&
+            item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
             *dest = *item;
             dest++;
             count++;
@@ -228,7 +230,7 @@ s32 CollectUnwornItems(struct ItemEntry *out, s32 outSize, s32 category) {
     dest = out;
     count = 0;
     RefreshItemCounts();
-    while (item->mCategory != -1) {
+    while (item->mCategory != ITEM_CATEGORY_NONE) {
         wornCount = 0;
         if (category == 4) {
             for (dogIndex = 0; dogIndex < CountDogs(); dogIndex++) {
@@ -237,9 +239,10 @@ s32 CollectUnwornItems(struct ItemEntry *out, s32 outSize, s32 category) {
                 }
             }
         }
-        if (item->mCategory == category && (held = item->mCount) > wornCount && item->mShopBits != 0x80) {
+        if (item->mCategory == category && (held = item->mCount) > wornCount &&
+            item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
             *dest = *item;
-            if (item->mCategory == 4) {
+            if (item->mCategory == ITEM_CATEGORY_ACCESSORY) {
                 dest->mCount -= wornCount;
             }
             dest++;
@@ -265,7 +268,7 @@ s32 CollectFilteredItems(struct ItemEntry *out, s32 outSize, s32 category) {
     dest = out;
     count = 0;
     RefreshItemCounts();
-    while (item->mCategory != -1) {
+    while (item->mCategory != ITEM_CATEGORY_NONE) {
         wornCount = 0;
         if (category == 4) {
             for (dogIndex = 0; dogIndex < CountDogs(); dogIndex++) {
@@ -302,8 +305,9 @@ s32 CollectOwnedItemsOfKind(struct ItemEntry *out, s32 outSize, s32 kind) {
     interiorId = GetInteriorId();
     item = gItemTable;
     RefreshItemCounts();
-    while (item->mCategory != -1) {
-        if (item->mKind == kind && item->mCount != 0 && ((item->mShopBits & 0x100) == 0 || interiorId != item->mId)) {
+    while (item->mCategory != ITEM_CATEGORY_NONE) {
+        if (item->mKind == kind && item->mCount != 0 &&
+            ((item->mShopBits & ITEM_SHOP_BIT_INTERIOR) == 0 || interiorId != item->mId)) {
             *dest = *item;
             dest++;
             count++;

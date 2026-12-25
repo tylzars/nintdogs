@@ -7,7 +7,7 @@
 void InitBiscuitItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct ItemPhysicsWork *work;
 
-    InitItem(item, 0x3a);
+    InitItem(item, ITEM_KIND_BISCUIT);
     item->mEnterStateCallback = EnterTreatState;
     item->mUpdateStateCallback = UpdateTreatState;
     item->mRemoveCallback = NopRemoveTreat;

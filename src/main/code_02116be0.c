@@ -15,57 +15,57 @@ const u16 gRecordDiscColors[4][4] = {{0x14a5, 0x398c, 0x199a, 0x199a},
                                      {0x73de, 0x5f18, 0x2a9e, 0x3efc}};
 
 void InitRecordItem50(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x50);
+    InitItem(item, ITEM_KIND_RECORD_PERSONALITY_1);
     InitRecordItem(item, heap, 0);
 }
 
 void InitRecordItem51(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x51);
+    InitItem(item, ITEM_KIND_RECORD_PERSONALITY_2);
     InitRecordItem(item, heap, 0);
 }
 
 void InitRecordItem52(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x52);
+    InitItem(item, ITEM_KIND_RECORD_PERSONALITY_3);
     InitRecordItem(item, heap, 0);
 }
 
 void InitRecordItem53(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x53);
+    InitItem(item, ITEM_KIND_RECORD_PERSONALITY_4);
     InitRecordItem(item, heap, 0);
 }
 
 void InitRecordItem54(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x54);
+    InitItem(item, ITEM_KIND_RECORD_PERSONALITY_5);
     InitRecordItem(item, heap, 0);
 }
 
 void InitRecordItem55(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x55);
+    InitItem(item, ITEM_KIND_RECORD_ACTION_1);
     InitRecordItem(item, heap, 1);
 }
 
 void InitRecordItem56(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x56);
+    InitItem(item, ITEM_KIND_RECORD_ACTION_2);
     InitRecordItem(item, heap, 1);
 }
 
 void InitRecordItem57(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x57);
+    InitItem(item, ITEM_KIND_RECORD_ACTION_3);
     InitRecordItem(item, heap, 1);
 }
 
 void InitRecordItem58(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x58);
+    InitItem(item, ITEM_KIND_RECORD_ACTION_4);
     InitRecordItem(item, heap, 1);
 }
 
 void InitRecordItem59(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x59);
+    InitItem(item, ITEM_KIND_RECORD_ACTION_5);
     InitRecordItem(item, heap, 1);
 }
 
 void InitRecordItem5a(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x5a);
+    InitItem(item, ITEM_KIND_RECORD_ACTION_6);
     InitRecordItem(item, heap, 1);
 }
 
@@ -115,7 +115,7 @@ void InitRecordItem63(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitRecordItem64(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x64);
+    InitItem(item, ITEM_KIND_RECORD_WHITE);
     InitRecordItem(item, heap, 3);
 }
 

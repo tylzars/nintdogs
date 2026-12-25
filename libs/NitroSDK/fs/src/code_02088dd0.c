@@ -105,7 +105,7 @@ void LoadAreaSound(s32 areaId) {
     NNS_SndHeapLoadState(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
     gSoundWork.mSeqHeapLevel = -1;
     SetTalkVolumePercent(0x64);
-    gItemSoundWork.mRecordKind = -1;
+    gItemSoundWork.mRecordKind = ITEM_KIND_NONE;
     gItemSoundWork.mItemKind = -1;
     gSoundWork.mScreenSoundKind = -1;
     gMusic.mIsLoweredForMessage = FALSE;
@@ -182,7 +182,7 @@ void StartScreenSound(s32 kind) {
 
     gSoundWork.mScreenSoundKind = kind;
     SetTalkVolumePercent(0x64);
-    gItemSoundWork.mRecordKind = -1;
+    gItemSoundWork.mRecordKind = ITEM_KIND_NONE;
     gItemSoundWork.mItemKind = -1;
     gMusic.mIsLoweredForMessage = FALSE;
     switch (kind) {

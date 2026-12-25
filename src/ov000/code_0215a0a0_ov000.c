@@ -107,14 +107,14 @@ void InitShopScreen(s32 shopKind) {
     SetConsoleMainOamBuffer(gShopOamBuffers->mMainOam);
     SetConsoleSubOamBuffer(gShopOamBuffers->mSubOam);
     switch (shopKind) {
-        case 0:
-        case 3:
+        case SHOP_KIND_NORMAL:
+        case SHOP_KIND_REFORM:
             RequestShopScene(shopKind);
             break;
-        case 1:
+        case SHOP_KIND_DISCOUNT:
             RequestShopKind1Scene();
             break;
-        case 2:
+        case SHOP_KIND_RECYCLE:
             RequestRecycleGroupScene();
             break;
     }

@@ -110,7 +110,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
         work->mNoBlowFrames++;
         if (work->mNoBlowFrames >= 0xa) {
             work->mNoBlowFrames = 0xa;
-            if (item->mStatus.mState != 3) {
+            if (item->mStatus.mState != ITEM_STATE_DRAG) {
                 item->mModelObject.mScale.x -= 0x29;
                 shrunk = item->mModelObject.mScale.x;
                 if (shrunk < BALLOON_SCALE_MIN) {

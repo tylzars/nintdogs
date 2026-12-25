@@ -19,6 +19,7 @@
 #include "code_02087034.h"
 #include "main/code_02111ea4.h"
 #include "code_0207c208.h"
+#include "code_020a6ff8.h"
 #define DOG_ACCE_LOAD_ARCHIVE 0
 #define DOG_ACCE_LOAD_MODEL 1
 
@@ -181,7 +182,7 @@ void UpdateDogAcceLoad(void) {
                 SetModelDiffuse(slot->mModelObject, 0x7fff);
                 SetModelLightFlags(slot->mModelObject, 3);
                 object = slot->mModelObject;
-                object->mModelObject.mModelFlags |= 8;
+                object->mModelObject.mModelFlags |= MODEL_FLAG_SINGLE_SHAPE;
                 object->mModelObject.mMatId = 0;
                 object->mModelObject.mShpId = 0;
                 if (gDogAcce->mSlotCallback) {

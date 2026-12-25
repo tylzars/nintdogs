@@ -22,10 +22,10 @@ void UpdateHeliState(struct ItemObject *item) {
     switch (state) {
         default:
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             RequestItemFree(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateHeliFlight(item);
             return;
     }
@@ -72,7 +72,7 @@ void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
     work->mIsSkidding = FALSE;
     itemKind = item->mStatus.mKind;
     switch (itemKind) {
-        case 0x40:
+        case ITEM_KIND_CAR:
             item->mRadius = 0x333;
             item->mStatus.mReactionOverride = DOG_ITEM_REACTION_NEUTRAL;
             item->mStatus.mShadowScale = 0x5dc;
@@ -81,7 +81,7 @@ void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
             work->mTurnBoost = 0x1d0;
             work->mTurnRate = 0xd0;
             break;
-        case 0x41:
+        case ITEM_KIND_CAR_KUPPA:
             item->mRadius = 0x333;
             item->mStatus.mReactionOverride = DOG_ITEM_REACTION_DISLIKE;
             item->mStatus.mShadowScale = 0x708;
@@ -90,7 +90,7 @@ void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
             work->mTurnBoost = 0x1d0;
             work->mTurnRate = 0xd0;
             break;
-        case 0x42:
+        case ITEM_KIND_CAR_PEACH:
             item->mRadius = 0x333;
             item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
             item->mStatus.mShadowScale = 0x5dc;
@@ -118,12 +118,12 @@ void InitCarCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 
 void EnterCarState(struct ItemObject *item) {
     switch (item->mStatus.mState) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             ShowItem(item);
             return;
     }

@@ -5,6 +5,7 @@
 #include "main/data_02131ad8.h"
 #include "main/data_02131b24.h"
 #include "code_020a7924.h"
+#include "main/data_021314d4.h"
 
 const struct ItemTierWeights gPickItemTierWeights[4] = {{0x32, 0x14, 5}, {0x23, 0x14, 5}, {0x14, 0x14, 5}, {0, 0, 0}};
 
@@ -70,9 +71,9 @@ const struct ItemPickEntry *PickRandomItem(s32 statValue, BOOL useFirstColumns, 
         }
         if (roll < weightSum) {
             kind = gItemPickEntries[index].mKind;
-            if (((kind == 0 && gItemPickEntries[index].mId == 0x1c) ||
-                 (kind == 1 && gItemPickEntries[index].mId == 0x34) ||
-                 (kind == 1 && gItemPickEntries[index].mId == 0x35)) &&
+            if (((kind == 0 && gItemPickEntries[index].mId == ITEM_KIND_BOOK_A) ||
+                 (kind == 1 && gItemPickEntries[index].mId == ACCESSORY_ID_COLLER_Q) ||
+                 (kind == 1 && gItemPickEntries[index].mId == ACCESSORY_ID_COLLER_R)) &&
                 GetTrainerPoints() < 0x4e20) {
                 return gItemPickEntries;
             }

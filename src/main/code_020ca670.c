@@ -9,6 +9,9 @@
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "code_020861e0.h"
+#include "code_020a6ff8.h"
+#include "code_02077618.h"
+#include "code_020780c4.h"
 
 u16 *DrawTaggedTextProportional(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,
                                 struct TextAnchor alignX, struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing,
@@ -118,7 +121,7 @@ void *CreateModelObject(void *heap, u32 size, void *modelRes) {
 }
 
 void EnableModelJointBlend(struct ModelObject *object, NNSFndHeapHandle heap) {
-    object->mModelFlags = object->mModelFlags | 2;
+    object->mModelFlags = object->mModelFlags | MODEL_FLAG_BLEND_JOINTS;
     object->mModel->mRenderObj.mFuncBlendJnt = BlendJointAnim;
     InitBlendMtxs(object->mModel, heap);
 }

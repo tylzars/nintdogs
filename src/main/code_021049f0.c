@@ -9,6 +9,10 @@
 #include "sin_cos_table.h"
 #include "main/code_020ee564.h"
 
+#define BATH_BUTTON_NONE 0
+#define BATH_BUTTON_SHOWER 1
+#define BATH_BUTTON_SPONGE 2
+
 struct PanelHandlers gShowerModePanelHandlers = {
     InitShowerModePanel,         AdvanceShowerModePanel,     NopSetupShowerModePanelMain,  AdvanceShowerModePanelMain,
     NopSetupShowerModePanelOpen, AdvanceShowerModePanelOpen, NopSetupShowerModePanelClose, AdvanceShowerModePanelClose,
@@ -30,7 +34,7 @@ void InitShowerModePanel(struct ShowerModePanel *panel) {
     NNSG2dBinaryFileHeader *paletteFile;
 
     panel->mUnk_08 = 0;
-    panel->mSelectedButton = 0;
+    panel->mSelectedButton = BATH_BUTTON_NONE;
     panel->mPulsing = FALSE;
     panel->mPulseAngle = 0;
     panel->mButtonScale = 0x1000;
@@ -44,7 +48,7 @@ void InitShowerModePanel(struct ShowerModePanel *panel) {
     SetLayerPalette(0, paletteFile);
     SetCellPalette(0, 1, 1);
     SetCellPalette(0, 0, 1);
-    panel->mSelectedButton = 2;
+    panel->mSelectedButton = BATH_BUTTON_SPONGE;
     panel->mPressedButton = 2;
     SetCellOffset(0, 0, 2, 2);
     SetCellPalette(0, 0, 0);
@@ -68,10 +72,10 @@ void AdvanceShowerModePanel(struct ShowerModePanel *panel) {
     selected = panel->mSelectedButton;
     palette = 0;
     switch (selected) {
-        case 1:
+        case BATH_BUTTON_SHOWER:
             break;
-        case 2:
-        case 0:
+        case BATH_BUTTON_SPONGE:
+        case BATH_BUTTON_NONE:
             palette = 1;
             break;
     }
@@ -100,7 +104,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
     if (isTouched) {
         switch (rectIndex) {
             case 0:
-                panel->mSelectedButton = 2;
+                panel->mSelectedButton = BATH_BUTTON_SPONGE;
                 panel->mPressedButton = 2;
                 SetCellOffset(0, 0, 2, 2);
                 SetCellPalette(0, 0, 0);
@@ -108,7 +112,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
                 PlayShowerModeSound();
                 break;
             case 1:
-                panel->mSelectedButton = 1;
+                panel->mSelectedButton = BATH_BUTTON_SHOWER;
                 panel->mPressedButton = 1;
                 SetCellOffset(0, 1, 2, 2);
                 SetCellPalette(0, 0, 1);
@@ -124,7 +128,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
             SetCellOffset(0, 1, 0, 0);
         }
     }
-    if (panel->mSelectedButton == 1) {
+    if (panel->mSelectedButton == BATH_BUTTON_SHOWER) {
         panel->mPulsing = FALSE;
     } else if (!panel->mPulsing) {
         if (AreAllBathPartsWashed()) {

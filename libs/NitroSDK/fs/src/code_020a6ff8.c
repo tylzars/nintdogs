@@ -22,29 +22,29 @@ void SetItemShadow(struct ItemObject *item, struct ItemObject *shadow) {
     }
     SetModelPolygonId(&item->mShadow->mModelObject, TakePolygonId(1));
     hiddenShadow = item->mShadow;
-    hiddenShadow->mModelObject.mModelFlags |= 1;
+    hiddenShadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     unlistedShadow = item->mShadow;
     unlistedShadow->mModelObject.mNode.mListFlags |= 1;
     shapeShadow = item->mShadow;
-    shapeShadow->mModelObject.mModelFlags |= 8;
+    shapeShadow->mModelObject.mModelFlags |= MODEL_FLAG_SINGLE_SHAPE;
     shapeShadow->mModelObject.mMatId = 0;
     shapeShadow->mModelObject.mShpId = 0;
 }
 
 static inline BOOL IsItemSoundPositional_inline(s32 kind) {
     switch (kind) {
-        case 0x4f:
-        case 0x50:
-        case 0x51:
-        case 0x52:
-        case 0x53:
-        case 0x54:
-        case 0x55:
-        case 0x56:
-        case 0x57:
-        case 0x58:
-        case 0x59:
-        case 0x5a:
+        case ITEM_KIND_PIANO:
+        case ITEM_KIND_RECORD_PERSONALITY_1:
+        case ITEM_KIND_RECORD_PERSONALITY_2:
+        case ITEM_KIND_RECORD_PERSONALITY_3:
+        case ITEM_KIND_RECORD_PERSONALITY_4:
+        case ITEM_KIND_RECORD_PERSONALITY_5:
+        case ITEM_KIND_RECORD_ACTION_1:
+        case ITEM_KIND_RECORD_ACTION_2:
+        case ITEM_KIND_RECORD_ACTION_3:
+        case ITEM_KIND_RECORD_ACTION_4:
+        case ITEM_KIND_RECORD_ACTION_5:
+        case ITEM_KIND_RECORD_ACTION_6:
         case ITEM_KIND_RECORD_SE_1:
         case ITEM_KIND_RECORD_SE_2:
         case ITEM_KIND_RECORD_SE_3:
@@ -54,7 +54,7 @@ static inline BOOL IsItemSoundPositional_inline(s32 kind) {
         case ITEM_KIND_RECORD_SE_7:
         case ITEM_KIND_RECORD_SE_8:
         case ITEM_KIND_RECORD_SE_9:
-        case 0x64:
+        case ITEM_KIND_RECORD_WHITE:
             return FALSE;
         default:
             return TRUE;
@@ -87,7 +87,7 @@ void UpdateItem(struct ItemObject *item) {
     Vec3 viewPos;
     Vec3 moved;
 
-    if (item->mStatus.mKind == -1) {
+    if (item->mStatus.mKind == ITEM_KIND_NONE) {
         return;
     }
     item->mStatus.mPrevUpdateState = item->mStatus.mState;
@@ -98,12 +98,12 @@ void UpdateItem(struct ItemObject *item) {
         item->mStatus.mSecondHolderIndex = item->mStatus.mNextSecondHolderIndex;
         shadow = item->mShadow;
         if (shadow != NULL) {
-            if (item->mStatus.mState == 0) {
-                shadow->mModelObject.mModelFlags |= 1;
+            if (item->mStatus.mState == ITEM_STATE_HIDDEN) {
+                shadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
                 hiddenShadow = item->mShadow;
                 hiddenShadow->mModelObject.mNode.mListFlags |= 1;
             } else {
-                shadow->mModelObject.mModelFlags &= ~1;
+                shadow->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
                 shownShadow = item->mShadow;
                 shownShadow->mModelObject.mNode.mListFlags &= ~1;
                 shadowScale = item->mStatus.mShadowScale;
@@ -115,9 +115,9 @@ void UpdateItem(struct ItemObject *item) {
         }
         newState = item->mStatus.mState;
         switch (newState) {
-            case 0:
-            case 2:
-            case 3:
+            case ITEM_STATE_HIDDEN:
+            case ITEM_STATE_AWAIT_TOUCH:
+            case ITEM_STATE_DRAG:
                 item->mStatus.mActiveFrames = 0;
                 break;
         }
@@ -131,7 +131,7 @@ void UpdateItem(struct ItemObject *item) {
         updateState(item);
     }
     state = item->mStatus.mState;
-    if (state != 0 && state != 2 && state != 3) {
+    if (state != ITEM_STATE_HIDDEN && state != ITEM_STATE_AWAIT_TOUCH && state != ITEM_STATE_DRAG) {
         item->mStatus.mPlacedFrames++;
         activeFrames = item->mStatus.mActiveFrames;
         if (activeFrames < 0xffff) {
@@ -139,7 +139,7 @@ void UpdateItem(struct ItemObject *item) {
         }
     }
     freeState = item->mStatus.mState;
-    if (freeState == 1 || freeState == 4) {
+    if (freeState == ITEM_STATE_FREE || freeState == ITEM_STATE_DOG_CATCH) {
         item->mStatus.mFreeFrames++;
         if (item->mStatus.mFreeFrames > ITEM_FREE_FRAMES_MAX) {
             item->mStatus.mFreeFrames = ITEM_FREE_FRAMES_MAX;
@@ -209,12 +209,12 @@ void DrawItem(struct ItemObject *item) {
 }
 
 void ShowItem(struct ItemObject *item) {
-    item->mModelObject.mModelFlags &= ~1;
+    item->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
     item->mModelObject.mNode.mListFlags &= ~1;
 }
 
 void HideItem(struct ItemObject *item) {
-    item->mModelObject.mModelFlags |= 1;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
 }
 
 BOOL RequestItemState(struct ItemObject *item, s32 state, s32 holderIndex, s32 secondHolderIndex) {
@@ -233,7 +233,7 @@ BOOL RequestItemState(struct ItemObject *item, s32 state, s32 holderIndex, s32 s
 
 void RequestItemRemoval(struct ItemObject *item) {
     if (item->mNextState == item->mStatus.mState) {
-        item->mNextState = 0;
+        item->mNextState = ITEM_STATE_HIDDEN;
         item->mStatus.mNextHolderIndex = -1;
         item->mStatus.mNextSecondHolderIndex = -1;
     }
@@ -241,7 +241,7 @@ void RequestItemRemoval(struct ItemObject *item) {
 }
 
 BOOL IsItemUnused(struct ItemObject *item) {
-    if (item->mStatus.mState == 0 && item->mNextState == 0) {
+    if (item->mStatus.mState == ITEM_STATE_HIDDEN && item->mNextState == ITEM_STATE_HIDDEN) {
         return TRUE;
     }
     return FALSE;
@@ -260,17 +260,17 @@ void ReleaseItem(struct ItemObject *item) {
     if (removeItem != NULL) {
         removeItem(item);
     }
-    item->mStatus.mKind = -1;
-    item->mModelObject.mModelFlags |= 1;
+    item->mStatus.mKind = ITEM_KIND_NONE;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     item->mModelObject.mNode.mListFlags |= 1;
     shadow = item->mShadow;
     if (shadow != NULL) {
-        shadow->mModelObject.mModelFlags |= 1;
+        shadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
         hiddenShadow = item->mShadow;
         hiddenShadow->mModelObject.mNode.mListFlags |= 1;
     }
-    item->mStatus.mState = 0;
-    item->mNextState = 0;
+    item->mStatus.mState = ITEM_STATE_HIDDEN;
+    item->mNextState = ITEM_STATE_HIDDEN;
     item->mStatus.mHolderIndex = -1;
     item->mStatus.mNextHolderIndex = -1;
     item->mStatus.mSecondHolderIndex = -1;
@@ -413,7 +413,7 @@ void InitShadowedItems(struct ModelLoader *loader, void (*init)()) {
             break;
     }
     shadowStart = 0;
-    while (loader->mObjects[shadowStart].mItemId != 0x5e) {
+    while (loader->mObjects[shadowStart].mItemId != ITEM_ID_SHADOW) {
         shadowStart++;
     }
     for (i = 0; i < count; i++) {

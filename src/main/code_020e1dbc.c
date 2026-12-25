@@ -229,7 +229,7 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
         default:
             return;
         case 0:
-            if (gConsole->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 field->mPickedDogIndex = -2;
                 field->mStep = 2;
                 field->mStateFrames = 0;

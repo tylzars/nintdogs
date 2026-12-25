@@ -44,8 +44,8 @@ void RollShopPriceRates(s32 trainerPoints) {
     s16 chances[3][3] = {{0, 0, 0}, {0xa, 5, 0}, {0x19, 0xa, 5}};
 
     gShopRandomSeed = OS_GetTick();
-    while (item->mCategory != -1) {
-        if ((item->mShopBits & 0x3f) != 0) {
+    while (item->mCategory != ITEM_CATEGORY_NONE) {
+        if ((item->mShopBits & ITEM_SHOP_BITS_STOCK_MASK) != 0) {
             item->mPriceRate = rates[RollRandom_inline(5)];
             shopBits = item->mShopBits;
             if ((shopBits & 0x38) != 0) {

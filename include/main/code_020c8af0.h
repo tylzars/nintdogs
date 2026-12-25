@@ -2,6 +2,9 @@
 
 #include "main/code_020c9720.h"
 
+#define ITEM_ID_SHADOW 0x5e
+#define ITEM_ID_NONE 0xffff
+
 struct View3dParams {
     /* 0 */ u16 mLightCount;
     /* 2 */ u16 mUnk_02;

@@ -14,7 +14,7 @@ void InitWalkItem72(struct ItemObject *item, NNSFndHeapHandle heap) {
     s32 *flag;
     s32 radius;
 
-    InitItem(item, 0x72);
+    InitItem(item, ITEM_KIND_WALK_DUST_A);
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
@@ -35,7 +35,7 @@ void InitWalkItem73(struct ItemObject *item, NNSFndHeapHandle heap) {
     s32 *flag;
     s32 radius;
 
-    InitItem(item, 0x73);
+    InitItem(item, ITEM_KIND_WALK_DUST_B);
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
@@ -56,7 +56,7 @@ void InitWalkItem74(struct ItemObject *item, NNSFndHeapHandle heap) {
     s32 *flag;
     s32 radius;
 
-    InitItem(item, 0x74);
+    InitItem(item, ITEM_KIND_WALK_DUST_C);
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
@@ -86,17 +86,17 @@ void EnterWalkItemState(struct ItemObject *item) {
     switch (state) {
         default:
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HideItem(item);
             shadow = item->mShadow;
-            shadow->mModelObject.mModelFlags |= 1;
+            shadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
             RequestItemFree(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             scale = 0x1000;
             ShowItem(item);
             shownShadow = item->mShadow;
-            shownShadow->mModelObject.mModelFlags &= ~1;
+            shownShadow->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
             item->mMotion.mPos.x = GetRoadEdgeX();
             item->mMotion.mPos.y = gWalkItemRadii[item->mStatus.mKind - 0x72] + 0xfffffe66;
             dog = GetDogObject(gWalkRun->mDogIndex);

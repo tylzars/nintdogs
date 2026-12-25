@@ -3399,10 +3399,10 @@ void UpdateDogScatteredViewSpotRunForSize(struct DogObject *dog) {
 }
 
 static inline BOOL IsDogItemUnusable_inline(struct ItemObject *item) {
-    if (item->mStatus.mState == 0 || item->mStatus.mState == 2) {
+    if (item->mStatus.mState == ITEM_STATE_HIDDEN || item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH) {
         return TRUE;
     }
-    if (item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0) {
+    if (item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0) {
         return TRUE;
     }
     return FALSE;
@@ -3452,7 +3452,7 @@ BOOL UpdateDogFollowItem(struct DogObject *dog, s32 stateBase, s32 heightLevel, 
         s32 cameraUpY = NNS_G3dGlb.mCameraMtx.mRows[1].y;
 
         GetFlatViewDirection(&viewForward);
-        if (item->mStatus.mCategory == 6) {
+        if (item->mStatus.mCategory == ITEM_CLASS_STRING_TOY) {
             GetStringToyPlayerEndPos(item, &followPos);
         } else {
             followPos = gFieldControl->mTouchPos;
@@ -3589,7 +3589,7 @@ BOOL UpdateDogFollowItem(struct DogObject *dog, s32 stateBase, s32 heightLevel, 
     if (TryProcessDogPendingEvent(dog)) {
         return TRUE;
     }
-    if (item->mStatus.mState == 4) {
+    if (item->mStatus.mState == ITEM_STATE_DOG_CATCH) {
         SetDogKeepAwayState(dog);
         return TRUE;
     }

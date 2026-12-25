@@ -63,7 +63,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             }
             control->mTutorialStep = 1;
             control->mStateFrames = 0;
-            SetKeepBlink(1);
+            SetKeepBlink(KEEP_BLINK_SUB);
             return;
         case 1:
             if (DoesAnyDogReact() && control->mStateFrames <= 0) {
@@ -79,7 +79,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mTutorialStep = 2;
             control->mStateFrames = 0;
             OpenMessageWindow(2, 0xc27, NULL, GetFieldTagText, NULL);
-            SetKeepBlink(0);
+            SetKeepBlink(KEEP_BLINK_NONE);
             return;
         case 2:
             if (!gMessageWindow->mIsClosed) {
@@ -299,7 +299,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             }
             control->mTutorialStep = 0x12;
             control->mStateFrames = 0;
-            SetKeepBlink(2);
+            SetKeepBlink(KEEP_BLINK_MAIN);
             SetKeepTouchEnabled(FALSE);
             OpenMessageWindow(2, 0xc4e, 2, GetFieldTagText, NULL);
             return;
@@ -319,7 +319,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             StartFieldLeave(control, 1);
             control->mTutorialStep = 0x13;
             control->mStateFrames = 0;
-            SetKeepBlink(0);
+            SetKeepBlink(KEEP_BLINK_NONE);
             SetKeepTouchEnabled(TRUE);
             return;
         case 0x13:

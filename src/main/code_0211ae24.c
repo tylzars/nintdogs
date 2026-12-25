@@ -119,7 +119,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             break;
         case 1:
             SetKeepTouchEnabled(TRUE);
-            if (gConsole->mKeepPress == 1) {
+            if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mState = 3;
                 return;
             }
@@ -178,7 +178,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             StartKeepBackSlideOut();
             break;
         case 3:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             *savedChoice = -1;

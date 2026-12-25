@@ -14,6 +14,7 @@
 #include "main/code_020f8f04.h"
 #include "main/code_020cd9f0.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020dbb00.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyMessageInsert[2] = {0, 0};
@@ -63,7 +64,7 @@ void UpdateItemUseState(struct FieldControl *field) {
             if (!IsItemReleasedAtOnce(field->mItemId)) {
                 return;
             }
-            field->mItemId = -1;
+            field->mItemId = ITEM_KIND_NONE;
             ReleaseItems(0);
             field->mItemLoadState = 0;
             field->mItemCreateRequested = FALSE;
@@ -82,7 +83,7 @@ s32 SetItemServingCount(struct FieldControl *field, s32 itemId) {
             dogCount++;
         }
     }
-    servings = GetItemCount(0, itemId);
+    servings = GetItemCount(ITEM_TYPE_GOODS, itemId);
     if (servings > dogCount) {
         servings = dogCount;
     }
@@ -98,8 +99,8 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
     BOOL isOutsideRange;
 
     switch (itemId) {
-        case 0x3c:
-        case 0x3d:
+        case ITEM_KIND_SHAMPOO:
+        case ITEM_KIND_SHAMPOO_LONG:
             if (IsAnyDogPresent()) {
                 field->mItemId = itemId;
                 field->mStep = 2;
@@ -110,10 +111,10 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
             field->mRunStep = 1;
             OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
             return;
-        case -1:
+        case ITEM_KIND_NONE:
             return;
-        case 0x3e:
-        case 0x3f:
+        case ITEM_KIND_BRUSH_LONG:
+        case ITEM_KIND_BRUSH:
             if (IsAnyDogPresent()) {
                 field->mItemId = itemId;
                 field->mStep = 2;
@@ -124,12 +125,12 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
             field->mRunStep = 1;
             OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
             return;
-        case 0x65:
-        case 0x66:
-        case 0x67:
-        case 0x68:
-        case 0x69:
-        case 0x6a:
+        case ITEM_KIND_VIDEO_1:
+        case ITEM_KIND_VIDEO_2:
+        case ITEM_KIND_VIDEO_3:
+        case ITEM_KIND_VIDEO_4:
+        case ITEM_KIND_VIDEO_5:
+        case ITEM_KIND_VIDEO_6:
             field->mItemId = itemId;
             field->mStep = 2;
             field->mStateFrames = 0;
@@ -137,7 +138,7 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
             return;
         default:
             oldItemId = field->mItemId;
-            if (oldItemId != -1) {
+            if (oldItemId != ITEM_KIND_NONE) {
                 oldCategory = GetItemCategory(oldItemId);
                 switch (oldCategory) {
                     case 2:
@@ -324,7 +325,7 @@ void ApplyMainMenuPick(struct FieldControl *field) {
     s32 pick;
 
     console = gConsole;
-    if (console->mKeepPressDone == 1) {
+    if (console->mKeepPressDone == KEEP_PRESS_BACK) {
         RequestFieldState(field, 2);
         StartFieldLeave(field, 0);
         HideKeepBackAndNumber();

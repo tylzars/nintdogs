@@ -215,7 +215,7 @@ static inline void InitModelSlot(struct ModelSlot *slot) {
 }
 
 static inline void InitObjectSlot(struct ModelObjectSlot *slot) {
-    slot->mItemId = 0xffff;
+    slot->mItemId = ITEM_ID_NONE;
     slot->mModelIndex = 0;
     slot->mObjectSize = 0;
     slot->mObject = NULL;

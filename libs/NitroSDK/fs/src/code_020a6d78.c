@@ -241,17 +241,17 @@ void InitLoadedItems(s16 unused) {
 // How the loaded objects of a kind start out.
 s32 GetItemSpawnType(s32 kind) {
     switch (kind) {
-        case 0x6b:
-        case 0x6c:
-        case 0x6d:
+        case ITEM_KIND_TROPHY_GD:
+        case ITEM_KIND_TROPHY_SV:
+        case ITEM_KIND_TROPHY_BR:
             return 1;
-        case 0x45:
+        case ITEM_KIND_BUBBLE:
             return 2;
-        case 0x35:
-        case 0x36:
-        case 0x37:
-        case 0x38:
-        case 0x39:
+        case ITEM_KIND_FOOD_A:
+        case ITEM_KIND_FOOD_B:
+        case ITEM_KIND_FOOD_C:
+        case ITEM_KIND_WATER:
+        case ITEM_KIND_MILK:
             return 3;
         default:
             return 0;

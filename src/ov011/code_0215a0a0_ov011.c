@@ -44,7 +44,7 @@ void SetupDogViewerModel(struct DogLoader *loader, s32 isUnload) {
     }
     model = loader->mModelObject;
     heap = loader->mHeap;
-    model->mModelObject.mModelFlags |= 4;
+    model->mModelObject.mModelFlags |= MODEL_FLAG_NODE_DATA_TRANS;
     SetModelDiffuse(&model->mModelObject, 0x5294);
     SetModelEmission(&model->mModelObject, 0x4210);
     CreateModelNsbcaAnims(&model->mModelObject, heap, 1);

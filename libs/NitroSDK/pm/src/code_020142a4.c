@@ -1725,7 +1725,7 @@ void EnterDogBringRunIn(struct DogObject *object) {
         object->mFrontAxis.y = 0;
         object->mFrontAxis.z = FX_SinCosTable_[(entry->mRotY >> 4 << 1) + 1];
     }
-    object->mModelObject.mModelFlags &= ~1;
+    object->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
     ShowWornAccessories(object->mDogIndex);
     object->mAbsentFlags |= DOG_FLAG_SKIP_CAMERA_ABSENT_AWAY;
 }
@@ -1736,7 +1736,7 @@ void EnterDogBringAway(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
-    dog->mModelObject.mModelFlags |= 1;
+    dog->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     HideWornAccessories(dog->mDogIndex);
     flags = &dog->mAbsentFlags;
     *flags = dog->mAbsentFlags | DOG_FLAG_SKIP_CAMERA_ABSENT;
@@ -4215,13 +4215,13 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;

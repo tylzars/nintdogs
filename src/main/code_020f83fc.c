@@ -431,14 +431,14 @@ void RequestShopScene(s32 shopKind) {
 
 void RequestRecycleShopScene(s32 group) {
     RequestConsoleScene(0x17);
-    gConsole->mShopParams.mShopKind = 2;
+    gConsole->mShopParams.mShopKind = SHOP_KIND_RECYCLE;
     gConsole->mShopParams.mExitRequested = FALSE;
     gConsole->mShopParams.mItemGroup = group;
 }
 
 void RequestShopKind1Scene(void) {
     RequestConsoleScene(0x17);
-    gConsole->mShopParams.mShopKind = 1;
+    gConsole->mShopParams.mShopKind = SHOP_KIND_DISCOUNT;
     gConsole->mShopParams.mExitRequested = FALSE;
     gConsole->mShopParams.mPriceRollRequested = TRUE;
 }

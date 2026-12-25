@@ -13,6 +13,8 @@
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"
 
+#define ITEM_LIST_ROW_NONE (-1)
+
 struct SceneHandlers gItemListSceneHandlers = {0,
                                                '----',
                                                'Item',
@@ -152,7 +154,7 @@ void NopUpdateItemListScene(void) {}
 void SetupItemListSceneMain(struct ItemListScene *screen) {
     SetKeepTouchEnabled(TRUE);
     screen->mStateFrames = 0;
-    screen->mState = 0;
+    screen->mState = ITEM_LIST_STATE_INPUT;
 }
 
 void UpdateItemListSceneMain(struct ItemListScene *scene) {
@@ -180,7 +182,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
     kind = &scene->mCategory.mCategory;
     scrolls = &scene->mSavedScroll;
     switch (state) {
-        case 0:
+        case ITEM_LIST_STATE_INPUT:
             busy = TRUE;
             boxState = gMessageWindow->mState;
             if (boxState != 1 && boxState != 8) {
@@ -193,19 +195,19 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             SetKeepTouchEnabled(TRUE);
             UpdateScrollList(&scene->mList);
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 touchY = gTouchState.mY;
                 scene->mTouchX = gTouchState.mX;
                 scene->mTouchY = touchY;
-                scene->mState = 3;
+                scene->mState = ITEM_LIST_STATE_BACK;
                 return;
             }
             if (!console->mSubTouchEnabled) {
                 return;
             }
             rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
-            scene->mTouchedRow = -1;
-            scene->mTouchedDetailRow = -1;
+            scene->mTouchedRow = ITEM_LIST_ROW_NONE;
+            scene->mTouchedDetailRow = ITEM_LIST_ROW_NONE;
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
@@ -248,7 +250,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 SetCellVisible(2, 0x1d, TRUE);
                 SetCellImage(2, rowSlot + 7, GetCellImage(2, 0xd));
                 scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
-                scene->mState = 1;
+                scene->mState = ITEM_LIST_STATE_PRESSED;
                 SetKeepTouchEnabled(FALSE);
                 return;
             }
@@ -264,10 +266,10 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             PlayCommonSound(COMMON_SOUND_ROW_ICON_PRESS);
             SetCellImage(2, detailSlot + 0x15, GetCellImage(2, 0x1b));
             scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
-            scene->mState = 1;
+            scene->mState = ITEM_LIST_STATE_PRESSED;
             SetKeepTouchEnabled(FALSE);
             return;
-        case 1:
+        case ITEM_LIST_STATE_PRESSED:
             scene->mStateFrames += 1u;
             if (scene->mStateFrames <= 0xa) {
                 return;
@@ -275,7 +277,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             if (scene->mTouchedRow >= 0) {
                 openItem = &scene->mItems[scene->mTouchedItemIndex];
                 scene->mStateFrames = 0;
-                scene->mState = -1;
+                scene->mState = ITEM_LIST_STATE_DONE;
                 SetCellVisible(2, 0x1d, FALSE);
                 SetPickedItem(openItem->mKind, openItem->mId);
                 gConsole->mActionRequested = 2;
@@ -288,9 +290,9 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             detailButton = GetScrollListRowSlot(&scene->mList, pendingRow);
             SetCellImage(2, detailButton + 0x15, GetCellImage(2, 0x1c));
             scene->mStateFrames = 0;
-            scene->mState = 2;
+            scene->mState = ITEM_LIST_STATE_OPEN_DETAIL;
             return;
-        case 2:
+        case ITEM_LIST_STATE_OPEN_DETAIL:
             scene->mStateFrames += 1u;
             if (scene->mStateFrames <= 0xa) {
                 return;
@@ -304,16 +306,16 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             PrintTextBox(0, GetLayerLabelLayout(2), 6, 0xc, name);
             LoadCellImage(scene->mIconArchiveId, 2, 0x28, detailItem->mIconName, 7);
             scene->mStateFrames = 0;
-            scene->mState = 4;
+            scene->mState = ITEM_LIST_STATE_DETAIL_IN;
             SetKeepTouchEnabled(FALSE);
             return;
-        case 3:
-            if (gConsole->mKeepPressDone != 1) {
+        case ITEM_LIST_STATE_BACK:
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             RequestItemGroupScene();
             return;
-        case 4:
+        case ITEM_LIST_STATE_DETAIL_IN:
             scene->mPanelScrollX += 0x20u;
             SetCellOffset(2, 6, scene->mPanelScrollX, 0);
             SetCellOffset(2, 0x27, scene->mPanelScrollX, 0);
@@ -322,29 +324,29 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 return;
             }
             scene->mPanelScrollX = 0;
-            scene->mState = 5;
+            scene->mState = ITEM_LIST_STATE_DETAIL;
             SetKeepTouchEnabled(TRUE);
             return;
-        case 5:
-            if (gConsole->mKeepPressDone != 1) {
+        case ITEM_LIST_STATE_DETAIL:
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
-            scene->mState = 6;
+            scene->mState = ITEM_LIST_STATE_DETAIL_OUT;
             return;
-        case 6:
+        case ITEM_LIST_STATE_DETAIL_OUT:
             scene->mPanelScrollX -= 0x20u;
             SetCellOffset(2, 6, scene->mPanelScrollX, 0);
             SetCellOffset(2, 0x27, scene->mPanelScrollX, 0);
             SetCellOffset(2, 0x28, scene->mPanelScrollX, 0);
             if (scene->mPanelScrollX < -0xff) {
                 scene->mPanelScrollX = -0xff;
-                scene->mState = 7;
+                scene->mState = ITEM_LIST_STATE_DETAIL_END;
             }
             return;
-        case 7:
+        case ITEM_LIST_STATE_DETAIL_END:
             SetKeepTouchEnabled(TRUE);
-            scene->mState = 0;
+            scene->mState = ITEM_LIST_STATE_INPUT;
             return;
         default:
             return;
@@ -370,16 +372,16 @@ void ItemListSceneBeforeTransfer(struct ItemListScene *scene) {
     reg_G2S_DB_BG3OFS = -scene->mPanelScrollX & 0x1ff;
     state = scene->mState;
     switch (state) {
-        case 4:
-        case 5:
-        case 6:
+        case ITEM_LIST_STATE_DETAIL_IN:
+        case ITEM_LIST_STATE_DETAIL:
+        case ITEM_LIST_STATE_DETAIL_OUT:
             reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x18;
             reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x17;
             reg_G2S_DB_WIN0H = (scene->mPanelScrollX + 0xff) & 0xff;
             reg_G2S_DB_WIN0V = 0x20b0;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
             break;
-        case 7:
+        case ITEM_LIST_STATE_DETAIL_END:
             reg_GXS_DB_DISPCNT &= ~0xe000;
             break;
     }
@@ -393,9 +395,9 @@ void ItemListSceneAfterTransfer(struct ItemListScene *scene) {
         return;
     }
     switch (scene->mState) {
-        case 4:
-        case 5:
-        case 6:
+        case ITEM_LIST_STATE_DETAIL_IN:
+        case ITEM_LIST_STATE_DETAIL:
+        case ITEM_LIST_STATE_DETAIL_OUT:
             visible = TRUE;
             break;
     }

@@ -286,7 +286,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 return;
             }
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 touchY = gTouchState.mY;
                 scene->mTouchX = gTouchState.mX;
                 scene->mTouchY = touchY;
@@ -497,7 +497,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             scene->mState = HOTEL_SELECT_STATE_MAIN;
             return;
         case HOTEL_SELECT_STATE_BACK:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             RequestDogHotelTopScene();

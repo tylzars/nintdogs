@@ -13,32 +13,32 @@ void UpdateBallState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             DragOrThrowItem(item, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
             CollideItem(item, item->mRadius, NULL, NULL,
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceBallOffDog,
                         BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateBallFlight(item);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             heldParamsPtr = &heldParams;
             *heldParamsPtr = gBallHeldParams.mParams;
             UpdateCaughtItem(item, CollideBall, heldParamsPtr);
             return;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             UpdatePenGrabbedItem(item);
             return;
-        case 0:
-        case 6:
-        case 7:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
         default:
             return;
     }

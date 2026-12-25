@@ -80,13 +80,13 @@ void UpdatePotState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 1:
+        case ITEM_STATE_FREE:
             UpdatePotFlight(item);
             break;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             break;
-        case 3:
+        case ITEM_STATE_DRAG:
             work = item->mWork;
             physics = work->mPhysicsParams;
             DragOrThrowItem(item, physics->mFaceThrowRollParams[6], physics->mFaceThrowRollParams[7],
@@ -100,7 +100,7 @@ void UpdatePotState(struct ItemObject *item) {
             penMoveX = field->mTouchMoveX;
             PlayItemSoundLoopVariable(&item->mSound, work->mPrizeTier, penMoveX * penMoveX + penMoveY * penMoveY);
             break;
-        case 0:
+        case ITEM_STATE_HIDDEN:
         default:
             break;
     }

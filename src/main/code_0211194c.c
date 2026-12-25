@@ -19,7 +19,7 @@
 void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct ItemPhysicsWork *work;
 
-    InitItem(item, 0x3b);
+    InitItem(item, ITEM_KIND_JERKY);
     item->mEnterStateCallback = EnterTreatState;
     item->mUpdateStateCallback = UpdateTreatState;
     item->mRemoveCallback = NopRemoveTreat;
@@ -48,10 +48,10 @@ void EnterTreatState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             rightZ = item->mMotion.mRotation.mRows[0].z;
             rightY = item->mMotion.mRotation.mRows[0].y;
             right.x = item->mMotion.mRotation.mRows[0].x;
@@ -78,10 +78,10 @@ void EnterTreatState(struct ItemObject *item) {
             item->mMotion.mRotation.mRows[2].y = look.y;
             item->mMotion.mRotation.mRows[2].z = look.z;
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             ShowItem(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             item->mStatus.mMoveLevel = 0;
             for (dogIndex = 0; dogIndex < 3; dogIndex++) {
                 dog = GetDogObject(dogIndex);
@@ -182,13 +182,13 @@ void UpdateTreatState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateTreatFlight(item);
             break;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             break;
-        case 3:
+        case ITEM_STATE_DRAG:
             work = item->mWork;
             params = work->mPhysicsParams;
             DragOrThrowItem(item, params->mFaceThrowRollParams[6], params->mFaceThrowRollParams[7],
@@ -198,7 +198,7 @@ void UpdateTreatState(struct ItemObject *item) {
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
                         BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
             break;
-        case 0:
+        case ITEM_STATE_HIDDEN:
         default:
             break;
     }

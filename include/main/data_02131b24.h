@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+#define ACCESSORY_ID_COLLER_Q 0x34
+#define ACCESSORY_ID_COLLER_R 0x35
+
 struct ItemPickTotals {
     /* 0 */ u16 mTotalWeights[6];
 };

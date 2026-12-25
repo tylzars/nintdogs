@@ -24,7 +24,7 @@ void UpdateCompeSelectState(struct FieldControl *field) {
                 ResetCompeSelection();
                 return;
             }
-            if (gConsole->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 RequestFieldState(field, 4);
                 StartFieldLeave(field, 0);
                 HideKeepBackAndNumber();

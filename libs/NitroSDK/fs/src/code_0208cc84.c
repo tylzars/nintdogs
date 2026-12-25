@@ -794,7 +794,7 @@ void LowerMusicForMessage(void) {
     if (areaId == 0x1e) {
         return;
     }
-    if (gItemSoundWork.mRecordKind == 0x64) {
+    if (gItemSoundWork.mRecordKind == ITEM_KIND_RECORD_WHITE) {
         return;
     }
     MoveMusicPercent_inline2(0x3c, 0x1e);
@@ -824,7 +824,7 @@ void RestoreMusicForMessage(void) {
     if (areaId == 0x1e) {
         return;
     }
-    if (gItemSoundWork.mRecordKind == 0x64) {
+    if (gItemSoundWork.mRecordKind == ITEM_KIND_RECORD_WHITE) {
         return;
     }
     MoveMusicPercent_inline2(0x64, 0x3c);

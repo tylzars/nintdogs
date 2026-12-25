@@ -95,31 +95,31 @@ s32 HideLeadsAndCollars(void) {
     s32 flags;
 
     firstLead = gLeads->mFirstLead;
-    firstLead->mModelObject.mModelFlags |= 1;
+    firstLead->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     firstCollar = gLeads->mFirstCollar;
-    firstCollar->mModelObject.mModelFlags |= 1;
+    firstCollar->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     secondLead = gLeads->mSecondLead;
-    secondLead->mModelObject.mModelFlags |= 1;
+    secondLead->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     secondCollar = gLeads->mSecondCollar;
-    flags = secondCollar->mModelObject.mModelFlags | 1;
+    flags = secondCollar->mModelObject.mModelFlags | MODEL_FLAG_HIDDEN;
     secondCollar->mModelObject.mModelFlags = flags;
     return flags;
 }
 
 void ResetAndShowLeads(void) {
     if (gLeads->mSecondDogIndex == -1) {
-        gLeads->mFirstLead->mModelObject.mModelFlags &= ~1;
-        gLeads->mFirstCollar->mModelObject.mModelFlags &= ~1;
+        gLeads->mFirstLead->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
+        gLeads->mFirstCollar->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
         ResetLoneDogLead(gLeads->mFirstLead);
-        gLeads->mSecondLead->mModelObject.mModelFlags |= 1;
-        gLeads->mSecondCollar->mModelObject.mModelFlags |= 1;
+        gLeads->mSecondLead->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
+        gLeads->mSecondCollar->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
         ResetSecondDogLead(gLeads->mSecondLead);
     } else {
-        gLeads->mFirstLead->mModelObject.mModelFlags &= ~1;
-        gLeads->mFirstCollar->mModelObject.mModelFlags &= ~1;
+        gLeads->mFirstLead->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
+        gLeads->mFirstCollar->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
         ResetFirstDogLead(gLeads->mFirstLead);
-        gLeads->mSecondLead->mModelObject.mModelFlags &= ~1;
-        gLeads->mSecondCollar->mModelObject.mModelFlags &= ~1;
+        gLeads->mSecondLead->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
+        gLeads->mSecondCollar->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
         ResetSecondDogLead(gLeads->mSecondLead);
     }
 }
@@ -222,7 +222,7 @@ void UpdateCollar(struct CollarObject *collar) {
         collar->mModelObject.mPos.z =
             posAndAxes[0].z + MUL_FIXED12_ROUNDED(dogScale, posAndAxes[1].z + posAndAxes[2].z + posAndAxes[3].z);
     } else {
-        collar->mModelObject.mModelFlags |= 1;
+        collar->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     }
     UpdateModelAnims(collar);
 }

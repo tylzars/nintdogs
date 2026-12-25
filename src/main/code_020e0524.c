@@ -171,7 +171,7 @@ void UpdateDiscDogCompeState(struct FieldControl *field) {
             if (!item) {
                 return;
             }
-            isCountFrame = item->mStatus.mPrevUpdateState == 3 && item->mStatus.mState == 1;
+            isCountFrame = item->mStatus.mPrevUpdateState == ITEM_STATE_DRAG && item->mStatus.mState == ITEM_STATE_FREE;
             if (isCountFrame == FALSE) {
                 return;
             }
@@ -208,7 +208,7 @@ static inline void SetItemLoadState(struct FieldControl *field, s32 loadStep, s3
 }
 
 static inline void ResetFieldItemData(struct FieldControl *field) {
-    field->mItemId = -1;
+    field->mItemId = ITEM_KIND_NONE;
     ReleaseItems(0);
     SetItemLoadState(field, 0, 0);
 }
@@ -253,7 +253,7 @@ void ReturnFieldItem(struct FieldControl *field) {
     struct ItemKey servingKey;
 
     itemId = field->mItemId;
-    if (itemId != -1) {
+    if (itemId != ITEM_KIND_NONE) {
         category = GetItemCategory(itemId);
         field->mSavedItemId = -1;
         switch (category) {
@@ -377,15 +377,15 @@ void UpdateItemUseButtons(struct FieldControl *field) {
     }
     button = gConsole->mKeepPressDone;
     switch (button) {
-        case 1:
+        case KEEP_PRESS_BACK:
             homeOneScreenFade = IsOneScreenFadeItem(field->mItemId);
             LeaveItemUse(field, 2, homeOneScreenFade);
             return;
-        case 2:
+        case KEEP_PRESS_FIELD_ITEM:
             if (field->mItemButtonTimer > 0) {
                 return;
             }
-            if (button != 2) {
+            if (button != KEEP_PRESS_FIELD_ITEM) {
                 return;
             }
             field->mItemButtonTimer = 0x1e;
@@ -406,7 +406,7 @@ void UpdateItemUseButtons(struct FieldControl *field) {
                             servings = GetBowlServings(item) << 4 >> 0x10;
                             AddItemWithKey(&returnServingKey, field->mItemId, servings);
                         }
-                        if (GetItemCount(0, field->mItemId) <= 0) {
+                        if (GetItemCount(ITEM_TYPE_GOODS, field->mItemId) <= 0) {
                             field->mSavedItemId = -1;
                         }
                         break;
@@ -438,7 +438,7 @@ void UpdateItemUseButtons(struct FieldControl *field) {
                 }
             }
             return;
-        case 4:
+        case KEEP_PRESS_ITEM:
             listOneScreenFade = IsOneScreenFadeItem(field->mItemId);
             LeaveItemUse(field, 5, listOneScreenFade);
             return;

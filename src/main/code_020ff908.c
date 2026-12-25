@@ -17,6 +17,8 @@
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"
 
+#define ACCESSORY_BUTTON_NONE (-1)
+
 struct SceneHandlers gAccessoryListSceneHandlers = {0,
                                                     'st--',
                                                     'AcLi',
@@ -223,7 +225,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
         case ACCESSORY_STATE_INPUT:
             UpdateScrollList(&list->mList);
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 touchY = gTouchState.mY;
                 list->mTouchX = gTouchState.mX;
                 list->mTouchY = touchY;
@@ -234,8 +236,8 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                 return;
             }
             rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
-            list->mButtonRow = -1;
-            list->mButtonDog = -1;
+            list->mButtonRow = ACCESSORY_BUTTON_NONE;
+            list->mButtonDog = ACCESSORY_BUTTON_NONE;
             list->mIconRow = -1;
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
@@ -362,7 +364,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             list->mState = ACCESSORY_STATE_DETAIL_IN;
             return;
         case ACCESSORY_STATE_BACK:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             changed = FALSE;
@@ -394,7 +396,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             SetKeepTouchEnabled(TRUE);
             return;
         case ACCESSORY_STATE_DETAIL:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);

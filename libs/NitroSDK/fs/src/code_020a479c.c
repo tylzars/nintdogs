@@ -210,7 +210,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
         case FRIEND_LIST_STATE_MAIN:
             UpdateScrollList(&scene->mScrollList);
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mState = FRIEND_LIST_STATE_BACK;
                 return;
             }
@@ -272,7 +272,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mState = FRIEND_LIST_STATE_ROWS_OUT;
             return;
         case FRIEND_LIST_STATE_BACK:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);

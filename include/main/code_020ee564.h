@@ -20,6 +20,13 @@
 #define COMPE_CHOICE_DOG_SHOW 2
 #define COMPE_CHOICE_NONE (-1)
 
+#define KEEP_PRESS_NONE 0
+#define KEEP_PRESS_BACK 1
+#define KEEP_PRESS_FIELD_ITEM 2
+#define KEEP_PRESS_TRICK 3
+#define KEEP_PRESS_ITEM 4
+#define KEEP_PRESS_OUTSIDE 5
+
 struct SceneHandlers {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mTagEnd;

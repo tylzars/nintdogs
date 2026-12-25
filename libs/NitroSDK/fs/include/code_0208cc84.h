@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define ITEM_SEQ_ARC_MUSIC_BOX 0x1e
+#define ITEM_SEQ_ARC_RECORD 0x30
+#define ITEM_SEQ_ARC_NONE 0xff
+
 #define MUSIC_TRACK_WALK_STOP 8
 #define MUSIC_TRACK_WALK_ITEM 0x20
 #define MUSIC_TRACK_BATH 0x400

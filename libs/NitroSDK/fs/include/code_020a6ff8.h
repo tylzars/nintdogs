@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define MODEL_FLAG_HIDDEN 1
+#define MODEL_FLAG_BLEND_JOINTS 2
+#define MODEL_FLAG_NODE_DATA_TRANS 4
+#define MODEL_FLAG_SINGLE_SHAPE 8
 #define MODEL_FLAG_CAMERA_WITH_BASE 0x10
 
 struct ItemObject;

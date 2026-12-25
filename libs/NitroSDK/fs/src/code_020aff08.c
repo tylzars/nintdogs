@@ -25,7 +25,8 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
     FillVec3_inline(&dogPush, 0);
     pushPtr = &dogPush;
     state = item->mStatus.mState;
-    if (state != 0 && state != 2 && state != 6 && state != 8) {
+    if (state != ITEM_STATE_HIDDEN && state != ITEM_STATE_AWAIT_TOUCH && state != ITEM_STATE_DRAG_GRAB &&
+        state != ITEM_STATE_PEN_GRAB) {
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             holderIndex = item->mStatus.mHolderIndex;
@@ -40,7 +41,7 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
                     onCatch(item, i);
                     touched = TRUE;
                 }
-                if (item->mStatus.mState == 4 || item->mNextState == 4) {
+                if (item->mStatus.mState == ITEM_STATE_DOG_CATCH || item->mNextState == ITEM_STATE_DOG_CATCH) {
                     dogPush.x = 0;
                     dogPush.y = 0;
                     dogPush.z = 0;
@@ -51,7 +52,7 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
             onDog(item, &dogPush);
         }
     }
-    if (item->mStatus.mState == 1 && item->mNextState != 4) {
+    if (item->mStatus.mState == ITEM_STATE_FREE && item->mNextState != ITEM_STATE_DOG_CATCH) {
         floorPushPtr = (Vec3 *) &floorPush.x;
         floorPushPtr->x = 0;
         floorPushPtr->y = 0;
@@ -65,7 +66,7 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
         }
     }
     newState = item->mStatus.mState;
-    if (newState != 1) {
+    if (newState != ITEM_STATE_FREE) {
         return newState;
     }
     wallPushPtr = &wallPush;

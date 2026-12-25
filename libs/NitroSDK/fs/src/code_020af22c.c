@@ -43,19 +43,19 @@ void EnterRopeItemState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             LayOutRopeItem(item);
             return;
-        case 6:
+        case ITEM_STATE_DRAG_GRAB:
             GetDogObject(item->mStatus.mHolderIndex);
             return;
-        case 1:
-        case 3:
-        case 4:
-        case 5:
+        case ITEM_STATE_FREE:
+        case ITEM_STATE_DRAG:
+        case ITEM_STATE_DOG_CATCH:
+        case ITEM_STATE_DOG_HOLD:
         default:
             return;
     }

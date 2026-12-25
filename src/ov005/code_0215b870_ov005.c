@@ -12,7 +12,7 @@ static inline BOOL IsTouchCounterItemCategory10(s32 itemIndex) {
     struct ItemObject *item;
 
     item = GetItemOrNull_inline2(itemIndex);
-    if (item != NULL && item->mStatus.mCategory == 0xa) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SHOWER) {
         return TRUE;
     }
     return FALSE;

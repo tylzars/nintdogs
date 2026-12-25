@@ -14,22 +14,22 @@
 #include "code_020748c0.h"
 
 void InitMBoxBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x47);
+    InitItem(item, ITEM_KIND_MBOX_B);
     InitMBoxItem(item, heap);
 }
 
 void InitMBoxItem48(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x48);
+    InitItem(item, ITEM_KIND_MBOX_UNUSED);
     InitMBoxItem(item, heap);
 }
 
 void InitMBoxEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x49);
+    InitItem(item, ITEM_KIND_MBOX_E);
     InitMBoxItem(item, heap);
 }
 
 void InitMBoxCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x4a);
+    InitItem(item, ITEM_KIND_MBOX_C);
     InitMBoxItem(item, heap);
 }
 
@@ -43,15 +43,15 @@ void EnterMBoxState(struct ItemObject *item) {
     state = item->mStatus.mState;
     switch (state) {
         default:
-            if (state == 3) {
+            if (state == ITEM_STATE_DRAG) {
                 item->mStatus.mReactionOverride = DOG_ITEM_REACTION_NEUTRAL;
                 item->mStatus.mMoveLevel = 0;
             }
             return;
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             ShowItem(item);
             return;
     }
@@ -237,16 +237,16 @@ void UpdateMBoxState(struct ItemObject *item) {
     s32 state;
 
     state = item->mStatus.mState;
-    if (state == 0) {
+    if (state == ITEM_STATE_HIDDEN) {
         return;
     }
     switch (state) {
         default:
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             UpdateMBoxIdle(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateMBoxCrank(item);
             return;
     }

@@ -27,10 +27,10 @@ void InitHeliItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
     work->mRotorPerFrame = 0;
     work->mRotorAngle = 0;
     work->mFlightFrames = 0;
-    if (kind == 0x43) {
+    if (kind == ITEM_KIND_HELICOPTER) {
         item->mStatus.mReactionOverride = DOG_ITEM_REACTION_NEUTRAL;
     }
-    if (kind == 0x44) {
+    if (kind == ITEM_KIND_COMBAT_HELICOPTER) {
         item->mStatus.mReactionOverride = DOG_ITEM_REACTION_DISLIKE;
     }
     work->mPrANodeIndex =

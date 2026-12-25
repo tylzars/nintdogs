@@ -188,8 +188,8 @@ void InitConsole(struct Console *console) {
     ClearSubCellStates();
     console->mItemKind = -1;
     console->mItemId = -1;
-    console->mKeepPress = 0;
-    console->mKeepPressDone = 0;
+    console->mKeepPress = KEEP_PRESS_NONE;
+    console->mKeepPressDone = KEEP_PRESS_NONE;
     console->mMainMenuChoice = 0;
     console->mMapChoice = 0;
     console->mEnterDone = FALSE;
@@ -233,8 +233,8 @@ void ChangeConsoleScene(s32 sceneId) {
     ClearSubCellStates();
     console->mItemKind = -1;
     console->mItemId = -1;
-    console->mKeepPress = 0;
-    console->mKeepPressDone = 0;
+    console->mKeepPress = KEEP_PRESS_NONE;
+    console->mKeepPressDone = KEEP_PRESS_NONE;
     console->mMainMenuChoice = 0;
     console->mMapChoice = 0;
     console->mEnterDone = FALSE;

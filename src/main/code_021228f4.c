@@ -212,11 +212,11 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             if (!scene->mBackPressed) {
                 SetKeepTouchEnabled(TRUE);
             }
-            if (gConsole->mKeepPress == 1) {
+            if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mBackPressed = TRUE;
             }
             console = gConsole;
-            if (console->mKeepPressDone == 1) {
+            if (console->mKeepPressDone == KEEP_PRESS_BACK) {
                 scene->mNextState = FRIEND_INFO_STATE_OBJ_OUT;
                 StartKeepBackSlideOut();
             } else if (console->mSubTouchEnabled && !scene->mBackPressed) {

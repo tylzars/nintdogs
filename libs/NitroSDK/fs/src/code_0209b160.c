@@ -88,7 +88,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                 return;
             }
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mState = 5;
                 return;
             }
@@ -148,7 +148,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             gFieldWork->mModeWork->mChosenDogIndex = -3;
             return;
         case 5:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             gFieldWork->mModeWork->mChosenDogIndex = -2;

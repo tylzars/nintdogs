@@ -32,6 +32,12 @@
 #define TEST_DOMINO_FLAT_ANGLE 0x4000
 #define TEST_DOMINO_FLAT_ANGLE_BACK 0xc000
 
+#define TEST_ITEM_STATE_HIDDEN 0
+#define TEST_ITEM_STATE_FREE 1
+#define TEST_ITEM_STATE_DRAG 3
+#define TEST_ITEM_STATE_SET_OFF 6
+#define TEST_ITEM_STATE_SETTLED 7
+
 struct TestRoomObjects *GetTestRoomObjects(void) {
     return &gTestRoomObjects;
 }
@@ -352,13 +358,13 @@ void SetupHoopBall(struct TestItem *item, s32 *heap) {
     board = boardIndex < 0 || boardIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[boardIndex];
     if (board != NULL && (boardKind = board != NULL ? board->mKind : -1) != TEST_ITEM_HOOP_BOARD) {
         board->mRequestedKind = TEST_ITEM_HOOP_BOARD;
-        board->mState = 1;
+        board->mState = TEST_ITEM_STATE_FREE;
     }
     hoopIndex = itemIndex + 2;
     hoop = hoopIndex < 0 || hoopIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[hoopIndex];
     if (hoop != NULL && (hoopKind = hoop != NULL ? hoop->mKind : -1) != TEST_ITEM_HOOP) {
         hoop->mRequestedKind = TEST_ITEM_HOOP;
-        hoop->mState = 1;
+        hoop->mState = TEST_ITEM_STATE_FREE;
     }
     itemIndex += 3;
     for (i = 0; i < TEST_HOOP_RIM_POINT_COUNT; i++) {
@@ -367,7 +373,7 @@ void SetupHoopBall(struct TestItem *item, s32 *heap) {
         marker = markerIndex < 0 || markerIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[markerIndex];
         if (marker != NULL && (markerKind = marker != NULL ? marker->mKind : -1) != TEST_ITEM_RIM_MARKER) {
             marker->mRequestedKind = TEST_ITEM_RIM_MARKER;
-            marker->mState = 1;
+            marker->mState = TEST_ITEM_STATE_FREE;
         }
     }
 }
@@ -377,7 +383,7 @@ void EnterHoopBallHidden(struct TestItem *item) {
 
     model = GetTestItemModel(item);
     if (model != NULL) {
-        model->mModelFlags |= 1;
+        model->mModelFlags |= MODEL_FLAG_HIDDEN;
         model->mNode.mListFlags |= 1;
     }
     item->mWorkVecs->x = 0;
@@ -401,7 +407,7 @@ void EnterHoopBallAwaitTouch(struct TestItem *item) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     MTX_Identity43_(&item->mModelMtx);
@@ -414,7 +420,7 @@ void EnterHoopBallDrag(struct TestItem *item) {
 
     model = GetTestItemModel(item);
     if (model != NULL) {
-        model->mModelFlags &= ~1;
+        model->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         model->mNode.mListFlags &= ~1;
     }
     item->mWorkVecs->x = 0;
@@ -463,7 +469,7 @@ void UpdateHoopBallAwaitTouch(struct TestItem *item) {
     GetCameraPos(control, &cameraPos);
     AddScaledVec3(0x5000, &cameraForward, &cameraPos, &item->mPos);
     if (IsTouchNearPoint(control, &item->mPos, 0x99c)) {
-        item->mState = 3;
+        item->mState = TEST_ITEM_STATE_DRAG;
     }
 }
 
@@ -510,7 +516,7 @@ void UpdateHoopBallDrag(struct TestItem *item) {
         } else if (speedY < -0xc80) {
             item->mVelocity.y = -0xc80;
         }
-        item->mState = 1;
+        item->mState = TEST_ITEM_STATE_FREE;
     } else {
         if (GetTouchDragY(control) >= -0xa) {
             return;
@@ -527,7 +533,7 @@ void UpdateHoopBallDrag(struct TestItem *item) {
         AddScaledVec3(GetTouchDragX(control) * 0x30, &throwRight, &item->mVelocity, &item->mVelocity);
         AddScaledVec3(-0xd80, &upAxis, &item->mVelocity, &item->mVelocity);
         AddScaledVec3(-0x10, &throwAway, &item->mVelocity, &item->mVelocity);
-        item->mState = 6;
+        item->mState = TEST_ITEM_STATE_SET_OFF;
     }
 }
 
@@ -560,7 +566,7 @@ void UpdateHoopBallDribble(struct TestItem *item) {
     if (MulFixedRoundedWide_inline(deltaX, deltaX) + MulFixedRoundedWide_inline(toTouch.y, toTouch.y) +
             MulFixedRoundedWide_inline(toTouch.z, toTouch.z) <
         0x802) {
-        item->mState = 3;
+        item->mState = TEST_ITEM_STATE_DRAG;
     }
 }
 
@@ -660,8 +666,8 @@ void UpdateHoopBall(struct TestItem *item) {
                 item->mModelMtx.mRows[2].x = zAxis.x;
                 item->mModelMtx.mRows[2].y = zAxis.y;
                 item->mModelMtx.mRows[2].z = zAxis.z;
-            } else if (item->mState != 7) {
-                item->mState = 7;
+            } else if (item->mState != TEST_ITEM_STATE_SETTLED) {
+                item->mState = TEST_ITEM_STATE_SETTLED;
             }
         }
     }
@@ -711,7 +717,7 @@ void SetupHoopBoard(struct TestItem *item) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     item->mPos.x = 0;
@@ -772,7 +778,7 @@ void SetupHoop(struct TestItem *item) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     item->mPos.x = 0;
@@ -833,7 +839,7 @@ void SetupRimMarker(struct TestItem *item) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     item->mPos.x = MulFixedRoundedWide_inline(SIN_OF_ANGLE(TO_FIXED12(item->mIndex - 3)), TEST_HOOP_RIM_RADIUS);
@@ -914,14 +920,14 @@ void SetupRope(struct TestItem *item, s32 *heap) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     for (linkIndex = item->mIndex + 1; linkIndex < 7; linkIndex++) {
         link = GetAssemblyItem_inline(linkIndex);
         if (link != NULL && GetAssemblyItemKind_inline(link) != TEST_ITEM_ROPE_LINK) {
             link->mRequestedKind = TEST_ITEM_ROPE_LINK;
-            link->mState = 1;
+            link->mState = TEST_ITEM_STATE_FREE;
         }
     }
 }
@@ -1121,7 +1127,7 @@ void SetupRopeLink(struct TestItem *item) {
     if (shownModel == NULL) {
         return;
     }
-    shownModel->mModelFlags &= ~1;
+    shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
     shownModel->mNode.mListFlags &= ~1;
 }
 
@@ -1189,7 +1195,7 @@ void EnterDominoHidden(struct TestItem *item) {
     if (model == NULL) {
         return;
     }
-    model->mModelFlags |= 1;
+    model->mModelFlags |= MODEL_FLAG_HIDDEN;
     model->mNode.mListFlags |= 1;
 }
 
@@ -1238,14 +1244,14 @@ void EnterDominoDrag(struct TestItem *item) {
     control = GetTestRoomControl(item->mControlIndex);
     model = GetTestItemModel(item);
     if (model != NULL) {
-        model->mModelFlags &= ~1;
+        model->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         model->mNode.mListFlags &= ~1;
     }
     if (control == NULL) {
         return;
     }
     GetTouchFloorPoint(control, &item->mPos);
-    item->mState = 3;
+    item->mState = TEST_ITEM_STATE_DRAG;
     for (i = 0; i < TEST_ITEM_COUNT; i++) {
         other = GetAssemblyItem_inline(i);
         if (i != item->mIndex && other != NULL && GetDominoKind_inline(other) == TEST_ITEM_DOMINO) {
@@ -1309,7 +1315,7 @@ void UpdateDominoFree(struct TestItem *item) {
     } else {
         item->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED_BACK;
     }
-    item->mState = 6;
+    item->mState = TEST_ITEM_STATE_SET_OFF;
 }
 
 void NopUpdateDominoAwaitTouch(void) {}
@@ -1388,7 +1394,7 @@ void UpdateDominoDrag(struct TestItem *item) {
     VEC_Add(&item->mPos, leftMove, leftMove);
     rightMove = &item->mDominoWork->mRightTopPos;
     VEC_Add(&item->mPos, rightMove, rightMove);
-    item->mState = 1;
+    item->mState = TEST_ITEM_STATE_FREE;
 }
 
 void NopUpdateDominoUnused4(void) {}
@@ -1503,18 +1509,18 @@ void UpdateDominoFall(struct TestItem *item) {
             } else {
                 other->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED_BACK;
             }
-            other->mState = 6;
+            other->mState = TEST_ITEM_STATE_SET_OFF;
             RemoveNearbyDomino_inline(other->mIndex, item->mDominoWork);
             RemoveFromNearbyList_inline(other->mDominoWork, item->mIndex);
         }
     }
     if (item->mDominoWork->mFallAnglePerFrame < 0x8000 && item->mDominoWork->mFallAngle >= TEST_DOMINO_FLAT_ANGLE) {
-        item->mState = 7;
+        item->mState = TEST_ITEM_STATE_SETTLED;
         return;
     }
     if (item->mDominoWork->mFallAnglePerFrame > 0x8000 &&
         item->mDominoWork->mFallAngle <= TEST_DOMINO_FLAT_ANGLE_BACK) {
-        item->mState = 7;
+        item->mState = TEST_ITEM_STATE_SETTLED;
     }
 }
 
@@ -1545,7 +1551,7 @@ void SetupStick(struct TestItem *item, NNSFndHeapHandle heap) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     MTX_Identity43_(&item->mModelMtx);
@@ -1584,7 +1590,7 @@ void UpdateStickAwaitTouch(struct TestItem *item) {
     GetCameraPos(control, &cameraPos);
     AddScaledVec3(0x5000, &cameraForward, &cameraPos, &item->mPos);
     if (IsTouchNearPoint(control, &item->mPos, 0x1000)) {
-        item->mState = 3;
+        item->mState = TEST_ITEM_STATE_DRAG;
     }
 }
 
@@ -1751,7 +1757,7 @@ void SetupAssemblyBase(struct TestItem *item, NNSFndHeapHandle heap) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     item->mPos.x = 0;
@@ -1775,7 +1781,7 @@ void SetupAssemblyBase(struct TestItem *item, NNSFndHeapHandle heap) {
             cube->mControlIndex = cubeControlIndex;
         }
         cube->mRequestedKind = TEST_ITEM_ASSEMBLY_CUBE;
-        cube->mState = 1;
+        cube->mState = TEST_ITEM_STATE_FREE;
     }
     plateIndex = item->mIndex + (s16) (itemIndex + 2);
     plate = plateIndex < 0 || plateIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[plateIndex];
@@ -1785,7 +1791,7 @@ void SetupAssemblyBase(struct TestItem *item, NNSFndHeapHandle heap) {
             plate->mControlIndex = plateControlIndex;
         }
         plate->mRequestedKind = TEST_ITEM_ASSEMBLY_PLATE;
-        plate->mState = 1;
+        plate->mState = TEST_ITEM_STATE_FREE;
     }
     barIndex = item->mIndex + (s16) (itemIndex + 3);
     bar = barIndex < 0 || barIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[barIndex];
@@ -1795,7 +1801,7 @@ void SetupAssemblyBase(struct TestItem *item, NNSFndHeapHandle heap) {
             bar->mControlIndex = barControlIndex;
         }
         bar->mRequestedKind = TEST_ITEM_ASSEMBLY_BAR;
-        bar->mState = 1;
+        bar->mState = TEST_ITEM_STATE_FREE;
     }
     ballIndex = item->mIndex + (s16) (itemIndex + 4);
     ball = ballIndex < 0 || ballIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[ballIndex];
@@ -1807,7 +1813,7 @@ void SetupAssemblyBase(struct TestItem *item, NNSFndHeapHandle heap) {
         ball->mControlIndex = ballControlIndex;
     }
     ball->mRequestedKind = TEST_ITEM_ASSEMBLY_BALL;
-    ball->mState = 1;
+    ball->mState = TEST_ITEM_STATE_FREE;
 }
 
 void NopEnterAssemblyBaseHidden(void) {}
@@ -1894,7 +1900,7 @@ void SetupAssemblyCube(struct TestItem *item) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     PlaceAssemblyCube(item);
@@ -1986,7 +1992,7 @@ void SetupAssemblyPlate(struct TestItem *item) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     PlaceAssemblyPlate(item);
@@ -2090,7 +2096,7 @@ void SetupAssemblyBar(struct TestItem *item) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     PlaceAssemblyBar(item);
@@ -2183,7 +2189,7 @@ void SetupAssemblyBall(struct TestItem *item) {
     }
     shownModel = GetTestItemModel(item);
     if (shownModel != NULL) {
-        shownModel->mModelFlags &= ~1;
+        shownModel->mModelFlags &= ~MODEL_FLAG_HIDDEN;
         shownModel->mNode.mListFlags &= ~1;
     }
     PlaceAssemblyBall(item);
@@ -2276,7 +2282,7 @@ struct TestItem *CreateTestItem(s32 *heap, s32 index) {
                 SetModelSpecular(item->mModels[i], 0x7fff);
                 SetModelLightFlags(item->mModels[i], 3);
                 hiddenModel = item->mModels[i];
-                hiddenModel->mModelFlags |= 1;
+                hiddenModel->mModelFlags |= MODEL_FLAG_HIDDEN;
                 unlistedModel = item->mModels[i];
                 unlistedModel->mNode.mListFlags |= 1;
             }
@@ -2288,10 +2294,10 @@ struct TestItem *CreateTestItem(s32 *heap, s32 index) {
             SetModelAlpha(shadow, 0x14);
             SetModelPolygonId(item->mShadowModel, (index + 0x1e) & 0xff);
             hiddenShadow = item->mShadowModel;
-            hiddenShadow->mModelFlags |= 1;
+            hiddenShadow->mModelFlags |= MODEL_FLAG_HIDDEN;
         }
         item->mIndex = index;
-        item->mState = 0;
+        item->mState = TEST_ITEM_STATE_HIDDEN;
         item->mEnteredState = 0;
         item->mPrevEnteredState = 0;
         item->mKind = TEST_ITEM_NONE;
@@ -2326,7 +2332,7 @@ static inline void *GetItemHeap_inline(s32 controlIndex) {
 static inline void PlaceItemShadow_inline(struct TestItem *item, s32 scale) {
     Vec3 *shadowScale;
 
-    item->mShadowModel->mModelFlags = item->mShadowModel->mModelFlags & ~1;
+    item->mShadowModel->mModelFlags = item->mShadowModel->mModelFlags & ~MODEL_FLAG_HIDDEN;
     item->mShadowModel->mPos = item->mPos;
     item->mShadowModel->mPos.y = 0;
     shadowScale = &item->mShadowModel->mScale;
@@ -2372,8 +2378,8 @@ void UpdateTestItem(struct TestItem *item) {
     if (item->mShadowModel == NULL) {
         return;
     }
-    if (item->mState == 0) {
-        item->mShadowModel->mModelFlags |= 1;
+    if (item->mState == TEST_ITEM_STATE_HIDDEN) {
+        item->mShadowModel->mModelFlags |= MODEL_FLAG_HIDDEN;
         return;
     }
     if (item->mKind == TEST_ITEM_BALL) {
@@ -2404,7 +2410,7 @@ void ResetTestItem(struct TestItem *item) {
         return;
     }
     item->mRequestedKind = TEST_ITEM_NONE;
-    item->mState = 0;
+    item->mState = TEST_ITEM_STATE_HIDDEN;
     item->mUnk_2a = -1;
     item->mControlIndex = -1;
 }

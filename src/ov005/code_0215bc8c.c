@@ -11,7 +11,7 @@
 static inline BOOL IsTouchPointItemCategory10(s32 itemIndex) {
     struct ItemObject *item = GetItemOrNull_inline2(itemIndex);
 
-    if (item != NULL && item->mStatus.mCategory == 0xa) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SHOWER) {
         return TRUE;
     }
     return FALSE;
@@ -20,7 +20,7 @@ static inline BOOL IsTouchPointItemCategory10(s32 itemIndex) {
 static inline BOOL IsSpongeInUseAtIndex(s32 itemIndex) {
     struct ItemObject *item = GetItemOrNull_inline2(itemIndex);
 
-    if (item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SPONGE && item->mStatus.mState == ITEM_STATE_DRAG) {
         return TRUE;
     }
     return FALSE;

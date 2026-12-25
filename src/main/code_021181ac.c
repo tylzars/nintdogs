@@ -137,7 +137,7 @@ void SwingDollNode(NNSG3dRS *render, MtxFx43 *nodeMtx) {
     if (node != 5) {
         direction.y -= work->mNodeLengths[node] >> 3;
     }
-    if (item->mStatus.mState == 1 && node != 5) {
+    if (item->mStatus.mState == ITEM_STATE_FREE && node != 5) {
         amount = position.y + direction.y;
         if (amount < 0) {
             amount = -amount;

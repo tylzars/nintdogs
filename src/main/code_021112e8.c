@@ -39,7 +39,7 @@ void InitTdogItem(struct ItemObject *item, s32 *heap) {
     u8 *nodeName;
     struct TdogNodeName resName;
 
-    InitItem(item, 0x32);
+    InitItem(item, ITEM_KIND_DOG_DOLL);
     item->mEnterStateCallback = EnterTdogState;
     item->mUpdateStateCallback = UpdateTdogState;
     item->mRemoveCallback = RemoveTdog;
@@ -74,27 +74,27 @@ void EnterTdogState(struct ItemObject *object) {
 
     state = object->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(object);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             tdog = object->mWork;
             for (node = 0; node < 7; node++) {
                 tdog->mStarted[node] = FALSE;
             }
             ShowItem(object);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             object->mStatus.mMoveLevel = 0;
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             StartItemGrip(object);
             return;
-        case 1:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case ITEM_STATE_FREE:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
+        case ITEM_STATE_PEN_GRAB:
         default:
             return;
     }
@@ -236,29 +236,29 @@ void UpdateTdogState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HoldTdogBeforeCamera(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateDraggedTdog(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateFreeTdog(item);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             dropParams = &localParams;
             *dropParams = gTdogHeldParams.mParams;
             UpdateCaughtItem(item, CollideTdog, dropParams);
             return;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             UpdatePenGrabbedItem(item);
             return;
-        case 0:
-        case 6:
-        case 7:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
         default:
             return;
     }

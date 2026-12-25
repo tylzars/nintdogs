@@ -27,10 +27,10 @@ void EnterPotState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             rowXz = item->mMotion.mRotation.mRows[0].z;
             rowXy = item->mMotion.mRotation.mRows[0].y;
             axisX.x = item->mMotion.mRotation.mRows[0].x;
@@ -57,10 +57,10 @@ void EnterPotState(struct ItemObject *item) {
             item->mMotion.mRotation.mRows[2].y = axisZ.y;
             item->mMotion.mRotation.mRows[2].z = axisZ.z;
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             RollPotMoney(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             item->mStatus.mMoveLevel = 0;
             return;
         default:
@@ -86,19 +86,19 @@ void CollidePotOnFloor(struct ItemObject *item, Vec3 *normal, struct RestRotatio
         effectPos.y = 0;
         RemoveFieldItem(item->mStatus.mKind);
         switch (item->mStatus.mKind) {
-            case 0x1d:
+            case ITEM_KIND_POT_A:
                 CreateEffectEmitter_inline(0x51, &effectPos);
                 CreateEffectEmitter_inline(0x50, &effectPos);
                 break;
-            case 0x1e:
+            case ITEM_KIND_POT_B:
                 CreateEffectEmitter_inline(0x48, &effectPos);
                 CreateEffectEmitter_inline(0x52, &effectPos);
                 break;
-            case 0x1f:
+            case ITEM_KIND_POT_C:
                 CreateEffectEmitter_inline(0x53, &effectPos);
                 CreateEffectEmitter_inline(0x54, &effectPos);
                 break;
-            case 0x20:
+            case ITEM_KIND_POT_D:
                 CreateEffectEmitter_inline(0x55, &effectPos);
                 CreateEffectEmitter_inline(0x56, &effectPos);
                 break;

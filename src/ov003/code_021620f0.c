@@ -110,8 +110,9 @@ void EnterDogFollowItemPullHigh(struct DogObject *dog) {
         return;
     }
     itemState = item->mStatus.mState;
-    isUnavailable =
-        (itemState == 0 || itemState == 2) ? TRUE : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
+    isUnavailable = (itemState == ITEM_STATE_HIDDEN || itemState == ITEM_STATE_AWAIT_TOUCH)
+                        ? TRUE
+                        : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
     if (isUnavailable) {
         return;
     }

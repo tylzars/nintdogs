@@ -143,7 +143,7 @@ s32 GetButtonInput(void) {
         if (GetHomeResult() == 1) {
             result = 1;
         }
-    } else if (gConsole->mKeepPress == 5) {
+    } else if (gConsole->mKeepPress == KEEP_PRESS_OUTSIDE) {
         result = 0;
     }
     return result;
@@ -188,7 +188,7 @@ void UpdateHeardInput(struct FieldControl *control) {
         }
     }
     console = gConsole;
-    if (console && console->mKeepPressDone == 3) {
+    if (console && console->mKeepPressDone == KEEP_PRESS_TRICK) {
         dogIndex = GetSelectedDogIndex();
         if (dogIndex >= 0) {
             dogData = GetDogObject(dogIndex);
@@ -282,7 +282,7 @@ void UpdateDogItemInUse(struct FieldControl *control) {
         return;
     }
     itemState = item->mStatus.mState;
-    if (itemState != 2 && itemState != 3) {
+    if (itemState != ITEM_STATE_AWAIT_TOUCH && itemState != ITEM_STATE_DRAG) {
         return;
     }
     control->mDogItemUse = 2;
@@ -780,7 +780,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mItemLoadState = 0;
     control->mItemCreateRequested = FALSE;
     control->mItemIndex = 0;
-    control->mItemId = -1;
+    control->mItemId = ITEM_KIND_NONE;
     control->mSavedItemId = -1;
     control->mPrevState = 0;
     ResetTouchState(&control->mTouch);
@@ -1118,8 +1118,8 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 hasNetItem = TRUE;
             }
             if (hasNetItem) {
-                control->mItemId = 113;
-                if (control->mItemId != -1) {
+                control->mItemId = ITEM_KIND_ITEM_BOX_B;
+                if (control->mItemId != ITEM_KIND_NONE) {
                     if (control->mItemLoadState == 0) {
                         control->mItemLoadState = 1;
                     } else {
@@ -1136,8 +1136,8 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mFlags |= 1;
             control->mDogItemUse = 0;
             control->mState = 38;
-            control->mItemId = 110;
-            if (control->mItemId != -1) {
+            control->mItemId = ITEM_KIND_SPONGE;
+            if (control->mItemId != ITEM_KIND_NONE) {
                 if (control->mItemLoadState == 0) {
                     control->mItemLoadState = 1;
                 } else {
@@ -1151,7 +1151,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mDogItemUse = 2;
             control->mState = 39;
             control->mItemId = gFieldSetup->mItemId;
-            if (control->mItemId != -1) {
+            if (control->mItemId != ITEM_KIND_NONE) {
                 if (control->mItemLoadState == 0) {
                     control->mItemLoadState = 1;
                 } else {
@@ -1301,7 +1301,7 @@ s32 GetDiscThrowDistance(void) {
         if (!item) {
             return noDistance;
         }
-        if (item->mStatus.mState == 3) {
+        if (item->mStatus.mState == ITEM_STATE_DRAG) {
             return noDistance;
         }
         itemPos = item->mMotion.mPos;
@@ -1335,7 +1335,7 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
     } else {
         item = gItemManager->mItems[itemIndex];
     }
-    if (item && item->mStatus.mState != 3) {
+    if (item && item->mStatus.mState != ITEM_STATE_DRAG) {
         itemPos = item->mMotion.mPos;
         distance = fieldRadius + field->mOffsetZ - itemPos.z;
         if (distance < 0) {

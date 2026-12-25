@@ -464,47 +464,47 @@ void AddStarterItems(void) {
 
     record = GetDogSaveData(GetDogObject(gFieldControl->mTutorialDogIndex));
     entry.mKind = 0;
-    entry.mItemId = 0x64;
+    entry.mItemId = ITEM_KIND_RECORD_WHITE;
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0x65;
+    entry.mItemId = ITEM_KIND_VIDEO_1;
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0x66;
+    entry.mItemId = ITEM_KIND_VIDEO_2;
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0x67;
+    entry.mItemId = ITEM_KIND_VIDEO_3;
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0x68;
+    entry.mItemId = ITEM_KIND_VIDEO_4;
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0x69;
+    entry.mItemId = ITEM_KIND_VIDEO_5;
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0x6a;
+    entry.mItemId = ITEM_KIND_VIDEO_6;
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0x38;
+    entry.mItemId = ITEM_KIND_WATER;
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0x35;
+    entry.mItemId = ITEM_KIND_FOOD_A;
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0;
+    entry.mItemId = ITEM_KIND_TENNIS_BALL;
     AddItem(&entry, 1);
     switch (record->mSex) {
         case 1:
             entry.mKind = 1;
-            entry.mItemId = 5;
+            entry.mItemId = ACCESSORY_ID_COLLER_F;
             break;
         default:
             entry.mKind = 1;
-            entry.mItemId = 4;
+            entry.mItemId = ACCESSORY_ID_COLLER_E;
             break;
     }
     AddItem(&entry, 1);
     entry.mKind = 0;
-    entry.mItemId = 0x45;
+    entry.mItemId = ITEM_KIND_BUBBLE;
     AddItem(&entry, 1);
 }

@@ -26,7 +26,7 @@ void InitPianoItem(struct ItemObject *item, s32 *heap) {
     s32 i;
     char path[68];
 
-    InitItem(item, 0x4f);
+    InitItem(item, ITEM_KIND_PIANO);
     item->mEnterStateCallback = EnterPianoState;
     item->mUpdateStateCallback = UpdatePianoState;
     item->mRemoveCallback = NopRemovePianoItem;
@@ -77,13 +77,13 @@ void EnterPianoState(struct ItemObject *item) {
     switch (state) {
         default:
             break;
-        case 0:
+        case ITEM_STATE_HIDDEN:
             break;
-        case 1:
+        case ITEM_STATE_FREE:
             break;
-        case 3:
+        case ITEM_STATE_DRAG:
             break;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             work = item->mWork;
             work->mLastKeyRect = -1;
             work->mTouchDelayTimer = 0x14;
@@ -291,7 +291,7 @@ void UpdatePianoState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             if (!Is2DItemScene()) {
                 return;
             }
@@ -307,11 +307,11 @@ void UpdatePianoState(struct ItemObject *item) {
             NNS_GfdRegisterNewVramTransferTask(0x1f, 0, work->mBgPalette->mRawData, 0x1c0);
             work->mDisplaySetupPending = TRUE;
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdatePianoControls(item);
             return;
-        case 0:
-        case 1:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_FREE:
         default:
             return;
     }
@@ -320,7 +320,7 @@ void UpdatePianoState(struct ItemObject *item) {
 void DrawPiano(struct ItemObject *item) {
     struct PianoWork *work;
 
-    if (item->mStatus.mState != 3) {
+    if (item->mStatus.mState != ITEM_STATE_DRAG) {
         return;
     }
     work = item->mWork;

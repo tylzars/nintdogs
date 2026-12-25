@@ -13,8 +13,8 @@ void UpdateBathEmitter21(struct ParticleEmitter *emitter) {
     Vec3 end;
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
-    GetBathEmitterPoint(dog, 0, &start);
-    GetBathEmitterPoint(dog, 1, &end);
+    GetBathEmitterPoint(dog, BATH_POINT_CYLINDER_START, &start);
+    GetBathEmitterPoint(dog, BATH_POINT_CYLINDER_END, &end);
     SPLUtil_SetCylinderEmitterDir(emitter, &start, &end);
     size = GetDogScale(dog);
     emitter->mRadius = MUL_FIXED12_ROUNDED(size, 0xa66);
@@ -145,9 +145,9 @@ void UpdateBathEmitter25(struct ParticleEmitter *emitter) {
 
     dog = GetDogObject(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft) {
-        GetBathEmitterPoint(dog, 4, &pos);
+        GetBathEmitterPoint(dog, BATH_POINT_UPPER_FACES_LEFT, &pos);
     } else {
-        GetBathEmitterPoint(dog, 5, &pos);
+        GetBathEmitterPoint(dog, BATH_POINT_UPPER_FACES_RIGHT, &pos);
     }
     size = GetDogScale(dog);
     pos.z += MUL_FIXED12_ROUNDED(size, 0x4cd);
@@ -243,9 +243,9 @@ void UpdateBathEmitter38(struct ParticleEmitter *emitter) {
     bathEmitters = gBathEmitters;
     levelPtr = &bathEmitters->mEmitter38Level;
     if (bathEmitters->mFacesLeft) {
-        GetBathEmitterPoint(dog, 2, &pos);
+        GetBathEmitterPoint(dog, BATH_POINT_SIDE_FACES_LEFT, &pos);
     } else {
-        GetBathEmitterPoint(dog, 3, &pos);
+        GetBathEmitterPoint(dog, BATH_POINT_SIDE_FACES_RIGHT, &pos);
     }
     emitter->mPosition.x = pos.x + emitter->mResource->mHeader->mPositionOffset.x;
     emitter->mPosition.y = pos.y + emitter->mResource->mHeader->mPositionOffset.y;

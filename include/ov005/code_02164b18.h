@@ -52,7 +52,7 @@ static inline BOOL IsBrushItemAtIndex(s32 itemIndex) {
     struct ItemObject *item;
 
     item = GetItemOrNull_inline2(itemIndex);
-    if (item != NULL && item->mStatus.mCategory == 8) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_BRUSH) {
         return TRUE;
     }
     return FALSE;

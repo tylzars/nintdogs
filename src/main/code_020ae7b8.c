@@ -259,7 +259,7 @@ void UpdateRopeItemPoints(struct ItemObject *item) {
         if (drive > 0x10) {
             drive = 0x10;
         }
-        if (item->mStatus.mState == 2) {
+        if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH) {
             ratio = MUL_FIXED12_ROUNDED_S64(gRopeCorrectionScales[point], drive * 0x40);
         } else {
             ratio = MUL_FIXED12_ROUNDED_S64(gRopeCorrectionScales[point], drive * 0x100);

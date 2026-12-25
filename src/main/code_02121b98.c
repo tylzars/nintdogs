@@ -30,7 +30,7 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
         case 0:
             SetKeepTouchEnabled(TRUE);
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mNextState = DOG_INFO_STATE_BACK;
                 return;
             }
@@ -67,7 +67,7 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
             scene->mNextState = DOG_INFO_STATE_FADE_OUT;
             return;
         case 2:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             scene->mChoice = -1;

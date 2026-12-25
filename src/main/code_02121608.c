@@ -173,7 +173,7 @@ void UpdateDogReportSceneMain(struct DogReportScene *scene) {
         default:
             return;
         case 0:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             scene->mChoice = -1;

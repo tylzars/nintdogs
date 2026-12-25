@@ -369,7 +369,7 @@ void EnterDogBowlEatA(struct DogObject *dog) {
     SetDogCurrentSpeeds(dog);
     SetDogCollisionRadius190(dog);
     item = GetDogTargetItem(dog);
-    if (item != NULL && item->mStatus.mCategory == 0) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_FOOD) {
         itemKind = item->mStatus.mKind;
         SetDogSavePending(dog);
         dog->mSaveData->mLastItemId = itemKind;

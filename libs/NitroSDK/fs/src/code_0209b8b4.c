@@ -15,6 +15,8 @@
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
+#include "ov000/code_0215a0a0_ov000.h"
 
 void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
     s32 state;
@@ -39,14 +41,14 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
     params = &scene->mShopParams;
     dogIndex = &scene->mDogIndex;
     switch (state) {
-        case 0:
+        case SHOP_DETAIL_STATE_INPUT:
             UpdateShopDetailButtons(scene);
             if (*singleItem != 0) {
                 return;
             }
             UpdateShopDetailQuantity(scene);
             return;
-        case 1:
+        case SHOP_DETAIL_STATE_PRESSED:
             scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
@@ -61,24 +63,24 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             }
             SetCellVisible(2, buttonCell, FALSE);
             return;
-        case 2:
+        case SHOP_DETAIL_STATE_RELEASED:
             scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
             scene->mStateFrames = 0;
             if (!scene->mIsCanceled) {
-                scene->mState = 3;
+                scene->mState = SHOP_DETAIL_STATE_TRADE;
                 return;
             }
             shopKind = params->mShopKind;
-            if (shopKind == 4) {
+            if (shopKind == SHOP_KIND_KENNEL) {
                 RequestDogColorSelectScene();
                 return;
             }
             RequestShopScene(shopKind);
             return;
-        case 3:
+        case SHOP_DETAIL_STATE_TRADE:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
@@ -89,16 +91,16 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             itemKey.mItemId = itemId;
             tradeKind = params->mShopKind;
             switch (tradeKind) {
-                case 2:
+                case SHOP_KIND_RECYCLE:
                     SetMoney(scene->mQuantity * price + scene->mMoney);
                     AddItem(&itemKey, (s16) -scene->mQuantity);
                     RequestShopScene(params->mShopKind);
                     return;
-                case 4:
+                case SHOP_KIND_KENNEL:
                     SetMoney(scene->mMoney - scene->mQuantity * price);
                     gFieldWork->mModeWork->mChosenDogIndex = *dogIndex;
                     return;
-                case 3:
+                case SHOP_KIND_REFORM:
                     SetMoney(scene->mMoney - scene->mQuantity * price);
                     if (!HasSeveralOfItem(item)) {
                         AddItem(&itemKey, (s16) scene->mQuantity);
@@ -106,7 +108,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     OrderInterior(itemKey.mItemId);
                     StopBackgroundSounds(0x1e);
                     params->mExitRequested = TRUE;
-                    scene->mState = -1;
+                    scene->mState = SHOP_DETAIL_STATE_DONE;
                     return;
                 default:
                     SetMoney(scene->mMoney - scene->mQuantity * price);
@@ -115,7 +117,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     return;
             }
             break;
-        case 4:
+        case SHOP_DETAIL_STATE_CONFIRM:
             choice = gMessageWindow->mChoice;
             switch (choice) {
                 default:
@@ -123,21 +125,21 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                 case 0:
                     confirmKind = params->mShopKind;
                     messageArg = 0;
-                    if (confirmKind == 4) {
+                    if (confirmKind == SHOP_KIND_KENNEL) {
                         messageId = 0x238f;
                         if (!HasAnyDog()) {
                             messageArg = 1;
                         }
-                    } else if (confirmKind == 3) {
+                    } else if (confirmKind == SHOP_KIND_REFORM) {
                         messageId = 0x24b9;
                     }
                     OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, FALSE);
-                    scene->mState = 3;
+                    scene->mState = SHOP_DETAIL_STATE_TRADE;
                     return;
                 case 1:
                     pressedCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
                     SetCellVisible(2, pressedCell, FALSE);
-                    scene->mState = 0;
+                    scene->mState = SHOP_DETAIL_STATE_INPUT;
                     return;
             }
             break;

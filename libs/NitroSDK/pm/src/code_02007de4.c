@@ -342,13 +342,13 @@ void UpdateDogWaitC(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -426,13 +426,13 @@ void UpdateDogSitLeftC(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -478,13 +478,13 @@ void UpdateDogSitRightC(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -530,13 +530,13 @@ void UpdateDogSitLeftD(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -582,13 +582,13 @@ void UpdateDogSitRightD(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -634,13 +634,13 @@ void UpdateDogDownLeftF(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -686,13 +686,13 @@ void UpdateDogDownRightF(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -1208,13 +1208,13 @@ BOOL TryDogHeldItemEvent(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -1248,13 +1248,13 @@ void UpdateDogHopForwardToPrev(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -1296,13 +1296,13 @@ void UpdateDogHopBackToPrev(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -1344,13 +1344,13 @@ void UpdateDogHopLeftToPrev(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -1392,13 +1392,13 @@ void UpdateDogHopRightToPrev(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -1506,13 +1506,13 @@ void UpdateDogRunSlipA(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -1843,13 +1843,13 @@ void UpdateDogEventResLeftC(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;
@@ -1885,13 +1885,13 @@ void UpdateDogEventResRightC(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
-            case 4:
+            case ITEM_STATE_DOG_CATCH:
                 kindOnState4 = dog->mConditionKind;
                 if (kindOnState4 != DOG_CONDITION_SLEEPY && kindOnState4 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_KEEP;
                 }
                 break;
-            case 7:
+            case ITEM_STATE_DOGS_GRAB:
                 kindOnState7 = dog->mConditionKind;
                 if (kindOnState7 != DOG_CONDITION_SLEEPY && kindOnState7 != DOG_CONDITION_RECOVERING) {
                     dog->mItemGripFlags = DOG_GRIP_SHARED;

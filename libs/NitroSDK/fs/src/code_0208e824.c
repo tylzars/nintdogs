@@ -459,7 +459,7 @@ void PlayItemPickSound(s32 itemType, s32 itemKind) {
     const struct ItemSoundKind *soundKind;
 
     if (itemType == 0 && (soundKind = gItemSoundKinds[itemKind]) != NULL && itemKind != gItemSoundWork.mRecordKind) {
-        if (soundKind->mSeqArcNo == 0x30 && StopRecordSound(0x1e)) {
+        if (soundKind->mSeqArcNo == ITEM_SEQ_ARC_RECORD && StopRecordSound(0x1e)) {
             NNS_SndArcPlayerStartSeqArc(&gMusic.mRecordNoiseHandle, 0x30, 9);
         }
         gMusic.mIsReactionLimited = 1;

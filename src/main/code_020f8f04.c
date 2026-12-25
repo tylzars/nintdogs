@@ -61,12 +61,12 @@ s32 GetDogBreedBySlot(s32 slot) {
 
 void ResetKeepButtons(void) {
     EnableKeepTouch(&gConsole->mKeep);
-    gConsole->mKeepPress = 0;
+    gConsole->mKeepPress = KEEP_PRESS_NONE;
 }
 
 void ConsoleResetKeepButtons(void) {
     EnableKeepTouch(&gConsole->mKeep);
-    gConsole->mKeepPress = 0;
+    gConsole->mKeepPress = KEEP_PRESS_NONE;
 }
 
 void HideKeepBackAndNumber(void) {

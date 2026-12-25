@@ -30,7 +30,7 @@ void ResetItemListSelection(void) {
     for (i = 0; i < 6; i++) {
         SetCellImage(2, i + 7, GetCellImage(2, 0xe));
     }
-    GetItemListScene(gConsole)->mState = 0;
+    GetItemListScene(gConsole)->mState = ITEM_LIST_STATE_INPUT;
 }
 
 void InitTouchNoteScene(void) {

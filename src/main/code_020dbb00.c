@@ -86,7 +86,7 @@ s32 GetFieldItemState(void) {
 
     control = gFieldControl;
     state = 0;
-    if (control->mItemId != -1) {
+    if (control->mItemId != ITEM_KIND_NONE) {
         return 1;
     }
     if (control->mSavedItemId != -1) {
@@ -102,18 +102,18 @@ void RequestPlaceItemLoad(s32 number) {
     switch (number) {
         default:
             if (number == 3) {
-                gFieldControl->mItemId = 0x6d;
+                gFieldControl->mItemId = ITEM_KIND_TROPHY_BR;
             }
             break;
         case 1:
-            gFieldControl->mItemId = 0x6b;
+            gFieldControl->mItemId = ITEM_KIND_TROPHY_GD;
             break;
         case 2:
-            gFieldControl->mItemId = 0x6c;
+            gFieldControl->mItemId = ITEM_KIND_TROPHY_SV;
             break;
     }
     control = gFieldControl;
-    if (control->mItemId == -1) {
+    if (control->mItemId == ITEM_KIND_NONE) {
         return;
     }
     RequestFieldItemLoad(control);
@@ -247,10 +247,10 @@ void RemoveFieldItem(s32 itemId) {
     s32 category;
 
     category = GetItemCategory(itemId);
-    if ((category == 2 || category == 7 || category == 0xf) && GetItemCount(0, itemId) > 0) {
+    if ((category == 2 || category == 7 || category == 0xf) && GetItemCount(ITEM_TYPE_GOODS, itemId) > 0) {
         gFieldControl->mSavedItemId = itemId;
     }
-    gFieldControl->mItemId = -1;
+    gFieldControl->mItemId = ITEM_KIND_NONE;
 }
 
 void RequestFieldItemCreate(struct FieldControl *control) {

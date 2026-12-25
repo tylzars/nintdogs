@@ -312,7 +312,7 @@ void PutItemBoxInDogMouth(struct ItemObject *item) {
     MtxFx43 jointMtx;
 
     HideItem(item);
-    item->mShadow->mModelObject.mModelFlags |= 1;
+    item->mShadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     switch (gFieldSetup->mMode) {
         case 9:
             if (GetWalkFindKind() != 0) {
@@ -359,18 +359,18 @@ void PutItemBoxInDogMouth(struct ItemObject *item) {
 
 void EnterItemBoxState(struct ItemObject *item) {
     switch (item->mStatus.mState) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             PutItemBoxInDogMouth(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             ShowItem(item);
-            item->mShadow->mModelObject.mModelFlags &= ~1;
+            item->mShadow->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
             item->mMotion.mPos.x = GetRoadEdgeX();
             item->mMotion.mPos.y = 0x5ec;
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             ShowItem(item);
-            item->mShadow->mModelObject.mModelFlags &= ~1;
+            item->mShadow->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
             StartItemGrip(item);
             if (gFieldSetup->mMode == 9 && GetWalkFindKind() != 0) {
                 return;

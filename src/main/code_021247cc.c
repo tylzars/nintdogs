@@ -9,6 +9,7 @@
 #include "main/code_02123cfc.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_021081f0.h"
 
 const s32 gBestRecordsButtonHiddenX[3] = {-0x100000, -0x140000, -0x180000};
 const struct RankCellIds gBestRecordsRankCellIds[4] = {{{0, 1, 2}}, {{3, 4, 5}}, {{6, 7, 8}}, {{9, 10, 11}}};
@@ -18,7 +19,7 @@ const u8 gBestRecordsCellIds[20] = {
 
 void UpdateWalkItemState(struct ItemObject *item) {
     switch (item->mStatus.mState) {
-        case 1:
+        case ITEM_STATE_FREE:
             item->mMotion.mPos.x -= GetRoadScrollPerFrame();
             if (item->mMotion.mPos.x >= -GetRoadEdgeX()) {
                 return;
@@ -26,7 +27,7 @@ void UpdateWalkItemState(struct ItemObject *item) {
             ResetFieldItem(gFieldControl);
             LoseWalkRoadItem();
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             return;
     }
 }

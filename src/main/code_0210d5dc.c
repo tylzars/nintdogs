@@ -24,16 +24,16 @@ void UpdateBubbleState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             UpdateBubbleAwaitTouch(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateBubbleDrag(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateBubbleFree(item);
             return;
-        case 0:
+        case ITEM_STATE_HIDDEN:
         default:
             return;
     }
@@ -49,7 +49,7 @@ void InitBalloonItem(struct ItemObject *item, s32 *heap) {
     struct EffectSystem *system;
     struct SPLManager *particles;
 
-    InitItem(item, 0x31);
+    InitItem(item, ITEM_KIND_BALLOON);
     item->mEnterStateCallback = EnterBalloonState;
     item->mUpdateStateCallback = UpdateBalloonState;
     item->mRemoveCallback = RemoveBalloon;
@@ -86,7 +86,7 @@ void EnterBalloonInView(struct ItemObject *item) {
     work = item->mWork;
     random->mRandomSeed[0] = seed;
     look = (u32) ((u16) seed * 3) >> 0x10;
-    item->mModelObject.mModelFlags |= 8;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_SINGLE_SHAPE;
     item->mModelObject.mMatId = look;
     item->mModelObject.mShpId = look;
     work->mKind = look;
@@ -127,18 +127,18 @@ void EnterBalloonState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             EnterBalloonInView(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             work = item->mWork;
             work->mFlightFrames = 0;
             item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
         default:
             return;
     }

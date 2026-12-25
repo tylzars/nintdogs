@@ -119,7 +119,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
     switch (state) {
         case 0:
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mState = 3;
                 keptTouchY = gTouchState.mY;
                 scene->mTouchX = gTouchState.mX;
@@ -193,7 +193,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             SetSelectedDog(*dogIndex);
             return;
         case 3:
-            if (gConsole->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             RequestShopScene(4);
@@ -309,14 +309,15 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
     }
     item = &sceneData->mItems[index];
     shopKind = params->mShopKind;
-    nameText = shopKind == 3 || shopKind == 4 ? CopyConsoleMessage(2, 1, item->mMessageId, 0)
-                                              : CopyConsoleMessage(2, 0, item->mMessageId, 0);
+    nameText = shopKind == SHOP_KIND_REFORM || shopKind == SHOP_KIND_KENNEL
+                   ? CopyConsoleMessage(2, 1, item->mMessageId, 0)
+                   : CopyConsoleMessage(2, 0, item->mMessageId, 0);
     ClearTextBoxByKey(0, nameCell);
     PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, nameCell, nameLabel, nameText);
     FormatDollarPrice(priceText, 0xc, GetShopPrice(item, params->mShopKind));
     ClearTextBoxByKey(0, priceCell);
     PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, priceCell, priceLabel, priceText, 7);
-    if (params->mShopKind == 2) {
+    if (params->mShopKind == SHOP_KIND_RECYCLE) {
         ownedCount = item->mCount;
         if (params->mItemGroup == 4) {
             for (dogNumber = 0; dogNumber < CountDogs(); dogNumber++) {
@@ -334,10 +335,10 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
         PrintTextBoxFixedPitch(0, GetLayerLabelLayout(2), nameCell, ownedLabel, ownedText, 7);
     }
     rowKind = params->mShopKind;
-    if (rowKind == 3) {
+    if (rowKind == SHOP_KIND_REFORM) {
         return;
     }
-    if (rowKind == 4) {
+    if (rowKind == SHOP_KIND_KENNEL) {
         QueueCellImageUpload(2, dogIconCell, GetCellPalette(2, dogIconCell),
                              sceneData->mDogIcons[itemIndex].mCellLayout, sceneData->mDogIcons[itemIndex].mNceData,
                              sceneData->mDogIcons[itemIndex].mPalette, 1, 1);
@@ -346,25 +347,25 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
     group = item->mCategory;
     iconSet = 0;
     switch (group) {
-        case 0:
+        case ITEM_CATEGORY_TOY:
             iconSet = 1;
             break;
-        case 1:
+        case ITEM_CATEGORY_CARE:
             iconSet = 2;
             break;
-        case 2:
+        case ITEM_CATEGORY_MUSIC:
             iconSet = 3;
             break;
-        case 3:
+        case ITEM_CATEGORY_SPORTS:
             iconSet = 4;
             break;
-        case 4:
+        case ITEM_CATEGORY_ACCESSORY:
             iconSet = 5;
             break;
-        case 5:
+        case ITEM_CATEGORY_CLOCK:
             iconSet = 6;
             break;
-        case 6:
+        case ITEM_CATEGORY_DUST:
             iconSet = 7;
             break;
     }

@@ -205,7 +205,7 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
     struct FieldControl *fieldControl;
     struct FieldControl *inputControl;
 
-    if (gConsole->mKeepPressDone == 1) {
+    if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
         RequestFieldState(control, 0xa);
         StartFieldLeave(control, 0);
         fieldControl = gFieldControl;
@@ -498,7 +498,7 @@ void UpdateWalkMapFieldState(struct FieldControl *control) {
                     RequestFieldItemLoad(control);
                     return;
                 case 1:
-                    if (control->mItemId == -1) {
+                    if (control->mItemId == ITEM_KIND_NONE) {
                         control->mRunStep = 0;
                     }
                     return;

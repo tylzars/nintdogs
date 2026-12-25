@@ -93,9 +93,9 @@ void EnterNextFieldState(struct FieldControl *control) {
             itemFieldMode = gFieldSetup->mMode;
             switch (itemFieldMode) {
                 case 9:
-                    if (control->mItemId == -1) {
-                        control->mItemId = 0x70;
-                        if (control->mItemId != -1) {
+                    if (control->mItemId == ITEM_KIND_NONE) {
+                        control->mItemId = ITEM_KIND_ITEM_BOX_A;
+                        if (control->mItemId != ITEM_KIND_NONE) {
                             if (control->mItemLoadState == 0) {
                                 control->mItemLoadState = 1;
                             } else {
@@ -107,8 +107,8 @@ void EnterNextFieldState(struct FieldControl *control) {
                 case 0xb:
                     OpenMessageWindow(2, 0xcf9, NULL, GetNewItemMessageInsert, NULL);
                     RequestDogCameraMode(&GetFieldCamera()->mDogCamera, DOG_CAMERA_MODE_ITEM_HOLDER);
-                    control->mItemId = 0x71;
-                    if (control->mItemId != -1) {
+                    control->mItemId = ITEM_KIND_ITEM_BOX_B;
+                    if (control->mItemId != ITEM_KIND_NONE) {
                         if (control->mItemLoadState == 0) {
                             control->mItemLoadState = 1;
                         } else {
@@ -120,8 +120,8 @@ void EnterNextFieldState(struct FieldControl *control) {
                     OpenMessageWindow(2, 0xce4, NULL, GetNewItemMessageInsert, NULL);
                     EndBroughtItemWait();
                     RequestDogCameraMode(&GetFieldCamera()->mDogCamera, DOG_CAMERA_MODE_ITEM_HOLDER);
-                    control->mItemId = 0x70;
-                    if (control->mItemId != -1) {
+                    control->mItemId = ITEM_KIND_ITEM_BOX_A;
+                    if (control->mItemId != ITEM_KIND_NONE) {
                         if (control->mItemLoadState == 0) {
                             control->mItemLoadState = 1;
                         } else {

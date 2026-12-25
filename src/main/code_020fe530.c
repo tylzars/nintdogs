@@ -81,7 +81,7 @@ void InitItemGroupScene(struct ItemGroupScene *param) {
             PrintTextBox(0, labelLayout, cell, cell, text);
         }
     }
-    param->mEntryIndex = -1;
+    param->mEntryIndex = ITEM_CATEGORY_NONE;
     ResetKeepButtons();
     SetKeepTouchEnabled(FALSE);
 }
@@ -108,7 +108,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             return;
         case ITEM_GROUP_STATE_INPUT:
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 work->mState = ITEM_GROUP_STATE_BACK;
                 return;
             }
@@ -123,28 +123,28 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             }
             switch (rect) {
                 case 1:
-                    work->mEntryIndex = 0;
+                    work->mEntryIndex = ITEM_CATEGORY_TOY;
                     break;
                 case 3:
-                    work->mEntryIndex = 1;
+                    work->mEntryIndex = ITEM_CATEGORY_CARE;
                     break;
                 case 4:
-                    work->mEntryIndex = 2;
+                    work->mEntryIndex = ITEM_CATEGORY_MUSIC;
                     break;
                 case 0:
-                    work->mEntryIndex = 3;
+                    work->mEntryIndex = ITEM_CATEGORY_SPORTS;
                     break;
                 case 2:
-                    work->mEntryIndex = 4;
+                    work->mEntryIndex = ITEM_CATEGORY_ACCESSORY;
                     break;
                 case 5:
-                    work->mEntryIndex = 5;
+                    work->mEntryIndex = ITEM_CATEGORY_CLOCK;
                     break;
                 case 6:
-                    work->mEntryIndex = 6;
+                    work->mEntryIndex = ITEM_CATEGORY_DUST;
                     break;
             }
-            if (work->mEntryIndex == -1) {
+            if (work->mEntryIndex == ITEM_CATEGORY_NONE) {
                 return;
             }
             work->mTouchX = touchX;
@@ -165,7 +165,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             return;
         case ITEM_GROUP_STATE_BACK:
             closingConsole = gConsole;
-            if (closingConsole->mKeepPressDone == 1) {
+            if (closingConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 closingConsole->mActionRequested = 1;
                 work->mState = ITEM_GROUP_STATE_DONE;
             }

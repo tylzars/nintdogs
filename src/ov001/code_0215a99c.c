@@ -23,7 +23,7 @@ void UpdateTrainingState(void) {
             break;
         case 1:
             SetKeepTouchEnabled(TRUE);
-            if (gConsole->mKeepPress == 1) {
+            if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 gTrainingBook->mNextState = 5;
                 return;
             }
@@ -132,7 +132,7 @@ void UpdateTrainingState(void) {
             }
             break;
         case 5:
-            if (gConsole->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 StartFadeToFadedPositive(30);
                 StopMusic(30);
             }

@@ -1300,7 +1300,7 @@ static inline BOOL TryStartDogWalkDustChase_inline(struct DogObject *dog, struct
     Vec3 itemPos;
     s32 itemX;
 
-    if (item != NULL && !IsItemUnavailable_inline(item) && item->mStatus.mCategory == 0x14) {
+    if (item != NULL && !IsItemUnavailable_inline(item) && item->mStatus.mCategory == ITEM_CLASS_WALK_DUST) {
         itemPos = item->mMotion.mPos;
         itemX = itemPos.x;
         if (itemX > 0 && itemX < 0x1000) {
@@ -1698,7 +1698,7 @@ BOOL SetDogStateByItemDistance(void *dog, struct ItemObject *item, s32 distanceS
     if (item == NULL) {
         return FALSE;
     }
-    if (item->mStatus.mCategory == 0x14) {
+    if (item->mStatus.mCategory == ITEM_CLASS_WALK_DUST) {
         if (distanceSquared >= GetDogBodySize(dog) << 2) {
             return FALSE;
         }
@@ -1758,8 +1758,8 @@ void UpdateDogWalkItemChase(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD);
         distanceSquared = PredictDogItemPos(dog, item, &dog->mMoveTargetPos, &dog->mMoveTargetPos, &moveKind);
         category = item->mStatus.mCategory;
-        if (category != 0x13) {
-            if (category == 0x14) {
+        if (category != ITEM_CLASS_ITEM_BOX) {
+            if (category == ITEM_CLASS_WALK_DUST) {
                 targetX = dog->mMoveTargetPos.x;
                 isOutOfReach = TRUE;
                 if (targetX - dog->mPos.x >= -(GetDogBodySize(dog) << 2) && targetX >= -0x5000) {

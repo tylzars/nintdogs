@@ -46,7 +46,7 @@ static inline BOOL IsPiano2DItemScene_inline(s32 scene) {
 
     switch (scene) {
         case 0xa:
-            if (gFieldControl->mItemId == 0x4f) {
+            if (gFieldControl->mItemId == ITEM_KIND_PIANO) {
                 special = TRUE;
             }
             break;
@@ -200,10 +200,10 @@ void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 tou
     }
     if (layout == 1) {
         if (PressButton(&keep->mMainBackButton, touchX, touchY)) {
-            gConsole->mKeepPress = 1;
+            gConsole->mKeepPress = KEEP_PRESS_BACK;
         }
     } else if (layout == 3 && PressButton(&keep->mSubBackButton, touchX, touchY)) {
-        gConsole->mKeepPress = 1;
+        gConsole->mKeepPress = KEEP_PRESS_BACK;
     }
     keep->mTouchEnabled = FALSE;
 }
@@ -241,8 +241,8 @@ void UpdateKeepTouch(struct KeepState *keep) {
                     } else {
                         PlayCommonSoundWrapper(COMMON_SOUND_KEEP_ITEM_ICON_HIDDEN);
                     }
-                    gConsole->mKeepPress = 2;
-                    gConsole->mKeepPressDone = 2;
+                    gConsole->mKeepPress = KEEP_PRESS_FIELD_ITEM;
+                    gConsole->mKeepPressDone = KEEP_PRESS_FIELD_ITEM;
                 }
                 break;
             case 2:
@@ -256,7 +256,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
                 if (!keep->mOtherButtonsHidden && PressButton(&keep->mMainItemButton, touchX, touchY)) {
                     PlayKeepItemButtonSound();
                     keep->mTouchEnabled = FALSE;
-                    gConsole->mKeepPress = 4;
+                    gConsole->mKeepPress = KEEP_PRESS_ITEM;
                 }
                 break;
             default:
@@ -269,7 +269,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
         if (!isMainNotBack) {
             return;
         }
-        gConsole->mKeepPress = 5;
+        gConsole->mKeepPress = KEEP_PRESS_OUTSIDE;
         return;
     }
     subHit = FindRectAtPoint(3, touchX, touchY);
@@ -292,7 +292,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
             if (!keep->mOtherButtonsHidden && PressButton(&keep->mSubItemButton, touchX, touchY)) {
                 PlayKeepItemButtonSound();
                 keep->mTouchEnabled = FALSE;
-                gConsole->mKeepPress = 4;
+                gConsole->mKeepPress = KEEP_PRESS_ITEM;
             }
             break;
         default:
@@ -305,7 +305,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
     if (!isSubNotBack) {
         return;
     }
-    gConsole->mKeepPress = 5;
+    gConsole->mKeepPress = KEEP_PRESS_OUTSIDE;
 }
 
 void UpdateKeep(struct KeepState *keepArg) {
@@ -363,8 +363,8 @@ void SetKeepBlink(s32 blinkKind) {
     keep->mBlinkFrames = isBlinking;
     layout = 3;
     cell = 0xffff;
-    if (blinkKind != 1) {
-        if (blinkKind == 2) {
+    if (blinkKind != KEEP_BLINK_SUB) {
+        if (blinkKind == KEEP_BLINK_MAIN) {
             isBlinking = TRUE;
             layout = 1;
             cell = 0x24;

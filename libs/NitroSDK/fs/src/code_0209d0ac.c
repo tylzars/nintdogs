@@ -25,6 +25,14 @@
 #include "main/code_020dc7dc.h"
 #include "ov000/code_0215a0a0_ov000.h"
 
+#define SHOP_STATE_GREET 0
+#define SHOP_STATE_INPUT 1
+#define SHOP_STATE_PRESSED 2
+#define SHOP_STATE_ASK_LEAVE 3
+#define SHOP_STATE_BACK 4
+#define SHOP_STATE_WAIT_WINDOW 5
+#define SHOP_STATE_DONE (-1)
+
 static char gShopUpBg03NcgrName[] = "/ht_shopUp_bg_03.NCGR";
 static char gShopBg05NcgrName[] = "/ht_shop_bg_05.NCGR";
 static char gShopUpBg03NscrName[] = "/ht_shopUp_bg_03.NSCR";
@@ -117,18 +125,18 @@ void InitShopScene(struct ShopScene *scene) {
     }
     shopKind = params->mShopKind;
     itemMask = 0;
-    if (shopKind == 2) {
+    if (shopKind == SHOP_KIND_RECYCLE) {
         scene->mItemCount = CollectUnwornItemsHeldCount(scene->mItems, 0x46, params->mItemGroup);
-    } else if (shopKind == 4) {
+    } else if (shopKind == SHOP_KIND_KENNEL) {
         scene->mItemCount = CollectOwnedItemsOfKind(scene->mItems, 0x46, 4);
-    } else if (shopKind == 3) {
+    } else if (shopKind == SHOP_KIND_REFORM) {
         scene->mItemCount = CollectOwnedItemsOfKind(scene->mItems, 0x46, 3);
     } else {
         switch (shopKind) {
-            case 0:
+            case SHOP_KIND_NORMAL:
                 itemMask = trainerPoints >= 0x2710 ? 7 : trainerPoints >= 0x12c ? 3 : 1;
                 break;
-            case 1:
+            case SHOP_KIND_DISCOUNT:
                 itemMask = trainerPoints >= 0x2710 ? 0x3f : trainerPoints >= 0x12c ? 0x1b : 1;
                 break;
         }
@@ -136,7 +144,7 @@ void InitShopScene(struct ShopScene *scene) {
     }
     archiveKind = params->mShopKind;
     switch (archiveKind) {
-        case 0:
+        case SHOP_KIND_NORMAL:
             LoadConsoleArchive(1);
             LoadConsoleArchive(2);
             LoadConsoleArchive(4);
@@ -145,7 +153,7 @@ void InitShopScene(struct ShopScene *scene) {
             LoadConsoleArchive(3);
             scene->mArchiveId = 0x1d;
             break;
-        case 1:
+        case SHOP_KIND_DISCOUNT:
             LoadConsoleArchive(1);
             LoadConsoleArchive(2);
             LoadConsoleArchive(4);
@@ -154,7 +162,7 @@ void InitShopScene(struct ShopScene *scene) {
             LoadConsoleArchive(3);
             scene->mArchiveId = 0x1e;
             break;
-        case 2:
+        case SHOP_KIND_RECYCLE:
             group = params->mItemGroup;
             switch (group) {
                 case 0:
@@ -181,10 +189,10 @@ void InitShopScene(struct ShopScene *scene) {
             }
             scene->mArchiveId = 0x1f;
             break;
-        case 3:
+        case SHOP_KIND_REFORM:
             scene->mArchiveId = 0x20;
             break;
-        case 4:
+        case SHOP_KIND_KENNEL:
             for (itemIndex = 0; itemIndex < scene->mItemCount; itemIndex++) {
                 icon = &scene->mDogIcons[itemIndex];
                 LoadDogIconImage(GetConsoleArchiveHeap(), (u16) scene->mItems[itemIndex].mId,
@@ -210,7 +218,7 @@ void InitShopScene(struct ShopScene *scene) {
     gConsole->mTextBoxPool.mSubBgSetupKind = 6;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     bgKind = params->mShopKind;
-    if (bgKind <= 3) {
+    if (bgKind <= SHOP_KIND_REFORM) {
         switch (bgKind) {
             case 0:
                 bgArchive = 0x2f;
@@ -233,7 +241,7 @@ void InitShopScene(struct ShopScene *scene) {
         screenName = bgNames->mNscrName;
         LoadConsoleMainBg(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
     }
-    if (params->mShopKind != 4) {
+    if (params->mShopKind != SHOP_KIND_KENNEL) {
         SetConsoleMessageFile(2, 0, 3);
     }
     SetConsoleMessageFile(2, 1, 8);
@@ -260,7 +268,7 @@ void InitShopScene(struct ShopScene *scene) {
                        params->mScroll);
     }
     greetingKind = params->mShopKind;
-    if (greetingKind == 1) {
+    if (greetingKind == SHOP_KIND_DISCOUNT) {
         if (!params->mGreetingShown) {
             OpenMessageWindow(8, 0x2581, 0, NULL, FALSE);
             params->mGreetingShown = TRUE;
@@ -269,13 +277,13 @@ void InitShopScene(struct ShopScene *scene) {
         messageId = 0;
         messageArg = 0;
         switch (greetingKind) {
-            case 0:
+            case SHOP_KIND_NORMAL:
                 messageId = 0x23f0;
                 break;
-            case 3:
+            case SHOP_KIND_REFORM:
                 messageId = 0x24b8;
                 break;
-            case 4:
+            case SHOP_KIND_KENNEL:
                 messageId = 0x238d;
                 if (!HasAnyDog()) {
                     messageArg = 1;
@@ -293,7 +301,7 @@ void InitShopScene(struct ShopScene *scene) {
     SetCellVisible(2, 0x2b, FALSE);
     cellKind = params->mShopKind;
     switch (cellKind) {
-        case 4:
+        case SHOP_KIND_KENNEL:
             scene->mPressCell = 0x2b;
             for (dogRow = 0; dogRow < 5; dogRow++) {
                 SetCellVisible(2, (u16) (dogRow + 0x14), FALSE);
@@ -304,7 +312,7 @@ void InitShopScene(struct ShopScene *scene) {
                 SetCellOffset(2, (u16) (dogRow + 0xa), 8, 0xb);
             }
             break;
-        case 3:
+        case SHOP_KIND_REFORM:
             scene->mPressCell = 0x2a;
             for (reformRow = 0; reformRow < 5; reformRow++) {
                 SetCellVisible(2, (u16) (reformRow + 0x14), FALSE);
@@ -325,7 +333,7 @@ void InitShopScene(struct ShopScene *scene) {
     ResetKeepButtons();
     ShowMoneyCounter();
     SetKeepTouchEnabled(FALSE);
-    if (params->mShopKind == 1) {
+    if (params->mShopKind == SHOP_KIND_DISCOUNT) {
         console = gConsole;
         if (console->mPrevScene == 0) {
             console->mFadeLevel = 0x10;
@@ -337,10 +345,10 @@ void InitShopScene(struct ShopScene *scene) {
 void NopUpdateShopScene(void) {}
 
 void SetupShopSceneMain(struct ShopScene *scene) {
-    if (scene->mShopParams.mShopKind == 1 && !gConsole->mPrevScene) {
-        scene->mState = 0;
+    if (scene->mShopParams.mShopKind == SHOP_KIND_DISCOUNT && !gConsole->mPrevScene) {
+        scene->mState = SHOP_STATE_GREET;
     } else {
-        scene->mState = 5;
+        scene->mState = SHOP_STATE_WAIT_WINDOW;
     }
     scene->mStateFrames = 0;
 }
@@ -366,26 +374,26 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
     state = scene->mState;
     params = &scene->mShopParams;
     switch (state) {
-        case 0:
+        case SHOP_STATE_GREET:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
             OpenMessageWindow(8, 0x2580, 0, NULL, TRUE);
-            scene->mState = 5;
+            scene->mState = SHOP_STATE_WAIT_WINDOW;
             return;
-        case 1:
+        case SHOP_STATE_INPUT:
             UpdateScrollList(&scene->mList);
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 keptTouchY = gTouchState.mY;
                 scene->mTouchX = gTouchState.mX;
                 scene->mTouchY = keptTouchY;
-                if (params->mShopKind != 1) {
-                    scene->mState = 4;
+                if (params->mShopKind != SHOP_KIND_DISCOUNT) {
+                    scene->mState = SHOP_STATE_BACK;
                     return;
                 }
                 OpenMessageWindow(8, 0x2582, 0, NULL, FALSE);
-                scene->mState = 3;
+                scene->mState = SHOP_STATE_ASK_LEAVE;
                 return;
             }
             if (!console->mSubTouchEnabled) {
@@ -431,27 +439,27 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             SetKeepTouchEnabled(FALSE);
             *(struct ItemKey *) &params->mItemKind = *(struct ItemKey *) &scene->mItems[itemIndex];
             params->mScroll = scene->mList.mScroll;
-            scene->mState = 2;
+            scene->mState = SHOP_STATE_PRESSED;
             return;
-        case 2:
+        case SHOP_STATE_PRESSED:
             scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
             SetCellVisible(2, scene->mPressCell, FALSE);
             scene->mStateFrames = 0;
-            scene->mState = -1;
+            scene->mState = SHOP_STATE_DONE;
             shopKind = params->mShopKind;
             switch (shopKind) {
-                case 0:
-                case 1:
-                case 2:
+                case SHOP_KIND_NORMAL:
+                case SHOP_KIND_DISCOUNT:
+                case SHOP_KIND_RECYCLE:
                     RequestShopDetailScene(FALSE);
                     return;
-                case 3:
+                case SHOP_KIND_REFORM:
                     RequestShopDetailScene(TRUE);
                     return;
-                case 4:
+                case SHOP_KIND_KENNEL:
                     random = (u16) ((u32) ((u16) ((u32) OS_GetTick() * 0x10dcd + 1) * 3) >> 0x10);
                     for (choiceOrIndex = 0; choiceOrIndex < 3; choiceOrIndex++) {
                         scene->mDogMessageVariants[choiceOrIndex] = (random + choiceOrIndex) % 3;
@@ -460,7 +468,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                     return;
             }
             break;
-        case 3:
+        case SHOP_STATE_ASK_LEAVE:
             choiceOrIndex = gMessageWindow->mChoice;
             switch (choiceOrIndex) {
                 default:
@@ -468,24 +476,24 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                 case 0:
                     StopBackgroundSounds(0x1e);
                     params->mExitRequested = TRUE;
-                    scene->mState = -1;
+                    scene->mState = SHOP_STATE_DONE;
                     return;
                 case 1:
                     ConsoleResetKeepButtons();
-                    scene->mState = 1;
+                    scene->mState = SHOP_STATE_INPUT;
                     return;
             }
             break;
-        case 4:
-            if (gConsole->mKeepPressDone != 1) {
+        case SHOP_STATE_BACK:
+            if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             backKind = params->mShopKind;
             switch (backKind) {
-                case 2:
+                case SHOP_KIND_RECYCLE:
                     RequestRecycleGroupScene();
                     return;
-                case 4:
+                case SHOP_KIND_KENNEL:
                     RequestKennelTopScene();
                     return;
                 default:
@@ -494,7 +502,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                     return;
             }
             break;
-        case 5:
+        case SHOP_STATE_WAIT_WINDOW:
             isSliding = TRUE;
             windowState = gMessageWindow->mState;
             if (windowState != 1 && windowState != 8) {
@@ -504,7 +512,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                 return;
             }
             SetKeepTouchEnabled(TRUE);
-            scene->mState = 1;
+            scene->mState = SHOP_STATE_INPUT;
             return;
         default:
             return;
@@ -650,13 +658,13 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
         if (insertCode == 0x30006) {
             shopKind = params->mShopKind;
             switch (shopKind) {
-                case 0:
-                case 1:
-                case 2:
+                case SHOP_KIND_NORMAL:
+                case SHOP_KIND_DISCOUNT:
+                case SHOP_KIND_RECYCLE:
                     text = CopyConsoleMessage(2, 0, item->mMessageId, 0);
                     break;
-                case 3:
-                case 4:
+                case SHOP_KIND_REFORM:
+                case SHOP_KIND_KENNEL:
                     text = CopyConsoleMessage(2, 1, item->mMessageId, 0);
                     break;
             }
@@ -679,14 +687,14 @@ BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene) {
     if (scene->mQuantity != 0) {
         shopKind = params->mShopKind;
         switch (shopKind) {
-            case 2:
+            case SHOP_KIND_RECYCLE:
                 if (scene->mQuantity * price + scene->mMoney <= MONEY_MAX) {
                     canTrade = TRUE;
                 } else {
                     OpenMessageWindow(8, 0x2455, 1, NULL, FALSE);
                 }
                 break;
-            case 4:
+            case SHOP_KIND_KENNEL:
                 if (CountDogs() >= 3) {
                     OpenMessageWindow(8, 0x2390, 0, NULL, FALSE);
                 } else if (scene->mMoney - price >= 0) {
@@ -695,7 +703,7 @@ BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene) {
                     OpenMessageWindow(8, 0x2329, 0, NULL, FALSE);
                 }
                 break;
-            case 3:
+            case SHOP_KIND_REFORM:
                 if (scene->mMoney - scene->mQuantity * price >= 0) {
                     canTrade = TRUE;
                 } else {
@@ -725,7 +733,7 @@ void OpenShopLimitMessage(struct ShopDetailScene *scene) {
     price = GetShopPrice(FindItem(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
     messageId = 0;
     messageArg = 0;
-    if (scene->mShopParams.mShopKind == 2) {
+    if (scene->mShopParams.mShopKind == SHOP_KIND_RECYCLE) {
         if ((scene->mQuantity + 1) * price + scene->mMoney > MONEY_MAX) {
             messageId = 0x2455;
             messageArg = 1;
@@ -834,7 +842,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
     scene->mQuantity = 0;
     priceParams = &scene->mShopParams;
     price = GetShopPrice(FindItem(priceParams->mItemKind, priceParams->mItemId), scene->mShopParams.mShopKind);
-    if (scene->mShopParams.mShopKind == 2) {
+    if (scene->mShopParams.mShopKind == SHOP_KIND_RECYCLE) {
         quantity = scene->mQuantity;
         canAdd = FALSE;
         if (quantity < scene->mOwnedCount && (quantity + 1) * price + scene->mMoney <= MONEY_MAX) {
@@ -867,7 +875,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
     SetCellVisible(2, 7, FALSE);
     shownParams = &scene->mShopParams;
     shownPrice = GetShopPrice(FindItem(shownParams->mItemKind, shownParams->mItemId), scene->mShopParams.mShopKind);
-    if (scene->mShopParams.mShopKind == 2) {
+    if (scene->mShopParams.mShopKind == SHOP_KIND_RECYCLE) {
         sellQuantity = scene->mQuantity;
         canAddMore = FALSE;
         if (sellQuantity < scene->mOwnedCount && (sellQuantity + 1) * shownPrice + scene->mMoney <= MONEY_MAX) {

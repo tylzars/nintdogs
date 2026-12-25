@@ -488,16 +488,16 @@ void EnterPhysicsItemState(struct ItemObject *object) {
     item = object;
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(object);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             ShowItem(object);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             item->mStatus.mMoveLevel = 0;
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             xAxisZ = item->mMotion.mRotation.mRows[0].z;
             xAxisY = item->mMotion.mRotation.mRows[0].y;
             xAxis.x = item->mMotion.mRotation.mRows[0].x;
@@ -524,13 +524,13 @@ void EnterPhysicsItemState(struct ItemObject *object) {
             item->mMotion.mRotation.mRows[2].y = zAxis.y;
             item->mMotion.mRotation.mRows[2].z = zAxis.z;
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             StartItemGrip(object);
             return;
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
+        case ITEM_STATE_PEN_GRAB:
         default:
             return;
     }
@@ -569,7 +569,7 @@ void TurnShuttleAround(struct ItemObject *item) {
     Vec3 yAxis;
     Vec3 zAxis;
 
-    if (item->mStatus.mKind != 9) {
+    if (item->mStatus.mKind != ITEM_KIND_SHUTTLE) {
         return;
     }
     SetVec3_inline(&xAxis, item->mMotion.mRotation.mRows[0].x, item->mMotion.mRotation.mRows[0].y,
@@ -672,29 +672,29 @@ void UpdatePhysicsItemState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             UpdateHeldPhysicsItem(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateDraggedPhysicsItem(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdatePhysicsItemFlight(item);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             heldParamsPtr = &heldParams;
             *heldParamsPtr = gPhysicsItemHeldParams.mParams;
             UpdateCaughtItem(item, CollidePhysicsItem, heldParamsPtr);
             return;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             UpdatePenGrabbedItem(item);
             return;
-        case 0:
-        case 6:
-        case 7:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
         default:
             return;
     }
@@ -705,7 +705,7 @@ static inline struct ItemPhysicsWork *GetPhysicsItemInitWork(struct ItemObject *
 }
 
 void InitShuttleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 9);
+    InitItem(item, ITEM_KIND_SHUTTLE);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -715,7 +715,7 @@ void InitShuttleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBoxIAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0xa);
+    InitItem(item, ITEM_KIND_DICE);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -725,7 +725,7 @@ void InitBoxIAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBoxIBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0xb);
+    InitItem(item, ITEM_KIND_DICE_B);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -735,7 +735,7 @@ void InitBoxIBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBoxICItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0xc);
+    InitItem(item, ITEM_KIND_DICE_C);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -745,7 +745,7 @@ void InitBoxICItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBoneAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 4);
+    InitItem(item, ITEM_KIND_BONE_A);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -755,7 +755,7 @@ void InitBoneAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBoneBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 5);
+    InitItem(item, ITEM_KIND_BONE_B);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -765,7 +765,7 @@ void InitBoneBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBoneCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 6);
+    InitItem(item, ITEM_KIND_BONE_C);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -775,7 +775,7 @@ void InitBoneCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBoneDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 7);
+    InitItem(item, ITEM_KIND_BONE_D);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -785,7 +785,7 @@ void InitBoneDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitTwigItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 8);
+    InitItem(item, ITEM_KIND_TWIG);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -795,7 +795,7 @@ void InitTwigItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBottleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0xd);
+    InitItem(item, ITEM_KIND_BOTTLE);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -805,7 +805,7 @@ void InitBottleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitShoeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0xe);
+    InitItem(item, ITEM_KIND_SHOE_A);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -815,7 +815,7 @@ void InitShoeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitShoeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0xf);
+    InitItem(item, ITEM_KIND_SHOE_B);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -825,7 +825,7 @@ void InitShoeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitShoeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x10);
+    InitItem(item, ITEM_KIND_SHOE_C);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -835,7 +835,7 @@ void InitShoeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitShoeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x11);
+    InitItem(item, ITEM_KIND_SHOE_D);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -845,7 +845,7 @@ void InitShoeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitShoeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x12);
+    InitItem(item, ITEM_KIND_SHOE_E);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -855,7 +855,7 @@ void InitShoeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitEarthItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x13);
+    InitItem(item, ITEM_KIND_EARTH);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -865,7 +865,7 @@ void InitEarthItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitTissueItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x14);
+    InitItem(item, ITEM_KIND_TISSUE);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -875,7 +875,7 @@ void InitTissueItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitMoaiItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x15);
+    InitItem(item, ITEM_KIND_MOAI);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -885,7 +885,7 @@ void InitMoaiItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitMeteoItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x16);
+    InitItem(item, ITEM_KIND_METEO);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -905,7 +905,7 @@ void InitCameraItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitTBearItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x18);
+    InitItem(item, ITEM_KIND_BEAR);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -915,7 +915,7 @@ void InitTBearItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitGoldItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x19);
+    InitItem(item, ITEM_KIND_GOLD);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -925,7 +925,7 @@ void InitGoldItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitDiamondItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x1a);
+    InitItem(item, ITEM_KIND_DIAMOND);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -935,7 +935,7 @@ void InitDiamondItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitPhotoFrameItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x1b);
+    InitItem(item, ITEM_KIND_PHOTO_FRAME);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -945,7 +945,7 @@ void InitPhotoFrameItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBookAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x1c);
+    InitItem(item, ITEM_KIND_BOOK_A);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -1010,10 +1010,10 @@ void EnterDollState(struct ItemObject *object) {
 
     state = object->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(object);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             doll = object;
             work = doll->mWork;
             for (i = 0; i < 6; i++) {
@@ -1021,17 +1021,17 @@ void EnterDollState(struct ItemObject *object) {
             }
             ShowItem(object);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             object->mStatus.mMoveLevel = 0;
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             StartItemGrip(object);
             return;
-        case 1:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case ITEM_STATE_FREE:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
+        case ITEM_STATE_PEN_GRAB:
         default:
             return;
     }
@@ -1121,10 +1121,10 @@ void UpdateDollState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             work = item->mWork;
             params = work->mPhysicsParams;
             DragOrThrowItem(item, params->mFaceThrowRollParams[6], params->mFaceThrowRollParams[7],
@@ -1134,23 +1134,23 @@ void UpdateDollState(struct ItemObject *item) {
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
                         BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateDollFlight(item);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             heldParamsPtr = &heldParams;
             *heldParamsPtr = gDollHeldParams.mParams;
             UpdateCaughtItem(item, CollideDoll, heldParamsPtr);
             return;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             UpdatePenGrabbedItem(item);
             return;
-        case 0:
-        case 6:
-        case 7:
+        case ITEM_STATE_HIDDEN:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
         default:
             return;
     }

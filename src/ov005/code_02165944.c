@@ -15,9 +15,9 @@ void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
 
     work = item->mWork;
     cleanliness = GetDogStat(dog, DOG_STAT_CLEANLINESS);
-    matchOrStrokes = (item->mStatus.mKind == 0x3e && GetDogBrushType(dog) == 0)
+    matchOrStrokes = (item->mStatus.mKind == ITEM_KIND_BRUSH_LONG && GetDogBrushType(dog) == 0)
                          ? 1
-                         : item->mStatus.mKind == 0x3f && GetDogBrushType(dog) == 1;
+                         : item->mStatus.mKind == ITEM_KIND_BRUSH && GetDogBrushType(dog) == 1;
     if (matchOrStrokes != 0 && cleanliness >= DOG_CLEAN_MAX) {
         return;
     }

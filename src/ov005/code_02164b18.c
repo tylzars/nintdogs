@@ -152,12 +152,12 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
     if (dog == NULL) {
         return FALSE;
     }
-    if (item->mStatus.mState != 3) {
+    if (item->mStatus.mState != ITEM_STATE_DRAG) {
         return FALSE;
     }
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         kind = item->mStatus.mKind;
-        if (kind == 0x3f) {
+        if (kind == ITEM_KIND_BRUSH) {
             axisZ = item->mMotion.mRotation.mRows[2].z;
             axisY = item->mMotion.mRotation.mRows[2].y;
             scale = gBrushScale;
@@ -169,7 +169,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
             AddScaledVec3(MulFixedRoundedWide_inline(length, -0xccd), &axis, &item->mMotion.mPos, outPos);
             return TRUE;
         }
-        if (kind == 0x3e) {
+        if (kind == ITEM_KIND_BRUSH_LONG) {
             *outPos = item->mMotion.mPos;
             return TRUE;
         }
@@ -270,14 +270,14 @@ void EnterBrushItemState(struct ItemObject *item) {
     s32 status;
 
     status = item->mStatus.mState;
-    if (status == 0) {
+    if (status == ITEM_STATE_HIDDEN) {
         return;
     }
     switch (status) {
-        case 3:
+        case ITEM_STATE_DRAG:
             item->mStatus.mMoveLevel = 0;
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             SetupBrushItemForDog(item);
             return;
     }
@@ -290,7 +290,7 @@ void SetBrushItemRot(struct ItemObject *item) {
 
     kind = item->mStatus.mKind;
     work = item->mWork;
-    if (kind == 0x3f) {
+    if (kind == ITEM_KIND_BRUSH) {
         axis.x = 0x1000;
         axis.y = 0;
         axis.z = 0;
@@ -307,7 +307,7 @@ void SetBrushItemRot(struct ItemObject *item) {
             axis.z = 0;
             RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xd555);
         }
-    } else if (kind == 0x3e) {
+    } else if (kind == ITEM_KIND_BRUSH_LONG) {
         axis.x = 0x1000;
         axis.y = 0;
         axis.z = 0;
@@ -356,18 +356,18 @@ void UpdateBrushItemDrag(struct ItemObject *item) {
     GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePos, &planeNormal);
     sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mDogIndex);
     kind = item->mStatus.mKind;
-    if (kind == 0x3f) {
+    if (kind == ITEM_KIND_BRUSH) {
         minHeight = gBrushAMinHeight;
-    } else if (kind == 0x3e) {
+    } else if (kind == ITEM_KIND_BRUSH_LONG) {
         minHeight = gBrushBMinHeight;
     }
     dogSize = GetDogScale(sizedDog);
     if (item->mMotion.mPos.y < MUL_FIXED12_ROUNDED(minHeight, dogSize)) {
         clampDog = GetDogObject(GetGroomItemWork_inline(item)->mDogIndex);
         clampKind = item->mStatus.mKind;
-        if (clampKind == 0x3f) {
+        if (clampKind == ITEM_KIND_BRUSH) {
             clampHeight = gBrushAMinHeight;
-        } else if (clampKind == 0x3e) {
+        } else if (clampKind == ITEM_KIND_BRUSH_LONG) {
             clampHeight = gBrushBMinHeight;
         }
         clampDogSize = GetDogScale(clampDog);
@@ -401,21 +401,21 @@ void UpdateBrushItemState(struct ItemObject *item) {
     Vec3 dogPos;
 
     status = item->mStatus.mState;
-    if (status == 0) {
+    if (status == ITEM_STATE_HIDDEN) {
         return;
     }
     switch (status) {
         default:
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             work = item->mWork;
             GetFieldControl(item->mStatus.mControlIndex);
             dog = GetDogObject(work->mDogIndex);
             sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mDogIndex);
             kind = item->mStatus.mKind;
-            if (kind == 0x3f) {
+            if (kind == ITEM_KIND_BRUSH) {
                 minHeight = gBrushAMinHeight;
-            } else if (kind == 0x3e) {
+            } else if (kind == ITEM_KIND_BRUSH_LONG) {
                 minHeight = gBrushBMinHeight;
             }
             dogSize = GetDogScale(sizedDog);
@@ -427,7 +427,7 @@ void UpdateBrushItemState(struct ItemObject *item) {
             HoldItemAheadAtDistance(item, distance);
             SetBrushItemRot(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateBrushItemDrag(item);
             return;
     }

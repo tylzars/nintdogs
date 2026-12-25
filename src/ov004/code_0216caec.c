@@ -57,7 +57,7 @@ void UpdateLead(struct LeadObject *lead) {
 
     dog = GetLeadDogObject(lead->mDogIndex);
     touchInput = GetFieldControl(0);
-    if ((lead->mModelObject.mModelFlags & 1) != 0) {
+    if ((lead->mModelObject.mModelFlags & MODEL_FLAG_HIDDEN) != 0) {
         return;
     }
     if (dog == NULL) {

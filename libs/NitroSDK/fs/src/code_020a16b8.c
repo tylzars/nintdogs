@@ -142,7 +142,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             }
             SetKeepTouchEnabled(TRUE);
             console = gConsole;
-            if (console->mKeepPress == 1) {
+            if (console->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mState = DOG_HOTEL_TOP_STATE_BACK;
                 return;
             }
@@ -231,7 +231,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             CloseMessageWindow();
             return;
         case DOG_HOTEL_TOP_STATE_BACK:
-            if (gConsole->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 gFieldWork->mModeWork->mArgs = (void *) 0x1;
             }
             return;

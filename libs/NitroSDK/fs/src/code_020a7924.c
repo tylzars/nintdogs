@@ -5,9 +5,9 @@
 void NopItem(void) {}
 
 void InitItem(struct ItemObject *item, s32 kind) {
-    item->mNextState = 0;
-    item->mStatus.mState = 0;
-    item->mStatus.mPrevUpdateState = 0;
+    item->mNextState = ITEM_STATE_HIDDEN;
+    item->mStatus.mState = ITEM_STATE_HIDDEN;
+    item->mStatus.mPrevUpdateState = ITEM_STATE_HIDDEN;
     item->mStatus.mKind = kind;
     item->mStatus.mCategory = GetItemCategory(kind);
     item->mStatus.mHolderIndex = -1;
@@ -73,5 +73,5 @@ void InitItem(struct ItemObject *item, s32 kind) {
     item->mModelObject.mScale.x = 0x1000;
     item->mModelObject.mScale.y = 0x1000;
     item->mModelObject.mScale.z = 0x1000;
-    item->mModelObject.mModelFlags |= 1;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
 }

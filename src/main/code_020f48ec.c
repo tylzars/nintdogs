@@ -248,18 +248,18 @@ void PlayDogSelectEnterSound(void) {
 static inline void ReportKeepScreenPress(void) {
     struct Console *console;
 
-    gConsole->mKeepPressDone = 4;
+    gConsole->mKeepPressDone = KEEP_PRESS_ITEM;
     console = gConsole;
     console->mKeepScreenPressScene = console->mScene;
 }
 
 void ReportKeepPress(struct KeepState *keep) {
     if (UpdateButton(&keep->mSubBackButton)) {
-        gConsole->mKeepPressDone = 1;
+        gConsole->mKeepPressDone = KEEP_PRESS_BACK;
         return;
     }
     if (UpdateButton(&keep->mMainBackButton)) {
-        gConsole->mKeepPressDone = 1;
+        gConsole->mKeepPressDone = KEEP_PRESS_BACK;
         return;
     }
     if (UpdateButton(&keep->mSubItemButton)) {
@@ -272,7 +272,7 @@ void ReportKeepPress(struct KeepState *keep) {
     }
     if (UpdateButton(&keep->mTrickButton)) {
         gConsole->mTouchBlocked = FALSE;
-        gConsole->mKeepPressDone = 3;
+        gConsole->mKeepPressDone = KEEP_PRESS_TRICK;
     }
 }
 

@@ -3,6 +3,6 @@
 #include "code_020a7924.h"
 
 void InitMBoxAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x46);
+    InitItem(item, ITEM_KIND_MBOX_A);
     InitMBoxItem(item, heap);
 }

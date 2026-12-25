@@ -38,7 +38,7 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     control = gFieldControl;
     itemIndex = control->mItemIndex;
     item = GetItemOrNull_inline(itemIndex);
-    if (item != NULL && item->mStatus.mCategory == 8) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_BRUSH) {
         isBrush = TRUE;
     } else {
         isBrush = FALSE;

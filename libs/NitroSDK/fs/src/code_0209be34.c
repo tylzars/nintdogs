@@ -79,22 +79,22 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
         scene->mIsCanceled = FALSE;
         shopKind = params->mShopKind;
         switch (shopKind) {
-            case 2:
-                scene->mState = 1;
+            case SHOP_KIND_RECYCLE:
+                scene->mState = SHOP_DETAIL_STATE_PRESSED;
                 messageId = 0x2456;
                 break;
-            case 3:
-                scene->mState = 4;
+            case SHOP_KIND_REFORM:
+                scene->mState = SHOP_DETAIL_STATE_CONFIRM;
                 messageId = 0x24ba;
                 break;
-            case 4:
-                scene->mState = 4;
+            case SHOP_KIND_KENNEL:
+                scene->mState = SHOP_DETAIL_STATE_CONFIRM;
                 messageId = 0x238e;
                 messageArg = 1;
                 break;
             default:
                 messageId = 0x23f2;
-                scene->mState = 1;
+                scene->mState = SHOP_DETAIL_STATE_PRESSED;
                 break;
         }
         PlayCommonSound(COMMON_SOUND_SHOP_CONFIRM);
@@ -105,7 +105,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
         return;
     }
     scene->mIsCanceled = TRUE;
-    scene->mState = 1;
+    scene->mState = SHOP_DETAIL_STATE_PRESSED;
     cancelCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
     SetCellVisible(2, cancelCell, TRUE);
     PlayCommonSound(COMMON_SOUND_SHOP_CANCEL);
@@ -117,7 +117,7 @@ static inline BOOL CanAddShopQuantity(struct ShopDetailScene *scene) {
     struct ShopParams *params = &scene->mShopParams;
     s32 price = GetShopPrice(FindItem(params->mItemKind, params->mItemId), params->mShopKind);
 
-    if (params->mShopKind == 2) {
+    if (params->mShopKind == SHOP_KIND_RECYCLE) {
         return scene->mQuantity < scene->mOwnedCount && (scene->mQuantity + 1) * price + scene->mMoney <= MONEY_MAX;
     }
     return scene->mQuantity < 0x63 - scene->mOwnedCount && scene->mMoney >= (scene->mQuantity + 1) * price;
@@ -302,7 +302,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     singleItem = &scene->mSingleItem;
     shownItem = FindItem(params->mItemKind, params->mItemId);
     pressedOrBlocked = scene->mQuantity == 0;
-    if (params->mShopKind != 2) {
+    if (params->mShopKind != SHOP_KIND_RECYCLE) {
         pressedOrBlocked |= scene->mMoney < GetShopPrice(shownItem, params->mShopKind);
     }
     buttonCell = *singleItem == 0 ? 0xa : 3;
@@ -480,19 +480,19 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     bgNames = NULL;
     fileNames = &gShopDetailFileNames[scene->mShopParams.mShopKind];
     switch (scene->mShopParams.mShopKind) {
-        case 0:
+        case SHOP_KIND_NORMAL:
             value = 0x24;
             break;
-        case 1:
+        case SHOP_KIND_DISCOUNT:
             value = 0x25;
             break;
-        case 2:
+        case SHOP_KIND_RECYCLE:
             value = 0x26;
             break;
-        case 3:
+        case SHOP_KIND_REFORM:
             value = 0x27;
             break;
-        case 4:
+        case SHOP_KIND_KENNEL:
             value = 0x28;
             break;
     }
@@ -512,19 +512,19 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     shopKind = params->mShopKind;
     switch (shopKind) {
-        case 0:
+        case SHOP_KIND_NORMAL:
             bgArchive = 0x30;
             bgNames = &gShopUpBokasiBg00Names;
             break;
-        case 1:
+        case SHOP_KIND_DISCOUNT:
             bgArchive = 0x32;
             bgNames = &gShopUpBokasiBg05Names;
             break;
-        case 2:
+        case SHOP_KIND_RECYCLE:
             bgArchive = 0x34;
             bgNames = &gShopUpBokasiBg02Names;
             break;
-        case 3:
+        case SHOP_KIND_REFORM:
             bgItemId = item->mId;
             switch (bgItemId) {
                 case 0x1f:
@@ -571,7 +571,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         screenName = bgNames->mNscrName;
         LoadConsoleMainBg(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
     }
-    if (params->mShopKind != 4) {
+    if (params->mShopKind != SHOP_KIND_KENNEL) {
         SetConsoleMessageFile(2, 0, 3);
     }
     SetConsoleMessageFile(2, 1, 8);
@@ -583,10 +583,10 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         InitShopDetailSingle(scene, nceData, cellLayout);
     }
     fileKind = params->mShopKind;
-    messageFile = fileKind == 3 || fileKind == 4;
+    messageFile = fileKind == SHOP_KIND_REFORM || fileKind == SHOP_KIND_KENNEL;
     PrintTextBox(0, labelLayout, scene->mTextBoxes[0].mCell, scene->mTextBoxes[0].mLabel,
                  CopyConsoleMessage(2, messageFile, item->mMessageId, 0));
-    if (params->mShopKind == 4) {
+    if (params->mShopKind == SHOP_KIND_KENNEL) {
         struct ShopDogMessageIds messageIds = {
             {{0x23be, 0x23c8}, {0x23bf, 0x23c9}, {0x23c0, 0x23ca}, {0x23c1, 0x23cb}, {0x23c2, 0x23cc}}};
 
@@ -610,10 +610,10 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     }
     labelKind = params->mShopKind;
     switch (labelKind) {
-        case 2:
+        case SHOP_KIND_RECYCLE:
             messageId = 0xcb;
             break;
-        case 4:
+        case SHOP_KIND_KENNEL:
             messageId = 0xc9;
             break;
         default:
@@ -625,7 +625,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     PrintTextBox(0, labelLayout, scene->mTextBoxes[6].mCell, scene->mTextBoxes[6].mLabel, labelText);
     PrintTextBox(0, labelLayout, scene->mTextBoxes[7].mCell, scene->mTextBoxes[7].mLabel, otherLabelText);
     shownKind = params->mShopKind;
-    if (shownKind != 4 && shownKind != 3) {
+    if (shownKind != SHOP_KIND_KENNEL && shownKind != SHOP_KIND_REFORM) {
         RequestItemView3dItem(params->mItemKind & 0xff, (u16) params->mItemId);
         ShowItemView3dModel();
     }
@@ -635,7 +635,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     quantity = scene->mQuantity;
     value = quantity == 0 ? 1 : 0;
     tradeKind = shownParams->mShopKind;
-    if (tradeKind != 2) {
+    if (tradeKind != SHOP_KIND_RECYCLE) {
         isShort = scene->mMoney < GetShopPrice(shownItem, tradeKind);
         value |= isShort;
     }
@@ -651,6 +651,6 @@ void NopUpdateShopDetailScene(void) {}
 void SetupShopDetailSceneMain(struct ShopDetailScene *scene) {
     scene->mStateFrames = 0;
     scene->mHeldFrames = 0;
-    scene->mState = 0;
+    scene->mState = SHOP_DETAIL_STATE_INPUT;
     scene->mRepeatStep = SHOP_REPEAT_NONE;
 }

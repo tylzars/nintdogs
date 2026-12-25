@@ -11,6 +11,7 @@
 #include "main/data_021479ec.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020ee564.h"
+#include "main/code_020fe530.h"
 
 struct LayoutCell *gLastLayoutCell;
 
@@ -145,7 +146,7 @@ struct ItemEntry *FindItem(s32 kind, s32 itemId) {
     struct ItemEntry *item;
 
     item = gItemTable;
-    while (item->mCategory != -1) {
+    while (item->mCategory != ITEM_CATEGORY_NONE) {
         if (item->mId == itemId && item->mKind == kind) {
             return item;
         }
@@ -157,7 +158,7 @@ struct ItemEntry *FindItem(s32 kind, s32 itemId) {
 static inline struct ItemEntry *FindItemTableEntry(s32 kind, s32 itemId) {
     struct ItemEntry *entry;
 
-    for (entry = gItemTable; entry->mCategory != -1; entry++) {
+    for (entry = gItemTable; entry->mCategory != ITEM_CATEGORY_NONE; entry++) {
         if (entry->mId == itemId && entry->mKind == kind) {
             return entry;
         }
@@ -172,7 +173,7 @@ void RefreshItemCounts(void) {
     struct OwnedItem *owned;
     struct ItemEntry *found;
 
-    for (item = gItemTable; item->mCategory != -1; item++) {
+    for (item = gItemTable; item->mCategory != ITEM_CATEGORY_NONE; item++) {
         item->mCount = 0;
     }
     for (index = 0; index < 0xc8; index++) {
@@ -196,7 +197,7 @@ s32 CopyOwnedItems(s32 category, void *output, u16 capacity) {
     item = gItemTable;
     count = 0;
     RefreshItemCounts();
-    while (item->mCategory != -1 && capacity - 1 > 0) {
+    while (item->mCategory != ITEM_CATEGORY_NONE && capacity - 1 > 0) {
         if (item->mCategory == category && item->mCount != 0) {
             *next = *item;
             next++;
@@ -205,7 +206,7 @@ s32 CopyOwnedItems(s32 category, void *output, u16 capacity) {
         }
         item++;
     }
-    next->mCategory = -1;
+    next->mCategory = ITEM_CATEGORY_NONE;
     return count;
 }
 

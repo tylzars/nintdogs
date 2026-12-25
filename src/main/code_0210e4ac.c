@@ -25,16 +25,16 @@ void UpdateCarState(struct ItemObject *item) {
     s32 state;
 
     state = item->mStatus.mState;
-    if (state == 0) {
+    if (state == ITEM_STATE_HIDDEN) {
         return;
     }
     switch (state) {
         default:
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             RequestItemFree(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateDrivingCar(item);
             return;
     }
@@ -80,10 +80,10 @@ void LoadBubbleModels(struct ModelLoader *list) {
 
     count = GetItemObjectCount(0x45);
     ResetModelRequests(list);
-    AddItemModelRequest(list, 0x1d, 1, 0x218);
+    AddItemModelRequest(list, ITEM_MODEL_BUBBLE, 1, 0x218);
     bubbleCount = count - 1;
-    AddItemModelRequest(list, 0x1e, (s16) bubbleCount, 0x218);
-    AddItemModelRequest(list, 0x5e, (s16) (s32) bubbleCount, 0x88);
+    AddItemModelRequest(list, ITEM_MODEL_BUBBLE_COPY, (s16) bubbleCount, 0x218);
+    AddItemModelRequest(list, ITEM_MODEL_SHADOW, (s16) (s32) bubbleCount, 0x88);
     StartModelLoad(list);
 }
 
@@ -94,7 +94,7 @@ void RegisterBubbleItemCallbacks(void) {
 void InitBubbleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct BubbleWork *work;
 
-    InitItem(item, 0x45);
+    InitItem(item, ITEM_KIND_BUBBLE);
     item->mEnterStateCallback = EnterBubbleState;
     item->mUpdateStateCallback = UpdateBubbleState;
     item->mRemoveCallback = RemoveBubble;
@@ -149,14 +149,14 @@ void EnterBubbleState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 0:
-            item->mModelObject.mModelFlags |= 1;
+        case ITEM_STATE_HIDDEN:
+            item->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
             shadow = item->mShadow;
             if (shadow) {
-                shadow->mModelObject.mModelFlags |= 1;
+                shadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
             }
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             restWork = item->mWork;
             restWork->mLifeTimer = 0;
             if (item->mItemIndex == 0) {
@@ -165,20 +165,20 @@ void EnterBubbleState(struct ItemObject *item) {
             }
             HideItem(item);
             hiddenShadow = item->mShadow;
-            hiddenShadow->mModelObject.mModelFlags |= 1;
+            hiddenShadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
             FillVec3_inline2(&item->mShadow->mModelObject.mScale, item->mStatus.mShadowScale);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             flyWork = item->mWork;
             flyWork->mLifeTimer = 0x12c0;
             item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
             item->mStatus.mMoveLevel = 0x7d0000;
             shownShadow = item->mShadow;
-            shownShadow->mModelObject.mModelFlags &= ~1;
+            shownShadow->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
             drawnShadow = item->mShadow;
             drawnShadow->mModelObject.mNode.mListFlags &= ~1;
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
         default:
             return;
     }

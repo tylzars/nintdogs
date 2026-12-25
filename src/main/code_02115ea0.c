@@ -112,13 +112,13 @@ void UpdateRecordPlayer(struct ItemObject *item) {
 
     control = GetFieldControl(item->mStatus.mControlIndex);
     player = item->mWork;
-    if (gConsole->mKeepPress == 1 || gConsole->mKeepPress == 4) {
+    if (gConsole->mKeepPress == KEEP_PRESS_BACK || gConsole->mKeepPress == KEEP_PRESS_ITEM) {
         player->mIsButtonLocked = TRUE;
-        if (item->mStatus.mKind == 0x64) {
+        if (item->mStatus.mKind == ITEM_KIND_RECORD_WHITE) {
             CloseMessageWindow();
         }
     }
-    if (item->mStatus.mKind == 0x64) {
+    if (item->mStatus.mKind == ITEM_KIND_RECORD_WHITE) {
         if (gMessageWindow->mState == 2 && IsRecordMessageReady()) {
             SetKeepTouchEnabled(TRUE);
         } else {
@@ -164,7 +164,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             player->mArmAngle = angle;
         }
     }
-    if (item->mStatus.mKind == 0x64) {
+    if (item->mStatus.mKind == ITEM_KIND_RECORD_WHITE) {
         if (player->mArmAngle >= RECORD_ARM_ANGLE_PLAY_START && player->mArmAngle <= RECORD_ARM_ANGLE_MAX &&
             player->mState != RECORD_STATE_DRAG_ARM && gMusic.mRecordPlayPos >> 8 != -1) {
             player->mBlinkFrames++;
@@ -226,7 +226,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 player->mGrabTouchY = FROM_FIXED12(y);
                 player->mState = RECORD_STATE_DRAG_SLIDER;
             }
-            if (item->mStatus.mKind != 0x64) {
+            if (item->mStatus.mKind != ITEM_KIND_RECORD_WHITE) {
                 return;
             }
             if (!(gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED)) {

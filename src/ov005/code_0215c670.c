@@ -6,7 +6,7 @@
 #include "ov003/code_02172200.h"
 
 static inline BOOL IsBrushItem_inline(struct ItemObject *item) {
-    if (item != NULL && item->mStatus.mCategory == 8) {
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_BRUSH) {
         return TRUE;
     }
     return FALSE;

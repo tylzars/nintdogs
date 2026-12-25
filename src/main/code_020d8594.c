@@ -286,7 +286,7 @@ BOOL RepairSaveData(struct BootScreen *screen) {
     useCount = useCounts;
     for (countIndex = 0; countIndex < 3; countIndex++) {
         useItemId = useCount->mItemId;
-        if (useItemId >= 0 && useCount->mCount > GetItemCount(1, useItemId)) {
+        if (useItemId >= 0 && useCount->mCount > GetItemCount(ITEM_TYPE_ACCESSORY, useItemId)) {
             for (accessoryDogIndex = 0; accessoryDogIndex < 3; accessoryDogIndex++) {
                 accessoryDog = GetDog(accessoryDogIndex);
                 if (accessoryDog->mBreed != 0xffff && accessoryDog->mWornItemId == useCount->mItemId) {

@@ -234,8 +234,8 @@ void UpdateConsole(void) {
     gConsole->mMainMenuChoice = 0;
     gConsole->mMapChoice = 0;
     gConsole->mTransferAddPending = 0;
-    gConsole->mKeepPress = 0;
-    gConsole->mKeepPressDone = 0;
+    gConsole->mKeepPress = KEEP_PRESS_NONE;
+    gConsole->mKeepPressDone = KEEP_PRESS_NONE;
     UpdateConsoleTouchEnabled();
     UpdateKeep(&gConsole->mKeep);
     UpdateConsoleMainLayers();

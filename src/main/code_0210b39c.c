@@ -35,16 +35,16 @@ void UpdateBalloonState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             UpdateBalloonInView(item);
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateHeldBalloon(item);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateBalloonFlight(item);
             return;
-        case 0:
+        case ITEM_STATE_HIDDEN:
         default:
             return;
     }
@@ -54,7 +54,7 @@ void UpdateBalloonMoveLevel(struct ItemObject *item) {
     s32 isDragged;
 
     item->mStatus.mMoveLevel += 0xc000;
-    isDragged = item->mStatus.mState == 3;
+    isDragged = item->mStatus.mState == ITEM_STATE_DRAG;
     UpdateMoveLevel(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, isDragged << 1, FALSE, 0);
 }
 
@@ -62,7 +62,7 @@ void InitWindUpToyItem(struct ItemObject *item, s32 *heap) {
     struct WindUpToyWork *toy;
     char path[64];
 
-    InitItem(item, 0x4b);
+    InitItem(item, ITEM_KIND_WIND_UP_TOY);
     item->mEnterStateCallback = EnterWindUpToyState;
     item->mUpdateStateCallback = UpdateWindUpToyState;
     item->mRemoveCallback = RemoveWindUpToy;
@@ -164,10 +164,10 @@ void EnterWindUpToyState(struct ItemObject *object) {
 
     state = object->mStatus.mState;
     switch (state) {
-        case 0:
+        case ITEM_STATE_HIDDEN:
             HideItem(object);
             return;
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             toy = object->mWork;
             toy->mNejiAnim->mFrameIndex = 0;
             toy->mNejiAnim->mSpeed = 0;
@@ -176,22 +176,22 @@ void EnterWindUpToyState(struct ItemObject *object) {
             ShowItem(object);
             toy->mEaseFromStartPos = FALSE;
             return;
-        case 3:
+        case ITEM_STATE_DRAG:
             StartWindUpToyDrag(object);
             return;
-        case 1:
+        case ITEM_STATE_FREE:
             StartWindUpToyFree(object);
             return;
-        case 4:
+        case ITEM_STATE_DOG_CATCH:
             StartItemGrip(object);
             return;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             toy = object->mWork;
             toy->mEaseFromStartPos = TRUE;
             return;
-        case 5:
-        case 6:
-        case 7:
+        case ITEM_STATE_DOG_HOLD:
+        case ITEM_STATE_DRAG_GRAB:
+        case ITEM_STATE_DOGS_GRAB:
         default:
             return;
     }
@@ -546,7 +546,7 @@ void UpdateWindUpToyState(struct ItemObject *item) {
 
     state = item->mStatus.mState;
     switch (state) {
-        case 2:
+        case ITEM_STATE_AWAIT_TOUCH:
             control = GetFieldControl(item->mStatus.mControlIndex);
             toy = item->mWork;
             GetItemPosAheadOfCamera(item, &item->mMotion.mPos);
@@ -568,24 +568,24 @@ void UpdateWindUpToyState(struct ItemObject *item) {
                 toy->mPrevTouchAngle = angle;
             }
             break;
-        case 3:
+        case ITEM_STATE_DRAG:
             UpdateDraggedWindUpToy(item);
             break;
-        case 1:
+        case ITEM_STATE_FREE:
             UpdateFreeWindUpToy(item);
             break;
-        case 4: {
+        case ITEM_STATE_DOG_CATCH: {
             struct ItemHeldParams localParams = {0, 0, 0, 1, 1, 0x4ce};
 
             dropParams = &localParams;
             UpdateCaughtItem(item, CollideWindUpToy, dropParams);
             UnwindWindUpToy_inline(item);
         } break;
-        case 5:
+        case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
             UnwindWindUpToy_inline(item);
             break;
-        case 8:
+        case ITEM_STATE_PEN_GRAB:
             UpdatePenGrabbedItem(item);
             break;
     }
@@ -594,7 +594,7 @@ void UpdateWindUpToyState(struct ItemObject *item) {
     walkFrame = 0;
     animWork->mNejiAnim->mFrameIndex = turnFrame;
     curState = item->mStatus.mState;
-    if (curState != 2 && curState != 3) {
+    if (curState != ITEM_STATE_AWAIT_TOUCH && curState != ITEM_STATE_DRAG) {
         turnLength = animWork->mWindTurnLength;
         for (walkFrame = turnFrame << 3; walkFrame >= turnLength; walkFrame -= turnLength) {
         }
