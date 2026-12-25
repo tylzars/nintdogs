@@ -55,7 +55,7 @@ void UpdateKeepItemCells(struct KeepState *keep) {
 
     shownState = 0;
     if (keep->mOtherButtonsHidden) {
-        if (gConsole->mScene == 1) {
+        if (gConsole->mScene == SCENE_IDLE) {
             return;
         }
         SetCellVisible(1, 0x19, shownState);
@@ -124,7 +124,7 @@ void UpdateKeepItemCells(struct KeepState *keep) {
     } else {
         SetButtonVisible(&keep->mSubItemButton, onSub);
     }
-    if (gConsole->mScene == 3) {
+    if (gConsole->mScene == SCENE_HOME) {
         SetCellVisible(1, 0x1d, FALSE);
         SetCellVisible(3, 0x1d, FALSE);
         return;

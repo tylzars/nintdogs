@@ -135,7 +135,7 @@ BOOL TryStartNewItem(void *control) {
     s32 stat3;
 
     started = FALSE;
-    if (gFieldSetup->mMode == 0) {
+    if (gFieldSetup->mMode == FIELD_MODE_HOME) {
         triggered = FALSE;
         if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             triggered = TRUE;
@@ -148,18 +148,18 @@ BOOL TryStartNewItem(void *control) {
     if (IsBroughtItemReady() && triggered) {
         dog = GetDogObject(GetBringingDogIndex());
         stat3 = GetDogStat(dog, DOG_STAT_HUNGER);
-        if (gFieldSetup->mMode == 0) {
+        if (gFieldSetup->mMode == FIELD_MODE_HOME) {
             PlayAmbientEffect(0x3d);
         }
-        if (stat3 >= 0x2710 && gFieldSetup->mMode == 0) {
+        if (stat3 >= 0x2710 && gFieldSetup->mMode == FIELD_MODE_HOME) {
             SetDogItem(GetDogSaveData(dog), -1);
             SetDogSavePending(dog);
             EndBroughtItemWait();
         } else {
             started = TRUE;
-            RequestFieldState(control, 0x10);
-            StartFieldLeave(control, 0);
-            if (gFieldSetup->mMode != 9) {
+            RequestFieldState(control, FIELD_STATE_NEW_ITEM);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
+            if (gFieldSetup->mMode != FIELD_MODE_WALK) {
                 ReturnFieldItem(control);
             }
         }
@@ -176,7 +176,7 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
     s32 otherItemKind;
 
     found = FALSE;
-    if (gFieldSetup->mMode == 0) {
+    if (gFieldSetup->mMode == FIELD_MODE_HOME) {
         unlock = FindNewUnlock();
         if (unlock != NULL) {
             unlockItem = GetUnlockItem(unlock);
@@ -222,48 +222,48 @@ void RequestHomeNextState(struct FieldControl *control) {
     s32 homeResult;
 
     if (control->mLearnedDogIndex >= 0) {
-        RequestFieldState(control, 0x15);
-        StartFieldLeave(control, 2);
+        RequestFieldState(control, FIELD_STATE_TRICK_LEARNED);
+        StartFieldLeave(control, FIELD_LEAVE_SUB_FADE);
         HideKeepBackAndNumber();
         return;
     }
     if (DoesAnyDogReact()) {
-        control->mStep = 3;
+        control->mStep = FIELD_STEP_DOG_REACT;
         control->mStateFrames = 0;
         return;
     }
     keepPress = gConsole->mKeepPressDone;
     if (keepPress == KEEP_PRESS_BACK) {
-        RequestFieldState(control, 0xa);
-        StartFieldLeave(control, 0);
+        RequestFieldState(control, FIELD_STATE_LEAVE_CONFIRM);
+        StartFieldLeave(control, FIELD_LEAVE_NONE);
         return;
     }
     if (keepPress == KEEP_PRESS_ITEM) {
-        RequestFieldState(control, 5);
-        StartFieldLeave(control, 0);
+        RequestFieldState(control, FIELD_STATE_ITEM_LIST);
+        StartFieldLeave(control, FIELD_LEAVE_NONE);
         return;
     }
     homeResult = GetHomeResult();
     switch (homeResult) {
         case 2:
-            RequestFieldState(control, 4);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_MAIN_MENU);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
         case 3:
-            RequestFieldState(control, 9);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_SAVE_CONFIRM);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
         case 4:
             RequestFieldDogInfo(control, 0);
-            StartFieldLeave(control, 0);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
         case 5:
             RequestFieldDogInfo(control, 1);
-            StartFieldLeave(control, 0);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
         case 6:
             RequestFieldDogInfo(control, 2);
-            StartFieldLeave(control, 0);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
         case 0:
         case 1:
@@ -280,13 +280,13 @@ static inline BOOL UpdateHomeFieldState_inline(struct FieldControl *control) {
     handled = FALSE;
     switch (request) {
         case 1:
-            RequestFieldState(control, 0x11);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_VOICE_MESSAGE);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             handled = TRUE;
             break;
         case 2:
-            RequestFieldState(control, 0xa);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_LEAVE_CONFIRM);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             RequestDogAction(GetDogObject(gFieldSetup->mGuestDogIndex), 0x59, 1);
             handled = TRUE;
             break;
@@ -304,13 +304,13 @@ void UpdateHomeFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
             OpenPendingFieldMessage(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (gMessageWindow->mState != 0) {
                 return;
             }
@@ -332,30 +332,30 @@ void UpdateHomeFieldState(struct FieldControl *control) {
             if (handled) {
                 return;
             }
-            if (control->mGuestStayTimer == -2) {
+            if (control->mGuestStayTimer == FIELD_TIMER_ARMED) {
                 control->mGuestStayTimer = 0x8ca0;
             }
-            if (control->mLeaveTimer == -2) {
+            if (control->mLeaveTimer == FIELD_TIMER_ARMED) {
                 control->mLeaveTimer = 0x8ca0;
             }
             UpdateFieldMessageTimer(control);
             RequestHomeNextState(control);
             return;
-        case 3:
+        case FIELD_STEP_DOG_REACT:
             control->mStateFrames++;
             if (control->mStateFrames < 0x3c) {
                 return;
             }
-            RequestFieldState(control, 6);
-            StartFieldLeave(control, 1);
+            RequestFieldState(control, FIELD_STATE_ITEM_USE);
+            StartFieldLeave(control, FIELD_LEAVE_WIPE);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
+        case FIELD_STEP_END_FIELD:
         default:
             return;
     }
@@ -368,10 +368,10 @@ void UpdateSaveConfirmFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             window = gMessageWindow;
             if (!window->mIsClosed) {
                 return;
@@ -381,25 +381,25 @@ void UpdateSaveConfirmFieldState(struct FieldControl *control) {
                 default:
                     return;
                 case 0:
-                    control->mStep = 2;
+                    control->mStep = FIELD_STEP_END_FIELD;
                     control->mStateFrames = 0;
-                    control->mExitCode = 1;
+                    control->mExitCode = FIELD_EXIT_SAVE;
                     return;
                 case 1:
-                    RequestFieldState(control, 2);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_HOME);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     ResetHomeButtons();
                     return;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -413,10 +413,10 @@ void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             window = gMessageWindow;
             if (!window->mIsClosed) {
                 return;
@@ -427,25 +427,25 @@ void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
                 default:
                     return;
                 case 0:
-                    control->mStep = 2;
+                    control->mStep = FIELD_STEP_END_FIELD;
                     control->mStateFrames = 0;
-                    control->mExitCode = 2;
+                    control->mExitCode = FIELD_EXIT_DONE;
                     return;
                 case 1:
                     RequestFieldState(control, control->mPrevState);
-                    StartFieldLeave(control, 0);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     ConsoleResetKeepButtons();
                     return;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -464,11 +464,11 @@ void UpdateTitleFieldState(struct FieldControl *control) {
     switch (phase) {
         default:
             return;
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             control->mStateFrames = 0;
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             frames = control->mStateFrames;
             if (frames < 0xbb8) {
                 control->mStateFrames = frames + 1;
@@ -487,20 +487,20 @@ void UpdateTitleFieldState(struct FieldControl *control) {
             if (!skip) {
                 return;
             }
-            RequestFieldState(control, 2);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_HOME);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             control->mStateFrames = 0;
             StopMusic(0x78);
             PlayCommonSound(COMMON_SOUND_HOME_ENTER);
             RequestHomeScene();
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             ready = FALSE;
             console = gConsole;
-            if (console->mScene == 3) {
+            if (console->mScene == SCENE_HOME) {
                 ready = GetHomeSceneWork(console)->mScrollResetPending;
             }
             if (!ready) {

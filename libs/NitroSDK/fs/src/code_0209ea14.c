@@ -228,11 +228,11 @@ void SetupDogColorSelectSceneEnter(struct DogColorSelectScene *scene) {
     switch (prevScene) {
         default:
             return;
-        case 0x17:
+        case SCENE_SHOP:
             StartMainFadeToClear(0xa);
             RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
             return;
-        case 0x19:
+        case SCENE_SHOP_DETAIL:
             RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
             return;
     }
@@ -250,7 +250,7 @@ void UpdateDogColorSelectSceneEnter(void) {
 }
 
 void SetupDogColorSelectSceneLeave(void) {
-    if (gConsole->mNextScene != 0x17) {
+    if (gConsole->mNextScene != SCENE_SHOP) {
         return;
     }
     StartMainFadeToFadedPositive(0xa);
@@ -263,7 +263,7 @@ void UpdateDogColorSelectSceneLeave(void) {
     if (console->mFadeLevel != 0) {
         return;
     }
-    if (console->mNextScene == 0x17) {
+    if (console->mNextScene == SCENE_SHOP) {
         if (!IsMainBrightnessFadeFaded()) {
             return;
         }

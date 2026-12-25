@@ -3,6 +3,10 @@
 #include "main/code_020208f4.h"
 #include "code_02006fd8.h"
 
+#define TUTORIAL_SIGNAL_LESSON_POSE 1
+#define TUTORIAL_SIGNAL_POSE_HELD 2
+#define TUTORIAL_SIGNAL_TRICK_LEARNED 3
+
 struct FieldControl;
 
 struct DogHotelModeWork {
@@ -44,7 +48,7 @@ static inline BOOL UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state)
     }
     if (dog->mStateFrames > 0x64) {
         if (IsMode11Settle4Dog(dog) != 0) {
-            SetTutorialDogAction(3);
+            SetTutorialDogAction(TUTORIAL_SIGNAL_TRICK_LEARNED);
         }
         SetLearnedTrick(dog->mDogIndex, dog->mLessonTrickIndex);
         SetDogAction(dog, DOG_ACTION_LEARNED, 1);

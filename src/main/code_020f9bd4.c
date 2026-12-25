@@ -44,18 +44,18 @@ void ProcessDogShowTrickResult(void) {
 }
 
 BOOL Is2DItemScene(void) {
-    return gConsole->mScene == 0xa;
+    return gConsole->mScene == SCENE_ITEM_2D;
 }
 
 void RequestTitleScene(void) {
-    RequestConsoleScene(0x22);
+    RequestConsoleScene(SCENE_TITLE);
 }
 
 void SetScriptNextOpen(BOOL open) {
     s32 scene;
 
     scene = gConsole->mScene;
-    if (scene != 2 && scene != 0x25) {
+    if (scene != SCENE_SCRIPT && scene != SCENE_LIVE_TEST) {
         return;
     }
     if (open) {

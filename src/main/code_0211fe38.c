@@ -225,7 +225,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             }
             if (gone) {
                 *savedChoice = -1;
-                RequestConsoleScene(0x11);
+                RequestConsoleScene(SCENE_OWNER_INFO);
             }
             break;
     }

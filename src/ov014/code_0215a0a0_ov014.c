@@ -67,7 +67,7 @@ void InitEventMessageScreen(void) {
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
     SetDebugMonitorCallback(3, NopEventMessageCallback);
-    LoadSceneDirArchive(heap, 3);
+    LoadSceneDirArchive(heap, SCENE_ARCHIVE_COMPE);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 5;
     displayParams.mDispMode = 1;

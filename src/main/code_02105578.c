@@ -8,7 +8,7 @@ void SetupHomeSceneLeave(struct HomeScene *home) {
 
     home->mStateFrames = 0;
     nextScene = gConsole->mNextScene;
-    if (nextScene == 4 || nextScene == 0x1e || nextScene == 0x26) {
+    if (nextScene == SCENE_HOME_CLOCK || nextScene == SCENE_DOG_INFO || nextScene == SCENE_KEYBOARD) {
         PlaceSlideIn(&home->mFirstDogSlide);
         PlaceSlideIn(&home->mSecondDogSlide);
         PlaceSlideIn(&home->mThirdDogSlide);
@@ -46,7 +46,7 @@ void UpdateHomeSceneLeave(struct HomeScene *frames) {
 
     system = gConsole;
     nextScene = system->mNextScene;
-    if (nextScene == 4 || nextScene == 0x26) {
+    if (nextScene == SCENE_HOME_CLOCK || nextScene == SCENE_KEYBOARD) {
         system->mLeaveDone = TRUE;
         return;
     }

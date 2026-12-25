@@ -51,7 +51,7 @@ struct FieldModeWork *CreateWalkModeWork(NNSFndHeapHandle heap) {
 
     work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
-    work->mKind = 0xa;
+    work->mKind = FIELD_WORK_KIND_WALK;
     work->mCallback = NopWalkModeWork;
     work->mUpdate = UpdateWalkModeWork;
     return work;
@@ -66,7 +66,7 @@ void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work) {
     if (work->mStartStat7 < 0) {
         work->mStartStat7 = GetDogStat(GetDogObject(gFieldSetup->mDogIndex), DOG_STAT_CLEANLINESS);
     }
-    if (gFieldControl->mExitCode != 7) {
+    if (gFieldControl->mExitCode != FIELD_EXIT_HOME) {
         return;
     }
     dog = GetDogObject(gFieldSetup->mDogIndex);
@@ -118,18 +118,18 @@ void UpdateNetConnectFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 1:
-        case 2:
-        case 3:
+        case FIELD_STEP_MAIN:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -377,7 +377,7 @@ struct FieldModeWork *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args
 
     work = HeapAlloc(heap, 0x24);
     InitFieldModeWork(work);
-    work->mKind = 8;
+    work->mKind = FIELD_WORK_KIND_NET_CONNECT;
     work->mCallback = NopNetConnectModeWork;
     work->mUpdate = UpdateNetConnectModeWork;
     work->mArgs = args;
@@ -393,10 +393,10 @@ void UpdateMapFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (TryLeaveIdleField(control)) {
                 return;
             }
@@ -408,51 +408,51 @@ void UpdateMapFieldState(struct FieldControl *control) {
                 ResetMapSelection();
                 return;
             }
-            if (control->mExitCode != 0) {
+            if (control->mExitCode != FIELD_EXIT_NONE) {
                 return;
             }
             console = gConsole;
             if (console->mKeepPressDone == KEEP_PRESS_BACK) {
-                RequestFieldState(control, 4);
-                StartFieldLeave(control, 0);
+                RequestFieldState(control, FIELD_STATE_MAIN_MENU);
+                StartFieldLeave(control, FIELD_LEAVE_NONE);
                 HideKeepBackAndNumber();
                 return;
             }
             choice = console->mMapChoice;
             switch (choice) {
-                case 1:
+                case MAP_CHOICE_REFORM_SHOP:
                     if (!IsInteriorOrderPending()) {
-                        control->mExitCode = 0xc;
+                        control->mExitCode = FIELD_EXIT_REFORM_SHOP;
                         return;
                     }
                     OpenMessageWindow(2, 0xc83, NULL, NULL, NULL);
                     control->mRunStep = 1;
                     return;
-                case 2:
-                    control->mExitCode = 0xd;
+                case MAP_CHOICE_SHOP:
+                    control->mExitCode = FIELD_EXIT_NORMAL_SHOP;
                     return;
-                case 3:
-                    control->mExitCode = 0xe;
+                case MAP_CHOICE_RECYCLE_SHOP:
+                    control->mExitCode = FIELD_EXIT_RECYCLE_SHOP;
                     return;
-                case 5:
-                    control->mExitCode = 0x10;
+                case MAP_CHOICE_KENNEL:
+                    control->mExitCode = FIELD_EXIT_KENNEL;
                     return;
-                case 4:
-                    control->mExitCode = 0x11;
+                case MAP_CHOICE_HOTEL:
+                    control->mExitCode = FIELD_EXIT_DOG_HOTEL;
                     return;
-                case 0:
+                case MAP_CHOICE_NONE:
                 default:
                     break;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }

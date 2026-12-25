@@ -15,6 +15,14 @@
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"
 
+#define KENNEL_TOP_STATE_FADE_CELL_2 0
+#define KENNEL_TOP_STATE_FADE_CELL_0 1
+#define KENNEL_TOP_STATE_INPUT 2
+#define KENNEL_TOP_STATE_BUTTON_FLASH 3
+#define KENNEL_TOP_STATE_CHOICE_WAIT 4
+#define KENNEL_TOP_STATE_BACK 5
+#define KENNEL_TOP_STATE_INTRO 6
+
 struct SceneHandlers gKennelTopSceneHandlers = {0,
                                                 'Ptl-',
                                                 'Knnl',
@@ -78,7 +86,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
 
     state = scene->mState;
     switch (state) {
-        case 2:
+        case KENNEL_TOP_STATE_INPUT:
             isSliding = TRUE;
             windowState = gMessageWindow->mState;
             if (windowState != 1 && windowState != 8) {
@@ -89,7 +97,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             }
             console = gConsole;
             if (console->mKeepPress == KEEP_PRESS_BACK) {
-                scene->mState = 5;
+                scene->mState = KENNEL_TOP_STATE_BACK;
                 return;
             }
             if (!console->mSubTouchEnabled) {
@@ -110,7 +118,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                     SetCellVisible(2, 1, TRUE);
                     SetKeepTouchEnabled(FALSE);
                     PlayCommonSound(COMMON_SOUND_TOP_CHOICE);
-                    scene->mState = 3;
+                    scene->mState = KENNEL_TOP_STATE_BUTTON_FLASH;
                     scene->mChoice = 0;
                     return;
                 case 1:
@@ -119,12 +127,12 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                     SetCellVisible(2, 3, TRUE);
                     SetKeepTouchEnabled(FALSE);
                     PlayCommonSound(COMMON_SOUND_TOP_CHOICE);
-                    scene->mState = 3;
+                    scene->mState = KENNEL_TOP_STATE_BUTTON_FLASH;
                     scene->mChoice = 1;
                     return;
             }
             break;
-        case 3:
+        case KENNEL_TOP_STATE_BUTTON_FLASH:
             scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
@@ -132,9 +140,9 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             SetCellVisible(2, 1, FALSE);
             SetCellVisible(2, 3, FALSE);
             scene->mStateFrames = 0;
-            scene->mState = 4;
+            scene->mState = KENNEL_TOP_STATE_CHOICE_WAIT;
             return;
-        case 4:
+        case KENNEL_TOP_STATE_CHOICE_WAIT:
             scene->mStateFrames++;
             if (scene->mStateFrames <= 0xa) {
                 return;
@@ -147,21 +155,21 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             }
             gFieldWork->mModeWork->mChosenDogIndex = -3;
             return;
-        case 5:
+        case KENNEL_TOP_STATE_BACK:
             if (gConsole->mKeepPressDone != KEEP_PRESS_BACK) {
                 return;
             }
             gFieldWork->mModeWork->mChosenDogIndex = -2;
             return;
-        case 6:
+        case KENNEL_TOP_STATE_INTRO:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
             OpenMessageWindow(8, 0x238c, 1, NULL, TRUE);
-            scene->mState = 2;
+            scene->mState = KENNEL_TOP_STATE_INPUT;
             return;
-        case 0:
-        case 1:
+        case KENNEL_TOP_STATE_FADE_CELL_2:
+        case KENNEL_TOP_STATE_FADE_CELL_0:
         default:
             return;
     }
@@ -172,7 +180,7 @@ void KennelTopSceneBeforeTransfer(struct KennelTopScene *scene) {
     s32 level;
 
     state = scene->mState;
-    if (state != 0 && state != 1) {
+    if (state != KENNEL_TOP_STATE_FADE_CELL_2 && state != KENNEL_TOP_STATE_FADE_CELL_0) {
         return;
     }
     level = scene->mFadeFrames;
@@ -185,9 +193,9 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
     s32 *greetingShown;
 
     scene->mFadeFrames = 0;
-    scene->mState = 0;
+    scene->mState = KENNEL_TOP_STATE_FADE_CELL_2;
     greetingShown = &scene->mGreetingShown;
-    if (gConsole->mPrevScene == 0x17) {
+    if (gConsole->mPrevScene == SCENE_SHOP) {
         RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (*greetingShown == 0) {
@@ -214,7 +222,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
     s32 state;
 
     if (scene->mShowsIntro) {
-        scene->mState = 6;
+        scene->mState = KENNEL_TOP_STATE_INTRO;
         SetCellBlend(2, 0, 0);
         SetCellBlend(2, 2, 0);
         SetCellVisible(2, 0, TRUE);
@@ -222,7 +230,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
         FinishConsoleSceneEnter();
         return;
     }
-    if (gConsole->mPrevScene == 0x17 && !IsCircleWipeDone()) {
+    if (gConsole->mPrevScene == SCENE_SHOP && !IsCircleWipeDone()) {
         return;
     }
     RequestCircleWipeEnd();
@@ -231,7 +239,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
     switch (state) {
         default:
             return;
-        case 0:
+        case KENNEL_TOP_STATE_FADE_CELL_2:
             scene->mFadeFrames++;
             if (scene->mFadeFrames <= 0x10) {
                 return;
@@ -240,16 +248,16 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
             SetCellBlend(2, 0, 1);
             SetCellVisible(2, 0, TRUE);
             scene->mFadeFrames = 0;
-            scene->mState = 1;
+            scene->mState = KENNEL_TOP_STATE_FADE_CELL_0;
             return;
-        case 1:
+        case KENNEL_TOP_STATE_FADE_CELL_0:
             scene->mFadeFrames++;
             if (scene->mFadeFrames <= 0x10) {
                 return;
             }
             SetCellBlend(2, 0, 0);
             scene->mFadeFrames = 0;
-            scene->mState = 2;
+            scene->mState = KENNEL_TOP_STATE_INPUT;
             FinishConsoleSceneEnter();
             return;
     }

@@ -397,7 +397,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
     flaggedIndex = -1;
     for (i = 0; i < 3; i++) {
         flags = entry->mFlags;
-        if ((flags & 1) != 0 && (flags & 2) != 0) {
+        if ((flags & FIELD_DOG_PRESENT) != 0 && (flags & FIELD_DOG_GUEST) != 0) {
             flaggedIndex = i;
             break;
         }

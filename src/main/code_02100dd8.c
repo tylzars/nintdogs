@@ -254,8 +254,8 @@ void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
         case 0:
         default:
             mode = console->mMode;
-            if (mode != 1 && (sceneId = console->mScene) != 0xa && sceneId != 3 && sceneId != 0x2a && mode != 0xb &&
-                wipe->mKind == 0) {
+            if (mode != 1 && (sceneId = console->mScene) != 0xa && sceneId != SCENE_HOME &&
+                sceneId != SCENE_WALK_IDLE && mode != 0xb && wipe->mKind == 0) {
                 SetConsolePlanesVisible(2, 8, FALSE);
             }
             break;
@@ -304,7 +304,7 @@ void PrintDogSelectText(void) {
     messages = gMessageFiles->mMessages[0];
     record = gFieldWork->mModeWork;
     messageIndex = 0;
-    if (record->mKind != 7) {
+    if (record->mKind != FIELD_WORK_KIND_DOG_SELECT) {
         kind = 0;
     } else {
         args = record->mArgs;

@@ -1902,7 +1902,7 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
         ClearDogAction(dog);
     }
     if (IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
-        if (gFieldSetup->mMode != 0x11) {
+        if (gFieldSetup->mMode != FIELD_MODE_EVENT_DOG) {
             SetDogCommandedTrick(dog, FindDogTrickSlot(dog, (u16) (dog->mAction - 0xc), dog->mActionVariant));
             SetDogActionIfFree(dog, DOG_ACTION_KEEP_POSE, (pose + 1) & 0xff);
         } else {
@@ -1997,7 +1997,7 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
                 return;
             }
             sceneMode = gFieldSetup->mMode;
-            if (sceneMode == 1 || sceneMode == 4) {
+            if (sceneMode == FIELD_MODE_DISC_DOG_COMPE || sceneMode == FIELD_MODE_DOG_SHOW) {
                 SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
                 return;
             }
@@ -2897,7 +2897,7 @@ void UpdateDogTailCircleState(struct DogObject *dog) {
             return;
         }
         heldSceneMode = gFieldSetup->mMode;
-        if (heldSceneMode == 1 || heldSceneMode == 4) {
+        if (heldSceneMode == FIELD_MODE_DISC_DOG_COMPE || heldSceneMode == FIELD_MODE_DOG_SHOW) {
             SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
             return;
         }
@@ -2944,7 +2944,7 @@ void UpdateDogTailCircleState(struct DogObject *dog) {
             return;
         }
         sceneMode = gFieldSetup->mMode;
-        if (sceneMode == 1 || sceneMode == 4) {
+        if (sceneMode == FIELD_MODE_DISC_DOG_COMPE || sceneMode == FIELD_MODE_DOG_SHOW) {
             SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
             return;
         }
@@ -2970,7 +2970,7 @@ void UpdateDogTailCircleState(struct DogObject *dog) {
             return;
         }
         idleSceneMode = gFieldSetup->mMode;
-        if (idleSceneMode == 1 || idleSceneMode == 4) {
+        if (idleSceneMode == FIELD_MODE_DISC_DOG_COMPE || idleSceneMode == FIELD_MODE_DOG_SHOW) {
             SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
             return;
         }

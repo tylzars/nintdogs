@@ -266,7 +266,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
     home->mScrollY = 0;
     prevScene = gConsole->mPrevScene;
     switch (prevScene) {
-        case 0x22:
+        case SCENE_TITLE:
             PlaceSlideIn(&home->mFirstDogSlide);
             PlaceSlideIn(&home->mSecondDogSlide);
             PlaceSlideIn(&home->mThirdDogSlide);
@@ -286,8 +286,8 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
             home->mScrolling = TRUE;
             SetConsolePlanesVisible(2, 8, TRUE);
             break;
-        case 4:
-        case 0x1e:
+        case SCENE_HOME_CLOCK:
+        case SCENE_DOG_INFO:
             PlaceSlideIn(&home->mFirstDogSlide);
             PlaceSlideIn(&home->mSecondDogSlide);
             PlaceSlideIn(&home->mThirdDogSlide);
@@ -305,7 +305,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
                     break;
             }
             break;
-        case 0xa:
+        case SCENE_ITEM_2D:
             SetConsolePlanesVisible(2, 8, FALSE);
         default:
             StartSlideIn(&home->mFirstDogSlide);
@@ -380,7 +380,7 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
             home->mStateFrames = frames + 1;
             return;
         }
-        if (gConsole->mPrevScene == 4) {
+        if (gConsole->mPrevScene == SCENE_HOME_CLOCK) {
             FinishConsoleSceneEnter();
             return;
         }

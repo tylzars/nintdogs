@@ -35,7 +35,7 @@ void RequestDogHitEvent(struct ItemObject *item, struct DogObject *dog, s32 leve
     if (item->mStatus.mState != ITEM_STATE_FREE) {
         return;
     }
-    if (gFieldSetup->mMode == 1) {
+    if (gFieldSetup->mMode == FIELD_MODE_DISC_DOG_COMPE) {
         return;
     }
     if (IsDogInCatchWindow(dog)) {

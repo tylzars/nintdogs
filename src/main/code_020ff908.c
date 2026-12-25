@@ -503,14 +503,14 @@ void AccessoryListSceneAfterTransfer(struct AccessoryListScene *list) {
 }
 
 void SetupAccessoryListSceneEnter(struct AccessoryListScene *list) {
-    if (gConsole->mPrevScene != 0xb) {
+    if (gConsole->mPrevScene != SCENE_ITEM_GROUP) {
         return;
     }
     RequestCircleGrowWipe(0x14, list->mTouchX, list->mTouchY);
 }
 
 void UpdateAccessoryListSceneEnter(struct AccessoryListScene *list) {
-    if (gConsole->mPrevScene == 0xb && !IsCircleWipeDone()) {
+    if (gConsole->mPrevScene == SCENE_ITEM_GROUP && !IsCircleWipeDone()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -537,7 +537,7 @@ void UpdateAccessoryListSceneLeave(void) {
     struct Console *console;
 
     console = gConsole;
-    if (console->mNextScene == 0xb) {
+    if (console->mNextScene == SCENE_ITEM_GROUP) {
         if (console->mFadeLevel == 0) {
             console->mLeaveDone = TRUE;
         }

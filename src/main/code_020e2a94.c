@@ -171,7 +171,7 @@ struct FieldModeWork *CreateAgilityCompeTask(NNSFndHeapHandle heap, s32 compeCla
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mKind = 5;
+    task->mKind = FIELD_WORK_KIND_AGILITY_COMPE;
     task->mUpdate = UpdateAgilityCompeTask;
     task->mCallback = NopAgilityCompeTaskCallback;
     task->mTimer = 0;
@@ -338,7 +338,7 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
 
     step = task->mState;
     if (step <= 0) {
-        if (step == 0) {
+        if (step == FIELD_WORK_STATE_START) {
             task->mState = COMPE_END_WORK_RESULT_CUE;
             task->mStateFrames = 0;
         }
@@ -392,7 +392,7 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             return;
         case COMPE_END_WORK_TEXT:
             if (IsScriptTextDone()) {
-                task->mState = 1;
+                task->mState = FIELD_WORK_STATE_DONE;
                 task->mDone = TRUE;
             }
             return;
@@ -404,7 +404,7 @@ struct FieldModeWork *CreateCompeEndTask(NNSFndHeapHandle heap) {
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mKind = 4;
+    task->mKind = FIELD_WORK_KIND_COMPE_END;
     task->mUpdate = UpdateCompeEndTask;
     task->mCallback = NopCompeEndTaskCallback;
     return task;
@@ -419,10 +419,10 @@ void UpdateScriptState(struct FieldControl *field) {
     switch (step) {
         default:
             return;
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(field);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (!IsScriptTextDone()) {
                 return;
             }
@@ -430,9 +430,9 @@ void UpdateScriptState(struct FieldControl *field) {
             switch (page) {
                 case 1:
                     flagField = gFieldControl;
-                    flagField->mFlags |= 2;
-                    RequestFieldState(field, 4);
-                    StartFieldLeave(field, 0);
+                    flagField->mFlags |= FIELD_FLAG_HEARING;
+                    RequestFieldState(field, FIELD_STATE_MAIN_MENU);
+                    StartFieldLeave(field, FIELD_LEAVE_NONE);
                     CloseScriptScene();
                     MoveMusicVolume(0x4c);
                     return;
@@ -442,7 +442,7 @@ void UpdateScriptState(struct FieldControl *field) {
                     break;
             }
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsIdleScene()) {
                 return;
             }

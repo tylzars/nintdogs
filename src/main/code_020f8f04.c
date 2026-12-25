@@ -265,18 +265,18 @@ void RequestOpeningScene(void) {
     if (gConsole->mMode != 1) {
         return;
     }
-    RequestConsoleScene(0x23);
+    RequestConsoleScene(SCENE_OPENING);
 }
 
 void RequestTestScene(void) {
     if (gConsole->mMode != 2) {
         return;
     }
-    RequestConsoleScene(0x24);
+    RequestConsoleScene(SCENE_MESSAGE_TEST);
 }
 
 void RequestLiveTestScene(void) {
-    RequestConsoleScene(0x25);
+    RequestConsoleScene(SCENE_LIVE_TEST);
 }
 
 void RequestKeyboardScene(s32 entryKind, s32 canCancel, void *text) {
@@ -315,7 +315,7 @@ void RequestKeyboardScene(s32 entryKind, s32 canCancel, void *text) {
         return;
     }
     SetKeyboardStartLayout(KEYBOARD_LAYOUT_US);
-    RequestConsoleScene(0x26);
+    RequestConsoleScene(SCENE_KEYBOARD);
 }
 
 void OpenDcCountNumber(void) {
@@ -342,7 +342,7 @@ BOOL IsDcScriptCountCue(void) {
     if (manager->mMode != 5) {
         return cue;
     }
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         cue = GetScriptSceneWork(manager)->mScript.mCountCue;
     }
     return cue;
@@ -357,7 +357,7 @@ BOOL IsDcScriptResultCue(void) {
     if (manager->mMode != 5) {
         return cue;
     }
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         cue = GetScriptSceneWork(manager)->mScript.mResultCue;
     }
     return cue;
@@ -424,21 +424,21 @@ BOOL IsAgScriptCountCue(void) {
     if (manager->mMode != 7) {
         return cue;
     }
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         cue = GetScriptSceneWork(manager)->mScript.mCountCue;
     }
     return cue;
 }
 
 void RequestAgiMapScene(void) {
-    RequestConsoleScene(0x28);
+    RequestConsoleScene(SCENE_AGI_MAP);
 }
 
 void OpenAgiMapAndCountNumber(void) {
     if (gConsole->mMode != 7) {
         return;
     }
-    RequestConsoleScene(0x28);
+    RequestConsoleScene(SCENE_AGI_MAP);
     RequestPanel(1);
 }
 
@@ -453,7 +453,7 @@ void OpenAgPoint(void) {
 }
 
 void SetAgPointBg(s32 pointBg) {
-    if (gConsole->mScene == 0x28) {
+    if (gConsole->mScene == SCENE_AGI_MAP) {
         gPanel->mAgNextBg = pointBg;
     }
 }
@@ -462,7 +462,7 @@ void ShowAgTimeOut(void) {
     if (gConsole->mMode != 7) {
         return;
     }
-    RequestConsoleScene(2);
+    RequestConsoleScene(SCENE_SCRIPT);
     gConsole->mScriptData.mNextLineId = 0x11;
     RequestPanel(3);
 }
@@ -471,7 +471,7 @@ void ShowAgCourseDone(void) {
     if (gConsole->mMode != 7) {
         return;
     }
-    RequestConsoleScene(2);
+    RequestConsoleScene(SCENE_SCRIPT);
     gConsole->mScriptData.mNextLineId = 0x12;
     RequestPanel(4);
 }
@@ -495,7 +495,7 @@ BOOL IsDogShowScriptCountCue(void) {
     if (manager->mMode != 6) {
         return cue;
     }
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         cue = GetScriptSceneWork(manager)->mScript.mCountCue;
     }
     return cue;
@@ -522,7 +522,7 @@ void StartDogShowListRound(struct DogShowTrickList *tricks, s32 count) {
     SetDogShowListCount(count);
     RequestPanel(9);
     manager = gConsole;
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         manager->mScriptData.mRoundKind = 1;
         kind = manager->mScriptData.mRoundKind;
         kindState = &manager->mScriptData;

@@ -28,7 +28,7 @@ void InitSaveScreen(void) {
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
-    LoadSceneDirArchive(heap, 0);
+    LoadSceneDirArchive(heap, SCENE_ARCHIVE_NINVIEW);
     LoadMessageFile(heap, 1);
     if (GetChangedVoice() != NULL) {
         LoadSaveBlock(heap, 3, 0);

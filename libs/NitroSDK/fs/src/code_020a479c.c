@@ -64,7 +64,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
             scene->mFriendIndices[index] = record;
         }
     }
-    if (gConsole->mPrevScene != 0x14) {
+    if (gConsole->mPrevScene != SCENE_FRIEND_INFO) {
         *savedScroll = 0;
     }
     firstCell = *(const u16 *) &gFriendListRowCellIds[0];

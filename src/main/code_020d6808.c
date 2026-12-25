@@ -108,7 +108,7 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
     work->mMainOam = CreateOamBuffer(heap, 0x80);
     work->mSubOam = CreateOamBuffer(heap, 0x80);
     work->mAgilityObjects = 0;
-    if (gFieldSetup->mMode != 7) {
+    if (gFieldSetup->mMode != FIELD_MODE_NET_CONNECT) {
         work->mSendNetData = NULL;
         work->mReceivedNetData = NULL;
     } else {
@@ -124,14 +124,14 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
     npcIndex = 0;
     kind = gFieldSetup->mMode;
     switch (kind) {
-        case 0xc:
+        case FIELD_MODE_WALK_MEET:
             npcRecord = GetWalkNpcEntry(gWalkData->mNpcRecordIndices[0]);
             work->mDogCount = 1;
             work->mDogs[0] = LoadNpcDog(heap, npcRecord->mNpcDogIndex);
             dogSlot = gFieldSetup->mDogSlots;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
                 slotFlags = dogSlot->mFlags;
-                if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
+                if ((slotFlags & FIELD_DOG_PRESENT) != 0 && (slotFlags & FIELD_DOG_GUEST) != 0) {
                     dogSlot->mSaveData = work->mDogs[0];
                     dogSlot->mReactionLevel = gWalkData->mNpcLevels[0];
                     break;
@@ -139,7 +139,7 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
                 dogSlot++;
             }
             break;
-        case 0xa:
+        case FIELD_MODE_WALK_PARK:
             work->mDogCount = 2;
             while (npcIndex < 2) {
                 recordIndex = gWalkData->mNpcRecordIndices[npcIndex];
@@ -152,7 +152,8 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
             for (walkSlot = 0; walkSlot < 3; walkSlot++) {
                 walkDogSlot = &gFieldSetup->mDogSlots[walkSlot];
                 walkFlags = walkDogSlot->mFlags;
-                if ((walkFlags & 1) != 0 && (walkFlags & 2) != 0 && gWalkData->mNpcRecordIndices[dogNumber] >= 0) {
+                if ((walkFlags & FIELD_DOG_PRESENT) != 0 && (walkFlags & FIELD_DOG_GUEST) != 0 &&
+                    gWalkData->mNpcRecordIndices[dogNumber] >= 0) {
                     walkDogSlot->mSaveData = work->mDogs[dogNumber];
                     recordValue = gWalkData->mNpcLevels[dogNumber];
                     walkDogSlot->mReactionLevel = recordValue;
@@ -160,7 +161,7 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
                 }
             }
             break;
-        case 0xd:
+        case FIELD_MODE_KENNEL:
             work->mDogCount = 3;
             dogCount = work->mDogCount;
             while (npcIndex < dogCount) {
@@ -176,13 +177,13 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
             while (dogIndex < work->mDogCount) {
                 copySlot = &gFieldSetup->mDogSlots[dogIndex];
                 copyDog = work->mDogs[dogIndex];
-                if ((copySlot->mFlags & 1) != 0 && (copySlot->mFlags & 2) != 0) {
+                if ((copySlot->mFlags & FIELD_DOG_PRESENT) != 0 && (copySlot->mFlags & FIELD_DOG_GUEST) != 0) {
                     copySlot->mSaveData = copyDog;
                 }
                 dogIndex++;
             }
             break;
-        case 0x12:
+        case FIELD_MODE_KENNEL_HOME:
         case 0x8005:
             work->mDogCount = 3;
             noVoices = NULL;
@@ -194,21 +195,21 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
                 kennelSlot->mTrickVoices = voices;
             }
             break;
-        case 0xe:
+        case FIELD_MODE_DOG_HOTEL:
             work->mDogCount = 1;
             work->mDogs[0] = HeapAlloc(heap, 0x85c);
             ResetDogRecord(work->mDogs[0]);
             for (hotelIndex = 0; hotelIndex < work->mDogCount; hotelIndex++) {
                 hotelDogSlot = &gFieldSetup->mDogSlots[hotelIndex];
                 hotelDog = work->mDogs[hotelIndex];
-                if ((hotelDogSlot->mFlags & 1) != 0 && (hotelDogSlot->mFlags & 2) != 0) {
+                if ((hotelDogSlot->mFlags & FIELD_DOG_PRESENT) != 0 && (hotelDogSlot->mFlags & FIELD_DOG_GUEST) != 0) {
                     hotelDogSlot->mSaveData = hotelDog;
                 }
             }
             break;
     }
     work->mDogMoveBuffer = NULL;
-    if (gFieldSetup->mMode == 0xe) {
+    if (gFieldSetup->mMode == FIELD_MODE_DOG_HOTEL) {
         work->mDogMoveBuffer = HeapAlloc(heap, 0xb54);
         swapBuffer = work->mDogMoveBuffer;
         ResetDogRecord(&swapBuffer->mDog);
@@ -283,8 +284,8 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
     kind = setup->mMode;
     colName = mapInfo->mColName;
     switch (kind) {
-        case 3:
-        case 0xc002:
+        case FIELD_MODE_AGILITY:
+        case FIELD_MODE_COMPE_LOGO:
             if (colName == NULL) {
                 colNumber = 0;
                 forcedNumber = gForcedColNumber;
@@ -317,10 +318,10 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
                 snprintf(path, 0x40, "MapData/%s_tool.dmp", colName);
             }
             break;
-        case 0x10:
+        case FIELD_MODE_BRUSHING:
             snprintf(path, 0x40, "MapData/Brushing_col_tool.dmp");
             break;
-        case 0x8003:
+        case FIELD_MODE_COMPE_END:
             snprintf(path, 0x40, "MapData/%s_tool.dmp", mapInfo->mEndColName);
             break;
         default:
@@ -352,7 +353,7 @@ void *CreateFieldView3d(void *heap) {
     InitG3dManager(heap);
     InitPolygonIdRanges(heap, 4);
     SetPolygonIdRange(0, 0, 0xa);
-    if (gFieldSetup->mMode == 8) {
+    if (gFieldSetup->mMode == FIELD_MODE_BATH) {
         SetPolygonIdRange(1, 0xa, 2);
         SetPolygonIdRange(2, 0xd, 0x32);
         SetPolygonIdRange(3, 0x3f, 1);
@@ -365,8 +366,8 @@ void *CreateFieldView3d(void *heap) {
     SetColBModel(heap, LoadDebugColBModel(heap));
     CreateField(heap, gFieldSetup->mFieldKind, gFieldWork->mCompeClass);
     LoadFieldColFile(heap, gField->mFieldIndex, gFieldWork->mCompeClass);
-    if (gField->mFieldIndex == 0x18) {
-        if (gFieldSetup->mMode == 0xc) {
+    if (gField->mFieldIndex == FIELD_ID_SANPO) {
+        if (gFieldSetup->mMode == FIELD_MODE_WALK_MEET) {
             LoadRoad(heap, gWalkData->mRoadId);
         } else {
             LoadRoad(heap, ROAD_AREA_ALL);
@@ -378,7 +379,7 @@ void *CreateFieldView3d(void *heap) {
     InitWornAccessories(heap);
     kind = gFieldSetup->mMode;
     switch (kind) {
-        case 9:
+        case FIELD_MODE_WALK:
             CreateLeads(heap);
             LoadLeadsAndCollars(heap);
             SetFirstLeadDog(gWalkRun->mDogIndex);
@@ -389,14 +390,14 @@ void *CreateFieldView3d(void *heap) {
                 ResetAndShowLeads();
             }
             break;
-        case 0xc:
+        case FIELD_MODE_WALK_MEET:
             CreateLeads(heap);
             LoadLeadsAndCollars(heap);
             SetFirstLeadDog(gWalkRun->mDogIndex);
             dogSlot = gFieldSetup->mDogSlots;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
                 slotFlags = dogSlot->mFlags;
-                if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
+                if ((slotFlags & FIELD_DOG_PRESENT) != 0 && (slotFlags & FIELD_DOG_GUEST) != 0) {
                     SetSecondLeadDog(slotIndex);
                     break;
                 }
@@ -405,10 +406,10 @@ void *CreateFieldView3d(void *heap) {
             ResetAndShowLeads();
             break;
     }
-    if (gFieldSetup->mMode == 8) {
+    if (gFieldSetup->mMode == FIELD_MODE_BATH) {
         InitBath(heap);
     }
-    if (gFieldSetup->mMode == 3) {
+    if (gFieldSetup->mMode == FIELD_MODE_AGILITY) {
         gFieldWork->mAgilityObjects = CreateAgilityObjects(heap);
         InitAgiMap(heap);
     }
@@ -419,31 +420,31 @@ void *CreateFieldView3d(void *heap) {
     viewParams.mLightCallback = (struct ObjectNode * (*) ()) CreateTimeOfDayLight;
     viewHeap = CreateFrmHeapFromMaxFree(heap);
     view = CreateView3d(viewHeap, &viewParams);
-    if ((gFieldSetup->mMode & 0x4000) != 0) {
+    if ((gFieldSetup->mMode & FIELD_MODE_DUAL_SCREEN) != 0) {
         GetView3dCamera(view)->mDualScreen = TRUE;
     }
     setup = gFieldSetup;
     setupKind = setup->mMode;
     switch (setupKind) {
-        case 0xc000:
+        case FIELD_MODE_KENNEL_INTRO:
             SetFieldCameraMode(5);
             break;
-        case 1:
+        case FIELD_MODE_DISC_DOG_COMPE:
             SetFieldCameraMode(7);
             break;
-        case 0x8003:
+        case FIELD_MODE_COMPE_END:
             SetFieldCameraMode(8);
             break;
-        case 0xc002:
+        case FIELD_MODE_COMPE_LOGO:
             compeKind = setup->mFieldKind;
             switch (compeKind) {
-                case 1:
+                case FIELD_KIND_PARK:
                     SetFieldCameraMode(6);
                     break;
-                case 2:
+                case FIELD_KIND_ARENA:
                     SetFieldCameraMode(9);
                     break;
-                case 3:
+                case FIELD_KIND_THEATER:
                     if (gField->mFieldIndex == DOG_SHOW_FIELD_THEATER) {
                         SetFieldCameraMode(0xd);
                     } else {
@@ -452,39 +453,39 @@ void *CreateFieldView3d(void *heap) {
                     break;
             }
             break;
-        case 2:
+        case FIELD_MODE_DOG_SELECT:
             SetFieldCameraMode(1);
             break;
-        case 3:
+        case FIELD_MODE_AGILITY:
             if (gFieldWork->mCompeClass == CONTEST_CLASS_NONE) {
                 SetFieldCameraMode(0xb);
             } else {
                 SetFieldCameraMode(0xa);
             }
             break;
-        case 4:
+        case FIELD_MODE_DOG_SHOW:
             SetFieldCameraMode(0xe);
             break;
-        case 7:
-        case 9:
+        case FIELD_MODE_NET_CONNECT:
+        case FIELD_MODE_WALK:
             SetFieldCameraMode(0xf);
             break;
-        case 0xc:
+        case FIELD_MODE_WALK_MEET:
             SetFieldCameraMode(0x10);
             break;
-        case 8:
+        case FIELD_MODE_BATH:
             SetFieldCameraMode(0x11);
             break;
-        case 0x10:
+        case FIELD_MODE_BRUSHING:
             SetFieldCameraMode(0x12);
             break;
-        case 0x11:
+        case FIELD_MODE_EVENT_DOG:
             SetFieldCameraMode(3);
             break;
-        case 0xe:
+        case FIELD_MODE_DOG_HOTEL:
             SetFieldCameraMode(2);
             break;
-        case 0xd:
+        case FIELD_MODE_KENNEL:
             SetFieldCameraMode(1);
             break;
         case 0x8005:
@@ -538,7 +539,7 @@ void ReleaseField(void) {
     s32 kind;
     struct FieldSetup *setup;
 
-    if ((gFieldSetup->mMode & 0x8000) == 0) {
+    if ((gFieldSetup->mMode & FIELD_MODE_NO_MIC) == 0) {
         StopMicListening();
     }
     ReleaseEffectHeap();
@@ -548,11 +549,11 @@ void ReleaseField(void) {
         ClearAgiMapPointer();
         ReleaseAgilityObjects();
     }
-    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : FALSE;
+    hasBathOverlay = gLoadedOverlayIndex == OVERLAY_ENTRY_BATH ? GetBath() != NULL : FALSE;
     if (hasBathOverlay) {
         ClearBathPointer();
     }
-    hasWalkOverlay = gLoadedOverlayIndex == 0x16 ? GetLeads() != NULL : FALSE;
+    hasWalkOverlay = gLoadedOverlayIndex == OVERLAY_ENTRY_WALK ? GetLeads() != NULL : FALSE;
     if (hasWalkOverlay) {
         ClearLeadsPointer();
     }
@@ -576,13 +577,13 @@ void ReleaseField(void) {
     ReleaseSceneDirArchive();
     kind = gFieldSetup->mMode;
     switch (kind) {
-        case 6:
+        case FIELD_MODE_NET_ITEM:
             WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
             WaitSaveQueue();
             break;
-        case 7:
+        case FIELD_MODE_NET_CONNECT:
             if (gFieldWork->mModeWork->mNextActivity != 0xc) {
                 WriteSaveEntryFooter(0, 0, 0);
                 StartSaveQueue();
@@ -590,9 +591,9 @@ void ReleaseField(void) {
                 WaitSaveQueue();
             }
             break;
-        case 1:
-        case 3:
-        case 4:
+        case FIELD_MODE_DISC_DOG_COMPE:
+        case FIELD_MODE_AGILITY:
+        case FIELD_MODE_DOG_SHOW:
             if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE) {
                 WriteSaveEntryFooter(0, 0, 0);
                 WriteSaveEntryFooter(1, (u16) gFieldSetup->mDogIndex, 0);
@@ -613,7 +614,7 @@ void ReleaseField(void) {
     ClearFieldHeapCopyPointer();
     setup = gFieldSetup;
     gFieldWork = NULL;
-    if (setup->mOverlayEntry == 0xffff) {
+    if (setup->mOverlayEntry == OVERLAY_ENTRY_UNSET) {
         return;
     }
     ReleaseOverlayEntry();
@@ -657,7 +658,7 @@ s32 LoadField(void *args) {
 
     heap = GetHeap(GetCurrentHeapCall());
     overlayEntry = gFieldSetup->mOverlayEntry;
-    if (overlayEntry != 0xffff) {
+    if (overlayEntry != OVERLAY_ENTRY_UNSET) {
         LoadOverlayEntry(overlayEntry);
     }
     groupInfo.mGroupId = 8;
@@ -681,55 +682,55 @@ s32 LoadField(void *args) {
     }
     kind = gFieldSetup->mMode;
     switch (kind) {
-        case 0xc000:
-            LoadSceneDirArchive(heap, 1);
+        case FIELD_MODE_KENNEL_INTRO:
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_GAMETITLE);
             break;
-        case 0xc002:
-            LoadSceneDirArchive(heap, 5);
+        case FIELD_MODE_COMPE_LOGO:
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_EYECATCH);
             break;
-        case 1:
-        case 0x8003:
+        case FIELD_MODE_DISC_DOG_COMPE:
+        case FIELD_MODE_COMPE_END:
             LoadMessageFile(heap, 4);
             LoadMessageFile(heap, 0xd);
-            LoadSceneDirArchive(heap, 3);
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_COMPE);
             break;
-        case 3:
+        case FIELD_MODE_AGILITY:
             LoadMessageFile(heap, 6);
             LoadMessageFile(heap, 0xd);
-            LoadSceneDirArchive(heap, 7);
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_AGILITY);
             break;
-        case 4:
+        case FIELD_MODE_DOG_SHOW:
             LoadMessageFile(heap, 5);
             LoadMessageFile(heap, 0xa);
             LoadMessageFile(heap, 0xd);
-            LoadSceneDirArchive(heap, 8);
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_DOGSHOW);
             break;
-        case 6:
+        case FIELD_MODE_NET_ITEM:
             LoadMessageFile(heap, 9);
             LoadMessageFile(heap, 3);
-            LoadSceneDirArchive(heap, 2);
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
             break;
-        case 7:
+        case FIELD_MODE_NET_CONNECT:
             LoadMessageFile(heap, 9);
-            LoadSceneDirArchive(heap, 2);
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
             break;
-        case 2:
-            LoadSceneDirArchive(heap, 2);
+        case FIELD_MODE_DOG_SELECT:
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
             break;
-        case 9:
-        case 0xc:
+        case FIELD_MODE_WALK:
+        case FIELD_MODE_WALK_MEET:
             LoadMessageFile(heap, 2);
             LoadMessageFile(heap, 7);
             LoadMessageFile(heap, 3);
             LoadMessageFile(heap, 0xd);
             break;
-        case 0xd:
-            LoadSceneDirArchive(heap, 2);
+        case FIELD_MODE_KENNEL:
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
             LoadMessageFile(heap, 2);
             LoadMessageFile(heap, 8);
             break;
-        case 0xe:
-            LoadSceneDirArchive(heap, 2);
+        case FIELD_MODE_DOG_HOTEL:
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
             LoadMessageFile(heap, 2);
             LoadMessageFile(heap, 8);
             LoadMessageFile(heap, 1);
@@ -738,10 +739,10 @@ s32 LoadField(void *args) {
                 LoadSaveBlock(heap, SAVE_BLOCK_HOTEL_SOUND_COL, recordIndex);
             }
             break;
-        case 0xa:
-        case 0x12:
+        case FIELD_MODE_WALK_PARK:
+        case FIELD_MODE_KENNEL_HOME:
         case 0x8005:
-            LoadSceneDirArchive(heap, 2);
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
             LoadMessageFile(heap, 2);
             LoadMessageFile(heap, 3);
             LoadMessageFile(heap, 0xb);
@@ -749,7 +750,7 @@ s32 LoadField(void *args) {
             LoadMessageFile(heap, 8);
             break;
         default:
-            LoadSceneDirArchive(heap, 2);
+            LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
             LoadMessageFile(heap, 2);
             LoadMessageFile(heap, 3);
             LoadMessageFile(heap, 0xb);
@@ -760,7 +761,7 @@ s32 LoadField(void *args) {
     work = CreateFieldWork(heap, args);
     setup = gFieldSetup;
     gFieldWork = work;
-    if (setup->mMode == 7) {
+    if (setup->mMode == FIELD_MODE_NET_CONNECT) {
         CreateBlockExchange(heap, work->mReceivedNetData, 0x74f8);
     }
     CreateDayColors(heap);
@@ -768,14 +769,14 @@ s32 LoadField(void *args) {
     sceneSetup = gFieldSetup;
     sceneKind = sceneSetup->mMode;
     switch (sceneKind) {
-        case 0xc000:
+        case FIELD_MODE_KENNEL_INTRO:
             CreateConsole(1, heap);
             break;
-        case 1:
+        case FIELD_MODE_DISC_DOG_COMPE:
             CreateConsole(5, heap);
             RequestScriptScene(7);
             break;
-        case 3:
+        case FIELD_MODE_AGILITY:
             if (gFieldWork->mCompeClass == CONTEST_CLASS_NONE) {
                 CreateConsole(8, heap);
                 ResetKeepButtons();
@@ -786,67 +787,67 @@ s32 LoadField(void *args) {
                 gConsole->mKeep.mBackButtonBlocked = TRUE;
             }
             break;
-        case 4:
+        case FIELD_MODE_DOG_SHOW:
             CreateConsole(6, heap);
             RequestScriptScene(0x13);
             break;
-        case 0xc002:
+        case FIELD_MODE_COMPE_LOGO:
             CreateCompeLogo(heap, sceneSetup->mCompeKind, gFieldWork->mCompeClass);
             break;
-        case 0x8003:
+        case FIELD_MODE_COMPE_END:
             CreateConsole(5, heap);
             RequestScriptScene(0xf);
             break;
-        case 2:
+        case FIELD_MODE_DOG_SELECT:
             CreateConsole(0, heap);
             RequestDogSelectScene();
             ResetKeepButtons();
             break;
-        case 7:
+        case FIELD_MODE_NET_CONNECT:
             CreateConsole(0, heap);
             RequestWallpaperScene();
             gConsole->mKeep.mBackButtonBlocked = TRUE;
             break;
-        case 8:
+        case FIELD_MODE_BATH:
             CreateConsole(3, heap);
             ConsoleRequestHomeClockScene();
             ResetKeepButtons();
             break;
-        case 0x10:
+        case FIELD_MODE_BRUSHING:
             CreateConsole(0xc, heap);
             BrushingRequestHomeClockScene();
             ResetKeepButtons();
             break;
-        case 9:
+        case FIELD_MODE_WALK:
             CreateConsole(0xf, heap);
             break;
-        case 0xc:
+        case FIELD_MODE_WALK_MEET:
             CreateConsole(0xb, heap);
             ResetKeepButtons();
             gConsole->mKeep.mBackButtonBlocked = TRUE;
             PlaceKeepBackSlideOut();
             break;
-        case 0xa:
-        case 0xb:
+        case FIELD_MODE_WALK_PARK:
+        case FIELD_MODE_NET_PLAY:
             CreateConsole(4, heap);
             RequestHomeScene();
             break;
-        case 0x12:
+        case FIELD_MODE_KENNEL_HOME:
             CreateConsole(0xe, heap);
             RequestHomeScene();
             break;
-        case 0xd:
+        case FIELD_MODE_KENNEL:
             CreateConsole(0xa, heap);
             RequestKennelTopScene();
             break;
-        case 0xe:
+        case FIELD_MODE_DOG_HOTEL:
             CreateConsole(9, heap);
             RequestDogHotelTopScene();
             break;
-        case 0:
+        case FIELD_MODE_HOME:
             CreateConsole(0, heap);
             break;
-        case 0x11:
+        case FIELD_MODE_EVENT_DOG:
             CreateConsole(0, heap);
             RequestWallpaperScene();
             gConsole->mKeep.mBackButtonBlocked = TRUE;
@@ -858,7 +859,7 @@ s32 LoadField(void *args) {
             gConsole->mKeep.mBackButtonBlocked = TRUE;
             gConsole->mKeep.mOtherButtonsHidden = TRUE;
             break;
-        case 6:
+        case FIELD_MODE_NET_ITEM:
             CreateConsole(0, heap);
             RequestWallpaperScene();
             break;
@@ -880,18 +881,18 @@ s32 LoadField(void *args) {
     }
     gFieldWork->mView3d = CreateFieldView3d(heap);
     viewKind = gFieldSetup->mMode;
-    if (viewKind == 9 || viewKind == 0xc) {
+    if (viewKind == FIELD_MODE_WALK || viewKind == FIELD_MODE_WALK_MEET) {
         InitWalkMap(heap);
         if (gWalkRun->mIsMeetDone) {
             EndWalkNpcMeet();
         }
-        if (!gWalkRun->mIsFirstPass && gFieldSetup->mMode != 0xc) {
+        if (!gWalkRun->mIsFirstPass && gFieldSetup->mMode != FIELD_MODE_WALK_MEET) {
             SetWalkDogAction81();
         }
     }
     CreateEffects(heap);
     LoadEffectResources(0);
-    hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : FALSE;
+    hasBathOverlay = gLoadedOverlayIndex == OVERLAY_ENTRY_BATH ? GetBath() != NULL : FALSE;
     if (hasBathOverlay) {
         itemId = gFieldSetup->mItemId;
         item.mKind = 0;
@@ -901,16 +902,16 @@ s32 LoadField(void *args) {
         SetupBathForDog(bathSetup->mDogIndex, bathSetup->mItemId);
     }
     SetFieldHeapCopy(heap);
-    if ((gFieldSetup->mMode & 0x8000) == 0) {
+    if ((gFieldSetup->mMode & FIELD_MODE_NO_MIC) == 0) {
         StartMicListening();
     }
     soundSetup = gFieldSetup;
     soundKind = soundSetup->mMode;
     switch (soundKind) {
-        case 0xa:
+        case FIELD_MODE_WALK_PARK:
             PlayJingleAndLowerMusic(MUSIC_SEQ_FIELD_ENTER_JINGLE, 0x7f);
             break;
-        case 0:
+        case FIELD_MODE_HOME:
             activity = soundSetup->mLastActivity + 1;
             switch (activity) {
                 case 0:
@@ -949,7 +950,7 @@ s32 LoadField(void *args) {
                 PlayMusicEx(MUSIC_SEQ_TITLE, 0x46, 0);
             }
             break;
-        case 0xc:
+        case FIELD_MODE_WALK_MEET:
             slotValue = soundSetup->mDogSlots[soundSetup->mGuestDogIndex].mReactionLevel;
             switch (slotValue) {
                 default:
@@ -965,36 +966,36 @@ s32 LoadField(void *args) {
                     break;
             }
             break;
-        case 7:
+        case FIELD_MODE_NET_CONNECT:
             PlayMusicEx(MUSIC_SEQ_WALK, 0x7f, 0);
             break;
-        case 1:
-        case 3:
-        case 4:
+        case FIELD_MODE_DISC_DOG_COMPE:
+        case FIELD_MODE_AGILITY:
+        case FIELD_MODE_DOG_SHOW:
             PlayMusicEx(MUSIC_SEQ_COMPE, 0x64, 0);
             PlayAreaRampedSound(0, 0x64, 0x3c);
             break;
-        case 0xc002:
+        case FIELD_MODE_COMPE_LOGO:
             PlayAreaMusic();
             PlayAreaRampedSound(0, 0x6e, 0x3c);
             break;
-        case 0x8003:
+        case FIELD_MODE_COMPE_END:
             PlayMusicEx(MUSIC_SEQ_COMPE, 0x7f, 0);
             PlayAreaRampedSound(0, 0x50, 0x3c);
             break;
-        case 0x11:
+        case FIELD_MODE_EVENT_DOG:
             eventKind = soundSetup->mEventKind;
             switch (eventKind) {
-                case 2:
+                case TUTORIAL_EVENT_NAMING:
                     StartScreenSound(SCREEN_SOUND_EVENT_KIND_2);
                     break;
-                case 3:
+                case TUTORIAL_EVENT_TRICK_LESSON:
                     StartScreenSound(SCREEN_SOUND_EVENT_KIND_3);
                     break;
             }
             break;
     }
-    if (gFieldSetup->mMode == 0) {
+    if (gFieldSetup->mMode == FIELD_MODE_HOME) {
         ClearTitlePending();
     }
     return WaitIrqAndTurnOnDisplays();

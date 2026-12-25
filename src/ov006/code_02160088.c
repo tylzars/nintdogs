@@ -278,7 +278,7 @@ s32 GetAgilityTimeLimit(void) {
     void *dog;
     s32 dogClass;
 
-    limits = GetMapToolEntry(0x11, 0);
+    limits = GetMapToolEntry(MAP_GROUP_TIME_LIMITS, 0);
     dog = GetDogObject(gDogManager->mOwnDogIndex);
     if (limits != NULL && dog != NULL) {
         dogClass = GetDogSizeClass(dog);

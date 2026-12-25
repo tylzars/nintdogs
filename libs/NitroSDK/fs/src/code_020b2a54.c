@@ -965,7 +965,7 @@ void ComputeAgilityFollowView(struct CameraView *view, s32 dogIndex) {
         ClampVecLength(&toTouch, 0x1e000);
         AddScaledVec3(0x800, &toTouch, &dogTarget, &view->mTarget);
     } else {
-        struct MapToolEntry *entry = GetMapToolEntry(0, 0);
+        struct MapToolEntry *entry = GetMapToolEntry(MAP_GROUP_FOCUS_POINT, 0);
 
         view->mTarget = entry->mPos;
     }

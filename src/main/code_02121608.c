@@ -185,7 +185,7 @@ void UpdateDogReportSceneMain(struct DogReportScene *scene) {
                 return;
             }
             *savedChoice = scene->mChoice;
-            RequestConsoleScene(0x1e);
+            RequestConsoleScene(SCENE_DOG_INFO);
             return;
     }
 }

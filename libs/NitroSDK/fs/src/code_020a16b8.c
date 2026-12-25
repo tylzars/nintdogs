@@ -268,7 +268,7 @@ void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     scene->mState = DOG_HOTEL_TOP_STATE_FADE_CELL_2;
     scene->mSlideX = -0x40;
     menu = &scene->mMenu;
-    if (gConsole->mPrevScene == 0x1d) {
+    if (gConsole->mPrevScene == SCENE_HOTEL_SELECT) {
         RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (!IsSaveCardOk()) {
@@ -290,8 +290,8 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     if (!IsSaveCardOk()) {
         return;
     }
-    if (gConsole->mPrevScene == 0x1d || !IsMainBrightnessFadeClear()) {
-        if (gConsole->mPrevScene != 0x1d) {
+    if (gConsole->mPrevScene == SCENE_HOTEL_SELECT || !IsMainBrightnessFadeClear()) {
+        if (gConsole->mPrevScene != SCENE_HOTEL_SELECT) {
             return;
         }
         if (!IsCircleWipeDone()) {

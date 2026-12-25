@@ -140,7 +140,7 @@ static inline void UpdateDogStandToViewSpot(struct DogObject *dog) {
         return;
     }
     mode = gFieldSetup->mMode;
-    if (mode == 1 || mode == 4) {
+    if (mode == FIELD_MODE_DISC_DOG_COMPE || mode == FIELD_MODE_DOG_SHOW) {
         SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
         return;
     }

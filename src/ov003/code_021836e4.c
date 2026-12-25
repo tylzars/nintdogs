@@ -328,7 +328,7 @@ void UpdateDogTrickHandstandEnd(struct DogObject *dog) {
         return;
     }
     fieldMode = gFieldSetup->mMode;
-    if (fieldMode == 1 || fieldMode == 4) {
+    if (fieldMode == FIELD_MODE_DISC_DOG_COMPE || fieldMode == FIELD_MODE_DOG_SHOW) {
         SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
         return;
     }

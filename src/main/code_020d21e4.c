@@ -170,7 +170,7 @@ s32 RunOverlayEntry(s32 entryIndex, s32 argument) {
     gLoadedOverlayIndex = overlayId;
     InitOverlayHeapCall(&task, entry->mRunCallback, overlayId);
     result = RunHeapCall(&task, (void *) argument);
-    gLoadedOverlayIndex = -1;
+    gLoadedOverlayIndex = OVERLAY_ENTRY_NONE;
     return result;
 }
 
@@ -186,11 +186,11 @@ void ReleaseOverlayEntry(void) {
     s32 entryIndex;
 
     entryIndex = gLoadedOverlayIndex;
-    if (entryIndex == -1) {
+    if (entryIndex == OVERLAY_ENTRY_NONE) {
         return;
     }
     FS_UnloadOverlay(0, gOverlayEntries[entryIndex].mOverlayId);
-    gLoadedOverlayIndex = -1;
+    gLoadedOverlayIndex = OVERLAY_ENTRY_NONE;
 }
 
 void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid) {

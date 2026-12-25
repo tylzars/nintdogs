@@ -159,11 +159,11 @@ void SetupShopDetailSceneEnter(struct ShopDetailScene *scene) {
     switch (prevScene) {
         default:
             return;
-        case 0x17:
+        case SCENE_SHOP:
             StartMainFadeToClear(0xa);
             RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
             return;
-        case 0x1b:
+        case SCENE_DOG_COLOR_SELECT:
             RequestCircleGrowWipe(0x14, scene->mTouchX, scene->mTouchY);
             return;
     }
@@ -181,7 +181,7 @@ void UpdateShopDetailSceneEnter(void) {
 }
 
 void SetupShopDetailSceneLeave(void) {
-    if (gConsole->mNextScene != 0x17) {
+    if (gConsole->mNextScene != SCENE_SHOP) {
         return;
     }
     StartMainFadeToFadedPositive(0xa);
@@ -199,7 +199,7 @@ void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene) {
     if (console->mFadeLevel != 0) {
         return;
     }
-    if (console->mNextScene == 0x17) {
+    if (console->mNextScene == SCENE_SHOP) {
         if (!IsMainBrightnessFadeFaded()) {
             return;
         }

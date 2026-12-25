@@ -82,7 +82,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     scene->mHomeDogCount = CountDogs();
     scene->mHotelDogCount = CountHotelDogs();
-    scene->mHotelDogIndex = -1;
+    scene->mHotelDogIndex = HOTEL_SELECT_NO_DOG;
     scene->mHomeDogIndex = scene->mHotelDogIndex;
     row = 0;
     startOffset = 0x80;
@@ -208,7 +208,7 @@ void SetupHotelSelectSceneMain(struct HotelSelectScene *scene) {
     SetKeepTouchEnabled(TRUE);
     scene->mStateFrames = 0;
     scene->mState = HOTEL_SELECT_STATE_MAIN;
-    scene->mHotelDogIndex = -1;
+    scene->mHotelDogIndex = HOTEL_SELECT_NO_DOG;
     scene->mHomeDogIndex = scene->mHotelDogIndex;
 }
 
@@ -455,15 +455,15 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     switch (noSource) {
                         default:
                             if (noSource == PICK_SOURCE_BOTH) {
-                                scene->mHotelDogIndex = -1;
+                                scene->mHotelDogIndex = HOTEL_SELECT_NO_DOG;
                                 scene->mHomeDogIndex = scene->mHotelDogIndex;
                             }
                             break;
                         case PICK_SOURCE_HOME:
-                            scene->mHomeDogIndex = -1;
+                            scene->mHomeDogIndex = HOTEL_SELECT_NO_DOG;
                             break;
                         case PICK_SOURCE_HOTEL:
-                            scene->mHotelDogIndex = -1;
+                            scene->mHotelDogIndex = HOTEL_SELECT_NO_DOG;
                             break;
                     }
                     scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
@@ -481,7 +481,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     scene->mState = HOTEL_SELECT_STATE_RUN_ACTION;
                     return;
                 case 1:
-                    scene->mHotelDogIndex = -1;
+                    scene->mHotelDogIndex = HOTEL_SELECT_NO_DOG;
                     scene->mHomeDogIndex = scene->mHotelDogIndex;
                     scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
                     StartMainFadeToFadedPositive(0xa);
@@ -492,7 +492,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            scene->mHotelDogIndex = -1;
+            scene->mHotelDogIndex = HOTEL_SELECT_NO_DOG;
             scene->mHomeDogIndex = scene->mHotelDogIndex;
             scene->mState = HOTEL_SELECT_STATE_MAIN;
             return;

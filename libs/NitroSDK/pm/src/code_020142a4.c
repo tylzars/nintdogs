@@ -1265,9 +1265,9 @@ void EnterDogRoam(struct DogObject *dogArg) {
     SetDogWalkMotion(dogArg);
     SetDogWideCollisionPriority1(dogArg);
     mode = gFieldSetup->mMode;
-    if (mode == 0xc || mode == 0x8003) {
+    if (mode == FIELD_MODE_WALK_MEET || mode == FIELD_MODE_COMPE_END) {
         entryIndex = PickRandomBelow_inline(gMapToolData->mEntryGroups[0xb].mCount);
-        entry = GetMapToolEntry(0xb, entryIndex);
+        entry = GetMapToolEntry(MAP_GROUP_SPOTS, entryIndex);
         if (entry != NULL) {
             dogArg->mMoveTargetPos = entry->mPos;
         }
@@ -1788,7 +1788,7 @@ void EnterDogHotelSelect(struct DogObject *dog) {
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     pickSource = -1;
-    if (gConsole->mScene == 0x1d) {
+    if (gConsole->mScene == SCENE_HOTEL_SELECT) {
         pickSource = GetHotelSelectSceneWork(gConsole)->mPickSource;
     }
     switch (pickSource) {

@@ -58,7 +58,7 @@ void InitSound(NNSFndHeapHandle parentHeap) {
     for (i = 0; i < 5; i++) {
         work->mHeapLevels.mStateLevels[i] = -1;
     }
-    work->mAreaId = 0;
+    work->mAreaId = FIELD_ID_ROOM1;
     work->mAnimTrackIndex = 0;
     work->mIsMuted = FALSE;
     NNS_SndHandleInit(&work->mScreenOffPlayer);
@@ -110,7 +110,7 @@ void LoadAreaSound(s32 areaId) {
     gSoundWork.mScreenSoundKind = -1;
     gMusic.mIsLoweredForMessage = FALSE;
     RestoreSoundHeapLevel(0);
-    if ((u32) areaId <= 0x16 && (areaBit & 0x7fff00) != 0) {
+    if ((u32) areaId <= FIELD_ID_GP_THEATER5 && (areaBit & 0x7fff00) != 0) {
         if (groupNo != 0xff) {
             NNS_SndArcLoadGroup(groupNo, subHeap);
         }
@@ -125,7 +125,7 @@ void LoadAreaSound(s32 areaId) {
             }
         }
     } else {
-        if (areaId == 0x18) {
+        if (areaId == FIELD_ID_SANPO) {
             NNS_SndArcLoadGroup(0x4a, subHeap);
             ResetDragSound();
         }
@@ -133,9 +133,9 @@ void LoadAreaSound(s32 areaId) {
             NNS_SndArcLoadGroup(groupNo, heap);
         }
     }
-    if (areaId == 0x1c) {
+    if (areaId == FIELD_ID_BATH_ROOM) {
         StartSoundReverb(NNS_SndHeapAlloc(heap, 0x1400, NULL, NULL, 0), 0x1400, 0, 0x7d00, 0x3f);
-    } else if ((areaBit & 0x42100) != 0 || areaId == 6) {
+    } else if ((areaBit & 0x42100) != 0 || areaId == FIELD_ID_ROOM7) {
         StartSoundReverb(NNS_SndHeapAlloc(heap, 0xc00, NULL, NULL, 0), 0xc00, 0, 0x7d00, 0x32);
     } else if ((areaBit & 0x3e000) != 0) {
         StartSoundReverb(NNS_SndHeapAlloc(heap, 0x1800, NULL, NULL, 0), 0x1800, 0, 0x7d00, 0x37);
@@ -145,32 +145,32 @@ void LoadAreaSound(s32 areaId) {
     SoundSaveHeapLevel_inline(1);
     SetupAmbient(areaId, 1);
     switch (areaId) {
-        case 0x1c:
+        case FIELD_ID_BATH_ROOM:
             PlayMusicEx(MUSIC_SEQ_BATH, 0x7f, 0);
             break;
-        case 0x1e:
+        case FIELD_ID_DOG_HOTEL:
             PlayMusicEx(MUSIC_SEQ_KENNEL_SHOP_HOTEL, 0x7f, 0x12c);
             PlayRampedSound(0x44, 1, 0x7f, 0x3c);
             break;
-        case 0x1d:
+        case FIELD_ID_KENNEL_2:
             PlayMusicEx(MUSIC_SEQ_KENNEL_SHOP_HOTEL, 0x7f, 0x12c);
             break;
-        case 0x1b:
+        case FIELD_ID_KENNEL_1:
             PlayAreaSound(4);
             PlayMusicEx(MUSIC_SEQ_KENNEL_INTRO, 0x7f, 0);
             break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 0x1f:
+        case FIELD_ID_ROOM1:
+        case FIELD_ID_ROOM2:
+        case FIELD_ID_ROOM3:
+        case FIELD_ID_ROOM4:
+        case FIELD_ID_ROOM5:
+        case FIELD_ID_ROOM6:
+        case FIELD_ID_ROOM7:
+        case FIELD_ID_ROOM8:
+        case FIELD_ID_ROOM9:
             gSoundWork.mIsOnWalk = FALSE;
             break;
-        case 0x18:
+        case FIELD_ID_SANPO:
             gSoundWork.mIsOnWalk = TRUE;
             break;
     }
@@ -188,7 +188,7 @@ void StartScreenSound(s32 kind) {
     switch (kind) {
         case SCREEN_SOUND_NO_DOG:
             RestoreSoundHeapLevel(0);
-            gSoundWork.mAreaId = 0x1d;
+            gSoundWork.mAreaId = FIELD_ID_KENNEL_2;
             PlayMusicEx(MUSIC_SEQ_NO_DOG, 0x7f, 0);
             return;
         case SCREEN_SOUND_EVENT_KIND_2:

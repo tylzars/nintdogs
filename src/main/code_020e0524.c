@@ -14,7 +14,15 @@
 #include "registers.h"
 #include "main/code_020ee564.h"
 
+#define KENNEL_INTRO_STATE_START 0
+#define KENNEL_INTRO_STATE_DONE 1
 #define KENNEL_INTRO_STATE_CAMERA_PATH 0x100
+#define KENNEL_INTRO_STATE_STOP_CAPTURE 0x101
+#define KENNEL_INTRO_STATE_OPEN_SCENE 0x102
+#define KENNEL_INTRO_STATE_TAPS 0x103
+#define KENNEL_INTRO_STATE_SECOND_PATH_WAIT 0x104
+#define KENNEL_INTRO_STATE_SECOND_PATH_BEGIN 0x105
+#define KENNEL_INTRO_STATE_LEAVE_WAIT 0x106
 
 void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
     s32 tapTimer;
@@ -46,7 +54,7 @@ void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
     if (task->mEndFrames < 0x3c) {
         return;
     }
-    task->mState = 0x104;
+    task->mState = KENNEL_INTRO_STATE_SECOND_PATH_WAIT;
     task->mStateFrames = 0;
     StartKennelFieldAnim();
     StartFieldCapture();
@@ -54,18 +62,18 @@ void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
 
 void UpdateKennelIntroTask(struct KennelIntroTask *task) {
     switch (task->mState) {
-        case 0:
+        case KENNEL_INTRO_STATE_START:
             task->mStateFrames++;
             if (task->mStateFrames >= 2) {
                 task->mState = KENNEL_INTRO_STATE_CAMERA_PATH;
                 task->mStateFrames = 0;
             }
             return;
-        case 1:
+        case KENNEL_INTRO_STATE_DONE:
             return;
         case KENNEL_INTRO_STATE_CAMERA_PATH:
             if (IsTitleCameraPathDone()) {
-                task->mState = 0x101;
+                task->mState = KENNEL_INTRO_STATE_STOP_CAPTURE;
                 task->mStateFrames = 0;
                 return;
             }
@@ -76,45 +84,45 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
             StopAreaSound(AREA_SOUND_KENNEL_INTRO, 0x1e);
             PlayCommonSound(COMMON_SOUND_KENNEL_INTRO_SKIP);
             return;
-        case 0x101:
+        case KENNEL_INTRO_STATE_STOP_CAPTURE:
             task->mStateFrames++;
             if (task->mStateFrames < 4) {
                 return;
             }
-            task->mState = 0x102;
+            task->mState = KENNEL_INTRO_STATE_OPEN_SCENE;
             task->mStateFrames = 0;
             StopFieldCapture(1);
             return;
-        case 0x102:
+        case KENNEL_INTRO_STATE_OPEN_SCENE:
             task->mStateFrames++;
             if (task->mStateFrames < 2) {
                 return;
             }
-            task->mState = 0x103;
+            task->mState = KENNEL_INTRO_STATE_TAPS;
             task->mStateFrames = 0;
             RequestOpeningScene();
             return;
-        case 0x103:
+        case KENNEL_INTRO_STATE_TAPS:
             UpdateKennelIntroTaps(task);
             return;
-        case 0x104:
+        case KENNEL_INTRO_STATE_SECOND_PATH_WAIT:
             task->mStateFrames++;
             if (task->mStateFrames < 0x5a) {
                 return;
             }
-            task->mState = 0x105;
+            task->mState = KENNEL_INTRO_STATE_SECOND_PATH_BEGIN;
             task->mStateFrames = 0;
             StartTitleCameraSecondPath();
             return;
-        case 0x105:
+        case KENNEL_INTRO_STATE_SECOND_PATH_BEGIN:
             task->mStateFrames++;
-            task->mState = 0x106;
+            task->mState = KENNEL_INTRO_STATE_LEAVE_WAIT;
             task->mStateFrames = 0;
             return;
-        case 0x106:
+        case KENNEL_INTRO_STATE_LEAVE_WAIT:
             task->mStateFrames++;
             if (task->mStateFrames >= 0x1e) {
-                task->mState = 1;
+                task->mState = KENNEL_INTRO_STATE_DONE;
                 task->mDone = 1;
                 task->mNextActivity = 0x13;
             }
@@ -142,7 +150,7 @@ struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap) {
 
 void InitDiscDogCompeState(struct FieldControl *field) {
     field->mDogItemUse = 2;
-    field->mState = 0x1a;
+    field->mState = FIELD_STATE_DISC_DOG_COMPE;
     field->mItemId = RefreshDiscId();
     reg_GX_POWCNT &= ~0x8000;
 }
@@ -162,10 +170,10 @@ void UpdateDiscDogCompeState(struct FieldControl *field) {
     switch (step) {
         default:
             return;
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(field);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             itemIndex = gFieldControl->mItemIndex;
             item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
             if (!item) {
@@ -185,7 +193,7 @@ void UpdateDiscDogCompeState(struct FieldControl *field) {
             field->mIsDiscThrown = TRUE;
             SetScriptLine(8);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(field)) {
                 return;
             }
@@ -344,10 +352,10 @@ static inline void LeaveItemUse(struct FieldControl *field, s32 nextState, BOOL 
     RequestFieldState(field, nextState);
     ResetFieldDogReactions();
     if (isOneScreenFade) {
-        StartFieldLeave(field, 2);
+        StartFieldLeave(field, FIELD_LEAVE_SUB_FADE);
         return;
     }
-    StartFieldLeave(field, 1);
+    StartFieldLeave(field, FIELD_LEAVE_WIPE);
     HideKeepBackAndNumber();
 }
 
@@ -370,8 +378,8 @@ void UpdateItemUseButtons(struct FieldControl *field) {
     struct ItemKey returnServingKey;
 
     if (field->mLearnedDogIndex >= 0) {
-        RequestFieldState(field, 0x15);
-        StartFieldLeave(field, 1);
+        RequestFieldState(field, FIELD_STATE_TRICK_LEARNED);
+        StartFieldLeave(field, FIELD_LEAVE_WIPE);
         HideKeepBackAndNumber();
         return;
     }

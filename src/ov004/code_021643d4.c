@@ -1190,7 +1190,7 @@ void UpdateDogMeetBumpedRun(struct DogObject *dog) {
     u16 roll2;
 
     otherDog = GetOtherDog(dog);
-    mapPoint = GetMapToolEntry(0, 0);
+    mapPoint = GetMapToolEntry(MAP_GROUP_FOCUS_POINT, 0);
     if (dog->mNextAnimIds[1] == DOG_SUB_ANIM_FUNG_A && IsDogLayerAnimAtEnd(dog, 1)) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_SUB, 0);
     }

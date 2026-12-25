@@ -79,7 +79,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
     if (hasPath) {
         seesawIndex = (s16) obstacle->mKindIndex;
         for (i = 0; i < gMapToolData->mEntryGroups[8].mCount; i++) {
-            seesawRow = GetMapToolEntry(8, i);
+            seesawRow = GetMapToolEntry(MAP_GROUP_SEESAWS, i);
             if (seesawRow != NULL) {
                 rowIndex = seesawRow->mParam;
                 if (obstacle->mKindIndex == rowIndex) {

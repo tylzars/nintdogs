@@ -1110,9 +1110,9 @@ void UpdateDogRoamWalk(void *object, BOOL setsState597) {
     UpdateDogTarget(object, TRUE);
     if (PickRandomBelow_inline(0x1f4) == 0) {
         mode = gFieldSetup->mMode;
-        if (mode == 0xc || mode == 0x8003) {
+        if (mode == FIELD_MODE_WALK_MEET || mode == FIELD_MODE_COMPE_END) {
             pick = PickRandomBelow_inline(gMapToolData->mEntryGroups[11].mCount);
-            target = GetMapToolEntry(0xb, pick);
+            target = GetMapToolEntry(MAP_GROUP_SPOTS, pick);
             if (target != NULL) {
                 dog->mMoveTargetPos = target->mPos;
             }
@@ -1136,7 +1136,7 @@ void UpdateDogRoamWalk(void *object, BOOL setsState597) {
     if (TryStartDogAction(object, DOG_SUB_POSE_STAND, TRUE)) {
         return;
     }
-    if (gFieldSetup->mMode == 0 && !IsDogKindReplaced(object) && dog->mCounters.mBringDelayTimer == 0 &&
+    if (gFieldSetup->mMode == FIELD_MODE_HOME && !IsDogKindReplaced(object) && dog->mCounters.mBringDelayTimer == 0 &&
         TryStartDogBringing(dog->mDogIndex)) {
         return;
     }
@@ -2003,7 +2003,7 @@ void UpdateDogPickSpot(struct DogObject *dog) {
     s16 i;
 
     for (i = 0; i < gMapToolData->mEntryGroups[11].mCount; i++) {
-        if (GetMapToolEntry(0xb, i) != NULL) {
+        if (GetMapToolEntry(MAP_GROUP_SPOTS, i) != NULL) {
             SetDogTarget(dog, (s16) (i + 0xd));
             if (PickRandomBelow_inline(5) == 0) {
                 break;
@@ -2264,7 +2264,7 @@ void UpdateDogBringRunOut(struct DogObject *dog) {
     PlayAmbientEffect(0x3c);
     ClearDogAction(dog);
     SetDogState(dog, DOG_STATE_BRING_AWAY);
-    if (gFieldSetup->mMode != 0) {
+    if (gFieldSetup->mMode != FIELD_MODE_HOME) {
         return;
     }
     StartBroughtItemTimer(dog->mDogIndex);
@@ -2424,7 +2424,7 @@ s32 MoveDogTowardCamera(struct DogObject *dog) {
     Vec3 *lookTarget;
     Vec3 cameraDir;
 
-    if (gFieldSetup->mMode == 9) {
+    if (gFieldSetup->mMode == FIELD_MODE_WALK) {
         dog->mMoveTargetPos.x = 0;
         dog->mMoveTargetPos.y = 0;
         dog->mMoveTargetPos.z = 0x2000;
@@ -2524,7 +2524,7 @@ void UpdateDogBringEnd(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    if (gFieldSetup->mMode == 9) {
+    if (gFieldSetup->mMode == FIELD_MODE_WALK) {
         MoveMusicVolumeEx(0x7f, 0x3c);
     }
     if (IsDogDoingTrick(dog, DOG_TRICK_ROAD_WALK)) {

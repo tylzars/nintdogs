@@ -185,13 +185,13 @@ void SetupItemGroupSceneEnter(struct ItemGroupScene *work) {
     switch (scene) {
         default:
             return;
-        case 7:
+        case SCENE_ITEM_LIST:
             RequestCircleShrinkWipe(0x14, work->mTouchX, work->mTouchY);
             return;
-        case 0xc:
+        case SCENE_ACCESSORY_LIST:
             RequestCircleShrinkWipe(0x14, work->mTouchX, work->mTouchY);
             return;
-        case 3:
+        case SCENE_HOME:
             StartSubFadeToClear(0x14);
             return;
     }
@@ -206,14 +206,14 @@ void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames) {
     }
     scene = gConsole->mPrevScene;
     switch (scene) {
-        case 3:
-        case 4:
-        case 0xa:
-        case 0xe:
+        case SCENE_HOME:
+        case SCENE_HOME_CLOCK:
+        case SCENE_ITEM_2D:
+        case SCENE_WALLPAPER:
             FinishConsoleSceneEnter();
             break;
-        case 7:
-        case 0xc:
+        case SCENE_ITEM_LIST:
+        case SCENE_ACCESSORY_LIST:
             if (IsCircleWipeDone()) {
                 FinishConsoleSceneEnter();
                 RequestCircleWipeEnd();
@@ -223,7 +223,7 @@ void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames) {
 }
 
 void SetupItemGroupSceneLeave(struct ItemGroupScene *frames) {
-    if (gConsole->mNextScene == 3) {
+    if (gConsole->mNextScene == SCENE_HOME) {
         StartSubFadeToFadedPositive(0x14);
     }
     frames->mWaitFrames = 0;
@@ -235,14 +235,14 @@ void UpdateItemGroupSceneLeave(void) {
 
     console = gConsole;
     nextScene = console->mNextScene;
-    if (nextScene == 3) {
+    if (nextScene == SCENE_HOME) {
         if (!IsSubBrightnessFadeFaded()) {
             return;
         }
         gConsole->mLeaveDone = TRUE;
         return;
     }
-    if (nextScene == 4) {
+    if (nextScene == SCENE_HOME_CLOCK) {
         console->mLeaveDone = TRUE;
         return;
     }
@@ -261,12 +261,12 @@ void ResetKeyboardInput(void) {
     struct KeyboardScene *keyboard;
 
     console = gConsole;
-    if (console->mScene != 0x26) {
+    if (console->mScene != SCENE_KEYBOARD) {
         return;
     }
     GetKeyboardScene(console)->mResult = KEYBOARD_RESULT_ACTIVE;
     current = gConsole;
-    if (current->mScene != 0x26) {
+    if (current->mScene != SCENE_KEYBOARD) {
         return;
     }
     keyboard = GetKeyboardScene(current);
@@ -282,7 +282,7 @@ s32 GetKeyboardResult(void) {
 
     result = 0;
     console = gConsole;
-    if (console->mScene == 0x26) {
+    if (console->mScene == SCENE_KEYBOARD) {
         result = GetKeyboardScene(console)->mResult;
     }
     return result;

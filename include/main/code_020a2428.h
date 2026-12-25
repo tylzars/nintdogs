@@ -24,6 +24,8 @@
 #define HOTEL_SELECT_STATE_HIDE_DOG_WAIT 0xc
 #define HOTEL_SELECT_STATE_HIDE_DOG 0xd
 
+#define HOTEL_SELECT_NO_DOG (-1)
+
 struct HotelRowSlide {
     /* 0 */ s32 mOffsetX;
     /* 4 */ BOOL mIsDone;

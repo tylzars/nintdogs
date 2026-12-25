@@ -372,7 +372,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                         OpenClockWindow();
                     }
                 }
-                RequestConsoleScene(0xf);
+                RequestConsoleScene(SCENE_OPTION_TOP);
             }
             break;
     }

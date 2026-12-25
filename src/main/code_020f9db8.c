@@ -12,6 +12,7 @@
 #include "main/code_020d6808.h"
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020dc7dc.h"
 
 s32 GetDogShowRoundKind(void) {
     s32 kind;
@@ -19,7 +20,7 @@ s32 GetDogShowRoundKind(void) {
 
     kind = 0;
     manager = gConsole;
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         kind = manager->mScriptData.mRoundKind;
     }
     return kind;
@@ -31,7 +32,7 @@ s32 GetDogShowLastRoundKind(void) {
 
     kind = 0;
     manager = gConsole;
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         kind = manager->mScriptData.mLastRoundKind;
     }
     return kind;
@@ -134,7 +135,7 @@ void SetDogShowListCount(s32 count) {
 
     manager = gConsole;
     script = GetScriptSceneWork(manager);
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         script->mListNumber = 1;
         script->mListCount = count;
     }

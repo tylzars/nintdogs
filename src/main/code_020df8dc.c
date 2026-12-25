@@ -31,18 +31,18 @@ void UpdateItemUseState(struct FieldControl *field) {
     switch (step) {
         default:
             return;
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(field);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             isLeaving = FALSE;
             if (TryStartTutorial(field)) {
                 isLeaving = TRUE;
             } else {
                 isTimedOut = FALSE;
-                if (field->mLeaveTimer == -3) {
+                if (field->mLeaveTimer == FIELD_TIMER_EXPIRED) {
                     isTimedOut = TRUE;
-                    RequestFieldState(field, 0xa);
+                    RequestFieldState(field, FIELD_STATE_LEAVE_CONFIRM);
                     StartFieldLeave(field, isLeaving);
                 }
                 if (isTimedOut) {
@@ -55,7 +55,7 @@ void UpdateItemUseState(struct FieldControl *field) {
             UpdateFieldMessageTimer(field);
             UpdateItemUseButtons(field);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(field)) {
                 return;
             }
@@ -66,7 +66,7 @@ void UpdateItemUseState(struct FieldControl *field) {
             }
             field->mItemId = ITEM_KIND_NONE;
             ReleaseItems(0);
-            field->mItemLoadState = 0;
+            field->mItemLoadState = FIELD_ITEM_LOAD_NONE;
             field->mItemCreateRequested = FALSE;
             return;
     }
@@ -103,9 +103,9 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
         case ITEM_KIND_SHAMPOO_LONG:
             if (IsAnyDogPresent()) {
                 field->mItemId = itemId;
-                field->mStep = 2;
+                field->mStep = FIELD_STEP_END_FIELD;
                 field->mStateFrames = 0;
-                field->mExitCode = 8;
+                field->mExitCode = FIELD_EXIT_BATH;
                 return;
             }
             field->mRunStep = 1;
@@ -117,9 +117,9 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
         case ITEM_KIND_BRUSH:
             if (IsAnyDogPresent()) {
                 field->mItemId = itemId;
-                field->mStep = 2;
+                field->mStep = FIELD_STEP_END_FIELD;
                 field->mStateFrames = 0;
-                field->mExitCode = 9;
+                field->mExitCode = FIELD_EXIT_BRUSHING;
                 return;
             }
             field->mRunStep = 1;
@@ -132,9 +132,9 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
         case ITEM_KIND_VIDEO_5:
         case ITEM_KIND_VIDEO_6:
             field->mItemId = itemId;
-            field->mStep = 2;
+            field->mStep = FIELD_STEP_END_FIELD;
             field->mStateFrames = 0;
-            field->mExitCode = 0x14;
+            field->mExitCode = FIELD_EXIT_TRAINING_BOOK;
             return;
         default:
             oldItemId = field->mItemId;
@@ -167,7 +167,7 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
                     AddItemById(itemId, (s16) -SetItemServingCount(field, itemId));
                     break;
             }
-            RequestFieldState(field, 6);
+            RequestFieldState(field, FIELD_STATE_ITEM_USE);
             ResetFieldItem(field);
             field->mItemId = itemId;
             field->mSavedItemId = -1;
@@ -203,10 +203,10 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
                     break;
             }
             if (isOutsideRange) {
-                StartFieldLeave(field, 1);
+                StartFieldLeave(field, FIELD_LEAVE_WIPE);
                 return;
             }
-            StartFieldLeave(field, 2);
+            StartFieldLeave(field, FIELD_LEAVE_SUB_FADE);
             return;
     }
 }
@@ -233,14 +233,14 @@ void ApplyItemListPick(struct FieldControl *field) {
             switch (previousState) {
                 default:
                     return;
-                case 6:
-                    RequestFieldState(field, 6);
-                    StartFieldLeave(field, 1);
+                case FIELD_STATE_ITEM_USE:
+                    RequestFieldState(field, FIELD_STATE_ITEM_USE);
+                    StartFieldLeave(field, FIELD_LEAVE_WIPE);
                     HideKeepBackAndNumber();
                     return;
-                case 2:
-                    RequestFieldState(field, 2);
-                    StartFieldLeave(field, 0);
+                case FIELD_STATE_HOME:
+                    RequestFieldState(field, FIELD_STATE_HOME);
+                    StartFieldLeave(field, FIELD_LEAVE_NONE);
                     HideKeepBackAndNumber();
                     return;
             }
@@ -264,9 +264,9 @@ void ApplyItemListPick(struct FieldControl *field) {
                         case 6:
                         case 7:
                             SetClockDesign(pickId);
-                            field->mStep = 2;
+                            field->mStep = FIELD_STEP_END_FIELD;
                             field->mStateFrames = 0;
-                            field->mExitCode = 7;
+                            field->mExitCode = FIELD_EXIT_HOME;
                             break;
                     }
                     return;
@@ -281,12 +281,12 @@ void UpdateItemListState(struct FieldControl *field) {
 
     step = field->mStep;
     switch (step) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(field);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             isLeaving = FALSE;
-            if (gConsole->mScene != 0xc) {
+            if (gConsole->mScene != SCENE_ACCESSORY_LIST) {
                 isLeaving = TryLeaveIdleField(field);
             }
             if (isLeaving) {
@@ -303,18 +303,18 @@ void UpdateItemListState(struct FieldControl *field) {
             }
             ApplyItemListPick(field);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
-            if (field->mState != 6) {
+            if (field->mState != FIELD_STATE_ITEM_USE) {
                 return;
             }
             RequestFieldItemLoad(field);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -326,8 +326,8 @@ void ApplyMainMenuPick(struct FieldControl *field) {
 
     console = gConsole;
     if (console->mKeepPressDone == KEEP_PRESS_BACK) {
-        RequestFieldState(field, 2);
-        StartFieldLeave(field, 0);
+        RequestFieldState(field, FIELD_STATE_HOME);
+        StartFieldLeave(field, FIELD_LEAVE_NONE);
         HideKeepBackAndNumber();
         return;
     }
@@ -335,22 +335,22 @@ void ApplyMainMenuPick(struct FieldControl *field) {
     switch (pick) {
         case 1:
             if (IsAnyDogPresent()) {
-                field->mStep = 2;
+                field->mStep = FIELD_STEP_END_FIELD;
                 field->mStateFrames = 0;
-                field->mExitCode = 0xa;
-                RequestConsoleScene(1);
+                field->mExitCode = FIELD_EXIT_WALK;
+                RequestConsoleScene(SCENE_IDLE);
                 return;
             }
             field->mRunStep = 1;
             OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
             return;
         case 2:
-            RequestFieldState(field, 0xc);
-            StartFieldLeave(field, 0);
+            RequestFieldState(field, FIELD_STATE_OPTION_TOP);
+            StartFieldLeave(field, FIELD_LEAVE_NONE);
             return;
         case 3:
-            RequestFieldState(field, 7);
-            StartFieldLeave(field, 0);
+            RequestFieldState(field, FIELD_STATE_MAP);
+            StartFieldLeave(field, FIELD_LEAVE_NONE);
             return;
         case 4:
             if (!IsMacAddressSet()) {
@@ -363,15 +363,15 @@ void ApplyMainMenuPick(struct FieldControl *field) {
                 OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
                 return;
             }
-            field->mStep = 2;
+            field->mStep = FIELD_STEP_END_FIELD;
             field->mStateFrames = 0;
-            field->mExitCode = 6;
-            RequestConsoleScene(1);
+            field->mExitCode = FIELD_EXIT_NET_PLAY;
+            RequestConsoleScene(SCENE_IDLE);
             return;
         case 5:
             if (IsAnyDogPresent()) {
-                RequestFieldState(field, 8);
-                StartFieldLeave(field, 0);
+                RequestFieldState(field, FIELD_STATE_COMPE_SELECT);
+                StartFieldLeave(field, FIELD_LEAVE_NONE);
                 return;
             }
             field->mRunStep = 1;
@@ -385,10 +385,10 @@ void UpdateMainMenuState(struct FieldControl *field) {
 
     step = field->mStep;
     switch (step) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(field);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (TryLeaveIdleField(field)) {
                 return;
             }
@@ -402,14 +402,14 @@ void UpdateMainMenuState(struct FieldControl *field) {
             }
             ApplyMainMenuPick(field);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -500,7 +500,7 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
                 case 0:
                     fieldDog = gFieldSetup->mDogSlots;
                     for (slot = 0; slot < 3; slot++) {
-                        if ((fieldDog->mFlags & 4) != 0) {
+                        if ((fieldDog->mFlags & FIELD_DOG_LAST_ACTIVITY) != 0) {
                             dogSlot = slot;
                             break;
                         }
@@ -509,7 +509,7 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
                     break;
                 case 1:
                     setup = gFieldSetup;
-                    if (setup->mMode == 0xb) {
+                    if (setup->mMode == FIELD_MODE_NET_PLAY) {
                         dogSlot = setup->mGuestDogIndex;
                     }
                     break;

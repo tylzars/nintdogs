@@ -156,7 +156,7 @@ void UpdateAgilityTouch(void) {
         }
     }
     for (i = 0; i < gMapToolData->mEntryGroups[9].mCount; i++) {
-        obstacle = GetMapToolEntry(9, i);
+        obstacle = GetMapToolEntry(MAP_GROUP_OBSTACLES, i);
         if (obstacle != NULL) {
             minPull = GetDogAgilitySkill(dog, gAgilityObstacleSkills[obstacle->mKind]) << 9;
             gDogManager->mObstaclePulls[i] -= 0xa000;
@@ -197,7 +197,7 @@ void UpdateAgilityTouch(void) {
                 Vec3 push = {0, 0, 0};
 
                 for (j = 0; j < gMapToolData->mEntryGroups[8].mCount; j++) {
-                    struct MapToolEntry *seesawEntry = GetMapToolEntry(8, j);
+                    struct MapToolEntry *seesawEntry = GetMapToolEntry(MAP_GROUP_SEESAWS, j);
                     if (seesawEntry != NULL && target->mKindIndex == seesawEntry->mParam) {
                         boardMtx = GetAgilitySeesawMtx((s16) seesawEntry->mParam);
                         SetVec3_inline(&boardNormal, boardMtx->mRows[1].x, boardMtx->mRows[1].y, boardMtx->mRows[1].z);
@@ -261,7 +261,7 @@ void PickAgilityDogObstacle(struct DogObject *dog, s32 *bestDistance, BOOL skipR
     Vec3 toObstacle;
 
     for (index = 0; index < gMapToolData->mEntryGroups[9].mCount; index++) {
-        obstacle = GetMapToolEntry(9, index);
+        obstacle = GetMapToolEntry(MAP_GROUP_OBSTACLES, index);
         if (obstacle == NULL) {
             continue;
         }
@@ -405,7 +405,7 @@ void BlendAgilityDogTargetWithSpot(struct DogObject *dog) {
     nearest = NULL;
     bestDistance = 0x384000;
     for (index = 0; index < gMapToolData->mEntryGroups[11].mCount; index++) {
-        spot = GetMapToolEntry(0xb, index);
+        spot = GetMapToolEntry(MAP_GROUP_SPOTS, index);
         if (spot != NULL) {
             VEC_Subtract(&spot->mPos, &dog->mPos, &toSpot);
             VEC_Subtract(&gDogManager->mTouchPos, &dog->mPos, &toTouch);
@@ -559,7 +559,7 @@ void UpdateAgilityDogRun(struct DogObject *dog) {
         return;
     }
     order = GetAgilityObstacleOrder2(obstacle, dog->mPartnerDogIndex);
-    linked = GetMapToolEntry(9, (s16) obstacle->mLinkedIndex);
+    linked = GetMapToolEntry(MAP_GROUP_OBSTACLES, (s16) obstacle->mLinkedIndex);
     linkedOrder = -1;
     if (linked != NULL) {
         linkedOrder = GetAgilityObstacleOrder2(linked, dog->mPartnerDogIndex);
@@ -615,13 +615,13 @@ s32 FinishAgilityDogObstacle(struct DogObject *dog, struct MapToolEntry *obstacl
     s32 nextOrder;
     s32 prevOrder;
 
-    linked = GetMapToolEntry(9, (s16) obstacle->mLinkedIndex);
+    linked = GetMapToolEntry(MAP_GROUP_OBSTACLES, (s16) obstacle->mLinkedIndex);
     order = obstacle->mParam;
     if (dog->mPartnerDogIndex > order && (secondOrder = obstacle->mSecondParam) >= 0) {
         order = secondOrder;
     }
     firstOrder = obstacle->mParam;
-    linkedEntry = GetMapToolEntry(9, (s16) obstacle->mLinkedIndex);
+    linkedEntry = GetMapToolEntry(MAP_GROUP_OBSTACLES, (s16) obstacle->mLinkedIndex);
     linkedOrder = -1;
     if (linkedEntry != NULL) {
         linkedOrder = linkedEntry->mParam;

@@ -99,7 +99,7 @@ void InitWarningScreen(void) {
     CreateVramTransferQueue(heap);
     SetBg2RecordParams(&display->mMainBgRecords, 2, 0, 0, 0, 0, 1);
     SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
-    LoadSceneDirArchive(heap, 2);
+    LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
     screen = HeapAlloc(heap, 0x58);
     zero = 0;
     MIi_CpuClear16(zero, screen, 0x58);

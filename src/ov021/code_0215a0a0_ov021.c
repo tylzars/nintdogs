@@ -52,7 +52,7 @@ void InitObjTest(void) {
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
     SetDebugMonitorCallback(3, NopObjTestCallback);
-    LoadSceneDirArchive(heap, 6);
+    LoadSceneDirArchive(heap, SCENE_ARCHIVE_OBJTEST);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 1;
     displayParams.mDispMode = 1;

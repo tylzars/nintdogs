@@ -106,7 +106,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
     }
     if (done) {
         if (!stateChanged && IsMode11Settle4Dog(dog)) {
-            SetTutorialDogAction(1);
+            SetTutorialDogAction(TUTORIAL_SIGNAL_LESSON_POSE);
         }
     }
     return done;
@@ -135,7 +135,7 @@ BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 ent
         }
     }
     if (done && IsMode11Settle4Dog(dog)) {
-        SetTutorialDogAction(2);
+        SetTutorialDogAction(TUTORIAL_SIGNAL_POSE_HELD);
     }
     return done;
 }

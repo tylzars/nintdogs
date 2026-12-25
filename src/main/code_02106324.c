@@ -79,7 +79,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     SetLayerPalette(2, palette);
     SetLayerLabelLayout(2, labels);
     system = gConsole;
-    if (system->mPrevScene == 0x22) {
+    if (system->mPrevScene == SCENE_TITLE) {
         system->mTextBoxPool.mSubBgSetupKind = 5;
         gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     } else {

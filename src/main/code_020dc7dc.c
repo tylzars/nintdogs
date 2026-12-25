@@ -39,35 +39,49 @@
 #include "code_020a60fc.h"
 #include "code_020748c0.h"
 
+#define FIELD_MESSAGE_ID_AFTER_COMPE 0xc82
+#define FIELD_MESSAGE_ID_INTERIOR_NOTICE 0xc84
+#define FIELD_MESSAGE_ID_KENNEL_HOME 0xc8a
+#define FIELD_MESSAGE_ID_NO_PARTNER_ITEM 0xcf8
+#define FIELD_MESSAGE_ID_AFTER_NET_PLAY 0xd21
+#define FIELD_MESSAGE_ID_WALK_PARK 0xd4f
+#define FIELD_MESSAGE_ID_AFTER_WALK 0xd51
+#define FIELD_MESSAGE_ID_AFTER_GROOMING_TOP 0xdb6
+#define FIELD_MESSAGE_ID_AFTER_GROOMING_HIGH 0xdb7
+#define FIELD_MESSAGE_ID_AFTER_GROOMING_MIDDLE 0xdb8
+#define FIELD_MESSAGE_ID_AFTER_GROOMING_LOW 0xdb9
+#define FIELD_MESSAGE_ID_AGILITY_MAP 0x1edc
+#define FIELD_MESSAGE_ID_NONE (-1)
+
 s16 gItemListPrevState;
 
 void RequestFieldStateEx(struct FieldControl *control, s32 state, s32 arg) {
     control->mNextState = state;
     control->mPrevState = control->mState;
-    control->mStep = 4;
+    control->mStep = FIELD_STEP_CHANGE_STATE;
     control->mStateFrames = 0;
     switch (state) {
-        case 5:
+        case FIELD_STATE_ITEM_LIST:
             gItemListPrevState = control->mState;
             return;
-        case 0xc:
+        case FIELD_STATE_OPTION_TOP:
             RequestOptionTopScene();
             return;
-        case 0xb:
+        case FIELD_STATE_DOG_INFO:
             RequestDogInfoScene(arg);
             return;
-        case 0x15:
+        case FIELD_STATE_TRICK_LEARNED:
             control->mNamedIndices = control->mLearnedIndices;
             ReturnFieldItem(control);
             return;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 0x16:
-        case 0x23:
-        case 0x24:
+        case FIELD_STATE_NONE:
+        case FIELD_STATE_TITLE:
+        case FIELD_STATE_HOME:
+        case FIELD_STATE_SCRIPT:
+        case FIELD_STATE_MAIN_MENU:
+        case FIELD_STATE_TRICK_NAME_ENTRY:
+        case FIELD_STATE_NET_ITEM_ASK:
+        case FIELD_STATE_NET_ITEM_PICK:
         default:
             return;
     }
@@ -78,15 +92,15 @@ void RequestFieldState(struct FieldControl *control, s32 state) {
 }
 
 void RequestFieldDogInfo(struct FieldControl *control, s32 dog) {
-    RequestFieldStateEx(control, 0xb, dog);
+    RequestFieldStateEx(control, FIELD_STATE_DOG_INFO, dog);
 }
 
 BOOL TryFinishFieldEnter(struct FieldControl *control) {
     s32 ready;
 
-    ready = 0;
+    ready = FIELD_STEP_ENTER;
     if (AreBrightnessFadesClear()) {
-        ready = 1;
+        ready = FIELD_STEP_MAIN;
         control->mStep = ready;
         control->mStateFrames = 0;
     }
@@ -102,7 +116,7 @@ void StartFieldLeave(struct FieldControl *control, s32 screens) {
         } else {
             PlayCommonSound(COMMON_SOUND_FIELD_LEAVE_TOUCH_ON_MAIN);
         }
-    } else if (screens & 2) {
+    } else if (screens & FIELD_LEAVE_SUB_FADE) {
         StartSubFadeToFadedPositive(0x14);
     }
 }
@@ -198,7 +212,7 @@ void UpdateHeardInput(struct FieldControl *control) {
             SetDogSavePending(dogData);
             if (refusal == TRICK_REFUSAL_NONE) {
                 if (StartDogTrickLesson(dogData)) {
-                    control->mHeardIndex = -4;
+                    control->mHeardIndex = FIELD_HEARD_TRICK_LESSON;
                     control->mHeardDogMask |= (1 << dogIndex);
                 }
             } else {
@@ -236,14 +250,14 @@ void UpdateHeardInput(struct FieldControl *control) {
             control->mRecentHeardTimer = 0x3c;
         }
     }
-    if (control->mHeardIndex != -1) {
+    if (control->mHeardIndex != FIELD_HEARD_NONE) {
         return;
     }
     callValue = control->mInputCallback(control);
     if (callValue < 0) {
         return;
     }
-    control->mHeardIndex = -2;
+    control->mHeardIndex = FIELD_HEARD_TAP;
     control->mHeardDogMask = 0xffff;
     if (control->mRecentHeardDogMask != 0) {
         control->mHeardReaction = 1;
@@ -333,7 +347,7 @@ BOOL CanAlwaysHear(void) {
 }
 
 BOOL CanHearInDiscDogRound(struct FieldControl *control) {
-    return (control->mFlags & 1) != 0;
+    return (control->mFlags & FIELD_FLAG_TOUCH) != 0;
 }
 
 BOOL CanHearInDogShowRound(void) {
@@ -343,7 +357,7 @@ BOOL CanHearInDogShowRound(void) {
 
     allowed = FALSE;
     work = gFieldWork->mModeWork;
-    inState = work->mKind == 6 ? work->mState == DOG_SHOW_WORK_ROUND : FALSE;
+    inState = work->mKind == FIELD_WORK_KIND_DOG_SHOW ? work->mState == DOG_SHOW_WORK_ROUND : FALSE;
     if (inState) {
         allowed = TRUE;
     }
@@ -384,7 +398,7 @@ void UpdateFieldControl(struct FieldControl *control) {
     touchOffset = control->mTouchHistory;
     UpdateFieldItemLoad(control);
     control->mTouchPosEnabled = TRUE;
-    if ((control->mFlags & 1) != 0) {
+    if ((control->mFlags & FIELD_FLAG_TOUCH) != 0) {
         control->mTouch = gTouchState;
     } else {
         ResetTouchState(&control->mTouch);
@@ -427,7 +441,7 @@ void UpdateFieldControl(struct FieldControl *control) {
         } else {
             control->mNoInputFrames = 0;
         }
-        if (gFieldSetup->mMode == 0) {
+        if (gFieldSetup->mMode == FIELD_MODE_HOME) {
             if ((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) == 0) {
                 if (control->mNoKeyTouchFrames < 0x2a30) {
                     control->mNoKeyTouchFrames++;
@@ -445,11 +459,11 @@ void UpdateFieldControl(struct FieldControl *control) {
     if (IsLoudSoundSustained(micInput) != 0) {
         control->mMicFlags |= FIELD_MIC_LONG_SOUND;
     }
-    if ((control->mFlags & 2) != 0 && control->mStep == 1) {
-        control->mHeardIndex = -1;
-        if (control->mNextHeardIndex != -1) {
+    if ((control->mFlags & FIELD_FLAG_HEARING) != 0 && control->mStep == FIELD_STEP_MAIN) {
+        control->mHeardIndex = FIELD_HEARD_NONE;
+        if (control->mNextHeardIndex != FIELD_HEARD_NONE) {
             replayed = FALSE;
-            if (control->mNextHeardIndex == -4) {
+            if (control->mNextHeardIndex == FIELD_HEARD_TRICK_LESSON) {
                 if (StartDogTrickLesson(GetDogObject(GetSelectedDogIndex()))) {
                     control->mHeardIndex = control->mNextHeardIndex;
                     control->mHeardReaction = control->mNextHeardReaction;
@@ -463,7 +477,7 @@ void UpdateFieldControl(struct FieldControl *control) {
                 replayed = TRUE;
             }
             if (replayed) {
-                control->mNextHeardIndex = -1;
+                control->mNextHeardIndex = FIELD_HEARD_NONE;
                 control->mNextHeardReaction = 0;
                 control->mNextHeardDogMask = 0;
             }
@@ -474,105 +488,105 @@ void UpdateFieldControl(struct FieldControl *control) {
     if (control->mGuestStayTimer >= 0) {
         control->mGuestStayTimer--;
         if (control->mGuestStayTimer == 0) {
-            control->mGuestStayTimer = -3;
+            control->mGuestStayTimer = FIELD_TIMER_EXPIRED;
             control->mPendingRequest = 2;
         }
     }
     if (control->mLeaveTimer >= 0) {
         control->mLeaveTimer--;
         if (control->mLeaveTimer == 0) {
-            control->mLeaveTimer = -3;
+            control->mLeaveTimer = FIELD_TIMER_EXPIRED;
         }
     }
     if (control->mItemButtonTimer > 0) {
         control->mItemButtonTimer--;
     }
     switch (control->mState) {
-        case 1:
+        case FIELD_STATE_TITLE:
             UpdateTitleFieldState(control);
             break;
-        case 2:
+        case FIELD_STATE_HOME:
             UpdateHomeFieldState(control);
             break;
-        case 4:
+        case FIELD_STATE_MAIN_MENU:
             UpdateMainMenuState(control);
             break;
-        case 5:
+        case FIELD_STATE_ITEM_LIST:
             UpdateItemListState(control);
             break;
-        case 6:
+        case FIELD_STATE_ITEM_USE:
             UpdateItemUseState(control);
             break;
-        case 0xb:
+        case FIELD_STATE_DOG_INFO:
             UpdateDogInfoFieldState(control);
             break;
-        case 0xc:
+        case FIELD_STATE_OPTION_TOP:
             UpdateOptionTopFieldState(control);
             break;
-        case 0xd:
+        case FIELD_STATE_OWNER_INFO:
             UpdateOwnerInfoFieldState(control);
             break;
-        case 0xe:
+        case FIELD_STATE_NAME_ENTRY:
             UpdateNameEntryFieldState(control);
             break;
-        case 0xf:
+        case FIELD_STATE_COMMENT_ENTRY:
             UpdateCommentEntryFieldState(control);
             break;
-        case 7:
+        case FIELD_STATE_MAP:
             UpdateMapFieldState(control);
             break;
-        case 8:
+        case FIELD_STATE_COMPE_SELECT:
             UpdateCompeSelectState(control);
             break;
-        case 9:
+        case FIELD_STATE_SAVE_CONFIRM:
             UpdateSaveConfirmFieldState(control);
             break;
-        case 0xa:
+        case FIELD_STATE_LEAVE_CONFIRM:
             UpdateLeaveConfirmFieldState(control);
             break;
-        case 0x10:
+        case FIELD_STATE_NEW_ITEM:
             UpdateNewItemFieldState(control);
             break;
-        case 0x11:
+        case FIELD_STATE_VOICE_MESSAGE:
             UpdateVoiceMessageFieldState(control);
             break;
-        case 0x12:
+        case FIELD_STATE_TUTORIAL:
             UpdateTutorialFieldState(control);
             break;
-        case 0x13:
+        case FIELD_STATE_TUTORIAL_KEYBOARD:
             UpdateTutorialKeyboardFieldState(control);
             break;
-        case 0x14:
+        case FIELD_STATE_TUTORIAL_PRACTICE:
             UpdateTutorialPracticeFieldState(control);
             break;
-        case 0x15:
+        case FIELD_STATE_TRICK_LEARNED:
             UpdateTrickLearnedFieldState(control);
             break;
-        case 0x16:
+        case FIELD_STATE_TRICK_NAME_ENTRY:
             UpdateTrickNameEntryFieldState(control);
             break;
-        case 0x17:
+        case FIELD_STATE_TRICK_NAME_RETRY:
             UpdateTrickNameRetryFieldState(control);
             break;
-        case 0x18:
+        case FIELD_STATE_TRICK_NAME_CONFIRM:
             UpdateTrickNameConfirmFieldState(control);
             break;
-        case 0x19:
+        case FIELD_STATE_TRICK_NAMED:
             UpdateTrickNamedFieldState(control);
             break;
-        case 0x1a:
+        case FIELD_STATE_DISC_DOG_COMPE:
             UpdateDiscDogCompeState(control);
             break;
-        case 0x1b:
+        case FIELD_STATE_AGILITY_WAIT:
             UpdateAgilityWaitFieldState(control);
             break;
-        case 0x1c:
+        case FIELD_STATE_AGILITY_RUN:
             UpdateAgilityRunFieldState(control);
             break;
-        case 0x1d:
+        case FIELD_STATE_AGILITY_END:
             UpdateAgilityEndFieldState(control);
             break;
-        case 0x1e:
+        case FIELD_STATE_DOG_SHOW:
             UpdateDogShowFieldState(control);
             break;
         case 0x1f:
@@ -581,48 +595,48 @@ void UpdateFieldControl(struct FieldControl *control) {
         case 0x20:
             UpdateNoMainFieldState32(control);
             break;
-        case 0x21:
+        case FIELD_STATE_DOG_SELECT:
             UpdateDogSelectState(control);
             break;
-        case 3:
+        case FIELD_STATE_SCRIPT:
             UpdateScriptState(control);
             break;
-        case 0x22:
+        case FIELD_STATE_NET_CONNECT:
             UpdateNetConnectFieldState(control);
             break;
-        case 0x26:
+        case FIELD_STATE_BATH:
             UpdateBathFieldState(control);
             break;
-        case 0x27:
+        case FIELD_STATE_BRUSHING:
             UpdateBrushingFieldState(control);
             break;
-        case 0x28:
+        case FIELD_STATE_WALK_ROUTE:
             UpdateWalkRouteFieldState(control);
             break;
-        case 0x29:
+        case FIELD_STATE_WALK_ROUTE_CONFIRM:
             UpdateWalkRouteConfirmFieldState(control);
             break;
-        case 0x2a:
+        case FIELD_STATE_WALK_MAP:
             UpdateWalkMapFieldState(control);
             break;
-        case 0x2b:
+        case FIELD_STATE_WALK_RETURN:
             UpdateWalkReturnFieldState(control);
             break;
-        case 0x2c:
+        case FIELD_STATE_WALK_MEET:
             UpdateWalkMeetFieldState(control);
             break;
-        case 0x23:
+        case FIELD_STATE_NET_ITEM_ASK:
             UpdateNetItemAskFieldState(control);
             break;
-        case 0x24:
+        case FIELD_STATE_NET_ITEM_PICK:
             UpdateNetItemPickFieldState(control);
             break;
-        case 0:
+        case FIELD_STATE_NONE:
         case 0x25:
-        case 0x2d:
+        case FIELD_STATE_IDLE:
             break;
     }
-    if ((control->mFlags & 8) != 0) {
+    if ((control->mFlags & FIELD_FLAG_DOG_ITEM_CHECK) != 0) {
         UpdateDogItemInUse(control);
     }
     if (control->mTouchPosEnabled) {
@@ -725,7 +739,7 @@ void UpdateFieldControl(struct FieldControl *control) {
         Vec3 movement;
 
         VEC_Subtract(&control->mTouchPos, &control->mPrevTouchPos, &movement);
-        UpdateMoveLevel(&control->mMoveLevel, &movement, 0, control->mHeardIndex != -1, 0);
+        UpdateMoveLevel(&control->mMoveLevel, &movement, 0, control->mHeardIndex != FIELD_HEARD_NONE, 0);
     }
     control->mLearnedDogIndex = -1;
     control->mLearnedTrickIndex = -1;
@@ -746,16 +760,16 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mCamera = GetFieldCamera();
     control->mFlags = 0;
     control->mDogItemUse = 0;
-    control->mState = 2;
-    control->mNextState = 0;
+    control->mState = FIELD_STATE_HOME;
+    control->mNextState = FIELD_STATE_NONE;
     control->mRunStep = 0;
     control->mLeaveScreens = 0;
-    control->mStep = 0;
+    control->mStep = FIELD_STEP_ENTER;
     control->mStateFrames = 0;
-    control->mHeardIndex = -1;
+    control->mHeardIndex = FIELD_HEARD_NONE;
     control->mHeardReaction = 0;
     control->mHeardDogMask = 0;
-    control->mNextHeardIndex = -1;
+    control->mNextHeardIndex = FIELD_HEARD_NONE;
     control->mNextHeardReaction = 0;
     control->mNextHeardDogMask = 0;
     control->mRecentHeardDogMask = 0;
@@ -777,12 +791,12 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mTouchPosEnabled = TRUE;
     control->mPickedDogIndex = -1;
     control->mItemButtonTimer = 0;
-    control->mItemLoadState = 0;
+    control->mItemLoadState = FIELD_ITEM_LOAD_NONE;
     control->mItemCreateRequested = FALSE;
     control->mItemIndex = 0;
     control->mItemId = ITEM_KIND_NONE;
     control->mSavedItemId = -1;
-    control->mPrevState = 0;
+    control->mPrevState = FIELD_STATE_NONE;
     ResetTouchState(&control->mTouch);
     control->mTouchFlags = 0;
     control->mUnk_b6 = -1;
@@ -811,7 +825,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mFrontViewPos.x = 0;
     control->mFrontViewPos.y = 0;
     control->mFrontViewPos.z = 0;
-    control->mExitCode = 0;
+    control->mExitCode = FIELD_EXIT_NONE;
     control->mNewItemStep = 0;
     control->mNewItem.mKind = -1;
     control->mNewItem.mItemId = -1;
@@ -823,8 +837,8 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mNamedDogIndex = -1;
     control->mNamedTrickIndex = -1;
     control->mLessonResult = 0;
-    control->mTutorialStep = -1;
-    control->mTutorialEventKind = 0;
+    control->mTutorialStep = TUTORIAL_STEP_NONE;
+    control->mTutorialEventKind = TUTORIAL_EVENT_NONE;
     control->mTutorialDogIndex = -1;
     control->mTutorialTrickIndex = -1;
     dogState = GetDog(0)->mSettleProgress;
@@ -832,173 +846,173 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
         control->mMessageTimer = 0x708;
         control->mTutorialTimer = 0x2a30;
     } else {
-        control->mMessageTimer = -1;
+        control->mMessageTimer = FIELD_TIMER_OFF;
         control->mTutorialTimer = -1;
     }
     control->mTutorialDogAction = 0;
-    control->mPendingMessage.mFileIndex = 0xffff;
+    control->mPendingMessage.mFileIndex = FIELD_MESSAGE_FILE_NONE;
     control->mPendingMessage.mIsMainScreen = FALSE;
-    control->mPendingMessage.mMessageId = -1;
-    control->mGuestStayTimer = -1;
-    control->mLeaveTimer = -1;
+    control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_NONE;
+    control->mGuestStayTimer = FIELD_TIMER_OFF;
+    control->mLeaveTimer = FIELD_TIMER_OFF;
     control->mPendingRequest = NULL;
     control->mUnlockItem = NULL;
     control->mUnlock = NULL;
     switch (gFieldSetup->mMode) {
-        case 0:
-            control->mFlags |= 1;
-            control->mFlags |= 8;
-            control->mFlags |= 2;
+        case FIELD_MODE_HOME:
+            control->mFlags |= FIELD_FLAG_TOUCH;
+            control->mFlags |= FIELD_FLAG_DOG_ITEM_CHECK;
+            control->mFlags |= FIELD_FLAG_HEARING;
             control->mCanHearCallback = CanHearAndSetSampling;
             if (gIsTitlePending) {
-                control->mState = 1;
+                control->mState = FIELD_STATE_TITLE;
                 RequestTitleScene();
             } else {
                 switch (gFieldSetup->mLastActivity) {
-                    case 12:
+                    case LAST_ACTIVITY_TRAINING_BOOK:
                         item = FindItem(0, gFieldSetup->mListItemId);
-                        control->mState = 5;
+                        control->mState = FIELD_STATE_ITEM_LIST;
                         RequestItemListScene(item->mCategory, gFieldSetup->mListItemId);
                         break;
-                    case 4:
-                    case 5:
+                    case LAST_ACTIVITY_BATH:
+                    case LAST_ACTIVITY_BRUSHING:
                         if (GetLastActivityDogSlot() >= 0) {
-                            control->mState = 2;
+                            control->mState = FIELD_STATE_HOME;
                             RequestHomeScene();
                         } else {
                             item = FindItem(0, gFieldSetup->mListItemId);
-                            control->mState = 5;
+                            control->mState = FIELD_STATE_ITEM_LIST;
                             RequestItemListScene(item->mCategory, gFieldSetup->mListItemId);
                         }
                         break;
-                    case 8:
-                    case 9:
-                        control->mState = 7;
+                    case LAST_ACTIVITY_NORMAL_SHOP:
+                    case LAST_ACTIVITY_RECYCLE_SHOP:
+                        control->mState = FIELD_STATE_MAP;
                         reg_GX_POWCNT |= 0x8000;
                         RequestMapScene();
                         ResetKeepButtons();
                         break;
-                    case 10:
-                    case 11:
+                    case LAST_ACTIVITY_KENNEL:
+                    case LAST_ACTIVITY_DOG_HOTEL:
                         if (gFieldSetup->mIsActivityDone) {
-                            control->mState = 2;
+                            control->mState = FIELD_STATE_HOME;
                             RequestHomeScene();
                         } else {
-                            control->mState = 7;
+                            control->mState = FIELD_STATE_MAP;
                             reg_GX_POWCNT |= 0x8000;
                             RequestMapScene();
                             ResetKeepButtons();
                         }
                         break;
-                    case 7:
+                    case LAST_ACTIVITY_REFORM_SHOP:
                         if (IsInteriorOrderPending()) {
-                            control->mState = 2;
+                            control->mState = FIELD_STATE_HOME;
                             RequestHomeScene();
                         } else {
-                            control->mState = 7;
+                            control->mState = FIELD_STATE_MAP;
                             reg_GX_POWCNT |= 0x8000;
                             RequestMapScene();
                             ResetKeepButtons();
                         }
                         break;
-                    case 0:
-                    case 1:
-                    case 2:
+                    case LAST_ACTIVITY_DISC_DOG:
+                    case LAST_ACTIVITY_AGILITY:
+                    case LAST_ACTIVITY_DOG_SHOW:
                         if (GetLastActivityDogSlot() >= 0) {
-                            control->mState = 2;
+                            control->mState = FIELD_STATE_HOME;
                             RequestHomeScene();
                         } else {
-                            control->mState = 8;
+                            control->mState = FIELD_STATE_COMPE_SELECT;
                             reg_GX_POWCNT |= 0x8000;
                             RequestCompeSelectScene();
                             ResetKeepButtons();
                         }
                         break;
-                    case 3:
-                    case 6:
+                    case LAST_ACTIVITY_WALK:
+                    case LAST_ACTIVITY_NET_PLAY:
                         if (GetLastActivityDogSlot() >= 0) {
-                            control->mState = 2;
+                            control->mState = FIELD_STATE_HOME;
                             RequestHomeScene();
                         } else {
-                            control->mState = 4;
+                            control->mState = FIELD_STATE_MAIN_MENU;
                             reg_GX_POWCNT |= 0x8000;
                             RequestMainMenuScene();
                             ResetKeepButtons();
                         }
                         break;
                     default:
-                        control->mState = 2;
+                        control->mState = FIELD_STATE_HOME;
                         RequestHomeScene();
                         break;
                 }
             }
             switch (gFieldSetup->mLastActivity) {
-                case 3:
+                case LAST_ACTIVITY_WALK:
                     if (GetLastActivityDogSlot() >= 0) {
                         control->mPendingMessage.mFileIndex = 2;
                         control->mPendingMessage.mIsMainScreen = FALSE;
-                        control->mPendingMessage.mMessageId = 0xd51;
+                        control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_WALK;
                     }
                     break;
-                case 0:
-                case 1:
-                case 2:
+                case LAST_ACTIVITY_DISC_DOG:
+                case LAST_ACTIVITY_AGILITY:
+                case LAST_ACTIVITY_DOG_SHOW:
                     if (GetLastActivityDogSlot() >= 0) {
                         control->mPendingMessage.mFileIndex = 2;
                         control->mPendingMessage.mIsMainScreen = FALSE;
-                        control->mPendingMessage.mMessageId = 0xc82;
+                        control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_COMPE;
                     }
                     break;
-                case 4:
-                case 5:
+                case LAST_ACTIVITY_BATH:
+                case LAST_ACTIVITY_BRUSHING:
                     if (GetLastActivityDogSlot() >= 0) {
                         if (gFieldSetup->mStat7 >= 0x2329) {
                             control->mPendingMessage.mFileIndex = 2;
                             control->mPendingMessage.mIsMainScreen = FALSE;
-                            control->mPendingMessage.mMessageId = 0xdb6;
+                            control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_GROOMING_TOP;
                         } else if (gFieldSetup->mStat7 >= 0x1771) {
                             control->mPendingMessage.mFileIndex = 2;
                             control->mPendingMessage.mIsMainScreen = FALSE;
-                            control->mPendingMessage.mMessageId = 0xdb7;
+                            control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_GROOMING_HIGH;
                         } else if (gFieldSetup->mStat7 >= 0xbb9) {
                             control->mPendingMessage.mFileIndex = 2;
                             control->mPendingMessage.mIsMainScreen = FALSE;
-                            control->mPendingMessage.mMessageId = 0xdb8;
+                            control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_GROOMING_MIDDLE;
                         } else if (gFieldSetup->mStat7 >= 1) {
                             control->mPendingMessage.mFileIndex = 2;
                             control->mPendingMessage.mIsMainScreen = FALSE;
-                            control->mPendingMessage.mMessageId = 0xdb9;
+                            control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_GROOMING_LOW;
                         }
                     }
                     break;
-                case 6:
+                case LAST_ACTIVITY_NET_PLAY:
                     if (GetLastActivityDogSlot() >= 0 && gFieldSetup->mIsNetPlayed == TRUE) {
                         control->mPendingMessage.mFileIndex = 2;
                         control->mPendingMessage.mIsMainScreen = FALSE;
-                        control->mPendingMessage.mMessageId = 0xd21;
+                        control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_NET_PLAY;
                     }
                     break;
-                case -1:
+                case LAST_ACTIVITY_NONE:
                     if (gInteriorNoticePending) {
                         control->mPendingMessage.mFileIndex = 2;
                         control->mPendingMessage.mIsMainScreen = FALSE;
-                        control->mPendingMessage.mMessageId = 0xc84;
+                        control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_INTERIOR_NOTICE;
                         gInteriorNoticePending = FALSE;
                     }
                     break;
             }
             break;
-        case 11:
-            control->mFlags |= 1;
-            control->mFlags |= 8;
-            control->mFlags |= 2;
+        case FIELD_MODE_NET_PLAY:
+            control->mFlags |= FIELD_FLAG_TOUCH;
+            control->mFlags |= FIELD_FLAG_DOG_ITEM_CHECK;
+            control->mFlags |= FIELD_FLAG_HEARING;
             control->mCanHearCallback = CanHearAndSetSampling;
-            control->mState = 2;
-            control->mGuestStayTimer = -2;
+            control->mState = FIELD_STATE_HOME;
+            control->mGuestStayTimer = FIELD_TIMER_ARMED;
             if (!HasNetPartnerItem()) {
                 control->mPendingMessage.mFileIndex = 2;
                 control->mPendingMessage.mIsMainScreen = FALSE;
-                control->mPendingMessage.mMessageId = 0xcf8;
+                control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_NO_PARTNER_ITEM;
             } else {
                 SetBringingDogReadyIfNone((s8) gFieldSetup->mGuestDogIndex);
             }
@@ -1007,36 +1021,36 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 control->mPendingRequest = 1;
             }
             break;
-        case 10:
-            control->mFlags |= 1;
-            control->mFlags |= 8;
-            control->mFlags |= 2;
+        case FIELD_MODE_WALK_PARK:
+            control->mFlags |= FIELD_FLAG_TOUCH;
+            control->mFlags |= FIELD_FLAG_DOG_ITEM_CHECK;
+            control->mFlags |= FIELD_FLAG_HEARING;
             control->mCanHearCallback = CanHearAndSetSampling;
-            control->mLeaveTimer = -2;
-            control->mState = 2;
+            control->mLeaveTimer = FIELD_TIMER_ARMED;
+            control->mState = FIELD_STATE_HOME;
             control->mPendingMessage.mFileIndex = 2;
             control->mPendingMessage.mIsMainScreen = FALSE;
-            control->mPendingMessage.mMessageId = 0xd4f;
+            control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_WALK_PARK;
             break;
-        case 18:
-            control->mFlags |= 1;
-            control->mFlags |= 8;
-            control->mFlags |= 2;
+        case FIELD_MODE_KENNEL_HOME:
+            control->mFlags |= FIELD_FLAG_TOUCH;
+            control->mFlags |= FIELD_FLAG_DOG_ITEM_CHECK;
+            control->mFlags |= FIELD_FLAG_HEARING;
             control->mCanHearCallback = CanHearAndSetSampling;
-            control->mState = 2;
+            control->mState = FIELD_STATE_HOME;
             control->mPendingMessage.mFileIndex = 2;
             control->mPendingMessage.mIsMainScreen = FALSE;
-            control->mPendingMessage.mMessageId = 0xc8a;
+            control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_KENNEL_HOME;
             break;
-        case 17:
-            control->mFlags |= 1;
-            control->mFlags |= 8;
-            control->mFlags |= 2;
+        case FIELD_MODE_EVENT_DOG:
+            control->mFlags |= FIELD_FLAG_TOUCH;
+            control->mFlags |= FIELD_FLAG_DOG_ITEM_CHECK;
+            control->mFlags |= FIELD_FLAG_HEARING;
             control->mCanHearCallback = CanAlwaysHear;
-            control->mState = 18;
+            control->mState = FIELD_STATE_TUTORIAL;
             switch (gFieldSetup->mEventKind) {
-                case 2:
-                    control->mTutorialStep = 3;
+                case TUTORIAL_EVENT_NAMING:
+                    control->mTutorialStep = TUTORIAL_STEP_NAMING_START;
                     control->mTutorialDogIndex = gFieldSetup->mDogIndex;
                     if (GetDog(control->mTutorialDogIndex)->mName[0] != 0) {
                         control->mPendingMessage.mFileIndex = 2;
@@ -1048,8 +1062,8 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                         control->mPendingMessage.mMessageId = 0xc30;
                     }
                     break;
-                case 3:
-                    control->mTutorialStep = 16;
+                case TUTORIAL_EVENT_TRICK_LESSON:
+                    control->mTutorialStep = TUTORIAL_STEP_TRICK_LESSON_START;
                     control->mTutorialDogIndex = gFieldSetup->mDogIndex;
                     control->mPendingMessage.mFileIndex = 2;
                     control->mPendingMessage.mIsMainScreen = FALSE;
@@ -1057,45 +1071,45 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                     break;
             }
             break;
-        case 12:
+        case FIELD_MODE_WALK_MEET:
             control->mCanHearCallback = CanAlwaysHear;
-            control->mState = 44;
+            control->mState = FIELD_STATE_WALK_MEET;
             reg_GX_POWCNT &= ~0x8000;
             break;
         case 15:
-            control->mFlags |= 1;
-            control->mState = 2;
+            control->mFlags |= FIELD_FLAG_TOUCH;
+            control->mState = FIELD_STATE_HOME;
             break;
-        case 2:
+        case FIELD_MODE_DOG_SELECT:
             control->mDogItemUse = 0;
-            control->mState = 33;
+            control->mState = FIELD_STATE_DOG_SELECT;
             break;
-        case 1:
-            control->mFlags |= 0x10;
+        case FIELD_MODE_DISC_DOG_COMPE:
+            control->mFlags |= FIELD_FLAG_DISC_POINTS;
             control->mDogItemUse = 2;
             InitDiscDogCompeState(control);
             control->mInputCallback = GetFieldTapInput;
             control->mCanHearCallback = CanHearInDiscDogRound;
             break;
-        case 3:
+        case FIELD_MODE_AGILITY:
             control->mDogItemUse = 0;
             control->mInputCallback = GetFieldTapInput;
             reg_GX_POWCNT &= ~0x8000;
             if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE) {
-                control->mState = 27;
+                control->mState = FIELD_STATE_AGILITY_WAIT;
             } else {
-                control->mState = 28;
-                control->mLeaveTimer = -2;
+                control->mState = FIELD_STATE_AGILITY_RUN;
+                control->mLeaveTimer = FIELD_TIMER_ARMED;
                 SetAgiMapVisible(1);
                 control->mPendingMessage.mFileIndex = 6;
                 control->mPendingMessage.mIsMainScreen = TRUE;
-                control->mPendingMessage.mMessageId = 0x1edc;
+                control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AGILITY_MAP;
             }
             break;
-        case 4:
-            control->mFlags |= 2;
+        case FIELD_MODE_DOG_SHOW:
+            control->mFlags |= FIELD_FLAG_HEARING;
             control->mDogItemUse = 0;
-            control->mState = 30;
+            control->mState = FIELD_STATE_DOG_SHOW;
             control->mInputCallback = GetFieldTapInput;
             control->mCanHearCallback = CanHearInDogShowRound;
             reg_GX_POWCNT &= ~0x8000;
@@ -1105,14 +1119,14 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 break;
             }
             break;
-        case 0x8003:
+        case FIELD_MODE_COMPE_END:
             control->mDogItemUse = 2;
-            control->mState = 45;
+            control->mState = FIELD_STATE_IDLE;
             reg_GX_POWCNT &= ~0x8000;
             goto l1;
-        case 7:
+        case FIELD_MODE_NET_CONNECT:
             control->mDogItemUse = 0;
-            control->mState = 34;
+            control->mState = FIELD_STATE_NET_CONNECT;
             hasNetItem = FALSE;
             if (gFieldWork->mNetArgs != NULL && gFieldWork->mNetArgs->mItem.mKind != -1) {
                 hasNetItem = TRUE;
@@ -1120,75 +1134,75 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             if (hasNetItem) {
                 control->mItemId = ITEM_KIND_ITEM_BOX_B;
                 if (control->mItemId != ITEM_KIND_NONE) {
-                    if (control->mItemLoadState == 0) {
-                        control->mItemLoadState = 1;
+                    if (control->mItemLoadState == FIELD_ITEM_LOAD_NONE) {
+                        control->mItemLoadState = FIELD_ITEM_LOAD_PENDING;
                     } else {
                         RequestFieldItemCreate(control);
                     }
                 }
             }
             break;
-        case 6:
+        case FIELD_MODE_NET_ITEM:
             control->mDogItemUse = 0;
-            control->mState = 35;
+            control->mState = FIELD_STATE_NET_ITEM_ASK;
             break;
-        case 8:
-            control->mFlags |= 1;
+        case FIELD_MODE_BATH:
+            control->mFlags |= FIELD_FLAG_TOUCH;
             control->mDogItemUse = 0;
-            control->mState = 38;
+            control->mState = FIELD_STATE_BATH;
             control->mItemId = ITEM_KIND_SPONGE;
             if (control->mItemId != ITEM_KIND_NONE) {
-                if (control->mItemLoadState == 0) {
-                    control->mItemLoadState = 1;
+                if (control->mItemLoadState == FIELD_ITEM_LOAD_NONE) {
+                    control->mItemLoadState = FIELD_ITEM_LOAD_PENDING;
                 } else {
                     RequestFieldItemCreate(control);
                 }
             }
             reg_GX_POWCNT &= ~0x8000;
             break;
-        case 16:
-            control->mFlags |= 1;
+        case FIELD_MODE_BRUSHING:
+            control->mFlags |= FIELD_FLAG_TOUCH;
             control->mDogItemUse = 2;
-            control->mState = 39;
+            control->mState = FIELD_STATE_BRUSHING;
             control->mItemId = gFieldSetup->mItemId;
             if (control->mItemId != ITEM_KIND_NONE) {
-                if (control->mItemLoadState == 0) {
-                    control->mItemLoadState = 1;
+                if (control->mItemLoadState == FIELD_ITEM_LOAD_NONE) {
+                    control->mItemLoadState = FIELD_ITEM_LOAD_PENDING;
                 } else {
                     RequestFieldItemCreate(control);
                 }
             }
             reg_GX_POWCNT &= ~0x8000;
             break;
-        case 9:
-            control->mFlags |= 8;
+        case FIELD_MODE_WALK:
+            control->mFlags |= FIELD_FLAG_DOG_ITEM_CHECK;
             control->mCanHearCallback = CanAlwaysHear;
             control->mDogItemUse = 0;
             if (gWalkRun->mIsFirstPass) {
-                control->mState = 40;
+                control->mState = FIELD_STATE_WALK_ROUTE;
                 OpenMessageWindow(7, 0x1f41, NULL, NULL, TRUE);
             } else {
-                control->mState = 42;
+                control->mState = FIELD_STATE_WALK_MAP;
                 reg_GX_POWCNT &= ~0x8000;
             }
             break;
-        case 13:
+        case FIELD_MODE_KENNEL:
             control->mDogItemUse = 0;
-            control->mState = 45;
+            control->mState = FIELD_STATE_IDLE;
             break;
-        case 14:
+        case FIELD_MODE_DOG_HOTEL:
             control->mDogItemUse = 0;
-            control->mState = 45;
+            control->mState = FIELD_STATE_IDLE;
             break;
         case 0x8005:
             control->mDogItemUse = 0;
-            control->mState = 45;
+            control->mState = FIELD_STATE_IDLE;
             break;
-        case 0xc000:
-            control->mState = 45;
+        case FIELD_MODE_KENNEL_INTRO:
+            control->mState = FIELD_STATE_IDLE;
             break;
-        case 0xc002:
-            control->mState = 45;
+        case FIELD_MODE_COMPE_LOGO:
+            control->mState = FIELD_STATE_IDLE;
             break;
     }
     gFieldControl = control;
@@ -1215,7 +1229,7 @@ void OpenPendingFieldMessage(struct FieldControl *control) {
 
     message = &control->mPendingMessage;
     file = control->mPendingMessage.mFileIndex;
-    if (file == 0xffff) {
+    if (file == FIELD_MESSAGE_FILE_NONE) {
         return;
     }
     if (message->mIsMainScreen) {
@@ -1223,9 +1237,9 @@ void OpenPendingFieldMessage(struct FieldControl *control) {
     } else {
         OpenMessageWindow(file, message->mMessageId, NULL, GetFieldMessageInsert, NULL);
     }
-    message->mFileIndex = 0xffff;
+    message->mFileIndex = FIELD_MESSAGE_FILE_NONE;
     message->mIsMainScreen = FALSE;
-    message->mMessageId = -1;
+    message->mMessageId = FIELD_MESSAGE_ID_NONE;
 }
 
 BOOL IsAnyDogPresent(void) {
@@ -1273,9 +1287,9 @@ BOOL TryLeaveIdleField(struct FieldControl *control) {
 
     leaving = 0;
     if (control->mNoKeyTouchFrames >= 0x2a30) {
-        control->mStep = 2;
+        control->mStep = FIELD_STEP_END_FIELD;
         control->mStateFrames = leaving;
-        control->mExitCode = 7;
+        control->mExitCode = FIELD_EXIT_HOME;
         leaving = 1;
     }
     return leaving;

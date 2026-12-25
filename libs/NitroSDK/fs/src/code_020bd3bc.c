@@ -291,7 +291,7 @@ void ComputeAgilityFixedView(struct AgilityCamera *camera, struct CameraView *ou
     MtxFx43 rotation;
     MtxFx43 axisMtx;
 
-    entry = GetMapToolEntry(0, 0);
+    entry = GetMapToolEntry(MAP_GROUP_FOCUS_POINT, 0);
     table = FX_SinCosTable_;
     xIndex = entry->mRotX >> 4 << 1;
     rotY = entry->mRotY;

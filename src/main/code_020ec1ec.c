@@ -190,30 +190,30 @@ void UpdateDogInfoFieldState(struct FieldControl *field) {
 
     phase = field->mStep;
     switch (phase) {
-        case 0:
-            if (gConsole->mScene != 0x1e) {
+        case FIELD_STEP_ENTER:
+            if (gConsole->mScene != SCENE_DOG_INFO) {
                 return;
             }
             TryFinishFieldEnter(field);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (TryLeaveIdleField(field)) {
                 return;
             }
             if (gConsole->mSavedDogInfoChoice != -1) {
                 return;
             }
-            RequestFieldState(field, 2);
-            StartFieldLeave(field, 0);
+            RequestFieldState(field, FIELD_STATE_HOME);
+            StartFieldLeave(field, FIELD_LEAVE_NONE);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsSubBrightnessFadeFaded()) {
                 return;
             }
             EnterNextFieldState(field);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -224,16 +224,16 @@ void UpdateDogShowFieldState(struct FieldControl *field) {
 
     phase = field->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(field);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
         default:
             return;
     }
@@ -244,18 +244,18 @@ void UpdateNoMainFieldState32(struct FieldControl *field) {
 
     phase = field->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(field);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
             return;
-        case 1:
-        case 2:
-        case 3:
+        case FIELD_STEP_MAIN:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -266,18 +266,18 @@ void UpdateNoMainFieldState31(struct FieldControl *field) {
 
     phase = field->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(field);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
             return;
-        case 1:
-        case 2:
-        case 3:
+        case FIELD_STEP_MAIN:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -292,15 +292,15 @@ void UpdateFieldMode11Work(struct FieldModeWork *work) {
     switch (state) {
         default:
             return;
-        case 0:
+        case FIELD_WORK_STATE_START:
             if (AreBrightnessFadesClear()) {
                 work->mState = 0x1100;
                 work->mStateFrames = 0;
             }
             return;
         case 0x1100:
-            if (gFieldControl->mExitCode == 2) {
-                work->mState = 1;
+            if (gFieldControl->mExitCode == FIELD_EXIT_DONE) {
+                work->mState = FIELD_WORK_STATE_DONE;
                 work->mDone = TRUE;
             }
             return;
@@ -312,7 +312,7 @@ struct FieldModeWork *CreateFieldMode11Work(NNSFndHeapHandle heap) {
 
     work = HeapAlloc(heap, 0x1c);
     InitFieldModeWork(work);
-    work->mKind = 0x10;
+    work->mKind = FIELD_WORK_KIND_EVENT_DOG;
     work->mUpdate = UpdateFieldMode11Work;
     work->mCallback = NopFieldMode11Work;
     work->mTimer = 0;
@@ -366,26 +366,26 @@ BOOL TryStartTutorial(struct FieldControl *control) {
 
     started = 0;
     stage = GetTutorialStage();
-    if (gFieldSetup->mMode != 0) {
+    if (gFieldSetup->mMode != FIELD_MODE_HOME) {
         return started;
     }
     if (stage < 1) {
         firstDog = GetDogObject(started);
         dogState = GetDogSettleProgress(firstDog);
         if (dogState == DOG_SETTLE_STAGE_NONE) {
-            control->mTutorialStep = 0;
-            control->mTutorialEventKind = 0;
+            control->mTutorialStep = TUTORIAL_STEP_HOME_START;
+            control->mTutorialEventKind = TUTORIAL_EVENT_NONE;
             control->mTutorialDogIndex = 0;
-            RequestFieldState(control, 0x12);
+            RequestFieldState(control, FIELD_STATE_TUTORIAL);
             StartFieldLeave(control, started);
             started = 1;
         } else if (dogState == 2) {
-            control->mTutorialStep = 3;
-            control->mTutorialEventKind = 2;
+            control->mTutorialStep = TUTORIAL_STEP_NAMING_START;
+            control->mTutorialEventKind = TUTORIAL_EVENT_NAMING;
             control->mTutorialDogIndex = 0;
-            control->mStep = 2;
+            control->mStep = FIELD_STEP_END_FIELD;
             control->mStateFrames = 0;
-            control->mExitCode = 0x13;
+            control->mExitCode = FIELD_EXIT_EVENT_DOG;
             started = 1;
         } else if (dogState >= 3 && dogState <= 4) {
             timer = control->mTutorialTimer;
@@ -393,23 +393,23 @@ BOOL TryStartTutorial(struct FieldControl *control) {
                 control->mTutorialTimer = timer - 1;
             }
             if (control->mTutorialTimer <= 0) {
-                control->mTutorialStep = 3;
-                control->mTutorialEventKind = 2;
+                control->mTutorialStep = TUTORIAL_STEP_NAMING_START;
+                control->mTutorialEventKind = TUTORIAL_EVENT_NAMING;
                 control->mTutorialDogIndex = 0;
-                control->mStep = 2;
+                control->mStep = FIELD_STEP_END_FIELD;
                 control->mStateFrames = 0;
-                control->mExitCode = 0x13;
+                control->mExitCode = FIELD_EXIT_EVENT_DOG;
                 started = 1;
                 SetDogSettleProgress(firstDog, 2);
                 ClearDogTrickSlot(firstDog, 0);
                 SetDogSavePending(firstDog);
             } else if (dogState == 4) {
-                control->mTutorialStep = 0x10;
-                control->mTutorialEventKind = 3;
+                control->mTutorialStep = TUTORIAL_STEP_TRICK_LESSON_START;
+                control->mTutorialEventKind = TUTORIAL_EVENT_TRICK_LESSON;
                 control->mTutorialDogIndex = 0;
-                control->mStep = 2;
+                control->mStep = FIELD_STEP_END_FIELD;
                 control->mStateFrames = 0;
-                control->mExitCode = 0x13;
+                control->mExitCode = FIELD_EXIT_EVENT_DOG;
                 started = 1;
             }
         }
@@ -426,12 +426,12 @@ BOOL TryStartTutorial(struct FieldControl *control) {
             }
         }
         if (newDog >= 0) {
-            control->mTutorialStep = 0;
-            control->mTutorialEventKind = 0;
+            control->mTutorialStep = TUTORIAL_STEP_HOME_START;
+            control->mTutorialEventKind = TUTORIAL_EVENT_NONE;
             control->mTutorialDogIndex = newDog;
             started = 1;
-            RequestFieldState(control, 0x12);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_TUTORIAL);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
         } else {
             stateTwoDog = -1;
             for (j = 0; j < 3; j++) {
@@ -445,12 +445,12 @@ BOOL TryStartTutorial(struct FieldControl *control) {
                 }
             }
             if (stateTwoDog >= 0) {
-                control->mTutorialStep = 3;
-                control->mTutorialEventKind = 2;
+                control->mTutorialStep = TUTORIAL_STEP_NAMING_START;
+                control->mTutorialEventKind = TUTORIAL_EVENT_NAMING;
                 control->mTutorialDogIndex = stateTwoDog;
-                control->mStep = 2;
+                control->mStep = FIELD_STEP_END_FIELD;
                 control->mStateFrames = 0;
-                control->mExitCode = 0x13;
+                control->mExitCode = FIELD_EXIT_EVENT_DOG;
                 started = 1;
             }
         }

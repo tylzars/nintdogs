@@ -24,7 +24,7 @@ BOOL PickDogRandomState(struct DogObject *dog) {
     s32 mode;
 
     mode = gFieldSetup->mMode;
-    if (mode == 1 || mode == 4) {
+    if (mode == FIELD_MODE_DISC_DOG_COMPE || mode == FIELD_MODE_DOG_SHOW) {
         switch (PickRandomBelow_inline(2)) {
             case 0:
                 SetDogState(dog, DOG_STATE_IDLE_SUB_TROT);

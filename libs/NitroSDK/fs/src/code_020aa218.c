@@ -1433,7 +1433,7 @@ void UpdateDiscState(struct ItemObject *item) {
                             ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
                             BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
             }
-            if (gFieldSetup->mMode != 1) {
+            if (gFieldSetup->mMode != FIELD_MODE_DISC_DOG_COMPE) {
                 return;
             }
             item->mStatus.mMoveLevel += gDiscMoveLevelPerFrame;

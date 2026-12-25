@@ -163,7 +163,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             work->mState = DOG_SHOW_STATE_ROUND;
             work->mStateFrames = 0;
             control = gFieldControl;
-            control->mFlags |= 2;
+            control->mFlags |= FIELD_FLAG_HEARING;
             SetSelectedDog(gFieldSetup->mDogIndex);
             StartDogShowRound(work);
             return;

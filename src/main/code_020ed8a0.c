@@ -68,10 +68,10 @@ static inline void QueueConsoleSubUploads(struct CellLayer *layers) {
     }
     sceneId = gConsole->mScene;
     switch (sceneId) {
-        case 0xa:
-        case 0x23:
-        case 0x29:
-        case 0x2a:
+        case SCENE_ITEM_2D:
+        case SCENE_OPENING:
+        case SCENE_TRAINING_IDLE:
+        case SCENE_WALK_IDLE:
             return;
         default:
             if (layer2->mTransferPending) {
@@ -92,15 +92,15 @@ void UpdateConsoleSceneAndSubLayers(void) {
     struct CellLayer *layers;
 
     sceneId = gConsole->mScene;
-    if (sceneId == 1 || sceneId == 0x23) {
+    if (sceneId == SCENE_IDLE || sceneId == SCENE_OPENING) {
         UpdateConsoleScene();
         return;
     }
-    if (sceneId == 0x2a) {
+    if (sceneId == SCENE_WALK_IDLE) {
         UpdateConsoleScene();
         DrawConsoleLayer3Cells(gConsole);
         QueueConsoleSubUploads(gConsole->mLayers);
-    } else if (sceneId == 0xa || sceneId == 0x29) {
+    } else if (sceneId == SCENE_ITEM_2D || sceneId == SCENE_TRAINING_IDLE) {
         UpdateConsoleTouchMarker();
         UpdateConsoleScene();
         DrawConsoleLayer3Cells(gConsole);
@@ -172,14 +172,14 @@ void UpdateConsoleTouchEnabled(void) {
     allowed = TRUE;
     if (gFieldWork != NULL) {
         record = gFieldControl;
-        if (record->mStep != 1 && record->mState != 0x2d) {
+        if (record->mStep != FIELD_STEP_MAIN && record->mState != FIELD_STATE_IDLE) {
             allowed = FALSE;
         }
     }
     if (gDogManager != NULL) {
         gate2 = FALSE;
         sceneId = gConsole->mScene;
-        if (sceneId == 3 || sceneId == 4 || sceneId == 0xa) {
+        if (sceneId == SCENE_HOME || sceneId == SCENE_HOME_CLOCK || sceneId == SCENE_ITEM_2D) {
             gate2 = GetTrickLessonResult() != TRICK_LESSON_RESULT_NONE;
         }
         mainBlocked = GetTrickDogIndex() >= 0;
@@ -232,7 +232,7 @@ void UpdateConsole(void) {
     UpdateConsoleSceneChange();
     UpdateConsoleDateTime();
     gConsole->mMainMenuChoice = 0;
-    gConsole->mMapChoice = 0;
+    gConsole->mMapChoice = MAP_CHOICE_NONE;
     gConsole->mTransferAddPending = 0;
     gConsole->mKeepPress = KEEP_PRESS_NONE;
     gConsole->mKeepPressDone = KEEP_PRESS_NONE;
@@ -301,22 +301,22 @@ void UpdateConsoleBeforeTransfer(void) {
     }
     current = gConsole;
     sceneId = current->mScene;
-    if (sceneId == 1) {
+    if (sceneId == SCENE_IDLE) {
         reg_GX_DISPCNT &= ~0x400;
         reg_GXS_DB_DISPCNT &= ~0x200;
         reg_GXS_DB_DISPCNT &= ~0x400;
         return;
     }
-    if (sceneId == 0xa) {
+    if (sceneId == SCENE_ITEM_2D) {
         return;
     }
-    if (sceneId == 0x29) {
+    if (sceneId == SCENE_TRAINING_IDLE) {
         return;
     }
     if (current->mMode == 0xb) {
         return;
     }
-    if (sceneId == 0x2a) {
+    if (sceneId == SCENE_WALK_IDLE) {
         layers = current->mLayers;
         onlyLayer3 = &layers[3];
         if (!onlyLayer3->mTransferPending) {
@@ -359,10 +359,10 @@ void UpdateConsoleBeforeTransfer(void) {
         QueueSubKeepObjTransfer(layer3);
     }
     switch (gConsole->mScene) {
-        case 0xa:
-        case 0x23:
-        case 0x29:
-        case 0x2a:
+        case SCENE_ITEM_2D:
+        case SCENE_OPENING:
+        case SCENE_TRAINING_IDLE:
+        case SCENE_WALK_IDLE:
             return;
         default:
             if (layer2->mTransferPending) {

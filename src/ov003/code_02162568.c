@@ -337,8 +337,8 @@ void SetDogScatteredViewSpot(struct DogObject *dog) {
     s32 targetZ;
     s32 targetX;
 
-    if (gFieldSetup->mMode == 1 || gFieldSetup->mMode == 4) {
-        point = GetMapToolEntry(0, 0);
+    if (gFieldSetup->mMode == FIELD_MODE_DISC_DOG_COMPE || gFieldSetup->mMode == FIELD_MODE_DOG_SHOW) {
+        point = GetMapToolEntry(MAP_GROUP_FOCUS_POINT, 0);
         if (point != NULL) {
             dog->mMoveTargetPos = point->mPos;
         }

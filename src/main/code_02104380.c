@@ -92,7 +92,7 @@ void SetupCompeSelectSceneMain(void) {
 void ResetCompeSelectButtons(void) {
     struct CompeSelectScene *scene;
 
-    if (gConsole->mScene != 0x16) {
+    if (gConsole->mScene != SCENE_COMPE_SELECT) {
         return;
     }
     scene = (struct CompeSelectScene *) gConsole->mSceneWork;

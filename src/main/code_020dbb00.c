@@ -57,7 +57,7 @@ void ScoreDiscCatch(s32 catchKind) {
         ComputeDiscCatchPoints(catchKind, &rank, &controlForCatch->mThrowDistance);
     }
     controlForDisplay = gFieldControl;
-    if ((controlForDisplay->mFlags & 0x10) == 0) {
+    if ((controlForDisplay->mFlags & FIELD_FLAG_DISC_POINTS) == 0) {
         return;
     }
     catchCase = controlForDisplay->mCatchKind + 1;
@@ -298,7 +298,7 @@ void UpdateFieldItemLoad(struct FieldControl *control) {
     switch (loadState) {
         default:
             return;
-        case 1:
+        case FIELD_ITEM_LOAD_PENDING:
             if (!IsItemLoadIdle()) {
                 return;
             }
@@ -312,9 +312,9 @@ void UpdateFieldItemLoad(struct FieldControl *control) {
                     control->mItemCreateRequested = TRUE;
                     break;
             }
-            control->mItemLoadState = 2;
+            control->mItemLoadState = FIELD_ITEM_LOAD_STARTED;
             return;
-        case 2:
+        case FIELD_ITEM_LOAD_STARTED:
             CreateFieldItems(control);
             return;
     }
@@ -337,9 +337,9 @@ enum ChosenDogIndex { CHOSEN_DOG_INDEX_FIRST, CHOSEN_DOG_INDEX_SECOND };
 void InitFieldModeWork(void *work) {
     struct FieldModeWork *modeWork = work;
     enum ChosenDogIndex noDog;
-    modeWork->mKind = 0;
+    modeWork->mKind = FIELD_WORK_KIND_NONE;
     modeWork->mTimer = 0;
-    modeWork->mState = 0;
+    modeWork->mState = FIELD_WORK_STATE_START;
     modeWork->mStateFrames = 0;
     modeWork->mStartTimer = 0;
     noDog = -1;
@@ -355,59 +355,59 @@ void *CreateFieldModeWork(NNSFndHeapHandle heap, s32 mode, s32 compeArgs, void *
 
     work = NULL;
     switch (mode) {
-        case 0xc000:
+        case FIELD_MODE_KENNEL_INTRO:
             work = CreateKennelIntroTask(heap);
             break;
-        case 0:
-        case 0xa:
+        case FIELD_MODE_HOME:
+        case FIELD_MODE_WALK_PARK:
         case 0xf:
-        case 0x12:
+        case FIELD_MODE_KENNEL_HOME:
             work = CreateFieldExitTask(heap, args);
             break;
-        case 0xc:
+        case FIELD_MODE_WALK_MEET:
             work = CreateWalkMeetModeWork(heap);
             break;
-        case 1:
+        case FIELD_MODE_DISC_DOG_COMPE:
             work = CreateDiscDogCompeTask(heap, compeArgs, args);
             break;
-        case 3:
+        case FIELD_MODE_AGILITY:
             work = CreateAgilityCompeTask(heap, compeArgs, args);
             break;
-        case 4:
+        case FIELD_MODE_DOG_SHOW:
             work = CreateDogShowModeWork(heap, compeArgs, args);
             break;
-        case 2:
+        case FIELD_MODE_DOG_SELECT:
             work = CreateDogSelectTask(heap, args);
             break;
-        case 0xc002:
+        case FIELD_MODE_COMPE_LOGO:
             work = CreateCompeLogoTask(heap);
             break;
-        case 6:
+        case FIELD_MODE_NET_ITEM:
             work = CreateNetItemModeWork(heap, args);
             break;
-        case 7:
+        case FIELD_MODE_NET_CONNECT:
             work = CreateNetConnectModeWork(heap, args);
             break;
-        case 0x8003:
+        case FIELD_MODE_COMPE_END:
             work = CreateCompeEndTask(heap);
             break;
-        case 8:
-        case 0x10:
+        case FIELD_MODE_BATH:
+        case FIELD_MODE_BRUSHING:
             work = CreateBathOrBrushingModeWork(heap, args);
             break;
-        case 9:
+        case FIELD_MODE_WALK:
             work = CreateWalkModeWork(heap);
             break;
-        case 0xb:
+        case FIELD_MODE_NET_PLAY:
             work = CreateNetPlayModeWork(heap);
             break;
-        case 0xd:
+        case FIELD_MODE_KENNEL:
             work = CreateKennelModeWork(heap);
             break;
-        case 0xe:
+        case FIELD_MODE_DOG_HOTEL:
             work = CreateDogHotelModeWork(heap);
             break;
-        case 0x11:
+        case FIELD_MODE_EVENT_DOG:
             work = CreateFieldMode11Work(heap);
             break;
         case 0x8005:
@@ -437,7 +437,7 @@ void CreateFieldDisplay(void *heap) {
     fieldDisplay->mRestorePending = FALSE;
     fieldDisplay->mRestoreMode = 0;
     fieldDisplay->mMainPlaneMask = 3;
-    if (gFieldSetup->mMode == 0xc002) {
+    if (gFieldSetup->mMode == FIELD_MODE_COMPE_LOGO) {
         fieldDisplay->mMainPlaneMask = 0x13;
     }
     InitDisplaySettingsDesc(&params);
@@ -447,24 +447,24 @@ void CreateFieldDisplay(void *heap) {
     params.mBg0As = 1;
     params.mMainBgMode = 0;
     mode = setup->mMode;
-    if (mode == 9 || mode == 0xc) {
+    if (mode == FIELD_MODE_WALK || mode == FIELD_MODE_WALK_MEET) {
         params.mSubDisplayMask = 0x16;
     } else {
         params.mSubDisplayMask = 0x14;
     }
     params.mSubBgMode = 0;
-    if ((setup->mMode & 0x4000) != 0) {
+    if ((setup->mMode & FIELD_MODE_DUAL_SCREEN) != 0) {
         params.mSubDisplayMask = 0x18;
         params.mSubBgMode = 3;
     }
-    if ((setup->mMode & 0x4000) == 0) {
+    if ((setup->mMode & FIELD_MODE_DUAL_SCREEN) == 0) {
         EnableMessageWindowPlanes(&params);
     }
     params.mBankForTex = 3;
     params.mBankForTexPltt = 0x10;
     displayMode = gFieldSetup->mMode;
-    if ((displayMode & 0x4000) == 0) {
-        if (displayMode == 9 || displayMode == 0xc) {
+    if ((displayMode & FIELD_MODE_DUAL_SCREEN) == 0) {
+        if (displayMode == FIELD_MODE_WALK || displayMode == FIELD_MODE_WALK_MEET) {
             params.mBankForBG = 8;
             params.mBankForOBJ = 0x60;
             params.mBankForSubBG = 4;
@@ -485,25 +485,25 @@ void CreateFieldDisplay(void *heap) {
     SetG3xSwapBits(display, 1, 1);
     SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 5, 1, 0);
     planeMode = gFieldSetup->mMode;
-    if (planeMode == 9 || planeMode == 0xc) {
+    if (planeMode == FIELD_MODE_WALK || planeMode == FIELD_MODE_WALK_MEET) {
         SetBg1Record(&display->mSubBgRecords, 1, 0, 3, 0, 8, 2, 0);
         SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 3, 0, 0xc, 2);
     } else {
         SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
         SetBg3RecordMode5(&display->mSubBgRecords, 0, 0, 1, 0, 0);
     }
-    if ((gFieldSetup->mMode & 0x4000) == 0) {
+    if ((gFieldSetup->mMode & FIELD_MODE_DUAL_SCREEN) == 0) {
         SetMessageWindowBgs(display);
     }
     SetMainObjVRamModeChar(display, 0x10);
     SetSubObjVRamModeChar(display, 0x200010);
     flagMode = gFieldSetup->mMode;
-    if ((flagMode & 0x8000) != 0 && (flagMode & 0x4000) != 0) {
+    if ((flagMode & FIELD_MODE_NO_MIC) != 0 && (flagMode & FIELD_MODE_DUAL_SCREEN) != 0) {
         SetSubObjVRamModeBmp(display, 0x20);
     }
     gScreenSwap = fieldDisplay;
     fieldDisplay->mDisplaySettings = display;
-    if ((gFieldSetup->mMode & 0x4000) != 0) {
+    if ((gFieldSetup->mMode & FIELD_MODE_DUAL_SCREEN) != 0) {
         fieldDisplay->mFlags |= 1;
     } else {
         fieldDisplay->mFlags &= ~1;

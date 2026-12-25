@@ -240,7 +240,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                 }
             }
             if (leaveDone) {
-                RequestConsoleScene(0xf);
+                RequestConsoleScene(SCENE_OPTION_TOP);
             }
             break;
     }

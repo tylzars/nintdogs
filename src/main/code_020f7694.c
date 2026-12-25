@@ -429,7 +429,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             break;
         case 0x1770:
             modeWork = gFieldWork->mModeWork;
-            modeValue = modeWork->mKind == 6 ? modeWork->mUnk_20 : 0;
+            modeValue = modeWork->mKind == FIELD_WORK_KIND_DOG_SHOW ? modeWork->mUnk_20 : 0;
             branch = (u16) modeValue;
             break;
         case 0x1771:

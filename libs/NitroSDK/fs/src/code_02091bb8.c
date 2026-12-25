@@ -199,7 +199,7 @@ s32 GetAmbientSeqNo(s32 column) {
 
     date = &gClockAndTouch->mDate;
     areaId = gSoundWork.mAreaId;
-    if (areaId == 0x18) {
+    if (areaId == FIELD_ID_SANPO) {
         row = &gVariantAmbientSeqNos[GetAmbientVariant()];
     } else {
         month = date->mMonth;
@@ -237,7 +237,7 @@ s32 GetAmbientSeqArcNo(void) {
     s32 areaId;
 
     areaId = gSoundWork.mAreaId;
-    if (areaId != 0x18) {
+    if (areaId != FIELD_ID_SANPO) {
         return gAreaSounds[areaId].mAmbientSeqArcNo;
     }
     return gVariantAmbientSeqArcNos[GetAmbientVariant()];

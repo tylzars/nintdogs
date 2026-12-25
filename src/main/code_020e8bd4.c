@@ -48,7 +48,7 @@ void UpdateNewItemStep(struct FieldControl *control) {
                 return;
             }
             control->mNewItemStep = 1;
-            if (gFieldSetup->mMode != 0xb) {
+            if (gFieldSetup->mMode != FIELD_MODE_NET_PLAY) {
                 OpenMessageWindow(2, 0xce5, 0, GetNewItemMessageInsert, FALSE);
                 return;
             }
@@ -60,14 +60,14 @@ void UpdateNewItemStep(struct FieldControl *control) {
             }
             mode = gFieldSetup->mMode;
             switch (mode) {
-                case 9:
+                case FIELD_MODE_WALK:
                     walkFind = GetWalkFoundItem();
                     findItemId = walkFind->mId;
                     control->mNewItem.mKind = walkFind->mKind;
                     control->mNewItem.mItemId = findItemId;
                     CollectWalkFind();
                     break;
-                case 0xb:
+                case FIELD_MODE_NET_PLAY:
                     partner = gNetPartnerData;
                     control->mNewItem = partner->mItem;
                     break;
@@ -90,20 +90,20 @@ void UpdateNewItemStep(struct FieldControl *control) {
             }
             return;
         case 3:
-            if (gFieldSetup->mMode != 9) {
-                RequestFieldState(control, 2);
+            if (gFieldSetup->mMode != FIELD_MODE_WALK) {
+                RequestFieldState(control, FIELD_STATE_HOME);
                 ResetHomeButtons();
             } else {
-                RequestFieldState(control, 0x2a);
+                RequestFieldState(control, FIELD_STATE_WALK_MAP);
             }
-            StartFieldLeave(control, 0);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             FinishDogBringing();
-            if (gFieldSetup->mMode != 0xb) {
+            if (gFieldSetup->mMode != FIELD_MODE_NET_PLAY) {
                 AddItem(&control->mNewItem.mKind, 1);
             }
             control->mNewItem.mKind = -1;
             control->mNewItem.mItemId = -1;
-            if (gFieldSetup->mMode == 9) {
+            if (gFieldSetup->mMode == FIELD_MODE_WALK) {
                 return;
             }
             RequestDogCameraMode(&GetFieldCamera()->mDogCamera, DOG_CAMERA_MODE_DEFAULT);
@@ -118,20 +118,20 @@ void UpdateNewItemFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             UpdateNewItemStep(control);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -153,12 +153,12 @@ void UpdateVoiceMessageFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             step = control->mRunStep;
             switch (step) {
                 default:
@@ -175,21 +175,21 @@ void UpdateVoiceMessageFieldState(struct FieldControl *control) {
                     if (!gMessageWindow->mIsClosed) {
                         return;
                     }
-                    RequestFieldState(control, 2);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_HOME);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     StopPartnerVoice();
                     return;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             control->mRunStep = 0;
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -207,7 +207,7 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
     switch (state) {
         default:
             return;
-        case 0:
+        case FIELD_WORK_STATE_START:
             if (AreBrightnessFadesClear()) {
                 work->mState = KENNEL_WORK_PICK_DOG;
                 work->mStateFrames = 0;
@@ -231,7 +231,7 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
                 OpenMessageWindow(0, 0x4b0, NULL, NULL, NULL);
                 return;
             }
-            work->mState = 1;
+            work->mState = FIELD_WORK_STATE_DONE;
             work->mDone = TRUE;
             return;
         case KENNEL_WORK_SAVING:
@@ -251,7 +251,7 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
             QueueSaveEntry(0, 0, 0, 1);
             QueueSaveEntry(1, slot, 0, 1);
             WaitSaveQueue();
-            work->mState = 1;
+            work->mState = FIELD_WORK_STATE_DONE;
             work->mDone = TRUE;
             CloseMessageWindow();
             return;
@@ -263,7 +263,7 @@ struct FieldModeWork *CreateKennelModeWork(NNSFndHeapHandle heap) {
 
     work = HeapAlloc(heap, 0x1c);
     InitFieldModeWork(work);
-    work->mKind = 0xe;
+    work->mKind = FIELD_WORK_KIND_KENNEL;
     work->mUpdate = UpdateKennelModeWork;
     work->mCallback = NopKennelModeWork;
     work->mTimer = 0;
@@ -284,7 +284,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
     guestSlot = -1;
     for (i = 0; i < 3; i++) {
         flags = slotAddress->mFlags;
-        if ((flags & 1) != 0 && (flags & 2) != 0) {
+        if ((flags & FIELD_DOG_PRESENT) != 0 && (flags & FIELD_DOG_GUEST) != 0) {
             guestSlot = i;
             break;
         }
@@ -336,7 +336,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
     slot = gFieldSetup->mDogSlots;
     for (i = 0; i < 3; i++) {
         flags = slot->mFlags;
-        if ((flags & 1) != 0 && (flags & 2) != 0) {
+        if ((flags & FIELD_DOG_PRESENT) != 0 && (flags & FIELD_DOG_GUEST) != 0) {
             guestSlot = i;
             break;
         }
@@ -345,15 +345,15 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         default:
-        case 2:
+        case FIELD_STEP_END_FIELD:
             return;
-        case 0:
+        case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
             OpenMessageWindow(2, 0xd48, 0, GetWalkMeetMessageInsert, FALSE);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             step = control->mWalkMeetStep;
             switch (step) {
                 case WALK_MEET_STEP_START:
@@ -388,9 +388,9 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     control->mWalkMeetStep = WALK_MEET_STEP_SHOW_BACK;
                     control->mStateFrames = 0;
                     fieldControl = gFieldControl;
-                    fieldControl->mFlags |= 1;
+                    fieldControl->mFlags |= FIELD_FLAG_TOUCH;
                     inputControl = gFieldControl;
-                    inputControl->mFlags |= 2;
+                    inputControl->mFlags |= FIELD_FLAG_HEARING;
                     return;
                 case WALK_MEET_STEP_SHOW_BACK:
                     control->mWalkMeetStep = WALK_MEET_STEP_WAIT_END;
@@ -463,9 +463,9 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     break;
                 case WALK_MEET_STEP_RESULT:
                     if (gMessageWindow->mIsClosed) {
-                        control->mStep = 2;
+                        control->mStep = FIELD_STEP_END_FIELD;
                         control->mStateFrames = 0;
-                        control->mExitCode = 2;
+                        control->mExitCode = FIELD_EXIT_DONE;
                     }
                     return;
                 default:

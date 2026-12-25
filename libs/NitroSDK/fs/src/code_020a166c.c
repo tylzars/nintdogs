@@ -7,7 +7,7 @@ void UpdateDogHotelTopSceneLeave(void) {
     struct Console *console;
 
     console = gConsole;
-    if (console->mNextScene == 0x1d) {
+    if (console->mNextScene == SCENE_HOTEL_SELECT) {
         if (console->mFadeLevel == 0) {
             console->mLeaveDone = TRUE;
         }

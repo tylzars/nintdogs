@@ -377,7 +377,7 @@ s32 PlayCommonSound(s32 index) {
             }
             break;
         case COMMON_SOUND_SAVING:
-            if (gSoundWork.mAreaId == 0x1e) {
+            if (gSoundWork.mAreaId == FIELD_ID_DOG_HOTEL) {
                 MoveMusicPercentEx(0x32, 0x3c);
                 gMusic.mUnmutePercent = 0x32;
             }
@@ -403,7 +403,7 @@ s32 PlayCommonSound(s32 index) {
 }
 
 void StopCommonSound(s32 index, s32 frames) {
-    if (index == COMMON_SOUND_SAVING && gSoundWork.mAreaId == 0x1e) {
+    if (index == COMMON_SOUND_SAVING && gSoundWork.mAreaId == FIELD_ID_DOG_HOTEL) {
         MoveMusicPercentEx(0x64, 0x3c);
         gMusic.mUnmutePercent = 0x64;
     }
@@ -547,19 +547,19 @@ s32 PlayLevelSound(s32 seqArcNo, s32 index, s32 level) {
                 case 9:
                     fullLevel = 10;
                     switch (gSoundWork.mAreaId) {
-                        case 8:
+                        case FIELD_ID_GP_PARK1:
                             fullLevel = 3;
                             break;
-                        case 9:
+                        case FIELD_ID_GP_PARK2:
                             fullLevel = 5;
                             break;
-                        case 10:
+                        case FIELD_ID_GP_PARK3:
                             fullLevel = 7;
                             break;
-                        case 11:
+                        case FIELD_ID_GP_PARK4:
                             fullLevel = 9;
                             break;
-                        case 12:
+                        case FIELD_ID_GP_PARK5:
                             break;
                     }
                     if (level > fullLevel) {
@@ -573,19 +573,19 @@ s32 PlayLevelSound(s32 seqArcNo, s32 index, s32 level) {
                 case 10:
                     fullLevel = 10;
                     switch (gSoundWork.mAreaId) {
-                        case 8:
+                        case FIELD_ID_GP_PARK1:
                             fullLevel = 3;
                             break;
-                        case 9:
+                        case FIELD_ID_GP_PARK2:
                             fullLevel = 5;
                             break;
-                        case 10:
+                        case FIELD_ID_GP_PARK3:
                             fullLevel = 7;
                             break;
-                        case 11:
+                        case FIELD_ID_GP_PARK4:
                             fullLevel = 9;
                             break;
-                        case 12:
+                        case FIELD_ID_GP_PARK5:
                             break;
                     }
                     if (level > fullLevel) {
@@ -608,17 +608,17 @@ s32 PlayLevelSound(s32 seqArcNo, s32 index, s32 level) {
                     }
                     level -= VEC_Distance(&gItemSoundWork.mPos, dogPos) >> 16;
                     switch (gSoundWork.mAreaId) {
-                        case 8:
+                        case FIELD_ID_GP_PARK1:
                             fullLevel = 2;
                             break;
-                        case 9:
+                        case FIELD_ID_GP_PARK2:
                             fullLevel = 3;
                             break;
-                        case 10:
+                        case FIELD_ID_GP_PARK3:
                             fullLevel = 4;
                             break;
-                        case 11:
-                        case 12:
+                        case FIELD_ID_GP_PARK4:
+                        case FIELD_ID_GP_PARK5:
                             break;
                     }
                     if (level > fullLevel) {

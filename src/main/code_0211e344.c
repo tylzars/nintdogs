@@ -160,7 +160,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x13, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
                      "/fs_option_bg.NSCR");
-    if (gConsole->mPrevScene != 0xf) {
+    if (gConsole->mPrevScene != SCENE_OPTION_TOP) {
         if (request->mShowInfoPage) {
             scene->mState = 0;
             scene->mSlideY = 0;
@@ -324,7 +324,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             if (arrived) {
                 scene->mNextState = 1;
                 StartKeepBackSlideIn();
-                if (gConsole->mPrevScene == 0xf) {
+                if (gConsole->mPrevScene == SCENE_OPTION_TOP) {
                     PlayCommonSound(COMMON_SOUND_OWNER_INFO_PAGE_IN);
                 }
             }
@@ -574,7 +574,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             if (arrived) {
                 request->mSavedChoice = -1;
-                RequestConsoleScene(0xf);
+                RequestConsoleScene(SCENE_OPTION_TOP);
             }
             break;
         case 10:
@@ -662,10 +662,10 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             request->mSavedChoice = scene->mChoice;
             switch (request->mSavedChoice) {
                 case 0:
-                    RequestConsoleScene(0x12);
+                    RequestConsoleScene(SCENE_OWNER_ICON);
                     break;
                 case 2:
-                    RequestConsoleScene(0x13);
+                    RequestConsoleScene(SCENE_OPTION_BIRTH);
                     break;
             }
             break;

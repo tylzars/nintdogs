@@ -22,7 +22,7 @@ void StartDogShowHoldRound(s32 trick, s32 seconds) {
     gConsole->mScriptData.mState = 0xe;
     RequestPanel(9);
     manager = gConsole;
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         manager->mScriptData.mRoundKind = 2;
         kind = manager->mScriptData.mRoundKind;
         kindState = &manager->mScriptData;
@@ -50,7 +50,7 @@ void StartDogShowFreeRound(void) {
     gConsole->mScriptData.mState = 0x13;
     RequestPanel(9);
     manager = gConsole;
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         manager->mScriptData.mRoundKind = 3;
         kind = manager->mScriptData.mRoundKind;
         kindState = &manager->mScriptData;
@@ -154,7 +154,7 @@ void RequestDogShowRoundDone(void) {
 
 void ShowDogShowMiss(u16 *text) {
     gConsole->mScriptData.mState = 2;
-    if (gConsole->mScene == 2) {
+    if (gConsole->mScene == SCENE_SCRIPT) {
         gPanel->mDogShowNextBg = 1;
     }
     gConsole->mDogShowTrickText = text;
@@ -169,7 +169,7 @@ void ClearDogShowRequests(void) {
 }
 
 void SetDogShowPointBg(s32 pointBg) {
-    if (gConsole->mScene == 2) {
+    if (gConsole->mScene == SCENE_SCRIPT) {
         gPanel->mDogShowNextBg = pointBg;
     }
 }
@@ -196,36 +196,36 @@ BOOL IsScriptEndCue(void) {
 
     cue = FALSE;
     manager = gConsole;
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         cue = GetScriptSceneWork(manager)->mScript.mEndCue;
     }
     return cue;
 }
 
 void RequestHomeClockScene(void) {
-    RequestConsoleScene(4);
+    RequestConsoleScene(SCENE_HOME_CLOCK);
 }
 
 void Request2DItemScene(void) {
-    RequestConsoleScene(0xa);
+    RequestConsoleScene(SCENE_ITEM_2D);
 }
 
 void RequestItemGroupScene(void) {
-    RequestConsoleScene(0xb);
+    RequestConsoleScene(SCENE_ITEM_GROUP);
 }
 
 void RequestHomeScene(void) {
-    if (gConsole->mScene == 3) {
+    if (gConsole->mScene == SCENE_HOME) {
         return;
     }
-    RequestConsoleScene(3);
+    RequestConsoleScene(SCENE_HOME);
 }
 
 void RequestMainMenuScene(void) {
-    if (gConsole->mScene == 5) {
+    if (gConsole->mScene == SCENE_MAIN_MENU) {
         return;
     }
-    RequestConsoleScene(5);
+    RequestConsoleScene(SCENE_MAIN_MENU);
 }
 
 void ResetMainMenuSelection(void) {
@@ -234,16 +234,16 @@ void ResetMainMenuSelection(void) {
 }
 
 void RequestMapScene(void) {
-    RequestConsoleScene(6);
+    RequestConsoleScene(SCENE_MAP);
 }
 
 void ResetMapSelection(void) {
-    gConsole->mMapChoice = 0;
+    gConsole->mMapChoice = MAP_CHOICE_NONE;
     ResetMapSceneButtons();
 }
 
 void RequestCompeSelectScene(void) {
-    RequestConsoleScene(0x16);
+    RequestConsoleScene(SCENE_COMPE_SELECT);
 }
 
 void ResetCompeSelection(void) {
@@ -256,11 +256,11 @@ void RequestItemListScene(s32 category, s32 itemId) {
 
     mode = gConsole->mItemListMode;
     if (category == 4 && mode != 1) {
-        RequestConsoleScene(0xc);
+        RequestConsoleScene(SCENE_ACCESSORY_LIST);
         gConsole->mAccessoryFocusItemId = itemId;
         return;
     }
-    RequestConsoleScene(7);
+    RequestConsoleScene(SCENE_ITEM_LIST);
     gConsole->mItemListCategory = category;
     gConsole->mItemListStartItemId = itemId;
 }
@@ -271,30 +271,30 @@ void SetPickedItem(s32 itemKind, s32 itemNumber) {
 }
 
 void RequestOptionTopScene(void) {
-    RequestConsoleScene(0xf);
+    RequestConsoleScene(SCENE_OPTION_TOP);
 }
 
 void RequestOwnerInfoScene(void) {
-    RequestConsoleScene(0x11);
+    RequestConsoleScene(SCENE_OWNER_INFO);
 }
 
 void RequestFriendInfoScene(s32 friendEntry) {
-    RequestConsoleScene(0x14);
+    RequestConsoleScene(SCENE_FRIEND_INFO);
     gConsole->mFriendIndex = friendEntry;
 }
 
 void RequestDogInfoScene(s32 dogIndex) {
-    RequestConsoleScene(0x1e);
+    RequestConsoleScene(SCENE_DOG_INFO);
     gConsole->mDogInfoDogIndex = dogIndex;
 }
 
 void RequestDogReportScene(s32 dogIndex) {
-    RequestConsoleScene(0x1f);
+    RequestConsoleScene(SCENE_DOG_REPORT);
     gConsole->mDogReportDogIndex = dogIndex;
 }
 
 void RequestDogSelectScene(void) {
-    RequestConsoleScene(0xd);
+    RequestConsoleScene(SCENE_DOG_SELECT);
 }
 
 void ResetDogSelection(void) {
@@ -304,7 +304,7 @@ void ResetDogSelection(void) {
     struct KeepState *buttons;
 
     manager = gConsole;
-    if (manager->mScene != 0xd) {
+    if (manager->mScene != SCENE_DOG_SELECT) {
         return;
     }
     selection = &manager->mDogSelectPick;
@@ -318,7 +318,7 @@ void ResetDogSelection(void) {
 }
 
 void RequestWallpaperScene(void) {
-    RequestConsoleScene(0xe);
+    RequestConsoleScene(SCENE_WALLPAPER);
 }
 
 s32 GetPickedDogIndex(void) {
@@ -327,14 +327,14 @@ s32 GetPickedDogIndex(void) {
 
     slot = -1;
     manager = gConsole;
-    if (manager->mScene == 0xd) {
+    if (manager->mScene == SCENE_DOG_SELECT) {
         slot = manager->mDogSelectPick.mDogIndex;
     }
     return slot;
 }
 
 void RequestScriptScene(s32 line) {
-    RequestConsoleScene(2);
+    RequestConsoleScene(SCENE_SCRIPT);
     gConsole->mScriptData.mNextLineId = line;
 }
 
@@ -348,24 +348,24 @@ BOOL IsScriptTextDone(void) {
 
     done = TRUE;
     manager = gConsole;
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         done = GetScriptSceneWork(manager)->mScript.mFinished;
     }
     return done;
 }
 
 void CloseScriptScene(void) {
-    if (gConsole->mScene != 2) {
+    if (gConsole->mScene != SCENE_SCRIPT) {
         return;
     }
-    RequestConsoleScene(1);
+    RequestConsoleScene(SCENE_IDLE);
 }
 
 BOOL IsIdleScene(void) {
     BOOL idle;
 
     idle = FALSE;
-    if (gConsole->mScene == 1) {
+    if (gConsole->mScene == SCENE_IDLE) {
         idle = TRUE;
     }
     return idle;
@@ -377,7 +377,7 @@ s32 GetScriptLine(void) {
 
     line = 0;
     manager = gConsole;
-    if (manager->mScene == 2) {
+    if (manager->mScene == SCENE_SCRIPT) {
         line = manager->mScriptData.mLineId;
     }
     return line;
@@ -392,7 +392,7 @@ void SetScriptLineByTimeLeft(s32 fieldMode) {
 }
 
 void ConsoleRequestHomeClockScene(void) {
-    RequestConsoleScene(4);
+    RequestConsoleScene(SCENE_HOME_CLOCK);
 }
 
 s32 GetShowerModeChoice(void) {
@@ -400,7 +400,7 @@ s32 GetShowerModeChoice(void) {
 }
 
 void BrushingRequestHomeClockScene(void) {
-    RequestConsoleScene(4);
+    RequestConsoleScene(SCENE_HOME_CLOCK);
 }
 
 void ShowMoneyCounter(void) {
@@ -424,58 +424,58 @@ void HideMoneyCounter(void) {
 }
 
 void RequestShopScene(s32 shopKind) {
-    RequestConsoleScene(0x17);
+    RequestConsoleScene(SCENE_SHOP);
     gConsole->mShopParams.mShopKind = shopKind;
     gConsole->mShopParams.mExitRequested = FALSE;
 }
 
 void RequestRecycleShopScene(s32 group) {
-    RequestConsoleScene(0x17);
+    RequestConsoleScene(SCENE_SHOP);
     gConsole->mShopParams.mShopKind = SHOP_KIND_RECYCLE;
     gConsole->mShopParams.mExitRequested = FALSE;
     gConsole->mShopParams.mItemGroup = group;
 }
 
 void RequestShopKind1Scene(void) {
-    RequestConsoleScene(0x17);
+    RequestConsoleScene(SCENE_SHOP);
     gConsole->mShopParams.mShopKind = SHOP_KIND_DISCOUNT;
     gConsole->mShopParams.mExitRequested = FALSE;
     gConsole->mShopParams.mPriceRollRequested = TRUE;
 }
 
 void RequestRecycleGroupScene(void) {
-    RequestConsoleScene(0x18);
+    RequestConsoleScene(SCENE_RECYCLE_GROUP);
     gConsole->mShopParams.mExitRequested = FALSE;
 }
 
 void RequestShopDetailScene(BOOL singleItem) {
-    RequestConsoleScene(0x19);
+    RequestConsoleScene(SCENE_SHOP_DETAIL);
     gConsole->mSingleItem = singleItem;
 }
 
 void RequestKennelTopScene(void) {
-    RequestConsoleScene(0x1a);
+    RequestConsoleScene(SCENE_KENNEL_TOP);
 }
 
 void RequestDogColorSelectScene(void) {
-    RequestConsoleScene(0x1b);
+    RequestConsoleScene(SCENE_DOG_COLOR_SELECT);
 }
 
 void RequestDogHotelTopScene(void) {
-    RequestConsoleScene(0x1c);
+    RequestConsoleScene(SCENE_DOG_HOTEL_TOP);
 }
 
 void RequestDogHotelSelectScene(void) {
-    RequestConsoleScene(0x1d);
+    RequestConsoleScene(SCENE_HOTEL_SELECT);
 }
 
 void RequestTrickListScene(s32 dogIndex) {
-    RequestConsoleScene(0x20);
+    RequestConsoleScene(SCENE_TRICK_LIST);
     gConsole->mTrickListDogIndex = dogIndex;
 }
 
 void RequestFriendListScene(void) {
-    RequestConsoleScene(0x21);
+    RequestConsoleScene(SCENE_FRIEND_LIST);
 }
 
 s32 SetItemListMode(s32 mode) {

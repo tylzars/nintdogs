@@ -34,7 +34,7 @@ void UpdateFieldExitTask(struct FieldModeWork *task) {
     switch (step) {
         default:
             return;
-        case 0:
+        case FIELD_WORK_STATE_START:
             task->mState = 0x200;
             task->mStateFrames = 0;
             return;
@@ -195,7 +195,7 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
     struct FieldControl *endField2;
 
     switch (task->mState) {
-        case 0:
+        case FIELD_WORK_STATE_START:
             task->mStateFrames++;
             if (AreBrightnessFadesClear()) {
                 task->mState = 0x300;
@@ -220,9 +220,9 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             task->mState = 0x302;
             task->mStateFrames = 0;
             startField = gFieldControl;
-            startField->mFlags |= 1;
+            startField->mFlags |= FIELD_FLAG_TOUCH;
             startField2 = gFieldControl;
-            startField2->mFlags |= 2;
+            startField2->mFlags |= FIELD_FLAG_HEARING;
             RequestCurrentItemLoad();
             sound = GetAgLevelSoundId();
             if (sound >= 0) {
@@ -244,9 +244,9 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             task->mState = 0x303;
             task->mStateFrames = 0;
             endField = gFieldControl;
-            endField->mFlags &= ~1;
+            endField->mFlags &= ~FIELD_FLAG_TOUCH;
             endField2 = gFieldControl;
-            endField2->mFlags &= ~2;
+            endField2->mFlags &= ~FIELD_FLAG_HEARING;
             OpenDcCountTxt();
             StopMusic(0x3c);
             MoveAreaSoundVolume(0, 0x6e, 0x78);
@@ -270,7 +270,7 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             return;
         case 0x305:
             if (IsScriptEndCue()) {
-                task->mState = 1;
+                task->mState = FIELD_WORK_STATE_DONE;
                 task->mDone = TRUE;
             }
             return;
@@ -384,7 +384,7 @@ struct FieldModeWork *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeCla
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mKind = 2;
+    task->mKind = FIELD_WORK_KIND_DISC_DOG_COMPE;
     task->mUpdate = UpdateDiscDogCompeTask;
     task->mCallback = NopDiscDogCompeTaskCallback;
     task->mTimer = 0xe10;

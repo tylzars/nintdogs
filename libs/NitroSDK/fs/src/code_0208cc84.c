@@ -788,10 +788,10 @@ void LowerMusicForMessage(void) {
     if (gSoundWork.mIsMuted) {
         return;
     }
-    if (areaId == 0x1d) {
+    if (areaId == FIELD_ID_KENNEL_2) {
         return;
     }
-    if (areaId == 0x1e) {
+    if (areaId == FIELD_ID_DOG_HOTEL) {
         return;
     }
     if (gItemSoundWork.mRecordKind == ITEM_KIND_RECORD_WHITE) {
@@ -818,10 +818,10 @@ void RestoreMusicForMessage(void) {
     if (gSoundWork.mIsMuted) {
         return;
     }
-    if (areaId == 0x1d) {
+    if (areaId == FIELD_ID_KENNEL_2) {
         return;
     }
-    if (areaId == 0x1e) {
+    if (areaId == FIELD_ID_DOG_HOTEL) {
         return;
     }
     if (gItemSoundWork.mRecordKind == ITEM_KIND_RECORD_WHITE) {
@@ -925,7 +925,7 @@ BOOL PlayJingleAndLowerMusic(s32 seqNo, s32 volume) {
         case MUSIC_SEQ_NEW_ITEM_JINGLE:
         case MUSIC_SEQ_TRICK_JINGLE:
             subHeap = gSoundWork.mSubHeap;
-            if (gSoundWork.mAreaId != 0x18) {
+            if (gSoundWork.mAreaId != FIELD_ID_SANPO) {
                 ResetSoundSubHeap();
             }
             NNS_SndArcLoadSeq(seqNo, subHeap);

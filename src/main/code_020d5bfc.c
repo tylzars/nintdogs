@@ -93,7 +93,7 @@ s32 RunField(void *args) {
         RecordFrameTimes();
     }
     result = modeWork->mNextActivity;
-    if (gFieldSetup->mMode == 0x8003) {
+    if (gFieldSetup->mMode == FIELD_MODE_COMPE_END) {
         StartFadeToFadedPositive(0x5a);
         StopBackgroundSounds(0x5a);
     } else {
@@ -102,10 +102,10 @@ s32 RunField(void *args) {
     }
     kind = gFieldSetup->mMode;
     switch (kind) {
-        case 1:
-        case 3:
-        case 0x8003:
-        case 0xc002:
+        case FIELD_MODE_DISC_DOG_COMPE:
+        case FIELD_MODE_AGILITY:
+        case FIELD_MODE_COMPE_END:
+        case FIELD_MODE_COMPE_LOGO:
             StopAreaSound(AREA_SOUND_FIELD_BACKGROUND, 0x3c);
             break;
     }

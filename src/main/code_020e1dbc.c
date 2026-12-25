@@ -131,7 +131,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     save = GetDogSaveData(dog);
     refusal = -1;
     task = gFieldWork->mModeWork;
-    if (task->mKind != 7) {
+    if (task->mKind != FIELD_WORK_KIND_DOG_SELECT) {
         purpose = 0;
     } else {
         args = task->mArgs;
@@ -231,7 +231,7 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
         case 0:
             if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
                 field->mPickedDogIndex = -2;
-                field->mStep = 2;
+                field->mStep = FIELD_STEP_END_FIELD;
                 field->mStateFrames = 0;
                 return;
             }
@@ -267,7 +267,7 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
                 return;
             }
             field->mPickedDogIndex = -2;
-            field->mStep = 2;
+            field->mStep = FIELD_STEP_END_FIELD;
             field->mStateFrames = 0;
             return;
         case 2:
@@ -281,7 +281,7 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
                     return;
                 case 0:
                     field->mPickedDogIndex = GetPickedDogIndex();
-                    field->mStep = 2;
+                    field->mStep = FIELD_STEP_END_FIELD;
                     field->mStateFrames = 0;
                     return;
                 case 1:
@@ -298,7 +298,7 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
                         return;
                     }
                     field->mPickedDogIndex = -2;
-                    field->mStep = 2;
+                    field->mStep = FIELD_STEP_END_FIELD;
                     field->mStateFrames = 0;
                     return;
             }
@@ -311,20 +311,20 @@ void UpdateDogSelectState(struct FieldControl *field) {
 
     step = field->mStep;
     switch (step) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(field);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             UpdateDogSelectPrompt(field);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(field)) {
                 return;
             }
             EnterNextFieldState(field);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -341,7 +341,7 @@ void SetDogSelectTaskResult(struct FieldModeWork *task) {
     if (gFieldControl->mPickedDogIndex == -1) {
         return;
     }
-    task->mState = 1;
+    task->mState = FIELD_WORK_STATE_DONE;
     task->mDone = TRUE;
     args = task->mArgs;
     if (!args) {
@@ -382,7 +382,7 @@ void UpdateDogSelectTask(struct FieldModeWork *task) {
     switch (step) {
         default:
             return;
-        case 0:
+        case FIELD_WORK_STATE_START:
             task->mState = DOG_SELECT_WORK_RUNNING;
             task->mStateFrames = 0;
             return;
@@ -425,7 +425,7 @@ struct FieldModeWork *CreateDogSelectTask(NNSFndHeapHandle heap, void *args) {
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mKind = 7;
+    task->mKind = FIELD_WORK_KIND_DOG_SELECT;
     task->mCallback = NopDogSelectTaskCallback;
     task->mUpdate = UpdateDogSelectTask;
     task->mArgs = args;
@@ -443,38 +443,38 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
 
     request = gFieldControl->mExitCode;
     switch (request) {
-        case 1:
-            task->mState = 1;
+        case FIELD_EXIT_SAVE:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 2;
             break;
-        case 7:
-            task->mState = 1;
+        case FIELD_EXIT_HOME:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 9;
             break;
-        case 3:
-            task->mState = 1;
+        case FIELD_EXIT_DISC_DOG:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 5;
             break;
-        case 4:
-            task->mState = 1;
+        case FIELD_EXIT_AGILITY:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 6;
             break;
-        case 5:
-            task->mState = 1;
+        case FIELD_EXIT_DOG_SHOW:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 7;
             break;
-        case 6:
-            task->mState = 1;
+        case FIELD_EXIT_NET_PLAY:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 8;
             break;
-        case 8:
-            task->mState = 1;
+        case FIELD_EXIT_BATH:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0xa;
             args = task->mArgs;
@@ -482,8 +482,8 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
                 args->mItemId = gFieldControl->mItemId;
             }
             break;
-        case 9:
-            task->mState = 1;
+        case FIELD_EXIT_BRUSHING:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0xb;
             secondArgs = task->mArgs;
@@ -491,8 +491,8 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
                 secondArgs->mItemId = gFieldControl->mItemId;
             }
             break;
-        case 0x14:
-            task->mState = 1;
+        case FIELD_EXIT_TRAINING_BOOK:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0x18;
             thirdArgs = task->mArgs;
@@ -500,38 +500,38 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
                 thirdArgs->mItemId = gFieldControl->mItemId;
             }
             break;
-        case 0xa:
-            task->mState = 1;
+        case FIELD_EXIT_WALK:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0xd;
             break;
-        case 0xc:
-            task->mState = 1;
+        case FIELD_EXIT_REFORM_SHOP:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0xf;
             break;
-        case 0xd:
-            task->mState = 1;
+        case FIELD_EXIT_NORMAL_SHOP:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0x10;
             break;
-        case 0xe:
-            task->mState = 1;
+        case FIELD_EXIT_RECYCLE_SHOP:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0x11;
             break;
-        case 0x10:
-            task->mState = 1;
+        case FIELD_EXIT_KENNEL:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0x13;
             break;
-        case 0x11:
-            task->mState = 1;
+        case FIELD_EXIT_DOG_HOTEL:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0x14;
             break;
-        case 0x13:
-            task->mState = 1;
+        case FIELD_EXIT_EVENT_DOG:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0x16;
             lastArgs = task->mArgs;
@@ -542,19 +542,19 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             lastArgs = task->mArgs;
             lastArgs->mEventDogIndex = gFieldControl->mTutorialDogIndex;
             break;
-        case 2:
-            task->mState = 1;
+        case FIELD_EXIT_DONE:
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             break;
         default:
             break;
-        case 0:
+        case FIELD_EXIT_NONE:
             break;
-        case 0xb:
+        case FIELD_EXIT_WALK_PARK:
             break;
-        case 0xf:
+        case FIELD_EXIT_DISCOUNT_SHOP:
             break;
-        case 0x12:
+        case FIELD_EXIT_WALK_MEET:
             break;
     }
 }

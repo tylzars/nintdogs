@@ -42,6 +42,26 @@
 #include "code_02077618.h"
 #include "code_020780c4.h"
 
+#define BOOT_SCREEN_STATE_FADE_IN 0
+#define BOOT_SCREEN_STATE_INIT_ANIM_FILES 1
+#define BOOT_SCREEN_STATE_KEY_CHECK 2
+#define BOOT_SCREEN_STATE_ERASE_ASK 3
+#define BOOT_SCREEN_STATE_ERASE_CONFIRM 4
+#define BOOT_SCREEN_STATE_ERASE_REGISTRY 5
+#define BOOT_SCREEN_STATE_SAVE_ALL 6
+#define BOOT_SCREEN_STATE_SAVE_REGISTRY 7
+#define BOOT_SCREEN_STATE_REPAIR 8
+#define BOOT_SCREEN_STATE_CARD_ERROR 9
+#define BOOT_SCREEN_STATE_APPLY 10
+#define BOOT_SCREEN_STATE_BROKEN_NOTICE 11
+#define BOOT_SCREEN_STATE_BROKEN_RECOVER 12
+#define BOOT_SCREEN_STATE_SEARCH_CHECK 0xd
+#define BOOT_SCREEN_STATE_SEARCH_PROMPT 14
+#define BOOT_SCREEN_STATE_NO_MAC_NOTICE 0xf
+#define BOOT_SCREEN_STATE_SEARCH_START 0x10
+#define BOOT_SCREEN_STATE_FINISH 17
+#define BOOT_SCREEN_STATE_DONE 18
+
 struct FieldWork *gFieldWork;
 
 struct WalkData *gWalkData;
@@ -364,7 +384,7 @@ void ApplySaveData(struct BootScreen *screen) {
         gSleepState->mFlags &= ~SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
     }
     screen->mHasDog = HasAnyDog();
-    screen->mState = 0xd;
+    screen->mState = BOOT_SCREEN_STATE_SEARCH_CHECK;
     screen->mStateFrames = 0;
 }
 
@@ -382,16 +402,16 @@ void UpdateBootScreenPrompt(struct BootScreen *screen) {
             return;
         case 0:
             if (!IsMacAddressSet()) {
-                screen->mState = 0xf;
+                screen->mState = BOOT_SCREEN_STATE_NO_MAC_NOTICE;
                 screen->mStateFrames = 0;
                 OpenMessageWindow(1, 0x837, NULL, NULL, NULL);
                 return;
             }
-            screen->mState = 0x10;
+            screen->mState = BOOT_SCREEN_STATE_SEARCH_START;
             screen->mStateFrames = 0;
             return;
         case 1:
-            screen->mState = 0x11;
+            screen->mState = BOOT_SCREEN_STATE_FINISH;
             screen->mStateFrames = 0;
             DisableWirelessSearch();
             return;
@@ -427,7 +447,7 @@ struct BootScreen *CreateBootScreen(NNSFndHeapHandle heap, s32 *result) {
 
     screen = HeapAlloc(heap, 0x1ac);
     screen->mResult = result;
-    screen->mState = 0;
+    screen->mState = BOOT_SCREEN_STATE_FADE_IN;
     screen->mStateFrames = 0;
     screen->mDone = FALSE;
     screen->mSaveBroken = NULL;
@@ -473,7 +493,7 @@ void InitBootScreen(s32 *result) {
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
-    LoadSceneDirArchive(heap, 0);
+    LoadSceneDirArchive(heap, SCENE_ARCHIVE_NINVIEW);
     LoadMessageFile(heap, 1);
     display = CreateBootScreenDisplay(heap);
     CreateVramTransferQueue(heap);
@@ -504,7 +524,7 @@ void InitBootScreen(s32 *result) {
 static inline void StartSaveDataReset(struct BootScreen *screen) {
     LoadAllSaveBlocks(screen->mSaveHeap);
     if (IsSaveCardOk()) {
-        screen->mState = 5;
+        screen->mState = BOOT_SCREEN_STATE_ERASE_REGISTRY;
         screen->mStateFrames = 0;
         OpenMessageWindow(1, 0x835, 1, NULL, NULL);
         PlayCommonSound(COMMON_SOUND_SAVING);
@@ -512,7 +532,7 @@ static inline void StartSaveDataReset(struct BootScreen *screen) {
         StartSaveQueue();
         QueueSaveEntry(0, 0, 0, 1);
     } else {
-        screen->mState = 9;
+        screen->mState = BOOT_SCREEN_STATE_CARD_ERROR;
         screen->mStateFrames = 0;
         OpenMessageWindow(1, 0x838, NULL, NULL, NULL);
     }
@@ -523,48 +543,48 @@ void UpdateBootScreen(void) {
 
     screen = gBootScreen;
     switch (screen->mState) {
-        case 0:
+        case BOOT_SCREEN_STATE_FADE_IN:
             if (!AreBrightnessFadesClear()) {
                 return;
             }
-            screen->mState = 1;
+            screen->mState = BOOT_SCREEN_STATE_INIT_ANIM_FILES;
             screen->mStateFrames = 0;
             PlayRandomSequence();
             break;
-        case 1:
+        case BOOT_SCREEN_STATE_INIT_ANIM_FILES:
             InitDogAnmFileIds();
-            screen->mState = 2;
+            screen->mState = BOOT_SCREEN_STATE_KEY_CHECK;
             screen->mStateFrames = 0;
             break;
-        case 2:
+        case BOOT_SCREEN_STATE_KEY_CHECK:
             if ((u16) (gKeyState.mDown & KEY_MASK_SAVE_RESET) == KEY_MASK_SAVE_RESET) {
-                screen->mState = 3;
+                screen->mState = BOOT_SCREEN_STATE_ERASE_ASK;
                 screen->mStateFrames = 0;
                 OpenMessageWindow(1, 0x834, NULL, NULL, NULL);
             } else if (screen->mStateFrames >= 10) {
-                screen->mState = 8;
+                screen->mState = BOOT_SCREEN_STATE_REPAIR;
                 screen->mStateFrames = 0;
             } else {
                 screen->mStateFrames++;
             }
             break;
-        case 3:
+        case BOOT_SCREEN_STATE_ERASE_ASK:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
             switch (gMessageWindow->mChoice) {
                 case 0:
-                    screen->mState = 4;
+                    screen->mState = BOOT_SCREEN_STATE_ERASE_CONFIRM;
                     screen->mStateFrames = 0;
                     OpenMessageWindow(1, 0x835, NULL, NULL, NULL);
                     break;
                 case 1:
-                    screen->mState = 8;
+                    screen->mState = BOOT_SCREEN_STATE_REPAIR;
                     screen->mStateFrames = 0;
                     break;
             }
             break;
-        case 4:
+        case BOOT_SCREEN_STATE_ERASE_CONFIRM:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
@@ -573,83 +593,83 @@ void UpdateBootScreen(void) {
                     StartSaveDataReset(screen);
                     break;
                 case 1:
-                    screen->mState = 8;
+                    screen->mState = BOOT_SCREEN_STATE_REPAIR;
                     screen->mStateFrames = 0;
                     break;
             }
             break;
-        case 5:
+        case BOOT_SCREEN_STATE_ERASE_REGISTRY:
             if (AdvanceSaveQueue() == NULL) {
                 return;
             }
-            screen->mState = 6;
+            screen->mState = BOOT_SCREEN_STATE_SAVE_ALL;
             screen->mStateFrames = 0;
             ResetAllSaveData();
             QueueAllSaveData(1);
             break;
-        case 6:
+        case BOOT_SCREEN_STATE_SAVE_ALL:
             if (AdvanceSaveQueue() == NULL) {
                 return;
             }
             if (IsRegistryValid()) {
-                screen->mState = 10;
+                screen->mState = BOOT_SCREEN_STATE_APPLY;
                 screen->mStateFrames = 0;
                 CloseMessageWindow();
                 StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
             } else {
-                screen->mState = 7;
+                screen->mState = BOOT_SCREEN_STATE_SAVE_REGISTRY;
                 screen->mStateFrames = 0;
                 ResetSaveEntry(0, 0, 0);
                 StartSaveQueue();
                 QueueSaveEntry(0, 0, 0, 1);
             }
             break;
-        case 7:
+        case BOOT_SCREEN_STATE_SAVE_REGISTRY:
             if (AdvanceSaveQueue() == NULL) {
                 return;
             }
-            screen->mState = 10;
+            screen->mState = BOOT_SCREEN_STATE_APPLY;
             screen->mStateFrames = 0;
             CloseMessageWindow();
             StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
             break;
-        case 8: {
+        case BOOT_SCREEN_STATE_REPAIR: {
             BOOL intact;
 
             intact = RepairSaveData(screen);
             if (IsSaveCardOk()) {
                 if (intact) {
-                    screen->mState = 10;
+                    screen->mState = BOOT_SCREEN_STATE_APPLY;
                     screen->mStateFrames = 0;
                     return;
                 }
-                screen->mState = 11;
+                screen->mState = BOOT_SCREEN_STATE_BROKEN_NOTICE;
                 screen->mStateFrames = 0;
                 OpenMessageWindow(0, 0x4ba, NULL, NULL, NULL);
             } else {
-                screen->mState = 9;
+                screen->mState = BOOT_SCREEN_STATE_CARD_ERROR;
                 screen->mStateFrames = 0;
                 OpenMessageWindow(1, 0x838, NULL, NULL, NULL);
             }
             break;
         }
-        case 11:
+        case BOOT_SCREEN_STATE_BROKEN_NOTICE:
             screen->mStateFrames++;
             if (screen->mStateFrames < 0xf0) {
                 return;
             }
-            screen->mState = 12;
+            screen->mState = BOOT_SCREEN_STATE_BROKEN_RECOVER;
             screen->mStateFrames = 0;
             OpenMessageWindow(0, 0x4bb, NULL, NULL, NULL);
             break;
-        case 12:
+        case BOOT_SCREEN_STATE_BROKEN_RECOVER:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
             if (screen->mSaveBroken) {
                 StartSaveDataReset(screen);
             } else {
-                screen->mState = 6;
+                screen->mState = BOOT_SCREEN_STATE_SAVE_ALL;
                 screen->mStateFrames = 0;
                 WriteAllSaveFooters(TRUE);
                 OpenMessageWindow(1, 0x835, 1, NULL, NULL);
@@ -657,40 +677,40 @@ void UpdateBootScreen(void) {
                 QueueAllSaveData(1);
             }
             break;
-        case 10:
+        case BOOT_SCREEN_STATE_APPLY:
             ApplySaveData(screen);
             break;
-        case 13:
+        case BOOT_SCREEN_STATE_SEARCH_CHECK:
             if (GetWirelessSearch() == 0) {
-                screen->mState = 17;
+                screen->mState = BOOT_SCREEN_STATE_FINISH;
                 screen->mStateFrames = 0;
                 return;
             }
-            screen->mState = 14;
+            screen->mState = BOOT_SCREEN_STATE_SEARCH_PROMPT;
             screen->mStateFrames = 0;
             OpenMessageWindow(1, 0x836, NULL, NULL, NULL);
             break;
-        case 14:
+        case BOOT_SCREEN_STATE_SEARCH_PROMPT:
             UpdateBootScreenPrompt(screen);
             break;
-        case 15:
+        case BOOT_SCREEN_STATE_NO_MAC_NOTICE:
             if (gMessageWindow->mIsClosed) {
-                screen->mState = 17;
+                screen->mState = BOOT_SCREEN_STATE_FINISH;
                 screen->mStateFrames = 0;
             }
             break;
-        case 16:
+        case BOOT_SCREEN_STATE_SEARCH_START:
             StartPictoChatScan();
             gSystemFlags.mPictoChatScanOn = TRUE;
-            screen->mState = 17;
+            screen->mState = BOOT_SCREEN_STATE_FINISH;
             screen->mStateFrames = 0;
             break;
-        case 17:
-            screen->mState = 18;
+        case BOOT_SCREEN_STATE_FINISH:
+            screen->mState = BOOT_SCREEN_STATE_DONE;
             screen->mStateFrames = 0;
             screen->mDone = TRUE;
             break;
-        case 18:
+        case BOOT_SCREEN_STATE_DONE:
             break;
     }
 }
@@ -818,7 +838,7 @@ s32 RunDogShow(void) {
 
 static inline void ResetActivityResult(struct ActivityResult *result) {
     result->mDogIndex = -1;
-    result->mActivity = -1;
+    result->mActivity = LAST_ACTIVITY_NONE;
     result->mIsActivityDone = FALSE;
     result->mStat7 = 0;
     result->mNetPlayed = FALSE;
@@ -868,17 +888,17 @@ void RunGameLoop(void) {
                 break;
             case 5:
                 result.mDogIndex = RunDiscDogCompe();
-                result.mActivity = 0;
+                result.mActivity = LAST_ACTIVITY_DISC_DOG;
                 result.mIsActivityDone = TRUE;
                 break;
             case 6:
                 result.mDogIndex = RunAgilityCompe();
-                result.mActivity = 1;
+                result.mActivity = LAST_ACTIVITY_AGILITY;
                 result.mIsActivityDone = TRUE;
                 break;
             case 7:
                 result.mDogIndex = RunDogShow();
-                result.mActivity = 2;
+                result.mActivity = LAST_ACTIVITY_DOG_SHOW;
                 result.mIsActivityDone = TRUE;
                 break;
             case 0xd: {
@@ -886,13 +906,13 @@ void RunGameLoop(void) {
                 InitHeapCall(&task, RunField);
                 RunHeapCall(&task, &walkSelect);
                 result.mDogIndex = -1;
-                result.mActivity = 3;
+                result.mActivity = LAST_ACTIVITY_WALK;
                 result.mIsActivityDone = FALSE;
                 if (walkSelect.mDogIndex >= 0) {
                     InitHeapCall(&task, RunWalk);
                     if (RunHeapCall(&task, &walkSelect) != 0) {
                         result.mDogIndex = walkSelect.mDogIndex;
-                        result.mActivity = 3;
+                        result.mActivity = LAST_ACTIVITY_WALK;
                         result.mIsActivityDone = TRUE;
                     }
                 }
@@ -916,7 +936,7 @@ void RunGameLoop(void) {
                     RunHeapCall(&bathTask, &bathArgs);
                     bathStat = bathArgs.mRaisedStat7;
                 }
-                SetActivityResult(&result, bathDog, 4, bathStat, &homeArgs);
+                SetActivityResult(&result, bathDog, LAST_ACTIVITY_BATH, bathStat, &homeArgs);
                 break;
             }
             case 0xb: {
@@ -937,13 +957,13 @@ void RunGameLoop(void) {
                     RunHeapCall(&brushTask, &brushArgs);
                     brushStat = brushArgs.mRaisedStat7;
                 }
-                SetActivityResult(&result, brushDog, 5, brushStat, &homeArgs);
+                SetActivityResult(&result, brushDog, LAST_ACTIVITY_BRUSHING, brushStat, &homeArgs);
                 break;
             }
             case 0x18:
-                RunOverlayEntry(0x19, homeArgs.mItemId);
+                RunOverlayEntry(OVERLAY_ENTRY_TRAINING_BOOK, homeArgs.mItemId);
                 result.mDogIndex = -1;
-                result.mActivity = 0xc;
+                result.mActivity = LAST_ACTIVITY_TRAINING_BOOK;
                 result.mIsActivityDone = TRUE;
                 result.mItemId = homeArgs.mItemId;
                 break;
@@ -952,7 +972,7 @@ void RunGameLoop(void) {
                 InitHeapCall(&eventTask, RunField);
                 RunHeapCall(&eventTask, NULL);
                 result.mDogIndex = -1;
-                result.mActivity = 0xd;
+                result.mActivity = LAST_ACTIVITY_EVENT_DOG;
                 result.mIsActivityDone = TRUE;
                 break;
             }
@@ -972,7 +992,7 @@ void RunGameLoop(void) {
                     netDog = netSelect.mDogIndex;
                 }
                 result.mDogIndex = netDog;
-                result.mActivity = 6;
+                result.mActivity = LAST_ACTIVITY_NET_PLAY;
                 result.mIsActivityDone = TRUE;
                 if (netDog >= 0) {
                     result.mNetPlayed = netPlayed;
@@ -980,21 +1000,21 @@ void RunGameLoop(void) {
                 break;
             }
             case 0xf:
-                RunOverlayEntry(0x15, 3);
+                RunOverlayEntry(OVERLAY_ENTRY_SHOP, 3);
                 result.mDogIndex = -1;
-                result.mActivity = 7;
+                result.mActivity = LAST_ACTIVITY_REFORM_SHOP;
                 result.mIsActivityDone = TRUE;
                 break;
             case 0x10:
-                RunOverlayEntry(0x15, 0);
+                RunOverlayEntry(OVERLAY_ENTRY_SHOP, 0);
                 result.mDogIndex = -1;
-                result.mActivity = 8;
+                result.mActivity = LAST_ACTIVITY_NORMAL_SHOP;
                 result.mIsActivityDone = TRUE;
                 break;
             case 0x11:
-                RunOverlayEntry(0x15, 2);
+                RunOverlayEntry(OVERLAY_ENTRY_SHOP, 2);
                 result.mDogIndex = -1;
-                result.mActivity = 9;
+                result.mActivity = LAST_ACTIVITY_RECYCLE_SHOP;
                 result.mIsActivityDone = TRUE;
                 break;
             case 0x13: {
@@ -1006,7 +1026,7 @@ void RunGameLoop(void) {
                     kennelDone = TRUE;
                 }
                 result.mDogIndex = -1;
-                result.mActivity = 0xa;
+                result.mActivity = LAST_ACTIVITY_KENNEL;
                 result.mIsActivityDone = kennelDone;
                 break;
             }
@@ -1020,7 +1040,7 @@ void RunGameLoop(void) {
                     hotelDone = TRUE;
                 }
                 result.mDogIndex = -1;
-                result.mActivity = 0xb;
+                result.mActivity = LAST_ACTIVITY_DOG_HOTEL;
                 result.mIsActivityDone = hotelDone;
                 break;
             }
@@ -1092,19 +1112,19 @@ void ResetFieldSetup(struct FieldSetup *setup, s32 mode) {
     struct FieldDogSlot *dogSlot;
 
     setup->mMode = mode;
-    setup->mOverlayEntry = 0xffff;
-    setup->mFieldKind = 0xffff;
+    setup->mOverlayEntry = OVERLAY_ENTRY_UNSET;
+    setup->mFieldKind = FIELD_KIND_NONE;
     setup->mCompeKind = COMPE_KIND_NONE;
     setup->mCompeClass = -1;
     setup->mCourseLevel = -1;
-    setup->mLastActivity = -1;
+    setup->mLastActivity = LAST_ACTIVITY_NONE;
     setup->mDogIndex = -1;
     setup->mItemId = -1;
     setup->mIsActivityDone = FALSE;
     setup->mStat7 = 0;
     setup->mIsNetPlayed = FALSE;
     setup->mListItemId = -1;
-    setup->mEventKind = 0;
+    setup->mEventKind = TUTORIAL_EVENT_NONE;
     setup->mGuestDogIndex = -1;
     setup->mUnk_1e = 0;
     dogSlot = setup->mDogSlots;
@@ -1113,31 +1133,31 @@ void ResetFieldSetup(struct FieldSetup *setup, s32 mode) {
         dogSlot++;
     }
     switch (mode) {
-        case 7:
-        case 9:
-        case 0xc:
-            setup->mOverlayEntry = 0x16;
+        case FIELD_MODE_NET_CONNECT:
+        case FIELD_MODE_WALK:
+        case FIELD_MODE_WALK_MEET:
+            setup->mOverlayEntry = OVERLAY_ENTRY_WALK;
             return;
-        case 8:
-        case 0x10:
-            setup->mOverlayEntry = 0x17;
+        case FIELD_MODE_BATH:
+        case FIELD_MODE_BRUSHING:
+            setup->mOverlayEntry = OVERLAY_ENTRY_BATH;
             return;
-        case 3:
-            setup->mOverlayEntry = 0x18;
+        case FIELD_MODE_AGILITY:
+            setup->mOverlayEntry = OVERLAY_ENTRY_AGILITY;
             return;
-        case 0:
-        case 1:
-        case 2:
-        case 4:
+        case FIELD_MODE_HOME:
+        case FIELD_MODE_DISC_DOG_COMPE:
+        case FIELD_MODE_DOG_SELECT:
+        case FIELD_MODE_DOG_SHOW:
         case 5:
-        case 6:
-        case 0xa:
-        case 0xb:
-        case 0xd:
-        case 0xe:
+        case FIELD_MODE_NET_ITEM:
+        case FIELD_MODE_WALK_PARK:
+        case FIELD_MODE_NET_PLAY:
+        case FIELD_MODE_KENNEL:
+        case FIELD_MODE_DOG_HOTEL:
         case 0xf:
         default:
-            setup->mOverlayEntry = 0x1a;
+            setup->mOverlayEntry = OVERLAY_ENTRY_DEFAULT_FIELD;
             return;
     }
 }
@@ -1146,7 +1166,7 @@ struct FieldSetup *CreateFieldSetup(NNSFndHeapHandle heap) {
     struct FieldSetup *setup;
 
     setup = HeapAlloc(heap, 0x5c);
-    ResetFieldSetup(setup, 0);
+    ResetFieldSetup(setup, FIELD_MODE_HOME);
     gFieldSetup = setup;
     return setup;
 }
@@ -1155,8 +1175,8 @@ void SetupKennelIntroField(void) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0xc000);
-    setup->mFieldKind = 9;
+    ResetFieldSetup(setup, FIELD_MODE_KENNEL_INTRO);
+    setup->mFieldKind = FIELD_KIND_KENNEL_1;
 }
 
 void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
@@ -1168,8 +1188,8 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     struct FieldDogSlot *slots;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0);
-    setup->mFieldKind = 0;
+    ResetFieldSetup(setup, FIELD_MODE_HOME);
+    setup->mFieldKind = FIELD_KIND_INTERIOR;
     slot = setup->mDogSlots;
     setup->mLastActivity = result->mActivity;
     setup->mIsActivityDone = result->mIsActivityDone;
@@ -1177,7 +1197,7 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     setup->mIsNetPlayed = result->mNetPlayed;
     setup->mListItemId = result->mItemId;
     for (i = 0; i < 3; i++) {
-        slot->mFlags |= 1;
+        slot->mFlags |= FIELD_DOG_PRESENT;
         slot->mDogIndex = i;
         slot++;
     }
@@ -1185,7 +1205,7 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     if (dog >= 0) {
         dogIndex = (s16) dog;
         slots = gFieldSetup->mDogSlots;
-        slots[dogIndex].mFlags |= 4;
+        slots[dogIndex].mFlags |= FIELD_DOG_LAST_ACTIVITY;
     }
     if (!args) {
         return;
@@ -1202,7 +1222,7 @@ static inline void AddSelectedFieldDog(struct FieldSetup *setup) {
 
     dog = setup->mDogIndex;
     slot = setup->mDogSlots + dog;
-    slot->mFlags |= 1;
+    slot->mFlags |= FIELD_DOG_PRESENT;
     slot->mDogIndex = dog;
 }
 
@@ -1213,18 +1233,18 @@ void SetupWalkParkField(s32 dog) {
     s16 guest2;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0xa);
-    setup->mFieldKind = 6;
+    ResetFieldSetup(setup, FIELD_MODE_WALK_PARK);
+    setup->mFieldKind = FIELD_KIND_FLD_PARK1;
     setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
     guest = (setup->mDogIndex + 1) % 3;
     guest2 = (setup->mDogIndex + 2) % 3;
     slot = gFieldSetup->mDogSlots + guest;
-    slot->mFlags |= 1;
-    slot->mFlags |= 2;
+    slot->mFlags |= FIELD_DOG_PRESENT;
+    slot->mFlags |= FIELD_DOG_GUEST;
     slot = gFieldSetup->mDogSlots + guest2;
-    slot->mFlags |= 1;
-    slot->mFlags |= 2;
+    slot->mFlags |= FIELD_DOG_PRESENT;
+    slot->mFlags |= FIELD_DOG_GUEST;
     setup->mGuestDogIndex = guest;
 }
 
@@ -1258,8 +1278,8 @@ void SetupDiscDogCompeField(void *args, s32 dog, s32 dogClass) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 1);
-    setup->mFieldKind = 1;
+    ResetFieldSetup(setup, FIELD_MODE_DISC_DOG_COMPE);
+    setup->mFieldKind = FIELD_KIND_PARK;
     setup->mCompeKind = COMPE_KIND_DISC_DOG;
     setup->mCompeClass = dogClass;
     setup->mDogIndex = dog;
@@ -1274,8 +1294,8 @@ void SetupAgilityCompeField(void *args, s32 dog, s32 dogClass) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 3);
-    setup->mFieldKind = 2;
+    ResetFieldSetup(setup, FIELD_MODE_AGILITY);
+    setup->mFieldKind = FIELD_KIND_ARENA;
     setup->mCompeKind = COMPE_KIND_AGILITY;
     setup->mCompeClass = dogClass;
     setup->mDogIndex = dog;
@@ -1290,8 +1310,8 @@ void SetupWalkAgilityField(struct CompeFieldArgs *args, s32 dog, s32 dogClass) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 3);
-    setup->mFieldKind = 2;
+    ResetFieldSetup(setup, FIELD_MODE_AGILITY);
+    setup->mFieldKind = FIELD_KIND_ARENA;
     setup->mCompeKind = COMPE_KIND_AGILITY;
     setup->mCompeClass = 0;
     setup->mCourseLevel = dogClass;
@@ -1307,8 +1327,8 @@ void SetupDogShowField(void *args, s32 dog, s32 dogClass) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 4);
-    setup->mFieldKind = 3;
+    ResetFieldSetup(setup, FIELD_MODE_DOG_SHOW);
+    setup->mFieldKind = FIELD_KIND_THEATER;
     setup->mCompeKind = COMPE_KIND_DOG_SHOW;
     setup->mCompeClass = dogClass;
     setup->mDogIndex = dog;
@@ -1325,11 +1345,11 @@ void SetupDogSelectField(struct DogSelectArgs *args, s32 purpose) {
     struct FieldDogSlot *slot;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 2);
-    setup->mFieldKind = 0;
+    ResetFieldSetup(setup, FIELD_MODE_DOG_SELECT);
+    setup->mFieldKind = FIELD_KIND_INTERIOR;
     slot = setup->mDogSlots;
     for (i = 0; i < 3; i++) {
-        slot->mFlags |= 1;
+        slot->mFlags |= FIELD_DOG_PRESENT;
         slot->mDogIndex = i;
         slot++;
     }
@@ -1346,7 +1366,7 @@ void SetupCompeLogoField(s32 fieldKind, s32 compeKind, s32 dogClass) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0xc002);
+    ResetFieldSetup(setup, FIELD_MODE_COMPE_LOGO);
     setup->mFieldKind = fieldKind;
     setup->mCompeKind = compeKind;
     setup->mCompeClass = dogClass;
@@ -1356,7 +1376,7 @@ void SetupCompeEndField(s32 dog, s32 compeKind, s32 dogClass, s32 fieldKind) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0x8003);
+    ResetFieldSetup(setup, FIELD_MODE_COMPE_END);
     setup->mFieldKind = fieldKind;
     setup->mDogIndex = dog;
     setup->mCompeKind = compeKind;
@@ -1376,8 +1396,8 @@ void SetupNetItemField(s32 dog) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 6);
-    setup->mFieldKind = 0;
+    ResetFieldSetup(setup, FIELD_MODE_NET_ITEM);
+    setup->mFieldKind = FIELD_KIND_INTERIOR;
     setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
 }
@@ -1386,8 +1406,8 @@ void SetupNetConnectField(s32 dog) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 7);
-    setup->mFieldKind = 4;
+    ResetFieldSetup(setup, FIELD_MODE_NET_CONNECT);
+    setup->mFieldKind = FIELD_KIND_SANPO;
     setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
 }
@@ -1396,8 +1416,8 @@ void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10) 
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 8);
-    setup->mFieldKind = 7;
+    ResetFieldSetup(setup, FIELD_MODE_BATH);
+    setup->mFieldKind = FIELD_KIND_BATH_ROOM;
     setup->mDogIndex = dog;
     setup->mItemId = value10;
     AddSelectedFieldDog(setup);
@@ -1411,8 +1431,8 @@ void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0x10);
-    setup->mFieldKind = 0;
+    ResetFieldSetup(setup, FIELD_MODE_BRUSHING);
+    setup->mFieldKind = FIELD_KIND_INTERIOR;
     setup->mDogIndex = dog;
     setup->mItemId = value10;
     AddSelectedFieldDog(setup);
@@ -1426,8 +1446,8 @@ void SetupEventDogField(s32 eventKind, s32 dog) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0x11);
-    setup->mFieldKind = 0;
+    ResetFieldSetup(setup, FIELD_MODE_EVENT_DOG);
+    setup->mFieldKind = FIELD_KIND_INTERIOR;
     setup->mEventKind = eventKind;
     setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
@@ -1443,12 +1463,12 @@ void SetupWalkField(s32 dog) {
     struct FieldDogSlot *slot;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 9);
-    setup->mFieldKind = 4;
+    ResetFieldSetup(setup, FIELD_MODE_WALK);
+    setup->mFieldKind = FIELD_KIND_SANPO;
     setup->mDogIndex = dog;
     index = setup->mDogIndex;
     slot = setup->mDogSlots + index;
-    slot->mFlags |= 1;
+    slot->mFlags |= FIELD_DOG_PRESENT;
     slot->mDogIndex = index;
 }
 
@@ -1459,17 +1479,17 @@ void SetupWalkMeetField(s32 dog) {
     s16 guest;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0xc);
-    setup->mFieldKind = 4;
+    ResetFieldSetup(setup, FIELD_MODE_WALK_MEET);
+    setup->mFieldKind = FIELD_KIND_SANPO;
     setup->mDogIndex = dog;
     index = setup->mDogIndex;
     slot = gFieldSetup->mDogSlots + index;
-    slot->mFlags |= 1;
+    slot->mFlags |= FIELD_DOG_PRESENT;
     slot->mDogIndex = index;
     guest = (setup->mDogIndex + 1) % 3;
     slot = gFieldSetup->mDogSlots + guest;
-    slot->mFlags |= 1;
-    slot->mFlags |= 2;
+    slot->mFlags |= FIELD_DOG_PRESENT;
+    slot->mFlags |= FIELD_DOG_GUEST;
     setup->mGuestDogIndex = guest;
 }
 
@@ -1480,17 +1500,17 @@ void SetupNetPlayField(s32 dog, struct NetPartnerData *received) {
     s16 guest;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0xb);
-    setup->mFieldKind = 5;
+    ResetFieldSetup(setup, FIELD_MODE_NET_PLAY);
+    setup->mFieldKind = FIELD_KIND_FLD_PARK2;
     setup->mDogIndex = dog;
     index = setup->mDogIndex;
     slot = gFieldSetup->mDogSlots + index;
-    slot->mFlags |= 1;
+    slot->mFlags |= FIELD_DOG_PRESENT;
     slot->mDogIndex = index;
     guest = (setup->mDogIndex + 1) % 3;
     slot = gFieldSetup->mDogSlots + guest;
-    slot->mFlags |= 1;
-    slot->mFlags |= 2;
+    slot->mFlags |= FIELD_DOG_PRESENT;
+    slot->mFlags |= FIELD_DOG_GUEST;
     slot->mSaveData = &received->mDog;
     slot->mTrickVoices = received->mTrickVoices;
     slot->mTrickPatterns = received->mTrickPatterns;
@@ -1503,17 +1523,17 @@ void SetupKennelField(void) {
     struct FieldDogSlot *slots;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0xd);
-    setup->mFieldKind = 8;
+    ResetFieldSetup(setup, FIELD_MODE_KENNEL);
+    setup->mFieldKind = FIELD_KIND_KENNEL_2;
     current = gFieldSetup;
-    current->mDogSlots[0].mFlags |= 1;
-    current->mDogSlots[0].mFlags |= 2;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_PRESENT;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_GUEST;
     slots = gFieldSetup->mDogSlots;
-    slots[1].mFlags |= 1;
-    slots[1].mFlags |= 2;
+    slots[1].mFlags |= FIELD_DOG_PRESENT;
+    slots[1].mFlags |= FIELD_DOG_GUEST;
     slots = gFieldSetup->mDogSlots;
-    slots[2].mFlags |= 1;
-    slots[2].mFlags |= 2;
+    slots[2].mFlags |= FIELD_DOG_PRESENT;
+    slots[2].mFlags |= FIELD_DOG_GUEST;
     setup->mGuestDogIndex = 0;
 }
 
@@ -1523,17 +1543,17 @@ void SetupKennelHomeField(void) {
     struct FieldDogSlot *slots;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0x12);
-    setup->mFieldKind = 8;
+    ResetFieldSetup(setup, FIELD_MODE_KENNEL_HOME);
+    setup->mFieldKind = FIELD_KIND_KENNEL_2;
     current = gFieldSetup;
-    current->mDogSlots[0].mFlags |= 1;
-    current->mDogSlots[0].mFlags |= 2;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_PRESENT;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_GUEST;
     slots = gFieldSetup->mDogSlots;
-    slots[1].mFlags |= 1;
-    slots[1].mFlags |= 2;
+    slots[1].mFlags |= FIELD_DOG_PRESENT;
+    slots[1].mFlags |= FIELD_DOG_GUEST;
     slots = gFieldSetup->mDogSlots;
-    slots[2].mFlags |= 1;
-    slots[2].mFlags |= 2;
+    slots[2].mFlags |= FIELD_DOG_PRESENT;
+    slots[2].mFlags |= FIELD_DOG_GUEST;
     setup->mGuestDogIndex = 0;
 }
 
@@ -1542,11 +1562,11 @@ void SetupDogHotelField(void) {
     struct FieldSetup *current;
 
     setup = gFieldSetup;
-    ResetFieldSetup(setup, 0xe);
-    setup->mFieldKind = 0xa;
+    ResetFieldSetup(setup, FIELD_MODE_DOG_HOTEL);
+    setup->mFieldKind = FIELD_KIND_DOG_HOTEL;
     current = gFieldSetup;
-    current->mDogSlots[0].mFlags |= 1;
-    current->mDogSlots[0].mFlags |= 2;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_PRESENT;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_GUEST;
     setup->mGuestDogIndex = 0;
 }
 
@@ -1558,7 +1578,7 @@ s32 GetLastActivityDogSlot(void) {
     slot = gFieldSetup->mDogSlots;
     found = -1;
     for (i = 0; i < 3; i++) {
-        if ((slot->mFlags & 4) != 0) {
+        if ((slot->mFlags & FIELD_DOG_LAST_ACTIVITY) != 0) {
             found = i;
             break;
         }
@@ -1577,7 +1597,7 @@ s32 CountFieldDogs(void) {
 
     count = 0;
     for (i = 0; i < 3; i++) {
-        if ((gFieldSetup->mDogSlots[i].mFlags & 1) != 0) {
+        if ((gFieldSetup->mDogSlots[i].mFlags & FIELD_DOG_PRESENT) != 0) {
             count++;
         }
     }
@@ -1693,34 +1713,34 @@ s32 LookupFieldIndex(s32 fieldKind, s32 dogClass) {
 
     fieldIndex = 0xffff;
     switch (fieldKind) {
-        case 0:
+        case FIELD_KIND_INTERIOR:
             fieldIndex = GetInteriorId();
             break;
-        case 1:
+        case FIELD_KIND_PARK:
             fieldIndex = LookupParkFieldIndex(dogClass);
             break;
-        case 2:
+        case FIELD_KIND_ARENA:
             fieldIndex = LookupArenaFieldIndex(dogClass);
             break;
-        case 3:
+        case FIELD_KIND_THEATER:
             fieldIndex = LookupTheaterFieldIndex(dogClass);
             break;
-        case 4:
+        case FIELD_KIND_SANPO:
             fieldIndex = 0x18;
             break;
-        case 5:
+        case FIELD_KIND_FLD_PARK2:
             fieldIndex = 0x19;
             break;
-        case 6:
+        case FIELD_KIND_FLD_PARK1:
             fieldIndex = 0x1a;
             break;
-        case 7:
+        case FIELD_KIND_BATH_ROOM:
             fieldIndex = 0x1c;
             break;
-        case 8:
+        case FIELD_KIND_KENNEL_2:
             fieldIndex = 0x1d;
             break;
-        case 9:
+        case FIELD_KIND_KENNEL_1:
             fieldIndex = 0x1b;
             break;
         case 0xa:
@@ -1750,10 +1770,10 @@ void InitField(struct Field *field, s32 fieldKind, s32 dogClass) {
     field->mBaseRadius = GetFieldTableEntry(fieldIndex)->mRadius;
     mode = gFieldSetup->mMode;
     switch (mode) {
-        case 0xc:
+        case FIELD_MODE_WALK_MEET:
             field->mBaseRadius = 0xa000;
             break;
-        case 0x8003:
+        case FIELD_MODE_COMPE_END:
             if (field->mBaseRadius > 0x13000) {
                 field->mBaseRadius = 0x13000;
             }
@@ -1773,7 +1793,7 @@ struct Field *CreateField(NNSFndHeapHandle heap, s32 fieldKind, s32 dogClass) {
 
     field = HeapAlloc(heap, 0x2c);
     InitField(field, fieldKind, dogClass);
-    if (gFieldSetup->mMode == 0xd && !HasAnyDog()) {
+    if (gFieldSetup->mMode == FIELD_MODE_KENNEL && !HasAnyDog()) {
         StartScreenSound(SCREEN_SOUND_NO_DOG);
     } else {
         LoadAreaSound(field->mFieldIndex);
@@ -1837,7 +1857,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     model = gField->mModelRes;
     if (model != NULL) {
         modelObject = CreateModelObject(heap, 0x90, model);
-        if (gField->mFieldIndex == 0x1f) {
+        if (gField->mFieldIndex == FIELD_ID_ROOM9) {
             SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, 0x3f000000);
             SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, 0x1f0000);
         }
@@ -1850,7 +1870,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
             CreateModelNsbcaAnims(&modelObject->mModelObject, heap, 1);
             SetModelNsbcaAnim(&modelObject->mModelObject, gField->mNsbca);
             jointAnim = modelObject->mModelObject.mNsbcaAnims;
-            if (gField->mFieldIndex == 0x1b) {
+            if (gField->mFieldIndex == FIELD_ID_KENNEL_1) {
                 jointAnim->mFrameState.mPlayMode = 1;
                 jointAnim->mFrameState.mSpeed = 0;
             } else {

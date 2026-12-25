@@ -135,14 +135,14 @@ void NopRecycleGroupSceneBeforeTransfer(void) {}
 void NopRecycleGroupSceneAfterTransfer(void) {}
 
 void SetupRecycleGroupSceneEnter(struct RecycleGroupScene *scene) {
-    if (gConsole->mPrevScene != 0x17) {
+    if (gConsole->mPrevScene != SCENE_SHOP) {
         return;
     }
     RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
 }
 
 void UpdateRecycleGroupSceneEnter(void) {
-    if (gConsole->mPrevScene == 0x17) {
+    if (gConsole->mPrevScene == SCENE_SHOP) {
         if (!IsCircleWipeDone()) {
             return;
         }

@@ -16,6 +16,7 @@
 #include "main/code_020fe530.h"
 #include "main/code_020ee564.h"
 #include "main/data_021479ec.h"
+#include "code_0206906c.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyInsertText[2] = L"";
@@ -53,13 +54,13 @@ void UpdateNetItemAskFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
             OpenMessageWindow(9, 0x2711, NULL, GetNetItemMessageInsert, NULL);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             window = gMessageWindow;
             if (!window->mIsClosed) {
                 return;
@@ -69,25 +70,25 @@ void UpdateNetItemAskFieldState(struct FieldControl *control) {
                 default:
                     return;
                 case 0:
-                    RequestFieldState(control, 0x24);
-                    StartFieldLeave(control, 2);
+                    RequestFieldState(control, FIELD_STATE_NET_ITEM_PICK);
+                    StartFieldLeave(control, FIELD_LEAVE_SUB_FADE);
                     OpenMessageWindow(9, 0x2712, NULL, NULL, TRUE);
                     return;
                 case 1:
-                    control->mStep = 2;
+                    control->mStep = FIELD_STEP_END_FIELD;
                     control->mStateFrames = 0;
-                    control->mExitCode = 2;
+                    control->mExitCode = FIELD_EXIT_DONE;
                     return;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -103,12 +104,12 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             step = control->mRunStep;
             switch (step) {
                 default:
@@ -122,8 +123,8 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                         default:
                             return;
                         case 1:
-                            RequestFieldState(control, 0x23);
-                            StartFieldLeave(control, 2);
+                            RequestFieldState(control, FIELD_STATE_NET_ITEM_ASK);
+                            StartFieldLeave(control, FIELD_LEAVE_SUB_FADE);
                             HideKeepBackAndNumber();
                             CloseMessageWindow();
                             return;
@@ -146,9 +147,9 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                             item = &gFieldControl->mNewItem;
                             item->mKind = gConsole->mItemKind;
                             item->mItemId = gConsole->mItemId;
-                            control->mStep = 2;
+                            control->mStep = FIELD_STEP_END_FIELD;
                             control->mStateFrames = 0;
-                            control->mExitCode = 2;
+                            control->mExitCode = FIELD_EXIT_DONE;
                             return;
                         case 1:
                             OpenMessageWindow(9, 0x2712, NULL, NULL, TRUE);
@@ -160,15 +161,15 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                     break;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             control->mRunStep = 0;
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -194,7 +195,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
             }
             return;
         case NET_ITEM_WORK_RUNNING:
-            if (gFieldControl->mExitCode != 2) {
+            if (gFieldControl->mExitCode != FIELD_EXIT_DONE) {
                 return;
             }
             work->mState = 1;
@@ -219,7 +220,7 @@ struct FieldModeWork *CreateNetItemModeWork(NNSFndHeapHandle heap, void *args) {
 
     work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
-    work->mKind = 0xd;
+    work->mKind = FIELD_WORK_KIND_NET_ITEM;
     work->mUpdate = UpdateNetItemModeWork;
     work->mCallback = NopNetItemModeWork;
     work->mTimer = 0;
@@ -241,7 +242,7 @@ void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work) {
             work->mStateFrames = 0;
             return;
         case WALK_MEET_WORK_RUNNING:
-            if (gFieldControl->mExitCode == 2) {
+            if (gFieldControl->mExitCode == FIELD_EXIT_DONE) {
                 work->mState = 1;
                 work->mDone = 1;
             }
@@ -254,7 +255,7 @@ struct FieldModeWork *CreateWalkMeetModeWork(NNSFndHeapHandle heap) {
 
     work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
-    work->mKind = 0xc;
+    work->mKind = FIELD_WORK_KIND_WALK_MEET;
     work->mCallback = NopWalkMeetModeWork;
     work->mUpdate = UpdateWalkMeetModeWork;
     return work;
@@ -266,22 +267,22 @@ void UpdateOptionTopFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (TryLeaveIdleField(control)) {
                 return;
             }
             choice = gConsole->mSavedOptionTopChoice + 1;
             switch (choice) {
                 case 0:
-                    RequestFieldState(control, 4);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_MAIN_MENU);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     return;
                 case 1:
-                    RequestFieldState(control, 0xd);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_OWNER_INFO);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     return;
                 case 2:
                 case 3:
@@ -290,14 +291,14 @@ void UpdateOptionTopFieldState(struct FieldControl *control) {
                     break;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -309,26 +310,26 @@ void UpdateOwnerInfoFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (TryLeaveIdleField(control)) {
                 return;
             }
             choice = gConsole->mSavedOwnerInfoChoice + 1;
             switch (choice) {
                 case 0:
-                    RequestFieldState(control, 0xc);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_OPTION_TOP);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     return;
                 case 2:
-                    RequestFieldState(control, 0xe);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_NAME_ENTRY);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     return;
                 case 4:
-                    RequestFieldState(control, 0xf);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_COMMENT_ENTRY);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     return;
                 case 1:
                 case 3:
@@ -336,14 +337,14 @@ void UpdateOwnerInfoFieldState(struct FieldControl *control) {
                     break;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -362,10 +363,10 @@ void UpdateNameEntryFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             keyResult = GetKeyboardResult();
             accepted = FALSE;
             if (keyResult != KEYBOARD_RESULT_CANCELLED) {
@@ -391,17 +392,17 @@ void UpdateNameEntryFieldState(struct FieldControl *control) {
             if (!accepted) {
                 return;
             }
-            RequestFieldState(control, 0xd);
-            StartFieldLeave(control, 2);
+            RequestFieldState(control, FIELD_STATE_OWNER_INFO);
+            StartFieldLeave(control, FIELD_LEAVE_SUB_FADE);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -414,10 +415,10 @@ void UpdateCommentEntryFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             keyResult = GetKeyboardResult();
             accepted = FALSE;
             if (keyResult != KEYBOARD_RESULT_CANCELLED) {
@@ -431,17 +432,17 @@ void UpdateCommentEntryFieldState(struct FieldControl *control) {
             if (!accepted) {
                 return;
             }
-            RequestFieldState(control, 0xd);
-            StartFieldLeave(control, 2);
+            RequestFieldState(control, FIELD_STATE_OWNER_INFO);
+            StartFieldLeave(control, FIELD_LEAVE_SUB_FADE);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }

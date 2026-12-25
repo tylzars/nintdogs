@@ -25,25 +25,25 @@ void UpdateWalkReturnFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            control->mStep = 2;
+            control->mStep = FIELD_STEP_END_FIELD;
             control->mStateFrames = 0;
-            control->mExitCode = 2;
+            control->mExitCode = FIELD_EXIT_DONE;
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -104,7 +104,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
                 gWalkRun->mIsMeetDone = (s16) TRUE;
                 break;
             case 0x12:
-                RunOverlayEntry(0x15, 1);
+                RunOverlayEntry(OVERLAY_ENTRY_SHOP, 1);
                 break;
         }
     }
@@ -248,7 +248,7 @@ void UpdateNetPlayModeWork(struct NetPlayModeWork *work) {
             work->mStateFrames = 0;
             return;
         case NET_PLAY_WORK_RUNNING:
-            if (gFieldControl->mExitCode == 2) {
+            if (gFieldControl->mExitCode == FIELD_EXIT_DONE) {
                 work->mState = 1;
                 work->mDone = 1;
             }
@@ -261,7 +261,7 @@ struct FieldModeWork *CreateNetPlayModeWork(NNSFndHeapHandle heap) {
 
     work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
-    work->mKind = 0xb;
+    work->mKind = FIELD_WORK_KIND_NET_PLAY;
     work->mCallback = NopNetPlayModeWork;
     work->mUpdate = UpdateNetPlayModeWork;
     return work;
@@ -287,23 +287,23 @@ void UpdateBathFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         default:
-        case 2:
+        case FIELD_STEP_END_FIELD:
             return;
-        case 0:
+        case FIELD_STEP_ENTER:
             if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             step = control->mRunStep;
             switch (step) {
                 default:
                     return;
                 case 0:
                     if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
-                        control->mStep = 2;
+                        control->mStep = FIELD_STEP_END_FIELD;
                         control->mStateFrames = 0;
-                        control->mExitCode = 7;
+                        control->mExitCode = FIELD_EXIT_HOME;
                         return;
                     }
                     if (IsBathCompleteTimerDone()) {
@@ -311,7 +311,7 @@ void UpdateBathFieldState(struct FieldControl *control) {
                         control->mStateFrames = 0;
                         OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
                         fieldControl = gFieldControl;
-                        fieldControl->mFlags &= ~1;
+                        fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
                         return;
                     }
                     modeChoice = GetShowerModeChoice();
@@ -337,9 +337,9 @@ void UpdateBathFieldState(struct FieldControl *control) {
                     if (!gMessageWindow->mIsClosed) {
                         return;
                     }
-                    control->mStep = 2;
+                    control->mStep = FIELD_STEP_END_FIELD;
                     control->mStateFrames = 0;
-                    control->mExitCode = 7;
+                    control->mExitCode = FIELD_EXIT_HOME;
                     return;
             }
             break;
@@ -356,14 +356,14 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
     phase = control->mStep;
     switch (phase) {
         default:
-        case 2:
+        case FIELD_STEP_END_FIELD:
             return;
-        case 0:
+        case FIELD_STEP_ENTER:
             if (TryFinishFieldEnter(control)) {
                 control->mRunStep = 0;
             }
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             step = control->mRunStep;
             switch (step) {
                 default:
@@ -372,9 +372,9 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
                     itemManager = gItemManager;
                     brush = itemManager->mItemCount <= 0 ? NULL : itemManager->mItems[0];
                     if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
-                        control->mStep = 2;
+                        control->mStep = FIELD_STEP_END_FIELD;
                         control->mStateFrames = 0;
-                        control->mExitCode = 7;
+                        control->mExitCode = FIELD_EXIT_HOME;
                         return;
                     }
                     if (!IsBrushedDogClean(brush)) {
@@ -384,15 +384,15 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
                     control->mStateFrames = 0;
                     OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
                     fieldControl = gFieldControl;
-                    fieldControl->mFlags &= ~1;
+                    fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
                     return;
                 case 1:
                     if (!gMessageWindow->mIsClosed) {
                         return;
                     }
-                    control->mStep = 2;
+                    control->mStep = FIELD_STEP_END_FIELD;
                     control->mStateFrames = 0;
-                    control->mExitCode = 7;
+                    control->mExitCode = FIELD_EXIT_HOME;
                     return;
             }
             break;
@@ -422,12 +422,12 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
 
     exitCode = gFieldControl->mExitCode;
     switch (exitCode) {
-        case 7:
+        case FIELD_EXIT_HOME:
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 1;
             return;
-        case 2:
+        case FIELD_EXIT_DONE:
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 9;
@@ -435,7 +435,7 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             WriteDogWalkTime_inline(&GetDogSaveData(dog)->mWalkStamp);
             SetDogSavePending(dog);
             return;
-        case 0xb:
+        case FIELD_EXIT_WALK_PARK:
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 0xe;
@@ -445,17 +445,17 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             }
             SetWalkRoadId(-1);
             return;
-        case 4:
+        case FIELD_EXIT_AGILITY:
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 6;
             return;
-        case 0xf:
+        case FIELD_EXIT_DISCOUNT_SHOP:
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 0x12;
             return;
-        case 0x12:
+        case FIELD_EXIT_WALK_MEET:
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 0x15;

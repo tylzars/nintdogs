@@ -66,7 +66,7 @@ BOOL ShouldDogWaitForDraggedItem(struct DogObject *dog, struct ItemObject *item,
     }
     skill = GetDogSkill(dog, 0);
     fieldMode = gFieldSetup->mMode;
-    isParkOrDisc = fieldMode == 0xa ? TRUE : fieldMode == 1;
+    isParkOrDisc = fieldMode == FIELD_MODE_WALK_PARK ? TRUE : fieldMode == FIELD_MODE_DISC_DOG_COMPE;
     if (!isParkOrDisc) {
         delayFrames = gDogItemWaitDelayFrames[dog->mCurrentKind];
         return stateTime >= delayFrames;
@@ -718,7 +718,7 @@ BOOL TryPickDogSwingItemState(struct DogObject *dog, struct ItemObject *item) {
 }
 
 static inline BOOL TryGiveUpDogCircleItem_inline(struct DogObject *dog, struct ItemObject *item) {
-    if (gFieldSetup->mMode == 0x8003) {
+    if (gFieldSetup->mMode == FIELD_MODE_COMPE_END) {
         return FALSE;
     }
     if (dog->mPendingEventKind == DOG_EVENT_TREAT) {
@@ -749,7 +749,7 @@ static inline BOOL IsDogParkOrDiscField_inline(void) {
     s32 fieldMode;
 
     fieldMode = gFieldSetup->mMode;
-    return fieldMode == 0xa ? TRUE : fieldMode == 1;
+    return fieldMode == FIELD_MODE_WALK_PARK ? TRUE : fieldMode == FIELD_MODE_DISC_DOG_COMPE;
 }
 
 static inline BOOL RollDogBringItem_inline(s32 skill) {
@@ -1236,7 +1236,7 @@ void UpdateDogChaseItemState(struct DogObject *dog) {
 
     radius = 0;
     fieldMode = gFieldSetup->mMode;
-    isParkOrDisc = fieldMode == 0xa ? TRUE : fieldMode == 1;
+    isParkOrDisc = fieldMode == FIELD_MODE_WALK_PARK ? TRUE : fieldMode == FIELD_MODE_DISC_DOG_COMPE;
     isParkOrDisc2 = isParkOrDisc != 0;
     rangeIndex = isParkOrDisc2;
     UpdateDogItemTarget(dog);
@@ -1796,7 +1796,7 @@ void UpdateDogItemWaitDownD(struct DogObject *dog) {
 }
 
 static inline BOOL TryGiveUpDogRopeItem_inline(struct DogObject *dog, struct ItemObject *item) {
-    if (gFieldSetup->mMode == 0x8003) {
+    if (gFieldSetup->mMode == FIELD_MODE_COMPE_END) {
         return FALSE;
     }
     if (dog->mPendingEventKind == DOG_EVENT_TREAT) {
@@ -4125,7 +4125,7 @@ void UpdateDogCatchBringSit(struct DogObject *dog) {
     dog->mVelocity.y = 0;
     dog->mVelocity.z = 0;
     dog->mStateCounter++;
-    if (gFieldSetup->mMode == 0x8003) {
+    if (gFieldSetup->mMode == FIELD_MODE_COMPE_END) {
         return;
     }
     if (dog->mPendingEventKind == DOG_EVENT_TREAT) {
@@ -4540,7 +4540,7 @@ void UpdateDogLeadQueue(struct DogObject *dog) {
     s32 distanceSquared;
     struct DogGaitLevels gaitLevels;
 
-    entry = GetMapToolEntry(0xe, 0);
+    entry = GetMapToolEntry(MAP_GROUP_LEAD_QUEUE_PATH, 0);
     if (entry != NULL) {
         mapData = gMapToolData;
         path = mapData->mPaths + (s16) entry->mParam;

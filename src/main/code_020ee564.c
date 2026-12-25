@@ -94,25 +94,25 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
         case 1:
             first = gConsole;
             if (!first->mUpdateBlocked) {
-                first->mNextScene = 0x1;
+                first->mNextScene = SCENE_IDLE;
             }
             break;
         case 0xd:
             second = gConsole;
             if (!second->mUpdateBlocked) {
-                second->mNextScene = 0x29;
+                second->mNextScene = SCENE_TRAINING_IDLE;
             }
             break;
         case 0xf:
             third = gConsole;
             if (!third->mUpdateBlocked) {
-                third->mNextScene = 0x2a;
+                third->mNextScene = SCENE_WALK_IDLE;
             }
             break;
         case 0xb:
             fourth = gConsole;
             if (!fourth->mUpdateBlocked) {
-                fourth->mNextScene = 0x27;
+                fourth->mNextScene = SCENE_FIGHT;
             }
             break;
     }
@@ -136,7 +136,7 @@ void InitConsole(struct Console *console) {
     console->mState = 0;
     console->mUpdateBlocked = 0;
     console->mNextScene = 0xffffffff;
-    console->mScene = 0;
+    console->mScene = SCENE_NONE;
     console->mHandlers = gConsoleSceneHandlers[0];
     console->mMainOamBuffer = NULL;
     console->mSubOamBuffer = NULL;
@@ -191,7 +191,7 @@ void InitConsole(struct Console *console) {
     console->mKeepPress = KEEP_PRESS_NONE;
     console->mKeepPressDone = KEEP_PRESS_NONE;
     console->mMainMenuChoice = 0;
-    console->mMapChoice = 0;
+    console->mMapChoice = MAP_CHOICE_NONE;
     console->mEnterDone = FALSE;
     console->mLeaveDone = FALSE;
     console->mActionRequested = 0;
@@ -215,7 +215,7 @@ void RequestConsoleScene(s32 sceneId) {
     if (sceneId < 0) {
         return;
     }
-    if (sceneId < 0x2b) {
+    if (sceneId < SCENE_COUNT) {
         console->mNextScene = sceneId;
     }
 }
@@ -236,7 +236,7 @@ void ChangeConsoleScene(s32 sceneId) {
     console->mKeepPress = KEEP_PRESS_NONE;
     console->mKeepPressDone = KEEP_PRESS_NONE;
     console->mMainMenuChoice = 0;
-    console->mMapChoice = 0;
+    console->mMapChoice = MAP_CHOICE_NONE;
     console->mEnterDone = FALSE;
     console->mLeaveDone = FALSE;
     console->mActionRequested = 0;
@@ -246,7 +246,7 @@ void ChangeConsoleScene(s32 sceneId) {
     ClearTextBoxChars();
     state = gConsole;
     state->mTransferMask |= -1;
-    gConsole->mNextScene = -1;
+    gConsole->mNextScene = SCENE_NO_REQUEST;
     gConsole->mScene = sceneId;
     gConsole->mHandlers = handlers;
     gConsole->mTouchBlocked = FALSE;
@@ -288,14 +288,14 @@ void UpdateConsoleSceneChange(void) {
     }
     state = gConsole;
     requested = state->mNextScene;
-    if (requested == -1) {
+    if (requested == SCENE_NO_REQUEST) {
         return;
     }
-    if (state->mScene == 0 || left != 0) {
+    if (state->mScene == SCENE_NONE || left != 0) {
         if (requested < 0) {
             return;
         }
-        if (requested >= 0x2b) {
+        if (requested >= SCENE_COUNT) {
             return;
         }
         ChangeConsoleScene(requested);

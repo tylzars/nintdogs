@@ -299,7 +299,7 @@ void UpdateKeepBackButton(struct KeepState *keep) {
     }
     useVariant = FALSE;
     screenId = gConsole->mScene;
-    if (screenId == 4 || screenId == 5 || screenId == 0xa) {
+    if (screenId == SCENE_HOME_CLOCK || screenId == SCENE_MAIN_MENU || screenId == SCENE_ITEM_2D) {
         useVariant = TRUE;
     }
     keep->mUseAltBackButton = useVariant;

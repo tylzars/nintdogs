@@ -559,7 +559,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
                 } else {
                     isWithoutVoice = FALSE;
                     areaId = gSoundWork.mAreaId;
-                    if (areaId > 0x16 || (gKeepSoundAreaMask & (1 << areaId)) == 0) {
+                    if (areaId > FIELD_ID_GP_THEATER5 || (gKeepSoundAreaMask & (1 << areaId)) == 0) {
                         ResetSoundSubHeap();
                     }
                     if (soundKind->mGroupNo != 0xff) {
@@ -721,8 +721,8 @@ s32 PlayItemSoundVariableAt(struct SoundEmitter *emitter, s16 variable, Vec3 *po
     result = 0;
     if (GetVoiceStatus() != -0xb) {
         handle = &gItemSoundWork.mVariablePosPlayer;
-        result = gSoundWork.mAreaId == 0x1f ? StartSoundAt(handle, emitter->mSeqArcNos[0], 9, pos)
-                                            : StartSoundAt(handle, emitter->mSeqArcNos[0], 8, pos);
+        result = gSoundWork.mAreaId == FIELD_ID_ROOM9 ? StartSoundAt(handle, emitter->mSeqArcNos[0], 9, pos)
+                                                      : StartSoundAt(handle, emitter->mSeqArcNos[0], 8, pos);
         NNS_SndPlayerWriteVariable(handle, 0, variable);
     }
     return result;

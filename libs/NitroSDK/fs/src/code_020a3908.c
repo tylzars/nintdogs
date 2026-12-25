@@ -394,7 +394,7 @@ BOOL TryPickHomeDog(struct HotelSelectScene *scene, s32 rect) {
     }
     if (scene->mHomeDogIndex >= scene->mHomeDogCount) {
         isPicked = FALSE;
-        scene->mHomeDogIndex = -1;
+        scene->mHomeDogIndex = HOTEL_SELECT_NO_DOG;
     }
     return isPicked;
 }
@@ -427,7 +427,7 @@ BOOL TryPickHotelDog(struct HotelSelectScene *scene, s32 rect) {
     }
     if (scene->mHotelDogIndex >= scene->mHotelDogCount) {
         isPicked = FALSE;
-        scene->mHotelDogIndex = -1;
+        scene->mHotelDogIndex = HOTEL_SELECT_NO_DOG;
     }
     return isPicked;
 }

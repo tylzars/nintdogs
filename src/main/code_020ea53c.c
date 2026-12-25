@@ -25,7 +25,7 @@ void UpdateTutorialFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
@@ -54,17 +54,17 @@ void UpdateTutorialFieldState(struct FieldControl *control) {
                     break;
             }
             break;
-        case 1:
+        case FIELD_STEP_MAIN:
             UpdateTutorialStep(control);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -75,23 +75,23 @@ void UpdateTutorialKeyboardFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
-            if (gConsole->mScene != 0x26) {
+        case FIELD_STEP_ENTER:
+            if (gConsole->mScene != SCENE_KEYBOARD) {
                 return;
             }
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             UpdateTutorialStep(control);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -102,13 +102,13 @@ void UpdateTutorialPracticeFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             UpdateTutorialStep(control);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (gMessageWindow->mState != 0) {
                 return;
             }
@@ -117,8 +117,8 @@ void UpdateTutorialPracticeFieldState(struct FieldControl *control) {
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -250,31 +250,31 @@ void UpdateTrickLearnedFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
-            if (gFieldSetup->mMode == 0x11) {
+            if (gFieldSetup->mMode == FIELD_MODE_EVENT_DOG) {
                 OpenMessageWindow(2, 0xc53, NULL, GetTrickMessageInsert, NULL);
                 return;
             }
             OpenMessageWindow(2, 0xc1d, NULL, GetTrickMessageInsert, NULL);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            RequestFieldState(control, 0x16);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_TRICK_NAME_ENTRY);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -287,10 +287,10 @@ void UpdateTrickNameEntryFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (GetKeyboardResult() != KEYBOARD_RESULT_CONFIRMED) {
                 return;
             }
@@ -308,22 +308,22 @@ void UpdateTrickNameEntryFieldState(struct FieldControl *control) {
                 default:
                     return;
                 case 0:
-                    RequestFieldState(control, 0x18);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_TRICK_NAME_CONFIRM);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     return;
             }
-            RequestFieldState(control, 0x17);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_TRICK_NAME_RETRY);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             OpenMessageWindow(2, 0xc1e, NULL, NULL, NULL);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -334,25 +334,25 @@ void UpdateTrickNameRetryFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            RequestFieldState(control, 0x16);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_TRICK_NAME_ENTRY);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             ResetKeyboardInput();
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -384,12 +384,12 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
                 default:
                     return;
                 case 0:
-                    if (gFieldSetup->mMode != 0x11) {
+                    if (gFieldSetup->mMode != FIELD_MODE_EVENT_DOG) {
                         control->mRunStep = 1;
                         OpenMessageWindow(0, 0x4b0, 0, GetTrickMessageInsert, FALSE);
                     } else {
-                        RequestFieldState(control, 0x19);
-                        StartFieldLeave(control, 0);
+                        RequestFieldState(control, FIELD_STATE_TRICK_NAMED);
+                        StartFieldLeave(control, FIELD_LEAVE_NONE);
                     }
                     dog = GetDogObject(control->mNamedDogIndex);
                     dogData = GetDogSaveData(dog);
@@ -400,8 +400,8 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
                     SetDogSavePending(dog);
                     return;
                 case 1:
-                    RequestFieldState(control, 0x16);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_TRICK_NAME_ENTRY);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     ResetKeyboardInput();
                     return;
             }
@@ -423,8 +423,8 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
             }
             WaitSaveQueue();
             CloseMessageWindow();
-            RequestFieldState(control, 0x19);
-            StartFieldLeave(control, 0);
+            RequestFieldState(control, FIELD_STATE_TRICK_NAMED);
+            StartFieldLeave(control, FIELD_LEAVE_NONE);
             return;
     }
 }
@@ -434,24 +434,24 @@ void UpdateTrickNameConfirmFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
             control->mRunStep = 0;
             OpenMessageWindow(2, 0xc1f, NULL, GetTrickMessageInsert, NULL);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             UpdateTrickNameConfirmStep(control);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -463,19 +463,19 @@ void UpdateTrickNamedFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            if (gFieldSetup->mMode != 0x11) {
-                RequestFieldState(control, 2);
-                StartFieldLeave(control, 0);
+            if (gFieldSetup->mMode != FIELD_MODE_EVENT_DOG) {
+                RequestFieldState(control, FIELD_STATE_HOME);
+                StartFieldLeave(control, FIELD_LEAVE_NONE);
             } else {
-                RequestFieldState(control, 0x12);
-                StartFieldLeave(control, 2);
+                RequestFieldState(control, FIELD_STATE_TUTORIAL);
+                StartFieldLeave(control, FIELD_LEAVE_SUB_FADE);
                 DisableTrickVoice();
             }
             dog = GetDogObject(control->mNamedDogIndex);
@@ -485,14 +485,14 @@ void UpdateTrickNamedFieldState(struct FieldControl *control) {
             control->mNamedDogIndex = -1;
             control->mNamedTrickIndex = -1;
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }

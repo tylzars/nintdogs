@@ -185,7 +185,7 @@ static inline void AddAgilityTimeLimit(struct CompeEntrant *entrants, s16 limit)
 
 void UpdateAgilityCompeTask(struct FieldModeWork *task) {
     switch (task->mState) {
-        case 0: {
+        case FIELD_WORK_STATE_START: {
             struct CompeFieldArgs *compe;
 
             task->mState = AGILITY_WORK_FADE_IN;
@@ -227,8 +227,8 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             task->mState = AGILITY_WORK_RUN;
             task->mStateFrames = 0;
             PlayAreaSound(AREA_SOUND_COMPE_START);
-            gFieldControl->mFlags |= 1;
-            gFieldControl->mFlags |= 2;
+            gFieldControl->mFlags |= FIELD_FLAG_TOUCH;
+            gFieldControl->mFlags |= FIELD_FLAG_HEARING;
             StartAgilityRun();
             break;
         case AGILITY_WORK_RUN:
@@ -238,14 +238,14 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             task->mState = AGILITY_WORK_RUN_END;
             task->mStateFrames = 0;
             StopMusic(0x3c);
-            gFieldControl->mFlags &= ~1;
-            gFieldControl->mFlags &= ~2;
+            gFieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
+            gFieldControl->mFlags &= ~FIELD_FLAG_HEARING;
             break;
         case AGILITY_WORK_FROM_WALK: {
             struct DogObject *dog;
             struct DogSaveData *save;
 
-            if (gFieldControl->mExitCode == 0) {
+            if (gFieldControl->mExitCode == FIELD_EXIT_NONE) {
                 return;
             }
             dog = GetDogObject(gFieldSetup->mDogIndex);
@@ -254,7 +254,7 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
                 SetDogContestClass(save, COMPE_KIND_AGILITY, 1);
                 SetDogSavePending(dog);
             }
-            task->mState = 1;
+            task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             break;
         }
@@ -275,7 +275,7 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             break;
         case AGILITY_WORK_END_SCRIPT:
             if (IsScriptEndCue()) {
-                task->mState = 1;
+                task->mState = FIELD_WORK_STATE_DONE;
                 task->mDone = TRUE;
             }
             break;

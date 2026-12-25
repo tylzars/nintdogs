@@ -255,7 +255,7 @@ void InitShopScene(struct ShopScene *scene) {
     SetLayerCellPriorities(3, 1);
     SetLayerCellPriorities(2, 3);
     prevScene = gConsole->mPrevScene;
-    if (prevScene == 6 || prevScene == 0x18 || prevScene == 0x1a) {
+    if (prevScene == SCENE_MAP || prevScene == SCENE_RECYCLE_GROUP || prevScene == SCENE_KENNEL_TOP) {
         params->mScroll = 0;
     }
     {
@@ -335,7 +335,7 @@ void InitShopScene(struct ShopScene *scene) {
     SetKeepTouchEnabled(FALSE);
     if (params->mShopKind == SHOP_KIND_DISCOUNT) {
         console = gConsole;
-        if (console->mPrevScene == 0) {
+        if (console->mPrevScene == SCENE_NONE) {
             console->mFadeLevel = 0x10;
         }
     }
@@ -598,7 +598,7 @@ void SetupShopSceneLeave(struct ShopScene *scene) {
     LoadConsoleSubScreenMap(scene->mArchiveId, "/ht_shop_bg_00.NSCR", 2);
     CloseMessageWindow();
     nextScene = gConsole->mNextScene;
-    if (nextScene != 0x19 && nextScene != 0x1b) {
+    if (nextScene != SCENE_SHOP_DETAIL && nextScene != SCENE_DOG_COLOR_SELECT) {
         return;
     }
     StartMainFadeToFadedPositive(0xa);
@@ -619,7 +619,7 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
     }
     nextScene = console->mNextScene;
     switch (nextScene) {
-        case 0x1b:
+        case SCENE_DOG_COLOR_SELECT:
             if (scene->mDogLoadStarted) {
                 if (!IsColorSelectDogsReady()) {
                     return;
@@ -633,7 +633,7 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
             CreateColorSelectDogs(params->mItemId);
             scene->mDogLoadStarted = TRUE;
             break;
-        case 0x19:
+        case SCENE_SHOP_DETAIL:
             if (!IsMainBrightnessFadeFaded()) {
                 return;
             }

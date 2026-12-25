@@ -24,16 +24,16 @@ s32 UpdateConsoleAfterTransfer(void) {
     }
     ProcessCircleWipeRequest(&gConsole->mTextBoxPool.mCircleWipe);
     sceneId = gConsole->mScene;
-    if (sceneId == 1) {
+    if (sceneId == SCENE_IDLE) {
         return sceneId;
     }
-    if (sceneId == 0xa) {
+    if (sceneId == SCENE_ITEM_2D) {
         return sceneId;
     }
-    if (sceneId == 0x2a) {
+    if (sceneId == SCENE_WALK_IDLE) {
         return sceneId;
     }
-    if (sceneId == 0x29) {
+    if (sceneId == SCENE_TRAINING_IDLE) {
         return sceneId;
     }
     if (gConsole->mTransferAddPending != 0) {

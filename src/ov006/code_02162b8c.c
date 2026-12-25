@@ -340,7 +340,7 @@ void SetupAgiMapMarks(void) {
         gAgiMap->mMarkOrders[slot][1] = -1;
     }
     for (obstacleIndex = 0; obstacleIndex < count; obstacleIndex++) {
-        obstacle = GetMapToolEntry(9, (s16) obstacleIndex);
+        obstacle = GetMapToolEntry(MAP_GROUP_OBSTACLES, (s16) obstacleIndex);
         for (side = 0; side < 2; side++) {
             isAdded = FALSE;
             orderSlot = 0;

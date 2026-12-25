@@ -3,6 +3,7 @@
 #include "code_02006fd8.h"
 #include "main/code_020c78f4.h"
 #include "code_0207c208.h"
+#include "main/code_020dbb00.h"
 
 const struct ColorBytes gEmissionColors[4] = {{15, 9, 18}, {22, 22, 21}, {15, 10, 10}, {23, 23, 21}};
 const struct LightVectorSet gLightVectorSets[2] = {
@@ -208,7 +209,7 @@ void UpdateTimeOfDayLight(struct LightNode *light) {
 
     field = gField;
     lightSet = 0;
-    if (field && field->mFieldIndex == 0x18) {
+    if (field && field->mFieldIndex == FIELD_ID_SANPO) {
         lightSet = 1;
     }
     if (gLightingMode == LIGHTING_MODE_CLOCK && light->mLightId == 0) {
@@ -246,7 +247,7 @@ struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId) {
     lightSet = 0;
     InitLight(light, lightId);
     field = gField;
-    if (field && field->mFieldIndex == 0x18) {
+    if (field && field->mFieldIndex == FIELD_ID_SANPO) {
         lightSet = 1;
     }
     if (light->mLightId == 0) {
@@ -301,14 +302,14 @@ void CreateEffects(void *parentHeap) {
     s32 sceneId;
 
     scene = gFieldSetup->mMode;
-    heap = (scene == 8 || scene == 0x10) ? CreateFrmHeapFromFront(parentHeap, 0x4b000)
-                                         : CreateFrmHeapFromFront(parentHeap, 0xb000);
+    heap = (scene == FIELD_MODE_BATH || scene == FIELD_MODE_BRUSHING) ? CreateFrmHeapFromFront(parentHeap, 0x4b000)
+                                                                      : CreateFrmHeapFromFront(parentHeap, 0xb000);
     effects = HeapAllocAligned(heap, 0x10, 4);
     gEffects = effects;
     effects->mParentHeap = parentHeap;
     gEffects->mHeap = heap;
     sceneId = gFieldSetup->mMode;
-    if (sceneId == 8 || sceneId == 0x10) {
+    if (sceneId == FIELD_MODE_BATH || sceneId == FIELD_MODE_BRUSHING) {
         gEffects->mManager = SPLManager_Create(AllocEffectMemory, 0x40, 0x320, 0xd, 0xe, 0x3d);
         return;
     }

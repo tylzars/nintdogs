@@ -4,6 +4,24 @@
 #include "code_0208cc84.h"
 #include "code_02070430.h"
 
+#define FIELD_ID_ROOM1 0
+#define FIELD_ID_ROOM2 1
+#define FIELD_ID_ROOM3 2
+#define FIELD_ID_ROOM4 3
+#define FIELD_ID_ROOM5 4
+#define FIELD_ID_ROOM6 5
+#define FIELD_ID_ROOM7 6
+#define FIELD_ID_ROOM8 7
+#define FIELD_ID_GP_PARK1 8
+#define FIELD_ID_GP_PARK2 9
+#define FIELD_ID_GP_PARK3 10
+#define FIELD_ID_GP_PARK4 11
+#define FIELD_ID_GP_PARK5 12
+#define FIELD_ID_GP_THEATER5 0x16
+#define FIELD_ID_BATH_ROOM 0x1c
+#define FIELD_ID_KENNEL_2 0x1d
+#define FIELD_ID_DOG_HOTEL 0x1e
+
 #define SCREEN_SOUND_NO_DOG 0
 #define SCREEN_SOUND_EVENT_KIND_2 1
 #define SCREEN_SOUND_EVENT_KIND_3 2

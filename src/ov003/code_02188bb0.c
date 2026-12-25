@@ -86,7 +86,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     }
     (dog->mStateCounter)++;
     if (IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
-        if (gFieldSetup->mMode != 0x11) {
+        if (gFieldSetup->mMode != FIELD_MODE_EVENT_DOG) {
             SetDogCommandedTrick(dog, FindDogTrickSlot(dog, (u16) (dog->mAction - 0xc), dog->mActionVariant));
             SetDogActionIfFree(dog, DOG_ACTION_KEEP_POSE, (pose + 1) & 0xff);
         } else {
@@ -115,14 +115,14 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
         if (stateFrames <= holdFrames) {
             return;
         }
-        if (gFieldSetup->mMode == 0x11) {
+        if (gFieldSetup->mMode == FIELD_MODE_EVENT_DOG) {
             return;
         }
         SetDogPoseEndState(dog, pose);
         return;
     }
     fieldMode = gFieldSetup->mMode;
-    if (fieldMode == 0x11) {
+    if (fieldMode == FIELD_MODE_EVENT_DOG) {
         return;
     }
     frameCounts = gDogUntouchedPoseFrameCounts;
@@ -140,7 +140,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
             timeOut -= 0x78;
             break;
     }
-    if (fieldMode == 0xa) {
+    if (fieldMode == FIELD_MODE_WALK_PARK) {
         timeOut -= 0x78;
     }
     if (dog->mStateFrames <= timeOut) {
@@ -252,7 +252,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         RewardDogCommandedTrick(dog, *(s8 *) &pointIndex);
     }
     if (IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
-        if (gFieldSetup->mMode != 0x11) {
+        if (gFieldSetup->mMode != FIELD_MODE_EVENT_DOG) {
             SetDogCommandedTrick(dog, FindDogTrickSlot(dog, (u16) (dog->mAction - 0xc), dog->mActionVariant));
             SetDogActionIfFree(dog, DOG_ACTION_KEEP_POSE, (pose + 1) & 0xff);
         } else {
@@ -303,7 +303,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
                 timeOut -= 0x12c;
                 break;
         }
-        if (gFieldSetup->mMode == 0xa) {
+        if (gFieldSetup->mMode == FIELD_MODE_WALK_PARK) {
             timeOut -= 0x12c;
         }
         isTimedOut = poseFrames > timeOut;

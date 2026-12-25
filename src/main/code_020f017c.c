@@ -24,7 +24,7 @@ static inline struct ItemListScene *GetItemListScene(struct Console *console) {
 void ResetItemListSelection(void) {
     s32 i;
 
-    if (gConsole->mScene != 7) {
+    if (gConsole->mScene != SCENE_ITEM_LIST) {
         return;
     }
     for (i = 0; i < 6; i++) {

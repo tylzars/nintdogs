@@ -17,8 +17,8 @@ void RequestFieldItemLoad(struct FieldControl *field) {
     if (field->mItemId == ITEM_KIND_NONE) {
         return;
     }
-    if (field->mItemLoadState == 0) {
-        field->mItemLoadState = 1;
+    if (field->mItemLoadState == FIELD_ITEM_LOAD_NONE) {
+        field->mItemLoadState = FIELD_ITEM_LOAD_PENDING;
         return;
     }
     RequestFieldItemCreate(field);

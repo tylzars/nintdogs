@@ -143,7 +143,7 @@ BOOL PickDogNextState(struct DogObject *dog) {
     s32 mode;
 
     mode = gFieldSetup->mMode;
-    if (mode == 1 || mode == 4) {
+    if (mode == FIELD_MODE_DISC_DOG_COMPE || mode == FIELD_MODE_DOG_SHOW) {
         return PickDogRandomState(dog);
     }
     if (dog->mDogIndex == GetSelectedDogIndex() && dog->mDogIndex == GetFocusDogIndex()) {

@@ -112,7 +112,7 @@ void ResetMapSceneButtons(void) {
     struct MenuScene *scene;
 
     console = gConsole;
-    if (console->mScene != 6) {
+    if (console->mScene != SCENE_MAP) {
         return;
     }
     scene = GetMapScene(console);

@@ -29,7 +29,7 @@ void EnterDogBringItemWalk(struct DogObject *dog) {
     dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
-    if (fieldMode != 1) {
+    if (fieldMode != FIELD_MODE_DISC_DOG_COMPE) {
         return;
     }
     SetScriptLineByTimeLeft(fieldMode);
@@ -47,7 +47,7 @@ void EnterDogBringItemTrot(struct DogObject *dog) {
     dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
-    if (fieldMode != 1) {
+    if (fieldMode != FIELD_MODE_DISC_DOG_COMPE) {
         return;
     }
     SetScriptLineByTimeLeft(fieldMode);
@@ -65,7 +65,7 @@ void EnterDogBringItemRunA(struct DogObject *dog) {
     dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
-    if (fieldMode != 1) {
+    if (fieldMode != FIELD_MODE_DISC_DOG_COMPE) {
         return;
     }
     SetScriptLineByTimeLeft(fieldMode);
@@ -83,7 +83,7 @@ void EnterDogBringItemRunD(struct DogObject *dog) {
     dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
-    if (fieldMode != 1) {
+    if (fieldMode != FIELD_MODE_DISC_DOG_COMPE) {
         return;
     }
     SetScriptLineByTimeLeft(fieldMode);
@@ -101,7 +101,7 @@ void EnterDogBringItemRunB(struct DogObject *dog) {
     dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
-    if (fieldMode != 1) {
+    if (fieldMode != FIELD_MODE_DISC_DOG_COMPE) {
         return;
     }
     SetScriptLineByTimeLeft(fieldMode);
@@ -119,7 +119,7 @@ void EnterDogBringItemRunC(struct DogObject *dog) {
     dog->mItemGripFlags |= DOG_GRIP_KEEP;
     AddDogToFrontRow(dog);
     fieldMode = gFieldSetup->mMode;
-    if (fieldMode != 1) {
+    if (fieldMode != FIELD_MODE_DISC_DOG_COMPE) {
         return;
     }
     SetScriptLineByTimeLeft(fieldMode);

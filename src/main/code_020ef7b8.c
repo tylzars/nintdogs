@@ -168,7 +168,7 @@ void SetupMainMenuSceneEnter(struct MenuScene *scene) {
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     LoadConsoleSubBg(0xd, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
-    if (gConsole->mPrevScene == 3) {
+    if (gConsole->mPrevScene == SCENE_HOME) {
         StartSlideIn(&scene->mButtonSlide0);
         StartSlideIn(&scene->mButtonSlide1);
         StartSlideIn(&scene->mButtonSlide2);
@@ -232,24 +232,24 @@ void UpdateMainMenuSceneLeave(struct MenuScene *scene) {
 
 void UpdateMapSceneButtons(struct MenuScene *scene) {
     if (UpdateButton(&scene->mButton0)) {
-        gConsole->mMapChoice = 1;
+        gConsole->mMapChoice = MAP_CHOICE_REFORM_SHOP;
         SetCellListVisible(2, gMapButtonCells1, FALSE);
     }
     if (UpdateButton(&scene->mButton1)) {
-        gConsole->mMapChoice = 2;
+        gConsole->mMapChoice = MAP_CHOICE_SHOP;
         SetCellListVisible(2, gMapButtonCells3, FALSE);
     }
     if (UpdateButton(&scene->mButton2)) {
-        gConsole->mMapChoice = 3;
+        gConsole->mMapChoice = MAP_CHOICE_RECYCLE_SHOP;
         SetCellListVisible(2, gMapButtonCells2, FALSE);
     }
     if (UpdateButton(&scene->mButton3)) {
-        gConsole->mMapChoice = 4;
+        gConsole->mMapChoice = MAP_CHOICE_HOTEL;
         SetCellListVisible(2, gMapButtonCells0, FALSE);
     }
     if (!UpdateButton(&scene->mButton4)) {
         return;
     }
-    gConsole->mMapChoice = 5;
+    gConsole->mMapChoice = MAP_CHOICE_KENNEL;
     SetCellListVisible(2, gMapButtonCells4, FALSE);
 }

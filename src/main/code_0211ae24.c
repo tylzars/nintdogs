@@ -53,7 +53,7 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     for (i = 0; i < 4; i++) {
         scene->mButtonBaseY[i] = GetCellLayoutY(2, gOptionTopButtonCellIds[i]);
     }
-    if (gConsole->mPrevScene == 5) {
+    if (gConsole->mPrevScene == SCENE_MAIN_MENU) {
         *savedChoice = -2;
     }
     for (i = 0; i < 4; i++) {
@@ -212,16 +212,16 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             *savedChoice = scene->mChoice;
             switch (*savedChoice) {
                 case 0:
-                    RequestConsoleScene(0x11);
+                    RequestConsoleScene(SCENE_OWNER_INFO);
                     break;
                 case 1:
                     RequestFriendListScene();
                     break;
                 case 2:
-                    RequestConsoleScene(0x15);
+                    RequestConsoleScene(SCENE_BEST_RECORDS);
                     break;
                 case 3:
-                    RequestConsoleScene(0x10);
+                    RequestConsoleScene(SCENE_OPTION_SYSTEM);
                     break;
             }
             break;

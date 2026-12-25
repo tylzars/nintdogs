@@ -2,6 +2,11 @@
 
 #include "code_02071e20.h"
 
+#define OVERLAY_ENTRY_SHOP 0x15
+#define OVERLAY_ENTRY_TRAINING_BOOK 0x19
+
+#define OVERLAY_ENTRY_NONE (-1)
+
 struct SaveArea;
 struct DogSaveData;
 struct OwnerProfile;

@@ -83,7 +83,7 @@ void UpdateKeepTrickButton(struct KeepState *keep) {
                 }
             } else {
                 scene = console->mScene;
-                if (scene != 3 && !IsPiano2DItemScene_inline(scene)) {
+                if (scene != SCENE_HOME && !IsPiano2DItemScene_inline(scene)) {
                     subState = 0;
                 } else {
                     subState = GetKeepTrickButtonState_inline(selected, managerFlag);

@@ -115,7 +115,8 @@ void UpdateDogCameraActive(struct DogCamera *camera) {
                 break;
         }
     }
-    if ((u16) (gKeyState.mPressed & KEY_MASK_ALL) != 0 || gFieldControl->mHeardIndex != -1 || camera->mDogIndex != -1) {
+    if ((u16) (gKeyState.mPressed & KEY_MASK_ALL) != 0 || gFieldControl->mHeardIndex != FIELD_HEARD_NONE ||
+        camera->mDogIndex != -1) {
         idle->mIdleTimer = DOG_CAMERA_IDLE_FRAME_COUNT;
     }
     idle->mIdleTimer--;
@@ -152,7 +153,7 @@ void UpdateDogCameraIdle(struct DogCamera *camera) {
         RequestDogCameraCut(camera);
         idle->mShotTimer = DOG_CAMERA_VIEW_FRAME_COUNT;
     }
-    if ((u16) (gKeyState.mPressed & KEY_MASK_ALL) == 0 && gFieldControl->mHeardIndex == -1) {
+    if ((u16) (gKeyState.mPressed & KEY_MASK_ALL) == 0 && gFieldControl->mHeardIndex == FIELD_HEARD_NONE) {
         return;
     }
     ResetDogCameraIdle_inline(camera);

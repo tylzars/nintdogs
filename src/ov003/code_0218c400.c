@@ -58,7 +58,7 @@ BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
     switch (pose) {
         case DOG_POSE_STAND:
             mode = gFieldSetup->mMode;
-            if (mode == 1 || mode == 4) {
+            if (mode == FIELD_MODE_DISC_DOG_COMPE || mode == FIELD_MODE_DOG_SHOW) {
                 SetDogState(dog, DOG_STATE_SCATTERED_VIEW_SPOT_WALK);
                 return TRUE;
             }

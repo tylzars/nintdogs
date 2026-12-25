@@ -4,6 +4,8 @@
 #include "main/code_020f9db8.h"
 #include "main/code_02102570.h"
 #include "main/code_020d8594.h"
+#include "main/code_020dbb00.h"
+#include "main/code_021081f0.h"
 
 static inline void StartScriptLineMessage(struct ScriptScene *scene, s32 fileIndex, s32 messageId, s32 variantIndex) {
     struct FieldSetup *record;
@@ -14,7 +16,7 @@ static inline void StartScriptLineMessage(struct ScriptScene *scene, s32 fileInd
     dogSlot = -1;
     record = gFieldSetup;
     kind = record->mMode;
-    if (kind == 1 || kind == 3 || kind == 0x8003) {
+    if (kind == FIELD_MODE_DISC_DOG_COMPE || kind == FIELD_MODE_AGILITY || kind == FIELD_MODE_COMPE_END) {
         dogSlot = record->mDogIndex;
     }
     if (dogSlot >= 0) {

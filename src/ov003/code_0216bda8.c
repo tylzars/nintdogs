@@ -275,7 +275,7 @@ void EnterDogCarryTrophyToSpot(struct DogObject *dog) {
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
     dog->mItemGripFlags |= DOG_GRIP_KEEP;
-    toolEntry = GetMapToolEntry(9, 0);
+    toolEntry = GetMapToolEntry(MAP_GROUP_OBSTACLES, 0);
     if (toolEntry == NULL) {
         return;
     }

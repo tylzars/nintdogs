@@ -12,7 +12,7 @@ void UpdateKennelTopSceneLeave(void) {
     struct Console *console;
 
     console = gConsole;
-    if (console->mNextScene == 0x17) {
+    if (console->mNextScene == SCENE_SHOP) {
         if (console->mFadeLevel == 0) {
             console->mLeaveDone = TRUE;
         }

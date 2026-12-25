@@ -18,14 +18,14 @@
 struct ItemView3d *gItemView3d = NULL;
 
 void SetupOptionTopSceneEnter(void) {
-    if (gConsole->mPrevScene != 5) {
+    if (gConsole->mPrevScene != SCENE_MAIN_MENU) {
         return;
     }
     StartSubFadeToClear(0x14);
 }
 
 void UpdateOptionTopSceneEnter(void) {
-    if (gConsole->mPrevScene == 5) {
+    if (gConsole->mPrevScene == SCENE_MAIN_MENU) {
         if (IsSubBrightnessFadeClear()) {
             return;
         }

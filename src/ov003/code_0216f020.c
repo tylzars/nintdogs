@@ -39,7 +39,7 @@ static inline void UpdateDogLearnedPoseState_inline(struct DogObject *dog, s32 n
         return;
     }
     if (IsMode11Settle4Dog(dog) != FALSE) {
-        SetTutorialDogAction(3);
+        SetTutorialDogAction(TUTORIAL_SIGNAL_TRICK_LEARNED);
     }
     SetLearnedTrick(dog->mDogIndex, dog->mLessonTrickIndex);
     SetDogAction(dog, DOG_ACTION_LEARNED, 1);

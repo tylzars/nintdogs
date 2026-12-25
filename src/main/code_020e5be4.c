@@ -145,8 +145,8 @@ void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *arg
 void StartAgilityRun(void) {
     s32 soundId;
 
-    RequestFieldState(gFieldControl, 0x1c);
-    StartFieldLeave(gFieldControl, 0);
+    RequestFieldState(gFieldControl, FIELD_STATE_AGILITY_RUN);
+    StartFieldLeave(gFieldControl, FIELD_LEAVE_NONE);
     soundId = GetAgLevelSoundId();
     if (soundId >= 0) {
         PlayMusicEx(soundId, 0x7f, 0);
@@ -160,12 +160,12 @@ void UpdateAgilityWaitFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
@@ -179,18 +179,18 @@ void UpdateAgilityEndFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 1:
-        case 2:
-        case 3:
+        case FIELD_STEP_MAIN:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -206,12 +206,12 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
     struct FieldControl *inputControl;
 
     if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
-        RequestFieldState(control, 0xa);
-        StartFieldLeave(control, 0);
+        RequestFieldState(control, FIELD_STATE_LEAVE_CONFIRM);
+        StartFieldLeave(control, FIELD_LEAVE_NONE);
         fieldControl = gFieldControl;
-        fieldControl->mFlags &= ~1;
+        fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
         inputControl = gFieldControl;
-        inputControl->mFlags &= ~2;
+        inputControl->mFlags &= ~FIELD_FLAG_HEARING;
         return;
     }
     courseEvent = GetAgilityObstacleResult();
@@ -253,8 +253,8 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
     if (control->mCourseResult == AGILITY_END_NONE) {
         return;
     }
-    RequestFieldState(gFieldControl, 0x1d);
-    StartFieldLeave(gFieldControl, 0);
+    RequestFieldState(gFieldControl, FIELD_STATE_AGILITY_END);
+    StartFieldLeave(gFieldControl, FIELD_LEAVE_NONE);
     SetAgiMapVisible(0);
 }
 
@@ -268,7 +268,7 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
@@ -279,19 +279,19 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
                 control->mRunStep = 0;
             }
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             step = control->mRunStep;
             switch (step) {
                 default:
                     return;
                 case 0:
-                    if (control->mLeaveTimer == -3) {
-                        RequestFieldState(control, 0xa);
-                        StartFieldLeave(control, 0);
+                    if (control->mLeaveTimer == FIELD_TIMER_EXPIRED) {
+                        RequestFieldState(control, FIELD_STATE_LEAVE_CONFIRM);
+                        StartFieldLeave(control, FIELD_LEAVE_NONE);
                         fieldControl = gFieldControl;
-                        fieldControl->mFlags &= ~1;
+                        fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
                         inputControl = gFieldControl;
-                        inputControl->mFlags &= ~2;
+                        inputControl->mFlags &= ~FIELD_FLAG_HEARING;
                         return;
                     }
                     UpdateAgilityRunCourse(control);
@@ -301,24 +301,24 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
                         return;
                     }
                     control->mRunStep = 0;
-                    if (control->mLeaveTimer == -2) {
+                    if (control->mLeaveTimer == FIELD_TIMER_ARMED) {
                         control->mLeaveTimer = 0x8ca0;
                     }
                     startControl = gFieldControl;
-                    startControl->mFlags |= 1;
+                    startControl->mFlags |= FIELD_FLAG_TOUCH;
                     endControl = gFieldControl;
-                    endControl->mFlags |= 2;
+                    endControl->mFlags |= FIELD_FLAG_HEARING;
                     return;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -348,30 +348,30 @@ u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant) {
 
 void UpdateWalkRouteFieldState(struct FieldControl *control) {
     switch (control->mStep) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (IsWalkRouteClosed()) {
-                RequestFieldState(control, 0x29);
-                StartFieldLeave(control, 1);
+                RequestFieldState(control, FIELD_STATE_WALK_ROUTE_CONFIRM);
+                StartFieldLeave(control, FIELD_LEAVE_WIPE);
                 return;
             }
             if (GetWalkReadyEvent() != 0) {
                 return;
             }
-            control->mStep = 2;
+            control->mStep = FIELD_STEP_END_FIELD;
             control->mStateFrames = 0;
-            control->mExitCode = 7;
+            control->mExitCode = FIELD_EXIT_HOME;
             return;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -384,10 +384,10 @@ void UpdateWalkRouteConfirmFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             TryFinishFieldEnter(control);
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             window = gMessageWindow;
             if (!window->mIsClosed) {
                 return;
@@ -397,23 +397,23 @@ void UpdateWalkRouteConfirmFieldState(struct FieldControl *control) {
                 default:
                     return;
                 case 0:
-                    RequestFieldState(control, 0x2a);
-                    StartFieldLeave(control, 0);
+                    RequestFieldState(control, FIELD_STATE_WALK_MAP);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     return;
                 case 1:
-                    RequestFieldState(control, 0x28);
-                    StartFieldLeave(control, 1);
+                    RequestFieldState(control, FIELD_STATE_WALK_ROUTE);
+                    StartFieldLeave(control, FIELD_LEAVE_WIPE);
                     return;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }
@@ -427,31 +427,31 @@ BOOL TryLeaveWalkMap(struct FieldControl *control) {
     leaving = FALSE;
     switch (walkEvent) {
         case 2:
-            RequestFieldState(control, 0x2b);
+            RequestFieldState(control, FIELD_STATE_WALK_RETURN);
             leaving = TRUE;
             break;
         case 3:
-            control->mStep = 2;
+            control->mStep = FIELD_STEP_END_FIELD;
             control->mStateFrames = 0;
-            control->mExitCode = 0xb;
+            control->mExitCode = FIELD_EXIT_WALK_PARK;
             leaving = TRUE;
             break;
         case 4:
-            control->mStep = 2;
+            control->mStep = FIELD_STEP_END_FIELD;
             control->mStateFrames = 0;
-            control->mExitCode = 4;
+            control->mExitCode = FIELD_EXIT_AGILITY;
             leaving = TRUE;
             break;
         case 5:
-            control->mStep = 2;
+            control->mStep = FIELD_STEP_END_FIELD;
             control->mStateFrames = 0;
-            control->mExitCode = 0xf;
+            control->mExitCode = FIELD_EXIT_DISCOUNT_SHOP;
             leaving = TRUE;
             break;
         case 6:
-            control->mStep = 2;
+            control->mStep = FIELD_STEP_END_FIELD;
             control->mStateFrames = 0;
-            control->mExitCode = 0x12;
+            control->mExitCode = FIELD_EXIT_WALK_MEET;
             leaving = TRUE;
             break;
     }
@@ -467,17 +467,17 @@ void UpdateWalkMapFieldState(struct FieldControl *control) {
 
     phase = control->mStep;
     switch (phase) {
-        case 0:
+        case FIELD_STEP_ENTER:
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
             SetWalkDogAction82();
             fieldControl = gFieldControl;
-            fieldControl->mFlags |= 1;
+            fieldControl->mFlags |= FIELD_FLAG_TOUCH;
             inputControl = gFieldControl;
-            inputControl->mFlags |= 2;
+            inputControl->mFlags |= FIELD_FLAG_HEARING;
             return;
-        case 1:
+        case FIELD_STEP_MAIN:
             if (TryStartNewItem(control)) {
                 return;
             }
@@ -504,14 +504,14 @@ void UpdateWalkMapFieldState(struct FieldControl *control) {
                     return;
             }
             break;
-        case 4:
+        case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
                 return;
             }
             EnterNextFieldState(control);
             return;
-        case 2:
-        case 3:
+        case FIELD_STEP_END_FIELD:
+        case FIELD_STEP_DOG_REACT:
         default:
             return;
     }

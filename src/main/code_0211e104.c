@@ -8,6 +8,7 @@
 #include "ov004/code_0216279c.h"
 #include "registers.h"
 #include "main/code_020ee564.h"
+#include "main/code_020d8594.h"
 
 void OwnerInfoSceneBeforeTransfer(struct OwnerInfoScene *scene) {
     s32 state;
@@ -54,7 +55,7 @@ void UpdateOwnerInfoSceneLeave(void) {
 }
 
 BOOL IsTakeWalkActive(void) {
-    if (gLoadedOverlayIndex != 0x16) {
+    if (gLoadedOverlayIndex != OVERLAY_ENTRY_WALK) {
         return FALSE;
     }
     return IsWalkMapLoaded();
