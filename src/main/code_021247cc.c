@@ -10,6 +10,7 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_021081f0.h"
+#include "main/code_02124520.h"
 
 const s32 gBestRecordsButtonHiddenX[3] = {-0x100000, -0x140000, -0x180000};
 const struct RankCellIds gBestRecordsRankCellIds[4] = {{{0, 1, 2}}, {{3, 4, 5}}, {{6, 7, 8}}, {{9, 10, 11}}};

@@ -1,7 +1,6 @@
 #include "code_02056110.h"
 #include "main/code_020208f4.h"
 #include "main/code_02057148.h"
-#include "ov003/code_02172200.h"
 
 BOOL PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *otherDog) {
     switch (PickDogReactionAndAdjust(dog, otherDog)) {

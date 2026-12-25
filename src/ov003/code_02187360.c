@@ -1,7 +1,6 @@
 #include "ov003/code_02187360.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02189794.h"
-#include "ov003/code_02172200.h"
 #include "ov003/code_0218c834.h"
 
 BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isDone) {

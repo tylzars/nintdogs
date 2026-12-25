@@ -1,6 +1,5 @@
 #include "main/code_020526c4.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
     struct DogObject *target;

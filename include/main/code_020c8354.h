@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct ModelLoader;
 struct View3d;
 
 #define ITEM_MODEL_BUBBLE 0x1d
@@ -15,9 +16,6 @@ struct View3d;
 #define ITEM_MODEL_WATER 0x32
 #define ITEM_MODEL_MILK 0x33
 #define ITEM_MODEL_SHADOW 0x5e
-
-struct ModelLoader;
-struct DogObject;
 
 extern char *gItemArcMountNames[];
 

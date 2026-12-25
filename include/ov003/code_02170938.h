@@ -1,9 +1,6 @@
 #pragma once
 
 #include "code_020a5ee4.h"
-#include "ov003/code_02172200.h"
-
-struct DogObject;
 
 void UpdateDogLessonNotYetSleepRightB(struct DogObject *dog);
 void UpdateDogLessonNotYetBellyUpLeft(struct DogObject *dog);

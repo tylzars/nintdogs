@@ -3,7 +3,6 @@
 #include "code_02087a3c.h"
 #include "code_02087f84.h"
 #include "code_02087670.h"
-#include "code_02087f84.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

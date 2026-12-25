@@ -2,8 +2,6 @@
 
 #include "code_02071e20.h"
 
-struct View3d;
-
 struct RelayRecord {
     /* 0000 */ u8 pad_00[0x74f2];
     /* 74f2 */ u8 mMacAddress[6];

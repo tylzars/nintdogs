@@ -1,6 +1,5 @@
 #include "code_02057764.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 static inline BOOL TryStartDogStateAtOtherDog_inline(struct DogObject *dog, struct DogObject *other, s32 state) {
     if (other == NULL) {

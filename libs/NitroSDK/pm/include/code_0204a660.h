@@ -2,8 +2,6 @@
 
 #include "main/code_020208f4.h"
 
-struct DogObject;
-
 void UpdateDogCircleReplyWait(struct DogObject *dog);
 void UpdateDogCircleReplyKeepAway(struct DogObject *dog);
 void UpdateDogCircleReplyCircle(struct DogObject *dog);

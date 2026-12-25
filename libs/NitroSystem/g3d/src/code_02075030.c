@@ -1,6 +1,5 @@
 #include "code_02075030.h"
 #include "code_0207782c.h"
-#include "code_02002e40.h"
 #include "animation_object_calc.h"
 #include "code_02067ef8.h"
 #include "code_0207470c.h"
@@ -15,6 +14,8 @@
 #include "data_02151ec0.h"
 #include "fixed_divide_and_square_root.h"
 #include "code_0207a9f8.h"
+#include "code_0206cbc4.h"
+#include "linked_list_add_remove_and_walk.h"
 
 NNSG3dRS *NNS_G3dRS;
 

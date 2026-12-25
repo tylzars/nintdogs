@@ -3,7 +3,6 @@
 #include "code_0200615c.h"
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_0206cbc4.h"
 #include "main/code_020d21e4.h"
 #include "code_020652a4.h"
 #include "code_020681f8.h"
@@ -15,6 +14,7 @@
 #include "main/code_020ca670.h"
 #include "main/code_020cce14.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 u16 gEventMessagePalette[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
 struct EventMessageScreen *gEventMessageScreen;

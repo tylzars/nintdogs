@@ -12,6 +12,8 @@
 #include "ov010/code_0215a0a0_ov010.h"
 #include "registers.h"
 #include "code_0206906c.h"
+#include "code_0206b374.h"
+#include "code_02002e40.h"
 
 void NopSlotGraphCallback0(void) {}
 

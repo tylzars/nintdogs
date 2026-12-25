@@ -5,10 +5,7 @@
 #include "ov003/code_02187360.h"
 #include "ov003/code_02189794.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
-#include "ov003/code_02172200.h"
 #include "ov003/code_0218c834.h"
-#include "code_02006fd8.h"
 
 void UpdateDogSettleBowLieRight(struct DogObject *dog) {
     UpdateDogSettleBow_inline(dog, IsDogAnimAtEnd(dog), 0xf2);

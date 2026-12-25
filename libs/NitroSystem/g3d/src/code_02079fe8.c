@@ -1,5 +1,4 @@
 #include "code_02079fe8.h"
-#include "sound_archive_open_and_lookup.h"
 
 u16 GetMatColAnmuAlphaValue_(const NNSG3dResMatCAnm *pAnm, u32 info, u32 frame) {
     const u8 *values;

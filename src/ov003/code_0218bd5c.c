@@ -1,6 +1,5 @@
 #include "ov003/code_0218bd5c.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 BOOL PickDogCurrentKindState(struct DogObject *dog) {
     switch (dog->mCurrentKind) {

@@ -2,6 +2,10 @@
 
 #include "code_02071e20.h"
 
+struct SaveArea;
+struct DogSaveData;
+struct OwnerProfile;
+
 #define MESSAGE_ID_NO_DOG 0x44e
 #define MESSAGE_ID_SAVING 0x4b0
 #define MESSAGE_ID_SAVE_CARD_ERROR 0x838
@@ -11,10 +15,6 @@
 #define OVERLAY_ENTRY_TRAINING_BOOK 0x19
 
 #define OVERLAY_ENTRY_NONE (-1)
-
-struct SaveArea;
-struct DogSaveData;
-struct OwnerProfile;
 
 struct OverlayEntry {
     /* 0 */ s32 mOverlayId;

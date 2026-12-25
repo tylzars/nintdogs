@@ -10,8 +10,8 @@
 #include "main/code_020fe530.h"
 #include "main/code_02123cfc.h"
 #include "main/code_021247cc.h"
-#include "registers.h"
 #include "main/code_0211b514.h"
+#include "main/code_02124520.h"
 
 const u8 gBestRecordsButtonCellIds[4] = {0x18, 0x19, 0x1a, 0};
 const u8 gBestRecordsButtonRectIds[4] = {0, 1, 2, 0};

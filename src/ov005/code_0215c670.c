@@ -4,7 +4,6 @@
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
-#include "ov003/code_02172200.h"
 
 static inline BOOL IsBrushItem_inline(struct ItemObject *item) {
     if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_BRUSH) {

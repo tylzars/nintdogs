@@ -1,5 +1,6 @@
 #include "code_020661d0.h"
 #include "registers.h"
+#include "code_020653c8.h"
 
 // Waits for the card to be idle, then writes the 8 command bytes of a ROM operation, high byte first.
 void CARDi_SetRomOp(u32 cmd1, u32 cmd2) {

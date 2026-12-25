@@ -4,7 +4,6 @@
 #include "main/code_02102570.h"
 #include "main/data_02131b24.h"
 #include "graphic_resource_unpack.h"
-#include "screen_data_unpack.h"
 
 struct WalkNpcLevels {
     /* 0 */ s32 mLevels[8];

@@ -5,11 +5,8 @@
 #include "ov003/code_02184f9c.h"
 #include "ov003/code_02187360.h"
 #include "ov003/code_02189794.h"
-#include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
-#include "ov003/code_02172200.h"
 #include "ov003/code_0218c834.h"
-#include "code_02006fd8.h"
 
 void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
     if (UpdateDogSideHold(dog, 3, side)) {

@@ -1,7 +1,6 @@
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
-#include "ov003/code_02172200.h"
 
 void UpdateDogStandAToUntouchedStandB(struct DogObject *dog) {
     UpdateDogFacingUntilAnimEnd(dog, 0xee);

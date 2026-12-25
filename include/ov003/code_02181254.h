@@ -2,11 +2,11 @@
 
 #include "types.h"
 
+struct DogObject;
+
 #define DOG_FACE_CAMERA 1
 #define DOG_FACE_RIGHT_OF_CAMERA 2
 #define DOG_FACE_LEFT_OF_CAMERA 3
-
-struct DogObject;
 
 void UpdateDogTimedSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 startFrame, s16 endFrame,
                                  s32 sideSpeed);

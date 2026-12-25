@@ -16,8 +16,6 @@
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
 #include "code_020748c0.h"
-#include "main/code_020dbb00.h"
-#include "ov003/code_02172200.h"
 #define DOG_EMITTER_SLOT_COUNT 7
 
 #define PATH_POINT_CAMERA_MAP_TOOL 1

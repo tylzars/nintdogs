@@ -1,6 +1,5 @@
 #include "code_020852e0.h"
 #include "code_020a5ee4.h"
-#include "code_0206cbc4.h"
 #include "itcm/code_01ff8058.h"
 #include "data_02134fa8.h"
 #include "code_020033f8.h"
@@ -18,7 +17,6 @@
 #include "code_02094d9c.h"
 #include "fixed_arctangent.h"
 #include "main/code_020ce1d4.h"
-#include "main/code_020dbb00.h"
 #include "main/code_02115084.h"
 #include "code_0206810c.h"
 #include "itcm/code_01ffde40.h"
@@ -48,14 +46,16 @@
 #include "data_02139014.h"
 #include "code_020a6ff8.h"
 #include "ov006/code_021612f0.h"
-#include "code_02090d30.h"
 #include "code_0205ece8.h"
 #include "main/data_0212c9dc.h"
 #include "sin_cos_table.h"
 #include "itcm/code_01ffe698.h"
 #include "main/code_02111ea4.h"
 #include "ov004/code_0216d79c.h"
-#include "ov003/code_02172200.h"
+#include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
+#include "code_020681f8.h"
+#include "code_020748c0.h"
 
 #define DOG_EFFECT_NONE 0
 #define DOG_EFFECT_LESSON 1

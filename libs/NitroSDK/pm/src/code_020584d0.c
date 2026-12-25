@@ -1,5 +1,4 @@
 #include "code_020584d0.h"
-#include "main/code_020208f4.h"
 #include "code_02006fd8.h"
 
 static inline void EnterDogEarRandomStepState(struct DogObject *dog) {

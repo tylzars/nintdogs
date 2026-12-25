@@ -1,6 +1,5 @@
 #include "code_0204e4c4.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 BOOL StartRandomDogChase(struct DogObject *dog) {
     switch (PickDogRandomLevel(dog)) {

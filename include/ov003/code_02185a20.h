@@ -2,10 +2,6 @@
 
 #include "ov003/code_02189794.h"
 
-#include "types.h"
-
-struct DogObject;
-
 void UpdateDogNecomaneLeftSit(struct DogObject *dog);
 void UpdateDogNecomaneRightSit(struct DogObject *dog);
 void UpdateDogNecomaneLeftDown(struct DogObject *dog);

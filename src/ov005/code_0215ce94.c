@@ -5,7 +5,6 @@
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
-#include "ov003/code_02172200.h"
 
 void UpdateDogBrushSitLeftCToSitLeft(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {

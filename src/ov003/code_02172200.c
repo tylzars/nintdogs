@@ -1,11 +1,8 @@
-#include "ov003/code_02172200.h"
 #include "code_02007de4.h"
 #include "code_020a5ee4.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020ea53c.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
-#include "code_02006fd8.h"
 
 BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 twistAngle) {
     BOOL done;

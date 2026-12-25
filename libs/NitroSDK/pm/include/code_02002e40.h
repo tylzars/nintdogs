@@ -3,6 +3,8 @@
 #include "code_02071e20.h"
 #include "thread_creation_and_scheduling.h"
 
+struct ExceptionContext;
+
 #define SCRIPT_LINE_NONE 0
 #define SCRIPT_LINE_SCENE_ONLY 2
 #define SCRIPT_LINE_DC_START 7
@@ -65,8 +67,6 @@
 #define DS_SCRIPT_STATE_FREE_JUDGE_WAIT 0x19
 #define DS_SCRIPT_STATE_FREE_JUDGE 0x1a
 
-struct ExceptionContext;
-
 struct HeapCall {
     /* 00 */ const char *mName;
     /* 04 */ s32 mOverlayId;
@@ -123,6 +123,4 @@ struct HeapCall *GetCurrentHeapCall(void);
 void *GetHeap(struct HeapCall *call);
 void *GetArena4Heap(struct HeapCall *call);
 s32 DC_StoreAll(void);
-s32 MIi_CpuClearFast(s32 data, void *dest, s32 size);
 s32 _ll_udiv();
-void MIi_CpuClear32(u32 data, void *dest, u32 size);

@@ -2,10 +2,7 @@
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_021805a8.h"
 #include "ov003/code_02187360.h"
-#include "ov003/code_02189794.h"
-#include "main/code_020dc7dc.h"
 #include "ov003/code_0218c834.h"
-#include "code_02006fd8.h"
 
 void UpdateDogNecomaneLeftSit(struct DogObject *dog) {
     UpdateDogNecomaneHold_inline(dog, 3, 0x16f);

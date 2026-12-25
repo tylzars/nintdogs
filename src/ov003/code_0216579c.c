@@ -1,7 +1,4 @@
 #include "ov003/code_0216579c.h"
-#include "main/code_020208f4.h"
-#include "fixed_divide_and_square_root.h"
-#include "itcm/code_01ff8058.h"
 #include "code_02006fd8.h"
 
 void EnterDogToViewSpotPickGait(struct DogObject *dog) {

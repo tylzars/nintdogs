@@ -3,7 +3,7 @@
 #include "dma_copy_fill_wait_6.h"
 #include "registers.h"
 #include "code_02068744.h"
-#include "code_02002e40.h"
+#include "code_0206cbc4.h"
 
 void MIi_CpuClear32(u32 data, void *dest, u32 size);
 

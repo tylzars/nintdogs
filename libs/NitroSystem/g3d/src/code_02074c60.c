@@ -3,8 +3,8 @@
 #include "code_02067ef8.h"
 #include "code_0206810c.h"
 #include "code_02074f64.h"
-#include "code_02002e40.h"
 #include "code_0207a9f8.h"
+#include "code_0206cbc4.h"
 
 BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
     s32 singleMapValue;

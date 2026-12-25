@@ -1,7 +1,6 @@
 #include "code_02006fd8.h"
 #include "code_020033f8.h"
 #include "fixed_divide_and_square_root.h"
-#include "code_0206cbc4.h"
 #include "color_blend_and_background_affine.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"

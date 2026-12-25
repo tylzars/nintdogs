@@ -9,7 +9,8 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_02172200.h"
 
-struct View3d;
+struct DogLoader;
+struct ItemObject;
 
 #define DOG_WALK_DODGE_DOGS 0x80
 #define DOG_WALK_EASE_TURN 0x100
@@ -257,8 +258,19 @@ struct View3d;
 #define DOG_SUB_POSE_AOM_R 0xe
 #define DOG_SUB_POSE_CHECK_ONLY 0xf
 
-struct DogLoader;
-struct ItemObject;
+// bits of DogObject::mCollisionMask: what the dog collides with
+#define DOG_COLLIDE_BOXES 1
+#define DOG_COLLIDE_KEEP_INSIDE 2
+#define DOG_COLLIDE_SPHERES 4
+#define DOG_COLLIDE_SEESAWS 8
+#define DOG_COLLIDE_BOUNDARY 0x10
+
+// bits of DogObject::mCollisionFlags above the bit per colliding dog: what the dog touched
+#define DOG_COLLIDED_BOUNDARY 0x80000000
+#define DOG_COLLIDED_FLOOR 0x40000000
+#define DOG_COLLIDED_OBSTACLE 0x20000000
+#define DOG_COLLIDED_SEESAW_TOP 0x10000000
+#define DOG_COLLIDED_SEESAW_SIDE 0x8000000
 
 struct DogPetEmitterPointIndices {
     /* 0 */ u8 mPointIndices[3];
@@ -396,20 +408,6 @@ struct DogCounters {
     /* 1c */ u16 mOffPointFrames;
     /* 1e */ u16 mTouchMoveLevel;
 };
-
-// bits of DogObject::mCollisionMask: what the dog collides with
-#define DOG_COLLIDE_BOXES 1
-#define DOG_COLLIDE_KEEP_INSIDE 2
-#define DOG_COLLIDE_SPHERES 4
-#define DOG_COLLIDE_SEESAWS 8
-#define DOG_COLLIDE_BOUNDARY 0x10
-
-// bits of DogObject::mCollisionFlags above the bit per colliding dog: what the dog touched
-#define DOG_COLLIDED_BOUNDARY 0x80000000
-#define DOG_COLLIDED_FLOOR 0x40000000
-#define DOG_COLLIDED_OBSTACLE 0x20000000
-#define DOG_COLLIDED_SEESAW_TOP 0x10000000
-#define DOG_COLLIDED_SEESAW_SIDE 0x8000000
 
 struct DogObject {
     /* 000 */ struct ModelObject mModelObject;
@@ -1343,7 +1341,6 @@ void PoseDogLeftFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void PoseDogRightFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void StoreDogLeftHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void StoreDogRightHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);
-s32 MIi_CpuCopyFast(void *src, void *dest, s32 size);
 void MI_Copy48B(const void *pSrc, void *pDest);
 void MTX_Identity43_(MtxFx43 *dst);
 void MTX_RotY43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);

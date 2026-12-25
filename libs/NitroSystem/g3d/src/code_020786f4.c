@@ -1,5 +1,4 @@
 #include "code_020786f4.h"
-#include "sound_archive_open_and_lookup.h"
 
 void *GetFileEntryByIndex(NNSG3dResFileHeader *file, u32 index) {
     NNSG3dResAnmSet *animSet = PTR_AT(NNSG3dResAnmSet, file, *PTR_AT(s32, file, file->mHeaderSize));

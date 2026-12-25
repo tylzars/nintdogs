@@ -1,8 +1,6 @@
 #include "code_02066a6c.h"
 #include "code_020676f4.h"
-#include "code_0206810c.h"
 #include "fixed_divide_and_square_root.h"
-#include "code_02066d64.h"
 
 // Inverts a 3x3 matrix; returns -1 when the determinant is 0.
 s32 ComputeInverseMtx33(const MtxFx33 *src, MtxFx33 *dst) {

@@ -6,7 +6,6 @@
 #include "main/code_020208f4.h"
 #include "code_02066568.h"
 #include "code_0206b9f4.h"
-#include "code_0206cbc4.h"
 #include "code_0208e824.h"
 #include "code_02094d9c.h"
 #include "code_020a60fc.h"
@@ -26,7 +25,6 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "tick_counter_and_alarm_init.h"
 #include "vram_transfer_queue.h"
-#include "main/code_020dbb00.h"
 
 static inline void UploadFieldFrame_inline(void) {
     struct OamBuffer *mainOam;

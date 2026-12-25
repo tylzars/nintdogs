@@ -1,5 +1,4 @@
 #include "code_02065194.h"
-#include "code_0206b374.h"
 #include "code_020bd3bc.h"
 #include "wireless_link_level_and_channels.h"
 #include "code_020641dc.h"
@@ -7,6 +6,7 @@
 #include "code_02064584.h"
 #include "code_020649bc.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_0206cbc4.h"
 
 u8 gWirelessSystemBuffer[5888] __attribute__((aligned(32)));
 

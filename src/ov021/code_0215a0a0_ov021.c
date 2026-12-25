@@ -9,6 +9,7 @@
 #include "code_02073968.h"
 #include "code_02073acc.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 char gClockNcgrName[12] = "/clock.ncgr";
 char gClockNcerName[12] = "/clock.ncer";

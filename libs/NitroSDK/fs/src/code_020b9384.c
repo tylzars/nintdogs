@@ -1,13 +1,10 @@
-#include "code_020b9384.h"
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
 #include "code_020b23f4.h"
-#include "code_020a7af4.h"
 #include "code_020bafac.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020b970c.h"
 
 #define CAMERA_PULL_BACK_REQUESTED (-1)
 #define CAMERA_PULL_BACK_OFF (-2)

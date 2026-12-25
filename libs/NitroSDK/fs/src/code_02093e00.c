@@ -4,7 +4,6 @@
 #include "code_02080ca4.h"
 #include "fixed_divide_and_square_root.h"
 #include "sin_cos_table.h"
-#include "code_02002e40.h"
 
 s32 BuildVoiceInput(struct VoiceEntry *input, s16 *samples, s32 *sampleCount, s32 gate, s16 peak) {
     s32 result;

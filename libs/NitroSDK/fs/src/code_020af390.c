@@ -13,6 +13,8 @@
 #include "main/code_020b0180.h"
 #include "sin_cos_table.h"
 #include "itcm/code_01ffe698.h"
+#include "main/code_020208f4.h"
+#include "code_020681f8.h"
 
 const u8 gRopeJoint07Name[16] = "joint07";
 const u8 gRopeJoint03Name[16] = "joint03";

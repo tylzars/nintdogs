@@ -6,6 +6,8 @@
 #include "screen_data_unpack.h"
 #include "code_02085d14.h"
 
+struct DogSaveData;
+
 #define DOG_ANM_FILE_WAIT_A 0
 #define DOG_ANM_FILE_WALK_A 4
 #define DOG_ANM_FILE_SIT_A 0x7b
@@ -19,8 +21,6 @@
 #define SCENE_ARCHIVE_OBJTEST 6
 #define SCENE_ARCHIVE_AGILITY 7
 #define SCENE_ARCHIVE_DOGSHOW 8
-
-struct DogSaveData;
 
 struct FileManagerHolder {
     /* 00 */ struct FileManager *mFileManager;

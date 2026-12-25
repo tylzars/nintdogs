@@ -4,7 +4,6 @@
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "main/code_020208f4.h"
-#include "code_0206cbc4.h"
 #include "code_0205ece8.h"
 #include "code_0206a6b4.h"
 #include "itcm/code_01ffde40.h"
@@ -18,6 +17,7 @@
 #include "main/data_0212c9dc.h"
 #include "code_020a6ff8.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 const u8 gTail2NodeName[16] = "tail2";
 const u8 gTail3NodeName[16] = "tail3";

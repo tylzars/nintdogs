@@ -1,7 +1,6 @@
 #include "ov003/code_0216e3b0.h"
 #include "main/code_020208f4.h"
 #include "main/code_020f83fc.h"
-#include "main/code_020dbb00.h"
 #include "code_02006fd8.h"
 
 void EnterDogTargetPlacedItem(struct DogObject *dog) {

@@ -1,8 +1,5 @@
 #include "ov003/code_0216f020.h"
 #include "main/code_020ea53c.h"
-#include "ov003/code_02172200.h"
-#include "ov003/code_0218c400.h"
-#include "code_02006fd8.h"
 
 static inline void UpdateDogPoseState_inline(struct DogObject *dog, s32 learnedState, s32 animId, s32 twistAngle,
                                              s32 pose) {

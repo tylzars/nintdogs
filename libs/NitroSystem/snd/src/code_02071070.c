@@ -1,12 +1,11 @@
 #include "code_020702d4.h"
 #include "finished_command_and_player_status.h"
-#include "code_020737fc.h"
 #include "code_020c531c.h"
 #include "code_020c4fd4.h"
 #include "code_020021f8.h"
 #include "sound_command_requests.h"
-#include "code_02070430.h"
 #include "code_02071070.h"
+#include "linked_list_add_remove_and_walk.h"
 
 void NNS_SndUnlockChannel(u32 channels);
 void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);

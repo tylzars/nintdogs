@@ -7,7 +7,6 @@
 #include "code_020681f8.h"
 #include "code_0206b7ec.h"
 #include "code_0206b9f4.h"
-#include "code_0206cbc4.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
@@ -16,6 +15,7 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020d21e4.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 const struct TextAnchor gCompeTextSpecX = {0x80};
 const struct TextAnchor gCompeTextSpecY = {0xa};

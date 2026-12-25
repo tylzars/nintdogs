@@ -11,7 +11,7 @@
 #include "code_02074bec.h"
 #include "code_02074c60.h"
 #include "code_02074fd4.h"
-#include "code_02002e40.h"
+#include "code_0206cbc4.h"
 
 NNSG3dFuncAnmBlendMat NNS_G3dFuncBlendMatDefault = NNSi_G3dAnmBlendMat;
 NNSG3dFuncAnmBlendJnt NNS_G3dFuncBlendJntDefault = NNSi_G3dAnmBlendJnt;

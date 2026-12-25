@@ -19,8 +19,6 @@ struct View3d;
 #define DOG_LOADER_STATE_READY 4
 #define DOG_LOADER_STATE_RELEASE 5
 
-struct DogObject;
-
 struct DogAnmBuffer {
     /* 0000 */ s16 mBufferCount;
     /* 0002 */ u8 pad_02[0x2];

@@ -3,6 +3,9 @@
 #include "matrix_4x3_basic_2.h"
 #include "main/code_020ca3a8.h"
 
+struct ParticleEmitter;
+struct DogObject;
+
 #define EFFECT_EAT_BISCUIT 0x6a
 #define EFFECT_EAT_JERKY 0x6b
 
@@ -20,9 +23,6 @@
 #define MAP_GROUP_LEAD_QUEUE_PATH 0xe
 #define MAP_GROUP_CAMERA_VIEWS 0xf
 #define MAP_GROUP_TIME_LIMITS 0x11
-
-struct ParticleEmitter;
-struct DogObject;
 
 struct MapToolEntry {
     /* 00 */ u16 mType;

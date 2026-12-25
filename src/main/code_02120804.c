@@ -4,7 +4,6 @@
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
 #include "main/code_02120a10.h"
-#include "registers.h"
 #include "main/code_0212101c.h"
 #include "main/code_02121014.h"
 #include "main/code_0211b514.h"

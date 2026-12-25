@@ -1,6 +1,4 @@
 #include "code_020033f8.h"
-#include "code_0200658c.h"
-#include "code_0206cbc4.h"
 #include "code_02099c68.h"
 #include "code_020a3908.h"
 #include "main/code_020cba04.h"

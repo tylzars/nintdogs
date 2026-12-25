@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "color_blend_and_background_affine.h"
 
 #define GX_DISPCNT_KEEP_MASK 0xfff0fff0
 #define DISPCNT_BG_EXT_PLTT 0x40000000

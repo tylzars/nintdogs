@@ -1,6 +1,4 @@
 #include "ov003/code_02170938.h"
-#include "code_020a5ee4.h"
-#include "ov003/code_02172200.h"
 #include "code_02006fd8.h"
 
 void UpdateDogLessonNotYetSleepRightB(struct DogObject *dog) {

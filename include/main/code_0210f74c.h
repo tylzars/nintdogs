@@ -3,6 +3,9 @@
 #include "code_02071e20.h"
 #include "matrix_4x3_basic_2.h"
 
+struct ItemObject;
+struct NNSG3dRS;
+
 #define CAR_SOUND_WALL 1
 #define CAR_SOUND_ACCEL 4
 #define CAR_SOUND_REVERSE 5
@@ -11,9 +14,6 @@
 #define CAR_SOUND_HIT_SOFT 0xa
 #define CAR_SOUND_SKID 0xb
 #define CAR_SOUND_NONE (-1)
-
-struct ItemObject;
-struct NNSG3dRS;
 
 struct CarWork {
     /* 00 */ u16 mUnk_00;

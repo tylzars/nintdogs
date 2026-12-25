@@ -2,10 +2,8 @@
 #include "code_020033f8.h"
 #include "code_02088dd0.h"
 #include "code_02099c68.h"
-#include "code_0209a5a0.h"
 #include "code_0209be34.h"
 #include "code_0209d0ac.h"
-#include "main/code_020ce6d0.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f3ca0.h"
@@ -16,7 +14,6 @@
 #include "main/code_020dbb00.h"
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"
-#include "ov000/code_0215a0a0_ov000.h"
 
 void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
     s32 state;

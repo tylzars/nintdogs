@@ -1,8 +1,8 @@
 #include "code_0206fd48.h"
 #include "code_02065194.h"
 #include "code_02065508.h"
-#include "code_0206b374.h"
 #include "code_02070054.h"
+#include "code_0206cbc4.h"
 
 WBTBlockInfoList *GetBlockListHead(void);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);

@@ -1,15 +1,14 @@
 #pragma once
 
-#include "types.h"
 #include "code_02093754.h"
-
-#define ITEM_TYPE_GOODS 0
-#define ITEM_TYPE_ACCESSORY 1
-#define ITEM_TYPE_BREED 4
 
 struct DogSaveData;
 struct RTCDate;
 struct RTCTime;
+
+#define ITEM_TYPE_GOODS 0
+#define ITEM_TYPE_ACCESSORY 1
+#define ITEM_TYPE_BREED 4
 
 #define TRICK_REFUSAL_NONE -1
 #define TRICK_REFUSAL_LESSONS 0

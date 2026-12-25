@@ -1,8 +1,5 @@
 #include "ov003/code_0216e7fc.h"
-#include "main/code_020208f4.h"
 #include "ov003/code_0216f020.h"
-#include "ov003/code_02172200.h"
-#include "ov003/code_0218c400.h"
 #include "code_02006fd8.h"
 
 static inline void SetDogLessonTrickAction_inline(struct DogObject *dog) {

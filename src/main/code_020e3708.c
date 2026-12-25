@@ -13,7 +13,6 @@
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "ov006/code_02160088.h"
-#include "main/code_020dbb00.h"
 
 #define DAY_PERIOD_DAWN 0
 #define DAY_PERIOD_DAY 1

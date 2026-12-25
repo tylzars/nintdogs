@@ -24,6 +24,7 @@
 #include "vram_bank_display_setup_4.h"
 #include "registers.h"
 #include "sin_cos_table.h"
+#include "code_02002e40.h"
 
 #define HEAP_GROUP_TAG_COUNT 8
 #define NONE_TAG_COUNT 7

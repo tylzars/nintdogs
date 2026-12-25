@@ -3,7 +3,6 @@
 #include "code_02056110.h"
 #include "code_02056404.h"
 #include "code_02056b4c.h"
-#include "ov003/code_02172200.h"
 
 static inline BOOL IsPairBesideAUState(s32 state) {
     if (state >= 0x295 && state <= 0x299) {

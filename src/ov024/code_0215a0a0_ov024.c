@@ -8,6 +8,7 @@
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 s16 gScanFoundTimer;
 struct View3d **gScanScreenView3d;

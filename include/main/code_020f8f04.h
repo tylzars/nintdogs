@@ -2,11 +2,11 @@
 
 #include "types.h"
 
+struct DogShowTrickList;
+
 #define AG_POINT_BG_FAILED 1
 #define AG_POINT_BG_PASSED 2
 #define AG_POINT_BG_STREAK 3
-
-struct DogShowTrickList;
 
 BOOL IsScriptNextPressed(void);
 void *GetDogName(s32 slot);

@@ -1,9 +1,6 @@
 #pragma once
 
-#include "main/code_020ff1b4.h"
 #include "main/code_020f0254.h"
-#include "main/data_021479ec.h"
-#include "code_0209fc40.h"
 
 // AccessoryListScene.mState
 #define ACCESSORY_STATE_INPUT 0

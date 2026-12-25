@@ -8,7 +8,6 @@
 #include "code_020b182c.h"
 #include "code_020b1bec.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dbb00.h"
 #include "code_020033f8.h"
 #include "code_0206810c.h"
 #include "main/code_020a8df4.h"
@@ -27,6 +26,10 @@
 #include "itcm/code_01ffe698.h"
 #include "main/code_02111ea4.h"
 #include "code_020a54c0.h"
+#include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
+#include "code_020681f8.h"
+#include "code_020748c0.h"
 
 // flight modes of a disc: DiscWork.mFlightMode
 #define DISC_FLIGHT_GLIDE 0

@@ -1,9 +1,7 @@
 #include "code_02046c6c.h"
 #include "code_02007de4.h"
-#include "main/code_020208f4.h"
 #include "code_02048360.h"
 #include "code_0204f8b0.h"
-#include "ov003/code_02172200.h"
 
 void UpdateDogBesideReplyALSwitchC(struct DogObject *dog) {
     UpdateDogBesideReply(dog, 1);

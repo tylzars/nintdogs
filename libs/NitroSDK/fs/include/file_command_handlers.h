@@ -4,6 +4,9 @@
 
 #define ARCHIVE_FLAG_TABLES_IN_MEMORY 4
 
+// Size in bytes of an open FSFile
+#define FILE_SIZE(opened) ((opened).mProp.file.mEnd - (opened).mProp.file.mStart)
+
 typedef struct FSArchive FSArchive;
 
 typedef struct SyncReadParam {
@@ -67,9 +70,6 @@ typedef union FileCommandData {
         /* 08 */ s32 mEndPos;
     } p;
 } FileCommandData;
-
-// Size in bytes of an open FSFile
-#define FILE_SIZE(opened) ((opened).mProp.file.mEnd - (opened).mProp.file.mStart)
 
 struct FSDirEntry {
     /* 00 */ FileCommandData mId;

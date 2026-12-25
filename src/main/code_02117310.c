@@ -15,7 +15,6 @@
 #include "main/code_020fbc5c.h"
 #include "code_0208cc84.h"
 #include "main/code_020dc7dc.h"
-#include "main/data_021314d4.h"
 
 static inline s32 GetRecordSliderX(const struct RecordPlayer *player) {
     return player->mSpeedSliderX;

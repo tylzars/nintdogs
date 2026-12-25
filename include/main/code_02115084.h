@@ -2,9 +2,8 @@
 
 #include "main/code_020ca670.h"
 
-struct View3d;
-
 struct ItemObject;
+struct View3d;
 struct DogObject;
 
 struct WornAccessory {

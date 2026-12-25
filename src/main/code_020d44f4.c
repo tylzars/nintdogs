@@ -5,13 +5,13 @@
 #include "code_0205ece8.h"
 #include "code_0206b7ec.h"
 #include "code_0206b9f4.h"
-#include "code_0206cbc4.h"
 #include "code_02073968.h"
 #include "code_0207e0d0.h"
 #include "display_blend_affine_setup.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020d2d84.h"
 #include "registers.h"
+#include "code_0206b374.h"
 
 char *gMsgWinNarcPath = "/MsgWin/msgwin.narc";
 void *gMsgWinArchiveName = "MSW";

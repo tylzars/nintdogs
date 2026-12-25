@@ -1,6 +1,5 @@
 #include "main/code_0211fe38.h"
 #include "code_020033f8.h"
-#include "code_0200658c.h"
 #include "code_0208e824.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020cba04.h"
@@ -12,16 +11,15 @@
 #include "main/code_020fe530.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_02102e30.h"
-#include "registers.h"
 #include "main/code_0211fdb4.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_0211b514.h"
 
 #define OWNER_ICON_STATE_INPUT 1
 #define OWNER_ICON_STATE_BUTTON_PRESS 2
 #define OWNER_ICON_STATE_ASK 3
 #define OWNER_ICON_STATE_SLIDE_OUT 4
-#include "main/code_0211b514.h"
 
 struct SceneHandlers gOwnerIconSceneHandlers = {0,
                                                 'Icon',

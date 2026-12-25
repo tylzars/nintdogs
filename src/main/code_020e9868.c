@@ -18,7 +18,6 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "main/data_021479ec.h"
-#include "main/code_020dbb00.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyNewItemText[2] = L"";

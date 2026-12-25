@@ -5,7 +5,6 @@
 #include "code_02065134.h"
 #include "code_02065194.h"
 #include "code_02065508.h"
-#include "code_0206cbc4.h"
 #include "code_0207e0d0.h"
 #include "code_02080df4.h"
 #include "main/code_020c78f4.h"
@@ -40,6 +39,7 @@
 #include "main/code_020ce6d0.h"
 #include "main/code_020d0928.h"
 #include "main/code_020d44f4.h"
+#include "code_02002e40.h"
 
 char gFontSArchiveName[] = "FTS";
 

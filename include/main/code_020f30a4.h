@@ -4,11 +4,11 @@
 #include "main/code_02107b64.h"
 #include "main/code_021081f0.h"
 
+struct TextCanvas;
+
 #define KEEP_BLINK_NONE 0
 #define KEEP_BLINK_SUB 1
 #define KEEP_BLINK_MAIN 2
-
-struct TextCanvas;
 
 struct KeepState {
     /* 000 */ BOOL mEnabled;

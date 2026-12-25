@@ -1,8 +1,6 @@
 #pragma once
 
 #include "code_020a7924.h"
-#include "code_0200658c.h"
-#include "code_0206810c.h"
 #include "main/code_0211194c.h"
 
 struct RestRotation;

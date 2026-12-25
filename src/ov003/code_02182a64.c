@@ -4,7 +4,6 @@
 #include "ov003/code_02189794.h"
 #include "ov003/code_0218c400.h"
 #include "ov003/code_0218c834.h"
-#include "ov003/code_02172200.h"
 
 static inline void UpdateDogPreBite_inline(struct DogObject *dog, s32 frame) {
     BOOL isFrameReached;

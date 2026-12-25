@@ -5,10 +5,8 @@
 #include "code_020027c0.h"
 #include "code_020033f8.h"
 #include "code_0200615c.h"
-#include "code_02006fd8.h"
 #include "code_0200658c.h"
 #include "code_02065194.h"
-#include "code_0206cbc4.h"
 #include "code_0208e824.h"
 #include "code_020972d4.h"
 #include "code_020c089c.h"
@@ -24,6 +22,7 @@
 #include "main/code_020ea53c.h"
 #include "registers.h"
 #include "main/code_020d44f4.h"
+#include "code_02002e40.h"
 
 #define BLOCK_EXCHANGE_STEP_NONE 0
 #define BLOCK_EXCHANGE_STEP_WAIT_HARDWARE 1

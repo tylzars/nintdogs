@@ -1,8 +1,6 @@
 #pragma once
 
-#include "main/code_020208f4.h"
 #include "code_020748c0.h"
-#include "itcm/code_01ff8058.h"
 
 struct DogObject;
 

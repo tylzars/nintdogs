@@ -3,7 +3,6 @@
 #include "color_blend_and_background_affine.h"
 #include "main/code_020ee564.h"
 #include "main/code_020ed8a0.h"
-#include "registers.h"
 
 void OptionSystemSceneBeforeTransfer(struct OptionSystemScene *scene) {
     s32 state;

@@ -16,6 +16,7 @@
 #include "code_020c0ec0.h"
 #include "tick_counter_and_alarm_init.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 u8 gJoyTestBlockDataName[32] = "JoyTestBlockData";
 s16 gJoyTestState;

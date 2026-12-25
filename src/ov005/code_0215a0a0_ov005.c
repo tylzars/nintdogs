@@ -1,17 +1,12 @@
 #include "ov005/code_0215a0a0_ov005.h"
 #include "code_02007de4.h"
-#include "main/code_020208f4.h"
 #include "code_020681f8.h"
 #include "code_02067c84.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dbb00.h"
 #include "ov005/code_0215b870_ov005.h"
 #include "ov005/code_0215bc8c.h"
 #include "code_020a54c0.h"
-#include "main/code_020dc7dc.h"
-#include "code_020a60fc.h"
 #include "code_020748c0.h"
-#include "ov003/code_02172200.h"
 
 static inline void SetDogLookTargetOffset_inline(struct DogObject *dog, s32 factor, Vec3 *axis, Vec3 *base) {
     s32 scale;

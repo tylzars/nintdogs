@@ -10,6 +10,7 @@
 #include "main/code_020c9180.h"
 #include "main/code_020ca670.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 char gWinkNsbtpName[32] = "wink_a.nsbtp";
 struct WinkViewer *gWinkViewer;

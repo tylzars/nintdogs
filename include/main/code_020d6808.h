@@ -3,8 +3,6 @@
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
 
-struct View3d;
-
 #define CONTEST_CLASS_NONE 0
 
 struct DogMoveBuffer {

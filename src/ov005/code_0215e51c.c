@@ -1,6 +1,5 @@
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
-#include "ov003/code_02172200.h"
 
 // sitPose is where the dog sits: 1 facing front, 2 to the left, 3 to the right.
 BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 sitPose) {

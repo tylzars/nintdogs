@@ -1,9 +1,7 @@
 #include "code_02054b30.h"
-#include "main/code_020208f4.h"
 #include "code_02057764.h"
 #include "main/code_02057148.h"
 #include "main/code_02057d5c.h"
-#include "ov003/code_02172200.h"
 
 BOOL PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *otherDog, s32 extraRollRange) {
     if (otherDog == NULL) {

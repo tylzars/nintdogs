@@ -57,5 +57,4 @@ void NNSi_G3dFuncSbc_POSSCALE(NNSG3dRS *renderState, u32 option);
 void NNSi_G3dFuncSbc_ENVMAP(NNSG3dRS *renderState, u32 option);
 void NNSi_G3dFuncSbc_PRJMAP(NNSG3dRS *renderState, u32 option);
 void MTX_Copy43To44_(const void *src, void *dst);
-s32 MIi_CpuSend32(const void *srcp, volatile void *destp, u32 size);
 s32 MI_Zero36B(s32 *pDest);

@@ -1,6 +1,5 @@
 #include "code_0207a0dc.h"
 #include "code_02077618.h"
-#include "sound_archive_open_and_lookup.h"
 #include "code_0207a398.h"
 
 void NNSi_G3dAnmCalcNsBta(NNSG3dMatAnmResult *pResult, const NNSG3dAnmObj *pAnmObj, u32 dataIdx) {

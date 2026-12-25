@@ -1,6 +1,5 @@
 #include "code_020541ac.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;

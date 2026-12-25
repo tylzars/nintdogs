@@ -1,9 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020208f4.h"
-
-struct DogObject;
 
 BOOL PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *otherDog, s32 extraRollRange);
 BOOL PickDogEvent7State(struct DogObject *dog);

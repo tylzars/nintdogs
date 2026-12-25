@@ -14,7 +14,6 @@
 #include "ov006/code_021625d0.h"
 #include "registers.h"
 #include "main/code_020d6808.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020ed274.h"
 
 static inline void HideOamEntries(void *entries, u32 size) {

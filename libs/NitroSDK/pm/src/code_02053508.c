@@ -1,8 +1,6 @@
 #include "code_02053508.h"
-#include "main/code_020208f4.h"
 #include "code_020541ac.h"
 #include "code_02054b30.h"
-#include "ov003/code_02172200.h"
 
 BOOL PickDogApproachDogNext(struct DogObject *dog) {
     u32 frames;

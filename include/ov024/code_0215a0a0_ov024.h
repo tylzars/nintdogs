@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct View3d;
-
 // frames counted down after the scan reports a find
 #define SCAN_FOUND_FRAMES 0x12c
 

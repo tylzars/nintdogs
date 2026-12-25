@@ -1,6 +1,5 @@
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
-#include "ov003/code_02172200.h"
 
 void UpdateDogTimedSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 startFrame, s16 endFrame,
                                  s32 sideSpeed) {

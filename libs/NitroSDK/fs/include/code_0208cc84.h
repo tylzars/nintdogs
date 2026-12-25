@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct NNSSndSeqPlayer;
+
 #define ITEM_SEQ_ARC_MUSIC_BOX 0x1e
 #define ITEM_SEQ_ARC_RECORD 0x30
 #define ITEM_SEQ_ARC_NONE 0xff

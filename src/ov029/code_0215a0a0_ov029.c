@@ -2,7 +2,6 @@
 #include "code_020033f8.h"
 #include "code_0200615c.h"
 #include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_0206b9f4.h"
 #include "main/code_020c9180.h"
 #include "main/code_020cba04.h"
@@ -13,7 +12,6 @@
 #include "main/code_020f8f04.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "code_02073acc.h"
 #include "main/code_020dc7dc.h"
 #include "code_0206906c.h"
 

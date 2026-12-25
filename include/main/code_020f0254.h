@@ -59,7 +59,7 @@ extern struct SceneHandlers gItemListSceneHandlers;
 void DrawItemListRow(s32 row, s32 itemIndex);
 void InitItemListScene(struct ItemListScene *scene);
 void NopUpdateItemListScene(void);
-void SetupItemListSceneMain(struct ItemListScene *screen);
+void SetupItemListSceneMain(struct ItemListScene *scene);
 void UpdateItemListSceneMain(struct ItemListScene *scene);
 void ItemListSceneBeforeTransfer(struct ItemListScene *scene);
 void ItemListSceneAfterTransfer(struct ItemListScene *scene);

@@ -3,6 +3,7 @@
 #include "registers.h"
 #include "card_request_thread_and_cache.h"
 #include "code_020652a4.h"
+#include "code_020653c8.h"
 
 u32 ReadFromCache(RomStat *romStat);
 

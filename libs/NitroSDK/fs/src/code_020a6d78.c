@@ -1,5 +1,4 @@
 #include "code_020a6d78.h"
-#include "code_020a60fc.h"
 #include "code_020a6ff8.h"
 #include "code_020aa218.h"
 #include "code_020af390.h"
@@ -11,7 +10,6 @@
 #include "main/code_0210f74c.h"
 #include "main/code_0211078c.h"
 #include "main/code_021112e8.h"
-#include "main/code_0211194c.h"
 #include "main/code_02111e28.h"
 #include "main/code_02112af0.h"
 #include "main/code_02113760.h"
@@ -24,6 +22,7 @@
 #include "main/code_02124a64.h"
 #include "ov005/code_02163474.h"
 #include "ov005/code_02164100.h"
+#include "ov005/code_02164b18.h"
 
 void InitLoadedItems(s16 unused) {
     s32 count;

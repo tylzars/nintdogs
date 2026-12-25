@@ -1,5 +1,5 @@
 #include "code_02064584.h"
-#include "main/code_020208f4.h"
+#include "code_0206cbc4.h"
 
 s32 WM_ReadStatus(WMStatus *statusBuf) {
     WMArm9Buf *work;

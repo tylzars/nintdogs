@@ -12,7 +12,6 @@ struct ParticleEmitter;
 #define AGILITY_KIND_TUNNEL 3
 #define AGILITY_KIND_SEESAW 4
 #define AGILITY_KIND_BAR_B 5
-// obstacle results the dog states leave for one frame
 
 struct AgilityHurdleA {
     /* 00 */ BOOL mFalling;

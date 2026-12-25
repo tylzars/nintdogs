@@ -3,6 +3,9 @@
 #include "ov007/code_0215a0a0_ov007.h"
 #include "file_archive_access.h"
 
+// MeasureNextP2pChannel found no further allowed channel.
+#define P2P_NO_MORE_CHANNELS 0x16
+
 void ReceiveP2pPowerOffReply(WirelessMessage *reply);
 void NopP2pIndication(void);
 void ReceiveP2pResetReply(WirelessMessage *reply);
@@ -10,9 +13,6 @@ void ReceiveP2pMeasureReply(WirelessMessage *reply);
 void ReceiveP2pParentParamReply(WirelessMessage *reply);
 void ReceiveP2pStartParentReply(WirelessMessage *reply);
 void ReceiveP2pScanReply(WirelessMessage *reply);
-
-// MeasureNextP2pChannel found no further allowed channel.
-#define P2P_NO_MORE_CHANNELS 0x16
 
 static inline u16 MeasureNextP2pChannel(u16 first) {
     u16 channel;

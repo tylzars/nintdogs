@@ -2,12 +2,12 @@
 
 #include "types.h"
 
+struct KeyboardScene;
+
 #define KEYBOARD_KEY_US_CAPS 0
 #define KEYBOARD_KEY_US_SHIFT 1
 #define KEYBOARD_KEY_JP_3 9
 #define KEYBOARD_KEY_JP_4 0x15
-
-struct KeyboardScene;
 
 struct KeyCharPair {
     /* 0 */ u16 *mFirstChar;

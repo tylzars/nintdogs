@@ -7,6 +7,6 @@ typedef struct NNSG3dResAnmSet {
     /* 08 */ NNSG3dResDict mDict;
 } NNSG3dResAnmSet;
 
-void *GetFileEntryByIndex(NNSG3dResFileHeader *a, u32 b);
+void *GetFileEntryByIndex(NNSG3dResFileHeader *file, u32 index);
 const u32 *NNSi_G3dGetTexPatAnmTexNameByIdx(const NNSG3dResTexPatAnm *pPatAnm, u8 texIdx);
 const u32 *NNSi_G3dGetTexPatAnmPlttNameByIdx(const NNSG3dResTexPatAnm *pPatAnm, u8 plttIdx);

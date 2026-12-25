@@ -34,6 +34,9 @@
 #define DOG_ITEM_REACTION_LIKE 2
 #define DOG_ITEM_REACTION_NONE 0xff
 
+// The colour in gEmissionColor, packed to 15 bits.
+#define EMISSION_COLOR15 ((u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)))
+
 struct Motion {
     /* 00 */ Vec3 mVelocity;
     /* 0c */ Vec3 mPos;
@@ -101,8 +104,8 @@ struct ItemObject {
     /* 214 */ void *mWork;
 };
 
-// The colour in gEmissionColor, packed to 15 bits.
-#define EMISSION_COLOR15 ((u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)))
+void NopItem();
+void InitItem(struct ItemObject *item, s32 kind);
 
 static inline void ClampVec3_inline(Vec3 *vec, s32 limit) {
     if (vec->x > limit) {
@@ -124,9 +127,6 @@ static inline void ClampVec3_inline(Vec3 *vec, s32 limit) {
         vec->z = -limit;
     }
 }
-
-void NopItem();
-void InitItem(struct ItemObject *item, s32 kind);
 
 static inline s32 NormalizeVecUnlessTiny_inline(Vec3 *vec) {
     if (LENGTH_SQUARED(*vec) < gMinNormalizeLengthSquared) {

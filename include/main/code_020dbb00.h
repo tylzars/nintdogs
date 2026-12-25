@@ -2,6 +2,8 @@
 
 #include "code_02071e20.h"
 
+struct FieldControl;
+
 #define FIELD_MODE_HOME 0
 #define FIELD_MODE_DISC_DOG_COMPE 1
 #define FIELD_MODE_DOG_SELECT 2
@@ -52,8 +54,6 @@
 #define AGILITY_WORK_FROM_WALK 0x706
 #define DOG_SHOW_WORK_ROUND 0x803
 #define EVENT_DOG_WORK_RUNNING 0x1100
-
-struct FieldControl;
 
 struct FieldModeWork {
     /* 00 */ s16 mKind;

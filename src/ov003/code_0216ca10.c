@@ -1,7 +1,5 @@
 #include "ov003/code_0216ca10.h"
 #include "code_02007de4.h"
-#include "main/code_020208f4.h"
-#include "code_020a7924.h"
 
 void EnterDogWaitByItem(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;

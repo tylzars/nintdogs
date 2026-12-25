@@ -8,6 +8,8 @@
 #include "main/code_0210e4ac.h"
 #include "tick_counter_and_alarm_init.h"
 #include "main/data_021479ec.h"
+#include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
 
 #define ITEM_LOAD_IDLE 0
 #define ITEM_LOAD_LOADING 1

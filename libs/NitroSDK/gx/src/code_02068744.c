@@ -3,7 +3,7 @@
 #include "main/code_020d0928.h"
 #include "code_0206c768.h"
 #include "code_02080ca4.h"
-#include "code_02002e40.h"
+#include "color_blend_and_background_affine.h"
 
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
 s32 OS_GetLockID(void);

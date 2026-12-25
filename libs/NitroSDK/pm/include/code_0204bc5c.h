@@ -1,11 +1,7 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020208f4.h"
-#include "code_020681f8.h"
 #include "code_02006fd8.h"
-
-struct DogObject;
 
 void UpdateDogChaseWalk(struct DogObject *dog);
 void UpdateDogChaseTrot(struct DogObject *dog);

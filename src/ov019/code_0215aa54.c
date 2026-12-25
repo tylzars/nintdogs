@@ -17,6 +17,7 @@
 #include "sin_cos_table.h"
 #include "code_020a6ff8.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 #define TEST_HOOP_RIM_POINT_COUNT 0x10
 #define TEST_HOOP_RIM_RADIUS 0x1405

@@ -1,10 +1,7 @@
 #include "ov003/code_02181da0.h"
 #include "code_020a54c0.h"
 #include "ov003/code_02189794.h"
-#include "main/code_020dc7dc.h"
-#include "ov003/code_02172200.h"
 #include "ov003/code_0218c834.h"
-#include "code_02006fd8.h"
 
 void UpdateDogMoveAsideState(struct DogObject *dog) {
     UpdateDogBodyTouch(dog);

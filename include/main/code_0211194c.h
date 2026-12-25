@@ -1,6 +1,5 @@
 #pragma once
 
-#include "code_02071e20.h"
 #include "code_0200658c.h"
 #include "code_0206810c.h"
 #include "matrix_4x3_basic_2.h"

@@ -24,12 +24,6 @@ struct PointChain {
     /* 20 */ MtxFx43 mSegmentMtx[3];
 };
 
-static inline void ScaleChainVector_inline(Vec3 *vec, s64 scale) {
-    vec->x = MUL_FIXED12_ROUNDED(vec->x, scale);
-    vec->y = MUL_FIXED12_ROUNDED(vec->y, scale);
-    vec->z = MUL_FIXED12_ROUNDED(vec->z, scale);
-}
-
 void UpdateAgilityCamera(struct AgilityCamera *camera, struct FieldCamera *out);
 void PrintAgilityCameraDebug(struct AgilityCamera *camera, s32 line);
 void InitPointChain(struct PointChain *chain, NNSFndHeapHandle heap, s32 pointCount, s32 spacing);
@@ -49,3 +43,9 @@ BOOL CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius);
 BOOL CollideChainDog(struct PointChain *chain, s32 dogIndex, s32 margin);
 BOOL IsDogTouchingChain(struct PointChain *chain, s32 dogIndex, s32 margin);
 void ConstrainChainFromStart(struct PointChain *chain);
+
+static inline void ScaleChainVector_inline(Vec3 *vec, s64 scale) {
+    vec->x = MUL_FIXED12_ROUNDED(vec->x, scale);
+    vec->y = MUL_FIXED12_ROUNDED(vec->y, scale);
+    vec->z = MUL_FIXED12_ROUNDED(vec->z, scale);
+}

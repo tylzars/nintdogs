@@ -1,6 +1,5 @@
 #include "ov003/code_0216a460.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 #include "code_02006fd8.h"
 
 void EnterDogFocusTouchHeadStand(struct DogObject *dog) {

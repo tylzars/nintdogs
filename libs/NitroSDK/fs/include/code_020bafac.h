@@ -1,14 +1,9 @@
 #pragma once
 
-#include "types.h"
 #include "code_0200615c.h"
 #include "code_020a7af4.h"
 #include "code_020b9384.h"
 #include "code_020b970c.h"
-
-struct DogCamera;
-struct CameraPathData;
-struct CameraPathKey;
 
 #define DOG_CAMERA_VIEW_FRAME_COUNT 0x4b0
 

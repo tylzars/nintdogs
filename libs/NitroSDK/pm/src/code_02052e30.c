@@ -1,6 +1,5 @@
 #include "code_02052e30.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 BOOL PickDogCircleHopBackNext(struct DogObject *dog) {
     struct DogObject *target;

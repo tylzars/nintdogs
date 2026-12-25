@@ -1,7 +1,6 @@
 #include "code_02050aa4.h"
 #include "main/code_020208f4.h"
 #include "code_02050fb8.h"
-#include "ov003/code_02172200.h"
 
 static inline s16 IsEvent16OtherOnMinusSide(struct DogObject *dog, struct DogObject *otherDog) {
     Vec3 otherPos;

@@ -1,7 +1,5 @@
 #include "code_020033f8.h"
 #include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_02068744.h"
 #include "code_02068f70.h"
 #include "code_0206906c.h"
@@ -17,7 +15,6 @@
 #include "registers.h"
 #include "code_0206b7ec.h"
 #include "code_0206b9f4.h"
-#include "code_0206cbc4.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c9180.h"
 #include "main/code_020cba04.h"
@@ -37,10 +34,11 @@
 #include "main/data_02130fb0.h"
 #include "code_02073968.h"
 #include "code_02073acc.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 #include "code_02077618.h"
 #include "code_020780c4.h"
+#include "code_0206b374.h"
+#include "code_02002e40.h"
 
 #define BOOT_SCREEN_STATE_FADE_IN 0
 #define BOOT_SCREEN_STATE_INIT_ANIM_FILES 1

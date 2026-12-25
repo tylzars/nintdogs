@@ -3,7 +3,7 @@
 struct HomeScene;
 
 void UpdateHomeScene(struct HomeScene *home);
-void SetupHomeSceneMain(struct HomeScene *frames);
+void SetupHomeSceneMain(struct HomeScene *home);
 void UpdateHomeSceneMain(struct HomeScene *home);
 void HomeSceneBeforeTransfer(struct HomeScene *home);
 void NopHomeSceneAfterTransfer(void);

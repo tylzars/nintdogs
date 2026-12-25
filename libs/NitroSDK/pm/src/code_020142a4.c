@@ -1,6 +1,5 @@
 #include "code_02007de4.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dbb00.h"
 #include "main/code_02115084.h"
 #include "ov003/code_0218c834.h"
 #include "code_0206810c.h"
@@ -12,7 +11,6 @@
 #include "main/code_020dc7dc.h"
 #include "main/code_020ee564.h"
 #include "code_020a60fc.h"
-#include "ov003/code_02172200.h"
 #include "code_020a6ff8.h"
 
 static inline s32 PickDogHeadShakeOrWaitSubAnim_inline(struct DogObject *dog) {

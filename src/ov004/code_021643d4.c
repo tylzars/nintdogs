@@ -9,14 +9,11 @@
 #include "code_02050fb8.h"
 #include "main/code_0204dd00.h"
 #include "code_020aa218.h"
-#include "main/code_0211c830.h"
-#include "main/code_0211e104.h"
-#include "ov004/code_0215a0a0_ov004.h"
 #include "sin_cos_table.h"
-#include "ov004/code_0216ae44.h"
 #include "main/code_02111ea4.h"
-#include "ov003/code_02172200.h"
 #include "code_020a60fc.h"
+#include "main/code_020dc7dc.h"
+#include "code_020681f8.h"
 
 u16 gRoadWaitOrSitOddsByDogKind[5] = {100, 5, 100, 10, 5};
 u16 gRoadLookModeOddsByDogKind[5] = {0x50, 0x64, 0xa, 0xa, 0x3c};

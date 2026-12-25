@@ -1,6 +1,5 @@
 #include "ov003/code_0215f448.h"
 #include "ov003/code_0215b7e4.h"
-#include "main/code_02111ea4.h"
 #include "code_02006fd8.h"
 
 void EnterDogLessonNotYetBellyUpRight(struct DogObject *dog) {

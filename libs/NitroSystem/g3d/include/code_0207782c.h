@@ -2,12 +2,12 @@
 
 #include "types.h"
 
+// Words NNS_G3dGeBuffer can hold after its count.
+#define GE_BUFFER_COMMAND_WORDS 0xc0
+
 extern volatile u32 NNS_G3dFlagGXDmaAsync;
 extern s32 *NNS_G3dGeBuffer;
 extern BOOL NNS_G3dFlagUseFastDma;
-
-// Words NNS_G3dGeBuffer can hold after its count.
-#define GE_BUFFER_COMMAND_WORDS 0xc0
 
 void simpleUnlock_(s32 *target);
 BOOL NNS_G3dGeUseFastDma(BOOL enabled);

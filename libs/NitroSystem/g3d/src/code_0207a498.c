@@ -1,5 +1,4 @@
 #include "code_0207a498.h"
-#include "sound_archive_open_and_lookup.h"
 
 s32 GetTexSRTAnmVectorVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, s32 data, u32 frame) {
     const u8 *values;

@@ -5,7 +5,6 @@
 #include "code_020a54c0.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
-#include "ov003/code_02172200.h"
 
 static inline s32 GetDogTouchSide_inline(struct DogObject *dog) {
     Vec3 touchPos = gFieldControl->mTouchPos;

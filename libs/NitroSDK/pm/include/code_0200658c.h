@@ -1,15 +1,15 @@
 #pragma once
 
-#include "code_02002e40.h"
 #include "cell_data_unpack.h"
 #include "screen_data_unpack.h"
 #include "graphic_resource_unpack.h"
+#include "code_02071e20.h"
+
+struct OamEntry;
 
 #define TOUCH_STATE_DOWN 1
 #define TOUCH_STATE_PRESSED 2
 #define TOUCH_STATE_RELEASED 4
-
-struct OamEntry;
 
 #define OAM_BUFFER_CLEAR_VALUE 0xc0
 

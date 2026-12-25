@@ -14,6 +14,7 @@
 #include "main/code_020c9180.h"
 #include "sin_cos_table.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 const u8 gSkyMaterialName[16] = "VRsky_a";
 Vec3s16 gFieldViewerAxisNegX = {-4096, 0, 0};

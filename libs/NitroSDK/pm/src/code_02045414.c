@@ -1,13 +1,9 @@
 #include "code_02045414.h"
-#include "main/code_020208f4.h"
 #include "code_02045fb4.h"
 #include "code_0204bc5c.h"
 #include "code_0204d5d4.h"
-#include "code_020681f8.h"
 #include "main/code_0204e900.h"
 #include "main/code_0204f168.h"
-#include "ov003/code_02172200.h"
-#include "code_02006fd8.h"
 
 void UpdateDogStepReplyBLRollRandomLeft(struct DogObject *dog) {
     UpdateDogStepReplyRollRandomState(dog, 0);

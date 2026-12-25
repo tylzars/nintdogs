@@ -1,7 +1,5 @@
 #include "ov003/code_02172ffc.h"
-#include "main/code_020208f4.h"
 #include "ov003/code_021734f8.h"
-#include "ov003/code_02172200.h"
 
 void UpdateDogFollowItemThreaten(struct DogObject *dog) {
     UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_LOW, 0x300, TRUE, TRUE, TRUE, TRUE, FALSE);

@@ -1,6 +1,5 @@
 #include "main/code_020c8354.h"
 #include "code_020033f8.h"
-#include "main/code_020208f4.h"
 #include "code_0205ece8.h"
 #include "code_02061db0.h"
 #include "code_02073dc4.h"
@@ -15,6 +14,7 @@
 #include "code_02087034.h"
 #include "code_020a7924.h"
 #include "code_0207c208.h"
+#include "main/code_020c8af0.h"
 
 char *gItemArcMountNames[4] = {"IF0", "IF1", "IF2", "IF3"};
 

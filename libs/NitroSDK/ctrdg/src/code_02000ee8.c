@@ -3,13 +3,13 @@
 #include "cartridge_init_and_removal_handling.h"
 #include "code_02000e4c.h"
 #include "code_0206c660.h"
-#include "code_0206b374.h"
 #include "code_0206d090.h"
 #include "code_0207ed20.h"
 #include "console_type_detection.h"
 #include "fifo_callback_and_command_translation.h"
 #include "registers.h"
 #include "code_02000b48.h"
+#include "code_0206cbc4.h"
 
 u16 CTRDGi_Work[2];
 

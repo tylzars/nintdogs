@@ -1,14 +1,7 @@
 #include "ov004/code_02163850.h"
 #include "ov004/dog_walk_road.h"
 #include "code_02007de4.h"
-#include "main/code_020208f4.h"
-#include "main/code_0211c830.h"
-#include "main/code_0211e104.h"
-#include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_021643d4.h"
-#include "ov004/code_0216ae44.h"
-#include "ov003/code_02172200.h"
-#include "code_02006fd8.h"
 
 void UpdateDogWalkPoopRightEndB(struct DogObject *dog) {
     s32 moveScale;

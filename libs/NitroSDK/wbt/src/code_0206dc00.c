@@ -1,5 +1,4 @@
 #include "code_020652a4.h"
-#include "code_0206b374.h"
 #include "code_0206e994.h"
 #include "code_0206ed14.h"
 #include "code_0206ee38.h"
@@ -12,6 +11,7 @@
 #include "code_02070178.h"
 #include "code_020701a0.h"
 #include "multiboot_parent_state_machine.h"
+#include "code_0206cbc4.h"
 
 void SetSendChunkSize(s32 chunkSize);
 BOOL StoreReceivedChunk(WBTPacketBitmap *bitmap, s32 chunkIndex, void *chunkData);

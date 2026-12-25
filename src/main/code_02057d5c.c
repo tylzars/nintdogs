@@ -1,6 +1,5 @@
 #include "main/code_02057d5c.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *other, s32 extraRollRange) {
     u16 roll2;

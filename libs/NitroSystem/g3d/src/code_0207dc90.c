@@ -1,5 +1,4 @@
 #include "code_0207dc90.h"
-#include "code_02002e40.h"
 #include "frame_heap_create_allocate_and_free.h"
 
 u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle heap, void *memBlock, u32 size) {

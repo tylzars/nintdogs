@@ -1,4 +1,3 @@
-#include "main/code_020dc7dc.h"
 #include "code_0208e824.h"
 #include "code_020033f8.h"
 #include "code_0200615c.h"
@@ -15,7 +14,6 @@
 #include "code_020681f8.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020df848.h"
 #include "main/code_020e1dbc.h"
 #include "main/code_020e2a94.h"

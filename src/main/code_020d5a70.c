@@ -16,6 +16,7 @@
 #include "main/code_020d21e4.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
+#include "code_02002e40.h"
 
 u8 gFilesysTagName[8] = "FILESYS";
 u8 gMsgwinTagName[8] = "MSGWIN ";

@@ -3,7 +3,6 @@
 #include "code_0200615c.h"
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_0206cbc4.h"
 #include "code_0207e0d0.h"
 #include "code_0207e124.h"
 #include "main/code_020c6858.h"
@@ -12,6 +11,7 @@
 #include "registers.h"
 #include "code_02073968.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 #define WARNING_STATE_FADE_IN 0
 #define WARNING_STATE_WARNING 1
 #define WARNING_STATE_SWITCH 2

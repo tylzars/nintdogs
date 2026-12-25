@@ -8,7 +8,8 @@
 #include "code_02080ca4.h"
 #include "reentrant_thread_mutex.h"
 #include "code_0207eea0.h"
-#include "code_02002e40.h"
+#include "code_0206cbc4.h"
+#include "linked_list_add_remove_and_walk.h"
 
 OSThread OSi_LauncherThread;
 SwitchThreadCallback OSi_SystemCallbackInSwitchThread;

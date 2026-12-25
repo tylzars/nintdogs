@@ -12,8 +12,10 @@
 #include "main/code_020f9bd4.h"
 #include "main/code_020ee564.h"
 #include "main/code_020d6808.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020e5be4.h"
+#include "main/code_020208f4.h"
+#include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
 
 #define SCRIPT_BRANCH_BREED 4
 #define SCRIPT_BRANCH_COMPE_CLASS 5

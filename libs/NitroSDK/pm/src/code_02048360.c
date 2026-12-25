@@ -1,8 +1,6 @@
 #include "code_02048360.h"
-#include "main/code_020208f4.h"
 #include "main/code_02048fe4.h"
 #include "main/code_02050044.h"
-#include "ov003/code_02172200.h"
 #include "code_02006fd8.h"
 
 void UpdateDogBesideAUStart(struct DogObject *dog) {

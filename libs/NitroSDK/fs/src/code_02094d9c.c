@@ -1,7 +1,6 @@
 #include "code_02094d9c.h"
 #include "code_02097004.h"
 #include "code_020972d4.h"
-#include "code_0206cbc4.h"
 #include "code_020976e8.h"
 #include "code_0207d4dc.h"
 #include "code_02099660.h"
@@ -11,7 +10,6 @@
 #include "sin_cos_table.h"
 #include "code_0208e824.h"
 #include "main/code_020c665c.h"
-#include "code_02002e40.h"
 #include "code_02070430.h"
 
 #pragma define_section DTCM ".dtcm" abs32 RWX

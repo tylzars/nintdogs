@@ -6,10 +6,7 @@
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02185a20.h"
 #include "ov003/code_02187360.h"
-#include "ov003/code_02189794.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
-#include "ov003/code_02172200.h"
 
 void UpdateDogFungOrUpLieLeft(struct DogObject *dog) {
     BOOL secondAnimEnded;

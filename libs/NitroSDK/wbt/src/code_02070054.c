@@ -1,7 +1,7 @@
 #include "code_02070054.h"
 #include "code_02065194.h"
-#include "code_0206b374.h"
 #include "code_0206fc80.h"
+#include "code_0206cbc4.h"
 
 u8 gRequestId;
 

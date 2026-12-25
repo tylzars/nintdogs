@@ -12,6 +12,7 @@
 #include "vram_transfer_queue.h"
 #include "sin_cos_table.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 #define ROAD_VIEWER_BLOCK_COUNT 4
 #define ROAD_VIEWER_BLOCK_MIN_Z (-0xc8000)

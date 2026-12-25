@@ -2,8 +2,6 @@
 
 #include "code_02071e20.h"
 
-struct View3d;
-
 struct CompeTextScreen {
     /* 0 */ struct View3d *mView3d;
     /* 4 */ struct SizedTextCanvas *mTextChars;

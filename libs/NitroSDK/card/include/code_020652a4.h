@@ -2,6 +2,10 @@
 
 #include "thread_creation_and_scheduling.h"
 
+// CARDiCommon.mPriority values that place the task thread next to the priority of the thread that starts a task.
+#define THREAD_PRIORITY_CALLER_MINUS_ONE 0x20
+#define THREAD_PRIORITY_CALLER_PLUS_ONE 0x21
+
 typedef struct CardCommandArg {
     /* 00 */ s32 mResult;
     /* 04 */ s32 mType;
@@ -20,10 +24,6 @@ typedef struct CardCommandArg {
     /* 38 */ u32 mUnk_38;
     /* 3c */ u32 mUnk_3c;
 } CardCommandArg;
-
-// CARDiCommon.mPriority values that place the task thread next to the priority of the thread that starts a task.
-#define THREAD_PRIORITY_CALLER_MINUS_ONE 0x20
-#define THREAD_PRIORITY_CALLER_PLUS_ONE 0x21
 
 typedef struct CARDiCommon CARDiCommon;
 

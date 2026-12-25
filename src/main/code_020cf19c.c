@@ -1,4 +1,3 @@
-#include "code_0206cbc4.h"
 #include "code_02080d64.h"
 #include "code_02080df4.h"
 #include "code_020a60fc.h"
@@ -8,7 +7,6 @@
 #include "reset_interrupts_halt_5.h"
 #include "tick_counter_and_alarm_init.h"
 #include "main/code_020d0928.h"
-#include "main/data_021314d4.h"
 #include "main/data_021479ec.h"
 #include "main/code_020208f4.h"
 #include "main/code_020fe530.h"

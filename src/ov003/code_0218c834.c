@@ -5,12 +5,13 @@
 #include "code_020a5ee4.h"
 #include "registers.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dbb00.h"
 #include "ov003/code_0218c400.h"
 #include "code_020af390.h"
-#include "code_02090d30.h"
 #include "main/code_02111ea4.h"
-#include "ov003/code_02172200.h"
+#include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
+#include "code_020681f8.h"
+#include "code_020748c0.h"
 
 #define DOG_SOUND_ITEM_HOLD_LOOP 0x27
 

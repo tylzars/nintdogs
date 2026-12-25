@@ -13,7 +13,6 @@
 #include "fixed_vector_operations.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c9180.h"
-#include "main/code_020dbb00.h"
 #include "ov005/code_02160ecc.h"
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02163474.h"

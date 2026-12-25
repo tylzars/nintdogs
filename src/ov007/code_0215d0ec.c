@@ -4,13 +4,11 @@
 #include "code_020033f8.h"
 #include "code_0200615c.h"
 #include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_0206b9f4.h"
 #include "vram_transfer_queue.h"
 #include "code_0205eb60.h"
 #include "code_02065194.h"
 #include "code_020681f8.h"
-#include "code_0206cbc4.h"
 #include "file_archive_access.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c9180.h"
@@ -22,11 +20,10 @@
 #include "ov007/code_0215b578.h"
 #include "ov007/code_0215da98.h"
 #include "registers.h"
-#include "code_02080f80.h"
-#include "code_02073acc.h"
-
 #include "main/code_020dc7dc.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
+
 #define RELAY_STATE_WAIT_OFF 0
 #define RELAY_STATE_ENABLE 1
 #define RELAY_STATE_RESTART 2

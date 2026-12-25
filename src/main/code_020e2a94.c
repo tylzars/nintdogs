@@ -4,9 +4,7 @@
 #include "code_0206b9f4.h"
 #include "code_0208cc84.h"
 #include "main/code_020c6858.h"
-#include "main/code_020208f4.h"
 #include "main/code_020d6808.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020dedf8.h"
 #include "main/code_020e11cc.h"
@@ -17,6 +15,7 @@
 #include "main/code_02111ea4.h"
 #include "registers.h"
 #include "code_02073968.h"
+#include "code_02002e40.h"
 
 struct CompeLogo *gCompeLogo;
 

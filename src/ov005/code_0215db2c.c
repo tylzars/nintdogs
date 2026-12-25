@@ -1,11 +1,9 @@
 #include "ov005/code_0215db2c.h"
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_0215b870_ov005.h"
-#include "main/code_020dbb00.h"
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
-#include "ov003/code_02172200.h"
 
 void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale, Vec3 *point2, s32 radiusScale2) {
     struct FieldControl *control;

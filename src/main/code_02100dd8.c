@@ -1,5 +1,4 @@
 #include "main/code_020208f4.h"
-#include "code_0206cbc4.h"
 #include "code_020a60fc.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
@@ -20,9 +19,7 @@
 #include "main/code_02115084.h"
 #include "main/code_020c7e18.h"
 #include "main/code_020d6808.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020ee564.h"
-#include "main/code_020f0254.h"
 #include "code_02085c58.h"
 
 #define CIRCLE_WIPE_KIND_NONE 0

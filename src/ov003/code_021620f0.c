@@ -2,6 +2,9 @@
 #include "code_02067ef8.h"
 #include "code_020aa218.h"
 #include "ov003/code_02162568.h"
+#include "main/code_020208f4.h"
+#include "main/code_020dc7dc.h"
+#include "code_020681f8.h"
 
 void EnterDogScatteredViewSpotTrot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
@@ -110,8 +113,9 @@ void EnterDogFollowItemPullHigh(struct DogObject *dog) {
         return;
     }
     itemState = item->mStatus.mState;
-    isUnavailable =
-        (itemState == ITEM_STATE_HIDDEN || itemState == ITEM_STATE_AWAIT_TOUCH) ? TRUE : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
+    isUnavailable = (itemState == ITEM_STATE_HIDDEN || itemState == ITEM_STATE_AWAIT_TOUCH)
+                        ? TRUE
+                        : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
     if (isUnavailable) {
         return;
     }

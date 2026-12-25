@@ -2,12 +2,12 @@
 
 #include "types.h"
 
+struct ItemObject;
+struct DogCamera;
+
 #define DOG_CAMERA_CHOICE_CIRCLE 0
 #define DOG_CAMERA_CHOICE_DOG 1
 #define DOG_CAMERA_CHOICE_FIELD 2
-
-struct ItemObject;
-struct DogCamera;
 
 struct DiscCameraTimers {
     /* 0 */ s32 mItemShotTimer;

@@ -1,4 +1,3 @@
-#include "main/code_020dbb00.h"
 #include "code_020033f8.h"
 #include "code_02007de4.h"
 #include "code_0208e824.h"
@@ -6,7 +5,6 @@
 #include "code_020a60fc.h"
 #include "code_020a6d78.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020dc7dc.h"
 #include "main/code_020df848.h"
 #include "main/code_020e0524.h"
 #include "main/code_020e11cc.h"
@@ -22,6 +20,7 @@
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "code_0206906c.h"
+#include "code_02002e40.h"
 
 struct FieldModeWork *gFieldModeWork;
 

@@ -4,8 +4,6 @@
 #include "ov003/code_0218b5b8.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
-#include "main/code_020dbb00.h"
-#include "ov003/code_02172200.h"
 
 // 0 above twice the head height, else 4, 5 or 6 by how high the look target is
 static inline s32 GetDogLookBand_inline(struct DogObject *dog) {

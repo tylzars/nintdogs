@@ -5,7 +5,6 @@
 #include "code_020a54c0.h"
 #include "code_020aa218.h"
 #include "main/code_020cf19c.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020dedf8.h"
 #include "main/code_020df848.h"
 #include "main/code_020df8dc.h"
@@ -13,6 +12,8 @@
 #include "main/code_020f8f04.h"
 #include "registers.h"
 #include "main/code_020ee564.h"
+#include "main/code_020208f4.h"
+#include "code_020a60fc.h"
 
 #define KENNEL_INTRO_STATE_START 0
 #define KENNEL_INTRO_STATE_DONE 1

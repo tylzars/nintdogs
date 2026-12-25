@@ -4,8 +4,6 @@
 
 struct View3d;
 
-struct DogObject;
-
 // load the models of every road area
 #define ROAD_AREA_ALL 8
 

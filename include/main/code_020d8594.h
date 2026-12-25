@@ -4,6 +4,9 @@
 #include "main/code_020ca670.h"
 #include "main/data_021314d4.h"
 
+struct NetPartnerData;
+struct GroupNode;
+
 #define FIELD_ID_SANPO 0x18
 #define FIELD_ID_KENNEL_1 0x1b
 #define FIELD_ID_ROOM9 0x1f
@@ -58,15 +61,17 @@
 #define DOG_SELECT_PURPOSE_WALK 6
 #define DOG_SELECT_PURPOSE_NET_PLAY 7
 
-struct NetPartnerData;
-struct GroupNode;
-
 // mTag of the argument blocks of the field
 #define FIELD_ARGS_TAG_HOME 0x434e5454
 #define FIELD_ARGS_TAG_COMPE 0x434d5045
 #define FIELD_ARGS_TAG_DOG_SELECT 0x4453454c
 #define FIELD_ARGS_TAG_BATH_OR_BRUSHING 0x42415448
 #define FIELD_ARGS_TAG_NET 0x4e455457
+
+// FieldDogSlot.mFlags; a guest dog's save data is handed to the field
+#define FIELD_DOG_SLOT_USED 1
+#define FIELD_DOG_SLOT_GUEST 2
+#define FIELD_DOG_SLOT_LAST_ACTIVITY 4
 
 struct BathOrBrushingFieldArgs {
     /* 0 */ s32 mTag;
@@ -190,11 +195,6 @@ struct Field {
     /* 24 */ void *mNsbma;
     /* 28 */ void *mVrNsbca;
 };
-
-// FieldDogSlot.mFlags; a guest dog's save data is handed to the field
-#define FIELD_DOG_SLOT_USED 1
-#define FIELD_DOG_SLOT_GUEST 2
-#define FIELD_DOG_SLOT_LAST_ACTIVITY 4
 
 struct FieldDogSlot {
     /* 0 */ u16 mFlags;

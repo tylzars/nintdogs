@@ -1,6 +1,5 @@
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164b18.h"
-#include "ov003/code_02172200.h"
 #include "ov005/code_0215b870_ov005.h"
 
 BOOL IsHeldItemRubbingDog(struct DogObject *dog) {

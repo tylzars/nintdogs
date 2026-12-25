@@ -41,4 +41,4 @@ extern const u8 gOptionBirthSlideCellIds[];
 
 void DrawOptionBirthScene(struct OptionBirthScene *scene);
 void ChangeOptionBirthDate(u32 arrow, u8 *month, u8 *day);
-void InitOptionBirthScene(struct OptionBirthScene *sceneArg);
+void InitOptionBirthScene(struct OptionBirthScene *scene);

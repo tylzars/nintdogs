@@ -6,6 +6,8 @@
 #include "main/code_020cfe78.h"
 #include "ov010/code_0215a190.h"
 #include "ov010/code_0215b37c.h"
+#include "code_0206b374.h"
+#include "code_02002e40.h"
 
 void UploadSlotGraph(void) {
     DC_StoreAll();

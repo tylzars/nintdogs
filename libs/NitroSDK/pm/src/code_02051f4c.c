@@ -1,6 +1,5 @@
 #include "code_02051f4c.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 BOOL SetDogEvent13State(struct DogObject *dog) {
     return TryStartDogPairFacingHop_inline(dog);

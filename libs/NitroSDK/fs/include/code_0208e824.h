@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct NNSSndSeqPlayer;
+
 #define AREA_LEVEL_SOUND_DISC_CATCH_GRADE_3 8
 #define AREA_LEVEL_SOUND_DISC_CATCH_GRADE_2 9
 #define AREA_LEVEL_SOUND_DISC_CATCH_GRADE_1 0xa
@@ -122,8 +124,6 @@
 #define COMMON_SOUND_MESSAGE_VOICE 0x7e
 #define COMMON_SOUND_LID_CLOSED 0x7f
 #define COMMON_SOUND_LID_OPENED 0x80
-
-struct NNSSndSeqPlayer;
 
 // number of pooled sound players
 #define SOUND_PLAYER_COUNT 4

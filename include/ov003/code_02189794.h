@@ -1,7 +1,6 @@
 #pragma once
 
 #include "main/code_020208f4.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps);

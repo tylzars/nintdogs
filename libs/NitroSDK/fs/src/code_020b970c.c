@@ -1,13 +1,10 @@
 #include "code_020ba0b0.h"
-#include "code_0200615c.h"
 #include "code_02067ef8.h"
 #include "code_020a54c0.h"
 #include "code_020a7924.h"
-#include "code_020a7af4.h"
 #include "code_020b23f4.h"
 #include "code_020bafac.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020b9384.h"
 
 // Camera path editor: nothing in the game stores its path, or a command other than -1.
 s32 gCameraEditCommand = -1;

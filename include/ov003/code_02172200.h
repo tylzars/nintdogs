@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct DogObject;
+
 #define DOG_STATE_WAIT_A 0
 #define DOG_STATE_SIT_A 1
 #define DOG_STATE_SIT_LEFT_B 2
@@ -745,8 +747,6 @@
 #define DOG_STATE_CIRCLE_START_RUN_A_RIGHT 0x3a1
 #define DOG_STATE_CIRCLE_START_RUN_B_LEFT 0x3a2
 #define DOG_STATE_CIRCLE_START_RUN_B_RIGHT 0x3a3
-
-struct DogObject;
 
 BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 twistAngle);
 BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 enterAnimB, s16 heldAnimA, s16 heldAnimB,

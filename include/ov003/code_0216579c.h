@@ -4,8 +4,6 @@
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 
-struct DogObject;
-
 // A dog's move target is put on the circle this far inside the field edge.
 #define DOG_FIELD_EDGE_MARGIN 0x18000
 

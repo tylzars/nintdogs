@@ -2,15 +2,14 @@
 #include "code_020033f8.h"
 #include "code_020a6ff8.h"
 #include "code_020a7af4.h"
-#include "code_020aa218.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dbb00.h"
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02165944.h"
 #include "code_020b23f4.h"
 #include "fixed_vector_operations.h"
 #include "main/code_02111ea4.h"
 #include "code_020a54c0.h"
+#include "ov005/code_02164b18.h"
 
 s32 gBrushBMinHeight = 0x4cd;
 s32 gBrushAMinHeight = 0x1c3;

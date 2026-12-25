@@ -1,8 +1,9 @@
 #pragma once
 
-#include "main/code_02124520.h"
+#include "types.h"
 
 struct ItemObject;
+struct BestRecordsScene;
 
 struct RankCellIds {
     /* 0 */ u8 mIds[3];

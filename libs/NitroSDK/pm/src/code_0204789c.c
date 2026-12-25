@@ -1,5 +1,4 @@
 #include "code_0204789c.h"
-#include "main/code_020208f4.h"
 #include "code_02048360.h"
 
 void UpdateDogBesideReplyWaitC(struct DogObject *dog) {

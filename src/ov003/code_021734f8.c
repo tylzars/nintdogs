@@ -15,7 +15,9 @@
 #include "code_02067c84.h"
 #include "code_020aa218.h"
 #include "sin_cos_table.h"
-#include "ov003/code_02172200.h"
+#include "code_020681f8.h"
+#include "code_02007de4.h"
+#include "code_020748c0.h"
 
 // state frames after which a dog at its view spot walks off toward the edge
 #define DOG_VIEW_SPOT_FRAME_LIMIT 0x258

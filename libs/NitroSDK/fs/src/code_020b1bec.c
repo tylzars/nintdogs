@@ -5,7 +5,6 @@
 #include "code_020a7924.h"
 #include "code_020a7af4.h"
 #include "code_020af390.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 
 static inline BOOL PushOutOfSphere_inline(Vec3 *center, Vec3 *point, s32 radius, Vec3 *push) {

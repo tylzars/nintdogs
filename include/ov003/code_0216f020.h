@@ -1,8 +1,7 @@
 #pragma once
 
 #include "main/code_020208f4.h"
-
-struct DogObject;
+#include "ov003/code_0218c400.h"
 
 void UpdateDogTurningLessonLearnedStand(struct DogObject *dog);
 void UpdateDogTurningLessonLearnedStandA(struct DogObject *dog);

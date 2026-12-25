@@ -11,6 +11,7 @@
 #include "main/code_021247cc.h"
 #include "main/code_020ee564.h"
 #include "code_02085c58.h"
+#include "main/code_02124520.h"
 
 struct SceneHandlers gBestRecordsSceneHandlers = {0,
                                                   'c@@@',
@@ -65,8 +66,8 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_REC, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
-                     "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_REC, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR",
+                     "/fs_bestRecords_bg.NSCR", "/fs_option_bg.NSCR");
     scene->mTargetY = TO_FIXED12(GetCellLayoutY(2, 0x1b));
     for (i = 0; i < 3; i++) {
         scene->mButtonY[i] = TO_FIXED12(GetCellLayoutY(2, gBestRecordsButtonCellIds[i]));

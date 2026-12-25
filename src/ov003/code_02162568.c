@@ -7,7 +7,6 @@
 #include "sin_cos_table.h"
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
-#include "main/code_020dbb00.h"
 #include "code_02006fd8.h"
 
 void EnterDogIdleSmellTouch(struct DogObject *dog) {

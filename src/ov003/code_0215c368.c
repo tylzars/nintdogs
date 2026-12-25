@@ -1,7 +1,5 @@
 #include "ov003/code_0215c368.h"
-#include "code_0208cc84.h"
 #include "ov003/code_0215b7e4.h"
-#include "main/code_02111ea4.h"
 #include "code_02006fd8.h"
 
 static inline void EnterDogTurningLessonLearnedCommon_inline(struct DogObject *dog, s32 pose) {

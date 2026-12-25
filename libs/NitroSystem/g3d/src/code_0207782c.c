@@ -1,12 +1,11 @@
 #include "code_0207782c.h"
-#include "main/code_020208f4.h"
 #include "code_0206c874.h"
 #include "code_0206cab0.h"
-#include "code_02075030.h"
 #include "code_02077a28.h"
 #include "geometry_flush_and_node_opcodes.h"
 #include "registers.h"
 #include "code_02068744.h"
+#include "code_0206cbc4.h"
 
 BOOL NNS_G3dFlagUseFastDma;
 s32 *NNS_G3dGeBuffer;

@@ -2,6 +2,9 @@
 
 #include "graphic_resource_unpack.h"
 
+struct DisplaySettingsDesc;
+struct DisplaySettings;
+
 #define MESSAGE_HIGHLIGHT_SECOND 0
 #define MESSAGE_HIGHLIGHT_FIRST 1
 #define MESSAGE_HIGHLIGHT_NONE (-1)
@@ -27,9 +30,6 @@
 #define MESSAGE_WINDOW_STATE_NEXT_PAGE 6
 #define MESSAGE_WINDOW_STATE_TEXT_FADE_IN 7
 #define MESSAGE_WINDOW_STATE_SLIDE_OUT 8
-
-struct DisplaySettingsDesc;
-struct DisplaySettings;
 
 // screens a message window is shown on
 #define MESSAGE_WINDOW_SCREEN_MAIN 1

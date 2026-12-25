@@ -2,10 +2,10 @@
 
 #include "code_02071e20.h"
 
+struct KeyboardScene;
+
 #define ITEM_CATEGORY_UNGROUPED 7
 #define ITEM_CATEGORY_NONE (-1)
-
-struct KeyboardScene;
 
 // ItemGroupScene.mState
 #define ITEM_GROUP_STATE_INPUT 0
@@ -27,15 +27,15 @@ extern struct SceneHandlers gItemGroupSceneHandlers;
 
 BOOL IsConsoleHeapRecorded(void);
 NNSFndHeapHandle GetConsoleArchiveHeap(void);
-void InitItemGroupScene(struct ItemGroupScene *param);
+void InitItemGroupScene(struct ItemGroupScene *scene);
 void NopUpdateItemGroupScene(void);
 void SetupItemGroupSceneMain(struct ItemGroupScene *work);
 void UpdateItemGroupSceneMain(struct ItemGroupScene *work);
 void NopItemGroupSceneBeforeTransfer(void);
 void NopItemGroupSceneAfterTransfer(void);
 void SetupItemGroupSceneEnter(struct ItemGroupScene *work);
-void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames);
-void SetupItemGroupSceneLeave(struct ItemGroupScene *frames);
+void UpdateItemGroupSceneEnter(struct ItemGroupScene *work);
+void SetupItemGroupSceneLeave(struct ItemGroupScene *work);
 void UpdateItemGroupSceneLeave(void);
 void ResetKeyboardInput(void);
 s32 GetKeyboardResult(void);

@@ -3,7 +3,6 @@
 #include "code_0204e4c4.h"
 #include "code_02056404.h"
 #include "main/code_020554bc.h"
-#include "ov003/code_02172200.h"
 #include "code_02006fd8.h"
 
 void SetDogRandomGesture(struct DogObject *dog) {

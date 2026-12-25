@@ -16,10 +16,11 @@
 #include "code_02077a28.h"
 #include "registers.h"
 #include "sin_cos_table.h"
-#include "code_020ba364.h"
 #include "code_02073968.h"
 #include "code_02075030.h"
 #include "code_0206906c.h"
+#include "code_0206b374.h"
+#include "code_02002e40.h"
 
 struct NinlogoWork *gNinlogoWork;
 

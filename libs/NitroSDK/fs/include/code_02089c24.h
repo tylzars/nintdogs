@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct DogSaveData;
+
 #define ITEM_KIND_SOCCER_BALL 1
 #define ITEM_KIND_SOUND_BALL 2
 #define ITEM_KIND_MUSHROOM_BALL 3
@@ -98,8 +100,6 @@
 #define ITEM_KIND_WALK_DUST_A 0x72
 #define ITEM_KIND_WALK_DUST_B 0x73
 #define ITEM_KIND_WALK_DUST_C 0x74
-
-struct DogSaveData;
 
 struct ItemSoundWork {
     /* 00 */ s16 mRecordKind;

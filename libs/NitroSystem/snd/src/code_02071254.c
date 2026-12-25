@@ -1,5 +1,4 @@
 #include "code_02071254.h"
-#include "code_02002e40.h"
 #include "wireless_library_init_and_messaging.h"
 #include "code_020c4fd4.h"
 #include "code_020c531c.h"
@@ -10,6 +9,7 @@
 #include "code_020737fc.h"
 #include "sound_command_requests.h"
 #include "sound_fader.h"
+#include "code_0206cbc4.h"
 
 BOOL sIsThreadCreated;
 s32 sCurEffectInfo;

@@ -1,11 +1,12 @@
 #pragma once
 
-#include "code_02085d14.h"
 #include "code_0209a5a0.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020ff1b4.h"
 #include "main/code_020f83fc.h"
 #include "ov000/code_0215a0a0_ov000.h"
+
+struct CellLayout;
 
 #define SHOP_DETAIL_STATE_INPUT 0
 #define SHOP_DETAIL_STATE_PRESSED 1
@@ -13,8 +14,6 @@
 #define SHOP_DETAIL_STATE_TRADE 3
 #define SHOP_DETAIL_STATE_CONFIRM 4
 #define SHOP_DETAIL_STATE_DONE (-1)
-
-struct CellLayout;
 
 struct BgFileNames {
     /* 0 */ char *mNclrName;

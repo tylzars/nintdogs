@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-typedef void (*RaiseHandlerFunc)(s32);
-
 #define RAISE_HANDLER_IGNORE ((RaiseHandlerFunc) 1)
 #define FORMAT_MAX_LENGTH 0x1fd
 #define FORMAT_SPEC_INVALID 0xff
@@ -18,6 +16,8 @@ typedef void (*RaiseHandlerFunc)(s32);
 #define va_start(ap, parm) ((ap) = (va_list) (((unsigned) &(parm) & ~3) + 4))
 #define va_arg(ap, type) (*(type *) (((ap) += sizeof(type)) - sizeof(type)))
 #define offsetof(type, member) ((size_t) & ((type *) 0)->member)
+
+typedef void (*RaiseHandlerFunc)(s32);
 
 typedef u8 *va_list;
 

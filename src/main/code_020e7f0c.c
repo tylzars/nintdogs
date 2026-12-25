@@ -2,7 +2,6 @@
 #include "main/code_020e807c.h"
 #include "code_020033f8.h"
 #include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_02088dd0.h"
 #include "code_0208e824.h"
 #include "main/code_020c6858.h"
@@ -13,6 +12,7 @@
 #include "main/code_020e7324.h"
 #include "main/code_020e7b6c.h"
 #include "main/code_020dc7dc.h"
+#include "code_02002e40.h"
 
 void InitSaveScreen(void) {
     void *heap;

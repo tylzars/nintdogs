@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct OamBuffer;
+
 #define MESSAGE_ID_CONFIRM_CANCEL 0xc9
 #define MESSAGE_ID_ITEM_CATEGORIES 0xfa0
 
@@ -56,8 +58,6 @@
 #define CONSOLE_PLANE_BG2 4
 #define CONSOLE_PLANE_BG3 8
 #define CONSOLE_PLANE_OBJ 0x10
-
-struct OamBuffer;
 
 struct DateHour {
     /* 0 */ s32 mYear;

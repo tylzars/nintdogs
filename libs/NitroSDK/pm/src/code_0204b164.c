@@ -1,13 +1,10 @@
 #include "code_0204b164.h"
 #include "code_0204bc5c.h"
-#include "main/code_020208f4.h"
 #include "code_0204d5d4.h"
 #include "code_02052e30.h"
 #include "code_02053508.h"
 #include "code_020681f8.h"
 #include "main/code_0204dd00.h"
-#include "ov003/code_02172200.h"
-#include "code_02006fd8.h"
 
 static inline BOOL IsDogInSmellInviteState_inline(struct DogObject *dog) {
     s32 state;

@@ -2,6 +2,8 @@
 
 #include "main/code_020cbf5c.h"
 
+struct MessageFile;
+
 #define SCRIPT_WINDOW_EVENT_NONE 0
 #define SCRIPT_WINDOW_EVENT_WAIT_NEXT 1
 #define SCRIPT_WINDOW_EVENT_TEXT_CLEARED 2
@@ -23,8 +25,6 @@
 #define SCRIPT_WINDOW_STATE_WAIT_CHOICE 5
 #define SCRIPT_WINDOW_STATE_END_DELAY 6
 #define SCRIPT_WINDOW_STATE_CLEAR_DELAY 7
-
-struct MessageFile;
 
 struct NodePicks {
     /* 0 */ struct FlowNode *mNode;

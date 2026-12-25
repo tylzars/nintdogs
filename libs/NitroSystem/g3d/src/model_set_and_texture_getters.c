@@ -1,5 +1,4 @@
 #include "model_set_and_texture_getters.h"
-#include "sound_archive_open_and_lookup.h"
 
 NNSG3dResMdlSet *NNS_G3dGetMdlSet(const NNSG3dResFileHeader *header) {
     u32 *blockOffsets;

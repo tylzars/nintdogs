@@ -2,13 +2,6 @@
 
 #include "main/code_020208f4.h"
 
-static inline void EnterDogRandomStepState_inline(struct DogObject *dog) {
-    dog->mWinkKind = DOG_WINK_B;
-    SetDogTurnMotion180DecayCD0(dog);
-    SetDogCollision120Priority1(dog);
-    dog->mStep = PickRandomBelow_inline(2);
-}
-
 void EnterDogStepThreaten(struct DogObject *dog);
 void EnterDogStepBite(struct DogObject *dog);
 void EnterDogStepSwingC(struct DogObject *dog);
@@ -60,3 +53,10 @@ void EnterDogWatchOtherDog(struct DogObject *dog);
 void EnterDogSideHopAtOtherDog(struct DogObject *dog);
 void EnterDogPushAtOtherDog(struct DogObject *dog);
 void EnterDogFaceOtherDog(struct DogObject *dog);
+
+static inline void EnterDogRandomStepState_inline(struct DogObject *dog) {
+    dog->mWinkKind = DOG_WINK_B;
+    SetDogTurnMotion180DecayCD0(dog);
+    SetDogCollision120Priority1(dog);
+    dog->mStep = PickRandomBelow_inline(2);
+}

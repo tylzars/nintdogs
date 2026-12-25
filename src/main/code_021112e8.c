@@ -2,7 +2,6 @@
 #include "animation_lookup.h"
 #include "code_020033f8.h"
 #include "code_0205ece8.h"
-#include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_020a6ff8.h"
 #include "code_020a7af4.h"
@@ -10,14 +9,12 @@
 #include "code_020aff08.h"
 #include "code_020b0e44.h"
 #include "code_020b1bec.h"
-#include "code_020c3b7c.h"
 #include "code_020c4038.h"
 #include "main/code_020a8df4.h"
 #include "main/code_02110abc.h"
 #include "main/code_0211a140.h"
 #include "main/code_020c9720.h"
 #include "main/code_02118a30.h"
-#include "main/code_0211194c.h"
 
 u8 gTdogLeftLegNodeName[] = "Lleg";
 u8 gTdogRightLegNodeName[] = "Rleg";

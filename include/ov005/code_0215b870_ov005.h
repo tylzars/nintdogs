@@ -1,13 +1,10 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020208f4.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
-#include "code_020748c0.h"
 
-void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor);
+void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale);
 BOOL UpdateDogLookAndTouch(struct DogObject *dog);
 
 static inline s32 SumStylusMove_inline(struct FieldControl *control) {

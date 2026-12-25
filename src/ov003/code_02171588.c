@@ -1,9 +1,6 @@
 #include "ov003/code_02171588.h"
-#include "code_020a5ee4.h"
 #include "main/code_020ea53c.h"
 #include "ov003/code_02170938.h"
-#include "ov003/code_02172200.h"
-#include "code_02006fd8.h"
 
 void UpdateDogLessonLearnedSleepLeftA(struct DogObject *dog) {
     if (!UpdateDogLearnedPose_inline(dog, DOG_STATE_SLEEP_LEFT_A)) {

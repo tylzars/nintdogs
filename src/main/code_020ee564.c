@@ -1,7 +1,6 @@
 #include "main/code_020ee564.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
-#include "code_0206cbc4.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f3ca0.h"
@@ -9,6 +8,7 @@
 #include "main/code_021024a8.h"
 #include "vram_transfer_queue.h"
 #include "main/data_02145ac8.h"
+#include "main/code_02000b24.h"
 
 enum TrickButtonAnswer { TRICK_BUTTON_REFUSED, TRICK_BUTTON_ALLOWED };
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "linked_list_add_remove_and_walk.h"
+#include "code_0206cbc4.h"
 
 // Mask of the option flags in NNSiFndHeapHead.mAttribute; bit 0 makes the heap clear the memory it hands out.
 #define HEAP_OPTION_FLAG_MASK 0xff
@@ -18,7 +19,12 @@ typedef struct NNSiFndHeapHead {
     /* 20 */ u32 mAttribute;
 } NNSiFndHeapHead;
 
-void MIi_CpuClear32(u32 data, void *dest, u32 size);
+extern NNSFndList gHeapList;
+
+NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock);
+NNSFndList *FindListContainHeap(NNSiFndHeapHead *heap);
+void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
+void NNSi_FndFinalizeHeap(NNSiFndHeapHead *heap);
 
 // Zeroes size bytes at dst when the heap has the zero-clear option.
 static inline void ClearIfZeroClearHeap_inline(NNSiFndHeapHead *heap, void *dst, u32 size) {
@@ -29,10 +35,3 @@ static inline void ClearIfZeroClearHeap_inline(NNSiFndHeapHead *heap, void *dst,
         MIi_CpuClear32(zero, dst, size);
     }
 }
-
-extern NNSFndList gHeapList;
-
-NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock);
-NNSFndList *FindListContainHeap(NNSiFndHeapHead *heap);
-void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
-void NNSi_FndFinalizeHeap(NNSiFndHeapHead *heap);

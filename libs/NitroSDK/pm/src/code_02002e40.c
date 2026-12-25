@@ -25,6 +25,7 @@
 #include "code_020808b0.h"
 #include "rom_archive_init_and_callbacks.h"
 #include "system_startup_init_calls.h"
+#include "code_02002e40.h"
 
 #define HEAP_CALL_NO_OVERLAY -1
 const u16 gExceptionScreenKeys[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200, 0x100};

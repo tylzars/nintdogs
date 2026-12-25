@@ -1,10 +1,7 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
-
-struct DogObject;
 
 void UpdateDogStepBackOff(struct DogObject *dog);
 void UpdateDogStepReplyRefuseState(struct DogObject *dog, s32 turnAngle, s32 turnLastFrame, s32 animStartFrame);

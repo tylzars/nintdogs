@@ -1,6 +1,5 @@
 #include "main/code_020517c0.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 static inline BOOL StartDogPairState(struct DogObject *dog, struct DogObject *otherDog, s32 state, s32 eventKind) {
     if ((GetDogPairActionMask() & 0x80) == 0) {

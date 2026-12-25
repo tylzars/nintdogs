@@ -1,6 +1,5 @@
 #include "main/code_02050044.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_02172200.h"
 
 BOOL PickDogBesideReplyNext(struct DogObject *dog, struct DogObject *otherDog, s32 kind) {
     BOOL isHighReaction;

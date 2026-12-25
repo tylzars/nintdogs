@@ -4,7 +4,7 @@
 #include "code_0207f1a4.h"
 #include "code_0207f244.h"
 #include "console_type_detection.h"
-#include "code_02002e40.h"
+#include "code_0206cbc4.h"
 
 void OSi_WaitByLoop(void);
 void MIi_CpuClear32(u32 data, void *dest, u32 size);

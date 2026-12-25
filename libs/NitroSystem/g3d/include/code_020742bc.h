@@ -62,7 +62,7 @@
 
 #define JOINT_RESULT_ALL_DEFAULT 0xffffffff
 
-// Fields of NNSG3dAnmObj.mMapData: bit 8 says there is data, bits 8 and 9 together must read VALID to blend it, the
+// Fields of NNSG3dAnmObj.mMapData: bit 8 says there is data, bits 8 and 9 together must read PRESENT to blend it, the
 // low byte is its index in the animation.
 #define ANIM_MAP_DATA_PRESENT 0x100
 #define ANIM_MAP_DATA_STATE_MASK 0x300

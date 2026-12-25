@@ -1,9 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020208f4.h"
-
-struct DogObject;
 
 void UpdateDogBesideAUStart(struct DogObject *dog);
 void UpdateDogBesideAUSit(struct DogObject *dog);

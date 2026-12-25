@@ -1,7 +1,6 @@
 #include "ov000/code_0215a0a0_ov000.h"
 #include "code_020033f8.h"
 #include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_020681f8.h"
 #include "code_0206b9f4.h"
 #include "code_02088dd0.h"
@@ -16,7 +15,6 @@
 #include "main/code_0211a420.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "code_02073acc.h"
 #include "main/code_020dc7dc.h"
 #include "code_0206906c.h"
 

@@ -3,9 +3,8 @@
 #include "main/code_020c9720.h"
 #include "main/code_021143e8.h"
 
-struct View3d;
-
 struct DogObject;
+struct View3d;
 
 // events the dog accessory slot callback receives
 #define DOG_ACCE_EVENT_LOADED 0

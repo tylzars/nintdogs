@@ -3,7 +3,6 @@
 #include "code_020a5ee4.h"
 #include "code_020b9384.h"
 #include "main/code_020d21e4.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020df848.h"
 #include "main/code_020df8dc.h"
 #include "main/code_020e5be4.h"
@@ -18,8 +17,8 @@
 #include "ov006/code_02162a30.h"
 #include "registers.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
+#include "code_02002e40.h"
 
 void EnterNextFieldState(struct FieldControl *control) {
     s32 prevState;

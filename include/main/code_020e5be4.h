@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+struct CompeFieldArgs;
+struct FieldControl;
+
 #define DOG_SHOW_STATE_FADE_IN 0
 #define DOG_SHOW_STATE_DONE 1
 #define DOG_SHOW_STATE_WAIT_COUNT_CUE 0x800
@@ -12,9 +15,6 @@
 #define DOG_SHOW_STATE_NEXT_ROUND_WAIT 0x805
 #define DOG_SHOW_STATE_FINISH 0x806
 #define DOG_SHOW_STATE_WAIT_END_CUE 0x807
-
-struct CompeFieldArgs;
-struct FieldControl;
 
 struct DogShowTrickList {
     /* 0 */ s32 mTricks[3];

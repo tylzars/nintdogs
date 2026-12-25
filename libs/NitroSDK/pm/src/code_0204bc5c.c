@@ -1,11 +1,9 @@
 #include "code_0204bc5c.h"
-#include "main/code_020208f4.h"
 #include "code_0204c904.h"
 #include "code_02053508.h"
 #include "code_020681f8.h"
 #include "main/code_0204dd00.h"
 #include "code_020a7924.h"
-#include "ov003/code_02172200.h"
 
 void UpdateDogChaseWalk(struct DogObject *dog) {
     UpdateDogChase(dog, 0);

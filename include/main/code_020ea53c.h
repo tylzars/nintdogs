@@ -3,11 +3,11 @@
 #include "main/code_020208f4.h"
 #include "code_02006fd8.h"
 
+struct FieldControl;
+
 #define TUTORIAL_SIGNAL_LESSON_POSE 1
 #define TUTORIAL_SIGNAL_POSE_HELD 2
 #define TUTORIAL_SIGNAL_TRICK_LEARNED 3
-
-struct FieldControl;
 
 struct DogHotelModeWork {
     /* 00 */ u16 mKind;

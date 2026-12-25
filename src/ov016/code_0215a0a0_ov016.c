@@ -7,6 +7,8 @@
 #include "code_0206b9f4.h"
 #include "ov016/code_0215ad08.h"
 #include "registers.h"
+#include "code_0206b374.h"
+#include "code_02002e40.h"
 
 struct GridEditor *gGridEditor;
 

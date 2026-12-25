@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct NNSFndLink;
+
 #define KEY_A 1
 #define KEY_B 2
 #define KEY_SELECT 4
@@ -20,8 +22,6 @@
 #define KEY_MASK_ACTIVITY 0xcf3
 #define KEY_MASK_SAVE_RESET 0xf03
 #define KEY_MASK_ALL 0x2fff
-
-struct NNSFndLink;
 
 #define KEY_STREAM_SEEK_START 0
 #define KEY_STREAM_SEEK_CURRENT 1

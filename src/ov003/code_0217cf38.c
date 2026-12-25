@@ -1,7 +1,6 @@
 #include "ov003/code_0217cf38.h"
 #include "main/code_020208f4.h"
 #include "ov003/code_0217d608.h"
-#include "ov003/code_02172200.h"
 
 static inline void UpdateDogPoseUntilAnimEnd_inline(struct DogObject *dog) {
     BOOL isAtEnd;

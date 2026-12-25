@@ -1,13 +1,10 @@
 #include "ov006/code_0215a8e8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
-#include "main/code_020dbb00.h"
 #include "main/code_020f8f04.h"
 #include "ov006/code_0215c4a4.h"
 #include "sin_cos_table.h"
-#include "ov006/code_02160088.h"
 #include "main/code_020dc7dc.h"
 #include "code_02006fd8.h"
 

@@ -10,7 +10,7 @@ struct DigitFormat {
 };
 
 void DigitsPowerOfTwo(struct DecimalDigits *out, s32 exponent);
-void DoubleToDigits(struct DecimalDigits *out, double x);
+void DoubleToDigits(struct DecimalDigits *out, double value);
 void ComputeDoubleDigits(struct DigitFormat *format, double value, struct DecimalDigits *decimal);
 double ldexp(double value, s32 exponentDelta);
 double frexp(double value, s32 *exponentOut);

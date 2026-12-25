@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0206b374.h"
+#include "types.h"
 
 #define FONT_FILE_MAGIC 0x4e465452
 

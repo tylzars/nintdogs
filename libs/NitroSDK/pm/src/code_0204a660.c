@@ -1,11 +1,9 @@
 #include "code_0204a660.h"
-#include "main/code_020208f4.h"
 #include "code_0204c904.h"
 #include "code_0204d5d4.h"
 #include "code_020523b4.h"
 #include "code_020681f8.h"
 #include "main/code_020526c4.h"
-#include "ov003/code_02172200.h"
 
 static inline BOOL IsDogCircleState_inline(s32 state) {
     if (state >= 0x282 && state <= 0x284) {

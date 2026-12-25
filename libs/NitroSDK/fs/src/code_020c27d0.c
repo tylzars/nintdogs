@@ -2,7 +2,6 @@
 #include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
-#include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
 #include "code_020a6ff8.h"
@@ -19,7 +18,6 @@
 #include "main/code_02118a30.h"
 #include "code_020748c0.h"
 #include "main/code_0211194c.h"
-#include "main/code_020dbb00.h"
 
 #define DOG_SHOW_VIEW_MID 0
 #define DOG_SHOW_VIEW_LOW 1

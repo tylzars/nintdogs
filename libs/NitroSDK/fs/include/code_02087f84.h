@@ -47,7 +47,7 @@
 
 void FS_Init(u32 dmaNo);
 void InitFile(FSFile *file);
-BOOL FindPath(FSFile *file, const u8 *path, void *result, void *dir);
+BOOL FindPath(FSFile *file, const u8 *path, void *fileResult, void *dirResult);
 s32 ReadFileCore(FSFile *file, void *dst, s32 len, BOOL isAsync);
 BOOL ConvertPathToFileID(FSFileID *fileId, const char *path);
 BOOL OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);

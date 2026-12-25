@@ -1,6 +1,10 @@
 #pragma once
 
-#include "ov005/code_02164b18.h"
+#include "main/data_021314d4.h"
+#include "code_020a7924.h"
+
+struct ModelLoader;
+struct NNSG3dRS;
 
 struct BowlWork {
     /* 00 */ struct ModelObject *mContentsModel;

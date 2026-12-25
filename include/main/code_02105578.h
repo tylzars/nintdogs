@@ -3,4 +3,4 @@
 struct HomeScene;
 
 void SetupHomeSceneLeave(struct HomeScene *home);
-void UpdateHomeSceneLeave(struct HomeScene *frames);
+void UpdateHomeSceneLeave(struct HomeScene *home);

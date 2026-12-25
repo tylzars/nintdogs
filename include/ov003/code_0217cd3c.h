@@ -2,8 +2,6 @@
 
 #include "main/code_020208f4.h"
 
-struct DogObject;
-
 void UpdateDogToViewSpotPickGait(struct DogObject *dog);
 void UpdateDogFaceByCondition(struct DogObject *dog);
 

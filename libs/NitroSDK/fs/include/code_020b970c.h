@@ -2,6 +2,8 @@
 
 #include "code_020b81d8.h"
 
+struct FieldCamera;
+
 #define DOG_CAMERA_MODE_DEFAULT 1
 #define DOG_CAMERA_MODE_ITEM_HOLDER 2
 #define DOG_CAMERA_MODE_TOUCH_SCREEN 3
@@ -40,8 +42,6 @@
 #define DOG_CAMERA_STATE_DOG_SIZED_NEAR 0x1a
 #define DOG_CAMERA_STATE_ITEM_HEADING 0x1b
 #define DOG_CAMERA_STATE_ITEM_FOLLOW 0x1c
-
-struct FieldCamera;
 
 struct CameraEditOrbit {
     /* 00 */ Vec3 mTarget;

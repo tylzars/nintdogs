@@ -75,7 +75,7 @@ extern struct ItemPhysicsParams gShoeCPhysicsParams[];
 extern struct ItemPhysicsParams gShoeDPhysicsParams[];
 
 void RemovePhysicsItem(struct ItemObject *item);
-void EnterPhysicsItemState(struct ItemObject *object);
+void EnterPhysicsItemState(struct ItemObject *item);
 void BouncePhysicsItemOffDog(struct ItemObject *item, Vec3 *push);
 void BouncePhysicsItemOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation);
 void BouncePhysicsItemOffWall(struct ItemObject *item, Vec3 *push);

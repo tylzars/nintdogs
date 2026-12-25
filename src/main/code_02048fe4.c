@@ -3,7 +3,6 @@
 #include "code_02050aa4.h"
 #include "code_02050fb8.h"
 #include "itcm/code_01ff8058.h"
-#include "ov003/code_02172200.h"
 #include "code_02006fd8.h"
 
 static inline BOOL IsBesideAUState_inline(s16 state) {

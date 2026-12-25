@@ -4,12 +4,9 @@
 #include "itcm/code_01ff8058.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02185a20.h"
-#include "ov003/code_02189794.h"
 #include "registers.h"
 #include "code_020a54c0.h"
-#include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
-#include "ov003/code_02172200.h"
 #include "code_02006fd8.h"
 
 void UpdateDogGiveLeftPawStand(struct DogObject *dog) {

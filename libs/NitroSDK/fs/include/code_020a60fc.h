@@ -2,10 +2,8 @@
 
 #include "code_020a7924.h"
 
-struct View3d;
-
 struct ModelLoader;
-struct DogObject;
+struct View3d;
 
 struct ItemManager {
     /* 00 */ s32 mRandomSeed[1];
