@@ -100,7 +100,7 @@ BOOL DoesAnyDogHaveSetupBit2(void) {
     s16 dogSlot;
 
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        if (GetDogObject(dogSlot) != NULL && (gFieldSetup->mUnk_20[dogSlot].mFlags & 4) != 0) {
+        if (GetDogObject(dogSlot) != NULL && (gFieldSetup->mDogSlots[dogSlot].mFlags & 4) != 0) {
             return TRUE;
         }
     }
@@ -164,11 +164,11 @@ void DragOrThrowItemAtDistance(struct ItemObject *item, s32 swipeXScale, s32 swi
     GetPosAheadOfCamera(item, &holdPos, distance);
     GetTouchPointFacingCamera(control, &item->mMotion.mPos, &holdPos);
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
-    if ((data_02159e94->mTouch.mFlags & 1) != 0 && gItemManager->mFreeItemsRequested == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) != 0 && gItemManager->mFreeItemsRequested == 0) {
         return;
     }
     SetDragVelocity(control, &item->mMotion.mPos, swipeXScale, swipeYScale, aheadScale, &item->mMotion);
-    viewAxis = data_02159e94->mCamera->mCamera.mForward;
+    viewAxis = gFieldControl->mCamera->mCamera.mForward;
     viewX = viewAxis.x;
     item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(viewX, viewScale);
     viewZ = viewAxis.z;

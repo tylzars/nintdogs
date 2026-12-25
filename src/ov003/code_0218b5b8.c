@@ -24,7 +24,7 @@ static inline BOOL PickDogCondition4Or5State(struct DogObject *dog) {
 BOOL PickDogRandomState(struct DogObject *dog) {
     s32 mode;
 
-    mode = gFieldSetup->mUnk_00;
+    mode = gFieldSetup->mMode;
     if (mode == 1 || mode == 4) {
         switch (PickRandomBelow_inline(2)) {
             case 0:

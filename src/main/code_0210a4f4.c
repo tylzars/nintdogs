@@ -356,9 +356,9 @@ void PickNpcMessageRecord(struct NpcMessage *message) {
 
     dogData = GetDogSaveData(message->mDog);
     usedCount = 0;
-    picks[0].mRecord = &dogData->mDiscDogRecord.mUnk_00;
-    picks[1].mRecord = &dogData->mAgilityRecord.mUnk_00;
-    picks[2].mRecord = &dogData->mDogShowRecord.mUnk_00;
+    picks[0].mRecord = &dogData->mDiscDogRecord.mClass;
+    picks[1].mRecord = &dogData->mAgilityRecord.mClass;
+    picks[2].mRecord = &dogData->mDogShowRecord.mClass;
     isRepeated = 0;
     place = -1;
     for (i = 0; i < 3; i++) {
@@ -429,7 +429,7 @@ u16 gRecordCountText[12];
 u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
     u16 *text;
     u32 v14;
-    struct Unk02159e7cB *info;
+    struct FieldSetup *info;
     struct FieldDogSlot *entry;
     s32 flaggedIndex;
     s16 i;
@@ -444,7 +444,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
 
     text = NULL;
     info = gFieldSetup;
-    entry = info->mUnk_20;
+    entry = info->mDogSlots;
     flaggedIndex = -1;
     for (i = 0; i < 3; i++) {
         flags = entry->mFlags;
@@ -460,7 +460,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             dog = NULL;
             switch (tagIndex) {
                 case 0:
-                    dog = GetDogObject(info->mUnk_0e);
+                    dog = GetDogObject(info->mDogIndex);
                     break;
                 case 1:
                     dog = GetDogObject(flaggedIndex);
@@ -471,7 +471,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
         case 0x30005:
             text = NULL;
             wordTexts = gMessageFiles->mUnk_04[0];
-            wordKind = GetDogSex(GetDogObject(info->mUnk_0e));
+            wordKind = GetDogSex(GetDogObject(info->mDogIndex));
             switch (wordKind) {
                 case 0:
                     text = GetMessageTextById(wordTexts, 0x546, tagIndex);
@@ -485,7 +485,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             breedDog = NULL;
             switch (tagIndex) {
                 case 0:
-                    breedDog = GetDogObject(info->mUnk_0e);
+                    breedDog = GetDogObject(info->mDogIndex);
                     break;
                 case 1:
                     breedDog = GetDogObject(flaggedIndex);

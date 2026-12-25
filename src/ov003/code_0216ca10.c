@@ -82,7 +82,7 @@ void EnterDogState1015(struct DogObject *dog) {
         case 0x3a:
             CreateDogSizedEmitter(dog, 0x6a, 3, NULL, TRUE);
             SetDogSavePending(dog);
-            dog->mSaveData->mUnk_70 = 0x3a;
+            dog->mSaveData->mLastItemId = 0x3a;
             AddDogStat(dog, 5, 0xfffff448);
             if (shouldLowerStat != FALSE) {
                 AddDogStat(dog, 3, -0xc8);
@@ -97,7 +97,7 @@ void EnterDogState1015(struct DogObject *dog) {
         case 0x3b:
             CreateDogSizedEmitter(dog, 0x6b, 3, NULL, TRUE);
             SetDogSavePending(dog);
-            dog->mSaveData->mUnk_70 = 0x3b;
+            dog->mSaveData->mLastItemId = 0x3b;
             SetDogStat(dog, 5, 0);
             if (shouldLowerStat != FALSE) {
                 AddDogStat(dog, 3, -0x190);
@@ -376,7 +376,7 @@ void EnterDogState1053(struct DogObject *dog) {
     if (item && item->mStatus.mCategory == 0) {
         itemKind = item->mStatus.mKind;
         SetDogSavePending(dog);
-        dog->mSaveData->mUnk_70 = itemKind;
+        dog->mSaveData->mLastItemId = itemKind;
         if (GetDogStat(dog, 3) <= 0x7d0) {
             return;
         }

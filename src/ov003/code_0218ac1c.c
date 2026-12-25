@@ -143,7 +143,7 @@ static inline BOOL SetDogCondition1Or3LookState(struct DogObject *dog) {
 BOOL PickDogNextState(struct DogObject *dog) {
     s32 mode;
 
-    mode = gFieldSetup->mUnk_00;
+    mode = gFieldSetup->mMode;
     if (mode == 1 || mode == 4) {
         return PickDogRandomState(dog);
     }
@@ -163,7 +163,7 @@ BOOL PickDogNextState(struct DogObject *dog) {
         SetDogState(dog, 0x35e);
         return TRUE;
     }
-    if ((data_02159e94->mTouch.mFlags & 1) != 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
         switch (dog->mConditionKind) {
             case 0:
                 return SetDogStateByLookHeight(dog);

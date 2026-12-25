@@ -58,7 +58,7 @@ void RequestDogHitEvent(struct ItemObject *item, struct DogObject *dog, s32 leve
     if (item->mStatus.mState != 1) {
         return;
     }
-    if (gFieldSetup->mUnk_00 == 1) {
+    if (gFieldSetup->mMode == 1) {
         return;
     }
     if (IsDogInCatchWindow(dog) != 0) {

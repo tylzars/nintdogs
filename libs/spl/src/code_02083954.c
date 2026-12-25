@@ -10,7 +10,7 @@
 #include "background_pointer_getters.h"
 #include "sin_cos_table.h"
 
-void SPLDraw_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
+void SPLDraw_Billboard(struct SPLManager *mgr, ParticleInstance *ptcl) {
     Vec3 v2;
     MtxFx43 v3;
     s32 v4;
@@ -23,17 +23,17 @@ void SPLDraw_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     s32 v11;
     MtxFx43 *v12;
 
-    v11 = mgr->mRenderStateEmitter->mUnk_18->mHeader->mBaseScale;
+    v11 = mgr->mRenderStateEmitter->mResource->mHeader->mBaseScale;
     v12 = mgr->mRenderStateViewMatrix;
     v4 = (ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1)) >> 5;
-    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 24) | (mgr->mUnk_30 | 0xc0) | (v4 << 16);
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 24) | (mgr->mMiscPolygonAttr | 0xc0) | (v4 << 16);
     reg_G3_POLYGON_ATTR;
     if (v4 == 0) {
         return;
     }
     v6 = ptcl->mSize;
     v5 = MUL_FIXED12_ROUNDED(v6, v11);
-    switch (mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mScaleMode) {
+    switch (mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mScaleMode) {
         case 0:
             v5 = MUL_FIXED12_ROUNDED(v5, ptcl->mScale);
             v6 = MUL_FIXED12_ROUNDED(v6, ptcl->mScale);
@@ -66,9 +66,9 @@ void SPLDraw_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     reg_G3_MTX_IDENTITY = 0;
     G3_MultMtx43(&v3);
     v9 = ptcl->mColor;
-    v10 = mgr->mRenderStateEmitter->mUnk_5a;
+    v10 = mgr->mRenderStateEmitter->mColor;
     reg_G3_COLOR = (u16) ((((v9 & 0x1f) * (v10 & 0x1f)) >> 5) | ((((v9 & 0x3e0) * (v10 & 0x3e0)) >> 15) << 5) |
                           ((((v9 & 0x7c00) * (v10 & 0x7c00)) >> 25) << 10));
-    SPLUtil_DrawXYPlane((u8) mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mTexCoordUShift,
-                        (u8) mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mTexCoordVShift);
+    SPLUtil_DrawXYPlane((u8) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mTexCoordUShift,
+                        (u8) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mTexCoordVShift);
 }

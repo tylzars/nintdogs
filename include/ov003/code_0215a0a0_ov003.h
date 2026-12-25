@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk02081174;
+struct ParticleEmitter;
 struct DogObject;
 
-extern void (*gRightOfDogEmitterCallbacks[])(struct Unk02081174 *);
-extern void (*gLeftOfDogEmitterCallbacks[])(struct Unk02081174 *);
-extern void (*gAboveDogEmitterCallbacks[])(struct Unk02081174 *);
+extern void (*gRightOfDogEmitterCallbacks[])(struct ParticleEmitter *);
+extern void (*gLeftOfDogEmitterCallbacks[])(struct ParticleEmitter *);
+extern void (*gAboveDogEmitterCallbacks[])(struct ParticleEmitter *);
 
 void EnterDogState316(struct DogObject *dog);
 void EnterDogState315(struct DogObject *dog);

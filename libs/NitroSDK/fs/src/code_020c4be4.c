@@ -56,7 +56,7 @@ void UpdateItemHolderCamera(void *camera) {
     s32 upDogIndex;
     struct ItemObject *item;
 
-    item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
+    item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
     if (!item) {
         return;

@@ -169,14 +169,14 @@ void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *arg
 void StartAgilityRun(void) {
     s32 soundId;
 
-    RequestFieldState(data_02159e94, 0x1c);
-    StartFieldLeave(data_02159e94, 0);
+    RequestFieldState(gFieldControl, 0x1c);
+    StartFieldLeave(gFieldControl, 0);
     soundId = GetAgLevelSoundId();
     if (soundId >= 0) {
         PlayMusicEx(soundId, 0x7f, 0);
     }
     OpenAgPoint();
-    data_02159e94->mCourseFrames = 0;
+    gFieldControl->mCourseFrames = 0;
 }
 
 void UpdateAgilityWaitFieldState(struct FieldControl *control) {
@@ -232,9 +232,9 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
     if (gConsole->mKeepPressDone == 1) {
         RequestFieldState(control, 0xa);
         StartFieldLeave(control, 0);
-        fieldControl = data_02159e94;
+        fieldControl = gFieldControl;
         fieldControl->mFlags &= ~1;
-        inputControl = data_02159e94;
+        inputControl = gFieldControl;
         inputControl->mFlags &= ~2;
         return;
     }
@@ -277,8 +277,8 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
     if (control->mCourseResult == 0) {
         return;
     }
-    RequestFieldState(data_02159e94, 0x1d);
-    StartFieldLeave(data_02159e94, 0);
+    RequestFieldState(gFieldControl, 0x1d);
+    StartFieldLeave(gFieldControl, 0);
     SetAgiMapVisible(0);
 }
 
@@ -312,9 +312,9 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
                     if (control->mLeaveTimer == -3) {
                         RequestFieldState(control, 0xa);
                         StartFieldLeave(control, 0);
-                        fieldControl = data_02159e94;
+                        fieldControl = gFieldControl;
                         fieldControl->mFlags &= ~1;
-                        inputControl = data_02159e94;
+                        inputControl = gFieldControl;
                         inputControl->mFlags &= ~2;
                         return;
                     }
@@ -328,9 +328,9 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
                     if (control->mLeaveTimer == -2) {
                         control->mLeaveTimer = 0x8ca0;
                     }
-                    startControl = data_02159e94;
+                    startControl = gFieldControl;
                     startControl->mFlags |= 1;
-                    endControl = data_02159e94;
+                    endControl = gFieldControl;
                     endControl->mFlags |= 2;
                     return;
             }
@@ -356,12 +356,12 @@ u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant) {
     text = gEmptyWalkReturnText;
     switch (tag) {
         case 0x30002:
-            if (variant == 0 && (dog = GetDogObject(gFieldSetup->mUnk_0e)) != NULL) {
+            if (variant == 0 && (dog = GetDogObject(gFieldSetup->mDogIndex)) != NULL) {
                 text = GetDogSaveData(dog)->mName;
             }
             break;
         case 0x30005:
-            trickDog = GetDogObject(gFieldSetup->mUnk_0e);
+            trickDog = GetDogObject(gFieldSetup->mDogIndex);
             if (trickDog != NULL) {
                 text = GetDogSexWord(GetDogSex(trickDog), variant);
             }
@@ -496,9 +496,9 @@ void UpdateWalkMapFieldState(struct FieldControl *control) {
                 return;
             }
             SetWalkDogAction82();
-            fieldControl = data_02159e94;
+            fieldControl = gFieldControl;
             fieldControl->mFlags |= 1;
-            inputControl = data_02159e94;
+            inputControl = gFieldControl;
             inputControl->mFlags |= 2;
             return;
         case 1:

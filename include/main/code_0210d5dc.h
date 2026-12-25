@@ -6,7 +6,7 @@
 #include "code_02007de4.h"
 
 struct Motion;
-struct Unk02081174;
+struct ParticleEmitter;
 struct SoundEmitter;
 struct ItemObject;
 struct BubbleWork;
@@ -21,7 +21,7 @@ struct BubbleWork {
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ s32 mLifeTimer;
     /* 18 */ s32 mRising;
-    /* 1c */ struct Unk02081174 *mEmitter;
+    /* 1c */ struct ParticleEmitter *mEmitter;
 };
 
 struct BalloonBurstPos {
@@ -35,7 +35,7 @@ void BounceBalloonOnFloor(struct ItemObject *item, Vec3 *push);
 void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact);
 void PushBalloonFromItems(struct ItemObject *item, s32 radius);
 void BurstBalloon(struct ItemObject *item);
-void PlaceBalloonBurstEmitter(struct Unk02081174 *emitter);
+void PlaceBalloonBurstEmitter(struct ParticleEmitter *emitter);
 void EnterBalloonState(struct ItemObject *item);
 void EnterBalloonInView(struct ItemObject *item);
 void RemoveBalloon(struct ItemObject *item);

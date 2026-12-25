@@ -16,15 +16,15 @@ void EnterDogState307(struct DogObject *dog) {
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogActionCamera(dog, 8);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x3f, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x40, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x41, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x42, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x43, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x44, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x45, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x3f, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x40, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x41, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x42, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x43, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x44, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x45, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(0x51);
 }

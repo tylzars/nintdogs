@@ -37,13 +37,13 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     Vec3 lineEnd;
     Vec3 cameraFront;
 
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
     }
     dog->mCounters.mOffPointFrames++;
-    control = data_02159e94;
+    control = gFieldControl;
     itemIndex = control->mItemIndex;
     item = GetItemOrNull_inline(itemIndex);
     if (item && item->mStatus.mCategory == 8) {
@@ -83,7 +83,7 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
             }
         }
     }
-    control2 = data_02159e94;
+    control2 = gFieldControl;
     moveY = control2->mTouchMoveY;
     moveX = control2->mTouchMoveX;
     if (moveY <= 0) {
@@ -168,7 +168,7 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
 void UpdateDogState1105(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -182,7 +182,7 @@ void UpdateDogState1105(struct DogObject *dog) {
     if (dog->mStep == 0) {
         AddScaledVec3(GetDogScale(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     } else {
-        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+        dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
     }
     SetDogStateByHeldItem(dog, 1);
 }
@@ -190,7 +190,7 @@ void UpdateDogState1105(struct DogObject *dog) {
 void UpdateDogState1106(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -204,7 +204,7 @@ void UpdateDogState1106(struct DogObject *dog) {
     if (dog->mStep == 0) {
         AddScaledVec3(GetDogScale(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     } else {
-        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+        dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
     }
     SetDogStateByHeldItem(dog, 2);
 }
@@ -212,7 +212,7 @@ void UpdateDogState1106(struct DogObject *dog) {
 void UpdateDogState1107(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -226,7 +226,7 @@ void UpdateDogState1107(struct DogObject *dog) {
     if (dog->mStep == 0) {
         AddScaledVec3(GetDogScale(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     } else {
-        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+        dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
     }
     SetDogStateByHeldItem(dog, 3);
 }

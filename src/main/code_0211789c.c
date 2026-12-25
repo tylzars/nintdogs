@@ -136,7 +136,7 @@ void ComputeMBoxRotation(struct ItemObject *item, MtxFx43 *rotation) {
     side.x >>= 2;
     side.y >>= 2;
     side.z >>= 2;
-    facing = data_02159e94->mCamera->mCamera.mForward;
+    facing = gFieldControl->mCamera->mCamera.mForward;
     forwardPart.x = facing.x >> 2;
     forwardPart.y = facing.y >> 2;
     forwardPart.z = facing.z >> 1;
@@ -165,8 +165,8 @@ static inline s32 GetMBoxTouchAngle(struct MBoxWork *work) {
     s32 touchX;
     s32 touchY;
 
-    touchX = data_02159e94->mTouchOffsetX;
-    touchY = data_02159e94->mTouchOffsetY;
+    touchX = gFieldControl->mTouchOffsetX;
+    touchY = gFieldControl->mTouchOffsetY;
     if ((touchX > 0 ? touchX : -touchX) < 2 && (touchY > 0 ? touchY : -touchY) < 2) {
         return work->mTouchAngle;
     }
@@ -185,12 +185,12 @@ void UpdateMBoxIdle(struct ItemObject *item) {
     control = GetFieldControl(item->mStatus.mControlIndex);
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
-    cameraForward = data_02159e94->mCamera->mCamera.mForward;
+    cameraForward = gFieldControl->mCamera->mCamera.mForward;
     SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
     SetVec3_inline(&cameraUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                    NNS_G3dGlb.mCameraMtx.mRows[2].y);
-    cameraPos = data_02159e94->mCamera->mCamera.mPos;
+    cameraPos = gFieldControl->mCamera->mCamera.mPos;
     AddScaledVec3(0x4000, &cameraForward, &cameraPos, &item->mMotion.mPos);
     AddScaledVec3(-0x171, &cameraRight, &item->mMotion.mPos, &item->mMotion.mPos);
     AddScaledVec3(0x28f, &cameraUp, &item->mMotion.mPos, &item->mMotion.mPos);
@@ -198,7 +198,7 @@ void UpdateMBoxIdle(struct ItemObject *item) {
     if (control == NULL) {
         return;
     }
-    if ((data_02159e94->mTouch.mFlags & 2) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 2) == 0) {
         return;
     }
     RequestItemDrag(item);
@@ -220,12 +220,12 @@ void UpdateMBoxCrank(struct ItemObject *item) {
     control = GetFieldControl(item->mStatus.mControlIndex);
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
-    cameraForward = data_02159e94->mCamera->mCamera.mForward;
+    cameraForward = gFieldControl->mCamera->mCamera.mForward;
     SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
     SetVec3_inline(&cameraUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                    NNS_G3dGlb.mCameraMtx.mRows[2].y);
-    cameraPos = data_02159e94->mCamera->mCamera.mPos;
+    cameraPos = gFieldControl->mCamera->mCamera.mPos;
     AddScaledVec3(0x4000, &cameraForward, &cameraPos, &item->mMotion.mPos);
     AddScaledVec3(-0x171, &cameraRight, &item->mMotion.mPos, &item->mMotion.mPos);
     AddScaledVec3(0x28f, &cameraUp, &item->mMotion.mPos, &item->mMotion.mPos);
@@ -233,7 +233,7 @@ void UpdateMBoxCrank(struct ItemObject *item) {
     if (control == NULL) {
         return;
     }
-    if ((data_02159e94->mTouch.mFlags & 1) != 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
         GetFieldControl(item->mStatus.mControlIndex);
         touchAngle = GetMBoxTouchAngle(item->mWork);
         angleDelta = touchAngle - work->mTouchAngle;

@@ -6,7 +6,7 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
-struct Unk02081174;
+struct ParticleEmitter;
 struct ItemObject;
 struct Unk020b114cB;
 struct DogShowCamera;

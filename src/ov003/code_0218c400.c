@@ -60,7 +60,7 @@ BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
 
     switch (pose) {
         case 0:
-            mode = gFieldSetup->mUnk_00;
+            mode = gFieldSetup->mMode;
             if (mode == 1 || mode == 4) {
                 SetDogState(dog, 0x3ab);
                 return TRUE;

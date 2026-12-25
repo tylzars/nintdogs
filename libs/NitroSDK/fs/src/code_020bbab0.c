@@ -34,7 +34,7 @@
 void RequestItemCategoryCamera(struct DogCamera *camera) {
     s32 category;
 
-    category = GetItemCategory(data_02159e94->mItemId);
+    category = GetItemCategory(gFieldControl->mItemId);
     switch (category) {
         default:
             return;
@@ -54,7 +54,7 @@ void UpdateItemCategoryCamera(struct DogCamera *camera) {
     s32 state;
     s32 otherState;
 
-    category = GetItemCategory(data_02159e94->mItemId);
+    category = GetItemCategory(gFieldControl->mItemId);
     switch (category) {
         case 4:
             UpdateItemStateCamera(camera, 0xc8, CAMERA_BLEND_MEDIUM, 2);

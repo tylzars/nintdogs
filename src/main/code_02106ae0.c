@@ -194,7 +194,7 @@ static inline s32 IsNotOwnDog(s32 dogIndex) {
     dog = GetDogObject((s16) dogIndex);
     if (dog != NULL) {
         dogData = GetDogSaveData(dog);
-        if ((dogData->mUnk_640.mFirstWord == 0xffff && dogData->mUnk_640.mSecondWord == 0xffff) ||
+        if ((dogData->mOwnerID.mFirstWord == 0xffff && dogData->mOwnerID.mSecondWord == 0xffff) ||
             IsOwnDog(dogData) == 0) {
             isNotOwn = 1;
         }
@@ -212,7 +212,7 @@ BOOL IsHomeClockNotOwnDog(s32 slot) {
     dog = GetDogObject((s16) slot);
     if (dog != NULL) {
         data = GetDogSaveData(dog);
-        if ((data->mUnk_640.mFirstWord == 0xffff && data->mUnk_640.mSecondWord == 0xffff) || IsOwnDog(data) == 0) {
+        if ((data->mOwnerID.mFirstWord == 0xffff && data->mOwnerID.mSecondWord == 0xffff) || IsOwnDog(data) == 0) {
             unmatched = 1;
         }
     }

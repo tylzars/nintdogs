@@ -38,7 +38,7 @@ BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
         }
     }
     if (nearItem != 0) {
-        touchInput = data_02159e94;
+        touchInput = gFieldControl;
         moveY = touchInput->mTouchMoveY;
         moveX = touchInput->mTouchMoveX;
         if (moveY <= 0) {

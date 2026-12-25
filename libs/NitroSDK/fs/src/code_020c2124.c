@@ -62,7 +62,7 @@ void UpdateItemBoxState(struct ItemObject *item) {
                 RequestItemDogCatch(item, gWalkRun->mDogIndex);
                 MoveMusicVolumeEx(0, 0x96);
             } else if (item->mMotion.mPos.x < -GetRoadEdgeX()) {
-                ResetFieldItem(data_02159e94);
+                ResetFieldItem(gFieldControl);
                 LoseWalkRoadItem();
             }
             break;
@@ -147,7 +147,7 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
 
     upDogIndex = GetUpStateDogIndex();
     GetFieldControl(0);
-    item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
+    item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (!item) {
         return;

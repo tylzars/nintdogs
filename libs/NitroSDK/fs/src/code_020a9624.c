@@ -21,7 +21,7 @@ void GetDragAxes(s32 control, Vec3 *pos, Vec3 *sideDir, Vec3 *upDir, Vec3 *forwa
     Vec3 cameraPos;
 
     cameraPtr = &cameraPos;
-    *cameraPtr = data_02159e94->mCamera->mCamera.mPos;
+    *cameraPtr = gFieldControl->mCamera->mCamera.mPos;
     VEC_Subtract(pos, cameraPtr, forwardDir);
     forwardDir->y = 0;
     NormalizeAndGetLength(forwardDir, forwardDir);
@@ -43,7 +43,7 @@ void GetClampedDragDelta(struct FieldControl *unused, s32 *dragX, s32 *dragY) {
     s32 deltaX;
     s32 deltaY;
 
-    control = data_02159e94;
+    control = gFieldControl;
     deltaX = control->mTouchMoveX << 0xc;
     deltaY = control->mTouchMoveY << 0xc;
     if (deltaX > 0x50000) {
@@ -112,7 +112,7 @@ void SetDragVelocity(struct FieldControl *control, void *pos, s32 sideFactor, s3
     Vec3 cameraPos;
 
     cameraPtr = &cameraPos;
-    *cameraPtr = data_02159e94->mCamera->mCamera.mPos;
+    *cameraPtr = gFieldControl->mCamera->mCamera.mPos;
     VEC_Subtract(pos, cameraPtr, &forwardDir);
     forwardDir.y = 0;
     forwardPtr = &forwardDir;

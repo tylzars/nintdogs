@@ -66,7 +66,7 @@ static inline BOOL IsPiano2DItemScene_inline(s32 scene) {
 
     switch (scene) {
         case 0xa:
-            if (data_02159e94->mItemId == 0x4f) {
+            if (gFieldControl->mItemId == 0x4f) {
                 special = 1;
             }
             break;

@@ -26,14 +26,14 @@ static inline s32 ComputeChildSize(s32 size, s32 sizeScale) {
     return size * (sizeScale + 1) >> 6;
 }
 
-void SPLEmitter_EmitChildren(ParticleInstance *ptcl, struct Unk02081174 *emtr, struct ParticleList *list) {
+void SPLEmitter_EmitChildren(ParticleInstance *ptcl, struct ParticleEmitter *emtr, struct ParticleList *list) {
     ParticleInstance *v12;
     ParticleChildAnim *v2;
     s32 v4;
     s32 v5;
     s32 v13;
 
-    v2 = emtr->mUnk_18->mChildAnim;
+    v2 = emtr->mResource->mChildAnim;
     v4 = 0;
     v5 = v2->mChildCount;
     if (v5 <= 0) {
@@ -44,7 +44,7 @@ void SPLEmitter_EmitChildren(ParticleInstance *ptcl, struct Unk02081174 *emtr, s
         if (!v12) {
             return;
         }
-        SPLList_PushFront(&emtr->mUnk_10, v12);
+        SPLList_PushFront(&emtr->mChildParticles, v12);
         v12->mOffset = ptcl->mOffset;
         v13 = FX_Div(v2->mVelocityScale << 0xc, 0xff000);
         v12->mVelocity.x = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.x, v13), v2);

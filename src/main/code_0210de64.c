@@ -25,16 +25,16 @@
 #include "main/code_0210e4ac.h"
 
 static inline void RecreateBubbleEmitter_inline(struct ItemObject *item, s32 resourceId,
-                                                void (*callback)(struct Unk02081174 *)) {
+                                                void (*callback)(struct ParticleEmitter *)) {
     struct BubbleWork *bubble;
-    struct Unk0215a070 *manager;
+    struct SPLManager *manager;
 
     bubble = item->mWork;
-    SPLManager_DeleteEmitter(gEffects ? gEffects->mUnk_00 : NULL, bubble->mEmitter);
+    SPLManager_DeleteEmitter(gEffects ? gEffects->mManager : NULL, bubble->mEmitter);
     bubble->mEmitter = NULL;
     gBubbleBurstPos.mPos = item->mMotion.mPos;
     gBubbleBurstScale = bubble->mSize >> 5;
-    manager = gEffects ? gEffects->mUnk_00 : NULL;
+    manager = gEffects ? gEffects->mManager : NULL;
     CreateEmitterAtOrigin(manager, resourceId, callback);
     bubble->mPresent = 0;
 }
@@ -101,7 +101,7 @@ static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWo
 // Lets the bubble drift until it hits something or its time runs out.
 void UpdateBubbleState1(struct ItemObject *item) {
     struct BubbleWork *bubble;
-    struct Unk02081174 *emitter;
+    struct ParticleEmitter *emitter;
     s32 speed;
     s16 randomX;
     s16 randomZ;
@@ -165,9 +165,9 @@ void UpdateBubbleState1(struct ItemObject *item) {
     }
     emitter = bubble->mEmitter;
     if (emitter != NULL) {
-        emitter->mUnk_20.x = item->mMotion.mPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-        emitter->mUnk_20.y = item->mMotion.mPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-        emitter->mUnk_20.z = item->mMotion.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+        emitter->mPosition.x = item->mMotion.mPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+        emitter->mPosition.y = item->mMotion.mPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+        emitter->mPosition.z = item->mMotion.mPos.z + emitter->mResource->mHeader->mPositionOffset.z;
     } else {
         return;
     }

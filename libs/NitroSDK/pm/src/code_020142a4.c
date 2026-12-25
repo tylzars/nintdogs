@@ -75,7 +75,7 @@ void SetDogMouthAForHeldItem(struct DogObject *dog) {
     s32 itemIndex;
     struct ItemObject *item;
 
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1275,7 +1275,7 @@ void EnterDogState599(struct DogObject *dogArg) {
     dogArg->mSwingKind = 9;
     SetDogWalkMotion(dogArg);
     func_02025ba0(dogArg);
-    mode = gFieldSetup->mUnk_00;
+    mode = gFieldSetup->mMode;
     if (mode == 0xc || mode == 0x8003) {
         entryIndex = PickRandomBelow_inline(gMapToolData->mEntryGroups[0xb].mCount);
         entry = GetMapToolEntry(0xb, entryIndex);
@@ -1360,7 +1360,7 @@ void EnterDogState608(struct DogObject *dog) {
     dog->mWinkKind = 4;
     SetDogTurnMotion(dog);
     func_02025538(dog);
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1486,7 +1486,7 @@ void EnterDogState1036(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xc3;
     SetDogTurnMotion(dog);
     func_02025538(dog);
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1503,7 +1503,7 @@ void EnterDogState1037(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xc4;
     SetDogTurnMotion(dog);
     func_02025538(dog);
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1520,7 +1520,7 @@ void EnterDogState1038(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xcd;
     SetDogTurnMotion(dog);
     func_02025a74(dog);
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1537,7 +1537,7 @@ void EnterDogState1039(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xce;
     SetDogTurnMotion(dog);
     func_02025a74(dog);
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;

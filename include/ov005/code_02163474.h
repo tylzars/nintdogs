@@ -6,14 +6,14 @@
 #include "code_02007de4.h"
 
 struct DogObject;
-struct Unk02081174;
+struct ParticleEmitter;
 struct ItemObject;
-struct Unk0215a070;
+struct SPLManager;
 struct SpongeWork;
 struct SpongeWork {
     /* 00 */ s16 mDogIndex;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk02081174 *mEmitter;
+    /* 04 */ struct ParticleEmitter *mEmitter;
     /* 08 */ s32 mFacesLeft;
 };
 
@@ -56,5 +56,5 @@ void EnterSpongeItemState(struct ItemObject *item);
 void EnterSpongeItemState2(struct ItemObject *item);
 void RemoveSpongeItem(struct ItemObject *item);
 void InitSpongeItem(struct ItemObject *item, NNSFndHeapHandle heap);
-void UpdateSpongeEmitter40(struct Unk02081174 *emitter);
+void UpdateSpongeEmitter40(struct ParticleEmitter *emitter);
 void UpdateShowerItemState(struct ItemObject *item);

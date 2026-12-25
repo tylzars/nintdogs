@@ -75,7 +75,7 @@ void EnterNextFieldState(struct FieldControl *control) {
             OpenMessageWindow(0, 0x4c4, NULL, NULL, NULL);
             break;
         case 0xa:
-            v3 = gFieldSetup->mUnk_00;
+            v3 = gFieldSetup->mMode;
             switch (v3) {
                 case 0xa:
                     if (control->mLeaveTimer != -3) {
@@ -108,7 +108,7 @@ void EnterNextFieldState(struct FieldControl *control) {
             }
             break;
         case 0x10:
-            v4 = gFieldSetup->mUnk_00;
+            v4 = gFieldSetup->mMode;
             switch (v4) {
                 case 9:
                     if (control->mItemId == -1) {
@@ -212,7 +212,7 @@ void EnterNextFieldState(struct FieldControl *control) {
         case 5:
             reg_GX_POWCNT |= 0x8000;
             RequestItemGroupScene();
-            v7 = gFieldSetup->mUnk_00;
+            v7 = gFieldSetup->mMode;
             if (v7 == 0xa || v7 == 0xb || v7 == 0x12) {
                 SetItemListMode(2);
             } else {

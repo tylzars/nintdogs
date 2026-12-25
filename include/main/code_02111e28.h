@@ -5,13 +5,13 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
-struct Unk02111fc4;
+struct EffectSystem;
 struct ItemObject;
 struct LightNode;
 struct LightVectorSet;
 struct LightVector;
 struct FileManager;
-struct Unk0215a070;
+struct SPLManager;
 
 struct LightVector {
     /* 0 */ s16 mX;

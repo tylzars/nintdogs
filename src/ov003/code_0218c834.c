@@ -81,7 +81,7 @@ BOOL ShouldDogWaitForDraggedItem(struct DogObject *dog, struct ItemObject *item,
         return FALSE;
     }
     skill = GetDogSkill(dog, 0);
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     isParkOrDisc = fieldMode == 0xa ? TRUE : fieldMode == 1;
     if (isParkOrDisc == FALSE) {
         delayFrames = gDogItemWaitDelayFrames[dog->mCurrentKind];
@@ -734,7 +734,7 @@ BOOL TryPickDogState982To985(struct DogObject *dog, struct ItemObject *item) {
 }
 
 static inline BOOL TryGiveUpDogCircleItem_inline(struct DogObject *dog, struct ItemObject *item) {
-    if (gFieldSetup->mUnk_00 == 0x8003) {
+    if (gFieldSetup->mMode == 0x8003) {
         return FALSE;
     }
     if (dog->mPendingEventKind == 0x23) {
@@ -764,7 +764,7 @@ static inline BOOL TryClearDogOnceFlag_inline2(struct DogObject *dog, s32 flag) 
 static inline BOOL IsDogParkOrDiscField_inline(void) {
     s32 fieldMode;
 
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     return fieldMode == 0xa ? 1 : fieldMode == 1;
 }
 
@@ -1016,7 +1016,7 @@ const s32 gDogNearItemRange[2] = {0x1e000, 0x2d000};
 void UpdateDogState952(struct DogObject *dog) {
     struct ItemObject *item;
 
-    item = GetItemOrNull_inline(data_02159e94->mItemIndex);
+    item = GetItemOrNull_inline(gFieldControl->mItemIndex);
     if (item && IsItemUnavailable_inline(item) == FALSE) {
         if (item->mStatus.mCategory == 0 && (GetBowlServings(item) == 0 || GetDogStat(dog, 3) <= 0x12c)) {
             SetDogState599(dog);
@@ -1248,7 +1248,7 @@ void UpdateDogState960To965(struct DogObject *dog) {
     s16 motionKind;
 
     radius = 0;
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     isParkOrDisc = fieldMode == 0xa ? 1 : fieldMode == 1;
     isParkOrDisc2 = isParkOrDisc != 0;
     rangeIndex = isParkOrDisc2;
@@ -1405,7 +1405,7 @@ void UpdateDogState967To972(struct DogObject *dog) {
     if (item) {
         clampedPos = dog->mPos;
         mtx00 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-        cameraPos = data_02159e94->mCamera->mCamera.mPos;
+        cameraPos = gFieldControl->mCamera->mCamera.mPos;
         mtx10 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
         mtx02 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         mtx20 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -1807,7 +1807,7 @@ void UpdateDogState989(struct DogObject *dog) {
 }
 
 static inline BOOL TryGiveUpDogItem1078_inline(struct DogObject *dog, struct ItemObject *item) {
-    if (gFieldSetup->mUnk_00 == 0x8003) {
+    if (gFieldSetup->mMode == 0x8003) {
         return FALSE;
     }
     if (dog->mPendingEventKind == 0x23) {
@@ -2391,7 +2391,7 @@ void UpdateDogState1009(struct DogObject *dog) {
     if (item) {
         SetDogMoveTargetToPos(dog);
         dog->mLookTargetPos = item->mMotion.mPos;
-        dog->mFaceTargetPos = data_02159e94->mCamera->mCamera.mPos;
+        dog->mFaceTargetPos = gFieldControl->mCamera->mCamera.mPos;
         UpdateDogWalkToTarget(dog, 0x392);
         VEC_Subtract(&dog->mLookTargetPos, &dog->mPos, &itemDelta);
         VEC_Subtract(&dog->mFaceTargetPos, &dog->mPos, &cameraDelta);
@@ -2463,7 +2463,7 @@ void UpdateDogState1010(struct DogObject *dog) {
     isAwayFromCamera = 0;
     isItemLow = 0;
     if (item) {
-        cameraPos = data_02159e94->mCamera->mCamera.mPos;
+        cameraPos = gFieldControl->mCamera->mCamera.mPos;
         SetDogMoveTargetToPos(dog);
         itemPosPtr = &itemPos;
         *itemPosPtr = item->mMotion.mPos;
@@ -3234,7 +3234,7 @@ static inline s32 GetState1044TouchDrag_inline(void) {
     s32 dragY;
     s32 dragX;
 
-    control = data_02159e94;
+    control = gFieldControl;
     dragY = control->mTouchMoveY;
     dragX = control->mTouchMoveX;
     if (dragY <= 0) {
@@ -3264,14 +3264,14 @@ void UpdateDogState1044(struct DogObject *dog) {
     Vec3 penPoint;
 
     if (GetDogTargetItem(dog) != NULL) {
-        if (data_02159e94->mTouchOffsetY > -0xa && IsTouchHeldNearDog_inline(dog) != 0) {
+        if (gFieldControl->mTouchOffsetY > -0xa && IsTouchHeldNearDog_inline(dog) != 0) {
             dog->mStep = 0;
         } else {
             dog->mStep++;
         }
         TurnDogToCamera(dog);
         if (dog->mStep == 0) {
-            cameraPos = data_02159e94->mCamera->mCamera.mPos;
+            cameraPos = gFieldControl->mCamera->mCamera.mPos;
             rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
             rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
             control = gDogFieldControl;
@@ -3289,7 +3289,7 @@ void UpdateDogState1044(struct DogObject *dog) {
                 dog->mHeadTwistAngle = 0xc00;
             }
         } else {
-            dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+            dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
             dog->mLookTargetPos.y -= 0x1000;
             dog->mHeadTwistAngle = 0;
         }
@@ -3391,7 +3391,7 @@ void UpdateDogHoldItemState(struct DogObject *dog, s32 hops) {
     isPastLeft = 0;
     TurnDogToCamera(dog);
     lookTarget = &dog->mLookTargetPos;
-    *(lookTarget) = data_02159e94->mTouchPos;
+    *(lookTarget) = gFieldControl->mTouchPos;
     VEC_Subtract(lookTarget, &dog->mChestPos, &toTouch);
     rightAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     rightAxis.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
@@ -3536,7 +3536,7 @@ void UpdateDogTugItemState(struct DogObject *dog, s32 randomSubAnim, s32 jumps, 
     if (item->mStatus.mCategory == 6) {
         GetStringToyPlayerEndPos(item, &endPos);
     } else {
-        endPos = data_02159e94->mTouchPos;
+        endPos = gFieldControl->mTouchPos;
     }
     lookTarget = &dog->mLookTargetPos;
     *lookTarget = endPos;
@@ -3707,7 +3707,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                 bowlKindIndex = itemKind - 0x35;
                 switch (bowlKindIndex) {
                     case 0:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x65,
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x65,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x50);
                         AddDogStat(dog, 3, -0x1e);
@@ -3732,7 +3732,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         }
                         break;
                     case 1:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x68,
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x68,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x5a);
                         AddDogStat(dog, 3, -0x1e);
@@ -3757,7 +3757,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         }
                         break;
                     case 2:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x67,
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x67,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x64);
                         AddDogStat(dog, 3, -0x1e);
@@ -3780,7 +3780,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         }
                         break;
                     case 3:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x66,
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x66,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x32);
                         AddDogStat(dog, 4, -0x14);
@@ -3804,7 +3804,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         }
                         break;
                     case 4:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x69,
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x69,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x3c);
                         AddDogStat(dog, 4, -0x14);
@@ -3921,7 +3921,7 @@ void UpdateDogTouchedAtBowlState(struct DogObject *dog) {
     VEC_Subtract(penOffset, &dog->mHeadPos, penOffset);
     cameraPosPtr = &cameraPos;
     lookTarget = &dog->mLookTargetPos;
-    *cameraPosPtr = data_02159e94->mCamera->mCamera.mPos;
+    *cameraPosPtr = gFieldControl->mCamera->mCamera.mPos;
     AddScaledVec3(0x3000, &penPoint, cameraPosPtr, lookTarget);
     dog->mLookTargetPos.y += penPoint.y * 3 - 0x5000;
     if (IsDotPositive(&penPoint, &rightAxis) != 0) {
@@ -4081,7 +4081,7 @@ void UpdateDogState1064(struct DogObject *dog) {
     item = GetDogTargetItem(dog);
     if (item != NULL) {
         moveTarget = &dog->mMoveTargetPos;
-        *moveTarget = data_02159e94->mCamera->mCamera.mPos;
+        *moveTarget = gFieldControl->mCamera->mCamera.mPos;
         backY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         backZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         backAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -4120,7 +4120,7 @@ void UpdateDogState1065(struct DogObject *dog) {
     item = GetDogTargetItem(dog);
     if (item) {
         SetDogMoveTargetToPos(dog);
-        dog->mFaceTargetPos = data_02159e94->mCamera->mCamera.mPos;
+        dog->mFaceTargetPos = gFieldControl->mCamera->mCamera.mPos;
         GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &dog->mMouthPos);
         dog->mLookTargetPos.y += 0x4000;
         UpdateDogWalkToTarget(dog, 0x300);
@@ -4129,7 +4129,7 @@ void UpdateDogState1065(struct DogObject *dog) {
     dog->mVelocity.y = 0;
     dog->mVelocity.z = 0;
     dog->mStateCounter++;
-    if (gFieldSetup->mUnk_00 == 0x8003) {
+    if (gFieldSetup->mMode == 0x8003) {
         return;
     }
     if (dog->mPendingEventKind == 0x23) {
@@ -4155,7 +4155,7 @@ void UpdateDogRopeItemState(struct DogObject *dog, s32 skipsEvent33, s32 waitAni
 
     item = GetDogTargetItem(dog);
     if (item) {
-        dog->mFaceTargetPos = data_02159e94->mCamera->mCamera.mPos;
+        dog->mFaceTargetPos = gFieldControl->mCamera->mCamera.mPos;
         backY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         backZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         backAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -4350,7 +4350,7 @@ void UpdateDogState1078(struct DogObject *dog) {
     distanceSquared = 0;
     if (item) {
         moveTarget = &dog->mMoveTargetPos;
-        *moveTarget = data_02159e94->mCamera->mCamera.mPos;
+        *moveTarget = gFieldControl->mCamera->mCamera.mPos;
         backY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         backZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         rightX = NNS_G3dGlb.mCameraMtx.mRows[0].x;
@@ -4393,7 +4393,7 @@ void UpdateDogState1079(struct DogObject *dog) {
     if (item != NULL) {
         SetDogMoveTargetToPos(dog);
         dog->mLookTargetPos = item->mMotion.mPos;
-        dog->mFaceTargetPos = data_02159e94->mCamera->mCamera.mPos;
+        dog->mFaceTargetPos = gFieldControl->mCamera->mCamera.mPos;
         UpdateDogWalkToTarget(dog, 0x392);
     }
     if (dog->mPendingEventKind == 0x22) {
@@ -4415,7 +4415,7 @@ void UpdateDogState1080(struct DogObject *dog) {
     struct Trick *record;
 
     GetDogTargetItem(dog);
-    dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+    dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
     if (dog->mPendingEventKind == 0x22) {
         dog->mStateValue2 = 0x190;
     }

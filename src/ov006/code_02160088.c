@@ -320,7 +320,7 @@ s32 GetAgilityTimeLimit(void) {
     return 0;
 }
 
-void PlaceAgilityTouchEmitter(struct Unk02081174 *emitter) {
+void PlaceAgilityTouchEmitter(struct ParticleEmitter *emitter) {
     struct DogManager *dogManager;
     Vec3 *touchPos;
 
@@ -329,7 +329,7 @@ void PlaceAgilityTouchEmitter(struct Unk02081174 *emitter) {
     }
     dogManager = gDogManager;
     touchPos = &dogManager->mTouchFloorPos;
-    emitter->mUnk_20.x = dogManager->mTouchFloorPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = touchPos->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = touchPos->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = dogManager->mTouchFloorPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = touchPos->y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = touchPos->z + emitter->mResource->mHeader->mPositionOffset.z;
 }

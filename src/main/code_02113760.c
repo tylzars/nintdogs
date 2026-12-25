@@ -143,7 +143,7 @@ void UpdatePianoControls(struct ItemObject *item) {
 
     GetFieldControl(item->mStatus.mControlIndex);
     work = item->mWork;
-    item->mMotion.mPos = data_02159e94->mCamera->mCamera.mPos;
+    item->mMotion.mPos = gFieldControl->mCamera->mCamera.mPos;
     for (cell = 0; cell < PIANO_CELL_COUNT; cell++) {
         work->mCellStates[cell].mVisible = 1;
     }
@@ -189,7 +189,7 @@ void UpdatePianoControls(struct ItemObject *item) {
         work->mTouchDelayTimer = delay - 1;
         return;
     }
-    control = data_02159e94;
+    control = gFieldControl;
     if ((control->mTouch.mFlags & 1) == 0) {
         return;
     }
@@ -197,7 +197,7 @@ void UpdatePianoControls(struct ItemObject *item) {
     if (rect == -1) {
         return;
     }
-    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
         instrumentRect = rect - 0x15;
         switch (instrumentRect) {
             case 0:

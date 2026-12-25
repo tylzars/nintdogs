@@ -183,14 +183,14 @@ void UpdateBallCState(struct ItemObject *item) {
 
 void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
     struct TrophyWork *work;
-    struct Unk0215a070 *manager;
+    struct SPLManager *manager;
     s32 trophyKind;
     Vec3 *goldPos;
-    struct Unk02111fc4 *goldEffects;
+    struct EffectSystem *goldEffects;
     Vec3 *silverPos;
-    struct Unk02111fc4 *silverEffects;
+    struct EffectSystem *silverEffects;
     Vec3 *bronzePos;
-    struct Unk02111fc4 *bronzeEffects;
+    struct EffectSystem *bronzeEffects;
 
     InitItem(item, (s16) kind);
     item->mEnterStateCallback = EnterTrophyState;
@@ -207,7 +207,7 @@ void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
                 goldPos = &item->mMotion.mPos;
                 goldEffects = gEffects;
                 if (goldEffects) {
-                    manager = goldEffects->mUnk_00;
+                    manager = goldEffects->mManager;
                 }
                 work->mEmitter = SPLManager_CreateEmitter(manager, 9, goldPos);
                 break;
@@ -215,7 +215,7 @@ void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
                 silverPos = &item->mMotion.mPos;
                 silverEffects = gEffects;
                 if (silverEffects) {
-                    manager = silverEffects->mUnk_00;
+                    manager = silverEffects->mManager;
                 }
                 work->mEmitter = SPLManager_CreateEmitter(manager, 0xa, silverPos);
                 break;
@@ -223,7 +223,7 @@ void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
                 bronzePos = &item->mMotion.mPos;
                 bronzeEffects = gEffects;
                 if (bronzeEffects) {
-                    manager = bronzeEffects->mUnk_00;
+                    manager = bronzeEffects->mManager;
                 }
                 work->mEmitter = SPLManager_CreateEmitter(manager, 8, bronzePos);
                 break;
@@ -260,10 +260,10 @@ void InitTrophyBRItem(struct ItemObject *item, s32 *heap) {
 
 void RemoveTrophyItem(struct ItemObject *item) {
     struct TrophyWork *work;
-    struct Unk02081174 *emitter;
-    struct Unk02111fc4 *effects;
-    struct Unk0215a070 *manager;
-    struct Unk0215a070 *deleteManager;
+    struct ParticleEmitter *emitter;
+    struct EffectSystem *effects;
+    struct SPLManager *manager;
+    struct SPLManager *deleteManager;
 
     work = item->mWork;
     HideItem(item);
@@ -272,11 +272,11 @@ void RemoveTrophyItem(struct ItemObject *item) {
         return;
     }
     effects = gEffects;
-    manager = effects ? effects->mUnk_00 : NULL;
+    manager = effects ? effects->mManager : NULL;
     if (!manager) {
         return;
     }
-    deleteManager = effects ? effects->mUnk_00 : NULL;
+    deleteManager = effects ? effects->mManager : NULL;
     SPLManager_DeleteEmitter(deleteManager, emitter);
     work->mEmitter = NULL;
 }
@@ -411,7 +411,7 @@ void UpdateTrophyState(struct ItemObject *item) {
     s32 stateAfter;
     s32 yAxisZ;
     s32 yAxisY;
-    struct Unk02081174 *emitter;
+    struct ParticleEmitter *emitter;
     Vec3 emitterPos;
     Vec3 yAxis;
     struct ItemHeldParams heldParams;
@@ -447,9 +447,9 @@ void UpdateTrophyState(struct ItemObject *item) {
     yAxis.z = yAxisZ;
     AddScaledVec3(0xc03, &yAxis, &item->mMotion.mPos, &emitterPos);
     emitter = work->mEmitter;
-    emitter->mUnk_20.x = emitterPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = emitterPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = emitterPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = emitterPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = emitterPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = emitterPos.z + emitter->mResource->mHeader->mPositionOffset.z;
 }
 
 static inline BOOL IsMoveTooFast(Vec3 *motion) {

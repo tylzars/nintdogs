@@ -144,7 +144,7 @@ static inline void UpdateDogState585And586(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    mode = gFieldSetup->mUnk_00;
+    mode = gFieldSetup->mMode;
     if (mode == 1 || mode == 4) {
         SetDogState(dog, 0x3ab);
         return;

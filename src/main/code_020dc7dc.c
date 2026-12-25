@@ -192,7 +192,7 @@ s32 GetFieldTapInput(void) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
         return result;
     }
-    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
         result = 0;
     }
     return result;
@@ -312,7 +312,7 @@ void UpdateDogItemInUse(struct FieldControl *control) {
             return;
         }
     }
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -430,7 +430,7 @@ void UpdateFieldControl(struct FieldControl *control) {
         control->mUnk_b4 &= ~1;
     }
     control->mUnk_b6 = -1;
-    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
         SetTouchCenterOffset(touchOffset, control->mTouch.mX, control->mTouch.mY);
         control->mTouchHistory[1] = *touchOffset;
         control->mTouchHistory[2] = *touchOffset;
@@ -440,7 +440,7 @@ void UpdateFieldControl(struct FieldControl *control) {
         control->mTouchTimer = 0x78;
         control->mNoInputFrames = 0;
         control->mNoKeyTouchFrames = 0;
-    } else if ((data_02159e94->mTouch.mFlags & 1) != 0) {
+    } else if ((gFieldControl->mTouch.mFlags & 1) != 0) {
         control->mTouchHistory[2] = control->mTouchHistory[1];
         control->mTouchHistory[1] = control->mTouchHistory[0];
         SetTouchCenterOffset(touchOffset, control->mTouch.mX, control->mTouch.mY);
@@ -462,7 +462,7 @@ void UpdateFieldControl(struct FieldControl *control) {
         } else {
             control->mNoInputFrames = 0;
         }
-        if (gFieldSetup->mUnk_00 == 0) {
+        if (gFieldSetup->mMode == 0) {
             if ((u16) (gKeyState.mDown & 0xcf3) == 0) {
                 if (control->mNoKeyTouchFrames < 0x2a30) {
                     control->mNoKeyTouchFrames++;
@@ -862,7 +862,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mTutorialEventKind = 0;
     control->mTutorialDogIndex = -1;
     control->mTutorialTrickIndex = -1;
-    dogState = GetDog(0)->mUnk_72;
+    dogState = GetDog(0)->mSettleProgress;
     if (GetTutorialStage() < 1 && dogState >= 3 && dogState <= 4) {
         control->mMessageTimer = 0x708;
         control->mTutorialTimer = 0x2a30;
@@ -879,7 +879,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mPendingRequest = NULL;
     control->mUnlockItem = NULL;
     control->mUnlock = NULL;
-    switch (gFieldSetup->mUnk_00) {
+    switch (gFieldSetup->mMode) {
         case 0:
             control->mFlags |= 1;
             control->mFlags |= 8;
@@ -889,11 +889,11 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 control->mState = 1;
                 RequestTitleScene();
             } else {
-                switch (gFieldSetup->mUnk_0c) {
+                switch (gFieldSetup->mLastActivity) {
                     case 12:
-                        item = FindItem(0, gFieldSetup->mUnk_18);
+                        item = FindItem(0, gFieldSetup->mListItemId);
                         control->mState = 5;
-                        RequestItemListScene(item->mCategory, gFieldSetup->mUnk_18);
+                        RequestItemListScene(item->mCategory, gFieldSetup->mListItemId);
                         break;
                     case 4:
                     case 5:
@@ -901,9 +901,9 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                             control->mState = 2;
                             RequestHomeScene();
                         } else {
-                            item = FindItem(0, gFieldSetup->mUnk_18);
+                            item = FindItem(0, gFieldSetup->mListItemId);
                             control->mState = 5;
-                            RequestItemListScene(item->mCategory, gFieldSetup->mUnk_18);
+                            RequestItemListScene(item->mCategory, gFieldSetup->mListItemId);
                         }
                         break;
                     case 8:
@@ -915,7 +915,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                         break;
                     case 10:
                     case 11:
-                        if (gFieldSetup->mUnk_12 != 0) {
+                        if (gFieldSetup->mIsActivityDone != 0) {
                             control->mState = 2;
                             RequestHomeScene();
                         } else {
@@ -967,7 +967,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                         break;
                 }
             }
-            switch (gFieldSetup->mUnk_0c) {
+            switch (gFieldSetup->mLastActivity) {
                 case 3:
                     if (GetLastActivityDogSlot() >= 0) {
                         control->mPendingMessage.mFileIndex = 2;
@@ -987,19 +987,19 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 case 4:
                 case 5:
                     if (GetLastActivityDogSlot() >= 0) {
-                        if (gFieldSetup->mUnk_14 >= 0x2329) {
+                        if (gFieldSetup->mStat7 >= 0x2329) {
                             control->mPendingMessage.mFileIndex = 2;
                             control->mPendingMessage.mIsMainScreen = 0;
                             control->mPendingMessage.mMessageId = 0xdb6;
-                        } else if (gFieldSetup->mUnk_14 >= 0x1771) {
+                        } else if (gFieldSetup->mStat7 >= 0x1771) {
                             control->mPendingMessage.mFileIndex = 2;
                             control->mPendingMessage.mIsMainScreen = 0;
                             control->mPendingMessage.mMessageId = 0xdb7;
-                        } else if (gFieldSetup->mUnk_14 >= 0xbb9) {
+                        } else if (gFieldSetup->mStat7 >= 0xbb9) {
                             control->mPendingMessage.mFileIndex = 2;
                             control->mPendingMessage.mIsMainScreen = 0;
                             control->mPendingMessage.mMessageId = 0xdb8;
-                        } else if (gFieldSetup->mUnk_14 >= 1) {
+                        } else if (gFieldSetup->mStat7 >= 1) {
                             control->mPendingMessage.mFileIndex = 2;
                             control->mPendingMessage.mIsMainScreen = 0;
                             control->mPendingMessage.mMessageId = 0xdb9;
@@ -1007,7 +1007,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                     }
                     break;
                 case 6:
-                    if (GetLastActivityDogSlot() >= 0 && gFieldSetup->mUnk_16 == 1) {
+                    if (GetLastActivityDogSlot() >= 0 && gFieldSetup->mIsNetPlayed == 1) {
                         control->mPendingMessage.mFileIndex = 2;
                         control->mPendingMessage.mIsMainScreen = 0;
                         control->mPendingMessage.mMessageId = 0xd21;
@@ -1035,7 +1035,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 control->mPendingMessage.mIsMainScreen = 0;
                 control->mPendingMessage.mMessageId = 0xcf8;
             } else {
-                SetBringingDogReadyIfNone((s8) gFieldSetup->mUnk_1c);
+                SetBringingDogReadyIfNone((s8) gFieldSetup->mGuestDogIndex);
             }
             netFlag = data_02159e74->mUnk_38 ? data_02159e74->mUnk_38->mUnk_04 : 0;
             if (netFlag != 0) {
@@ -1069,10 +1069,10 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mFlags |= 2;
             control->mCanHearCallback = CanAlwaysHear;
             control->mState = 18;
-            switch (gFieldSetup->mUnk_1a) {
+            switch (gFieldSetup->mEventKind) {
                 case 2:
                     control->mTutorialStep = 3;
-                    control->mTutorialDogIndex = gFieldSetup->mUnk_0e;
+                    control->mTutorialDogIndex = gFieldSetup->mDogIndex;
                     if (GetDog(control->mTutorialDogIndex)->mName[0] != 0) {
                         control->mPendingMessage.mFileIndex = 2;
                         control->mPendingMessage.mIsMainScreen = 0;
@@ -1085,7 +1085,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                     break;
                 case 3:
                     control->mTutorialStep = 16;
-                    control->mTutorialDogIndex = gFieldSetup->mUnk_0e;
+                    control->mTutorialDogIndex = gFieldSetup->mDogIndex;
                     control->mPendingMessage.mFileIndex = 2;
                     control->mPendingMessage.mIsMainScreen = 0;
                     control->mPendingMessage.mMessageId = 0xc4e;
@@ -1185,7 +1185,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mFlags |= 1;
             control->mDogItemUse = 2;
             control->mState = 39;
-            control->mItemId = gFieldSetup->mUnk_10;
+            control->mItemId = gFieldSetup->mItemId;
             if (control->mItemId != -1) {
                 if (control->mItemLoadState == 0) {
                     control->mItemLoadState = 1;
@@ -1226,7 +1226,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mState = 45;
             break;
     }
-    data_02159e94 = control;
+    gFieldControl = control;
     SetDebugMonitorCallback(9, GetOwnerProfileWrapper);
     return control;
 }
@@ -1234,15 +1234,15 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
 s32 gInteriorNoticePending;
 
 struct FieldControl **ClearFieldControlPointer(void) {
-    data_02159e94 = NULL;
-    return &data_02159e94;
+    gFieldControl = NULL;
+    return &gFieldControl;
 }
 
 struct OwnedItem *GetItemSlotWrapper(s32 index) {
     return GetItemSlot(index);
 }
 
-struct FieldControl *data_02159e94;
+struct FieldControl *gFieldControl;
 
 void OpenPendingFieldMessage(struct FieldControl *control) {
     struct PendingMessage *message;
@@ -1326,7 +1326,7 @@ s32 GetDiscThrowDistance(void) {
     Vec3 itemPos;
     enum { func_020dc900_enum } v8;
 
-    control = data_02159e94;
+    control = gFieldControl;
     if (control->mCatchKind == -2) {
         itemIndex = control->mItemIndex;
         field = gField;
@@ -1361,7 +1361,7 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
     Vec3 b0;
 
     field = gField;
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     points = 0;
     distance = 0;
     v5 = field->mRadius;

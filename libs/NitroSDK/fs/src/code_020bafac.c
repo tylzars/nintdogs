@@ -82,7 +82,7 @@ void ResetDogCameraIdle(struct DogCamera *camera) {
 static inline s32 GetDefaultCameraState_inline(void) {
     s32 category;
 
-    category = GetItemCategory(data_02159e94->mItemId);
+    category = GetItemCategory(gFieldControl->mItemId);
     return ((category == 0 || category == 1) && IsAnyItemInUse() != 0) ? 3 : 2;
 }
 
@@ -126,7 +126,7 @@ void UpdateDogCameraActive(struct DogCamera *camera) {
                 break;
         }
     }
-    if ((u16) (gKeyState.mPressed & 0x2fff) != 0 || data_02159e94->mHeardIndex != -1 || camera->mDogIndex != -1) {
+    if ((u16) (gKeyState.mPressed & 0x2fff) != 0 || gFieldControl->mHeardIndex != -1 || camera->mDogIndex != -1) {
         idle->mIdleTimer = DOG_CAMERA_IDLE_FRAME_COUNT;
     }
     idle->mIdleTimer--;
@@ -163,7 +163,7 @@ void UpdateDogCameraIdle(struct DogCamera *camera) {
         RequestDogCameraCut(camera);
         idle->mShotTimer = DOG_CAMERA_VIEW_FRAME_COUNT;
     }
-    if ((u16) (gKeyState.mPressed & 0x2fff) == 0 && data_02159e94->mHeardIndex == -1) {
+    if ((u16) (gKeyState.mPressed & 0x2fff) == 0 && gFieldControl->mHeardIndex == -1) {
         return;
     }
     ResetDogCameraIdle_inline(camera);
@@ -194,7 +194,7 @@ void SetupDogCameraMode1(struct DogCamera *camera) {
     if (IsAnyItemInUse() == 0) {
         return;
     }
-    category = GetItemCategory(data_02159e94->mItemId);
+    category = GetItemCategory(gFieldControl->mItemId);
     switch (category) {
         default:
             return;
@@ -240,7 +240,7 @@ void UpdateDogCameraMode1(struct DogCamera *camera) {
         RequestDogCameraMode(camera, 3);
         return;
     }
-    if (GetItemCategory(data_02159e94->mItemId) == 0x11 || GetItemCategory(data_02159e94->mItemId) == 0x12) {
+    if (GetItemCategory(gFieldControl->mItemId) == 0x11 || GetItemCategory(gFieldControl->mItemId) == 0x12) {
         camera->mIsHeld = 0;
     }
     if (IsDogActionCameraState_inline(camera->mState)) {
@@ -261,10 +261,10 @@ void UpdateDogCameraMode1(struct DogCamera *camera) {
         RequestDogCameraState(camera, state, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = GetDogCameraMode1Item_inline(itemIndex);
-    if (camera->mPrevItemKind != data_02159e94->mItemId) {
-        switch (GetItemCategory(data_02159e94->mItemId)) {
+    if (camera->mPrevItemKind != gFieldControl->mItemId) {
+        switch (GetItemCategory(gFieldControl->mItemId)) {
             case 0xb:
                 RequestItemCategory11Camera(camera);
                 break;
@@ -277,7 +277,7 @@ void UpdateDogCameraMode1(struct DogCamera *camera) {
                 break;
         }
     }
-    switch (GetItemCategory(data_02159e94->mItemId)) {
+    switch (GetItemCategory(gFieldControl->mItemId)) {
         case 0xb:
             if (IsAnyItemInUse() != 0) {
                 UpdateItemCategory11Camera(camera);

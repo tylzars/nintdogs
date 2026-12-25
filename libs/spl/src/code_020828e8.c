@@ -48,7 +48,7 @@ static inline void SetPolygonModulatedColor(ParticleInstance *ptcl, s32 emtrColo
                (ptclColor & 0x7c00) * (emtrColor & 0x7c00) >> 0x19 << 0xa);
 }
 
-s32 SPLDraw_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
+s32 SPLDraw_Polygon(struct SPLManager *mgr, ParticleInstance *ptcl) {
     s32 v2;
     s32 v3;
     const s16 *v4;
@@ -63,16 +63,16 @@ s32 SPLDraw_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     MtxFx43 b96;
 
     v2 = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
-    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mUnk_30 | 0xc0) | (v2 << 0x10);
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mMiscPolygonAttr | 0xc0) | (v2 << 0x10);
     v3 = reg_G3_POLYGON_ATTR;
     if (v2 == 0) {
         return v3;
     }
     v4 = FX_SinCosTable_;
     v5 = ptcl->mAngle >> 4 << 1;
-    data_0213ce40[mgr->mRenderStateEmitter->mUnk_18->mHeader->mFlags.mRotateKind](v4[v5], v4[v5 + 1], &b48);
+    data_0213ce40[mgr->mRenderStateEmitter->mResource->mHeader->mFlags.mRotateKind](v4[v5], v4[v5 + 1], &b48);
     v6 = ptcl->mSize;
-    v7 = mgr->mRenderStateEmitter->mUnk_18->mHeader;
+    v7 = mgr->mRenderStateEmitter->mResource->mHeader;
     v8 = v7->mBaseScale;
     v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
     ApplyPolygonAnimScale(ptcl, v7->mDrawParams.mScaleMode, &v6, &v9);
@@ -83,13 +83,13 @@ s32 SPLDraw_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     b0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
     G3_LoadMtx43(mgr->mRenderStateViewMatrix);
     G3_MultMtx43(&b0);
-    SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mUnk_5a);
-    v16 = mgr->mRenderStateEmitter->mUnk_18->mHeader;
+    SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mColor);
+    v16 = mgr->mRenderStateEmitter->mResource->mHeader;
     return data_0213ce38[v16->mFlags.mPlaneKind](v16->mDrawParams.mTexCoordUShift & 0xff,
                                                  v16->mDrawParams.mTexCoordVShift & 0xff);
 }
 
-void SPLDraw_Child_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
+void SPLDraw_Child_Polygon(struct SPLManager *mgr, ParticleInstance *ptcl) {
     s32 v2;
     s32 v3;
     const s16 *v4;
@@ -104,16 +104,16 @@ void SPLDraw_Child_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     MtxFx43 b96;
 
     v2 = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
-    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mUnk_30 | 0xc0) | (v2 << 0x10);
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mMiscPolygonAttr | 0xc0) | (v2 << 0x10);
     v3 = reg_G3_POLYGON_ATTR;
     if (v2 == 0) {
         return;
     }
     v4 = FX_SinCosTable_;
     v5 = ptcl->mAngle >> 4 << 1;
-    data_0213ce40[mgr->mRenderStateEmitter->mUnk_18->mChildAnim->mRotateKind](v4[v5], v4[v5 + 1], &b48);
+    data_0213ce40[mgr->mRenderStateEmitter->mResource->mChildAnim->mRotateKind](v4[v5], v4[v5 + 1], &b48);
     v6 = ptcl->mSize;
-    v7 = mgr->mRenderStateEmitter->mUnk_18->mHeader;
+    v7 = mgr->mRenderStateEmitter->mResource->mHeader;
     v8 = v7->mBaseScale;
     v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
     ApplyPolygonAnimScale(ptcl, v7->mDrawParams.mScaleMode, &v6, &v9);
@@ -124,7 +124,7 @@ void SPLDraw_Child_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     b0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
     G3_LoadMtx43(mgr->mRenderStateViewMatrix);
     G3_MultMtx43(&b0);
-    SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mUnk_5a);
-    v16 = mgr->mRenderStateEmitter->mUnk_18->mChildAnim;
+    SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mColor);
+    v16 = mgr->mRenderStateEmitter->mResource->mChildAnim;
     data_0213ce38[v16->mPlaneKind](v16->mTexParams.mTexCoordUShift & 0xff, v16->mTexParams.mTexCoordVShift & 0xff);
 }

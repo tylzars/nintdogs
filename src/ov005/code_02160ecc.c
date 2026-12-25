@@ -173,7 +173,7 @@ void UpdateBath(void) {
         SetBathEmitters56And57Emitting(0);
     }
     target = &steamPos;
-    *target = data_02159e94->mCamera->mCamera.mPos;
+    *target = gFieldControl->mCamera->mCamera.mPos;
     camYz = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     camZz = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     camAxisZ.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -579,20 +579,20 @@ void CreateBathEmitterData(s32 *heap) {
     gBathEmitters->mRinsedPartMask = 0;
 }
 
-void UpdateBathEmitter52(struct Unk02081174 *emitter) {
+void UpdateBathEmitter52(struct ParticleEmitter *emitter) {
     struct BathEmitters *bathEmitters;
     Vec3 *dropPos;
 
     bathEmitters = gBathEmitters;
     dropPos = &bathEmitters->mEmitter52Pos;
-    emitter->mUnk_20.x = bathEmitters->mEmitter52Pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = dropPos->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = dropPos->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
-    emitter->mUnk_5a = gBathEmitters->mEmitter52Color;
+    emitter->mPosition.x = bathEmitters->mEmitter52Pos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = dropPos->y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = dropPos->z + emitter->mResource->mHeader->mPositionOffset.z;
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
+    emitter->mColor = gBathEmitters->mEmitter52Color;
 }
 
-void DropBathParticle(struct Unk02081174 *emitter, s32 part) {
+void DropBathParticle(struct ParticleEmitter *emitter, s32 part) {
     ParticleInstance *particle;
     s32 count;
     ParticleInstance *next;
@@ -600,8 +600,8 @@ void DropBathParticle(struct Unk02081174 *emitter, s32 part) {
     ParticleInstance *prev;
     Vec3 *dropPos;
     struct BathEmitters *colorWork;
-    struct Unk02111fc4 *particleSys;
-    struct Unk0215a070 *splMgr;
+    struct EffectSystem *particleSys;
+    struct SPLManager *splMgr;
 
     count = 1;
     if (!emitter) {
@@ -610,7 +610,7 @@ void DropBathParticle(struct Unk02081174 *emitter, s32 part) {
     if ((s32) rand() < 0x5998) {
         return;
     }
-    particle = emitter->mUnk_08.mFront;
+    particle = emitter->mParticles.mFront;
     if (!particle) {
         return;
     }
@@ -627,7 +627,7 @@ void DropBathParticle(struct Unk02081174 *emitter, s32 part) {
         colorWork = gBathEmitters;
         colorWork->mEmitter52Color = colorWork->mPartColors[part];
         particleSys = gEffects;
-        splMgr = particleSys ? particleSys->mUnk_00 : NULL;
+        splMgr = particleSys ? particleSys->mManager : NULL;
         CreateEmitterAtOrigin(splMgr, 0x34, UpdateBathEmitter52);
         count--;
         particle->mAge = particle->mLife;
@@ -691,7 +691,7 @@ void UpdateBathRinse(void) {
     gBathEmitters->mRinsedPartMask = 0;
 }
 
-void UpdateBathEmitter42(struct Unk02081174 *emitter) {
+void UpdateBathEmitter42(struct ParticleEmitter *emitter) {
     void *dog;
     s32 axisY;
     s32 axisZ;
@@ -724,11 +724,11 @@ void UpdateBathEmitter42(struct Unk02081174 *emitter) {
     SPLUtil_SetCylinderEmitterDir(emitter, &endPos, &startPos);
     sizeForRadius = GetDogScale(dog);
     radiusScale = gBathPoint6RadiusScales[GetDogBreed(dog)];
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-void UpdateBathEmitter43Part1(struct Unk02081174 *emitter) {
+void UpdateBathEmitter43Part1(struct ParticleEmitter *emitter) {
     void *dog;
     s32 axisY;
     s32 axisZ;
@@ -765,11 +765,11 @@ void UpdateBathEmitter43Part1(struct Unk02081174 *emitter) {
     SPLUtil_SetCylinderEmitterDir(emitter, &endPos, &startPos);
     sizeForRadius = GetDogScale(dog);
     radiusScale = gBathPoint6RadiusScales[GetDogBreed(dog)];
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-void UpdateBathEmitter43Part2(struct Unk02081174 *emitter) {
+void UpdateBathEmitter43Part2(struct ParticleEmitter *emitter) {
     void *dog;
     s32 axisY;
     s32 axisZ;
@@ -806,6 +806,6 @@ void UpdateBathEmitter43Part2(struct Unk02081174 *emitter) {
     SPLUtil_SetCylinderEmitterDir(emitter, &startPos, &endPos);
     sizeForRadius = GetDogScale(dog);
     radiusScale = gBathPoint6RadiusScales[GetDogBreed(dog)];
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }

@@ -13,7 +13,7 @@ struct SoundEmitter;
 struct ItemPhysicsParams;
 struct Unk0210d178B;
 struct ItemScaleLimits;
-struct Unk0215a070;
+struct SPLManager;
 struct ColorBytes;
 
 struct Unk0210d178B {
@@ -25,7 +25,7 @@ struct Unk0210d178B {
     /* 10 */ u16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0215a070 *mUnk_18;
+    /* 18 */ struct SPLManager *mUnk_18;
 };
 
 struct ItemScaleLimits {

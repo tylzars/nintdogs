@@ -83,7 +83,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
     s32 noInsert;
     s32 zero3;
     s32 zero4;
-    struct Unk020d0010 *entry;
+    struct DogContestRecord *entry;
     s32 messageId;
     s32 entryKind;
     s32 count;
@@ -92,13 +92,13 @@ void InitDogReportScene(struct DogReportScene *scene) {
     s32 row;
     s32 zero7;
     s32 zero8;
-    struct Unk020d0010 *rowEntry;
+    struct DogContestRecord *rowEntry;
     s32 rank;
     s32 cellNumber;
     s32 rowKind;
     s32 nextRow;
     enum { func_0212172c_enum } request;
-    struct Unk020d0010 *entries[3];
+    struct DogContestRecord *entries[3];
     u16 digits[8];
 
     request = (s32) &scene->mSavedChoice;
@@ -135,7 +135,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
         ClearTextBoxByKey(0, *countBox);
         entry = entries[entryIndex];
         messageId = 0x586;
-        entryKind = entry->mUnk_00;
+        entryKind = entry->mClass;
         switch (entryKind) {
             case 1:
                 messageId = 0x57b;
@@ -155,7 +155,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
         }
         PrintTextBox(0, labelLayout, *entryBox, *entryLabel,
                      GetMessageTextById(gMessageFiles->mUnk_04[0], messageId, noInsert));
-        if (entry->mUnk_00 == 5 && (count = entry->mUnk_04) > 1) {
+        if (entry->mClass == 5 && (count = entry->mWinStreak) > 1) {
             FormatDecimal(count, digits);
             PrintTextBox(0, labelLayout, *countBox, *countLabel, digits);
         }
@@ -171,7 +171,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
     do {
         rowEntry = entries[row];
         for (rank = 0; rank < 3; rank++) {
-            if (rowEntry->mUnk_00 != -1 && rank + 1 == rowEntry->mUnk_02) {
+            if (rowEntry->mClass != -1 && rank + 1 == rowEntry->mPlace) {
                 SetCellVisible(2, rankCells[rank], 1);
             } else {
                 SetCellVisible(2, rankCells[rank], 0);
@@ -179,8 +179,8 @@ void InitDogReportScene(struct DogReportScene *scene) {
         }
         countCell = gDogReportCountCellIds[row];
         for (cellNumber = 0; cellNumber < 2; cellNumber++) {
-            rowKind = rowEntry->mUnk_00;
-            if (rowKind != -1 && rowKind == 5 && rowEntry->mUnk_04 > 1) {
+            rowKind = rowEntry->mClass;
+            if (rowKind != -1 && rowKind == 5 && rowEntry->mWinStreak > 1) {
                 SetCellVisible(2, *countCell, 1);
             } else {
                 SetCellVisible(2, *countCell, 0);

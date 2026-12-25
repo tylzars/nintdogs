@@ -6686,7 +6686,7 @@ data_02138d98 kind:data(any) addr:0x02138d98
 data_02138dcc kind:data(any) addr:0x02138dcc
 data_02138e14 kind:data(any) addr:0x02138e14
 data_02138e70 kind:data(any) addr:0x02138e70
-data_02138ed4 kind:data(any) addr:0x02138ed4
+gDogTrickVariantTables kind:data(any) addr:0x02138ed4
 data_02139014 kind:data(any) addr:0x02139014
 data_02139044 kind:data(any) addr:0x02139044
 data_021390a8 kind:data(any) addr:0x021390a8
@@ -10811,7 +10811,7 @@ gBootScreen kind:bss addr:0x02159e84
 data_02159e88 kind:bss addr:0x02159e88
 gFieldModeWork kind:bss addr:0x02159e8c
 gItemListPrevState kind:bss addr:0x02159e90
-data_02159e94 kind:bss addr:0x02159e94
+gFieldControl kind:bss addr:0x02159e94
 gInteriorNoticePending kind:bss addr:0x02159e98
 gCompeLogo kind:bss addr:0x02159e9c
 gDayColors kind:bss addr:0x02159ea0

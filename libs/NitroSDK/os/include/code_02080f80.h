@@ -6,7 +6,7 @@
 #include "fixed_vector_math_4.h"
 
 struct GgidRecord;
-struct Unk02081174;
+struct ParticleEmitter;
 struct ParticleFileHeader;
 struct ParticleInstance;
 struct ParticleResource;
@@ -17,7 +17,7 @@ struct ParticleBehaviorCollisionPlane;
 struct ParticleBehaviorSpin;
 struct ParticleBehaviorPoint;
 struct ParticleBehaviorRandom;
-struct Unk0215a070;
+struct SPLManager;
 
 struct GgidRecord {
     /* 0 */ s32 mGgid;
@@ -68,51 +68,51 @@ extern const u8 gScanDataSignature[];
 
 BOOL ReadBlockForGgid(const void *packet, s32 ggid, void *out);
 s32 FindScanGgid();
-void EmitParticlesFromFreeList(struct Unk0215a070 *mgr, struct Unk02081174 *emtr);
-void DeleteAllEmitters(struct Unk0215a070 *mgr);
-void SPLManager_DeleteEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr);
-struct Unk02081174 *CreateEmitterAtOrigin(struct Unk0215a070 *mgr, s32 resourceId,
-                                          void (*initCallback)(struct Unk02081174 *));
-struct Unk02081174 *SPLManager_CreateEmitter(struct Unk0215a070 *mgr, s32 resourceId, Vec3 *pos);
-void SPLManager_Draw(struct Unk0215a070 *mgr, MtxFx43 *viewMatrix);
-void SPLManager_Update(struct Unk0215a070 *mgr);
-s32 SPLManager_UploadPalettes(struct Unk0215a070 *mgr);
-void SPLManager_UploadTextures(struct Unk0215a070 *mgr);
-s32 SPLManager_UploadPalettesEx(struct Unk0215a070 *mgr, s32 (*vramAlloc)());
-s32 SPLManager_UploadTexturesEx(struct Unk0215a070 *mgr, s32 (*vramAlloc)());
-void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data);
-struct Unk0215a070 *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId,
-                                      u16 minPolyId, u16 maxPolyId);
+void EmitParticlesFromFreeList(struct SPLManager *mgr, struct ParticleEmitter *emtr);
+void DeleteAllEmitters(struct SPLManager *mgr);
+void SPLManager_DeleteEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr);
+struct ParticleEmitter *CreateEmitterAtOrigin(struct SPLManager *mgr, s32 resourceId,
+                                              void (*initCallback)(struct ParticleEmitter *));
+struct ParticleEmitter *SPLManager_CreateEmitter(struct SPLManager *mgr, s32 resourceId, Vec3 *pos);
+void SPLManager_Draw(struct SPLManager *mgr, MtxFx43 *viewMatrix);
+void SPLManager_Update(struct SPLManager *mgr);
+s32 SPLManager_UploadPalettes(struct SPLManager *mgr);
+void SPLManager_UploadTextures(struct SPLManager *mgr);
+s32 SPLManager_UploadPalettesEx(struct SPLManager *mgr, s32 (*vramAlloc)());
+s32 SPLManager_UploadTexturesEx(struct SPLManager *mgr, s32 (*vramAlloc)());
+void SPLManager_LoadResources(struct SPLManager *mgr, void *data);
+struct SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId,
+                                     u16 minPolyId, u16 maxPolyId);
 
 #include "main/code_020208f4.h"
 #include "code_0208e824.h"
 
 static inline void StartDogSurroundEffect_inline(struct DogObject *dog) {
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x3f, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x40, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x41, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x42, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x43, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x44, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x45, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x3f, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x40, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x41, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x42, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x43, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x44, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x45, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(0x51);
 }
 
 static inline void StartDogActionCameraEffect_inline(struct DogObject *dog, s32 pose) {
     RequestDogActionCamera(dog, pose);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x73, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x73, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(0x51);
 }
 
 static inline void CreateEffectEmitter_inline(s32 resourceId, Vec3 *pos) {
-    struct Unk02111fc4 *effects;
+    struct EffectSystem *effects;
 
     effects = gEffects;
-    SPLManager_CreateEmitter(effects ? effects->mUnk_00 : 0, resourceId, pos);
+    SPLManager_CreateEmitter(effects ? effects->mManager : 0, resourceId, pos);
 }

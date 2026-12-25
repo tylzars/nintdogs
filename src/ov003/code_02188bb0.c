@@ -56,7 +56,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     switch (pose) {
         default:
             if (dog->mAction == 4) {
-                dog->mLookTargetPos = (data_02159e94->mCamera)->mCamera.mPos;
+                dog->mLookTargetPos = (gFieldControl->mCamera)->mCamera.mPos;
             } else {
                 GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
             }
@@ -71,7 +71,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
             SetVec3_inline(&cameraUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                            NNS_G3dGlb.mCameraMtx.mRows[2].y);
-            dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+            dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
             AddScaledVec3(isPose8 != 0 ? -0x5000 : 0x5000, &cameraRight, &dog->mLookTargetPos, &dog->mLookTargetPos);
             lookTarget = &dog->mLookTargetPos;
             AddScaledVec3(0x1000, &cameraUp, lookTarget, lookTarget);
@@ -91,7 +91,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     }
     (dog->mStateCounter)++;
     if (IsDogDoingTrick(dog, 1) != 0) {
-        if (gFieldSetup->mUnk_00 != 0x11) {
+        if (gFieldSetup->mMode != 0x11) {
             SetDogCommandedTrick(dog, FindDogTrickSlot(dog, (u16) (dog->mAction - 0xc), dog->mActionVariant));
             SetDogActionIfFree(dog, 0xe, (pose + 1) & 0xff);
         } else {
@@ -120,13 +120,13 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
         if (stateFrames <= holdFrames) {
             return;
         }
-        if (gFieldSetup->mUnk_00 == 0x11) {
+        if (gFieldSetup->mMode == 0x11) {
             return;
         }
         SetDogPoseEndState(dog, pose);
         return;
     }
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     if (fieldMode == 0x11) {
         return;
     }
@@ -225,7 +225,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     } else {
         dog->mCounters.mOffPointFrames = 0;
     }
-    fieldControl = data_02159e94;
+    fieldControl = gFieldControl;
     moveY = fieldControl->mTouchMoveY;
     moveX = fieldControl->mTouchMoveX;
     if (moveY <= 0) {
@@ -257,7 +257,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         RewardDogCommandedTrick(dog, *(s8 *) &pointIndex);
     }
     if (IsDogDoingTrick(dog, 1) != 0) {
-        if (gFieldSetup->mUnk_00 != 0x11) {
+        if (gFieldSetup->mMode != 0x11) {
             SetDogCommandedTrick(dog, FindDogTrickSlot(dog, (u16) (dog->mAction - 0xc), dog->mActionVariant));
             SetDogActionIfFree(dog, 0xe, (pose + 1) & 0xff);
         } else {
@@ -285,7 +285,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         SetDogState(dog, (s16) (pose + 0xec));
         return;
     }
-    if (((data_02159e94->mTouch.mFlags & 2) != 0 || offFrames > 1) &&
+    if (((gFieldControl->mTouch.mFlags & 2) != 0 || offFrames > 1) &&
         TryStartDogTouchState(dog, pose, pressMask, holdMask) != 0) {
         return;
     }
@@ -308,7 +308,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
                 timeOut -= 0x12c;
                 break;
         }
-        if (gFieldSetup->mUnk_00 == 0xa) {
+        if (gFieldSetup->mMode == 0xa) {
             timeOut -= 0x12c;
         }
         isTimedOut = poseFrames > timeOut;

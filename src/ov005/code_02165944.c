@@ -45,7 +45,7 @@ void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
     SetDogStat(dog, 7, cleanliness);
 }
 
-void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
+void UpdateBrushEmitter87(struct ParticleEmitter *emitter) {
     struct ItemObject *brush;
     void *dog;
     struct FieldControl *touch;
@@ -58,14 +58,14 @@ void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
     brush = gBrushItem;
     dog = GetDogObject(GetBrushItemWork_inline(brush)->mUnk_00);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
-        emitter->mUnk_1c &= ~2;
+        emitter->mFlags &= ~2;
         GetBrushTipPos(brush, &tipPos);
         tipPos.z = GetDogScale(dog);
-        emitter->mUnk_20.x = tipPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-        emitter->mUnk_20.y = tipPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-        emitter->mUnk_20.z = tipPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-        emitter->mUnk_54 = (s16) GetDogScale(dog);
-        touch = data_02159e94;
+        emitter->mPosition.x = tipPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+        emitter->mPosition.y = tipPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+        emitter->mPosition.z = tipPos.z + emitter->mResource->mHeader->mPositionOffset.z;
+        emitter->mSizeScale = (s16) GetDogScale(dog);
+        touch = gFieldControl;
         moveX = touch->mTouchMoveX;
         if (moveX == 0 && touch->mTouchMoveY == 0) {
             return;
@@ -76,13 +76,13 @@ void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
         axis.y = moveY;
         axis.z = 0;
         VEC_Fx16Normalize(axisRef, axisRef);
-        emitter->mUnk_3c = axis;
+        emitter->mDirection = axis;
         return;
     }
-    emitter->mUnk_1c |= 2;
+    emitter->mFlags |= 2;
 }
 
-void UpdateBrushEmitter55(struct Unk02081174 *emitter) {
+void UpdateBrushEmitter55(struct ParticleEmitter *emitter) {
     void *dog;
     Vec3 startPos;
     Vec3 endPos;
@@ -94,14 +94,14 @@ void UpdateBrushEmitter55(struct Unk02081174 *emitter) {
         startPos.z += MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
         endPos.z += MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
         SPLUtil_SetCylinderEmitterDir(emitter, &startPos, &endPos);
-        emitter->mUnk_44 = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x800);
-        emitter->mUnk_54 = (s16) GetDogScale(dog);
+        emitter->mRadius = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x800);
+        emitter->mSizeScale = (s16) GetDogScale(dog);
         if (GetDogStat(dog, 7) >= 0x2329) {
-            emitter->mUnk_1c &= ~2;
+            emitter->mFlags &= ~2;
         } else {
-            emitter->mUnk_1c |= 2;
+            emitter->mFlags |= 2;
         }
         return;
     }
-    emitter->mUnk_1c |= 2;
+    emitter->mFlags |= 2;
 }

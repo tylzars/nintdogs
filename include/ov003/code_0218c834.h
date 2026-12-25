@@ -4,7 +4,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk02081174;
+struct ParticleEmitter;
 struct DogObject;
 struct MapToolPath;
 struct DogQueueGaitTable;
@@ -55,7 +55,7 @@ void UpdateDogState1055(struct DogObject *dog);
 void UpdateDogState1054(struct DogObject *dog);
 void UpdateDogState1053(struct DogObject *dog);
 
-extern void (*gDogFloorEmitterCallbacks[])(struct Unk02081174 *);
+extern void (*gDogFloorEmitterCallbacks[])(struct ParticleEmitter *);
 
 void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDrift);
 

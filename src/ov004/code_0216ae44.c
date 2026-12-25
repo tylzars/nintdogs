@@ -43,7 +43,7 @@ void EnterDogState1220(struct DogObject *dog) {
     dog->mSwingKind = 1;
     StopDogMotionQuick(dog);
     func_02025ad0(dog);
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -52,7 +52,7 @@ void EnterDogState1220(struct DogObject *dog) {
     seed = dogManager->mRandomSeed * 0x10dcd + 1;
     dogManager->mRandomSeed = seed;
     SetDogSavePending(dog);
-    dog->mSaveData->mUnk_70 = (u16) ((u32) ((u16) seed * 0x14) >> 0x10) + 0x75;
+    dog->mSaveData->mLastItemId = (u16) ((u32) ((u16) seed * 0x14) >> 0x10) + 0x75;
     MarkWalkItemReached(item);
 }
 

@@ -186,8 +186,8 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                     if (firstData->mName[0] != 0) {
                         if (IsOwnDog(firstData) != 0) {
                             firstCanPress = 1;
-                        } else if (firstData->mUnk_640.mFirstWord != 0xffff ||
-                                   firstData->mUnk_640.mSecondWord != 0xffff) {
+                        } else if (firstData->mOwnerID.mFirstWord != 0xffff ||
+                                   firstData->mOwnerID.mSecondWord != 0xffff) {
                             firstCanPress = 1;
                         }
                     }
@@ -206,8 +206,8 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                     if (secondData->mName[0] != 0) {
                         if (IsOwnDog(secondData) != 0) {
                             secondCanPress = 1;
-                        } else if (secondData->mUnk_640.mFirstWord != 0xffff ||
-                                   secondData->mUnk_640.mSecondWord != 0xffff) {
+                        } else if (secondData->mOwnerID.mFirstWord != 0xffff ||
+                                   secondData->mOwnerID.mSecondWord != 0xffff) {
                             secondCanPress = 1;
                         }
                     }
@@ -226,8 +226,8 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                     if (thirdData->mName[0] != 0) {
                         if (IsOwnDog(thirdData) != 0) {
                             thirdCanPress = 1;
-                        } else if (thirdData->mUnk_640.mFirstWord != 0xffff ||
-                                   thirdData->mUnk_640.mSecondWord != 0xffff) {
+                        } else if (thirdData->mOwnerID.mFirstWord != 0xffff ||
+                                   thirdData->mOwnerID.mSecondWord != 0xffff) {
                             thirdCanPress = 1;
                         }
                     }

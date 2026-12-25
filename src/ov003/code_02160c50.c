@@ -12,8 +12,8 @@
 #include "ov003/code_0215c368.h"
 
 static inline void EnterDogState27Common_inline(struct DogObject *dog) {
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }

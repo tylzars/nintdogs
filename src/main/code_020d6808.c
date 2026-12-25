@@ -155,23 +155,23 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     u8(*voices)[0x13c];
 
     work = HeapAlloc(heap, 0x3c);
-    work->mUnk_00 = gFieldSetup->mUnk_08;
+    work->mUnk_00 = gFieldSetup->mCompeClass;
     forcedLevel = gForcedAgLevel;
     if (forcedLevel != -1) {
         work->mUnk_00 = forcedLevel;
     }
-    work->mUnk_04 = CreateFieldModeWork(heap, gFieldSetup->mUnk_00, work->mUnk_00, args);
+    work->mUnk_04 = CreateFieldModeWork(heap, gFieldSetup->mMode, work->mUnk_00, args);
     work->mUnk_08 = NULL;
     work->mUnk_0c = CreateOamBuffer(heap, 0x80);
     work->mUnk_10 = CreateOamBuffer(heap, 0x80);
     work->mUnk_14 = 0;
-    if (gFieldSetup->mUnk_00 != 7) {
+    if (gFieldSetup->mMode != 7) {
         work->mUnk_18 = NULL;
         work->mUnk_1c = NULL;
     } else {
         work->mUnk_18 = HeapAlloc(heap, 0x74f8);
         work->mUnk_1c = HeapAlloc(heap, 0x74f8);
-        BuildNetData(work->mUnk_18, gFieldSetup->mUnk_0e, args + 8);
+        BuildNetData(work->mUnk_18, gFieldSetup->mDogIndex, args + 8);
         ResetNetData(work->mUnk_1c);
     }
     work->mUnk_20 = 0;
@@ -179,13 +179,13 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
         work->mUnk_24[index] = NULL;
     }
     npcIndex = 0;
-    kind = gFieldSetup->mUnk_00;
+    kind = gFieldSetup->mMode;
     switch (kind) {
         case 0xc:
             npcRecord = GetWalkNpcEntry(gWalkData->mNpcRecordIndices[0]);
             work->mUnk_20 = 1;
             work->mUnk_24[0] = LoadNpcDog(heap, npcRecord->mNpcDogIndex);
-            dogSlot = gFieldSetup->mUnk_20;
+            dogSlot = gFieldSetup->mDogSlots;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
                 slotFlags = dogSlot->mFlags;
                 if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
@@ -207,7 +207,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             }
             dogNumber = 0;
             for (walkSlot = 0; walkSlot < 3; walkSlot++) {
-                walkDogSlot = &gFieldSetup->mUnk_20[walkSlot];
+                walkDogSlot = &gFieldSetup->mDogSlots[walkSlot];
                 walkFlags = walkDogSlot->mFlags;
                 if ((walkFlags & 1) != 0 && (walkFlags & 2) != 0 && gWalkData->mNpcRecordIndices[dogNumber] >= 0) {
                     walkDogSlot->mSaveData = work->mUnk_24[dogNumber];
@@ -231,7 +231,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             }
             dogIndex = 0;
             while (dogIndex < work->mUnk_20) {
-                copySlot = &gFieldSetup->mUnk_20[dogIndex];
+                copySlot = &gFieldSetup->mDogSlots[dogIndex];
                 copyDog = work->mUnk_24[dogIndex];
                 if ((copySlot->mFlags & 1) != 0 && (copySlot->mFlags & 2) != 0) {
                     copySlot->mSaveData = copyDog;
@@ -244,7 +244,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             work->mUnk_20 = 3;
             noVoices = NULL;
             for (kennelIndex = 0; kennelIndex < work->mUnk_20; kennelIndex++) {
-                kennelSlot = &gFieldSetup->mUnk_20[kennelIndex];
+                kennelSlot = &gFieldSetup->mDogSlots[kennelIndex];
                 voices = noVoices;
                 LoadKennelDog(&work->mUnk_24[kennelIndex], &voices, heap, kennelIndex);
                 kennelSlot->mSaveData = work->mUnk_24[kennelIndex];
@@ -256,7 +256,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             work->mUnk_24[0] = HeapAlloc(heap, 0x85c);
             ResetDogRecord(work->mUnk_24[0]);
             for (hotelIndex = 0; hotelIndex < work->mUnk_20; hotelIndex++) {
-                hotelDogSlot = &gFieldSetup->mUnk_20[hotelIndex];
+                hotelDogSlot = &gFieldSetup->mDogSlots[hotelIndex];
                 hotelDog = work->mUnk_24[hotelIndex];
                 if ((hotelDogSlot->mFlags & 1) != 0 && (hotelDogSlot->mFlags & 2) != 0) {
                     hotelDogSlot->mSaveData = hotelDog;
@@ -265,7 +265,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             break;
     }
     work->mUnk_30 = NULL;
-    if (gFieldSetup->mUnk_00 == 0xe) {
+    if (gFieldSetup->mMode == 0xe) {
         work->mUnk_30 = HeapAlloc(heap, 0xb54);
         swapBuffer = work->mUnk_30;
         ResetDogRecord(&swapBuffer->mUnk_00);
@@ -327,7 +327,7 @@ static inline u16 ComputeTickRandom(s32 range) {
 
 void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
     const struct Unk02130fb0 *mapInfo;
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s32 kind;
     char *colName;
     s32 colNumber;
@@ -337,7 +337,7 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
 
     mapInfo = &data_02130fb0[mapIndex];
     setup = gFieldSetup;
-    kind = setup->mUnk_00;
+    kind = setup->mMode;
     colName = mapInfo->mUnk_0c;
     switch (kind) {
         case 3:
@@ -352,7 +352,7 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
                     if (level != 0) {
                         colNumber = (s16) (ComputeTickRandom(3) + 1);
                     } else {
-                        courseLevel = setup->mUnk_0a;
+                        courseLevel = setup->mCourseLevel;
                         switch (courseLevel) {
                             case 0:
                             case 1:
@@ -394,7 +394,7 @@ void *CreateFieldView3d(void *heap) {
     s32 slotFlags;
     struct DogObject *view;
     NNSFndHeapHandle viewHeap;
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s32 setupKind;
     s32 compeKind;
     void *dogHeap;
@@ -409,7 +409,7 @@ void *CreateFieldView3d(void *heap) {
     InitG3dManager(heap);
     InitPolygonIdRanges(heap, 4);
     SetPolygonIdRange(0, 0, 0xa);
-    if (gFieldSetup->mUnk_00 == 8) {
+    if (gFieldSetup->mMode == 8) {
         SetPolygonIdRange(1, 0xa, 2);
         SetPolygonIdRange(2, 0xd, 0x32);
         SetPolygonIdRange(3, 0x3f, 1);
@@ -420,10 +420,10 @@ void *CreateFieldView3d(void *heap) {
     }
     SetColAModel(heap, LoadDebugColAModel(heap));
     SetColBModel(heap, LoadDebugColBModel(heap));
-    CreateField(heap, gFieldSetup->mUnk_04, data_02159e74->mUnk_00);
+    CreateField(heap, gFieldSetup->mFieldKind, data_02159e74->mUnk_00);
     LoadFieldColFile(heap, gField->mFieldIndex, data_02159e74->mUnk_00);
     if (gField->mFieldIndex == 0x18) {
-        if (gFieldSetup->mUnk_00 == 0xc) {
+        if (gFieldSetup->mMode == 0xc) {
             LoadRoad(heap, gWalkData->mUnk_00);
         } else {
             LoadRoad(heap, ROAD_AREA_ALL);
@@ -433,7 +433,7 @@ void *CreateFieldView3d(void *heap) {
     CreateDogManager(heap);
     CreateItemManager(heap);
     InitWornAccessories(heap);
-    kind = gFieldSetup->mUnk_00;
+    kind = gFieldSetup->mMode;
     switch (kind) {
         case 9:
             CreateLeads(heap);
@@ -450,7 +450,7 @@ void *CreateFieldView3d(void *heap) {
             CreateLeads(heap);
             LoadLeadsAndCollars(heap);
             SetFirstLeadDog(gWalkRun->mDogIndex);
-            dogSlot = gFieldSetup->mUnk_20;
+            dogSlot = gFieldSetup->mDogSlots;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
                 slotFlags = dogSlot->mFlags;
                 if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
@@ -462,10 +462,10 @@ void *CreateFieldView3d(void *heap) {
             ResetAndShowLeads();
             break;
     }
-    if (gFieldSetup->mUnk_00 == 8) {
+    if (gFieldSetup->mMode == 8) {
         InitBath(heap);
     }
-    if (gFieldSetup->mUnk_00 == 3) {
+    if (gFieldSetup->mMode == 3) {
         data_02159e74->mUnk_14 = CreateAgilityObjects(heap);
         func_ov006_0216341c(heap);
     }
@@ -476,11 +476,11 @@ void *CreateFieldView3d(void *heap) {
     viewParams.mLightCallback = (struct ObjectNode * (*) ()) CreateTimeOfDayLight;
     viewHeap = CreateFrmHeapFromMaxFree(heap);
     view = CreateView3d(viewHeap, &viewParams);
-    if ((gFieldSetup->mUnk_00 & 0x4000) != 0) {
+    if ((gFieldSetup->mMode & 0x4000) != 0) {
         GetView3dCamera(view)->mDualScreen = 1;
     }
     setup = gFieldSetup;
-    setupKind = setup->mUnk_00;
+    setupKind = setup->mMode;
     switch (setupKind) {
         case 0xc000:
             SetFieldCameraMode(5);
@@ -492,7 +492,7 @@ void *CreateFieldView3d(void *heap) {
             SetFieldCameraMode(8);
             break;
         case 0xc002:
-            compeKind = setup->mUnk_04;
+            compeKind = setup->mFieldKind;
             switch (compeKind) {
                 case 1:
                     SetFieldCameraMode(6);
@@ -593,9 +593,9 @@ void ReleaseField(void) {
     s32 hasBathOverlay;
     s32 hasWalkOverlay;
     s32 kind;
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
-    if ((gFieldSetup->mUnk_00 & 0x8000) == 0) {
+    if ((gFieldSetup->mMode & 0x8000) == 0) {
         StopMicListening();
     }
     ReleaseEffectHeap();
@@ -631,7 +631,7 @@ void ReleaseField(void) {
     ClearCompeLogoPointer();
     ClearMessageFiles();
     ReleaseSceneDirArchive();
-    kind = gFieldSetup->mUnk_00;
+    kind = gFieldSetup->mMode;
     switch (kind) {
         case 6:
             WriteSaveEntryFooter(0, 0, 0);
@@ -652,9 +652,9 @@ void ReleaseField(void) {
         case 4:
             if (data_02159e74->mUnk_00 != 0) {
                 WriteSaveEntryFooter(0, 0, 0);
-                WriteSaveEntryFooter(1, (u16) gFieldSetup->mUnk_0e, 0);
+                WriteSaveEntryFooter(1, (u16) gFieldSetup->mDogIndex, 0);
                 StartSaveQueue();
-                QueueSaveEntry(1, (u16) gFieldSetup->mUnk_0e, 0, 1);
+                QueueSaveEntry(1, (u16) gFieldSetup->mDogIndex, 0, 1);
                 QueueSaveEntry(0, 0, 0, 1);
                 WaitSaveQueue();
             }
@@ -670,7 +670,7 @@ void ReleaseField(void) {
     ClearFieldHeapCopyPointer();
     setup = gFieldSetup;
     data_02159e74 = NULL;
-    if (setup->mUnk_02 == 0xffff) {
+    if (setup->mOverlayEntry == 0xffff) {
         return;
     }
     ReleaseOverlayEntry();
@@ -697,14 +697,14 @@ s32 LoadField(void *args) {
     s32 kind;
     u16 recordIndex;
     struct Unk02159e74B *work;
-    struct Unk02159e7cB *setup;
-    struct Unk02159e7cB *sceneSetup;
+    struct FieldSetup *setup;
+    struct FieldSetup *sceneSetup;
     s32 sceneKind;
     s32 viewKind;
     s32 hasBathOverlay;
     s32 itemId;
-    struct Unk02159e7cB *bathSetup;
-    struct Unk02159e7cB *soundSetup;
+    struct FieldSetup *bathSetup;
+    struct FieldSetup *soundSetup;
     s32 soundKind;
     s32 activity;
     s32 slotValue;
@@ -713,7 +713,7 @@ s32 LoadField(void *args) {
     struct ItemKey item;
 
     heap = GetHeap(GetCurrentHeapCall());
-    overlayEntry = gFieldSetup->mUnk_02;
+    overlayEntry = gFieldSetup->mOverlayEntry;
     if (overlayEntry != 0xffff) {
         LoadOverlayEntry(overlayEntry);
     }
@@ -736,7 +736,7 @@ s32 LoadField(void *args) {
     for (tagIndex = 0; tagIndex < 0xa; tagIndex++) {
         NopSetDebugMonitorGroup(tagIndex, gFieldTagNames[tagIndex], tagIndex);
     }
-    kind = gFieldSetup->mUnk_00;
+    kind = gFieldSetup->mMode;
     switch (kind) {
         case 0xc000:
             LoadSceneDirArchive(heap, 1);
@@ -817,13 +817,13 @@ s32 LoadField(void *args) {
     work = CreateFieldWork(heap, args);
     setup = gFieldSetup;
     data_02159e74 = work;
-    if (setup->mUnk_00 == 7) {
+    if (setup->mMode == 7) {
         CreateBlockExchange(heap, work->mUnk_1c, 0x74f8);
     }
     CreateDayColors(heap);
     CreateVramTransferQueue(heap);
     sceneSetup = gFieldSetup;
-    sceneKind = sceneSetup->mUnk_00;
+    sceneKind = sceneSetup->mMode;
     switch (sceneKind) {
         case 0xc000:
             CreateConsole(1, heap);
@@ -848,7 +848,7 @@ s32 LoadField(void *args) {
             RequestScriptScene(0x13);
             break;
         case 0xc002:
-            CreateCompeLogo(heap, sceneSetup->mUnk_06, data_02159e74->mUnk_00);
+            CreateCompeLogo(heap, sceneSetup->mCompeKind, data_02159e74->mUnk_00);
             break;
         case 0x8003:
             CreateConsole(5, heap);
@@ -936,13 +936,13 @@ s32 LoadField(void *args) {
         UploadMessageWindow();
     }
     data_02159e74->mUnk_08 = CreateFieldView3d(heap);
-    viewKind = gFieldSetup->mUnk_00;
+    viewKind = gFieldSetup->mMode;
     if (viewKind == 9 || viewKind == 0xc) {
         InitWalkMap(heap);
         if (gWalkRun->mIsMeetDone != 0) {
             EndWalkNpcMeet();
         }
-        if (gWalkRun->mIsFirstPass == 0 && gFieldSetup->mUnk_00 != 0xc) {
+        if (gWalkRun->mIsFirstPass == 0 && gFieldSetup->mMode != 0xc) {
             SetWalkDogAction81();
         }
     }
@@ -950,25 +950,25 @@ s32 LoadField(void *args) {
     LoadEffectResources(0);
     hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : 0;
     if (hasBathOverlay != 0) {
-        itemId = gFieldSetup->mUnk_10;
+        itemId = gFieldSetup->mItemId;
         item.mKind = 0;
         item.mItemId = itemId;
         AddItem(&item, -1);
         bathSetup = gFieldSetup;
-        SetupBathForDog(bathSetup->mUnk_0e, bathSetup->mUnk_10);
+        SetupBathForDog(bathSetup->mDogIndex, bathSetup->mItemId);
     }
     SetFieldHeapCopy(heap);
-    if ((gFieldSetup->mUnk_00 & 0x8000) == 0) {
+    if ((gFieldSetup->mMode & 0x8000) == 0) {
         StartMicListening();
     }
     soundSetup = gFieldSetup;
-    soundKind = soundSetup->mUnk_00;
+    soundKind = soundSetup->mMode;
     switch (soundKind) {
         case 0xa:
             PlayJingleAndLowerMusic(0x1f, 0x7f);
             break;
         case 0:
-            activity = soundSetup->mUnk_0c + 1;
+            activity = soundSetup->mLastActivity + 1;
             switch (activity) {
                 case 0:
                 case 9:
@@ -985,7 +985,7 @@ s32 LoadField(void *args) {
                     }
                     break;
                 case 0xc:
-                    if (soundSetup->mUnk_12 != 0) {
+                    if (soundSetup->mIsActivityDone != 0) {
                         PlayJingleAndLowerMusic(0x1f, 0x7f);
                     }
                     break;
@@ -1007,7 +1007,7 @@ s32 LoadField(void *args) {
             }
             break;
         case 0xc:
-            slotValue = soundSetup->mUnk_20[soundSetup->mUnk_1c].mReactionLevel;
+            slotValue = soundSetup->mDogSlots[soundSetup->mGuestDogIndex].mReactionLevel;
             switch (slotValue) {
                 default:
                     if (slotValue == 2) {
@@ -1040,7 +1040,7 @@ s32 LoadField(void *args) {
             PlayAreaRampedSound(0, 0x50, 0x3c);
             break;
         case 0x11:
-            eventKind = soundSetup->mUnk_1a;
+            eventKind = soundSetup->mEventKind;
             switch (eventKind) {
                 case 2:
                     StartScreenSound(1);
@@ -1051,7 +1051,7 @@ s32 LoadField(void *args) {
             }
             break;
     }
-    if (gFieldSetup->mUnk_00 == 0) {
+    if (gFieldSetup->mMode == 0) {
         ClearTitlePending();
     }
     return WaitIrqAndTurnOnDisplays();

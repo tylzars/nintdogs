@@ -2,16 +2,16 @@
 
 #include "types.h"
 
-struct Unk02081174;
+struct ParticleEmitter;
 
-void UpdateBathEmitter38(struct Unk02081174 *emitter);
-void UpdateBathEmitter37(struct Unk02081174 *emitter);
-void UpdateBathEmitter36(struct Unk02081174 *emitter);
-void UpdateBathEmitter26(struct Unk02081174 *emitter);
-void UpdateBathEmitter25(struct Unk02081174 *emitter);
-void UpdateBathEmitter24(struct Unk02081174 *emitter);
-void UpdateBathEmitter23(struct Unk02081174 *emitter);
-void UpdateBathEmitter22(struct Unk02081174 *emitter);
-void UpdateBathEmitter45(struct Unk02081174 *emitter);
-void UpdateBathEmitter44(struct Unk02081174 *emitter);
-void UpdateBathEmitter21(struct Unk02081174 *emitter);
+void UpdateBathEmitter38(struct ParticleEmitter *emitter);
+void UpdateBathEmitter37(struct ParticleEmitter *emitter);
+void UpdateBathEmitter36(struct ParticleEmitter *emitter);
+void UpdateBathEmitter26(struct ParticleEmitter *emitter);
+void UpdateBathEmitter25(struct ParticleEmitter *emitter);
+void UpdateBathEmitter24(struct ParticleEmitter *emitter);
+void UpdateBathEmitter23(struct ParticleEmitter *emitter);
+void UpdateBathEmitter22(struct ParticleEmitter *emitter);
+void UpdateBathEmitter45(struct ParticleEmitter *emitter);
+void UpdateBathEmitter44(struct ParticleEmitter *emitter);
+void UpdateBathEmitter21(struct ParticleEmitter *emitter);

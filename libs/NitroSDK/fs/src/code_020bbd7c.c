@@ -154,7 +154,7 @@ void UpdateItemStateCamera(struct DogCamera *camera, s32 holdFrames, s32 blend, 
     struct ItemObject *item;
     s32 upDogIndex;
 
-    item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
+    item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
     if (item->mStatus.mState == 2 || item->mStatus.mState == 3 || item->mStatus.mState == 6) {
         RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
@@ -184,7 +184,7 @@ void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 ble
     s32 upDogIndex;
     s32 holderIndex;
 
-    item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
+    item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
     if ((u16) (s16) (item->mStatus.mState - 2) <= 1) {
         gItemCategory6CameraHold[1] = 0;
@@ -201,10 +201,10 @@ void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 ble
         if (holderIndex != -1) {
             RequestDogCameraState(camera, 0x19, holderIndex, CAMERA_BLEND_DEFAULT);
         }
-        if (data_02159e94->mTouchMoveY <= 8) {
+        if (gFieldControl->mTouchMoveY <= 8) {
             return;
         }
-        if (data_02159e94->mTouchOffsetY > 0x50) {
+        if (gFieldControl->mTouchOffsetY > 0x50) {
             gItemCategory6CameraHold[1] = 1;
         }
         return;

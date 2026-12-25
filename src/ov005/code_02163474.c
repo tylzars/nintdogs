@@ -53,8 +53,8 @@ void UpdateShowerItemState(struct ItemObject *item) {
     }
 }
 
-void UpdateSpongeEmitter40(struct Unk02081174 *emitter) {
-    emitter->mUnk_5a = GetBathCleanColor();
+void UpdateSpongeEmitter40(struct ParticleEmitter *emitter) {
+    emitter->mColor = GetBathCleanColor();
 }
 
 void InitSpongeItem(struct ItemObject *item, NNSFndHeapHandle heap) {
@@ -72,10 +72,10 @@ void InitSpongeItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 
 void RemoveSpongeItem(struct ItemObject *item) {
     struct SpongeWork *work;
-    struct Unk02081174 *emitter;
-    struct Unk02111fc4 *effects;
-    struct Unk0215a070 *splManager;
-    struct Unk0215a070 *splManager2;
+    struct ParticleEmitter *emitter;
+    struct EffectSystem *effects;
+    struct SPLManager *splManager;
+    struct SPLManager *splManager2;
 
     work = item->mWork;
     HideItem(item);
@@ -84,11 +84,11 @@ void RemoveSpongeItem(struct ItemObject *item) {
         return;
     }
     effects = gEffects;
-    splManager = effects ? effects->mUnk_00 : NULL;
+    splManager = effects ? effects->mManager : NULL;
     if (!splManager) {
         return;
     }
-    splManager2 = effects ? effects->mUnk_00 : NULL;
+    splManager2 = effects ? effects->mManager : NULL;
     SPLManager_DeleteEmitter(splManager2, emitter);
     work->mEmitter = NULL;
 }
@@ -100,8 +100,8 @@ static inline struct SpongeWork *GetSpongeWork_inline(struct ItemObject *a0) {
 void EnterSpongeItemState2(struct ItemObject *item) {
     struct SpongeWork *work;
     void *dog;
-    struct Unk0215a070 *splManager;
-    struct Unk02081174 *emitter;
+    struct SPLManager *splManager;
+    struct ParticleEmitter *emitter;
     Vec3 zeroPos;
     Vec3 *zeroPtr;
     s32 modelScale;
@@ -125,12 +125,12 @@ void EnterSpongeItemState2(struct ItemObject *item) {
     zeroPtr->y = 0;
     zeroPtr->z = 0;
     if (gEffects) {
-        splManager = gEffects->mUnk_00;
+        splManager = gEffects->mManager;
     }
     work->mEmitter = SPLManager_CreateEmitter(splManager, 0x28, &zeroPos);
-    work->mEmitter->mUnk_6c = UpdateSpongeEmitter40;
+    work->mEmitter->mUpdateCallback = UpdateSpongeEmitter40;
     emitter = work->mEmitter;
-    emitter->mUnk_1c |= 2;
+    emitter->mFlags |= 2;
 }
 
 void EnterSpongeItemState(struct ItemObject *item) {
@@ -163,7 +163,7 @@ void UpdateSpongeItemState2(struct ItemObject *item) {
     GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mDogIndex);
     GetDogPos(dog, &dogPos);
-    cameraPos = data_02159e94->mCamera->mCamera.mPos;
+    cameraPos = gFieldControl->mCamera->mCamera.mPos;
     distance = VEC_Distance(&cameraPos, &dogPos);
     scale = GetDogScale(dog);
     distance -= MUL_FIXED12_ROUNDED(gSpongePlaneOffset, scale);
@@ -193,13 +193,13 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
     s32 minMove;
     s32 partMask;
     s32 scale3;
-    struct Unk02081174 *emitter;
-    struct Unk02081174 *emitter2;
+    struct ParticleEmitter *emitter;
+    struct ParticleEmitter *emitter2;
     struct FieldControl *control2;
     s32 moveY;
     s32 moveX;
-    struct Unk02081174 *emitter3;
-    struct Unk02081174 *emitter4;
+    struct ParticleEmitter *emitter3;
+    struct ParticleEmitter *emitter4;
     Vec3 planePoint;
     Vec3 planeNormal;
     Vec3 dogPos;
@@ -222,7 +222,7 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
         scale2 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
         item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale2);
     }
-    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
         PlayItemSound(&item->mSound, 5);
     }
     axis = gSpongeState3TiltAxis;
@@ -239,38 +239,38 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
         axis.z = 0;
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x1555);
     }
-    control = data_02159e94;
+    control = gFieldControl;
     if ((control->mTouch.mFlags & 1) != 0) {
         minMove = gSpongeMinStylusMove;
         if (control->mTouchMoveX > minMove || control->mTouchMoveY > minMove) {
-            cameraPos = data_02159e94->mCamera->mCamera.mPos;
-            touchPoint = data_02159e94->mTouchPos;
+            cameraPos = gFieldControl->mCamera->mCamera.mPos;
+            touchPoint = gFieldControl->mTouchPos;
             partMask = GetBathPartsOnLine(&cameraPos, &touchPoint);
             WashBathParts(partMask);
             if (partMask != 0) {
-                emitterPos = data_02159e94->mCamera->mCamera.mForward;
+                emitterPos = gFieldControl->mCamera->mCamera.mForward;
                 scale3 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
                 AddScaledVec3(MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale3), &emitterPos, &item->mMotion.mPos,
                               &emitterPos);
                 emitter = work->mEmitter;
-                emitter->mUnk_1c &= ~2;
+                emitter->mFlags &= ~2;
                 emitter2 = work->mEmitter;
-                emitter2->mUnk_20.x = emitterPos.x + emitter2->mUnk_18->mHeader->mPositionOffset.x;
-                emitter2->mUnk_20.y = emitterPos.y + emitter2->mUnk_18->mHeader->mPositionOffset.y;
-                emitter2->mUnk_20.z = emitterPos.z + emitter2->mUnk_18->mHeader->mPositionOffset.z;
-                control2 = data_02159e94;
+                emitter2->mPosition.x = emitterPos.x + emitter2->mResource->mHeader->mPositionOffset.x;
+                emitter2->mPosition.y = emitterPos.y + emitter2->mResource->mHeader->mPositionOffset.y;
+                emitter2->mPosition.z = emitterPos.z + emitter2->mResource->mHeader->mPositionOffset.z;
+                control2 = gFieldControl;
                 moveY = control2->mTouchMoveY;
                 moveX = control2->mTouchMoveX;
                 PlayItemSoundLoopValue(&item->mSound, 6, moveX * moveX + moveY * moveY);
                 return;
             }
             emitter3 = work->mEmitter;
-            emitter3->mUnk_1c |= 2;
+            emitter3->mFlags |= 2;
             return;
         }
     }
     emitter4 = work->mEmitter;
-    emitter4->mUnk_1c |= 2;
+    emitter4->mFlags |= 2;
 }
 
 void UpdateSpongeItemState(struct ItemObject *item) {

@@ -42,7 +42,7 @@ void UpdateDogState266(struct DogObject *dog) {
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     cameraPosPtr = &cameraPos;
     lookTarget = &dog->mLookTargetPos;
-    cameraPosPtr->mPos = data_02159e94->mCamera->mCamera.mPos;
+    cameraPosPtr->mPos = gFieldControl->mCamera->mCamera.mPos;
     AddScaledVec3(0x3000, &offset, &cameraPosPtr->mPos, lookTarget);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&offset, &xAxis) > 0) {
@@ -75,7 +75,7 @@ void UpdateDogState267(struct DogObject *dog) {
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     cameraPosPtr = &cameraPos;
     lookTarget = &dog->mLookTargetPos;
-    cameraPosPtr->mPos = data_02159e94->mCamera->mCamera.mPos;
+    cameraPosPtr->mPos = gFieldControl->mCamera->mCamera.mPos;
     AddScaledVec3(0x3000, &offset, &cameraPosPtr->mPos, lookTarget);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&offset, &xAxis) > 0) {
@@ -210,7 +210,7 @@ void UpdateDogState272To280(struct DogObject *dog, s32 pose) {
             SetDogNextAnim(dog, 2, 0xd);
             dog->mStateValue = 0x5a;
             isDone = 0;
-        } else if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+        } else if ((gFieldControl->mTouch.mFlags & 1) == 0) {
             isDone = 1;
         }
     }

@@ -38,10 +38,10 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
                 }
                 break;
         }
-        dog->mLookTargetPos = data_02159e94->mTouchPos;
+        dog->mLookTargetPos = gFieldControl->mTouchPos;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        touch = data_02159e94;
+        touch = gFieldControl;
         if ((touch->mTouch.mFlags & 1) != 0) {
             heldDelta2 = touch->mTouchMoveY;
             heldDelta1 = touch->mTouchMoveX;
@@ -63,7 +63,7 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
     } else {
         dog->mCounters.mOffPointFrames++;
     }
-    touchNow = data_02159e94;
+    touchNow = gFieldControl;
     delta2 = touchNow->mTouchMoveY;
     delta1 = touchNow->mTouchMoveX;
     if (delta2 <= 0) {

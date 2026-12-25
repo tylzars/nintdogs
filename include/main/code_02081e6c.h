@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02081174;
+struct ParticleEmitter;
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
@@ -16,4 +16,4 @@ struct ParticleAnimEntry {
     /* 4 */ s32 mTimeIndex;
 };
 
-void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s32 unused);
+void UpdateParticleEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr, s32 unused);

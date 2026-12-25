@@ -11,16 +11,16 @@ struct ItemObject;
 void UpdateBrushItemState(struct ItemObject *item);
 void UpdateBrushItemModel(struct ItemObject *item);
 
-struct Unk02081174;
+struct ParticleEmitter;
 struct Unkov005_021650cc;
 struct Unkov005_021650cc {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk02081174 *mUnk_08;
-    /* 0c */ struct Unk02081174 *mUnk_0c;
-    /* 10 */ struct Unk02081174 *mUnk_10;
-    /* 14 */ struct Unk02081174 *mUnk_14;
+    /* 08 */ struct ParticleEmitter *mUnk_08;
+    /* 0c */ struct ParticleEmitter *mUnk_0c;
+    /* 10 */ struct ParticleEmitter *mUnk_10;
+    /* 14 */ struct ParticleEmitter *mUnk_14;
     /* 18 */ s16 mUnk_18;
     /* 1a */ u8 pad_1a[0x2];
 };
@@ -42,8 +42,8 @@ void RemoveBrushItem(struct ItemObject *item);
 void InitBrushAItem(struct ItemObject *item, s32 *heap);
 void InitBrushBItem(struct ItemObject *item, s32 *heap);
 void InitBrushItem(struct ItemObject *item, s32 *heap, s32 kind);
-void UpdateBrushEmitter112(struct Unk02081174 *emitter);
-void UpdateBrushEmitter111(struct Unk02081174 *emitter);
+void UpdateBrushEmitter112(struct ParticleEmitter *emitter);
+void UpdateBrushEmitter111(struct ParticleEmitter *emitter);
 
 static inline s32 IsState1130ItemCategory8(s32 itemIndex) {
     struct ItemObject *item;
@@ -72,7 +72,7 @@ static inline s32 GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
     s32 itemIndex;
     s32 unused;
 
-    touchInput = data_02159e94;
+    touchInput = gFieldControl;
     itemIndex = touchInput->mItemIndex;
     if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mTouch.mFlags & 1) != 0) {
         item = GetItemOrNull_inline2(itemIndex);

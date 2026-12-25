@@ -88,12 +88,12 @@ void UpdateDogState1260(struct DogObject *dog) {
                 rowIndex = seesawRow->mUnk_20;
                 if (obstacle->mUnk_2c == rowIndex) {
                     boardMtx = GetAgilitySeesawMtx((s16) rowIndex);
-                    if ((data_02159e94->mTouch.mFlags & 1) != 0) {
+                    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
                         touchPos = &gDogManager->mTouchPos;
                         SetVec3_inline(&boardAxis, boardMtx->mRows[2].x, boardMtx->mRows[2].y, boardMtx->mRows[2].z);
                         VEC_Subtract(&touchPos[1], &dog->mPos, &toTouch);
                         if (touchPos[1].y > 0) {
-                            if ((data_02159e94->mTouch.mFlags & 2) != 0) {
+                            if ((gFieldControl->mTouch.mFlags & 2) != 0) {
                                 dog->mStateValue += 0xc8;
                             } else {
                                 dog->mStateValue += 0xa;
@@ -150,7 +150,7 @@ void UpdateDogState1260(struct DogObject *dog) {
         dog->mFaceTargetPos.z = FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * 0xa + dog->mPos.z;
         if (isTouchAlongBoard == 0 && isTouchAcross == 0) {
             dog->mStateValue -= 0x14;
-            if (dog->mStep > 1 && dog->mStateValue3 == 0 && (data_02159e94->mTouch.mFlags & 1) != 0) {
+            if (dog->mStep > 1 && dog->mStateValue3 == 0 && (gFieldControl->mTouch.mFlags & 1) != 0) {
                 isTouched = 1;
             }
         }

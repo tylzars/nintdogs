@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct BathAxisVec;
-struct Unk02081174;
+struct ParticleEmitter;
 
 struct BathAxisVec {
     /* 0 */ Vec3 mAxis;
@@ -18,12 +18,12 @@ extern s32 gBathPart2RadiusScale;
 extern s32 gBathPart1RadiusScale;
 extern s32 gBathPart0RadiusScale;
 
-void UpdateBathEmitter43Part2(struct Unk02081174 *emitter);
-void UpdateBathEmitter43Part1(struct Unk02081174 *emitter);
-void UpdateBathEmitter42(struct Unk02081174 *emitter);
+void UpdateBathEmitter43Part2(struct ParticleEmitter *emitter);
+void UpdateBathEmitter43Part1(struct ParticleEmitter *emitter);
+void UpdateBathEmitter42(struct ParticleEmitter *emitter);
 void UpdateBathRinse(void);
-void DropBathParticle(struct Unk02081174 *emitter, s32 part);
-void UpdateBathEmitter52(struct Unk02081174 *emitter);
+void DropBathParticle(struct ParticleEmitter *emitter, s32 part);
+void UpdateBathEmitter52(struct ParticleEmitter *emitter);
 void CreateBathEmitterData(s32 *heap);
 void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius);
 

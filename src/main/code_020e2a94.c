@@ -347,8 +347,8 @@ void NopCompeEndTaskCallback(void) {}
 void UpdateCompeEndTask(struct FieldModeWork *task) {
     s32 step;
     s32 place;
-    struct Unk02111fc4 *holder;
-    struct Unk0215a070 *manager;
+    struct EffectSystem *holder;
+    struct SPLManager *manager;
     s32 sound;
     s32 soundPlace;
 
@@ -393,7 +393,7 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
                 Vec3 b0 = {0, 0xc000, 0};
 
                 holder = gEffects;
-                manager = holder ? holder->mUnk_00 : NULL;
+                manager = holder ? holder->mManager : NULL;
                 SPLManager_CreateEmitter(manager, 5, &b0);
                 SPLManager_CreateEmitter(manager, 6, &b0);
                 SPLManager_CreateEmitter(manager, 7, &b0);
@@ -445,7 +445,7 @@ void UpdateScriptState(struct FieldControl *field) {
             page = GetScriptLine();
             switch (page) {
                 case 1:
-                    flagField = data_02159e94;
+                    flagField = gFieldControl;
                     flagField->mFlags |= 2;
                     RequestFieldState(field, 4);
                     StartFieldLeave(field, 0);

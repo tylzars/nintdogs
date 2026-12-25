@@ -236,7 +236,7 @@ void func_ov006_02163050(void) {
         for (v4 = 0; v4 < gAgiMap->mUnk_00; v4++) {
             v7 = 1;
             for (v8 = 0; v8 < 2; v8++) {
-                v9 = data_02159e94;
+                v9 = gFieldControl;
                 if (v9->mCourseResult != 1) {
                     if (gAgiMap->mUnk_66[v4][v8] == func_ov006_02163050_inline(v9)) {
                         v2 = v4;

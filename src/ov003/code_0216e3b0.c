@@ -37,7 +37,7 @@ void EnterDogState954(struct DogObject *dog) {
     SetDogWideCollisionPriority3(dog);
     dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
         return;
     }
@@ -55,7 +55,7 @@ void EnterDogState955(struct DogObject *dog) {
     SetDogWideCollisionPriority3(dog);
     dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
         return;
     }
@@ -73,7 +73,7 @@ void EnterDogState956(struct DogObject *dog) {
     SetDogWideCollisionPriority3(dog);
     dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
         return;
     }
@@ -91,7 +91,7 @@ void EnterDogState957(struct DogObject *dog) {
     SetDogWideCollisionPriority3(dog);
     dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
         return;
     }
@@ -109,7 +109,7 @@ void EnterDogState958(struct DogObject *dog) {
     SetDogWideCollisionPriority3(dog);
     dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
         return;
     }
@@ -127,7 +127,7 @@ void EnterDogState959(struct DogObject *dog) {
     SetDogWideCollisionPriority3(dog);
     dog->mItemGripFlags |= 1;
     AddDogToFrontRow(dog);
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     if (fieldMode != 1) {
         return;
     }

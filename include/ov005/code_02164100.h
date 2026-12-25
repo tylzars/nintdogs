@@ -5,9 +5,9 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk02081174;
+struct ParticleEmitter;
 struct ItemObject;
-struct Unk0215a070;
+struct SPLManager;
 struct ShowerWork;
 struct ShowerWork {
     /* 00 */ s16 mDogIndex;
@@ -16,7 +16,7 @@ struct ShowerWork {
     /* 10 */ Vec3 mSprayEnd;
     /* 1c */ s16 mWaterAlpha;
     /* 1e */ u8 pad_1e[0x2];
-    /* 20 */ struct Unk02081174 *mSplashEmitter;
+    /* 20 */ struct ParticleEmitter *mSplashEmitter;
 };
 
 extern const u8 gShowerWaterInName[];

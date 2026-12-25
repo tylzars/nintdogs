@@ -103,7 +103,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                 }
                 if (dog->mStep >= 3 && dog->mStep < path->mPointCount - 3) {
                     touchPos = gDogManager->mTouchPos;
-                    if ((data_02159e94->mTouch.mFlags & 1) != 0 &&
+                    if ((gFieldControl->mTouch.mFlags & 1) != 0 &&
                         IsPointInTurnedRect(&touchPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
                                             COS_OF_ANGLE(placement->mUnk_04), 0xa000, 0x32000) == 0) {
                         dog->mStateValue2 = 1;
@@ -127,7 +127,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                         speed = 0x140;
                         break;
                 }
-                if ((data_02159e94->mTouch.mFlags & 1) != 0) {
+                if ((gFieldControl->mTouch.mFlags & 1) != 0) {
                     dog->mMoveTargetPos = gDogManager->mTouchPos;
                 }
                 dog->mLookTargetPos = dog->mMoveTargetPos;
@@ -143,10 +143,10 @@ void UpdateDogState1262(struct DogObject *dog) {
                                         COS_OF_ANGLE(placement->mUnk_04), 0xf000, 0x32000) == 0) {
                     isOutside = 1;
                 }
-                if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+                if ((gFieldControl->mTouch.mFlags & 1) == 0) {
                     dog->mStateValue++;
                     if (dog->mStateValue > 100) {
-                        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+                        dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
                     }
                     if (dog->mStateValue > 200) {
                         SetDogNextAnim(dog, 1, 6);
@@ -159,7 +159,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                 }
                 break;
             case 2:
-                dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+                dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
                 dog->mStateValue++;
                 if (dog->mStateValue > 200) {
                     dog->mStateValue2 = 1;

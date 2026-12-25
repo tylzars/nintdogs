@@ -91,12 +91,12 @@ void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work) {
     s32 stat7;
 
     if (work->mStartStat7 < 0) {
-        work->mStartStat7 = GetDogStat(GetDogObject(gFieldSetup->mUnk_0e), 7);
+        work->mStartStat7 = GetDogStat(GetDogObject(gFieldSetup->mDogIndex), 7);
     }
-    if (data_02159e94->mExitCode != 7) {
+    if (gFieldControl->mExitCode != 7) {
         return;
     }
-    dog = GetDogObject(gFieldSetup->mUnk_0e);
+    dog = GetDogObject(gFieldSetup->mDogIndex);
     if (work->mArgs) {
         stat7 = GetDogStat(dog, 7);
         if ((s16) (stat7 - work->mStartStat7) > 0) {
@@ -169,7 +169,7 @@ u16 *GetNetConnectMessageInsert(s32 tag, s32 variant) {
     void *dog;
 
     text = gEmptyNetConnectText;
-    dog = GetDogObject(gFieldSetup->mUnk_0e);
+    dog = GetDogObject(gFieldSetup->mDogIndex);
     switch (tag) {
         case 0x30002:
             text = GetDogSaveData(dog)->mName;
@@ -199,7 +199,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
 
     dogData = GetNetDataDog(data_02159e74->mUnk_1c);
     item = GetNetDataItem(data_02159e74->mUnk_1c);
-    dog = GetDogObject(gFieldSetup->mUnk_0e);
+    dog = GetDogObject(gFieldSetup->mDogIndex);
     trickIndex = LearnTrickFromDog(GetDogSaveData(dog), dogData);
     if (trickIndex >= 0) {
         SetDogSavePending(dog);
@@ -370,11 +370,11 @@ void UpdateNetConnectModeWork(struct NetConnectModeWork *work) {
                 return;
             }
             WriteSaveEntryFooter(0, 0, 0);
-            WriteSaveEntryFooter(1, (u16) gFieldSetup->mUnk_0e, 0);
+            WriteSaveEntryFooter(1, (u16) gFieldSetup->mDogIndex, 0);
             WriteSaveEntryFooter(6, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
-            QueueSaveEntry(1, (u16) gFieldSetup->mUnk_0e, 0, 1);
+            QueueSaveEntry(1, (u16) gFieldSetup->mDogIndex, 0, 1);
             QueueSaveEntry(6, 0, 0, 1);
             WaitSaveQueue();
             work->mState = NET_CONNECT_WORK_FINISH;

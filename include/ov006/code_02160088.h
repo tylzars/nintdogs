@@ -18,7 +18,7 @@
 #define AGILITY_RESULT_BAR_B_PASSED 7
 #define AGILITY_RESULT_BAR_B_FAILED 8
 #define AGILITY_RESULT_WRONG_ORDER 9
-struct Unk02081174;
+struct ParticleEmitter;
 struct ModelObject;
 struct AgilityHurdleA;
 struct AgilityObstacle;
@@ -53,7 +53,7 @@ struct AgilityObjects {
 extern char *gAgilityHurdleAPrefix;
 extern struct AgilityObjects *data_ov006_02164260;
 
-void PlaceAgilityTouchEmitter(struct Unk02081174 *emitter);
+void PlaceAgilityTouchEmitter(struct ParticleEmitter *emitter);
 s32 GetAgilityTimeLimit(void);
 void GetAgilityTouchPos(Vec3 *outPos);
 s32 GetAgilityStartedKind(void);

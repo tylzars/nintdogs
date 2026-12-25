@@ -13,11 +13,11 @@
 #include "vector_by_matrix_multiply.h"
 #include "sin_cos_table.h"
 
-static inline void ComputeBillboardScaleAndPos(struct Unk0215a070 *mgr, ParticleInstance *ptcl, s32 *scaleX,
-                                               s32 *scaleY, s32 baseScale, Vec3 *pos) {
+static inline void ComputeBillboardScaleAndPos(struct SPLManager *mgr, ParticleInstance *ptcl, s32 *scaleX, s32 *scaleY,
+                                               s32 baseScale, Vec3 *pos) {
     *scaleY = ptcl->mSize;
     *scaleX = MUL_FIXED12_ROUNDED(*scaleY, baseScale);
-    switch (mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mScaleMode) {
+    switch (mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mScaleMode) {
         case 0:
             *scaleX = MUL_FIXED12_ROUNDED(*scaleX, ptcl->mScale);
             *scaleY = MUL_FIXED12_ROUNDED(*scaleY, ptcl->mScale);
@@ -50,8 +50,8 @@ static inline void BuildDirectionalBillboardMtx(MtxFx43 *mtx, const Vec3 *pos, s
     mtx->mRows[3].z = pos->z;
 }
 
-static inline void SetBillboardModulatedColor(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
-    s32 emtrColor = mgr->mRenderStateEmitter->mUnk_5a;
+static inline void SetBillboardModulatedColor(struct SPLManager *mgr, ParticleInstance *ptcl) {
+    s32 emtrColor = mgr->mRenderStateEmitter->mColor;
     s32 ptclColor = ptcl->mColor;
 
     reg_G3_COLOR = (u16) (((ptclColor & 0x1f) * (emtrColor & 0x1f) >> 5) |
@@ -59,7 +59,7 @@ static inline void SetBillboardModulatedColor(struct Unk0215a070 *mgr, ParticleI
                           ((ptclColor & 0x7c00) * (emtrColor & 0x7c00) >> 0x19) << 0xa);
 }
 
-void SPLDraw_Child_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
+void SPLDraw_Child_Billboard(struct SPLManager *mgr, ParticleInstance *ptcl) {
     Vec3 b0;
     MtxFx43 b12;
     MtxFx43 *v8;
@@ -69,10 +69,10 @@ void SPLDraw_Child_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     s32 v5;
     s32 v6;
 
-    v4 = mgr->mRenderStateEmitter->mUnk_18->mHeader->mBaseScale;
+    v4 = mgr->mRenderStateEmitter->mResource->mHeader->mBaseScale;
     v2 = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
     v8 = mgr->mRenderStateViewMatrix;
-    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mUnk_30 | 0xc0) | (v2 << 0x10);
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mMiscPolygonAttr | 0xc0) | (v2 << 0x10);
     reg_G3_POLYGON_ATTR;
     if (v2 == 0) {
         return;
@@ -101,13 +101,13 @@ void SPLDraw_Child_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     G3_MultMtx43(&b12);
     SetBillboardModulatedColor(mgr, ptcl);
     {
-        ParticleChildAnim *v13 = mgr->mRenderStateEmitter->mUnk_18->mChildAnim;
+        ParticleChildAnim *v13 = mgr->mRenderStateEmitter->mResource->mChildAnim;
 
         SPLUtil_DrawXYPlane(v13->mTexParams.mTexCoordUShift, v13->mTexParams.mTexCoordVShift);
     }
 }
 
-void SPLDraw_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
+void SPLDraw_DirectionalBillboard(struct SPLManager *mgr, ParticleInstance *ptcl) {
     Vec3 b1;
     Vec3 b0;
     Vec3 b2;
@@ -121,17 +121,17 @@ void SPLDraw_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstance *ptc
     s32 v3;
     s32 v6;
 
-    v4 = mgr->mRenderStateEmitter->mUnk_18->mHeader->mBaseScale;
+    v4 = mgr->mRenderStateEmitter->mResource->mHeader->mBaseScale;
     v2 = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
     v8 = mgr->mRenderStateViewMatrix;
-    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mUnk_30 | 0xc0) | (v2 << 0x10);
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mMiscPolygonAttr | 0xc0) | (v2 << 0x10);
     reg_G3_POLYGON_ATTR;
     if (v2 == 0) {
         return;
     }
     v5 = ptcl->mSize;
     v3 = MUL_FIXED12_ROUNDED(v5, v4);
-    switch (mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mScaleMode) {
+    switch (mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mScaleMode) {
         case 0:
             v3 = MUL_FIXED12_ROUNDED(v3, ptcl->mScale);
             v5 = MUL_FIXED12_ROUNDED(v5, ptcl->mScale);
@@ -166,21 +166,21 @@ void SPLDraw_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstance *ptc
         v6 = -v6;
     }
     v5 = MUL_FIXED12_ROUNDED(
-        v5,
-        MUL_FIXED12_ROUNDED(0x1000 - v6, (s32) mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mStretchFactor) +
-            0x1000);
+        v5, MUL_FIXED12_ROUNDED(0x1000 - v6,
+                                (s32) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mStretchFactor) +
+                0x1000);
     BuildDirectionalBillboardMtx(&b12, &b0, v3, v5, &b2);
     reg_G3_MTX_IDENTITY = 0;
     G3_MultMtx43(&b12);
     SetBillboardModulatedColor(mgr, ptcl);
     {
-        ParticleResourceHeader *v13 = mgr->mRenderStateEmitter->mUnk_18->mHeader;
+        ParticleResourceHeader *v13 = mgr->mRenderStateEmitter->mResource->mHeader;
 
         SPLUtil_DrawXYPlane(v13->mDrawParams.mTexCoordUShift, v13->mDrawParams.mTexCoordVShift);
     }
 }
 
-void SPLDraw_Child_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
+void SPLDraw_Child_DirectionalBillboard(struct SPLManager *mgr, ParticleInstance *ptcl) {
     Vec3 b1;
     Vec3 b0;
     Vec3 b2;
@@ -194,17 +194,17 @@ void SPLDraw_Child_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstanc
     s32 v3;
     s32 v6;
 
-    v4 = mgr->mRenderStateEmitter->mUnk_18->mHeader->mBaseScale;
+    v4 = mgr->mRenderStateEmitter->mResource->mHeader->mBaseScale;
     v2 = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
     v8 = mgr->mRenderStateViewMatrix;
-    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mUnk_30 | 0xc0) | (v2 << 0x10);
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 0x18) | (mgr->mMiscPolygonAttr | 0xc0) | (v2 << 0x10);
     reg_G3_POLYGON_ATTR;
     if (v2 == 0) {
         return;
     }
     v5 = ptcl->mSize;
     v3 = MUL_FIXED12_ROUNDED(v5, v4);
-    switch (mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mScaleMode) {
+    switch (mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mScaleMode) {
         case 0:
             v3 = MUL_FIXED12_ROUNDED(v3, ptcl->mScale);
             v5 = MUL_FIXED12_ROUNDED(v5, ptcl->mScale);
@@ -239,15 +239,15 @@ void SPLDraw_Child_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstanc
         v6 = -v6;
     }
     v5 = MUL_FIXED12_ROUNDED(
-        v5,
-        MUL_FIXED12_ROUNDED(0x1000 - v6, (s32) mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mStretchFactor) +
-            0x1000);
+        v5, MUL_FIXED12_ROUNDED(0x1000 - v6,
+                                (s32) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mStretchFactor) +
+                0x1000);
     BuildDirectionalBillboardMtx(&b12, &b0, v3, v5, &b2);
     reg_G3_MTX_IDENTITY = 0;
     G3_MultMtx43(&b12);
     SetBillboardModulatedColor(mgr, ptcl);
     {
-        ParticleChildAnim *v13 = mgr->mRenderStateEmitter->mUnk_18->mChildAnim;
+        ParticleChildAnim *v13 = mgr->mRenderStateEmitter->mResource->mChildAnim;
 
         SPLUtil_DrawXYPlane(v13->mTexParams.mTexCoordUShift, v13->mTexParams.mTexCoordVShift);
     }

@@ -339,12 +339,12 @@ void SetDogScatteredViewSpot(struct DogObject *dog) {
     s32 targetZ;
     s32 targetX;
 
-    if (gFieldSetup->mUnk_00 == 1 || gFieldSetup->mUnk_00 == 4) {
+    if (gFieldSetup->mMode == 1 || gFieldSetup->mMode == 4) {
         point = GetMapToolEntry(0, 0);
         if (point != NULL) {
             dog->mMoveTargetPos = point->mUnk_08;
         }
-        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+        dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
         manager = gDogManager;
         seed = manager->mRandomSeed * 0x10dcd + 1;
         manager->mRandomSeed = seed;

@@ -37,7 +37,7 @@ static inline void RequestAllDogsCameraEvent_inline(void) {
     void *dog;
     Vec3 cameraPos;
 
-    cameraPos = data_02159e94->mCamera->mCamera.mPos;
+    cameraPos = gFieldControl->mCamera->mCamera.mPos;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {

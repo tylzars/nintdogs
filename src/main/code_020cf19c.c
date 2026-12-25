@@ -41,7 +41,7 @@ BOOL IsDogSettledIn(struct DogSaveData *dog) {
     BOOL settled;
 
     settled = FALSE;
-    if (dog->mUnk_72 >= 5) {
+    if (dog->mSettleProgress >= 5) {
         settled = TRUE;
     }
     return settled;

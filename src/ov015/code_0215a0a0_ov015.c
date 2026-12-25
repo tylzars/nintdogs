@@ -254,11 +254,11 @@ void UpdateFieldViewer(void) {
     s32 pitch;
     s32 lift;
     s32 dolly;
-    struct Unk0215a070 *effects;
+    struct SPLManager *effects;
     s32 moveZ;
     s32 moveY;
     s32 moveX;
-    struct Unk02081174 *emitter;
+    struct ParticleEmitter *emitter;
     Vec3s16 negYDir;
     Vec3s16 negXDir;
     MtxFx43 lookAt;
@@ -329,7 +329,7 @@ void UpdateFieldViewer(void) {
         Vec3 *originPtr;
 
         if (gEffects != NULL) {
-            effects = gEffects->mUnk_00;
+            effects = gEffects->mManager;
         }
         originPtr = (Vec3 *) &origin.x;
         originPtr->x = 0;

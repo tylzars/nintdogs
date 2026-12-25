@@ -51,27 +51,27 @@ void ScoreDiscCatch(s32 catchKind) {
     s32 v8;
     s32 rank;
 
-    control = data_02159e94;
+    control = gFieldControl;
     oldPoints = control->mTotalPoints;
     rank = 0;
     if (control->mCatchKind != -2) {
         return;
     }
     control->mCatchKind = catchKind;
-    data_02159e94->mIsDiscThrown = 0;
-    v3 = data_02159e94;
+    gFieldControl->mIsDiscThrown = 0;
+    v3 = gFieldControl;
     if (v3->mCatchKind > 0) {
-        data_02159e94->mCatchPoints = ComputeDiscCatchPoints(catchKind, &rank, &v3->mThrowDistance);
-        v4 = data_02159e94;
+        gFieldControl->mCatchPoints = ComputeDiscCatchPoints(catchKind, &rank, &v3->mThrowDistance);
+        v4 = gFieldControl;
         v4->mTotalPoints += v4->mCatchPoints;
-        v5 = data_02159e94;
+        v5 = gFieldControl;
         if (v5->mTotalPoints > 0x270f) {
             v5->mTotalPoints = 0x270f;
         }
     } else {
         ComputeDiscCatchPoints(catchKind, &rank, &v3->mThrowDistance);
     }
-    v6 = data_02159e94;
+    v6 = gFieldControl;
     if ((v6->mFlags & 0x10) == 0) {
         return;
     }
@@ -99,7 +99,7 @@ s32 GetFieldItemState(void) {
     struct FieldControl *control;
     s32 state;
 
-    control = data_02159e94;
+    control = gFieldControl;
     state = 0;
     if (control->mItemId != -1) {
         return 1;
@@ -117,17 +117,17 @@ void RequestPlaceItemLoad(s32 number) {
     switch (number) {
         default:
             if (number == 3) {
-                data_02159e94->mItemId = 0x6d;
+                gFieldControl->mItemId = 0x6d;
             }
             break;
         case 1:
-            data_02159e94->mItemId = 0x6b;
+            gFieldControl->mItemId = 0x6b;
             break;
         case 2:
-            data_02159e94->mItemId = 0x6c;
+            gFieldControl->mItemId = 0x6c;
             break;
     }
-    control = data_02159e94;
+    control = gFieldControl;
     if (control->mItemId == -1) {
         return;
     }
@@ -174,7 +174,7 @@ BOOL IsTouchHeldNear(struct FieldControl *control, void *point, s32 radiusSquare
     struct FieldControl *fieldControl;
     Vec3 touchPos;
 
-    fieldControl = data_02159e94;
+    fieldControl = gFieldControl;
     if ((fieldControl->mTouch.mFlags & 1) != 0) {
         touchPos = fieldControl->mTouchPos;
         if (MeasureSquaredDistanceToLine(point, &control->mCamera->mCamera.mPos, &touchPos) < radiusSquared) {
@@ -188,7 +188,7 @@ BOOL IsTouchPressedNear(struct FieldControl *control, void *point, s32 radiusSqu
     struct FieldControl *fieldControl;
     Vec3 touchPos;
 
-    fieldControl = data_02159e94;
+    fieldControl = gFieldControl;
     if ((fieldControl->mTouch.mFlags & 2) != 0) {
         touchPos = fieldControl->mTouchPos;
         if (MeasureSquaredDistanceToLine(point, &control->mCamera->mCamera.mPos, &touchPos) < radiusSquared) {
@@ -221,7 +221,7 @@ void AddFrontDog(struct FieldControl *control, s32 dog) {
     s16 i;
     s32 order;
 
-    if (data_02159e94->mTouchOffsetX > 0) {
+    if (gFieldControl->mTouchOffsetX > 0) {
         if (control->mFrontOrder[dog] != -1) {
             return;
         }
@@ -263,9 +263,9 @@ void RemoveFieldItem(s32 itemId) {
 
     category = GetItemCategory(itemId);
     if ((category == 2 || category == 7 || category == 0xf) && GetItemCount(0, itemId) > 0) {
-        data_02159e94->mSavedItemId = itemId;
+        gFieldControl->mSavedItemId = itemId;
     }
-    data_02159e94->mItemId = -1;
+    gFieldControl->mItemId = -1;
 }
 
 void RequestFieldItemCreate(struct FieldControl *control) {
@@ -436,7 +436,7 @@ void *CreateFieldModeWork(NNSFndHeapHandle heap, s32 mode, s32 compeArgs, void *
 
 void CreateFieldDisplay(void *heap) {
     struct ScreenSwap *fieldDisplay;
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s32 mode;
     s32 displayMode;
     struct DisplaySettings *display;
@@ -452,7 +452,7 @@ void CreateFieldDisplay(void *heap) {
     fieldDisplay->mRestorePending = 0;
     fieldDisplay->mRestoreMode = 0;
     fieldDisplay->mMainPlaneMask = 3;
-    if (gFieldSetup->mUnk_00 == 0xc002) {
+    if (gFieldSetup->mMode == 0xc002) {
         fieldDisplay->mMainPlaneMask = 0x13;
     }
     InitDisplaySettingsDesc(&params);
@@ -461,23 +461,23 @@ void CreateFieldDisplay(void *heap) {
     params.mDispMode = 1;
     params.mBg0As = 1;
     params.mMainBgMode = 0;
-    mode = setup->mUnk_00;
+    mode = setup->mMode;
     if (mode == 9 || mode == 0xc) {
         params.mSubDisplayMask = 0x16;
     } else {
         params.mSubDisplayMask = 0x14;
     }
     params.mSubBgMode = 0;
-    if ((setup->mUnk_00 & 0x4000) != 0) {
+    if ((setup->mMode & 0x4000) != 0) {
         params.mSubDisplayMask = 0x18;
         params.mSubBgMode = 3;
     }
-    if ((setup->mUnk_00 & 0x4000) == 0) {
+    if ((setup->mMode & 0x4000) == 0) {
         EnableMessageWindowPlanes(&params);
     }
     params.mBankForTex = 3;
     params.mBankForTexPltt = 0x10;
-    displayMode = gFieldSetup->mUnk_00;
+    displayMode = gFieldSetup->mMode;
     if ((displayMode & 0x4000) == 0) {
         if (displayMode == 9 || displayMode == 0xc) {
             params.mBankForBG = 8;
@@ -499,7 +499,7 @@ void CreateFieldDisplay(void *heap) {
     display = CreateDisplaySettings(heap, &params);
     SetG3xSwapBits(display, 1, 1);
     SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 5, 1, 0);
-    planeMode = gFieldSetup->mUnk_00;
+    planeMode = gFieldSetup->mMode;
     if (planeMode == 9 || planeMode == 0xc) {
         SetBg1Record(&display->mSubBgRecords, 1, 0, 3, 0, 8, 2, 0);
         SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 3, 0, 0xc, 2);
@@ -507,18 +507,18 @@ void CreateFieldDisplay(void *heap) {
         SetBg2RecordParams(&display->mSubBgRecords, 2, 0, 0, 0, 2, 1);
         SetBg3RecordMode5(&display->mSubBgRecords, 0, 0, 1, 0, 0);
     }
-    if ((gFieldSetup->mUnk_00 & 0x4000) == 0) {
+    if ((gFieldSetup->mMode & 0x4000) == 0) {
         SetMessageWindowBgs(display);
     }
     SetMainObjVRamModeChar(display, 0x10);
     SetSubObjVRamModeChar(display, 0x200010);
-    flagMode = gFieldSetup->mUnk_00;
+    flagMode = gFieldSetup->mMode;
     if ((flagMode & 0x8000) != 0 && (flagMode & 0x4000) != 0) {
         SetSubObjVRamModeBmp(display, 0x20);
     }
     data_02159e88 = fieldDisplay;
     fieldDisplay->mUnk_00 = display;
-    if ((gFieldSetup->mUnk_00 & 0x4000) != 0) {
+    if ((gFieldSetup->mMode & 0x4000) != 0) {
         fieldDisplay->mUnk_04 |= 1;
     } else {
         fieldDisplay->mUnk_04 &= ~1;

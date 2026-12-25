@@ -21,7 +21,7 @@ void UpdateDogState1085(struct DogObject *dog) {
     if (UpdateDogLookAndTouch(dog) != 0) {
         return;
     }
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
         item = NULL;
     } else {
@@ -98,7 +98,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
     s32 stat5;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        control = data_02159e94;
+        control = gFieldControl;
         if ((control->mTouch.mFlags & 1) != 0) {
             moveY = control->mTouchMoveY;
             moveX = control->mTouchMoveX;
@@ -123,7 +123,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
             }
         }
     }
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -136,7 +136,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
     } else {
         dog->mCounters.mOffPointFrames = 0;
     }
-    control2 = data_02159e94;
+    control2 = gFieldControl;
     moveY2 = control2->mTouchMoveY;
     moveX2 = control2->mTouchMoveX;
     if (moveY2 <= 0) {
@@ -173,17 +173,17 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
     dog->mStateCounter++;
     awayFrames = dog->mCounters.mOffPointFrames;
     if (awayFrames > 0x14) {
-        if ((data_02159e94->mTouch.mFlags & 1) != 0) {
+        if ((gFieldControl->mTouch.mFlags & 1) != 0) {
             SetDogState(dog, 0x43d);
             return;
         }
         SetDogState(dog, 0x440);
         return;
     }
-    if (((data_02159e94->mTouch.mFlags & 2) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE) != 0) {
+    if (((gFieldControl->mTouch.mFlags & 2) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE) != 0) {
         return;
     }
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
         item = NULL;
     } else {
@@ -219,7 +219,7 @@ void UpdateDogState1089(struct DogObject *dog) {
     Vec3 cameraSide;
     Vec3 toTouch;
 
-    cameraPos = data_02159e94->mCamera->mCamera.mPos;
+    cameraPos = gFieldControl->mCamera->mCamera.mPos;
     GetTouchPointFacingCamera(gDogFieldControl, &touchPos, &dog->mHeadPos);
     sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -251,7 +251,7 @@ void UpdateDogState1090(struct DogObject *dog) {
     Vec3 cameraFront;
     Vec3 toTouch;
 
-    cameraPos = data_02159e94->mCamera->mCamera.mPos;
+    cameraPos = gFieldControl->mCamera->mCamera.mPos;
     sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     control = gDogFieldControl;
@@ -271,7 +271,7 @@ void UpdateDogState1090(struct DogObject *dog) {
     cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    control2 = data_02159e94;
+    control2 = gFieldControl;
     item = GetItemOrNull_inline2(control2->mItemIndex);
     if (item && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
         isSponge = TRUE;
@@ -322,7 +322,7 @@ void UpdateDogState1091(struct DogObject *dog) {
     VEC_Subtract(toTouchPtr, &dog->mChestPos, toTouchPtr);
     cameraPosPtr = &cameraPos;
     lookTarget = &dog->mLookTargetPos;
-    *cameraPosPtr = data_02159e94->mCamera->mCamera.mPos;
+    *cameraPosPtr = gFieldControl->mCamera->mCamera.mPos;
     AddScaledVec3(0x3000, &toTouch, cameraPosPtr, lookTarget);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&toTouch, &cameraSide) > 0) {
@@ -333,7 +333,7 @@ void UpdateDogState1091(struct DogObject *dog) {
     cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    control2 = data_02159e94;
+    control2 = gFieldControl;
     item = GetItemOrNull_inline2(control2->mItemIndex);
     if (item && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
         isSponge = TRUE;

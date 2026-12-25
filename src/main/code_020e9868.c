@@ -64,13 +64,13 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
     text = gEmptyNewItemText;
     switch ((u32) tag) {
         case 0x30000:
-            text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
+            text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mGuestDogIndex)))->mUnk_00.mNickName;
             break;
         case 0x30002:
             if (variant == 0) {
                 dogIndex = GetBringingDogIndex();
             } else if (variant == 1) {
-                dogIndex = gFieldSetup->mUnk_1c;
+                dogIndex = gFieldSetup->mGuestDogIndex;
             }
             dog = GetDogObject(dogIndex);
             if (dog != NULL) {
@@ -81,7 +81,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             if (variant == 0) {
                 dogIndex = GetBringingDogIndex();
             } else if (variant == 1) {
-                dogIndex = gFieldSetup->mUnk_1c;
+                dogIndex = gFieldSetup->mGuestDogIndex;
             }
             trickDog = GetDogObject(dogIndex);
             if (trickDog != NULL) {
@@ -89,16 +89,16 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             }
             break;
         case 0x30006:
-            item = &data_02159e94->mNewItem;
+            item = &gFieldControl->mNewItem;
             text =
                 GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mKind, item->mItemId)->mMessageId, NULL);
             break;
         case 0x30014:
-            item = &data_02159e94->mNewItem;
+            item = &gFieldControl->mNewItem;
             text = GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mKind, item->mItemId)->mMessageId, 1);
             break;
         case 0x30015:
-            item = &data_02159e94->mNewItem;
+            item = &gFieldControl->mNewItem;
             kind = FindItem(item->mKind, item->mItemId)->mCategory;
             switch (kind) {
                 case 0:
@@ -138,17 +138,17 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
     text = gEmptyUnlockText;
     switch (tag) {
         case 0x30000:
-            sender = FindFriendByUnlock(data_02159e94->mUnlock);
+            sender = FindFriendByUnlock(gFieldControl->mUnlock);
             if (sender) {
                 text = sender->mUnk_00.mNickName;
             }
             break;
         case 0x30003:
-            text = GetBreedName(data_02159e94->mUnlockItem->mUnk_02);
+            text = GetBreedName(gFieldControl->mUnlockItem->mUnk_02);
             break;
         case 0x30006:
             text = GetMessageTextById(gMessageFiles->mUnk_04[0],
-                                      data_02130fb0[data_02159e94->mUnlockItem->mUnk_02].mUnk_00, NULL);
+                                      data_02130fb0[gFieldControl->mUnlockItem->mUnk_02].mUnk_00, NULL);
             break;
     }
     return text;
@@ -161,9 +161,9 @@ BOOL TryStartNewItem(void *control) {
     s32 stat3;
 
     started = 0;
-    if (gFieldSetup->mUnk_00 == 0) {
+    if (gFieldSetup->mMode == 0) {
         triggered = 0;
-        if ((data_02159e94->mTouch.mFlags & 1) != 0) {
+        if ((gFieldControl->mTouch.mFlags & 1) != 0) {
             triggered = 1;
         } else if ((u16) (gKeyState.mDown & 0xcf3) != 0) {
             triggered = 1;
@@ -174,10 +174,10 @@ BOOL TryStartNewItem(void *control) {
     if (IsBroughtItemReady() != 0 && triggered != 0) {
         dog = GetDogObject(GetBringingDogIndex());
         stat3 = GetDogStat(dog, 3);
-        if (gFieldSetup->mUnk_00 == 0) {
+        if (gFieldSetup->mMode == 0) {
             PlayAmbientEffect(0x3d);
         }
-        if (stat3 >= 0x2710 && gFieldSetup->mUnk_00 == 0) {
+        if (stat3 >= 0x2710 && gFieldSetup->mMode == 0) {
             SetDogItem(GetDogSaveData(dog), -1);
             SetDogSavePending(dog);
             EndBroughtItemWait();
@@ -185,7 +185,7 @@ BOOL TryStartNewItem(void *control) {
             started = 1;
             RequestFieldState(control, 0x10);
             StartFieldLeave(control, 0);
-            if (gFieldSetup->mUnk_00 != 9) {
+            if (gFieldSetup->mMode != 9) {
                 ReturnFieldItem(control);
             }
         }
@@ -202,7 +202,7 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
     s32 otherItemKind;
 
     found = 0;
-    if (gFieldSetup->mUnk_00 == 0) {
+    if (gFieldSetup->mMode == 0) {
         unlock = FindNewUnlock();
         if (unlock != NULL) {
             unlockItem = GetUnlockItem(unlock);
@@ -211,7 +211,7 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
             kind = unlock->mSource;
             switch (kind) {
                 case 1:
-                    if (FindFriendByUnlock(data_02159e94->mUnlock) != NULL) {
+                    if (FindFriendByUnlock(gFieldControl->mUnlock) != NULL) {
                         itemKind = unlockItem->mKind;
                         switch (itemKind) {
                             case 3:
@@ -313,7 +313,7 @@ static inline BOOL UpdateHomeFieldState_inline(struct FieldControl *control) {
         case 2:
             RequestFieldState(control, 0xa);
             StartFieldLeave(control, 0);
-            RequestDogAction(GetDogObject(gFieldSetup->mUnk_1c), 0x59, 1);
+            RequestDogAction(GetDogObject(gFieldSetup->mGuestDogIndex), 0x59, 1);
             handled = 1;
             break;
     }
@@ -501,7 +501,7 @@ void UpdateTitleFieldState(struct FieldControl *control) {
             }
             elapsed = control->mStateFrames;
             if (elapsed >= 0x78) {
-                if ((data_02159e94->mTouch.mFlags & 2) != 0) {
+                if ((gFieldControl->mTouch.mFlags & 2) != 0) {
                     skip = 1;
                 } else if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
                     skip = 1;

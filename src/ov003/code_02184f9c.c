@@ -108,7 +108,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
     Vec3 point;
 
     sideIndex = (s16) side;
-    cameraAxis = data_02159e94->mCamera->mCamera.mForward;
+    cameraAxis = gFieldControl->mCamera->mCamera.mForward;
     AddScaledVec3(-0x400, &cameraAxis, &dog->mTouchPoints[2] + sideIndex, &point);
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mAimPoints[sideIndex], &point);
     scale = GetDogScale(dog);
@@ -121,7 +121,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
     AddDogStat(dog, 5, 0xa);
     UpdateDogTapCameraReset(dog, TRUE);
     dog->mCounters.mOffPointFrames = 0;
-    control = data_02159e94;
+    control = gFieldControl;
     moveY = control->mTouchMoveY;
     moveX = control->mTouchMoveX;
     if (moveY <= 0) {

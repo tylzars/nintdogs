@@ -277,7 +277,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
-            dogSlot = (u16) data_02159e94->mTutorialDogIndex;
+            dogSlot = (u16) gFieldControl->mTutorialDogIndex;
             QueueSaveEntry(1, dogSlot, 0, 1);
             for (trick = 0; trick < 0x14; trick++) {
                 QueueSaveEntry(2, dogSlot, trick, 1);
@@ -376,7 +376,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 return;
             }
             if (control->mStateFrames >= 0x2a30) {
-                timeoutDog = GetDogObject(data_02159e94->mTutorialDogIndex);
+                timeoutDog = GetDogObject(gFieldControl->mTutorialDogIndex);
                 RequestFieldState(control, 0x12);
                 StartFieldLeave(control, 1);
                 control->mTutorialStep = 0x18;
@@ -388,7 +388,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             if (control->mTutorialDogAction == 0) {
                 return;
             }
-            signalDog = GetDogObject(data_02159e94->mTutorialDogIndex);
+            signalDog = GetDogObject(gFieldControl->mTutorialDogIndex);
             control->mTutorialStep = 0x17;
             control->mStateFrames = 0;
             OpenMessageWindow(2, 0xc52, 1, GetFieldTagText, NULL);
@@ -406,7 +406,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             if (control->mStateFrames < 0x2a30) {
                 return;
             }
-            waitDog = GetDogObject(data_02159e94->mTutorialDogIndex);
+            waitDog = GetDogObject(gFieldControl->mTutorialDogIndex);
             RequestFieldState(control, 0x12);
             StartFieldLeave(control, 1);
             control->mTutorialStep = 0x18;
@@ -427,7 +427,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            fieldControl = data_02159e94;
+            fieldControl = gFieldControl;
             fieldControl->mFlags &= ~1;
             RequestFieldState(control, 0x14);
             StartFieldLeave(control, 1);
@@ -438,7 +438,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
         case 0x1a:
             seen = 0;
             control->mStateFrames++;
-            actionDog = GetDogObject(data_02159e94->mTutorialDogIndex);
+            actionDog = GetDogObject(gFieldControl->mTutorialDogIndex);
             action = GetDogTrickId(actionDog);
             sub = GetDogTrickVariant(actionDog);
             if (action != 0 && LookupActionTrick(action, sub)->mShowTrickCode == 1 &&
@@ -465,7 +465,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            retryDog = GetDogObject(data_02159e94->mTutorialDogIndex);
+            retryDog = GetDogObject(gFieldControl->mTutorialDogIndex);
             RequestFieldState(control, 0x14);
             StartFieldLeave(control, 1);
             control->mTutorialStep = 0x1a;
@@ -490,13 +490,13 @@ void UpdateTutorialStep(struct FieldControl *control) {
             RaiseTutorialStage(1);
             func_02027cbc(trainedDog, 5);
             SetDogSavePending(trainedDog);
-            WriteBackDog((s8) data_02159e94->mTutorialDogIndex);
+            WriteBackDog((s8) gFieldControl->mTutorialDogIndex);
             AddStarterItems();
-            WriteDogSaveFooters(data_02159e94->mTutorialDogIndex);
+            WriteDogSaveFooters(gFieldControl->mTutorialDogIndex);
             WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
-            voiceSlot = (u16) data_02159e94->mTutorialDogIndex;
+            voiceSlot = (u16) gFieldControl->mTutorialDogIndex;
             QueueSaveEntry(1, voiceSlot, 0, 1);
             for (voiceTrick = 0; voiceTrick < 0x14; voiceTrick++) {
                 QueueSaveEntry(2, voiceSlot, voiceTrick, 1);

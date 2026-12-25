@@ -195,12 +195,12 @@ void UpdateDogState454(struct DogObject *dog) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && IsTouchHeldNearDogPoint_inline(dog) != 0) {
         dog->mStateValue4 = 0;
         dog->mStateValue5++;
-        absMoveX = data_02159e94->mTouchMoveX;
+        absMoveX = gFieldControl->mTouchMoveX;
         if (absMoveX <= 0) {
             absMoveX = -absMoveX;
         }
         dog->mStateValue6 += absMoveX;
-        absMoveY = data_02159e94->mTouchMoveY;
+        absMoveY = gFieldControl->mTouchMoveY;
         if (absMoveY <= 0) {
             absMoveY = -absMoveY;
         }
@@ -211,7 +211,7 @@ void UpdateDogState454(struct DogObject *dog) {
     AddDogStat(dog, 5, 0xa);
     UpdateDogTapCameraReset(dog, 1);
     dog->mCounters.mOffPointFrames = 0;
-    fieldControl = data_02159e94;
+    fieldControl = gFieldControl;
     moveY = fieldControl->mTouchMoveY;
     moveX = fieldControl->mTouchMoveX;
     if (moveY <= 0) {
@@ -330,7 +330,7 @@ void UpdateDogState458(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     if (fieldMode == 1 || fieldMode == 4) {
         SetDogState(dog, 0x3ab);
         return;

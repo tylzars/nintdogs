@@ -246,28 +246,28 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             task->mState = 0x703;
             task->mStateFrames = 0;
             PlayAreaSound(5);
-            data_02159e94->mFlags |= 1;
-            data_02159e94->mFlags |= 2;
+            gFieldControl->mFlags |= 1;
+            gFieldControl->mFlags |= 2;
             StartAgilityRun();
             break;
         case 0x703:
-            if (data_02159e94->mCourseResult == 0) {
+            if (gFieldControl->mCourseResult == 0) {
                 return;
             }
             task->mState = 0x704;
             task->mStateFrames = 0;
             StopMusic(0x3c);
-            data_02159e94->mFlags &= ~1;
-            data_02159e94->mFlags &= ~2;
+            gFieldControl->mFlags &= ~1;
+            gFieldControl->mFlags &= ~2;
             break;
         case 0x706: {
             struct DogObject *dog;
             struct DogSaveData *save;
 
-            if (data_02159e94->mExitCode == 0) {
+            if (gFieldControl->mExitCode == 0) {
                 return;
             }
-            dog = GetDogObject(gFieldSetup->mUnk_0e);
+            dog = GetDogObject(gFieldSetup->mDogIndex);
             save = GetDogSaveData(dog);
             if (save->mAgilityClass == 0) {
                 SetDogContestClass(save, 1, 1);
@@ -282,11 +282,11 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             if (task->mStateFrames < 60) {
                 return;
             }
-            RankAgilityCompe(task->mArgs, data_02159e94->mFaultPoints, data_02159e94->mCourseFrames);
+            RankAgilityCompe(task->mArgs, gFieldControl->mFaultPoints, gFieldControl->mCourseFrames);
             ApplyCompeResult(task, task->mArgs);
             task->mState = 0x705;
             task->mStateFrames = 0;
-            if (data_02159e94->mCourseResult == 1) {
+            if (gFieldControl->mCourseResult == 1) {
                 ShowAgCourseDone();
             } else {
                 ShowAgTimeOut();

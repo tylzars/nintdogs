@@ -35,7 +35,7 @@ s32 UpdateClockAndTouch(void);
 #include "code_0207cf7c.h"
 
 struct DogLayer0Anim;
-struct Unk02081174;
+struct ParticleEmitter;
 struct DogObject;
 struct Unk02027b28B;
 struct DogSaveData;
@@ -68,13 +68,13 @@ struct DogLayer0Anim {
     /* 7 */ s8 mSubPose;
 };
 
-extern void (*gDogEmitter51Callbacks[])(struct Unk02081174 *);
-extern void (*gEmitter109Point2Callbacks[])(struct Unk02081174 *);
-extern void (*gEmitter109Point1Callbacks[])(struct Unk02081174 *);
-extern void (*gEmitter109Point0Callbacks[])(struct Unk02081174 *);
-extern void (*gEmitter108Point2Callbacks[])(struct Unk02081174 *);
-extern void (*gEmitter108Point1Callbacks[])(struct Unk02081174 *);
-extern void (*gEmitter108Point0Callbacks[])(struct Unk02081174 *);
+extern void (*gDogEmitter51Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter109Point2Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter109Point1Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter109Point0Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter108Point2Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter108Point1Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter108Point0Callbacks[])(struct ParticleEmitter *);
 extern struct ActionTrick data_0213851c[2];
 extern struct ActionTrick data_02138530[2];
 extern struct ActionTrick data_02138544[2];
@@ -155,7 +155,7 @@ extern struct ActionTrick data_02138d98[5];
 extern struct ActionTrick data_02138dcc[7];
 extern struct ActionTrick data_02138e14[9];
 extern struct ActionTrick data_02138e70[10];
-extern struct ActionTrickTable data_02138ed4;
+extern struct ActionTrickTable gDogTrickVariantTables;
 extern struct DogLayer0Anim data_0213b3e0[612];
 
 struct Motion {
@@ -210,17 +210,17 @@ void SetCircleWipeWindowLine(struct CircleWipeState *wipe, s32 line);
 void SetShrinkingWipeBrightness(struct CircleWipeState *wipe);
 void SetGrowingWipeBrightness(struct CircleWipeState *wipe);
 
-extern void (*gDogFloorEmitterCallbacks[])(struct Unk02081174 *);
+extern void (*gDogFloorEmitterCallbacks[])(struct ParticleEmitter *);
 
 extern Vec3 gEmitterRightOffset;
 extern Vec3 gEmitterLeftOffset;
 extern Vec3 gEmitterAboveOffset;
-extern void (*gLeftOfDogEmitterCallbacks[])(struct Unk02081174 *);
-extern void (*gAboveDogEmitterCallbacks[])(struct Unk02081174 *);
+extern void (*gLeftOfDogEmitterCallbacks[])(struct ParticleEmitter *);
+extern void (*gAboveDogEmitterCallbacks[])(struct ParticleEmitter *);
 
-extern void (*gDogEmitter16Callbacks[])(struct Unk02081174 *);
-extern void (*gRightOfDogEmitterCallbacks[])(struct Unk02081174 *);
-extern void (*gEmitter50Point1Callbacks[])(struct Unk02081174 *);
+extern void (*gDogEmitter16Callbacks[])(struct ParticleEmitter *);
+extern void (*gRightOfDogEmitterCallbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter50Point1Callbacks[])(struct ParticleEmitter *);
 
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -390,7 +390,7 @@ struct Unk020ea1a0 {
     /* 2 */ u16 mUnk_02;
 };
 
-extern struct FieldControl *data_02159e94;
+extern struct FieldControl *gFieldControl;
 
 struct Unk0200ccc4Z;
 struct MapToolPoint;
@@ -568,7 +568,7 @@ struct Model;
 struct ItemObject;
 struct MapToolData;
 struct DogManager;
-struct Unk02159e7cB;
+struct FieldSetup;
 struct DogCounters;
 struct Unk0203e1d4;
 struct Unk0203e3b4;
@@ -817,7 +817,7 @@ struct DogObject {
     /* 846 */ s16 mEmitterSizes[7];
     /* 854 */ Vec3 mEmitterAxisOffsets[7];
     /* 8a8 */ Vec3 mEmitterOffsets[7];
-    /* 8fc */ struct Unk02081174 *mEmitters[7];
+    /* 8fc */ struct ParticleEmitter *mEmitters[7];
     /* 918 */ s32 mFloorHeight;
     /* 91c */ s32 mCollisionRadius;
     /* 920 */ s32 mCollisionRadiusTarget;
@@ -1049,18 +1049,18 @@ struct DogOwnerTag {
     /* a */ u16 mRandomTag;
 };
 
-struct Unk020d0010 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
+struct DogContestRecord {
+    /* 0 */ s16 mClass;
+    /* 2 */ s16 mPlace;
+    /* 4 */ s16 mWinStreak;
 };
 
-struct Unk02027f7cD {
-    /* 00 */ struct DogOwnerTag mUnk_00;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+struct DogReactionRecord {
+    /* 00 */ struct DogOwnerTag mOwnerTag;
+    /* 0c */ u16 mBaseReactionLevel;
+    /* 0e */ u16 mReactionLevel;
     union {
-        /* 10 */ u8 mUnk_10[8];
+        /* 10 */ u8 mTimeStamp[8];
         /* 10 */ struct DateTimeStamp mUnk_10B;
     };
 };
@@ -1079,40 +1079,40 @@ struct DogSaveData {
     /* 018 */ s16 mStats[0x12];
     /* 03c */ s16 mDriftStatBases[10];
     /* 050 */ s16 mDriftStats[11];
-    /* 066 */ s16 mUnk_66;
+    /* 066 */ s16 mVoiceId;
     /* 068 */ s16 mDiscDogClass;
     /* 06a */ s16 mAgilityClass;
     /* 06c */ s16 mDogShowClass;
     /* 06e */ s8 mLessonCount;
     /* 06f */ s8 mLessonMax;
-    /* 070 */ s16 mUnk_70;
-    /* 072 */ u8 mUnk_72;
+    /* 070 */ s16 mLastItemId;
+    /* 072 */ u8 mSettleProgress;
     /* 073 */ u8 pad_73[0x1];
-    /* 074 */ u8 mUnk_74;
-    /* 075 */ u8 mUnk_75;
+    /* 074 */ u8 mBedtimeMinute;
+    /* 075 */ u8 mBedtimeHour;
     /* 076 */ u16 mWalkStepMax;
     /* 078 */ u16 mName[8];
-    /* 088 */ s16 mUnk_88;
+    /* 088 */ s16 mCondition2Level;
     /* 08a */ s8 mContestCount;
     /* 08b */ u8 pad_8b[0x5];
     /* 090 */ struct Trick mTricks[0x14];
     /* 540 */ s32 mMapMarks[0x40];
     union {
         struct {
-            /* 640 */ struct ProfileId mUnk_640;
-            /* 648 */ u16 mUnk_648;
-            /* 64a */ u16 mUnk_64a;
+            /* 640 */ struct ProfileId mOwnerID;
+            /* 648 */ u16 mDogSerial;
+            /* 64a */ u16 mSerialRandom;
         };
-        /* 640 */ struct DogOwnerTag mUnk_640B;
+        /* 640 */ struct DogOwnerTag mOwnerTag;
     };
-    /* 64c */ u16 mUnk_64c;
+    /* 64c */ u16 mCameraTargetSeconds;
     /* 64e */ u16 mPoints;
-    /* 650 */ struct Unk02027f7cD mUnk_650[16];
-    /* 7d0 */ struct Unk020d0010 mDiscDogRecord;
+    /* 650 */ struct DogReactionRecord mUnk_650[16];
+    /* 7d0 */ struct DogContestRecord mDiscDogRecord;
     /* 7d6 */ u8 pad_7d6[0x2];
-    /* 7d8 */ struct Unk020d0010 mAgilityRecord;
+    /* 7d8 */ struct DogContestRecord mAgilityRecord;
     /* 7de */ u8 pad_7de[0x2];
-    /* 7e0 */ struct Unk020d0010 mDogShowRecord;
+    /* 7e0 */ struct DogContestRecord mDogShowRecord;
     /* 7e6 */ u8 pad_7e6[0x2];
     /* 7e8 */ u16 mFriendTricks[8];
     /* 7f8 */ struct TimeStamp mContestStamp;
@@ -1123,7 +1123,7 @@ struct DogSaveData {
 
 struct DogManager {
     /* 0000 */ s32 mRandomSeed;
-    /* 0004 */ s8 mUnk_04;
+    /* 0004 */ s8 mItemPlayState;
     /* 0005 */ s8 mTrickDogIndex;
     /* 0006 */ s8 mOwnDogIndex;
     /* 0007 */ s8 mFocusDogIndex;
@@ -1133,13 +1133,13 @@ struct DogManager {
     /* 000b */ s8 mIsTrickVoiceEnabled;
     /* 000c */ s8 mEffectState;
     /* 000d */ s8 mTrickListenState;
-    /* 000e */ s8 mUnk_0e;
+    /* 000e */ s8 mTeachableTrickKind;
     /* 000f */ s8 mTrickLessonResult;
     /* 0010 */ s8 mIsAnimLoading;
     /* 0011 */ s8 mAnimLoadDogIndex;
     /* 0012 */ s8 mAnimLoadSlot;
-    /* 0013 */ s8 mUnk_13;
-    /* 0014 */ s8 mUnk_14;
+    /* 0013 */ s8 mMeetResult;
+    /* 0014 */ s8 mIsBringingDogAway;
     /* 0015 */ s8 mQueueCount;
     /* 0016 */ s8 mQueuePos[3];
     /* 0019 */ s8 mHasSaveData[3];
@@ -1148,7 +1148,7 @@ struct DogManager {
     /* 0022 */ u16 mUnk_22;
     /* 0024 */ u16 mTrickTimer;
     /* 0026 */ u16 mFirstActionTimer;
-    /* 0028 */ u16 mUnk_28;
+    /* 0028 */ u16 mItemPlayTimer;
     /* 002a */ u16 mEffectTimer;
     /* 002c */ s16 mClearStreak;
     /* 002e */ s16 mObstacleResult;
@@ -1166,54 +1166,54 @@ struct DogManager {
     /* 0054 */ struct DogObject *mDogs[3];
     /* 0060 */ struct WanderPoint *mWanderPoint;
     /* 0064 */ struct FieldControl *mFieldControl;
-    /* 0068 */ Vec3 mUnk_68;
+    /* 0068 */ Vec3 mFlatViewDirection;
     /* 0074 */ Vec3 mTouchPos;
     /* 0080 */ Vec3 mTouchNearPos;
     /* 008c */ Vec3 mTouchFloorPos;
-    /* 0098 */ s32 mUnk_98;
+    /* 0098 */ s32 mTouchStrength;
     /* 009c */ void *mTouchNearEmitter;
     /* 00a0 */ void *mTouchFloorEmitter;
-    /* 00a4 */ s32 mUnk_a4[64];
+    /* 00a4 */ s32 mObstaclePulls[64];
     /* 01a4 */ struct DogSaveData mDogSaveData[3];
     /* 1ab8 */ struct DogTrickVoices mTrickVoices[3];
     /* 64c8 */ struct DogTrickPatterns mTrickPatterns[3];
-    /* 73c8 */ Vec3 mUnk_73c8;
-    /* 73d4 */ Vec3 mUnk_73d4;
-    /* 73e0 */ struct Unk02081174 *mEffectEmitters[9];
-    /* 7404 */ NNSG3dResFileHeader *mUnk_7404;
-    /* 7408 */ struct ModelRes *mUnk_7408;
-    /* 740c */ struct Unk0203e3b4 *mUnk_740c[3];
-    /* 7418 */ NNSG3dResFileHeader *mUnk_7418;
-    /* 741c */ struct ModelRes *mUnk_741c;
-    /* 7420 */ struct Unk0203e1d4 *mUnk_7420;
+    /* 73c8 */ Vec3 mLessonUpperOffset;
+    /* 73d4 */ Vec3 mLessonLowerOffset;
+    /* 73e0 */ struct ParticleEmitter *mEffectEmitters[9];
+    /* 7404 */ NNSG3dResFileHeader *mShadowModel;
+    /* 7408 */ struct ModelRes *mShadowModelRes;
+    /* 740c */ struct Unk0203e3b4 *mShadows[3];
+    /* 7418 */ NNSG3dResFileHeader *mTanModel;
+    /* 741c */ struct ModelRes *mTanModelRes;
+    /* 7420 */ struct Unk0203e1d4 *mTanObject;
 };
 
-struct Unk02159e7cB {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s16 mUnk_1a;
-    /* 1c */ s16 mUnk_1c;
+struct FieldSetup {
+    /* 00 */ u16 mMode;
+    /* 02 */ u16 mOverlayEntry;
+    /* 04 */ u16 mFieldKind;
+    /* 06 */ s16 mCompeKind;
+    /* 08 */ s16 mCompeClass;
+    /* 0a */ s16 mCourseLevel;
+    /* 0c */ s16 mLastActivity;
+    /* 0e */ s16 mDogIndex;
+    /* 10 */ s16 mItemId;
+    /* 12 */ s16 mIsActivityDone;
+    /* 14 */ s16 mStat7;
+    /* 16 */ s16 mIsNetPlayed;
+    /* 18 */ s16 mListItemId;
+    /* 1a */ s16 mEventKind;
+    /* 1c */ s16 mGuestDogIndex;
     /* 1e */ u16 mUnk_1e;
-    /* 20 */ struct FieldDogSlot mUnk_20[3];
+    /* 20 */ struct FieldDogSlot mDogSlots[3];
 };
 
-extern struct Unk02159e7cB *gFieldSetup;
+extern struct FieldSetup *gFieldSetup;
 struct ParticleList;
-struct Unk02111fc4;
+struct EffectSystem;
 struct ParticleFileHeader;
 struct Unk021444acB;
-struct Unk0215a070;
+struct SPLManager;
 struct ParticleInstance;
 struct ParticleResource;
 struct ParticleTexture;
@@ -1223,61 +1223,61 @@ struct ParticleList {
     /* 4 */ s32 mCount;
 };
 
-struct Unk02081174 {
-    /* 00 */ struct Unk02081174 *mUnk_00;
-    /* 04 */ struct Unk02081174 *mUnk_04;
-    /* 08 */ struct ParticleList mUnk_08;
-    /* 10 */ struct ParticleList mUnk_10;
-    /* 18 */ struct ParticleResource *mUnk_18;
+struct ParticleEmitter {
+    /* 00 */ struct ParticleEmitter *mNext;
+    /* 04 */ struct ParticleEmitter *mPrev;
+    /* 08 */ struct ParticleList mParticles;
+    /* 10 */ struct ParticleList mChildParticles;
+    /* 18 */ struct ParticleResource *mResource;
     union {
-        /* 1c */ s32 mUnk_1c;
+        /* 1c */ s32 mFlags;
         struct {
-            /* 1c */ u32 mUnk_1c_0 : 1;
-            /* 1c */ u32 mUnk_1c_1 : 1;
-            /* 1c */ u32 mUnk_1c_2 : 1;
-            /* 1c */ u32 mUnk_1c_3 : 1;
-            /* 1c */ u32 mUnk_1c_4 : 1;
+            /* 1c */ u32 mEnding : 1;
+            /* 1c */ u32 mEmissionStopped : 1;
+            /* 1c */ u32 mPaused : 1;
+            /* 1c */ u32 mHidden : 1;
+            /* 1c */ u32 mStarted : 1;
         };
     };
-    /* 20 */ Vec3 mUnk_20;
-    /* 2c */ Vec3 mUnk_2c;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ Vec3s16 mUnk_3c;
+    /* 20 */ Vec3 mPosition;
+    /* 2c */ Vec3 mParticleShift;
+    /* 38 */ u16 mAge;
+    /* 3a */ s16 mEmitFraction;
+    /* 3c */ Vec3s16 mDirection;
     /* 42 */ u16 mUnk_42;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u16 mUnk_58;
-    /* 5a */ u16 mUnk_5a;
-    /* 5c */ u8 mUnk_5c;
-    /* 5d */ u8 mUnk_5d;
+    /* 44 */ s32 mRadius;
+    /* 48 */ s32 mHalfLength;
+    /* 4c */ s32 mDirectionSpeed;
+    /* 50 */ s32 mAxisSpeed;
+    /* 54 */ s32 mSizeScale;
+    /* 58 */ u16 mLife;
+    /* 5a */ u16 mColor;
+    /* 5c */ u8 mEmitInterval;
+    /* 5d */ u8 mAlpha;
     /* 5e */ u16 mUnk_5e;
-    /* 60 */ Vec3s16 mUnk_60;
-    /* 66 */ Vec3s16 mUnk_66;
-    /* 6c */ void (*mUnk_6c)(struct Unk02081174 *);
+    /* 60 */ Vec3s16 mAxisX;
+    /* 66 */ Vec3s16 mAxisY;
+    /* 6c */ void (*mUpdateCallback)(struct ParticleEmitter *);
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
 };
 
 struct Unk021444acB {
     /* 0 */ void *(*mUnk_00)(u32);
-    /* 4 */ struct ParticleList mUnk_04;
+    /* 4 */ struct ParticleList mActiveEmitters;
 };
 
-struct Unk02111fc4 {
-    /* 00 */ struct Unk0215a070 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ NNSFndHeapHandle mUnk_08;
-    /* 0c */ struct ParticleFileHeader *mUnk_0c;
+struct EffectSystem {
+    /* 00 */ struct SPLManager *mManager;
+    /* 04 */ void *mParentHeap;
+    /* 08 */ NNSFndHeapHandle mHeap;
+    /* 0c */ struct ParticleFileHeader *mResourceFile;
 };
 
-struct Unk0215a070 {
-    /* 00 */ struct Unk021444acB mUnk_00;
-    /* 0c */ struct ParticleList mUnk_0c;
-    /* 14 */ struct ParticleList mUnk_14;
+struct SPLManager {
+    /* 00 */ struct Unk021444acB mAllocAndEmitters;
+    /* 0c */ struct ParticleList mFreeEmitters;
+    /* 14 */ struct ParticleList mFreeParticles;
     /* 1c */ struct ParticleResource *mResources;
     /* 20 */ struct ParticleTexture *mTextures;
     /* 24 */ u16 mResCount;
@@ -1289,13 +1289,13 @@ struct Unk0215a070 {
     /* 2d */ u32 mPolygonIDCurrent : 6;
     /* 2e */ u32 mPolygonIDFix : 6;
     /* 2f */ u32 mUnk_2f_0 : 8;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk02081174 *mRenderStateEmitter;
+    /* 30 */ s32 mMiscPolygonAttr;
+    /* 34 */ struct ParticleEmitter *mRenderStateEmitter;
     /* 38 */ MtxFx43 *mRenderStateViewMatrix;
 };
 
-extern void (*gEmitter50Point0Callbacks[])(struct Unk02081174 *);
-extern struct Unk02111fc4 *gEffects;
+extern void (*gEmitter50Point0Callbacks[])(struct ParticleEmitter *);
+extern struct EffectSystem *gEffects;
 
 static inline s32 IsDogChasingTarget_inline(struct DogObject *dog, s32 state, s32 targetId) {
     if (state >= 0x26c && state <= 0x26f && dog->mTargetId == targetId) {

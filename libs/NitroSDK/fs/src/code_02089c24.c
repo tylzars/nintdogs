@@ -1280,7 +1280,7 @@ void InitDogSound(void *emitterData, s32 dogIndex, struct DogSaveData *saveData)
     emitter->mPatternIndex = 0;
     emitter->mPatternLimit = 0x10;
     emitter->mRequestValueFlags = 0;
-    soundSet = &gDogSoundSets[saveData->mUnk_66 << 1];
+    soundSet = &gDogSoundSets[saveData->mVoiceId << 1];
     for (i = 0; i < 3; i++) {
         emitter->mAnimDataIds[i] = 0;
         emitter->mPrevAnimFrames[i] = -0x80000001;

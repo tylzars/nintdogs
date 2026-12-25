@@ -22,7 +22,7 @@ void UpdateDogVoiceAndEffects(void);
 
 struct DogObject;
 struct Motion;
-struct Unk02081174;
+struct ParticleEmitter;
 struct DogManager;
 
 extern char gTanTasteBNsbcaName[];
@@ -1850,7 +1850,7 @@ static inline void SetDogStateByRandomLevel_inline(struct DogObject *dog) {
     s32 fieldMode;
     s32 level;
 
-    fieldMode = gFieldSetup->mUnk_00;
+    fieldMode = gFieldSetup->mMode;
     if (fieldMode == 1 || fieldMode == 4) {
         SetDogState(dog, 0x3ab);
         return;

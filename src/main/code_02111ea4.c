@@ -44,7 +44,7 @@ const struct ColorBytes gTimeOfDayLightColors[2][4][3] = {
 };
 char *gEffectFileNames[1] = {"Effect/all.spa"};
 
-struct Unk02111fc4 *gEffects;
+struct EffectSystem *gEffects;
 
 // reads the clock and sets the time of day by the lighting mode
 void UpdateTimeOfDay(void) {
@@ -306,7 +306,7 @@ s32 GetTimeOfDay(void) {
 }
 
 void *AllocEffectMemory(u32 size) {
-    return HeapAlloc(gEffects->mUnk_08, size);
+    return HeapAlloc(gEffects->mHeap, size);
 }
 
 s32 AllocEffectTexVram(s32 size, s32 is4x4) {
@@ -320,61 +320,61 @@ s32 AllocEffectPlttVram(s32 size, s32 is4Color) {
 void CreateEffects(void *parentHeap) {
     s32 scene;
     NNSFndHeapHandle heap;
-    struct Unk02111fc4 *effects;
+    struct EffectSystem *effects;
     s32 sceneId;
 
-    scene = gFieldSetup->mUnk_00;
+    scene = gFieldSetup->mMode;
     heap = (scene == 8 || scene == 0x10) ? CreateFrmHeapFromFront(parentHeap, 0x4b000)
                                          : CreateFrmHeapFromFront(parentHeap, 0xb000);
     effects = HeapAllocAligned(heap, 0x10, 4);
     gEffects = effects;
-    effects->mUnk_04 = parentHeap;
-    gEffects->mUnk_08 = heap;
-    sceneId = gFieldSetup->mUnk_00;
+    effects->mParentHeap = parentHeap;
+    gEffects->mHeap = heap;
+    sceneId = gFieldSetup->mMode;
     if (sceneId == 8 || sceneId == 0x10) {
-        gEffects->mUnk_00 = SPLManager_Create(AllocEffectMemory, 0x40, 0x320, 0xd, 0xe, 0x3d);
+        gEffects->mManager = SPLManager_Create(AllocEffectMemory, 0x40, 0x320, 0xd, 0xe, 0x3d);
         return;
     }
-    gEffects->mUnk_00 = SPLManager_Create(AllocEffectMemory, 0x14, 0x3c, 0x1e, 0x1f, 0x3d);
+    gEffects->mManager = SPLManager_Create(AllocEffectMemory, 0x14, 0x3c, 0x1e, 0x1f, 0x3d);
 }
 
-struct Unk02111fc4 **ReleaseEffectHeap(void) {
-    HeapDestroy(gEffects->mUnk_08);
+struct EffectSystem **ReleaseEffectHeap(void) {
+    HeapDestroy(gEffects->mHeap);
     gEffects = NULL;
     return &gEffects;
 }
 
 void UpdateEffects(void) {
-    struct Unk02111fc4 *effects;
+    struct EffectSystem *effects;
 
     effects = gEffects;
     if (!effects) {
         return;
     }
-    SPLManager_Update(effects->mUnk_00);
+    SPLManager_Update(effects->mManager);
 }
 
 void DrawEffects(MtxFx43 *viewMtx) {
-    struct Unk02111fc4 *effects;
+    struct EffectSystem *effects;
 
     effects = gEffects;
     if (!effects) {
         return;
     }
-    SPLManager_Draw(effects->mUnk_00, viewMtx);
+    SPLManager_Draw(effects->mManager, viewMtx);
 }
 
 s32 LoadEffectResources(s32 fileIndex) {
-    struct Unk02111fc4 *effects;
+    struct EffectSystem *effects;
 
     effects = gEffects;
-    effects->mUnk_0c = LoadFileToHeap(effects->mUnk_08, gEffectFileNames[fileIndex]);
-    DeleteAllEmitters(effects->mUnk_00);
-    SPLManager_LoadResources(effects->mUnk_00, effects->mUnk_0c);
-    SPLManager_UploadTexturesEx(effects->mUnk_00, AllocEffectTexVram);
-    SPLManager_UploadPalettesEx(effects->mUnk_00, AllocEffectPlttVram);
-    SPLManager_UploadTextures(effects->mUnk_00);
-    return SPLManager_UploadPalettes(effects->mUnk_00);
+    effects->mResourceFile = LoadFileToHeap(effects->mHeap, gEffectFileNames[fileIndex]);
+    DeleteAllEmitters(effects->mManager);
+    SPLManager_LoadResources(effects->mManager, effects->mResourceFile);
+    SPLManager_UploadTexturesEx(effects->mManager, AllocEffectTexVram);
+    SPLManager_UploadPalettesEx(effects->mManager, AllocEffectPlttVram);
+    SPLManager_UploadTextures(effects->mManager);
+    return SPLManager_UploadPalettes(effects->mManager);
 }
 
 #pragma define_section DTCM ".dtcm" abs32 RWX

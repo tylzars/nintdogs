@@ -40,7 +40,7 @@ void NopCompeLogoTaskCallback(void) {}
 
 static inline void *GetCompeLogoEffectManager(void) {
     if (gEffects) {
-        return gEffects->mUnk_00;
+        return gEffects->mManager;
     }
     return NULL;
 }
@@ -357,7 +357,7 @@ void SetDogSelectTaskResult(struct FieldModeWork *task) {
     struct DogSaveData *save;
     s32 purpose;
 
-    if (data_02159e94->mPickedDogIndex == -1) {
+    if (gFieldControl->mPickedDogIndex == -1) {
         return;
     }
     task->mState = 1;
@@ -366,8 +366,8 @@ void SetDogSelectTaskResult(struct FieldModeWork *task) {
     if (!args) {
         return;
     }
-    args->mDogIndex = data_02159e94->mPickedDogIndex;
-    dogSlot = data_02159e94->mPickedDogIndex;
+    args->mDogIndex = gFieldControl->mPickedDogIndex;
+    dogSlot = gFieldControl->mPickedDogIndex;
     if (dogSlot >= 0) {
         save = GetDogSaveData(GetDogObject(dogSlot));
         purpose = args->mPurpose;
@@ -460,7 +460,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
     struct HomeFieldArgs *thirdArgs;
     struct HomeFieldArgs *lastArgs;
 
-    request = data_02159e94->mExitCode;
+    request = gFieldControl->mExitCode;
     switch (request) {
         case 1:
             task->mState = 1;
@@ -498,7 +498,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mNextActivity = 0xa;
             args = task->mArgs;
             if (args) {
-                args->mUnk_08 = data_02159e94->mItemId;
+                args->mUnk_08 = gFieldControl->mItemId;
             }
             break;
         case 9:
@@ -507,7 +507,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mNextActivity = 0xb;
             secondArgs = task->mArgs;
             if (secondArgs) {
-                secondArgs->mUnk_08 = data_02159e94->mItemId;
+                secondArgs->mUnk_08 = gFieldControl->mItemId;
             }
             break;
         case 0x14:
@@ -516,7 +516,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mNextActivity = 0x18;
             thirdArgs = task->mArgs;
             if (thirdArgs) {
-                thirdArgs->mUnk_08 = data_02159e94->mItemId;
+                thirdArgs->mUnk_08 = gFieldControl->mItemId;
             }
             break;
         case 0xa:
@@ -557,9 +557,9 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             if (!lastArgs) {
                 return;
             }
-            lastArgs->mUnk_04 = data_02159e94->mTutorialEventKind;
+            lastArgs->mUnk_04 = gFieldControl->mTutorialEventKind;
             lastArgs = task->mArgs;
-            lastArgs->mUnk_06 = data_02159e94->mTutorialDogIndex;
+            lastArgs->mUnk_06 = gFieldControl->mTutorialDogIndex;
             break;
         case 2:
             task->mState = 1;

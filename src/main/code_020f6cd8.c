@@ -102,7 +102,7 @@ void *GetCompeScoreText(s32 place) {
     s32 showPoints;
     s32 showSameIndex;
 
-    compeKind = gFieldSetup->mUnk_06;
+    compeKind = gFieldSetup->mCompeKind;
     switch (compeKind) {
         case 0:
             if (place == 0) {
@@ -209,8 +209,8 @@ u16 *GetCompeClassText(s32 source) {
     if (source == 0) {
         compeClass = *(s16 *) data_02159e74;
     } else if (source == 1) {
-        dogData = GetDogSaveData(GetDogObject(gFieldSetup->mUnk_0e));
-        compeKind = gFieldSetup->mUnk_06;
+        dogData = GetDogSaveData(GetDogObject(gFieldSetup->mDogIndex));
+        compeKind = gFieldSetup->mCompeKind;
         switch (compeKind) {
             default:
                 if (compeKind == 2) {
@@ -249,12 +249,12 @@ u16 *GetCompeClassText(s32 source) {
 // Formats how many first places in a row the dog has in class 5 of this competition.
 void *GetCompeWinStreakText(s32 unused) {
     struct DogSaveData *dogData;
-    struct Unk020d0010 *record;
+    struct DogContestRecord *record;
     s32 compeKind;
 
-    dogData = GetDogSaveData(GetDogObject(gFieldSetup->mUnk_0e));
+    dogData = GetDogSaveData(GetDogObject(gFieldSetup->mDogIndex));
     record = NULL;
-    compeKind = gFieldSetup->mUnk_06;
+    compeKind = gFieldSetup->mCompeKind;
     switch (compeKind) {
         default:
             if (compeKind == 2) {
@@ -268,7 +268,7 @@ void *GetCompeWinStreakText(s32 unused) {
             record = &dogData->mAgilityRecord;
             break;
     }
-    FormatDecimal(record->mUnk_04, gScriptNumberText);
+    FormatDecimal(record->mWinStreak, gScriptNumberText);
     return gScriptNumberText;
 }
 
@@ -296,7 +296,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 1);
         case 0x30002:
             if (entry == 0) {
-                return GetDogName(gFieldSetup->mUnk_0e);
+                return GetDogName(gFieldSetup->mDogIndex);
             }
             if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
                 isAlternate = 1;
@@ -308,7 +308,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, NULL);
         case 0x30003:
             if (entry == 0) {
-                return GetBreedName(GetDogBreedBySlot(gFieldSetup->mUnk_0e));
+                return GetBreedName(GetDogBreedBySlot(gFieldSetup->mDogIndex));
             }
             if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
                 isAlternate = 1;
@@ -317,13 +317,13 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             }
             return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isAlternate)->mUnk_02].mBreed);
         case 0x30005:
-            return GetDogSexWord(GetDogSexBySlot(gFieldSetup->mUnk_0e), entry);
+            return GetDogSexWord(GetDogSexBySlot(gFieldSetup->mDogIndex), entry);
         case 0x30008:
             return GetCompeScoreText(entry);
         case 0x3000d:
             return GetDsRoundTrickText(entry);
         case 0x3000e:
-            value = gFieldSetup->mUnk_06;
+            value = gFieldSetup->mCompeKind;
             messageId = 0;
             switch (value) {
                 default:
@@ -364,7 +364,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 entry = data_02159e74->mUnk_34->mUnk_04;
             }
-            FormatDecimal(LookupCompePrizeMoney(gFieldSetup->mUnk_06, data_02159e74->mUnk_00, entry) / 100,
+            FormatDecimal(LookupCompePrizeMoney(gFieldSetup->mCompeKind, data_02159e74->mUnk_00, entry) / 100,
                           gScriptPrizeText);
             return gScriptPrizeText;
         case 0x30011:

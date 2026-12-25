@@ -30,14 +30,14 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
     Vec3 lineStart;
     Vec3 lineEnd;
 
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
     }
     dog->mCounters.mOffPointFrames++;
-    if (IsTouchCounterItemCategory10(data_02159e94->mItemIndex) != 0) {
-        item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
+    if (IsTouchCounterItemCategory10(gFieldControl->mItemIndex) != 0) {
+        item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
         if (item && GetShowerSprayLine(item, &lineStart, &lineEnd) != 0) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
@@ -47,7 +47,7 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
             }
         }
     }
-    touchInput = data_02159e94;
+    touchInput = gFieldControl;
     moveY = touchInput->mTouchMoveY;
     moveX = touchInput->mTouchMoveX;
     if (moveY <= 0) {
@@ -73,7 +73,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     BOOL stateSet;
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -81,7 +81,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;
-    if (IsTouchCounterItemCategory10(data_02159e94->mItemIndex) == 0 || (dog->mStep = dog->mStep + 1) > 0x12c) {
+    if (IsTouchCounterItemCategory10(gFieldControl->mItemIndex) == 0 || (dog->mStep = dog->mStep + 1) > 0x12c) {
         lookMode = dog->mLookMode;
         switch (lookMode) {
             case 0:

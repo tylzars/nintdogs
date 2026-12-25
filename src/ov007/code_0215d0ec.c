@@ -187,7 +187,7 @@ void InitRelayRecords(NNSFndHeapHandle heap) {
     struct RelayRecord *received;
     s16 i;
     s32 empty;
-    struct Unk02081174 *npcFile;
+    struct ParticleEmitter *npcFile;
 
     gRelayRecord = HeapAlloc(heap, 0x74f8);
     received = HeapAlloc(heap, 0x74f8);

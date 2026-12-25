@@ -62,8 +62,8 @@ void UpdateBubbleMoveLevel(struct ItemObject *item) {
 
 void InitBalloonItem(struct ItemObject *item, s32 *heap) {
     struct Unk0210d178B *work;
-    struct Unk02111fc4 *system;
-    struct Unk0215a070 *particles;
+    struct EffectSystem *system;
+    struct SPLManager *particles;
 
     InitItem(item, 0x31);
     item->mEnterStateCallback = EnterBalloonState;
@@ -76,7 +76,7 @@ void InitBalloonItem(struct ItemObject *item, s32 *heap) {
         return;
     }
     system = gEffects;
-    particles = system ? system->mUnk_00 : 0;
+    particles = system ? system->mManager : 0;
     work->mUnk_18 = particles;
     work->mUnk_10 = 0;
 }
@@ -114,7 +114,7 @@ void EnterBalloonInView(struct ItemObject *item) {
     work->mUnk_14 = 0;
     GetFieldControl(item->mStatus.mControlIndex);
     eye = &eyeCopy;
-    *eye = data_02159e94->mCamera->mCamera.mPos;
+    *eye = gFieldControl->mCamera->mCamera.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     flat = &toward;
     toward.y = 0;
@@ -160,14 +160,14 @@ void EnterBalloonState(struct ItemObject *item) {
     }
 }
 
-void PlaceBalloonBurstEmitter(struct Unk02081174 *emitter) {
+void PlaceBalloonBurstEmitter(struct ParticleEmitter *emitter) {
     if (!emitter) {
         return;
     }
-    emitter->mUnk_20.x = gBalloonBurstPos.mPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = gBalloonBurstPos.mPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = gBalloonBurstPos.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-    emitter->mUnk_54 = gBalloonBurstScale;
+    emitter->mPosition.x = gBalloonBurstPos.mPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = gBalloonBurstPos.mPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = gBalloonBurstPos.mPos.z + emitter->mResource->mHeader->mPositionOffset.z;
+    emitter->mSizeScale = gBalloonBurstScale;
 }
 
 void BurstBalloon(struct ItemObject *item) {

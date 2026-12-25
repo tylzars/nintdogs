@@ -607,7 +607,7 @@ struct DogSaveData *LoadNpcDog(s32 *heap, s32 index) {
         FS_CloseFile(&file);
     }
     SetDogName(dog, GetMessageTextById(gMessageFiles->mUnk_04[13], entry->mNameMessageId, NULL));
-    dog->mUnk_66 = entry->mUnk_04;
+    dog->mVoiceId = entry->mUnk_04;
     ResetDogOwner(dog);
     return dog;
 }
@@ -633,7 +633,7 @@ void LoadKennelDog(struct DogSaveData **dog, u8 (**info)[0x13c], s32 *heap, s32 
         FS_CloseFile(&file);
     }
     SetDogName(dogData, GetMessageTextById(gMessageFiles->mUnk_04[13], entry->mNameMessageId, NULL));
-    dogData->mUnk_66 = entry->mUnk_04;
+    dogData->mVoiceId = entry->mUnk_04;
     ResetDogOwner(dogData);
     *dog = dogData;
     snprintf(path, 0x40, "/NPC/kenneldog_%d.sci", index);

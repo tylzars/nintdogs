@@ -194,16 +194,16 @@ s32 LoadRoad(void *heap, s32 area) {
 }
 
 struct Unk0215a080 **ReleaseRoad(void) {
-    struct Unk02111fc4 *manager;
-    struct Unk0215a070 *particles;
-    struct Unk02081174 *first;
-    struct Unk02081174 *second;
-    struct Unk02081174 *third;
-    struct Unk02081174 *fourth;
-    struct Unk02081174 *fifth;
+    struct EffectSystem *manager;
+    struct SPLManager *particles;
+    struct ParticleEmitter *first;
+    struct ParticleEmitter *second;
+    struct ParticleEmitter *third;
+    struct ParticleEmitter *fourth;
+    struct ParticleEmitter *fifth;
 
     manager = gEffects;
-    particles = manager ? manager->mUnk_00 : NULL;
+    particles = manager ? manager->mManager : NULL;
     if (particles) {
         first = gRoad->mUnk_2c;
         if (first) {
@@ -407,34 +407,34 @@ void UpdateRoadScenery(void) {
     }
 }
 
-static inline struct Unk0215a070 *GetRoadParticleSystem(void) {
-    struct Unk02111fc4 *manager;
+static inline struct SPLManager *GetRoadParticleSystem(void) {
+    struct EffectSystem *manager;
 
     manager = gEffects;
-    return manager ? manager->mUnk_00 : NULL;
+    return manager ? manager->mManager : NULL;
 }
 
 // Scrolls the road effect; a touch replaces it, and an untouched one is freed off screen.
 void UpdateRoadEffect(void) {
-    struct Unk0215a070 *particles;
+    struct SPLManager *particles;
     struct Unk0215a080 *road;
     struct Unk0215a080 *scrollRoad;
-    struct Unk02081174 *emitter;
+    struct ParticleEmitter *emitter;
     struct Unk0215a080 *followRoad;
-    struct Unk02081174 *followEmitter;
+    struct ParticleEmitter *followEmitter;
     struct Unk0215a080 *leftRoad;
     s16 touchIndex;
     void *touch;
     struct Unk0215a080 *newRoad;
-    struct Unk02081174 *newEmitter;
-    struct Unk02081174 *oldFollow;
+    struct ParticleEmitter *newEmitter;
+    struct ParticleEmitter *oldFollow;
     struct Unk0215a080 *timerRoad;
     s32 timer;
     struct Unk0215a080 *effectRoad;
-    struct Unk02081174 *second;
-    struct Unk02081174 *third;
-    struct Unk02081174 *fourth;
-    struct Unk02081174 *fifth;
+    struct ParticleEmitter *second;
+    struct ParticleEmitter *third;
+    struct ParticleEmitter *fourth;
+    struct ParticleEmitter *fifth;
 
     particles = GetRoadParticleSystem();
     road = gRoad;
@@ -444,11 +444,11 @@ void UpdateRoadEffect(void) {
     road->mUnk_1c.x -= MUL_FIXED12_ROUNDED(road->mUnk_0c, 0x19a);
     scrollRoad = gRoad;
     emitter = scrollRoad->mUnk_2c;
-    emitter->mUnk_20.x = scrollRoad->mUnk_1c.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+    emitter->mPosition.x = scrollRoad->mUnk_1c.x + emitter->mResource->mHeader->mPositionOffset.x;
     followRoad = gRoad;
     followEmitter = followRoad->mUnk_3c;
     if (followEmitter != NULL) {
-        followEmitter->mUnk_20.x = followRoad->mUnk_1c.x + followEmitter->mUnk_18->mHeader->mPositionOffset.x;
+        followEmitter->mPosition.x = followRoad->mUnk_1c.x + followEmitter->mResource->mHeader->mPositionOffset.x;
     }
     leftRoad = gRoad;
     if (leftRoad->mUnk_1c.x < -0x1e000 && leftRoad->mUnk_42 == 0) {
@@ -490,7 +490,7 @@ void UpdateRoadEffect(void) {
             newRoad = gRoad;
             newEmitter = newRoad->mUnk_2c;
             if (newEmitter != NULL) {
-                newEmitter->mUnk_54 = newRoad->mUnk_28;
+                newEmitter->mSizeScale = newRoad->mUnk_28;
             }
             gRoad->mUnk_30 = SPLManager_CreateEmitter(particles, 0x31, &gRoad->mUnk_1c);
             gRoad->mUnk_34 = SPLManager_CreateEmitter(particles, 0x35, &gRoad->mUnk_1c);
@@ -679,18 +679,18 @@ s32 GetRoadEdgeX(void) {
 }
 
 void CreateRoadEffect(Vec3 *position, s32 angle) {
-    struct Unk02111fc4 *manager;
-    struct Unk0215a070 *particles;
-    struct Unk02081174 *first;
-    struct Unk02081174 *second;
-    struct Unk02081174 *third;
-    struct Unk02081174 *fourth;
-    struct Unk02081174 *fifth;
-    struct Unk02081174 *effect;
+    struct EffectSystem *manager;
+    struct SPLManager *particles;
+    struct ParticleEmitter *first;
+    struct ParticleEmitter *second;
+    struct ParticleEmitter *third;
+    struct ParticleEmitter *fourth;
+    struct ParticleEmitter *fifth;
+    struct ParticleEmitter *effect;
     s16 emitterAngle;
 
     manager = gEffects;
-    particles = manager ? manager->mUnk_00 : NULL;
+    particles = manager ? manager->mManager : NULL;
     first = gRoad->mUnk_2c;
     if (first) {
         SPLManager_DeleteEmitter(particles, first);
@@ -720,8 +720,8 @@ void CreateRoadEffect(Vec3 *position, s32 angle) {
     effect = gRoad->mUnk_2c;
     if (effect) {
         emitterAngle = angle;
-        effect->mUnk_54 = emitterAngle;
-        gRoad->mUnk_2c->mUnk_58 = 0xffff;
+        effect->mSizeScale = emitterAngle;
+        gRoad->mUnk_2c->mLife = 0xffff;
         gRoad->mUnk_1c = *position;
         gRoad->mUnk_1c.y = 0x19a;
         gRoad->mUnk_28 = emitterAngle;

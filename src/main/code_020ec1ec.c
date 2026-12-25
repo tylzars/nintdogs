@@ -318,7 +318,7 @@ void UpdateFieldMode11Work(struct FieldModeWork *work) {
             }
             return;
         case 0x1100:
-            if (data_02159e94->mExitCode == 2) {
+            if (gFieldControl->mExitCode == 2) {
                 work->mState = 1;
                 work->mDone = 1;
             }
@@ -352,15 +352,15 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
             break;
         case 0x30002:
             text =
-                which != 0 ? GetKeyboardText() : GetDogSaveData(GetDogObject(data_02159e94->mTutorialDogIndex))->mName;
+                which != 0 ? GetKeyboardText() : GetDogSaveData(GetDogObject(gFieldControl->mTutorialDogIndex))->mName;
             break;
         case 0x3000d:
-            entry = &(GetDogSaveData(GetDogObject(data_02159e94->mTutorialDogIndex)))
-                         ->mTricks[data_02159e94->mTutorialTrickIndex];
+            entry = &(GetDogSaveData(GetDogObject(gFieldControl->mTutorialDogIndex)))
+                         ->mTricks[gFieldControl->mTutorialTrickIndex];
             text = entry->mName;
             break;
         case 0x30005:
-            dog = GetDogObject(data_02159e94->mTutorialDogIndex);
+            dog = GetDogObject(gFieldControl->mTutorialDogIndex);
             if (dog != NULL) {
                 text = GetDogSexWord(GetDogSex(dog), which);
             }
@@ -385,7 +385,7 @@ BOOL TryStartTutorial(struct FieldControl *control) {
 
     started = 0;
     stage = GetTutorialStage();
-    if (gFieldSetup->mUnk_00 != 0) {
+    if (gFieldSetup->mMode != 0) {
         return started;
     }
     if (stage < 1) {
@@ -481,7 +481,7 @@ void AddStarterItems(void) {
     struct DogSaveData *record;
     struct ItemKey entry;
 
-    record = GetDogSaveData(GetDogObject(data_02159e94->mTutorialDogIndex));
+    record = GetDogSaveData(GetDogObject(gFieldControl->mTutorialDogIndex));
     entry.mKind = 0;
     entry.mItemId = 0x64;
     AddItem(&entry, 1);

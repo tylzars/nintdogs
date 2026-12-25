@@ -425,30 +425,30 @@ void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed) {
         param = GetDogStartStat(seed, dog->mBreed, paramIndex);
         dog->mStats[paramIndex] = param;
     }
-    PickDogDriftStatsAndBedtime(seed, dog->mBreed, dog->mSex, dog->mDriftStatBases, &dog->mUnk_74);
+    PickDogDriftStatsAndBedtime(seed, dog->mBreed, dog->mSex, dog->mDriftStatBases, &dog->mBedtimeMinute);
     for (copyIndex = 0; copyIndex < 0xa; copyIndex++) {
         dog->mDriftStats[copyIndex] = dog->mDriftStatBases[copyIndex];
     }
     dog->mDriftStats[10] = GetDogTopDriftStatIndex(dog);
-    dog->mUnk_66 = PickDogBreedVoice(dog->mBreed, 0);
+    dog->mVoiceId = PickDogBreedVoice(dog->mBreed, 0);
     dog->mDiscDogClass = 1;
     dog->mAgilityClass = 0;
     dog->mDogShowClass = 1;
     lastRandom = *seed * 0x10dcd + 1;
     *seed = lastRandom;
     dog->mLessonMax = (u16) ((u32) (lastRandom << 0x10) >> 0x1f) + 3;
-    dog->mUnk_70 = -1;
-    dog->mUnk_72 = 0;
+    dog->mLastItemId = -1;
+    dog->mSettleProgress = 0;
     dog->mWalkStepMax = 0x32;
-    dog->mDiscDogRecord.mUnk_00 = -1;
-    dog->mDiscDogRecord.mUnk_02 = 0;
-    dog->mDiscDogRecord.mUnk_04 = 0;
-    dog->mAgilityRecord.mUnk_00 = -1;
-    dog->mAgilityRecord.mUnk_02 = 0;
-    dog->mAgilityRecord.mUnk_04 = 0;
-    dog->mDogShowRecord.mUnk_00 = -1;
-    dog->mDogShowRecord.mUnk_02 = 0;
-    dog->mDogShowRecord.mUnk_04 = 0;
+    dog->mDiscDogRecord.mClass = -1;
+    dog->mDiscDogRecord.mPlace = 0;
+    dog->mDiscDogRecord.mWinStreak = 0;
+    dog->mAgilityRecord.mClass = -1;
+    dog->mAgilityRecord.mPlace = 0;
+    dog->mAgilityRecord.mWinStreak = 0;
+    dog->mDogShowRecord.mClass = -1;
+    dog->mDogShowRecord.mPlace = 0;
+    dog->mDogShowRecord.mWinStreak = 0;
 }
 
 void InitOwnerProfile(struct OwnerProfile *profile) {

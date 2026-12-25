@@ -47,8 +47,8 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
     cameraFront.z = frontZ;
     side = GetFrontOrSideSector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
     facing = GetFourWaySector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
-    if (IsTouchPointItemCategory10(data_02159e94->mItemIndex) != 0) {
-        item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
+    if (IsTouchPointItemCategory10(gFieldControl->mItemIndex) != 0) {
+        item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
         if (testNearPoints != 0 && item && GetShowerSprayLine(item, &lineStart, &lineEnd) != 0) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
@@ -154,7 +154,7 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
             sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
             if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x1004)) != 0) {
                 dog->mStep = 0;
-                if (IsTouchPointItemCategory9State3(data_02159e94->mItemIndex) != 0) {
+                if (IsTouchPointItemCategory9State3(gFieldControl->mItemIndex) != 0) {
                     SetDogState(dog, 0x447);
                 } else {
                     SetDogState(dog, 0x441);

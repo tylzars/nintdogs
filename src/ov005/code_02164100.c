@@ -92,10 +92,10 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 
 void RemoveShowerItem(struct ItemObject *item) {
     struct ShowerWork *work;
-    struct Unk02081174 *emitter;
-    struct Unk02111fc4 *particleSys;
-    struct Unk0215a070 *splMgr;
-    struct Unk0215a070 *splManager;
+    struct ParticleEmitter *emitter;
+    struct EffectSystem *particleSys;
+    struct SPLManager *splMgr;
+    struct SPLManager *splManager;
 
     work = item->mWork;
     emitter = work->mSplashEmitter;
@@ -103,11 +103,11 @@ void RemoveShowerItem(struct ItemObject *item) {
         return;
     }
     particleSys = gEffects;
-    splMgr = particleSys ? particleSys->mUnk_00 : NULL;
+    splMgr = particleSys ? particleSys->mManager : NULL;
     if (!splMgr) {
         return;
     }
-    splManager = particleSys ? particleSys->mUnk_00 : NULL;
+    splManager = particleSys ? particleSys->mManager : NULL;
     SPLManager_DeleteEmitter(splManager, emitter);
     work->mSplashEmitter = NULL;
 }
@@ -116,7 +116,7 @@ BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
     struct ShowerWork *work;
 
     work = item->mWork;
-    if (GetFieldControl(item->mStatus.mControlIndex) != NULL && (data_02159e94->mTouch.mFlags & 1) != 0) {
+    if (GetFieldControl(item->mStatus.mControlIndex) != NULL && (gFieldControl->mTouch.mFlags & 1) != 0) {
         outStart->x = work->mSprayStart.x;
         outStart->y = work->mSprayStart.y;
         outStart->z = work->mSprayStart.z;
@@ -161,8 +161,8 @@ void EnterShowerItemState(struct ItemObject *item) {
             zeroPos->x = 0;
             zeroPos->y = 0;
             zeroPos->z = 0;
-            work->mSplashEmitter = SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : NULL, 0x29, &splashPos);
-            work->mSplashEmitter->mUnk_1c |= 2;
+            work->mSplashEmitter = SPLManager_CreateEmitter(gEffects ? gEffects->mManager : NULL, 0x29, &splashPos);
+            work->mSplashEmitter->mFlags |= 2;
             work->mWaterAlpha = 0;
             return;
     }
@@ -179,7 +179,7 @@ void UpdateShowerItemState2(struct ItemObject *item) {
     GetFieldControl(item->mStatus.mControlIndex);
     dog = GetDogObject(work->mDogIndex);
     GetDogPos(dog, &dogPos);
-    targetPos = data_02159e94->mCamera->mCamera.mPos;
+    targetPos = gFieldControl->mCamera->mCamera.mPos;
     distance = VEC_Distance(&targetPos, &dogPos);
     distance -= MulFixedRounded_inline(gShowerPlaneOffset, GetDogScale(dog));
     HoldItemAheadAtDistance(item, distance);
@@ -223,7 +223,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     s32 upZ;
     s32 upX;
     s32 hitParts;
-    struct Unk02081174 *splash;
+    struct ParticleEmitter *splash;
     Vec3 planePos;
     Vec3 planeNormal;
     Vec3 dogPos;
@@ -248,11 +248,11 @@ void UpdateShowerItemState3(struct ItemObject *item) {
         item->mMotion.mPos.y =
             MulFixedRounded_inline(gShowerHitRadius, GetDogScale(GetDogObject(GetShowerWork(item)->mDogIndex)));
     }
-    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
         PlayItemSound(&item->mSound, 5);
     }
-    penX = data_02159e94->mTouchOffsetX;
-    penY = data_02159e94->mTouchOffsetY + 0x60 << 0xc;
+    penX = gFieldControl->mTouchOffsetX;
+    penY = gFieldControl->mTouchOffsetY + 0x60 << 0xc;
     ratioX = (penX << 0xc) / 0x7f;
     ratioY = penY / 0xc0;
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
@@ -272,7 +272,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     axis.z = 0;
     tiltFixed = tilt * 0xb60b60b60bLL + 0x80000000000;
     RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, (u16) ((tiltFixed >> 32) >> 0xc));
-    if ((data_02159e94->mTouch.mFlags & 1) != 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
         SetVec3_inline(&frontAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
                        item->mMotion.mRotation.mRows[2].z);
         sprayStart = &work->mSprayStart;
@@ -298,7 +298,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
         SetShowerWaterAlpha(item, work->mWaterAlpha);
         PlayItemSoundLoop(&item->mSound, 6);
         if (hitParts == 0) {
-            work->mSplashEmitter->mUnk_1c |= 2;
+            work->mSplashEmitter->mFlags |= 2;
             return;
         }
         splashNormal.x = 0;
@@ -307,12 +307,12 @@ void UpdateShowerItemState3(struct ItemObject *item) {
         GetDogPos(dog, &splashPlanePos);
         splashPlanePos.z += MulFixedRounded_inline(gShowerSplashOffset, GetDogScale(dog));
         ComputeLinePlanePoint(&splashPos, sprayStart, sprayEnd, &splashPlanePos, &splashNormal);
-        work->mSplashEmitter->mUnk_1c &= ~2;
+        work->mSplashEmitter->mFlags &= ~2;
         splash = work->mSplashEmitter;
-        splash->mUnk_20.x = splashPos.x + splash->mUnk_18->mHeader->mPositionOffset.x;
-        splash->mUnk_20.y = splashPos.y + splash->mUnk_18->mHeader->mPositionOffset.y;
-        splash->mUnk_20.z = splashPos.z + splash->mUnk_18->mHeader->mPositionOffset.z;
-        work->mSplashEmitter->mUnk_54 = (s16) GetDogScale(dog);
+        splash->mPosition.x = splashPos.x + splash->mResource->mHeader->mPositionOffset.x;
+        splash->mPosition.y = splashPos.y + splash->mResource->mHeader->mPositionOffset.y;
+        splash->mPosition.z = splashPos.z + splash->mResource->mHeader->mPositionOffset.z;
+        work->mSplashEmitter->mSizeScale = (s16) GetDogScale(dog);
         PlayAreaLoopSoundAt(2, &splashPos);
     } else {
         work->mWaterAlpha -= 2;
@@ -320,6 +320,6 @@ void UpdateShowerItemState3(struct ItemObject *item) {
             work->mWaterAlpha = 0;
         }
         SetShowerWaterAlpha(item, work->mWaterAlpha);
-        work->mSplashEmitter->mUnk_1c |= 2;
+        work->mSplashEmitter->mFlags |= 2;
     }
 }

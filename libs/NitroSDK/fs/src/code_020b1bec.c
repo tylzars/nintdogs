@@ -85,14 +85,14 @@ void UpdatePenGrabbedItem(struct ItemObject *item) {
     holder = GetDogObject(item->mStatus.mHolderIndex);
     GetFieldControl(0);
     UpdateHeldItem(item);
-    control = data_02159e94;
+    control = gFieldControl;
     if ((control->mTouch.mFlags & 1) != 0) {
         touchPos = control->mTouchPos;
         item->mMotion.mPos.x = (item->mMotion.mPos.x >> 1) + (touchPos.x >> 1);
         item->mMotion.mPos.y = (item->mMotion.mPos.y >> 1) + (touchPos.y >> 1);
         item->mMotion.mPos.z = (item->mMotion.mPos.z >> 1) + (touchPos.z >> 1);
     }
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         RequestItemDogHold(item);
         return;
     }

@@ -148,7 +148,7 @@ void UpdateTutorialPracticeFieldState(struct FieldControl *control) {
 }
 
 void SetTutorialDogAction(s32 action) {
-    data_02159e94->mTutorialDogAction = action;
+    gFieldControl->mTutorialDogAction = action;
 }
 
 void NopDogHotelModeWork(void) {}
@@ -242,10 +242,10 @@ u16 *GetTrickMessageInsert(s32 tag, s32 variant) {
     text = gEmptyTrickText;
     switch (tag) {
         case 0x30002:
-            text = GetDogSaveData(GetDogObject(data_02159e94->mNamedDogIndex))->mName;
+            text = GetDogSaveData(GetDogObject(gFieldControl->mNamedDogIndex))->mName;
             break;
         case 0x30005:
-            dog = GetDogObject(data_02159e94->mNamedDogIndex);
+            dog = GetDogObject(gFieldControl->mNamedDogIndex);
             if (dog != NULL) {
                 text = GetDogSexWord(GetDogSex(dog), variant);
             }
@@ -261,7 +261,7 @@ s16 *SetLearnedTrick(s32 dogIndex, s32 trickIndex) {
     struct FieldControl *control;
     s16 *learned;
 
-    control = data_02159e94;
+    control = gFieldControl;
     learned = &control->mLearnedDogIndex;
     control->mLearnedDogIndex = dogIndex;
     learned[1] = trickIndex;
@@ -277,7 +277,7 @@ void UpdateTrickLearnedFieldState(struct FieldControl *control) {
             if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
-            if (gFieldSetup->mUnk_00 == 0x11) {
+            if (gFieldSetup->mMode == 0x11) {
                 OpenMessageWindow(2, 0xc53, NULL, GetTrickMessageInsert, NULL);
                 return;
             }
@@ -407,7 +407,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
                 default:
                     return;
                 case 0:
-                    if (gFieldSetup->mUnk_00 != 0x11) {
+                    if (gFieldSetup->mMode != 0x11) {
                         control->mRunStep = 1;
                         OpenMessageWindow(0, 0x4b0, 0, GetTrickMessageInsert, 0);
                     } else {
@@ -493,7 +493,7 @@ void UpdateTrickNamedFieldState(struct FieldControl *control) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            if (gFieldSetup->mUnk_00 != 0x11) {
+            if (gFieldSetup->mMode != 0x11) {
                 RequestFieldState(control, 2);
                 StartFieldLeave(control, 0);
             } else {

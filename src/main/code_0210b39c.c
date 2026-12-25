@@ -274,7 +274,7 @@ void TurnWindUpToyByTouch(struct ItemObject *item) {
 
     toy = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
-    input = data_02159e94;
+    input = gFieldControl;
     if ((input->mTouch.mFlags & 1) == 0) {
         return;
     }
@@ -365,7 +365,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
         ratio = FX_Div(toy->mEaseFrames, toy->mEaseFrameCount);
         BlendMtxRotation(&toy->mEaseStartMtx, &toy->mTargetMtx, &item->mMotion.mRotation, ratio);
     } else {
-        penFlags = data_02159e94->mTouch.mFlags;
+        penFlags = gFieldControl->mTouch.mFlags;
         if ((penFlags & 4) != 0 || gItemManager->mFreeItemsRequested != 0) {
             RequestItemFree(item);
             return;
@@ -374,7 +374,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
             prevWindAmount = toy->mWindAmount;
             work = item->mWork;
             GetFieldControl(item->mStatus.mControlIndex);
-            input = data_02159e94;
+            input = gFieldControl;
             penDeltaX = input->mTouchOffsetX;
             penDeltaY = input->mTouchOffsetY;
             if (GetAbsValue_inline(penDeltaX) < 2 && GetAbsValue_inline(penDeltaY) < 2) {
@@ -580,7 +580,7 @@ void UpdateWindUpToyState(struct ItemObject *item) {
                 RequestItemDrag(item);
                 work = item->mWork;
                 GetFieldControl(item->mStatus.mControlIndex);
-                input = data_02159e94;
+                input = gFieldControl;
                 penDeltaX = input->mTouchOffsetX;
                 penDeltaY = input->mTouchOffsetY;
                 if ((penDeltaX > 0 ? penDeltaX : -penDeltaX) < 2 && (penDeltaY > 0 ? penDeltaY : -penDeltaY) < 2) {

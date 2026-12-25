@@ -101,7 +101,7 @@ void FinishDogShow(struct DogShowModeWork *work) {
     s16 secondTotal;
     s16 thirdTotal;
 
-    penalty = (0x2710 - GetDogStat(GetDogObject(gFieldSetup->mUnk_0e), 7)) * 0xa;
+    penalty = (0x2710 - GetDogStat(GetDogObject(gFieldSetup->mDogIndex), 7)) * 0xa;
     for (judge = 0; judge < 3; judge = nextJudge) {
         divisor = 0x1f4;
         if (judge >= 2) {
@@ -178,9 +178,9 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             }
             work->mState = 0x803;
             work->mStateFrames = 0;
-            control = data_02159e94;
+            control = gFieldControl;
             control->mFlags |= 2;
-            SetSelectedDog(gFieldSetup->mUnk_0e);
+            SetSelectedDog(gFieldSetup->mDogIndex);
             StartDogShowRound(work);
             return;
         case 0x803:
@@ -191,7 +191,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             if (work->mStateFrames < 0x78) {
                 return;
             }
-            dog = GetDogObject(gFieldSetup->mUnk_0e);
+            dog = GetDogObject(gFieldSetup->mDogIndex);
             work->mState = 0x805;
             work->mStateFrames = 0;
             ShowDsRoundEnd();

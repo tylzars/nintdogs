@@ -18,7 +18,7 @@
 
 s32 gBathParticleScale = 0x1800;
 
-void UpdateBathEmitter39(struct Unk02081174 *emitter) {
+void UpdateBathEmitter39(struct ParticleEmitter *emitter) {
     void *dog;
     struct BathEmitters *bathEmitters;
     s32 level;
@@ -29,22 +29,22 @@ void UpdateBathEmitter39(struct Unk02081174 *emitter) {
     dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
     GetBathPartSphere(dog, 7, &pos, &extent);
-    emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = pos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = pos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = pos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = pos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = pos.z + emitter->mResource->mHeader->mPositionOffset.z;
     level = bathEmitters->mEmitter39Level;
     if (level == 0) {
-        emitter->mUnk_1c |= 2;
+        emitter->mFlags |= 2;
     } else {
-        emitter->mUnk_1c &= ~2;
-        emitter->mUnk_5c = (MUL_FIXED12_ROUNDED(level, -0x5a000) >> 0xc) + 0x64;
+        emitter->mFlags &= ~2;
+        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED(level, -0x5a000) >> 0xc) + 0x64;
     }
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mSizeScale = (s16) GetDogScale(dog);
     size = GetDogScale(dog);
-    emitter->mUnk_44 = (s16) MUL_FIXED12_ROUNDED(size, 0x30a);
+    emitter->mRadius = (s16) MUL_FIXED12_ROUNDED(size, 0x30a);
 }
 
-void UpdateBathEmitter55(struct Unk02081174 *emitter) {
+void UpdateBathEmitter55(struct ParticleEmitter *emitter) {
     void *dog;
     s32 axisY;
     s32 axisZ;
@@ -71,11 +71,11 @@ void UpdateBathEmitter55(struct Unk02081174 *emitter) {
     AddScaledVec3(MUL_FIXED12_ROUNDED(size2, -0xe66), &axis, &center, &start);
     SPLUtil_SetCylinderEmitterDir(emitter, &end, &start);
     size3 = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size3, 0xe66);
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mRadius = MUL_FIXED12_ROUNDED(size3, 0xe66);
+    emitter->mSizeScale = (s16) GetDogScale(dog);
 }
 
-void UpdateBathEmitter56And57(struct Unk02081174 *emitter) {
+void UpdateBathEmitter56And57(struct ParticleEmitter *emitter) {
     void *dog;
     s32 axisY;
     s32 axisZ;
@@ -100,15 +100,15 @@ void UpdateBathEmitter56And57(struct Unk02081174 *emitter) {
     size2 = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(size2, -0xc00), &axis, &center, &start);
     SPLUtil_SetCylinderEmitterDir(emitter, &end, &start);
-    emitter->mUnk_44 = (s16) GetDogScale(dog);
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mRadius = (s16) GetDogScale(dog);
+    emitter->mSizeScale = (s16) GetDogScale(dog);
 }
 
-static inline struct Unk02081174 *CreateBathEmitter(s32 resourceId, Vec3 *pos) {
-    struct Unk02111fc4 *effects;
+static inline struct ParticleEmitter *CreateBathEmitter(s32 resourceId, Vec3 *pos) {
+    struct EffectSystem *effects;
 
     effects = gEffects;
-    return SPLManager_CreateEmitter(effects ? effects->mUnk_00 : 0, resourceId, pos);
+    return SPLManager_CreateEmitter(effects ? effects->mManager : 0, resourceId, pos);
 }
 
 void CreateBathEmitters(s32 dogIndex) {
@@ -129,73 +129,73 @@ void CreateBathEmitters(s32 dogIndex) {
     size = GetDogScale(dog);
     gBathEmitters->mParticleScale = MUL_FIXED12_ROUNDED(size, scale);
     gBathEmitters->mEmitter42 = CreateBathEmitter(0x2a, &zeroPos);
-    gBathEmitters->mEmitter42->mUnk_6c = UpdateBathEmitter42;
+    gBathEmitters->mEmitter42->mUpdateCallback = UpdateBathEmitter42;
     gBathEmitters->mEmitter43Part1 = CreateBathEmitter(0x2b, &zeroPos);
-    gBathEmitters->mEmitter43Part1->mUnk_6c = UpdateBathEmitter43Part1;
+    gBathEmitters->mEmitter43Part1->mUpdateCallback = UpdateBathEmitter43Part1;
     gBathEmitters->mEmitter43Part2 = CreateBathEmitter(0x2b, &zeroPos);
-    gBathEmitters->mEmitter43Part2->mUnk_6c = UpdateBathEmitter43Part2;
+    gBathEmitters->mEmitter43Part2->mUpdateCallback = UpdateBathEmitter43Part2;
     gBathEmitters->mEmitter21 = CreateBathEmitter(0x15, &zeroPos);
-    gBathEmitters->mEmitter21->mUnk_6c = UpdateBathEmitter21;
+    gBathEmitters->mEmitter21->mUpdateCallback = UpdateBathEmitter21;
     gBathEmitters->mEmitter44 = CreateBathEmitter(0x2c, &zeroPos);
-    gBathEmitters->mEmitter44->mUnk_6c = UpdateBathEmitter44;
+    gBathEmitters->mEmitter44->mUpdateCallback = UpdateBathEmitter44;
     gBathEmitters->mEmitter45 = CreateBathEmitter(0x2d, &zeroPos);
-    gBathEmitters->mEmitter45->mUnk_6c = UpdateBathEmitter45;
+    gBathEmitters->mEmitter45->mUpdateCallback = UpdateBathEmitter45;
     gBathEmitters->mEmitter22 = CreateBathEmitter(0x16, &zeroPos);
-    gBathEmitters->mEmitter22->mUnk_6c = UpdateBathEmitter22;
+    gBathEmitters->mEmitter22->mUpdateCallback = UpdateBathEmitter22;
     gBathEmitters->mEmitter23 = CreateBathEmitter(0x17, &zeroPos);
-    gBathEmitters->mEmitter23->mUnk_6c = UpdateBathEmitter23;
+    gBathEmitters->mEmitter23->mUpdateCallback = UpdateBathEmitter23;
     gBathEmitters->mEmitter24 = CreateBathEmitter(0x18, &zeroPos);
-    gBathEmitters->mEmitter24->mUnk_6c = UpdateBathEmitter24;
+    gBathEmitters->mEmitter24->mUpdateCallback = UpdateBathEmitter24;
     gBathEmitters->mEmitter25 = CreateBathEmitter(0x19, &zeroPos);
-    gBathEmitters->mEmitter25->mUnk_6c = UpdateBathEmitter25;
+    gBathEmitters->mEmitter25->mUpdateCallback = UpdateBathEmitter25;
     gBathEmitters->mEmitter26 = CreateBathEmitter(0x1a, &zeroPos);
-    gBathEmitters->mEmitter26->mUnk_6c = UpdateBathEmitter26;
+    gBathEmitters->mEmitter26->mUpdateCallback = UpdateBathEmitter26;
     gBathEmitters->mEmitter36 = CreateBathEmitter(0x24, &zeroPos);
-    gBathEmitters->mEmitter36->mUnk_6c = UpdateBathEmitter36;
+    gBathEmitters->mEmitter36->mUpdateCallback = UpdateBathEmitter36;
     gBathEmitters->mEmitter37 = CreateBathEmitter(0x25, &zeroPos);
-    gBathEmitters->mEmitter37->mUnk_6c = UpdateBathEmitter37;
+    gBathEmitters->mEmitter37->mUpdateCallback = UpdateBathEmitter37;
     gBathEmitters->mEmitter38 = CreateBathEmitter(0x26, &zeroPos);
-    gBathEmitters->mEmitter38->mUnk_6c = UpdateBathEmitter38;
+    gBathEmitters->mEmitter38->mUpdateCallback = UpdateBathEmitter38;
     gBathEmitters->mEmitter39 = CreateBathEmitter(0x27, &zeroPos);
-    gBathEmitters->mEmitter39->mUnk_6c = UpdateBathEmitter39;
+    gBathEmitters->mEmitter39->mUpdateCallback = UpdateBathEmitter39;
     gBathEmitters->mEmitter55 = CreateBathEmitter(0x37, &zeroPos);
-    gBathEmitters->mEmitter55->mUnk_6c = UpdateBathEmitter55;
-    gBathEmitters->mEmitter55->mUnk_1c |= 2;
+    gBathEmitters->mEmitter55->mUpdateCallback = UpdateBathEmitter55;
+    gBathEmitters->mEmitter55->mFlags |= 2;
     gBathEmitters->mEmitter56 = CreateBathEmitter(0x38, &zeroPos);
-    gBathEmitters->mEmitter56->mUnk_6c = UpdateBathEmitter56And57;
-    gBathEmitters->mEmitter56->mUnk_1c |= 2;
+    gBathEmitters->mEmitter56->mUpdateCallback = UpdateBathEmitter56And57;
+    gBathEmitters->mEmitter56->mFlags |= 2;
     gBathEmitters->mEmitter57 = CreateBathEmitter(0x39, &zeroPos);
-    gBathEmitters->mEmitter57->mUnk_6c = UpdateBathEmitter56And57;
-    gBathEmitters->mEmitter57->mUnk_1c |= 2;
+    gBathEmitters->mEmitter57->mUpdateCallback = UpdateBathEmitter56And57;
+    gBathEmitters->mEmitter57->mFlags |= 2;
 }
 
 void DeleteBathEmitters(void) {
     s16 i;
-    struct Unk02081174 *cleared;
-    struct Unk02081174 *emitter;
-    struct Unk02111fc4 *effects;
-    struct Unk0215a070 *manager;
+    struct ParticleEmitter *cleared;
+    struct ParticleEmitter *emitter;
+    struct EffectSystem *effects;
+    struct SPLManager *manager;
     s16 j;
-    struct Unk02081174 *cleared2;
-    struct Unk02081174 *emitter2;
-    struct Unk02111fc4 *effects2;
-    struct Unk0215a070 *manager2;
-    struct Unk02081174 *emitter55;
-    struct Unk02111fc4 *effects55;
-    struct Unk0215a070 *manager55;
-    struct Unk02081174 *emitter56;
-    struct Unk02111fc4 *effects56;
-    struct Unk0215a070 *manager56;
-    struct Unk02081174 *emitter57;
-    struct Unk02111fc4 *effects57;
-    struct Unk0215a070 *manager57;
+    struct ParticleEmitter *cleared2;
+    struct ParticleEmitter *emitter2;
+    struct EffectSystem *effects2;
+    struct SPLManager *manager2;
+    struct ParticleEmitter *emitter55;
+    struct EffectSystem *effects55;
+    struct SPLManager *manager55;
+    struct ParticleEmitter *emitter56;
+    struct EffectSystem *effects56;
+    struct SPLManager *manager56;
+    struct ParticleEmitter *emitter57;
+    struct EffectSystem *effects57;
+    struct SPLManager *manager57;
 
     cleared = NULL;
     for (i = 0; i < 0xb; i++) {
         emitter = (&gBathEmitters->mEmitter42)[i];
         if (emitter != NULL) {
             effects = gEffects;
-            manager = effects != NULL ? effects->mUnk_00 : NULL;
+            manager = effects != NULL ? effects->mManager : NULL;
             SPLManager_DeleteEmitter(manager, emitter);
             (&gBathEmitters->mEmitter42)[i] = cleared;
         }
@@ -205,7 +205,7 @@ void DeleteBathEmitters(void) {
         emitter2 = (&gBathEmitters->mEmitter36)[j];
         if (emitter2 != NULL) {
             effects2 = gEffects;
-            manager2 = effects2 != NULL ? effects2->mUnk_00 : NULL;
+            manager2 = effects2 != NULL ? effects2->mManager : NULL;
             SPLManager_DeleteEmitter(manager2, emitter2);
             (&gBathEmitters->mEmitter36)[j] = cleared2;
         }
@@ -213,14 +213,14 @@ void DeleteBathEmitters(void) {
     emitter55 = gBathEmitters->mEmitter55;
     if (emitter55 != NULL) {
         effects55 = gEffects;
-        manager55 = effects55 != NULL ? effects55->mUnk_00 : NULL;
+        manager55 = effects55 != NULL ? effects55->mManager : NULL;
         SPLManager_DeleteEmitter(manager55, emitter55);
         gBathEmitters->mEmitter55 = NULL;
     }
     emitter56 = gBathEmitters->mEmitter56;
     if (emitter56 != NULL) {
         effects56 = gEffects;
-        manager56 = effects56 != NULL ? effects56->mUnk_00 : NULL;
+        manager56 = effects56 != NULL ? effects56->mManager : NULL;
         SPLManager_DeleteEmitter(manager56, emitter56);
         gBathEmitters->mEmitter56 = NULL;
     }
@@ -229,7 +229,7 @@ void DeleteBathEmitters(void) {
         return;
     }
     effects57 = gEffects;
-    manager57 = effects57 != NULL ? effects57->mUnk_00 : NULL;
+    manager57 = effects57 != NULL ? effects57->mManager : NULL;
     SPLManager_DeleteEmitter(manager57, emitter57);
     gBathEmitters->mEmitter57 = NULL;
 }
@@ -250,25 +250,25 @@ s32 GetBathEmitterColor(s32 ratio) {
 }
 
 void SetBathEmitter55Emitting(s32 emitting) {
-    struct Unk02081174 *emitter;
+    struct ParticleEmitter *emitter;
 
     emitter = gBathEmitters->mEmitter55;
     if (!emitter) {
         return;
     }
-    emitter->mUnk_1c_1 = emitting == 0;
+    emitter->mEmissionStopped = emitting == 0;
 }
 
 void SetBathEmitters56And57Emitting(s32 emitting) {
-    struct Unk02081174 *emitter;
+    struct ParticleEmitter *emitter;
 
     emitter = gBathEmitters->mEmitter56;
     if (emitter) {
-        emitter->mUnk_1c_1 = emitting == 0;
+        emitter->mEmissionStopped = emitting == 0;
     }
     emitter = gBathEmitters->mEmitter57;
     if (!emitter) {
         return;
     }
-    emitter->mUnk_1c_1 = emitting == 0;
+    emitter->mEmissionStopped = emitting == 0;
 }

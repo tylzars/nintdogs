@@ -14,7 +14,7 @@
 #include "code_02085a98.h"
 #include "code_02084164.h"
 
-void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s32 unused) {
+void UpdateParticleEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr, s32 unused) {
     ParticleInstance *next;
     struct ParticleResource *resource;
     ParticleResourceHeader *header;
@@ -37,14 +37,14 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
     s32 childIndex;
     s32 behaviorIndex;
     s32 animCount;
-    void (*callback)(struct Unk02081174 *);
+    void (*callback)(struct ParticleEmitter *);
     u8 animTime[2];
     ParticleResourceFlags flags;
     struct ParticleAnimEntry animTable[4];
     struct ParticleAnimEntry childAnimTable[4];
     Vec3 accel;
 
-    resource = emtr->mUnk_18;
+    resource = emtr->mResource;
     header = resource->mHeader;
     childAnim = resource->mChildAnim;
     animCount = 0;
@@ -52,9 +52,9 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
     behaviorCount = resource->mBehaviorCount;
     dragFactor = header->mDragFactor + 0x180;
     emitFrameCount = header->mEmitFrameCount;
-    if ((emitFrameCount == 0 || emtr->mUnk_38 < emitFrameCount) && emtr->mUnk_38 % emtr->mUnk_5c == 0) {
-        if (emtr->mUnk_1c_0 == 0 && emtr->mUnk_1c_1 == 0 && emtr->mUnk_1c_4 != 0) {
-            SPLEmitter_EmitParticles(emtr, &mgr->mUnk_14);
+    if ((emitFrameCount == 0 || emtr->mAge < emitFrameCount) && emtr->mAge % emtr->mEmitInterval == 0) {
+        if (emtr->mEnding == 0 && emtr->mEmissionStopped == 0 && emtr->mStarted != 0) {
+            SPLEmitter_EmitParticles(emtr, &mgr->mFreeParticles);
         }
     }
     if (flags.mHasScaleAnim != 0) {
@@ -81,7 +81,7 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             animCount++;
         }
     }
-    particle = emtr->mUnk_08.mFront;
+    particle = emtr->mParticles.mFront;
     if (particle) {
         followEmitter = flags.mFollowEmitter;
         hasChildAnim = flags.mHasChildAnim;
@@ -96,7 +96,7 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             accel.y = 0;
             accel.x = 0;
             if (followEmitter != 0) {
-                particle->mEmitterPosition = emtr->mUnk_20;
+                particle->mEmitterPosition = emtr->mPosition;
             }
             for (index = 0; index < behaviorCount; index++) {
                 resource->mBehaviors[index].mApply(resource->mBehaviors[index].mData, particle, &accel);
@@ -108,18 +108,18 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             particle->mVelocity.x += accel.x;
             particle->mVelocity.y += accel.y;
             particle->mVelocity.z += accel.z;
-            particle->mOffset.x += particle->mVelocity.x + emtr->mUnk_2c.x;
-            particle->mOffset.y += particle->mVelocity.y + emtr->mUnk_2c.y;
-            particle->mOffset.z += particle->mVelocity.z + emtr->mUnk_2c.z;
+            particle->mOffset.x += particle->mVelocity.x + emtr->mParticleShift.x;
+            particle->mOffset.y += particle->mVelocity.y + emtr->mParticleShift.y;
+            particle->mOffset.z += particle->mVelocity.z + emtr->mParticleShift.z;
             if (hasChildAnim != 0) {
                 life = particle->mLife << 0xc;
                 startRate = childAnim->mStartLifeRate << 0xc;
                 childAge = (particle->mAge << 0xc) - (MUL_FIXED12_ROUNDED(life, startRate) >> 8);
                 if (childAge >= 0 && (childAge >> 0xc) % childAnim->mInterval == 0) {
-                    SPLEmitter_EmitChildren(particle, emtr, &mgr->mUnk_14);
+                    SPLEmitter_EmitChildren(particle, emtr, &mgr->mFreeParticles);
                 }
             }
-            if (emtr->mUnk_18->mHeader->mFlags.mFixedPolygonId) {
+            if (emtr->mResource->mHeader->mFlags.mFixedPolygonId) {
                 particle->mPolygonId = mgr->mPolygonIDFix;
             } else {
                 particle->mPolygonId = mgr->mPolygonIDCurrent;
@@ -130,7 +130,7 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             }
             particle->mAge++;
             if (particle->mAge > particle->mLife) {
-                SPLList_PushFront(&mgr->mUnk_14, SPLList_Erase(&emtr->mUnk_08, particle));
+                SPLList_PushFront(&mgr->mFreeParticles, SPLList_Erase(&emtr->mParticles, particle));
             }
             particle = next;
         } while (particle);
@@ -147,7 +147,7 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             childAnimTable[childAnimCount].mTimeIndex = 0;
             childAnimCount++;
         }
-        child = emtr->mUnk_10.mFront;
+        child = emtr->mChildParticles.mFront;
         if (childAnim->mUseBehaviors == 0) {
             behaviorCount = 0;
         }
@@ -161,7 +161,7 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             accel.y = 0;
             accel.x = 0;
             if (childAnim->mFollowEmitter != 0) {
-                child->mEmitterPosition = emtr->mUnk_20;
+                child->mEmitterPosition = emtr->mPosition;
             }
             for (behaviorIndex = 0; behaviorIndex < behaviorCount; behaviorIndex++) {
                 resource->mBehaviors[behaviorIndex].mApply(resource->mBehaviors[behaviorIndex].mData, child, &accel);
@@ -173,10 +173,10 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             child->mVelocity.x += accel.x;
             child->mVelocity.y += accel.y;
             child->mVelocity.z += accel.z;
-            child->mOffset.x += child->mVelocity.x + emtr->mUnk_2c.x;
-            child->mOffset.y += child->mVelocity.y + emtr->mUnk_2c.y;
-            child->mOffset.z += child->mVelocity.z + emtr->mUnk_2c.z;
-            if (emtr->mUnk_18->mHeader->mFlags.mFixedChildPolygonId) {
+            child->mOffset.x += child->mVelocity.x + emtr->mParticleShift.x;
+            child->mOffset.y += child->mVelocity.y + emtr->mParticleShift.y;
+            child->mOffset.z += child->mVelocity.z + emtr->mParticleShift.z;
+            if (emtr->mResource->mHeader->mFlags.mFixedChildPolygonId) {
                 child->mPolygonId = mgr->mPolygonIDFix;
             } else {
                 child->mPolygonId = mgr->mPolygonIDCurrent;
@@ -187,13 +187,13 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             }
             child->mAge++;
             if (child->mAge > child->mLife) {
-                SPLList_PushFront(&mgr->mUnk_14, SPLList_Erase(&emtr->mUnk_10, child));
+                SPLList_PushFront(&mgr->mFreeParticles, SPLList_Erase(&emtr->mChildParticles, child));
             }
             child = nextChild;
         }
     }
-    emtr->mUnk_38++;
-    callback = emtr->mUnk_6c;
+    emtr->mAge++;
+    callback = emtr->mUpdateCallback;
     if (callback == NULL) {
         return;
     }

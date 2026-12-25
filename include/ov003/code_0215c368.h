@@ -4,11 +4,11 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk02081174;
+struct ParticleEmitter;
 struct DogObject;
 
-extern void (*gDogEmitter16Callbacks[])(struct Unk02081174 *);
-extern void (*gDogEmitter15Callbacks[])(struct Unk02081174 *);
+extern void (*gDogEmitter16Callbacks[])(struct ParticleEmitter *);
+extern void (*gDogEmitter15Callbacks[])(struct ParticleEmitter *);
 
 void EnterDogState293(struct DogObject *dog);
 void EnterDogState292(struct DogObject *dog);

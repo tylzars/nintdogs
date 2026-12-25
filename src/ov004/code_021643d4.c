@@ -1282,11 +1282,11 @@ void UpdateDogRoadLookAtCamera(struct DogObject *dog) {
     s32 subPose;
     struct CameraPosVec cameraPos;
 
-    if (IsFirstLeadHeld() == 0 && (data_02159e94->mTouch.mFlags & 2) != 0) {
+    if (IsFirstLeadHeld() == 0 && (gFieldControl->mTouch.mFlags & 2) != 0) {
         dog->mStateCounter = 0;
     }
     if (dog->mStateCounter < 0x64) {
-        cameraPos.mPos = data_02159e94->mCamera->mCamera.mPos;
+        cameraPos.mPos = gFieldControl->mCamera->mCamera.mPos;
         subPose = GetDogAnimSubPose(dog);
         switch (subPose) {
             case 0:
@@ -1380,7 +1380,7 @@ BOOL UpdateDogRoadStop(struct DogObject *dog, s32 pose, s32 leaveAtAnimEnd) {
     if (isStarted != 0) {
         return TRUE;
     }
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (TryRoadStopSetState1213_inline(dog, item) != 0) {
         return TRUE;
@@ -1433,7 +1433,7 @@ void UpdateDogRoadStopToState(struct DogObject *dog, s32 pose, s32 nextState, s3
     if (isStarted != 0) {
         return;
     }
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (TryRoadStopSetState1213_inline(dog, item) != 0) {
         SetDogState(dog, nextState);
@@ -1514,7 +1514,7 @@ BOOL UpdateDogRoadWalk(struct DogObject *dog, s32 shouldCheckItem) {
         return TRUE;
     }
     if (shouldCheckItem != 0) {
-        itemIndex = data_02159e94->mItemIndex;
+        itemIndex = gFieldControl->mItemIndex;
         if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
             item = NULL;
         } else {
@@ -1748,7 +1748,7 @@ void UpdateDogState1213(struct DogObject *dog) {
     s32 bodySize;
     s16 moveKind;
 
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
         item = NULL;
     } else {
@@ -1822,7 +1822,7 @@ void UpdateDogState1214(struct DogObject *dog) {
     s32 isStarted;
     u16 oddsByKind[5];
 
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     dog->mEventValue = 0;
     dog->mPos.x -= dog->mEventValue;
@@ -1889,7 +1889,7 @@ void UpdateDogState1215(struct DogObject *dog) {
     s32 isStarted;
     u16 oddsByKind[5];
 
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     dog->mEventValue = 0;
     dog->mPos.x -= dog->mEventValue;
@@ -1956,7 +1956,7 @@ void UpdateDogState1217And1218(struct DogObject *dog, s32 walkFlags) {
     s32 isItemTaken;
     u16 oddsByKind[5];
 
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     dog->mEventValue = 0;
     dog->mPos.x -= dog->mEventValue;
@@ -2054,7 +2054,7 @@ void UpdateDogState1216(struct DogObject *dog) {
     s32 bodySize2;
     u16 oddsByKind[5];
 
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
         item = NULL;
     } else {
@@ -2164,7 +2164,7 @@ void UpdateDogState1219(struct DogObject *dog) {
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (item) {
         moveTarget = &dog->mMoveTargetPos;
@@ -2258,11 +2258,11 @@ void UpdateDogState1219(struct DogObject *dog) {
 void UpdateDogState1220(struct DogObject *dog) {
     s32 itemIndex;
     struct ItemObject *item;
-    struct Unk0215a070 *splManager;
+    struct SPLManager *splManager;
     s32 isStarted;
     u16 oddsByKind[5];
 
-    itemIndex = data_02159e94->mItemIndex;
+    itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     dog->mEventValue = 0;
     dog->mPos.x -= dog->mEventValue;
@@ -2280,7 +2280,7 @@ void UpdateDogState1220(struct DogObject *dog) {
             if (gDogEffectFrames11[dog->mStateValue] == -1) {
                 dog->mStateValue = 0;
             }
-            splManager = gEffects ? gEffects->mUnk_00 : NULL;
+            splManager = gEffects ? gEffects->mManager : NULL;
             CreateEmitterAtOrigin(splManager, 0x65, gDogFloorEmitterCallbacks[dog->mDogIndex]);
             PlayDogEventSound(&dog->mSound, -2, 0);
         }
@@ -2460,7 +2460,7 @@ void UpdateDogState1155To1157(struct DogObject *dog, s32 placeIndex) {
     s32 dogScale;
     s16 emitterScale;
     s16 i;
-    struct Unk02081174 *emitter;
+    struct ParticleEmitter *emitter;
     s32 stopKind;
 
     dog->mEventValue = 0;
@@ -2481,7 +2481,7 @@ void UpdateDogState1155To1157(struct DogObject *dog, s32 placeIndex) {
         dog->mStateValue = CreateDogEmitter(dog, 0x2f, 2, 1, 4, 0, &emitterOffsets.mOffsets[placeIndex], NULL, 0);
         for (i = 0; i < 2; i++) {
             emitter = dog->mEmitters[(&dog->mStep)[i]];
-            emitter->mUnk_50 = emitterScale;
+            emitter->mAxisSpeed = emitterScale;
         }
     }
     if (dog->mStateFrames == 0x3c && IsTakeWalkActive() != 0 && dog->mAction == 0x4e) {

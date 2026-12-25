@@ -111,7 +111,7 @@ static inline void UpdateDogAnimParticle_inline(struct DogObject *dog, s32 isLea
     if (dog->mNextAnimIds[0] == 0x113 && IsDogAnimFrame(dog, 0x13) != 0 && GetDogStat(dog, 7) >> 9 < 5 &&
         (slot = CreateDogSizedEmitter(dog, 0x3e, 2, 0, 0)) != -1) {
         scale = GetDogScale(dog);
-        dog->mEmitters[slot]->mUnk_44 = MUL_FIXED12_ROUNDED_S64(scale, 0xe66);
+        dog->mEmitters[slot]->mRadius = MUL_FIXED12_ROUNDED_S64(scale, 0xe66);
     }
     if (isLeaving == 0 && IsDogAnimFrame(dog, 0x45) == 0) {
         return;
@@ -232,7 +232,7 @@ static inline void UpdateDogRandomParticle121_inline(struct DogObject *dog) {
             case 0x5e:
                 if (IsDogAnimFrame(dog, 1) != 0 || IsDogAnimFrame(dog, 0xd) != 0) {
                     if (PickRandomBelow_inline(0x64) < 0x64 - level * 0xf) {
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x32,
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x32,
                                               gEmitter50Point1Callbacks[dog->mDogIndex]);
                     }
                 }
@@ -242,7 +242,7 @@ static inline void UpdateDogRandomParticle121_inline(struct DogObject *dog) {
             case 0x5f:
                 if (IsDogAnimFrame(dog, 1) != 0 || IsDogAnimFrame(dog, 0xd) != 0) {
                     if (PickRandomBelow_inline(0x64) < 0x64 - level * 0xf) {
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x32,
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x32,
                                               gEmitter50Point0Callbacks[dog->mDogIndex]);
                     }
                 }
@@ -1127,7 +1127,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
     dog = object;
     UpdateDogTarget(object, 1);
     if (PickRandomBelow_inline(0x1f4) == 0) {
-        mode = gFieldSetup->mUnk_00;
+        mode = gFieldSetup->mMode;
         if (mode == 0xc || mode == 0x8003) {
             pick = PickRandomBelow_inline(gMapToolData->mEntryGroups[11].mCount);
             target = GetMapToolEntry(0xb, pick);
@@ -1153,7 +1153,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
     if (TryStartDogAction(object, 0, 1) != 0) {
         return;
     }
-    if (gFieldSetup->mUnk_00 == 0 && func_0202dfe4(object) == 0 && dog->mCounters.mBringDelayTimer == 0 &&
+    if (gFieldSetup->mMode == 0 && func_0202dfe4(object) == 0 && dog->mCounters.mBringDelayTimer == 0 &&
         TryStartDogBringing(dog->mDogIndex) != 0) {
         return;
     }
@@ -2276,7 +2276,7 @@ void UpdateDogState1144(struct DogObject *dog) {
     PlayAmbientEffect(0x3c);
     ClearDogAction(dog);
     SetDogState(dog, 0x47a);
-    if (gFieldSetup->mUnk_00 != 0) {
+    if (gFieldSetup->mMode != 0) {
         return;
     }
     StartBroughtItemTimer(dog->mDogIndex);
@@ -2436,7 +2436,7 @@ s32 MoveDogTowardCamera(struct DogObject *dog) {
     Vec3 *lookTarget;
     Vec3 cameraDir;
 
-    if (gFieldSetup->mUnk_00 == 9) {
+    if (gFieldSetup->mMode == 9) {
         dog->mMoveTargetPos.x = 0;
         dog->mMoveTargetPos.y = 0;
         dog->mMoveTargetPos.z = 0x2000;
@@ -2453,7 +2453,7 @@ s32 MoveDogTowardCamera(struct DogObject *dog) {
     }
     faceTarget = &dog->mFaceTargetPos;
     lookTarget = &dog->mLookTargetPos;
-    *faceTarget = data_02159e94->mCamera->mCamera.mPos;
+    *faceTarget = gFieldControl->mCamera->mCamera.mPos;
     *lookTarget = *faceTarget;
     return UpdateDogWalkToTarget(dog, 0x300);
 }
@@ -2534,7 +2534,7 @@ void UpdateDogState1150(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    if (gFieldSetup->mUnk_00 == 9) {
+    if (gFieldSetup->mMode == 9) {
         MoveMusicVolumeEx(0x7f, 0x3c);
     }
     if (IsDogDoingTrick(dog, 0x46) != 0) {
@@ -2561,7 +2561,7 @@ void UpdateDogState1151(struct DogObject *dog) {
             break;
         case 2:
             dog->mLookMode = 7;
-            dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+            dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
             dog->mSwingKind = 1;
             if (dog->mNextAnimIds[1] == 0x61) {
                 if (IsDogLayerAnimAtEnd(dog, 1) == 0) {
@@ -2577,7 +2577,7 @@ void UpdateDogState1151(struct DogObject *dog) {
         case 3:
             if (dog->mStateFrames < 200) {
                 dog->mLookMode = 5;
-                dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+                dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
                 dog->mWinkKind = 2;
             } else {
                 dog->mLookMode = 9;
@@ -3381,15 +3381,15 @@ void ResetDogEmitterSlots(void *owner) {
     }
 }
 
-static inline void SetEmitterPos(struct Unk02081174 *emitter, Vec3 *base) {
-    emitter->mUnk_20.x = base->x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = base->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = base->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+static inline void SetEmitterPos(struct ParticleEmitter *emitter, Vec3 *base) {
+    emitter->mPosition.x = base->x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = base->y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = base->z + emitter->mResource->mHeader->mPositionOffset.z;
 }
 
 void UpdateDogEmitters(struct DogObject *dog) {
     s16 i;
-    struct Unk02081174 *emitter;
+    struct ParticleEmitter *emitter;
     s32 tanHalfFov;
     s32 halfHeight;
     s32 unitScale;
@@ -3422,14 +3422,14 @@ void UpdateDogEmitters(struct DogObject *dog) {
                     forward = -dog->mEmitterOffsets[i].z;
                     halfHeight = MUL_FIXED12_ROUNDED(forward, tanHalfFov);
                     unitScale = MUL_FIXED12_ROUNDED(halfHeight, 0x2b);
-                    worldPos = data_02159e94->mCamera->mCamera.mPos;
+                    worldPos = gFieldControl->mCamera->mCamera.mPos;
                     AddScaledVec3(unitScale * dog->mEmitterOffsets[i].x >> 12, &cameraRight, &worldPos, &worldPos);
                     AddScaledVec3(unitScale * dog->mEmitterOffsets[i].y >> 12, &cameraUp, &worldPos, &worldPos);
                     AddScaledVec3(dog->mEmitterOffsets[i].z, &cameraBack, &worldPos, &worldPos);
                     emitter = dog->mEmitters[i];
-                    emitter->mUnk_20.x = worldPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-                    emitter->mUnk_20.y = worldPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-                    emitter->mUnk_20.z = worldPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+                    emitter->mPosition.x = worldPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+                    emitter->mPosition.y = worldPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+                    emitter->mPosition.z = worldPos.z + emitter->mResource->mHeader->mPositionOffset.z;
                     break;
                 case 2:
                     SetEmitterPos(emitter, &dog->mWaistPos);
@@ -3442,7 +3442,7 @@ void UpdateDogEmitters(struct DogObject *dog) {
                     break;
                 case 5:
                     SPLUtil_SetCylinderEmitterDir(emitter, &dog->mChestPos, &dog->mWaistTailOffsetPos[1]);
-                    dog->mEmitters[i]->mUnk_44 = (s16) GetDogScale(dog);
+                    dog->mEmitters[i]->mRadius = (s16) GetDogScale(dog);
                     break;
             }
             if (dog->mEmitterAxisModes[i] == 1) {
@@ -3456,14 +3456,14 @@ void UpdateDogEmitters(struct DogObject *dog) {
                 shortDir.y = axisDir.y;
                 shortDir.z = axisDir.z;
                 emitter = dog->mEmitters[i];
-                emitter->mUnk_3c = shortDir;
+                emitter->mDirection = shortDir;
             }
             switch (dog->mEmitterSizeModes[i]) {
                 case 1:
-                    dog->mEmitters[i]->mUnk_54 = dog->mEmitterSizes[i];
+                    dog->mEmitters[i]->mSizeScale = dog->mEmitterSizes[i];
                     break;
                 case 2:
-                    dog->mEmitters[i]->mUnk_54 = (s16) GetDogScale(dog);
+                    dog->mEmitters[i]->mSizeScale = (s16) GetDogScale(dog);
                     break;
             }
         }
@@ -3471,35 +3471,38 @@ void UpdateDogEmitters(struct DogObject *dog) {
 }
 
 Vec3 gEmitterLeftOffset = {-4096, -1229, 0x1000};
-void (*gDogEmitter16Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter16, SetupDog1Emitter16, SetupDog2Emitter16};
-void (*gEmitter50Point1Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter50Point1, SetupDog1Emitter50Point1,
-                                                              SetupDog2Emitter50Point1};
-void (*gEmitter109Point2Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter109Point2, SetupDog1Emitter109Point2,
-                                                               SetupDog2Emitter109Point2};
-void (*gEmitter50Point0Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter50Point0, SetupDog1Emitter50Point0,
-                                                              SetupDog2Emitter50Point0};
+void (*gDogEmitter16Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter16, SetupDog1Emitter16,
+                                                               SetupDog2Emitter16};
+void (*gEmitter50Point1Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter50Point1, SetupDog1Emitter50Point1,
+                                                                  SetupDog2Emitter50Point1};
+void (*gEmitter109Point2Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter109Point2, SetupDog1Emitter109Point2,
+                                                                   SetupDog2Emitter109Point2};
+void (*gEmitter50Point0Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter50Point0, SetupDog1Emitter50Point0,
+                                                                  SetupDog2Emitter50Point0};
 Vec3 gEmitterRightOffset = {0x1000, -1229, 0x1000};
-void (*gEmitter109Point1Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter109Point1, SetupDog1Emitter109Point1,
-                                                               SetupDog2Emitter109Point1};
-void (*gEmitter108Point1Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter108Point1, SetupDog1Emitter108Point1,
-                                                               SetupDog2Emitter108Point1};
-void (*gDogFloorEmitterCallbacks[3])(struct Unk02081174 *) = {SetupDog0FloorEmitter, SetupDog1FloorEmitter,
-                                                              SetupDog2FloorEmitter};
-void (*gEmitter108Point0Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter108Point0, SetupDog1Emitter108Point0,
-                                                               SetupDog2Emitter108Point0};
-void (*gAboveDogEmitterCallbacks[3])(struct Unk02081174 *) = {SetupEmitterAboveDog0, SetupEmitterAboveDog1,
-                                                              SetupEmitterAboveDog2};
-void (*gRightOfDogEmitterCallbacks[3])(struct Unk02081174 *) = {SetupEmitterRightOfDog0, SetupEmitterRightOfDog1,
-                                                                SetupEmitterRightOfDog2};
+void (*gEmitter109Point1Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter109Point1, SetupDog1Emitter109Point1,
+                                                                   SetupDog2Emitter109Point1};
+void (*gEmitter108Point1Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter108Point1, SetupDog1Emitter108Point1,
+                                                                   SetupDog2Emitter108Point1};
+void (*gDogFloorEmitterCallbacks[3])(struct ParticleEmitter *) = {SetupDog0FloorEmitter, SetupDog1FloorEmitter,
+                                                                  SetupDog2FloorEmitter};
+void (*gEmitter108Point0Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter108Point0, SetupDog1Emitter108Point0,
+                                                                   SetupDog2Emitter108Point0};
+void (*gAboveDogEmitterCallbacks[3])(struct ParticleEmitter *) = {SetupEmitterAboveDog0, SetupEmitterAboveDog1,
+                                                                  SetupEmitterAboveDog2};
+void (*gRightOfDogEmitterCallbacks[3])(struct ParticleEmitter *) = {SetupEmitterRightOfDog0, SetupEmitterRightOfDog1,
+                                                                    SetupEmitterRightOfDog2};
 Vec3 gEmitterAboveOffset = {0, 0x1000, 0x1000};
-void (*gLeftOfDogEmitterCallbacks[3])(struct Unk02081174 *) = {SetupEmitterLeftOfDog0, SetupEmitterLeftOfDog1,
-                                                               SetupEmitterLeftOfDog2};
-void (*gEmitter109Point0Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter109Point0, SetupDog1Emitter109Point0,
-                                                               SetupDog2Emitter109Point0};
-void (*gDogEmitter15Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter15, SetupDog1Emitter15, SetupDog2Emitter15};
-void (*gEmitter108Point2Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter108Point2, SetupDog1Emitter108Point2,
-                                                               SetupDog2Emitter108Point2};
-void (*gDogEmitter51Callbacks[3])(struct Unk02081174 *) = {SetupDog0Emitter51, SetupDog1Emitter51, SetupDog2Emitter51};
+void (*gLeftOfDogEmitterCallbacks[3])(struct ParticleEmitter *) = {SetupEmitterLeftOfDog0, SetupEmitterLeftOfDog1,
+                                                                   SetupEmitterLeftOfDog2};
+void (*gEmitter109Point0Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter109Point0, SetupDog1Emitter109Point0,
+                                                                   SetupDog2Emitter109Point0};
+void (*gDogEmitter15Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter15, SetupDog1Emitter15,
+                                                               SetupDog2Emitter15};
+void (*gEmitter108Point2Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter108Point2, SetupDog1Emitter108Point2,
+                                                                   SetupDog2Emitter108Point2};
+void (*gDogEmitter51Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter51, SetupDog1Emitter51,
+                                                               SetupDog2Emitter51};
 struct ActionTrick data_021386ac[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1190, 1190}};
 struct ActionTrick data_02138634[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 939, 939}};
 struct ActionTrick data_02138684[2] = {{0, 1, 0, 0, 0, -1, -1}, {0, 1, 0, 0, 0, -1, -1}};
@@ -3628,7 +3631,7 @@ struct ActionTrick data_02138e70[10] = {{0, 1, 4, 1, 0, -1, -1},   {0, 1, 4, 1, 
                                         {0, 1, 4, 1, 2, 447, 447}, {0, 1, 4, 1, 3, 448, 448}, {0, 1, 4, 1, 4, 449, 449},
                                         {0, 1, 4, 1, 5, 450, 450}, {0, 1, 4, 1, 6, 451, 451}, {0, 1, 4, 1, 7, 452, 452},
                                         {0, 1, 4, 1, 8, 453, 453}};
-struct ActionTrickTable data_02138ed4 = {
+struct ActionTrickTable gDogTrickVariantTables = {
     {data_02138684, data_02138be4, data_02138e70, data_0213899c, data_02138afc, data_02138b7c, data_0213885c,
      data_02138b9c, data_021389dc, data_02138a5c, data_02138d30, data_02138dcc, data_02138d64, data_02138abc,
      data_021388fc, data_02138c84, data_02138cac, data_02138b5c, data_02138b3c, data_02138580, data_02138648,
@@ -3678,7 +3681,7 @@ s32 CreateDogEmitter(void *owner, s32 resourceId, s32 sizeMode, s32 axisMode, s3
     if (i == -1) {
         return -1;
     }
-    emitter = SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : NULL, resourceId, &dog->mPos);
+    emitter = SPLManager_CreateEmitter(gEffects ? gEffects->mManager : NULL, resourceId, &dog->mPos);
     dog->mEmitters[i] = emitter;
     dog->mEmitterResourceIds[i] = resourceId;
     dog->mEmitterSizeModes[i] = sizeMode;
@@ -3717,7 +3720,7 @@ s32 CreateDogSizedEmitter(void *owner, s32 resourceId, s32 anchor, void *offset,
 void DeleteDogEmitter(void *owner, s32 slot) {
     struct DogObject *dog;
     ParticleInstance *particle;
-    struct Unk02081174 *emitter;
+    struct ParticleEmitter *emitter;
 
     dog = owner;
     emitter = dog->mEmitters[slot];
@@ -3725,14 +3728,14 @@ void DeleteDogEmitter(void *owner, s32 slot) {
         return;
     }
     if (dog->mEmitterKillsParticles[slot] != 0) {
-        for (particle = emitter->mUnk_08.mFront; particle; particle = particle->mNext) {
+        for (particle = emitter->mParticles.mFront; particle; particle = particle->mNext) {
             particle->mAge = particle->mLife;
         }
-        for (particle = emitter->mUnk_10.mFront; particle; particle = particle->mNext) {
+        for (particle = emitter->mChildParticles.mFront; particle; particle = particle->mNext) {
             particle->mAge = particle->mLife;
         }
     }
-    emitter->mUnk_1c_0 = TRUE;
+    emitter->mEnding = TRUE;
     dog->mEmitters[slot] = NULL;
     dog->mEmitterResourceIds[slot] = -1;
     dog->mEmitterAnchors[slot] = -1;
@@ -3778,7 +3781,7 @@ void DeleteAllDogEmitters(struct DogObject *dog) {
     }
 }
 
-void SetupEmitterAtViewOffset(struct DogObject *dog, struct Unk02081174 *emitter, Vec3 *basePos, Vec3 *viewOffset) {
+void SetupEmitterAtViewOffset(struct DogObject *dog, struct ParticleEmitter *emitter, Vec3 *basePos, Vec3 *viewOffset) {
     s32 offsetX;
     s32 rightX;
     s32 rightY;
@@ -3812,23 +3815,23 @@ void SetupEmitterAtViewOffset(struct DogObject *dog, struct Unk02081174 *emitter
     if (!emitter) {
         return;
     }
-    emitter->mUnk_20.x = worldOffset.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = worldOffset.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = worldOffset.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mPosition.x = worldOffset.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = worldOffset.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = worldOffset.z + emitter->mResource->mHeader->mPositionOffset.z;
+    emitter->mSizeScale = (s16) GetDogScale(dog);
 }
 
-static inline void SetupDogSizedEmitter50(struct Unk02081174 *emitter, Vec3 *point, struct DogObject *dog) {
+static inline void SetupDogSizedEmitter50(struct ParticleEmitter *emitter, Vec3 *point, struct DogObject *dog) {
     if (!emitter) {
         return;
     }
-    emitter->mUnk_20.x = point->x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = point->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = point->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mPosition.x = point->x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = point->y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = point->z + emitter->mResource->mHeader->mPositionOffset.z;
+    emitter->mSizeScale = (s16) GetDogScale(dog);
 }
 
-void SetupDog0Emitter15(struct Unk02081174 *emitter) {
+void SetupDog0Emitter15(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
 
@@ -3840,7 +3843,7 @@ void SetupDog0Emitter15(struct Unk02081174 *emitter) {
     SetupDogSizedEmitter50(emitter, point, dog);
 }
 
-void SetupDog1Emitter15(struct Unk02081174 *emitter) {
+void SetupDog1Emitter15(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
 
@@ -3852,7 +3855,7 @@ void SetupDog1Emitter15(struct Unk02081174 *emitter) {
     SetupDogSizedEmitter50(emitter, point, dog);
 }
 
-void SetupDog2Emitter15(struct Unk02081174 *emitter) {
+void SetupDog2Emitter15(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
 
@@ -3864,7 +3867,7 @@ void SetupDog2Emitter15(struct Unk02081174 *emitter) {
     SetupDogSizedEmitter50(emitter, point, dog);
 }
 
-void SetupDog0Emitter50Point0(struct Unk02081174 *emitter) {
+void SetupDog0Emitter50Point0(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
 
@@ -3876,7 +3879,7 @@ void SetupDog0Emitter50Point0(struct Unk02081174 *emitter) {
     SetupDogSizedEmitter50(emitter, point, dog);
 }
 
-void SetupDog1Emitter50Point0(struct Unk02081174 *emitter) {
+void SetupDog1Emitter50Point0(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
 
@@ -3888,7 +3891,7 @@ void SetupDog1Emitter50Point0(struct Unk02081174 *emitter) {
     SetupDogSizedEmitter50(emitter, point, dog);
 }
 
-void SetupDog2Emitter50Point0(struct Unk02081174 *emitter) {
+void SetupDog2Emitter50Point0(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
 
@@ -3900,13 +3903,14 @@ void SetupDog2Emitter50Point0(struct Unk02081174 *emitter) {
     SetupDogSizedEmitter50(emitter, point, dog);
 }
 
-static inline void PlaceDogEmitter50Point_inline(struct Unk02081174 *emitter, struct DogObject *dog, s32 pointIndex) {
+static inline void PlaceDogEmitter50Point_inline(struct ParticleEmitter *emitter, struct DogObject *dog,
+                                                 s32 pointIndex) {
     Vec3 *points = dog->mFootPos;
 
     SetupDogSizedEmitter50(emitter, &points[pointIndex], dog);
 }
 
-void SetupDog0Emitter50Point1(struct Unk02081174 *emitter) {
+void SetupDog0Emitter50Point1(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
 
     dog = GetDogObject(0);
@@ -3916,7 +3920,7 @@ void SetupDog0Emitter50Point1(struct Unk02081174 *emitter) {
     PlaceDogEmitter50Point_inline(emitter, dog, 1);
 }
 
-void SetupDog1Emitter50Point1(struct Unk02081174 *emitter) {
+void SetupDog1Emitter50Point1(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
 
     dog = GetDogObject(1);
@@ -3926,7 +3930,7 @@ void SetupDog1Emitter50Point1(struct Unk02081174 *emitter) {
     PlaceDogEmitter50Point_inline(emitter, dog, 1);
 }
 
-void SetupDog2Emitter50Point1(struct Unk02081174 *emitter) {
+void SetupDog2Emitter50Point1(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
 
     dog = GetDogObject(2);
@@ -3936,7 +3940,7 @@ void SetupDog2Emitter50Point1(struct Unk02081174 *emitter) {
     PlaceDogEmitter50Point_inline(emitter, dog, 1);
 }
 
-void SetupDogEmitterAbove(s32 dogIndex, struct Unk02081174 *emitter) {
+void SetupDogEmitterAbove(s32 dogIndex, struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *viewOffset;
     Vec3 offsetRecord;
@@ -3950,19 +3954,19 @@ void SetupDogEmitterAbove(s32 dogIndex, struct Unk02081174 *emitter) {
     SetupEmitterAtViewOffset(dog, emitter, &dog->mHeadPos, viewOffset);
 }
 
-void SetupEmitterAboveDog0(struct Unk02081174 *emitter) {
+void SetupEmitterAboveDog0(struct ParticleEmitter *emitter) {
     SetupDogEmitterAbove(0, emitter);
 }
 
-void SetupEmitterAboveDog1(struct Unk02081174 *emitter) {
+void SetupEmitterAboveDog1(struct ParticleEmitter *emitter) {
     SetupDogEmitterAbove(1, emitter);
 }
 
-void SetupEmitterAboveDog2(struct Unk02081174 *emitter) {
+void SetupEmitterAboveDog2(struct ParticleEmitter *emitter) {
     SetupDogEmitterAbove(2, emitter);
 }
 
-void SetupDogEmitterOnLeft(s32 dogIndex, struct Unk02081174 *emitter) {
+void SetupDogEmitterOnLeft(s32 dogIndex, struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *viewOffset;
     Vec3 offsetRecord;
@@ -3976,19 +3980,19 @@ void SetupDogEmitterOnLeft(s32 dogIndex, struct Unk02081174 *emitter) {
     SetupEmitterAtViewOffset(dog, emitter, &dog->mHeadPos, viewOffset);
 }
 
-void SetupEmitterLeftOfDog0(struct Unk02081174 *emitter) {
+void SetupEmitterLeftOfDog0(struct ParticleEmitter *emitter) {
     SetupDogEmitterOnLeft(0, emitter);
 }
 
-void SetupEmitterLeftOfDog1(struct Unk02081174 *emitter) {
+void SetupEmitterLeftOfDog1(struct ParticleEmitter *emitter) {
     SetupDogEmitterOnLeft(1, emitter);
 }
 
-void SetupEmitterLeftOfDog2(struct Unk02081174 *emitter) {
+void SetupEmitterLeftOfDog2(struct ParticleEmitter *emitter) {
     SetupDogEmitterOnLeft(2, emitter);
 }
 
-void SetupDogEmitterOnRight(s32 dogIndex, struct Unk02081174 *emitter) {
+void SetupDogEmitterOnRight(s32 dogIndex, struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *viewOffset;
     Vec3 offsetRecord;
@@ -4002,19 +4006,19 @@ void SetupDogEmitterOnRight(s32 dogIndex, struct Unk02081174 *emitter) {
     SetupEmitterAtViewOffset(dog, emitter, &dog->mHeadPos, viewOffset);
 }
 
-void SetupEmitterRightOfDog0(struct Unk02081174 *emitter) {
+void SetupEmitterRightOfDog0(struct ParticleEmitter *emitter) {
     SetupDogEmitterOnRight(0, emitter);
 }
 
-void SetupEmitterRightOfDog1(struct Unk02081174 *emitter) {
+void SetupEmitterRightOfDog1(struct ParticleEmitter *emitter) {
     SetupDogEmitterOnRight(1, emitter);
 }
 
-void SetupEmitterRightOfDog2(struct Unk02081174 *emitter) {
+void SetupEmitterRightOfDog2(struct ParticleEmitter *emitter) {
     SetupDogEmitterOnRight(2, emitter);
 }
 
-void SetupDog0Emitter16(struct Unk02081174 *emitter) {
+void SetupDog0Emitter16(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
     s32 dogSize;
@@ -4026,23 +4030,23 @@ void SetupDog0Emitter16(struct Unk02081174 *emitter) {
     }
     point = &dog->mHeadTopPos;
     if (emitter) {
-        emitter->mUnk_20.x = point->x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-        emitter->mUnk_20.y = point->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-        emitter->mUnk_20.z = point->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-        emitter->mUnk_54 = (s16) GetDogScale(dog);
+        emitter->mPosition.x = point->x + emitter->mResource->mHeader->mPositionOffset.x;
+        emitter->mPosition.y = point->y + emitter->mResource->mHeader->mPositionOffset.y;
+        emitter->mPosition.z = point->z + emitter->mResource->mHeader->mPositionOffset.z;
+        emitter->mSizeScale = (s16) GetDogScale(dog);
     }
     if (emitter) {
         dogSize = GetDogScale(dog);
-        emitter->mUnk_44 = MUL_FIXED12_ROUNDED(dogSize, 0x1000);
+        emitter->mRadius = MUL_FIXED12_ROUNDED(dogSize, 0x1000);
     }
     if (!emitter) {
         return;
     }
     dogSizeAgain = GetDogScale(dog);
-    emitter->mUnk_4c = (s16) MUL_FIXED12_ROUNDED(dogSizeAgain, 0x7b);
+    emitter->mDirectionSpeed = (s16) MUL_FIXED12_ROUNDED(dogSizeAgain, 0x7b);
 }
 
-void SetupDog1Emitter16(struct Unk02081174 *emitter) {
+void SetupDog1Emitter16(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
     s32 dogSize;
@@ -4054,23 +4058,23 @@ void SetupDog1Emitter16(struct Unk02081174 *emitter) {
     }
     point = &dog->mHeadTopPos;
     if (emitter) {
-        emitter->mUnk_20.x = point->x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-        emitter->mUnk_20.y = point->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-        emitter->mUnk_20.z = point->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-        emitter->mUnk_54 = (s16) GetDogScale(dog);
+        emitter->mPosition.x = point->x + emitter->mResource->mHeader->mPositionOffset.x;
+        emitter->mPosition.y = point->y + emitter->mResource->mHeader->mPositionOffset.y;
+        emitter->mPosition.z = point->z + emitter->mResource->mHeader->mPositionOffset.z;
+        emitter->mSizeScale = (s16) GetDogScale(dog);
     }
     if (emitter) {
         dogSize = GetDogScale(dog);
-        emitter->mUnk_44 = MUL_FIXED12_ROUNDED(dogSize, 0x1000);
+        emitter->mRadius = MUL_FIXED12_ROUNDED(dogSize, 0x1000);
     }
     if (!emitter) {
         return;
     }
     dogSizeAgain = GetDogScale(dog);
-    emitter->mUnk_4c = (s16) MUL_FIXED12_ROUNDED(dogSizeAgain, 0x7b);
+    emitter->mDirectionSpeed = (s16) MUL_FIXED12_ROUNDED(dogSizeAgain, 0x7b);
 }
 
-void SetupDog2Emitter16(struct Unk02081174 *emitter) {
+void SetupDog2Emitter16(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
     s32 dogSize;
@@ -4082,23 +4086,23 @@ void SetupDog2Emitter16(struct Unk02081174 *emitter) {
     }
     point = &dog->mHeadTopPos;
     if (emitter) {
-        emitter->mUnk_20.x = point->x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-        emitter->mUnk_20.y = point->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-        emitter->mUnk_20.z = point->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-        emitter->mUnk_54 = (s16) GetDogScale(dog);
+        emitter->mPosition.x = point->x + emitter->mResource->mHeader->mPositionOffset.x;
+        emitter->mPosition.y = point->y + emitter->mResource->mHeader->mPositionOffset.y;
+        emitter->mPosition.z = point->z + emitter->mResource->mHeader->mPositionOffset.z;
+        emitter->mSizeScale = (s16) GetDogScale(dog);
     }
     if (emitter) {
         dogSize = GetDogScale(dog);
-        emitter->mUnk_44 = MUL_FIXED12_ROUNDED(dogSize, 0x1000);
+        emitter->mRadius = MUL_FIXED12_ROUNDED(dogSize, 0x1000);
     }
     if (!emitter) {
         return;
     }
     dogSizeAgain = GetDogScale(dog);
-    emitter->mUnk_4c = (s16) MUL_FIXED12_ROUNDED(dogSizeAgain, 0x7b);
+    emitter->mDirectionSpeed = (s16) MUL_FIXED12_ROUNDED(dogSizeAgain, 0x7b);
 }
 
-void SetupDogEmitter108(s32 dogIndex, s32 pointKind, struct Unk02081174 *emitter) {
+void SetupDogEmitter108(s32 dogIndex, s32 pointKind, struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     s32 dogSize;
 
@@ -4112,26 +4116,26 @@ void SetupDogEmitter108(s32 dogIndex, s32 pointKind, struct Unk02081174 *emitter
     switch (pointKind) {
         case 0:
             if (emitter) {
-                emitter->mUnk_20.x = dog->mHeadPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-                emitter->mUnk_20.y = dog->mHeadPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-                emitter->mUnk_20.z = dog->mHeadPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-                emitter->mUnk_54 = (s16) GetDogScale(dog);
+                emitter->mPosition.x = dog->mHeadPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+                emitter->mPosition.y = dog->mHeadPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+                emitter->mPosition.z = dog->mHeadPos.z + emitter->mResource->mHeader->mPositionOffset.z;
+                emitter->mSizeScale = (s16) GetDogScale(dog);
             }
             break;
         case 1:
             if (emitter) {
-                emitter->mUnk_20.x = dog->mChestPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-                emitter->mUnk_20.y = dog->mChestPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-                emitter->mUnk_20.z = dog->mChestPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-                emitter->mUnk_54 = (s16) GetDogScale(dog);
+                emitter->mPosition.x = dog->mChestPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+                emitter->mPosition.y = dog->mChestPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+                emitter->mPosition.z = dog->mChestPos.z + emitter->mResource->mHeader->mPositionOffset.z;
+                emitter->mSizeScale = (s16) GetDogScale(dog);
             }
             break;
         case 2:
             if (emitter) {
-                emitter->mUnk_20.x = dog->mWaistTailOffsetPos[0].x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-                emitter->mUnk_20.y = dog->mWaistTailOffsetPos[0].y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-                emitter->mUnk_20.z = dog->mWaistTailOffsetPos[0].z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-                emitter->mUnk_54 = (s16) GetDogScale(dog);
+                emitter->mPosition.x = dog->mWaistTailOffsetPos[0].x + emitter->mResource->mHeader->mPositionOffset.x;
+                emitter->mPosition.y = dog->mWaistTailOffsetPos[0].y + emitter->mResource->mHeader->mPositionOffset.y;
+                emitter->mPosition.z = dog->mWaistTailOffsetPos[0].z + emitter->mResource->mHeader->mPositionOffset.z;
+                emitter->mSizeScale = (s16) GetDogScale(dog);
             }
             break;
     }
@@ -4139,46 +4143,46 @@ void SetupDogEmitter108(s32 dogIndex, s32 pointKind, struct Unk02081174 *emitter
         return;
     }
     dogSize = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(dogSize, 0x11ec);
+    emitter->mRadius = MUL_FIXED12_ROUNDED(dogSize, 0x11ec);
 }
 
-void SetupDog0Emitter108Point0(struct Unk02081174 *emitter) {
+void SetupDog0Emitter108Point0(struct ParticleEmitter *emitter) {
     SetupDogEmitter108(0, 0, emitter);
 }
 
-void SetupDog1Emitter108Point0(struct Unk02081174 *emitter) {
+void SetupDog1Emitter108Point0(struct ParticleEmitter *emitter) {
     SetupDogEmitter108(1, 0, emitter);
 }
 
-void SetupDog2Emitter108Point0(struct Unk02081174 *emitter) {
+void SetupDog2Emitter108Point0(struct ParticleEmitter *emitter) {
     SetupDogEmitter108(2, 0, emitter);
 }
 
-void SetupDog0Emitter108Point1(struct Unk02081174 *emitter) {
+void SetupDog0Emitter108Point1(struct ParticleEmitter *emitter) {
     SetupDogEmitter108(0, 1, emitter);
 }
 
-void SetupDog1Emitter108Point1(struct Unk02081174 *emitter) {
+void SetupDog1Emitter108Point1(struct ParticleEmitter *emitter) {
     SetupDogEmitter108(1, 1, emitter);
 }
 
-void SetupDog2Emitter108Point1(struct Unk02081174 *emitter) {
+void SetupDog2Emitter108Point1(struct ParticleEmitter *emitter) {
     SetupDogEmitter108(2, 1, emitter);
 }
 
-void SetupDog0Emitter108Point2(struct Unk02081174 *emitter) {
+void SetupDog0Emitter108Point2(struct ParticleEmitter *emitter) {
     SetupDogEmitter108(0, 2, emitter);
 }
 
-void SetupDog1Emitter108Point2(struct Unk02081174 *emitter) {
+void SetupDog1Emitter108Point2(struct ParticleEmitter *emitter) {
     SetupDogEmitter108(1, 2, emitter);
 }
 
-void SetupDog2Emitter108Point2(struct Unk02081174 *emitter) {
+void SetupDog2Emitter108Point2(struct ParticleEmitter *emitter) {
     SetupDogEmitter108(2, 2, emitter);
 }
 
-void SetupDogEmitter109(s32 dogIndex, s32 pointKind, struct Unk02081174 *emitter) {
+void SetupDogEmitter109(s32 dogIndex, s32 pointKind, struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     s32 dogSize;
     s32 dogSizeAgain;
@@ -4193,77 +4197,77 @@ void SetupDogEmitter109(s32 dogIndex, s32 pointKind, struct Unk02081174 *emitter
     switch (pointKind) {
         case 0:
             if (emitter) {
-                emitter->mUnk_20.x = dog->mHeadPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-                emitter->mUnk_20.y = dog->mHeadPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-                emitter->mUnk_20.z = dog->mHeadPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-                emitter->mUnk_54 = (s16) GetDogScale(dog);
+                emitter->mPosition.x = dog->mHeadPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+                emitter->mPosition.y = dog->mHeadPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+                emitter->mPosition.z = dog->mHeadPos.z + emitter->mResource->mHeader->mPositionOffset.z;
+                emitter->mSizeScale = (s16) GetDogScale(dog);
             }
             break;
         case 1:
             if (emitter) {
-                emitter->mUnk_20.x = dog->mChestPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-                emitter->mUnk_20.y = dog->mChestPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-                emitter->mUnk_20.z = dog->mChestPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-                emitter->mUnk_54 = (s16) GetDogScale(dog);
+                emitter->mPosition.x = dog->mChestPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+                emitter->mPosition.y = dog->mChestPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+                emitter->mPosition.z = dog->mChestPos.z + emitter->mResource->mHeader->mPositionOffset.z;
+                emitter->mSizeScale = (s16) GetDogScale(dog);
             }
             break;
         case 2:
             if (emitter) {
-                emitter->mUnk_20.x = dog->mWaistTailOffsetPos[0].x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-                emitter->mUnk_20.y = dog->mWaistTailOffsetPos[0].y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-                emitter->mUnk_20.z = dog->mWaistTailOffsetPos[0].z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-                emitter->mUnk_54 = (s16) GetDogScale(dog);
+                emitter->mPosition.x = dog->mWaistTailOffsetPos[0].x + emitter->mResource->mHeader->mPositionOffset.x;
+                emitter->mPosition.y = dog->mWaistTailOffsetPos[0].y + emitter->mResource->mHeader->mPositionOffset.y;
+                emitter->mPosition.z = dog->mWaistTailOffsetPos[0].z + emitter->mResource->mHeader->mPositionOffset.z;
+                emitter->mSizeScale = (s16) GetDogScale(dog);
             }
             break;
     }
     if (emitter) {
         dogSize = GetDogScale(dog);
-        emitter->mUnk_44 = MUL_FIXED12_ROUNDED(dogSize, 0x1000);
+        emitter->mRadius = MUL_FIXED12_ROUNDED(dogSize, 0x1000);
     }
     if (!emitter) {
         return;
     }
     dogSizeAgain = GetDogScale(dog);
-    emitter->mUnk_50 = (s16) MUL_FIXED12_ROUNDED(dogSizeAgain, 0x46);
+    emitter->mAxisSpeed = (s16) MUL_FIXED12_ROUNDED(dogSizeAgain, 0x46);
 }
 
-void SetupDog0Emitter109Point0(struct Unk02081174 *emitter) {
+void SetupDog0Emitter109Point0(struct ParticleEmitter *emitter) {
     SetupDogEmitter109(0, 0, emitter);
 }
 
-void SetupDog1Emitter109Point0(struct Unk02081174 *emitter) {
+void SetupDog1Emitter109Point0(struct ParticleEmitter *emitter) {
     SetupDogEmitter109(1, 0, emitter);
 }
 
-void SetupDog2Emitter109Point0(struct Unk02081174 *emitter) {
+void SetupDog2Emitter109Point0(struct ParticleEmitter *emitter) {
     SetupDogEmitter109(2, 0, emitter);
 }
 
-void SetupDog0Emitter109Point1(struct Unk02081174 *emitter) {
+void SetupDog0Emitter109Point1(struct ParticleEmitter *emitter) {
     SetupDogEmitter109(0, 1, emitter);
 }
 
-void SetupDog1Emitter109Point1(struct Unk02081174 *emitter) {
+void SetupDog1Emitter109Point1(struct ParticleEmitter *emitter) {
     SetupDogEmitter109(1, 1, emitter);
 }
 
-void SetupDog2Emitter109Point1(struct Unk02081174 *emitter) {
+void SetupDog2Emitter109Point1(struct ParticleEmitter *emitter) {
     SetupDogEmitter109(2, 1, emitter);
 }
 
-void SetupDog0Emitter109Point2(struct Unk02081174 *emitter) {
+void SetupDog0Emitter109Point2(struct ParticleEmitter *emitter) {
     SetupDogEmitter109(0, 2, emitter);
 }
 
-void SetupDog1Emitter109Point2(struct Unk02081174 *emitter) {
+void SetupDog1Emitter109Point2(struct ParticleEmitter *emitter) {
     SetupDogEmitter109(1, 2, emitter);
 }
 
-void SetupDog2Emitter109Point2(struct Unk02081174 *emitter) {
+void SetupDog2Emitter109Point2(struct ParticleEmitter *emitter) {
     SetupDogEmitter109(2, 2, emitter);
 }
 
-void SetupDog0FloorEmitter(struct Unk02081174 *emitter) {
+void SetupDog0FloorEmitter(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 floorPos;
 
@@ -4276,12 +4280,12 @@ void SetupDog0FloorEmitter(struct Unk02081174 *emitter) {
     }
     floorPos = dog->mMouthPos;
     floorPos.y = 0;
-    emitter->mUnk_20.x = floorPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = floorPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = floorPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = floorPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = floorPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = floorPos.z + emitter->mResource->mHeader->mPositionOffset.z;
 }
 
-void SetupDog1FloorEmitter(struct Unk02081174 *emitter) {
+void SetupDog1FloorEmitter(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 floorPos;
 
@@ -4294,12 +4298,12 @@ void SetupDog1FloorEmitter(struct Unk02081174 *emitter) {
     }
     floorPos = dog->mMouthPos;
     floorPos.y = 0;
-    emitter->mUnk_20.x = floorPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = floorPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = floorPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = floorPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = floorPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = floorPos.z + emitter->mResource->mHeader->mPositionOffset.z;
 }
 
-void SetupDog2FloorEmitter(struct Unk02081174 *emitter) {
+void SetupDog2FloorEmitter(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 floorPos;
 
@@ -4312,12 +4316,12 @@ void SetupDog2FloorEmitter(struct Unk02081174 *emitter) {
     }
     floorPos = dog->mMouthPos;
     floorPos.y = 0;
-    emitter->mUnk_20.x = floorPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = floorPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = floorPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = floorPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = floorPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = floorPos.z + emitter->mResource->mHeader->mPositionOffset.z;
 }
 
-void SetupDog0Emitter51(struct Unk02081174 *emitter) {
+void SetupDog0Emitter51(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
 
@@ -4329,13 +4333,13 @@ void SetupDog0Emitter51(struct Unk02081174 *emitter) {
     if (!emitter) {
         return;
     }
-    emitter->mUnk_20.x = point->x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = point->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = point->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mPosition.x = point->x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = point->y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = point->z + emitter->mResource->mHeader->mPositionOffset.z;
+    emitter->mSizeScale = (s16) GetDogScale(dog);
 }
 
-void SetupDog1Emitter51(struct Unk02081174 *emitter) {
+void SetupDog1Emitter51(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
 
@@ -4347,13 +4351,13 @@ void SetupDog1Emitter51(struct Unk02081174 *emitter) {
     if (!emitter) {
         return;
     }
-    emitter->mUnk_20.x = point->x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = point->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = point->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mPosition.x = point->x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = point->y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = point->z + emitter->mResource->mHeader->mPositionOffset.z;
+    emitter->mSizeScale = (s16) GetDogScale(dog);
 }
 
-void SetupDog2Emitter51(struct Unk02081174 *emitter) {
+void SetupDog2Emitter51(struct ParticleEmitter *emitter) {
     struct DogObject *dog;
     Vec3 *point;
 
@@ -4365,8 +4369,8 @@ void SetupDog2Emitter51(struct Unk02081174 *emitter) {
     if (!emitter) {
         return;
     }
-    emitter->mUnk_20.x = point->x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = point->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = point->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mPosition.x = point->x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = point->y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = point->z + emitter->mResource->mHeader->mPositionOffset.z;
+    emitter->mSizeScale = (s16) GetDogScale(dog);
 }

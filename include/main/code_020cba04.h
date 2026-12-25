@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02081174;
+struct ParticleEmitter;
 struct Unk020cb9f8;
 struct ScriptWindow;
 struct NodePicks;

@@ -319,10 +319,10 @@ void RunScreenOffLoop(void) {
     EnableLcd();
 }
 
-static inline s32 GetSleepDelayFrames(struct Unk02159e7cB *setup) {
+static inline s32 GetSleepDelayFrames(struct FieldSetup *setup) {
     s32 kind;
 
-    kind = setup != NULL ? setup->mUnk_00 : 0xfff;
+    kind = setup != NULL ? setup->mMode : 0xfff;
     return kind == 0 ? 0xb4 : 0x3c;
 }
 
@@ -345,7 +345,7 @@ static inline BOOL ShouldEnterSleep(struct SleepState *sleepState) {
 void UpdateSleep(void) {
     struct SleepState *sleepState;
     s32 backlightOn;
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s32 kind;
     s32 delayFrames;
     struct ClockAndTouch *system;
@@ -385,7 +385,7 @@ void UpdateSleep(void) {
             gSleepState->mLidClosedFrames = 0;
             PlayCommonSound(0x7f);
             setup = gFieldSetup;
-            kind = setup != NULL ? setup->mUnk_00 : 0xfff;
+            kind = setup != NULL ? setup->mMode : 0xfff;
             delayFrames = kind == 0 ? 0xb4 : 0x3c;
             MuteSound(delayFrames);
             system = gClockAndTouch;

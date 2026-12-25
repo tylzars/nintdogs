@@ -96,7 +96,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
-    if ((data_02159e94->mMicFlags & 2) != 0) {
+    if ((gFieldControl->mMicFlags & 2) != 0) {
         if (work->mUnk_04 != 0) {
             item->mModelObject.mScale.x -= 0x29;
             if (item->mModelObject.mScale.x < 0x17b4) {
@@ -157,7 +157,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
     GetItemPosAheadOfCamera(item, &item->mMotion.mPos);
     GetFieldControl(item->mStatus.mControlIndex);
     eye = &eyeCopy;
-    *eye = data_02159e94->mCamera->mCamera.mPos;
+    *eye = gFieldControl->mCamera->mCamera.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     toward.y = 0;
     flat = &toward;
@@ -207,10 +207,10 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     if (camera == NULL) {
         return;
     }
-    item->mMotion.mPos = data_02159e94->mTouchPos;
+    item->mMotion.mPos = gFieldControl->mTouchPos;
     GetFieldControl(item->mStatus.mControlIndex);
     eye = &eyeCopy;
-    *eye = data_02159e94->mCamera->mCamera.mPos;
+    *eye = gFieldControl->mCamera->mCamera.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     toward.y = 0;
     flat = &toward;
@@ -228,7 +228,7 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = down.x;
     item->mMotion.mRotation.mRows[2].y = down.y;
     item->mMotion.mRotation.mRows[2].z = down.z;
-    field = data_02159e94;
+    field = gFieldControl;
     if ((field->mTouch.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested != 0) {
         view.mAxis = field->mCamera->mCamera.mForward;
         SetDragVelocity(camera, &item->mMotion.mPos, 0x40, 0x40, 0x80, &item->mMotion);

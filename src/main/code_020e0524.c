@@ -163,7 +163,7 @@ void InitDiscDogCompeState(struct FieldControl *field) {
 }
 
 void RequestCurrentItemLoad(void) {
-    RequestFieldItemLoad(data_02159e94);
+    RequestFieldItemLoad(gFieldControl);
 }
 
 void UpdateDiscDogCompeState(struct FieldControl *field) {
@@ -181,7 +181,7 @@ void UpdateDiscDogCompeState(struct FieldControl *field) {
             TryFinishFieldEnter(field);
             return;
         case 1:
-            itemIndex = data_02159e94->mItemIndex;
+            itemIndex = gFieldControl->mItemIndex;
             item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
             if (!item) {
                 return;

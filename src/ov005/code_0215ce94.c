@@ -84,13 +84,13 @@ void UpdateDogState1126(struct DogObject *dog) {
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
     SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                    NNS_G3dGlb.mCameraMtx.mRows[2].z);
-    touchX = data_02159e94->mTouchOffsetX;
+    touchX = gFieldControl->mTouchOffsetX;
     size = GetDogScale(dog);
     AddScaledVec3(size * ((touchX - 0x3c) >> 3), &cameraFront, &dog->mPos, &dog->mLookTargetPos);
-    touchY = data_02159e94->mTouchOffsetY;
+    touchY = gFieldControl->mTouchOffsetY;
     size2 = GetDogScale(dog);
     AddScaledVec3(size2 * ((0xa - touchY) >> 3), &cameraSide, &dog->mLookTargetPos, &dog->mLookTargetPos);
-    touchInput = data_02159e94;
+    touchInput = gFieldControl;
     if ((touchInput->mTouch.mFlags & 1) != 0) {
         moveY = touchInput->mTouchMoveY;
         moveX = touchInput->mTouchMoveX;
@@ -175,7 +175,7 @@ void UpdateDogState1127(struct DogObject *dog) {
             }
             break;
     }
-    touchInput = data_02159e94;
+    touchInput = gFieldControl;
     if ((touchInput->mTouch.mFlags & 1) != 0) {
         moveY = touchInput->mTouchMoveY;
         moveX = touchInput->mTouchMoveX;
@@ -212,7 +212,7 @@ void UpdateDogState1124(struct DogObject *dog) {
     s32 touchBits;
     BOOL timedOut;
 
-    touchBits = data_02159e94->mTouch.mFlags;
+    touchBits = gFieldControl->mTouch.mFlags;
     timedOut = dog->mStateFrames > 0x3c;
     if ((touchBits & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
@@ -231,7 +231,7 @@ void UpdateDogState1125(struct DogObject *dog) {
     BOOL animEnded;
 
     animEnded = IsDogAnimAtEnd(dog);
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -277,7 +277,7 @@ void UpdateDogState1130(struct DogObject *dog) {
     if (dog->mStateFrames < 3) {
         animSet = TRUE;
     } else {
-        touchInput = data_02159e94;
+        touchInput = gFieldControl;
         itemIndex = touchInput->mItemIndex;
         if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mTouch.mFlags & 1) != 0) {
             item = GetItemOrNull_inline2(itemIndex);
@@ -286,7 +286,7 @@ void UpdateDogState1130(struct DogObject *dog) {
                 GetDogJointWorldMtx(dog, &jointMtxB, 4);
                 SetVec3_inline(&jointPosA, jointMtxA.mRows[3].x, jointMtxA.mRows[3].y, jointMtxA.mRows[3].z);
                 SetVec3_inline(&jointPosB, jointMtxB.mRows[3].x, jointMtxB.mRows[3].y, jointMtxB.mRows[3].z);
-                touchInput2 = data_02159e94;
+                touchInput2 = gFieldControl;
                 cameraCopy = &cameraPos;
                 cameraCopy->mPos = touchInput2->mCamera->mCamera.mPos;
                 SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
@@ -301,7 +301,7 @@ void UpdateDogState1130(struct DogObject *dog) {
                     }
                     TryNormalizeVec3(&toItem);
                     AddScaledVec3(GetDogScale(dog) << 1, &toItem, &jointPosA, dog->mAimPoints);
-                    touchY = data_02159e94->mTouchOffsetY;
+                    touchY = gFieldControl->mTouchOffsetY;
                     if (touchY > 0x1e) {
                         dog->mStep = 2;
                         dog->mLookMode = 0;
@@ -325,7 +325,7 @@ void UpdateDogState1130(struct DogObject *dog) {
             }
         }
     }
-    touchInput3 = data_02159e94;
+    touchInput3 = gFieldControl;
     if ((touchInput3->mTouch.mFlags & 1) != 0) {
         moveY = touchInput3->mTouchMoveY;
         moveX = touchInput3->mTouchMoveX;
@@ -346,13 +346,13 @@ void UpdateDogState1130(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
     }
     dog->mCounters.mOffPointFrames = 0;
-    touchInput4 = data_02159e94;
+    touchInput4 = gFieldControl;
     moveY2 = touchInput4->mTouchMoveY;
     moveX2 = touchInput4->mTouchMoveX;
     if (moveY2 <= 0) {

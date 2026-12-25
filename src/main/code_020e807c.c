@@ -74,7 +74,7 @@ u16 *GetNetItemMessageInsert(s32 tag, s32 a1) {
     text = 0;
     switch (tag) {
         case 0x30002:
-            dog = GetDogObject(gFieldSetup->mUnk_0e);
+            dog = GetDogObject(gFieldSetup->mDogIndex);
             if (dog != 0) {
                 text = GetDogSaveData(dog)->mName;
             }
@@ -185,7 +185,7 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                         default:
                             return;
                         case 0:
-                            item = &data_02159e94->mNewItem;
+                            item = &gFieldControl->mNewItem;
                             item->mKind = gConsole->mItemKind;
                             item->mItemId = gConsole->mItemId;
                             control->mStep = 2;
@@ -236,7 +236,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
             }
             return;
         case NET_ITEM_WORK_RUNNING:
-            if (data_02159e94->mExitCode != 2) {
+            if (gFieldControl->mExitCode != 2) {
                 return;
             }
             work->mState = 1;
@@ -245,7 +245,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
             if (!args) {
                 return;
             }
-            control = data_02159e94;
+            control = gFieldControl;
             item = &control->mNewItem;
             args->mItem = *item;
             if (control->mNewItem.mKind == -1) {
@@ -283,7 +283,7 @@ void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work) {
             work->mStateFrames = 0;
             return;
         case WALK_MEET_WORK_RUNNING:
-            if (data_02159e94->mExitCode == 2) {
+            if (gFieldControl->mExitCode == 2) {
                 work->mState = 1;
                 work->mDone = 1;
             }

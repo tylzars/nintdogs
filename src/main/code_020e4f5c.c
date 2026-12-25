@@ -184,12 +184,12 @@ void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
     item.mItemId = 0x5a;
     BuildNetData(data, dogIndex, &item);
     dogData = &data->mUnk_04;
-    dogTestWords = &dogData->mUnk_640.mFirstWord;
+    dogTestWords = &dogData->mOwnerID.mFirstWord;
     dogTestWords[0] = 0xbeef;
     dogTestWords[1] = 0xbeef;
-    dogData->mUnk_64c = 0x13a;
-    if (dogData->mUnk_64c > 0xea5f) {
-        dogData->mUnk_64c = 0xea5f;
+    dogData->mCameraTargetSeconds = 0x13a;
+    if (dogData->mCameraTargetSeconds > 0xea5f) {
+        dogData->mCameraTargetSeconds = 0xea5f;
     }
     profileTestWords = &data->mUnk_2614.mUnk_00.mUnk_00.mFirstWord;
     profileTestWords[0] = 0xbeef;
@@ -283,7 +283,7 @@ void UpdateNetPlayModeWork(struct NetPlayModeWork *work) {
             work->mStateFrames = 0;
             return;
         case NET_PLAY_WORK_RUNNING:
-            if (data_02159e94->mExitCode == 2) {
+            if (gFieldControl->mExitCode == 2) {
                 work->mState = 1;
                 work->mDone = 1;
             }
@@ -307,7 +307,7 @@ u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1) {
 
     text = NULL;
     if (tag == 0x30002) {
-        text = GetDogSaveData(GetDogObject(gFieldSetup->mUnk_0e))->mName;
+        text = GetDogSaveData(GetDogObject(gFieldSetup->mDogIndex))->mName;
     }
     return text;
 }
@@ -345,7 +345,7 @@ void UpdateBathFieldState(struct FieldControl *control) {
                         control->mRunStep = 1;
                         control->mStateFrames = 0;
                         OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, 1);
-                        fieldControl = data_02159e94;
+                        fieldControl = gFieldControl;
                         fieldControl->mFlags &= ~1;
                         return;
                     }
@@ -418,7 +418,7 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
                     control->mRunStep = 1;
                     control->mStateFrames = 0;
                     OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, 1);
-                    fieldControl = data_02159e94;
+                    fieldControl = gFieldControl;
                     fieldControl->mFlags &= ~1;
                     return;
                 case 1:
@@ -455,7 +455,7 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
     s32 value;
     s32 recordValue;
 
-    exitCode = data_02159e94->mExitCode;
+    exitCode = gFieldControl->mExitCode;
     switch (exitCode) {
         case 7:
             work->mState = 1;
@@ -466,7 +466,7 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 9;
-            dog = GetDogObject(gFieldSetup->mUnk_0e);
+            dog = GetDogObject(gFieldSetup->mDogIndex);
             WriteDogWalkTime_inline(&GetDogSaveData(dog)->mWalkStamp);
             SetDogSavePending(dog);
             return;

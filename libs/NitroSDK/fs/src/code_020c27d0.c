@@ -325,7 +325,7 @@ void PutItemBoxInDogMouth(struct ItemObject *item) {
 
     HideItem(item);
     item->mShadow->mModelObject.mModelFlags |= 1;
-    switch (gFieldSetup->mUnk_00) {
+    switch (gFieldSetup->mMode) {
         case 9:
             if (GetWalkFindKind() != 0) {
                 RequestItemFree(item);
@@ -335,12 +335,12 @@ void PutItemBoxInDogMouth(struct ItemObject *item) {
             dog = GetDogObject(gWalkRun->mDogIndex);
             break;
         case 7:
-            RequestItemDogCatch(item, gFieldSetup->mUnk_0e);
-            dog = GetDogObject(gFieldSetup->mUnk_0e);
+            RequestItemDogCatch(item, gFieldSetup->mDogIndex);
+            dog = GetDogObject(gFieldSetup->mDogIndex);
             break;
         case 0xb:
-            RequestItemDogCatch(item, gFieldSetup->mUnk_1c);
-            dog = GetDogObject(gFieldSetup->mUnk_1c);
+            RequestItemDogCatch(item, gFieldSetup->mGuestDogIndex);
+            dog = GetDogObject(gFieldSetup->mGuestDogIndex);
             break;
         default:
             RequestItemDogCatch(item, GetBringingDogIndex());
@@ -384,7 +384,7 @@ void EnterItemBoxState(struct ItemObject *item) {
             ShowItem(item);
             item->mShadow->mModelObject.mModelFlags &= ~1;
             StartItemGrip(item);
-            if (gFieldSetup->mUnk_00 == 9 && GetWalkFindKind() != 0) {
+            if (gFieldSetup->mMode == 9 && GetWalkFindKind() != 0) {
                 return;
             }
             item->mHoldEaseTimer = 0;

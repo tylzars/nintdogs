@@ -119,7 +119,7 @@ void UpdatePotState(struct ItemObject *item) {
             CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePotOffDog, NULL,
                         CollidePotOnFloor, (s32(*)()) BouncePotOffWall, CatchOrFreePot);
-            field = data_02159e94;
+            field = gFieldControl;
             penMoveY = field->mTouchMoveY;
             penMoveX = field->mTouchMoveX;
             PlayItemSoundLoopVariable(&item->mSound, work->mPrizeTier, penMoveX * penMoveX + penMoveY * penMoveY);

@@ -310,7 +310,7 @@ s32 GetScriptBreedBranch(void) {
     s32 breed;
 
     branch = 0xffff;
-    breed = GetDogBreedBySlot(gFieldSetup->mUnk_0e);
+    breed = GetDogBreedBySlot(gFieldSetup->mDogIndex);
     switch (breed) {
         case 0:
             branch = 1;
@@ -337,7 +337,7 @@ s32 GetScriptBreedBranch(void) {
 s32 GetScriptBranchIndex(s32 window, s32 branchId) {
     s32 branch;
     struct DogSaveData *v2;
-    struct Unk020d0010 *v3;
+    struct DogContestRecord *v3;
     s32 v4;
     struct DogObject *v5;
     u32 v6;
@@ -373,9 +373,9 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 7:
-            v2 = GetDogSaveData(GetDogObject(gFieldSetup->mUnk_0e));
+            v2 = GetDogSaveData(GetDogObject(gFieldSetup->mDogIndex));
             v3 = NULL;
-            v4 = gFieldSetup->mUnk_06;
+            v4 = gFieldSetup->mCompeKind;
             switch (v4) {
                 default:
                     if (v4 == 2) {
@@ -389,14 +389,14 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
                     v3 = &v2->mAgilityRecord;
                     break;
             }
-            if (v3->mUnk_04 > 1) {
+            if (v3->mWinStreak > 1) {
                 branch = 0;
             } else {
                 branch = 1;
             }
             break;
         case 0x7d0:
-            v5 = GetDogObject(gFieldSetup->mUnk_0e);
+            v5 = GetDogObject(gFieldSetup->mDogIndex);
             if (v5 != NULL) {
                 v6 = GetDogPoints(v5);
                 branch = v6 <= 0x3c ? 2 : v6 <= 0x78;
@@ -410,10 +410,10 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x13ed:
-            branch = (u16) GetRopeItemPoint1Height(GetItemOrNull_inline(data_02159e94->mItemIndex));
+            branch = (u16) GetRopeItemPoint1Height(GetItemOrNull_inline(gFieldControl->mItemIndex));
             break;
         case 0x13ee:
-            v10 = data_02159e94->mCatchKind + 1;
+            v10 = gFieldControl->mCatchKind + 1;
             switch (v10) {
                 case 3:
                     branch = 0;
@@ -439,7 +439,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = v13 == 0 ? 0 : v13 <= 0xa ? 1 : v13 <= 0x14 ? 2 : v13 <= 0x1e ? 3 : 4;
             break;
         case 0x13f1:
-            v14 = data_02159e94;
+            v14 = gFieldControl;
             v15 = v14->mCatchPoints;
             if (v15 == 0) {
                 v16 = v14->mCatchKind;
@@ -469,7 +469,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 6:
-            if (gFieldSetup->mUnk_06 == 1) {
+            if (gFieldSetup->mCompeKind == 1) {
                 branch = 0;
             } else {
                 branch = 1;

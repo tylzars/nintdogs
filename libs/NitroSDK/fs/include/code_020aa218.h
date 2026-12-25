@@ -48,7 +48,7 @@ struct DiscWork;
 struct Unk0210d688;
 struct ItemHeldParams;
 struct ModelLoader;
-struct Unk02081174;
+struct ParticleEmitter;
 
 struct BowlWork {
     /* 00 */ struct ModelObject *mContentsModel;

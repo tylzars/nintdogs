@@ -40,7 +40,7 @@ void UpdateWalkItemState(struct ItemObject *item) {
             if (item->mMotion.mPos.x >= -GetRoadEdgeX()) {
                 return;
             }
-            ResetFieldItem(data_02159e94);
+            ResetFieldItem(gFieldControl);
             LoseWalkRoadItem();
             return;
         case 2:

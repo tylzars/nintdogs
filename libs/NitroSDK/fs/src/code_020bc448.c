@@ -102,7 +102,7 @@ void UpdateItemCamera(struct ItemCamera *itemCamera, struct FieldCamera *fieldCa
     struct CameraView goal;
 
     GetFieldControl(0);
-    item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
+    item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     state = itemCamera->mState;
     switch (state) {
         default:

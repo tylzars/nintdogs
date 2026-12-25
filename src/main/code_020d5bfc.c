@@ -131,14 +131,14 @@ s32 RunField(void *args) {
         RecordFrameTimes();
     }
     result = modeWork->mNextActivity;
-    if (gFieldSetup->mUnk_00 == 0x8003) {
+    if (gFieldSetup->mMode == 0x8003) {
         StartFadeToFadedPositive(0x5a);
         StopBackgroundSounds(0x5a);
     } else {
         StartFadeToFadedPositive(0x1e);
         StopBackgroundSounds(0x1e);
     }
-    kind = gFieldSetup->mUnk_00;
+    kind = gFieldSetup->mMode;
     switch (kind) {
         case 1:
         case 3:

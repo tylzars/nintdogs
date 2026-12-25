@@ -509,7 +509,7 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
     struct FieldDogSlot *fieldDog;
     struct DogObject *dog;
     u16 *text;
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s32 dogSlot;
 
     text = gEmptyMessageInsert;
@@ -517,13 +517,14 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
     switch (tag) {
         case 0x30000:
             if (index == 1) {
-                text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
+                text =
+                    FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mGuestDogIndex)))->mUnk_00.mNickName;
             }
             break;
         case 0x30002:
             switch (index) {
                 case 0:
-                    fieldDog = gFieldSetup->mUnk_20;
+                    fieldDog = gFieldSetup->mDogSlots;
                     for (slot = 0; slot < 3; slot++) {
                         if ((fieldDog->mFlags & 4) != 0) {
                             dogSlot = slot;
@@ -534,8 +535,8 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
                     break;
                 case 1:
                     setup = gFieldSetup;
-                    if (setup->mUnk_00 == 0xb) {
-                        dogSlot = setup->mUnk_1c;
+                    if (setup->mMode == 0xb) {
+                        dogSlot = setup->mGuestDogIndex;
                     }
                     break;
             }

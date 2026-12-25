@@ -43,7 +43,7 @@ struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog) {
     struct FriendProfile *entry;
 
     found = NULL;
-    ownerId = &dog->mUnk_640;
+    ownerId = &dog->mOwnerID;
     entry = gSaveData->mRecordData->mRecords;
     for (i = 0; i < 0x32; i++, entry++) {
         used = TRUE;

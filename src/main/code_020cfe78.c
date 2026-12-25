@@ -238,7 +238,7 @@ void AddDog(struct DogSaveData *source, s32 dogSlot) {
     block = gSaveData->mDogAndSoundColBlocks[(s16) dogSlot].mBuffers[0];
     dog = &block->mDog;
     MIi_CpuCopy16(source, dog, 0x85c);
-    tag = &dog->mUnk_640B;
+    tag = &dog->mOwnerTag;
     tick = OS_GetTick();
     tag->mProfileId = gSaveData->mMainData->mOwnerID.mUnk_00;
     tag->mSerial = AllocDogSerial();
@@ -257,8 +257,8 @@ BOOL IsOwnDog(struct DogSaveData *dog) {
     s32 owner;
 
     none = func_020d0298_enum_0;
-    owner = dog->mUnk_640.mFirstWord;
-    ownerId = &dog->mUnk_640;
+    owner = dog->mOwnerID.mFirstWord;
+    ownerId = &dog->mOwnerID;
     hasOwner = TRUE;
     if (owner == 0 && ownerId->mSecondWord == 0) {
         hasOwner = FALSE;
@@ -309,7 +309,7 @@ BOOL HasAnyDog(void) {
 void ResetDogOwner(struct DogSaveData *dog) {
     struct ProfileId *ownerId;
 
-    ownerId = &dog->mUnk_640;
+    ownerId = &dog->mOwnerID;
     ownerId->mFirstWord = 0xffff;
     ownerId->mSecondWord = 0xffff;
 }
@@ -369,7 +369,7 @@ void SetDogContestClass(struct DogSaveData *dog, s32 contest, s32 level) {
 
 BOOL RecordDogContestResult(struct DogSaveData *dog, s32 contest, s32 level, s32 place) {
     BOOL changed;
-    struct Unk020d0010 *record;
+    struct DogContestRecord *record;
     s32 oldLevel;
 
     changed = FALSE;
@@ -387,24 +387,24 @@ BOOL RecordDogContestResult(struct DogSaveData *dog, s32 contest, s32 level, s32
             record = &dog->mAgilityRecord;
             break;
     }
-    oldLevel = record->mUnk_00;
+    oldLevel = record->mClass;
     if (level > oldLevel) {
         changed = TRUE;
-    } else if (level == oldLevel && place >= 1 && place <= 3 && place < record->mUnk_02) {
+    } else if (level == oldLevel && place >= 1 && place <= 3 && place < record->mPlace) {
         changed = TRUE;
     }
     if (changed != 0) {
-        record->mUnk_00 = level;
-        record->mUnk_02 = place;
+        record->mClass = level;
+        record->mPlace = place;
     }
     if (level == 5) {
         if (place == 1) {
-            record->mUnk_04++;
-            if (record->mUnk_04 >= 0x63) {
-                record->mUnk_04 = 0x63;
+            record->mWinStreak++;
+            if (record->mWinStreak >= 0x63) {
+                record->mWinStreak = 0x63;
             }
         } else {
-            record->mUnk_04 = 0;
+            record->mWinStreak = 0;
         }
         changed = TRUE;
     }
@@ -420,7 +420,7 @@ void SetDogItem(struct DogSaveData *dog, s32 itemId) {
     if (item == -1) {
         item = (s16) ((u16) ((u32) ((u16) (tick * 0x10dcd + 1) * 0x14) >> 0x10) + 0x75);
     }
-    dog->mUnk_70 = item;
+    dog->mLastItemId = item;
 }
 
 s32 LearnTrickFromDog(struct DogSaveData *dog, struct DogSaveData *other) {

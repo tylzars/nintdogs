@@ -241,7 +241,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     } else {
         dog->mCounters.mOffPointFrames = 0;
     }
-    control = data_02159e94;
+    control = gFieldControl;
     moveY = control->mTouchMoveY;
     moveX = control->mTouchMoveX;
     if (moveY <= 0) {

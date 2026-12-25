@@ -28,8 +28,8 @@ void EnterDogState16(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025538(dog);
     RequestDogActionCamera(dog, data_02139dd0[0]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -42,8 +42,8 @@ void EnterDogState17(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025a74(dog);
     RequestDogActionCamera(dog, data_02139dd0[1]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -56,8 +56,8 @@ void EnterDogState18(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025a74(dog);
     RequestDogActionCamera(dog, data_02139dd0[2]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -70,8 +70,8 @@ void EnterDogState19(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025a74(dog);
     RequestDogActionCamera(dog, data_02139dd0[3]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -84,8 +84,8 @@ void EnterDogState20(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025538(dog);
     RequestDogActionCamera(dog, data_02139dd0[4]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -98,8 +98,8 @@ void EnterDogState21(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025538(dog);
     RequestDogActionCamera(dog, data_02139dd0[5]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -112,8 +112,8 @@ void EnterDogState22(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025538(dog);
     RequestDogActionCamera(dog, data_02139dd0[6]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -126,8 +126,8 @@ void EnterDogState23(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025538(dog);
     RequestDogActionCamera(dog, data_02139dd0[7]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -140,8 +140,8 @@ void EnterDogState24(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025538(dog);
     RequestDogActionCamera(dog, data_02139dd0[8]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -154,8 +154,8 @@ void EnterDogState25(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025538(dog);
     RequestDogActionCamera(dog, data_02139dd0[9]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }
@@ -168,8 +168,8 @@ void EnterDogState26(struct DogObject *dog) {
     StopDogMotion(dog);
     func_02025538(dog);
     RequestDogActionCamera(dog, data_02139dd0[10]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }

@@ -141,8 +141,8 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 u16 timeText[10];
                 s32 length = 0;
                 s32 k;
-                s32 quotient = record->mUnk_64c / 60;
-                s32 remainder = record->mUnk_64c % 60;
+                s32 quotient = record->mCameraTargetSeconds / 60;
+                s32 remainder = record->mCameraTargetSeconds % 60;
                 s32 tens = remainder / 10;
                 s32 ones = remainder % 10;
 
@@ -226,9 +226,9 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 break;
             }
             case 11:
-                if (record->mUnk_70 != -1) {
+                if (record->mLastItemId != -1) {
                     struct Unk020cb9f8 *messages = gMessageFiles->mUnk_04[3];
-                    struct ItemEntry *item = FindItem(0, record->mUnk_70);
+                    struct ItemEntry *item = FindItem(0, record->mLastItemId);
 
                     PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
                                  GetMessageTextById(messages, item->mMessageId, NULL));

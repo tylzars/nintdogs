@@ -132,10 +132,10 @@ void InitBubbleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 
 void RemoveBubble(struct ItemObject *item) {
     struct BubbleWork *work;
-    struct Unk02081174 *emitter;
-    struct Unk02111fc4 *system;
-    struct Unk0215a070 *particles;
-    struct Unk0215a070 *manager;
+    struct ParticleEmitter *emitter;
+    struct EffectSystem *system;
+    struct SPLManager *particles;
+    struct SPLManager *manager;
 
     if (item->mItemIndex == 0) {
         HideItem(item);
@@ -147,11 +147,11 @@ void RemoveBubble(struct ItemObject *item) {
         return;
     }
     system = gEffects;
-    particles = system ? system->mUnk_00 : NULL;
+    particles = system ? system->mManager : NULL;
     if (!particles) {
         return;
     }
-    manager = system ? system->mUnk_00 : NULL;
+    manager = system ? system->mManager : NULL;
     SPLManager_DeleteEmitter(manager, emitter);
     work->mEmitter = NULL;
 }
@@ -202,48 +202,48 @@ void EnterBubbleState(struct ItemObject *item) {
     }
 }
 
-void PlaceBubbleBurstEmitter(struct Unk02081174 *emitter) {
+void PlaceBubbleBurstEmitter(struct ParticleEmitter *emitter) {
     s32 scale;
 
     if (!emitter) {
         return;
     }
-    emitter->mUnk_20.x = gBubbleBurstPos.mPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = gBubbleBurstPos.mPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = gBubbleBurstPos.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = gBubbleBurstPos.mPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = gBubbleBurstPos.mPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = gBubbleBurstPos.mPos.z + emitter->mResource->mHeader->mPositionOffset.z;
     scale = gBubbleBurstScale;
-    emitter->mUnk_54 = scale;
-    emitter->mUnk_4c = (s16) ((s16) scale * 6);
+    emitter->mSizeScale = scale;
+    emitter->mDirectionSpeed = (s16) ((s16) scale * 6);
 }
 
-void PlaceBubbleRecycleEmitter(struct Unk02081174 *emitter) {
+void PlaceBubbleRecycleEmitter(struct ParticleEmitter *emitter) {
     s32 scale;
 
     if (!emitter) {
         return;
     }
-    emitter->mUnk_20.x = gBubbleBurstPos.mPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = gBubbleBurstPos.mPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = gBubbleBurstPos.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = gBubbleBurstPos.mPos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = gBubbleBurstPos.mPos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = gBubbleBurstPos.mPos.z + emitter->mResource->mHeader->mPositionOffset.z;
     scale = gBubbleBurstScale;
-    emitter->mUnk_54 = scale;
-    emitter->mUnk_4c = (s16) ((s16) scale * 6);
+    emitter->mSizeScale = scale;
+    emitter->mDirectionSpeed = (s16) ((s16) scale * 6);
 }
 
 void BurstBubble(struct ItemObject *item) {
-    struct Unk02111fc4 *system;
+    struct EffectSystem *system;
     struct BubbleWork *work;
-    struct Unk02081174 *emitter;
-    struct Unk0215a070 *particles;
-    struct Unk02111fc4 *burstSystem;
-    struct Unk0215a070 *manager;
+    struct ParticleEmitter *emitter;
+    struct SPLManager *particles;
+    struct EffectSystem *burstSystem;
+    struct SPLManager *manager;
     Vec3 viewPos;
 
     system = gEffects;
     work = item->mWork;
     emitter = work->mEmitter;
     if (system) {
-        manager = system->mUnk_00;
+        manager = system->mManager;
     } else {
         manager = NULL;
     }
@@ -254,7 +254,7 @@ void BurstBubble(struct ItemObject *item) {
     gBubbleBurstScale = work->mSize >> 5;
     burstSystem = gEffects;
     if (burstSystem) {
-        particles = burstSystem->mUnk_00;
+        particles = burstSystem->mManager;
     }
     CreateEmitterAtOrigin(particles, 0x14, PlaceBubbleBurstEmitter);
     work->mPresent = 0;
@@ -289,7 +289,7 @@ void BlowBubble(struct ItemObject *item) {
         work->mSpawnTimer--;
         return;
     }
-    if (!(data_02159e94->mMicFlags & 2)) {
+    if (!(gFieldControl->mMicFlags & 2)) {
         return;
     }
     count = GetItemObjectCount(0x45);
@@ -371,7 +371,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
     if (item->mItemIndex == 0) {
         GetPosAheadOfCamera(item, &target, 0x4010);
         GetTouchPointFacingCamera(camera, &item->mMotion.mPos, &target);
-        if (data_02159e94->mTouch.mFlags & 2) {
+        if (gFieldControl->mTouch.mFlags & 2) {
             PlayItemSound(&item->mSound, 5);
         }
         BlowBubble(item);
@@ -380,7 +380,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
     }
     wandPos = &GetBubbleItem(0)->mMotion.mPos;
     if (work->mEmitter != NULL) {
-        SPLManager_DeleteEmitter(gEffects ? gEffects->mUnk_00 : NULL, work->mEmitter);
+        SPLManager_DeleteEmitter(gEffects ? gEffects->mManager : NULL, work->mEmitter);
         work->mEmitter = NULL;
     }
     {
@@ -391,18 +391,18 @@ void UpdateBubbleState3(struct ItemObject *item) {
         Vec3 across;
         Vec3 flatView;
 
-        view = data_02159e94->mCamera->mCamera.mForward;
+        view = gFieldControl->mCamera->mCamera.mForward;
         AddScaledVec3(0x4cd, &view, wandPos, &item->mMotion.mPos);
         item->mMotion.mPos.y += 0xee2;
-        work->mEmitter = SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : NULL, 0xe, &item->mMotion.mPos);
+        work->mEmitter = SPLManager_CreateEmitter(gEffects ? gEffects->mManager : NULL, 0xe, &item->mMotion.mPos);
         if (work->mEmitter == NULL) {
             return;
         }
         work->mSize = MUL_FIXED12_ROUNDED_S64((s16) NextBubbleRandom(), 0x800) + 0xccd;
-        work->mEmitter->mUnk_54 = (s16) work->mSize;
+        work->mEmitter->mSizeScale = (s16) work->mSize;
         random = (s16) NextBubbleRandom();
         sideSpeed = MUL_FIXED12_ROUNDED_S64((s16) NextBubbleRandom(), 0x290) - 0x148;
-        eye = data_02159e94->mCamera->mCamera.mPos;
+        eye = gFieldControl->mCamera->mCamera.mPos;
         VEC_Subtract(&item->mMotion.mPos, &eye, &toward);
         toward.y = 0;
         flatView = view;

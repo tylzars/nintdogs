@@ -13,7 +13,7 @@
 
 void UpdateDogMoveAsideState(struct DogObject *dog) {
     UpdateSideMoveDogTouch(dog);
-    dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+    dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
     if (dog->mMoveState == 0) {
         SetDogMoveTargetToPos(dog);
         SetDogNextAnim(dog, 0, 0);

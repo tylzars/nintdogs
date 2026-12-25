@@ -33,8 +33,8 @@ BOOL IsMicWaveRecording(void);
 struct TimeStamp;
 struct DogSaveData;
 struct OwnedItem;
-struct Unk02027f7cD;
-struct Unk020d0010;
+struct DogReactionRecord;
+struct DogContestRecord;
 struct ProfileId;
 struct ItemEntry;
 

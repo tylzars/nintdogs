@@ -194,7 +194,7 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
             ComputeAllDogsView(&goal, &orbitPos2, GetFieldCamera()->mCamera.mAspect);
             break;
         case 3:
-            item = GetItemOrNull_inline(data_02159e94->mItemIndex);
+            item = GetItemOrNull_inline(gFieldControl->mItemIndex);
             GetCameraOrbitViewPos(&orbitPos3);
             ComputeDogsAndItemView(&goal, &orbitPos3, GetFieldCamera()->mCamera.mAspect, item);
             break;
@@ -269,13 +269,13 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
             break;
         case 0x15:
             GetFieldControl(0);
-            item21 = GetItemOrNull_inline(data_02159e94->mItemIndex);
+            item21 = GetItemOrNull_inline(gFieldControl->mItemIndex);
             GetCameraOrbitViewPos(&orbitPos21);
             ComputeItemView(&goal, &orbitPos21, item21);
             break;
         case 0x16:
             GetFieldControl(0);
-            item22 = GetItemOrNull_inline(data_02159e94->mItemIndex);
+            item22 = GetItemOrNull_inline(gFieldControl->mItemIndex);
             aspect22 = GetFieldCamera()->mCamera.mAspect;
             ComputeRandomItemView(&goal, GetSelectedDogIndex(), item22, aspect22);
             break;
@@ -297,11 +297,11 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
             ComputeDogSizedNearView(&goal, &orbitPos26, aspect26, GetSelectedDogIndex());
             break;
         case 0x1b:
-            item27 = GetItemOrNull_inline(data_02159e94->mItemIndex);
+            item27 = GetItemOrNull_inline(gFieldControl->mItemIndex);
             ComputeItemHeadingView(&goal, item27);
             break;
         case 0x1c:
-            item28 = GetItemOrNull_inline(data_02159e94->mItemIndex);
+            item28 = GetItemOrNull_inline(gFieldControl->mItemIndex);
             ComputeItemFollowView(&goal, item28);
             break;
     }
@@ -345,5 +345,5 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
     pulled = camera->mView;
     ApplyCameraPullBack(&camera->mView, &pulled);
     ApplyCameraView(&pulled, fieldCamera);
-    camera->mPrevItemKind = data_02159e94->mItemId;
+    camera->mPrevItemKind = gFieldControl->mItemId;
 }

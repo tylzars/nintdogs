@@ -83,7 +83,7 @@ void UpdateNewItemStep(struct FieldControl *control) {
                 return;
             }
             control->mNewItemStep = 1;
-            if (gFieldSetup->mUnk_00 != 0xb) {
+            if (gFieldSetup->mMode != 0xb) {
                 OpenMessageWindow(2, 0xce5, 0, GetNewItemMessageInsert, 0);
                 return;
             }
@@ -93,7 +93,7 @@ void UpdateNewItemStep(struct FieldControl *control) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            mode = gFieldSetup->mUnk_00;
+            mode = gFieldSetup->mMode;
             switch (mode) {
                 case 9:
                     walkFind = GetWalkFoundItem();
@@ -125,7 +125,7 @@ void UpdateNewItemStep(struct FieldControl *control) {
             }
             return;
         case 3:
-            if (gFieldSetup->mUnk_00 != 9) {
+            if (gFieldSetup->mMode != 9) {
                 RequestFieldState(control, 2);
                 ResetHomeButtons();
             } else {
@@ -133,12 +133,12 @@ void UpdateNewItemStep(struct FieldControl *control) {
             }
             StartFieldLeave(control, 0);
             FinishDogBringing();
-            if (gFieldSetup->mUnk_00 != 0xb) {
+            if (gFieldSetup->mMode != 0xb) {
                 AddItem(&control->mNewItem.mKind, 1);
             }
             control->mNewItem.mKind = -1;
             control->mNewItem.mItemId = -1;
-            if (gFieldSetup->mUnk_00 == 9) {
+            if (gFieldSetup->mMode == 9) {
                 return;
             }
             RequestDogCameraMode(&GetFieldCamera()->mDogCamera, 1);
@@ -177,7 +177,7 @@ u16 *GetVoiceMessageInsert(s32 tag, s32 a1) {
 
     text = NULL;
     if (tag == 0x30000) {
-        text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
+        text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mGuestDogIndex)))->mUnk_00.mNickName;
     }
     return text;
 }
@@ -315,7 +315,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
     void *dog;
 
     text = NULL;
-    slotAddress = gFieldSetup->mUnk_20;
+    slotAddress = gFieldSetup->mDogSlots;
     guestSlot = -1;
     for (i = 0; i < 3; i++) {
         flags = slotAddress->mFlags;
@@ -330,7 +330,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
             dog = NULL;
             switch (variant) {
                 case 0:
-                    dog = GetDogObject(gFieldSetup->mUnk_0e);
+                    dog = GetDogObject(gFieldSetup->mDogIndex);
                     break;
                 case 1:
                     dog = GetDogObject(guestSlot);
@@ -368,7 +368,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
     struct NpcMessageId message;
 
     guestSlot = -1;
-    slot = gFieldSetup->mUnk_20;
+    slot = gFieldSetup->mDogSlots;
     for (i = 0; i < 3; i++) {
         flags = slot->mFlags;
         if ((flags & 1) != 0 && (flags & 2) != 0) {
@@ -396,7 +396,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                         return;
                     }
                     GetDogObject(guestSlot);
-                    relation = gFieldSetup->mUnk_20[(s16) guestSlot].mReactionLevel;
+                    relation = gFieldSetup->mDogSlots[(s16) guestSlot].mReactionLevel;
                     switch (relation) {
                         default:
                             if (relation == 2) {
@@ -413,7 +413,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     control->mWalkMeetStep = 1;
                     control->mStateFrames = 0;
                     record = gWalkData->mNpcRecordIndices[0];
-                    PickNpcMessage(&message, record, GetDogObject(gFieldSetup->mUnk_0e));
+                    PickNpcMessage(&message, record, GetDogObject(gFieldSetup->mDogIndex));
                     OpenMessageWindow(7, message.mMessageId, message.mVariant, GetNpcMessageTagText, 0);
                     return;
                 case 1:
@@ -422,9 +422,9 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     }
                     control->mWalkMeetStep = 2;
                     control->mStateFrames = 0;
-                    fieldControl = data_02159e94;
+                    fieldControl = gFieldControl;
                     fieldControl->mFlags |= 1;
-                    inputControl = data_02159e94;
+                    inputControl = gFieldControl;
                     inputControl->mFlags |= 2;
                     return;
                 case 2:

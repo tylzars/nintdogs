@@ -5,18 +5,18 @@
 #include "code_020aa218.h"
 
 struct Motion;
-struct Unk02081174;
+struct ParticleEmitter;
 struct ItemObject;
 struct Unk020b114cB;
 struct DogCamera;
 struct TrophyWork;
 struct ItemHeldParams;
 struct TrophyHeldParams;
-struct Unk0215a070;
+struct SPLManager;
 
 struct TrophyWork {
-    /* 0 */ struct Unk0215a070 *mFlightFrames;
-    /* 4 */ struct Unk02081174 *mEmitter;
+    /* 0 */ struct SPLManager *mFlightFrames;
+    /* 4 */ struct ParticleEmitter *mEmitter;
 };
 
 struct TrophyHeldParams {

@@ -5,6 +5,6 @@
 
 #include "code_020852e0.h"
 
-void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, struct Unk02081174 *emtr);
-void SPLEmitter_ComputeOrthogonalAxes(struct Unk02081174 *emtr);
+void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, struct ParticleEmitter *emtr);
+void SPLEmitter_ComputeOrthogonalAxes(struct ParticleEmitter *emtr);
 void SPLAnim_ChildAlpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate);

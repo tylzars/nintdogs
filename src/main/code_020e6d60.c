@@ -167,7 +167,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     s32 endRoundType;
 
     round = &gDogShowRounds[work->mRoundIndex];
-    dog = GetDogObject(gFieldSetup->mUnk_0e);
+    dog = GetDogObject(gFieldSetup->mDogIndex);
     action = GetDogTrickId(dog);
     sub = GetDogTrickVariant(dog);
     trick = LookupActionTrick(action, sub);

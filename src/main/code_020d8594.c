@@ -347,9 +347,9 @@ BOOL RepairSaveData(struct BootScreen *screen) {
         if (v25->mBreed != 0xffff) {
             for (v26 = 0; v26 < 3; v26++) {
                 v27 = GetDog(v26);
-                if (v25->mUnk_640.mFirstWord == v27->mUnk_640.mFirstWord &&
-                    v25->mUnk_640.mSecondWord == v27->mUnk_640.mSecondWord) {
-                    if (v25->mUnk_648 == v27->mUnk_640B.mSerial && v25->mUnk_64a == v27->mUnk_640B.mRandomTag) {
+                if (v25->mOwnerID.mFirstWord == v27->mOwnerID.mFirstWord &&
+                    v25->mOwnerID.mSecondWord == v27->mOwnerID.mSecondWord) {
+                    if (v25->mDogSerial == v27->mOwnerTag.mSerial && v25->mSerialRandom == v27->mOwnerTag.mRandomTag) {
                         ResetHotelDog(v22);
                         intact = 0;
                     }
@@ -1128,27 +1128,27 @@ void SetCompeEntrant(struct CompeFieldArgs *compe, s16 index, s32 value4, s32 va
     entry->mUnk_06 = value6;
 }
 
-void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode) {
+void ResetFieldSetup(struct FieldSetup *setup, s32 mode) {
     s32 i;
     struct FieldDogSlot *dogSlot;
 
-    setup->mUnk_00 = mode;
-    setup->mUnk_02 = 0xffff;
-    setup->mUnk_04 = 0xffff;
-    setup->mUnk_06 = -1;
-    setup->mUnk_08 = -1;
-    setup->mUnk_0a = -1;
-    setup->mUnk_0c = -1;
-    setup->mUnk_0e = -1;
-    setup->mUnk_10 = -1;
-    setup->mUnk_12 = 0;
-    setup->mUnk_14 = 0;
-    setup->mUnk_16 = 0;
-    setup->mUnk_18 = -1;
-    setup->mUnk_1a = 0;
-    setup->mUnk_1c = -1;
+    setup->mMode = mode;
+    setup->mOverlayEntry = 0xffff;
+    setup->mFieldKind = 0xffff;
+    setup->mCompeKind = -1;
+    setup->mCompeClass = -1;
+    setup->mCourseLevel = -1;
+    setup->mLastActivity = -1;
+    setup->mDogIndex = -1;
+    setup->mItemId = -1;
+    setup->mIsActivityDone = 0;
+    setup->mStat7 = 0;
+    setup->mIsNetPlayed = 0;
+    setup->mListItemId = -1;
+    setup->mEventKind = 0;
+    setup->mGuestDogIndex = -1;
     setup->mUnk_1e = 0;
-    dogSlot = setup->mUnk_20;
+    dogSlot = setup->mDogSlots;
     for (i = 0; i < 3; i++) {
         ResetFieldDogSlot(dogSlot);
         dogSlot++;
@@ -1157,14 +1157,14 @@ void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode) {
         case 7:
         case 9:
         case 0xc:
-            setup->mUnk_02 = 0x16;
+            setup->mOverlayEntry = 0x16;
             return;
         case 8:
         case 0x10:
-            setup->mUnk_02 = 0x17;
+            setup->mOverlayEntry = 0x17;
             return;
         case 3:
-            setup->mUnk_02 = 0x18;
+            setup->mOverlayEntry = 0x18;
             return;
         case 0:
         case 1:
@@ -1178,13 +1178,13 @@ void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode) {
         case 0xe:
         case 0xf:
         default:
-            setup->mUnk_02 = 0x1a;
+            setup->mOverlayEntry = 0x1a;
             return;
     }
 }
 
-struct Unk02159e7cB *CreateFieldSetup(NNSFndHeapHandle heap) {
-    struct Unk02159e7cB *setup;
+struct FieldSetup *CreateFieldSetup(NNSFndHeapHandle heap) {
+    struct FieldSetup *setup;
 
     setup = HeapAlloc(heap, 0x5c);
     ResetFieldSetup(setup, 0);
@@ -1193,15 +1193,15 @@ struct Unk02159e7cB *CreateFieldSetup(NNSFndHeapHandle heap) {
 }
 
 void SetupKennelIntroField(void) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0xc000);
-    setup->mUnk_04 = 9;
+    setup->mFieldKind = 9;
 }
 
 void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s32 i;
     struct FieldDogSlot *slot;
     s32 dog;
@@ -1210,13 +1210,13 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0);
-    setup->mUnk_04 = 0;
-    slot = setup->mUnk_20;
-    setup->mUnk_0c = result->mActivity;
-    setup->mUnk_12 = result->mUnk_04;
-    setup->mUnk_14 = result->mStat7;
-    setup->mUnk_16 = result->mUnk_08;
-    setup->mUnk_18 = result->mUnk_0a;
+    setup->mFieldKind = 0;
+    slot = setup->mDogSlots;
+    setup->mLastActivity = result->mActivity;
+    setup->mIsActivityDone = result->mUnk_04;
+    setup->mStat7 = result->mStat7;
+    setup->mIsNetPlayed = result->mUnk_08;
+    setup->mListItemId = result->mUnk_0a;
     for (i = 0; i < 3; i++) {
         slot->mFlags |= 1;
         slot->mDogIndex = i;
@@ -1225,7 +1225,7 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     dog = result->mDogIndex;
     if (dog >= 0) {
         dogIndex = (s16) dog;
-        slots = gFieldSetup->mUnk_20;
+        slots = gFieldSetup->mDogSlots;
         slots[dogIndex].mFlags |= 4;
     }
     if (!args) {
@@ -1237,36 +1237,36 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     args->mUnk_08 = -1;
 }
 
-static inline void AddSelectedFieldDog(struct Unk02159e7cB *setup) {
+static inline void AddSelectedFieldDog(struct FieldSetup *setup) {
     s16 dog;
     struct FieldDogSlot *slot;
 
-    dog = setup->mUnk_0e;
-    slot = setup->mUnk_20 + dog;
+    dog = setup->mDogIndex;
+    slot = setup->mDogSlots + dog;
     slot->mFlags |= 1;
     slot->mDogIndex = dog;
 }
 
 void SetupWalkParkField(s32 dog) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     struct FieldDogSlot *slot;
     s16 guest;
     s16 guest2;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0xa);
-    setup->mUnk_04 = 6;
-    setup->mUnk_0e = dog;
+    setup->mFieldKind = 6;
+    setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
-    guest = (setup->mUnk_0e + 1) % 3;
-    guest2 = (setup->mUnk_0e + 2) % 3;
-    slot = gFieldSetup->mUnk_20 + guest;
+    guest = (setup->mDogIndex + 1) % 3;
+    guest2 = (setup->mDogIndex + 2) % 3;
+    slot = gFieldSetup->mDogSlots + guest;
     slot->mFlags |= 1;
     slot->mFlags |= 2;
-    slot = gFieldSetup->mUnk_20 + guest2;
+    slot = gFieldSetup->mDogSlots + guest2;
     slot->mFlags |= 1;
     slot->mFlags |= 2;
-    setup->mUnk_1c = guest;
+    setup->mGuestDogIndex = guest;
 }
 
 void InitCompeFieldArgs(struct CompeFieldArgs *a0) {
@@ -1296,14 +1296,14 @@ void InitCompeFieldArgs(struct CompeFieldArgs *a0) {
 }
 
 void SetupDiscDogCompeField(void *args, s32 dog, s32 dogClass) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 1);
-    setup->mUnk_04 = 1;
-    setup->mUnk_06 = 0;
-    setup->mUnk_08 = dogClass;
-    setup->mUnk_0e = dog;
+    setup->mFieldKind = 1;
+    setup->mCompeKind = 0;
+    setup->mCompeClass = dogClass;
+    setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
     if (args == NULL) {
         return;
@@ -1312,14 +1312,14 @@ void SetupDiscDogCompeField(void *args, s32 dog, s32 dogClass) {
 }
 
 void SetupAgilityCompeField(void *args, s32 dog, s32 dogClass) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 3);
-    setup->mUnk_04 = 2;
-    setup->mUnk_06 = 1;
-    setup->mUnk_08 = dogClass;
-    setup->mUnk_0e = dog;
+    setup->mFieldKind = 2;
+    setup->mCompeKind = 1;
+    setup->mCompeClass = dogClass;
+    setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
     if (args == NULL) {
         return;
@@ -1328,15 +1328,15 @@ void SetupAgilityCompeField(void *args, s32 dog, s32 dogClass) {
 }
 
 void SetupWalkAgilityField(struct CompeFieldArgs *args, s32 dog, s32 dogClass) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 3);
-    setup->mUnk_04 = 2;
-    setup->mUnk_06 = 1;
-    setup->mUnk_08 = 0;
-    setup->mUnk_0a = dogClass;
-    setup->mUnk_0e = dog;
+    setup->mFieldKind = 2;
+    setup->mCompeKind = 1;
+    setup->mCompeClass = 0;
+    setup->mCourseLevel = dogClass;
+    setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
     if (args == NULL) {
         return;
@@ -1345,14 +1345,14 @@ void SetupWalkAgilityField(struct CompeFieldArgs *args, s32 dog, s32 dogClass) {
 }
 
 void SetupDogShowField(void *args, s32 dog, s32 dogClass) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 4);
-    setup->mUnk_04 = 3;
-    setup->mUnk_06 = 2;
-    setup->mUnk_08 = dogClass;
-    setup->mUnk_0e = dog;
+    setup->mFieldKind = 3;
+    setup->mCompeKind = 2;
+    setup->mCompeClass = dogClass;
+    setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
     if (args == NULL) {
         return;
@@ -1361,14 +1361,14 @@ void SetupDogShowField(void *args, s32 dog, s32 dogClass) {
 }
 
 void SetupDogSelectField(struct DogSelectArgs *args, s32 purpose) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s32 i;
     struct FieldDogSlot *slot;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 2);
-    setup->mUnk_04 = 0;
-    slot = setup->mUnk_20;
+    setup->mFieldKind = 0;
+    slot = setup->mDogSlots;
     for (i = 0; i < 3; i++) {
         slot->mFlags |= 1;
         slot->mDogIndex = i;
@@ -1384,24 +1384,24 @@ void SetupDogSelectField(struct DogSelectArgs *args, s32 purpose) {
 }
 
 void SetupCompeLogoField(s32 fieldKind, s32 compeKind, s32 dogClass) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0xc002);
-    setup->mUnk_04 = fieldKind;
-    setup->mUnk_06 = compeKind;
-    setup->mUnk_08 = dogClass;
+    setup->mFieldKind = fieldKind;
+    setup->mCompeKind = compeKind;
+    setup->mCompeClass = dogClass;
 }
 
 void SetupCompeEndField(s32 dog, s32 compeKind, s32 dogClass, s32 fieldKind) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0x8003);
-    setup->mUnk_04 = fieldKind;
-    setup->mUnk_0e = dog;
-    setup->mUnk_06 = compeKind;
-    setup->mUnk_08 = dogClass;
+    setup->mFieldKind = fieldKind;
+    setup->mDogIndex = dog;
+    setup->mCompeKind = compeKind;
+    setup->mCompeClass = dogClass;
     AddSelectedFieldDog(setup);
 }
 
@@ -1414,33 +1414,33 @@ struct NetFieldArgs *InitNetFieldArgs(struct NetFieldArgs *args) {
 }
 
 void SetupNetItemField(s32 dog) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 6);
-    setup->mUnk_04 = 0;
-    setup->mUnk_0e = dog;
+    setup->mFieldKind = 0;
+    setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
 }
 
 void SetupNetConnectField(s32 dog) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 7);
-    setup->mUnk_04 = 4;
-    setup->mUnk_0e = dog;
+    setup->mFieldKind = 4;
+    setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
 }
 
 void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 8);
-    setup->mUnk_04 = 7;
-    setup->mUnk_0e = dog;
-    setup->mUnk_10 = value10;
+    setup->mFieldKind = 7;
+    setup->mDogIndex = dog;
+    setup->mItemId = value10;
     AddSelectedFieldDog(setup);
     if (args) {
         args->mTag = 0x42415448;
@@ -1449,13 +1449,13 @@ void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10) 
 }
 
 void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0x10);
-    setup->mUnk_04 = 0;
-    setup->mUnk_0e = dog;
-    setup->mUnk_10 = value10;
+    setup->mFieldKind = 0;
+    setup->mDogIndex = dog;
+    setup->mItemId = value10;
     AddSelectedFieldDog(setup);
     if (args) {
         args->mTag = 0x42415448;
@@ -1464,131 +1464,131 @@ void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value
 }
 
 void SetupEventDogField(s32 eventKind, s32 dog) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0x11);
-    setup->mUnk_04 = 0;
-    setup->mUnk_1a = eventKind;
-    setup->mUnk_0e = dog;
+    setup->mFieldKind = 0;
+    setup->mEventKind = eventKind;
+    setup->mDogIndex = dog;
     AddSelectedFieldDog(setup);
 }
 
-struct Unk02159e7cB *gFieldSetup;
+struct FieldSetup *gFieldSetup;
 
 struct Field *gField;
 
 void SetupWalkField(s32 dog) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s16 index;
     struct FieldDogSlot *slot;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 9);
-    setup->mUnk_04 = 4;
-    setup->mUnk_0e = dog;
-    index = setup->mUnk_0e;
-    slot = setup->mUnk_20 + index;
+    setup->mFieldKind = 4;
+    setup->mDogIndex = dog;
+    index = setup->mDogIndex;
+    slot = setup->mDogSlots + index;
     slot->mFlags |= 1;
     slot->mDogIndex = index;
 }
 
 void SetupWalkMeetField(s32 dog) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s16 index;
     struct FieldDogSlot *slot;
     s16 guest;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0xc);
-    setup->mUnk_04 = 4;
-    setup->mUnk_0e = dog;
-    index = setup->mUnk_0e;
-    slot = gFieldSetup->mUnk_20 + index;
+    setup->mFieldKind = 4;
+    setup->mDogIndex = dog;
+    index = setup->mDogIndex;
+    slot = gFieldSetup->mDogSlots + index;
     slot->mFlags |= 1;
     slot->mDogIndex = index;
-    guest = (setup->mUnk_0e + 1) % 3;
-    slot = gFieldSetup->mUnk_20 + guest;
+    guest = (setup->mDogIndex + 1) % 3;
+    slot = gFieldSetup->mDogSlots + guest;
     slot->mFlags |= 1;
     slot->mFlags |= 2;
-    setup->mUnk_1c = guest;
+    setup->mGuestDogIndex = guest;
 }
 
 void SetupNetPlayField(s32 dog, struct NetPartnerData *received) {
-    struct Unk02159e7cB *setup;
+    struct FieldSetup *setup;
     s16 index;
     struct FieldDogSlot *slot;
     s16 guest;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0xb);
-    setup->mUnk_04 = 5;
-    setup->mUnk_0e = dog;
-    index = setup->mUnk_0e;
-    slot = gFieldSetup->mUnk_20 + index;
+    setup->mFieldKind = 5;
+    setup->mDogIndex = dog;
+    index = setup->mDogIndex;
+    slot = gFieldSetup->mDogSlots + index;
     slot->mFlags |= 1;
     slot->mDogIndex = index;
-    guest = (setup->mUnk_0e + 1) % 3;
-    slot = gFieldSetup->mUnk_20 + guest;
+    guest = (setup->mDogIndex + 1) % 3;
+    slot = gFieldSetup->mDogSlots + guest;
     slot->mFlags |= 1;
     slot->mFlags |= 2;
     slot->mSaveData = &received->mDog;
     slot->mTrickVoices = received->mTrickVoices;
     slot->mTrickPatterns = received->mTrickPatterns;
-    setup->mUnk_1c = guest;
+    setup->mGuestDogIndex = guest;
 }
 
 void SetupKennelField(void) {
-    struct Unk02159e7cB *setup;
-    struct Unk02159e7cB *current;
+    struct FieldSetup *setup;
+    struct FieldSetup *current;
     struct FieldDogSlot *slots;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0xd);
-    setup->mUnk_04 = 8;
+    setup->mFieldKind = 8;
     current = gFieldSetup;
-    current->mUnk_20[0].mFlags |= 1;
-    current->mUnk_20[0].mFlags |= 2;
-    slots = gFieldSetup->mUnk_20;
+    current->mDogSlots[0].mFlags |= 1;
+    current->mDogSlots[0].mFlags |= 2;
+    slots = gFieldSetup->mDogSlots;
     slots[1].mFlags |= 1;
     slots[1].mFlags |= 2;
-    slots = gFieldSetup->mUnk_20;
+    slots = gFieldSetup->mDogSlots;
     slots[2].mFlags |= 1;
     slots[2].mFlags |= 2;
-    setup->mUnk_1c = 0;
+    setup->mGuestDogIndex = 0;
 }
 
 void SetupKennelHomeField(void) {
-    struct Unk02159e7cB *setup;
-    struct Unk02159e7cB *current;
+    struct FieldSetup *setup;
+    struct FieldSetup *current;
     struct FieldDogSlot *slots;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0x12);
-    setup->mUnk_04 = 8;
+    setup->mFieldKind = 8;
     current = gFieldSetup;
-    current->mUnk_20[0].mFlags |= 1;
-    current->mUnk_20[0].mFlags |= 2;
-    slots = gFieldSetup->mUnk_20;
+    current->mDogSlots[0].mFlags |= 1;
+    current->mDogSlots[0].mFlags |= 2;
+    slots = gFieldSetup->mDogSlots;
     slots[1].mFlags |= 1;
     slots[1].mFlags |= 2;
-    slots = gFieldSetup->mUnk_20;
+    slots = gFieldSetup->mDogSlots;
     slots[2].mFlags |= 1;
     slots[2].mFlags |= 2;
-    setup->mUnk_1c = 0;
+    setup->mGuestDogIndex = 0;
 }
 
 void SetupDogHotelField(void) {
-    struct Unk02159e7cB *setup;
-    struct Unk02159e7cB *current;
+    struct FieldSetup *setup;
+    struct FieldSetup *current;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, 0xe);
-    setup->mUnk_04 = 0xa;
+    setup->mFieldKind = 0xa;
     current = gFieldSetup;
-    current->mUnk_20[0].mFlags |= 1;
-    current->mUnk_20[0].mFlags |= 2;
-    setup->mUnk_1c = 0;
+    current->mDogSlots[0].mFlags |= 1;
+    current->mDogSlots[0].mFlags |= 2;
+    setup->mGuestDogIndex = 0;
 }
 
 s32 GetLastActivityDogSlot(void) {
@@ -1596,7 +1596,7 @@ s32 GetLastActivityDogSlot(void) {
     struct FieldDogSlot *slot;
     s32 found;
 
-    slot = gFieldSetup->mUnk_20;
+    slot = gFieldSetup->mDogSlots;
     found = -1;
     for (i = 0; i < 3; i++) {
         if ((slot->mFlags & 4) != 0) {
@@ -1618,7 +1618,7 @@ s32 CountFieldDogs(void) {
 
     count = 0;
     for (i = 0; i < 3; i++) {
-        if ((gFieldSetup->mUnk_20[i].mFlags & 1) != 0) {
+        if ((gFieldSetup->mDogSlots[i].mFlags & 1) != 0) {
             count++;
         }
     }
@@ -1789,7 +1789,7 @@ void InitField(struct Field *field, s32 fieldKind, s32 dogClass) {
     field->mVrNsbca = NULL;
     field->mOffsetZ = 0;
     field->mBaseRadius = GetFieldTableEntry(fieldIndex)->mUnk_14;
-    mode = gFieldSetup->mUnk_00;
+    mode = gFieldSetup->mMode;
     switch (mode) {
         case 0xc:
             field->mBaseRadius = 0xa000;
@@ -1814,7 +1814,7 @@ struct Field *CreateField(NNSFndHeapHandle heap, s32 fieldKind, s32 dogClass) {
 
     field = HeapAlloc(heap, 0x2c);
     InitField(field, fieldKind, dogClass);
-    if (gFieldSetup->mUnk_00 == 0xd && HasAnyDog() == 0) {
+    if (gFieldSetup->mMode == 0xd && HasAnyDog() == 0) {
         StartScreenSound(0);
     } else {
         LoadAreaSound(field->mFieldIndex);

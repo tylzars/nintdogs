@@ -24,7 +24,7 @@ static inline s32 GetBrushTipLine_inline(Vec3 *lineStart, Vec3 *lineEnd) {
     struct ItemObject *item;
     Vec3 cameraFront;
 
-    control = data_02159e94;
+    control = gFieldControl;
     itemIndex = control->mItemIndex;
     item = GetItemOrNull_inline(itemIndex);
     if (IsState1128BrushItem_inline(item) != 0 && (control->mTouch.mFlags & 1) != 0) {
@@ -111,14 +111,14 @@ void UpdateDogState1128(struct DogObject *dog) {
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
     SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                    NNS_G3dGlb.mCameraMtx.mRows[2].z);
-    control = data_02159e94;
+    control = gFieldControl;
     stylusX = control->mTouchOffsetX;
     AddScaledVec3(MulState1128_inline(GetDogScale(dog), stylusX - 0x3c >> 3), &cameraFront, &dog->mPos,
                   &dog->mLookTargetPos);
-    stylusY = data_02159e94->mTouchOffsetY;
+    stylusY = gFieldControl->mTouchOffsetY;
     AddScaledVec3(MulState1128_inline(GetDogScale(dog), 0xa - stylusY >> 3), &cameraSide, &dog->mLookTargetPos,
                   &dog->mLookTargetPos);
-    control2 = data_02159e94;
+    control2 = gFieldControl;
     if ((control2->mTouch.mFlags & 1) != 0) {
         if (SumStylusMove_inline(control2) > 0xa) {
             AddDogStat(dog, 1, 0x1e);
@@ -131,13 +131,13 @@ void UpdateDogState1128(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
     }
     dog->mCounters.mOffPointFrames = 0;
-    control3 = data_02159e94;
+    control3 = gFieldControl;
     if (SumStylusMove_inline(control3) > 2) {
         dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
@@ -188,11 +188,11 @@ void UpdateDogState1129(struct DogObject *dog) {
             dog->mStep = 0;
         }
     }
-    dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
+    dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
     if (dog->mNextAnimIds[0] == 0x21c && IsDogAnimAtEnd(dog) != 0) {
         SetDogNextAnim(dog, 0, 0x2f);
     }
-    control = data_02159e94;
+    control = gFieldControl;
     if ((control->mTouch.mFlags & 1) != 0) {
         if (SumStylusMove_inline(control) > 0xa) {
             AddDogStat(dog, 1, 0x1e);
@@ -205,13 +205,13 @@ void UpdateDogState1129(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
     }
     dog->mCounters.mOffPointFrames = 0;
-    control2 = data_02159e94;
+    control2 = gFieldControl;
     if (SumStylusMove_inline(control2) > 2) {
         dog->mCounters.mTouchMoveLevel = 0xc;
     } else {

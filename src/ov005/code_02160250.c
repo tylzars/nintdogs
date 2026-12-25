@@ -9,7 +9,7 @@
 #include "ov005/code_02160ecc.h"
 #include "code_020852e0.h"
 
-void UpdateBathEmitter21(struct Unk02081174 *emitter) {
+void UpdateBathEmitter21(struct ParticleEmitter *emitter) {
     void *dog;
     s32 size;
     Vec3 start;
@@ -20,16 +20,16 @@ void UpdateBathEmitter21(struct Unk02081174 *emitter) {
     GetBathEmitterPoint(dog, 1, &end);
     SPLUtil_SetCylinderEmitterDir(emitter, &start, &end);
     size = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size, 0xa66);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(size, 0xa66);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-static inline void SetBathEmitterPos(struct Unk02081174 *emitter, s32 x, s32 y, s32 z) {
-    emitter->mUnk_20.x = x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+static inline void SetBathEmitterPos(struct ParticleEmitter *emitter, s32 x, s32 y, s32 z) {
+    emitter->mPosition.x = x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = z + emitter->mResource->mHeader->mPositionOffset.z;
 }
-void UpdateBathEmitter44(struct Unk02081174 *emitter) {
+void UpdateBathEmitter44(struct ParticleEmitter *emitter) {
     void *dog;
     s32 x;
     s32 y;
@@ -44,11 +44,11 @@ void UpdateBathEmitter44(struct Unk02081174 *emitter) {
     z = jointMtx.mRows[3].z;
     SetBathEmitterPos(emitter, x, y, z + MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x333));
     size = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size, 0x3ae);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(size, 0x3ae);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-void UpdateBathEmitter45(struct Unk02081174 *emitter) {
+void UpdateBathEmitter45(struct ParticleEmitter *emitter) {
     void *dog;
     s32 x;
     s32 y;
@@ -67,11 +67,11 @@ void UpdateBathEmitter45(struct Unk02081174 *emitter) {
     z = jointMtx.mRows[3].z;
     SetBathEmitterPos(emitter, x, y, z + MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x333));
     size = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size, 0x3ae);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(size, 0x3ae);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-void UpdateBathEmitter22(struct Unk02081174 *emitter) {
+void UpdateBathEmitter22(struct ParticleEmitter *emitter) {
     void *dog;
     s32 z;
     s32 y;
@@ -86,15 +86,15 @@ void UpdateBathEmitter22(struct Unk02081174 *emitter) {
     }
     z = jointMtx.mRows[3].z;
     y = jointMtx.mRows[3].y;
-    emitter->mUnk_20.x = jointMtx.mRows[3].x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = jointMtx.mRows[3].x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = z + emitter->mResource->mHeader->mPositionOffset.z;
     size = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size, 0x800);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(size, 0x800);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-void UpdateBathEmitter23(struct Unk02081174 *emitter) {
+void UpdateBathEmitter23(struct ParticleEmitter *emitter) {
     void *dog;
     s32 x;
     s32 y;
@@ -113,11 +113,11 @@ void UpdateBathEmitter23(struct Unk02081174 *emitter) {
     z = jointMtx.mRows[3].z;
     SetBathEmitterPos(emitter, x, y, z + MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x4cd));
     size = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size, 0x5ec);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(size, 0x5ec);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-void UpdateBathEmitter24(struct Unk02081174 *emitter) {
+void UpdateBathEmitter24(struct ParticleEmitter *emitter) {
     void *dog;
     s32 x;
     s32 y;
@@ -136,11 +136,11 @@ void UpdateBathEmitter24(struct Unk02081174 *emitter) {
     z = jointMtx.mRows[3].z;
     SetBathEmitterPos(emitter, x, y, z + MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x4cd));
     size = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size, 0x4cd);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(size, 0x4cd);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-void UpdateBathEmitter25(struct Unk02081174 *emitter) {
+void UpdateBathEmitter25(struct ParticleEmitter *emitter) {
     void *dog;
     s32 size;
     s32 size2;
@@ -154,15 +154,15 @@ void UpdateBathEmitter25(struct Unk02081174 *emitter) {
     }
     size = GetDogScale(dog);
     pos.z += MUL_FIXED12_ROUNDED(size, 0x4cd);
-    emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = pos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = pos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = pos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = pos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = pos.z + emitter->mResource->mHeader->mPositionOffset.z;
     size2 = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size2, 0x59a);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(size2, 0x59a);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-void UpdateBathEmitter26(struct Unk02081174 *emitter) {
+void UpdateBathEmitter26(struct ParticleEmitter *emitter) {
     void *dog;
     s32 size;
     s32 size2;
@@ -176,15 +176,15 @@ void UpdateBathEmitter26(struct Unk02081174 *emitter) {
     }
     size = GetDogScale(dog);
     pos.z += MUL_FIXED12_ROUNDED(size, 0x4cd);
-    emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = pos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = pos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = pos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = pos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = pos.z + emitter->mResource->mHeader->mPositionOffset.z;
     size2 = GetDogScale(dog);
-    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size2, 0x4cd);
-    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mRadius = MUL_FIXED12_ROUNDED(size2, 0x4cd);
+    emitter->mSizeScale = gBathEmitters->mParticleScale;
 }
 
-void UpdateBathEmitter36(struct Unk02081174 *emitter) {
+void UpdateBathEmitter36(struct ParticleEmitter *emitter) {
     void *dog;
     struct BathEmitters *bathEmitters;
     s32 level;
@@ -194,22 +194,22 @@ void UpdateBathEmitter36(struct Unk02081174 *emitter) {
     dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
     GetDogWaistPos(dog, &pos);
-    emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = pos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = pos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = pos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = pos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = pos.z + emitter->mResource->mHeader->mPositionOffset.z;
     level = bathEmitters->mEmitter36Level;
     if (level == 0) {
-        emitter->mUnk_1c |= 2;
+        emitter->mFlags |= 2;
     } else {
-        emitter->mUnk_1c &= ~2;
-        emitter->mUnk_5c = (MUL_FIXED12_ROUNDED(level, -0x62000) >> 0xc) + 0x64;
+        emitter->mFlags &= ~2;
+        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED(level, -0x62000) >> 0xc) + 0x64;
     }
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mSizeScale = (s16) GetDogScale(dog);
     size = GetDogScale(dog);
-    emitter->mUnk_44 = (s16) MUL_FIXED12_ROUNDED(size, 0xb85);
+    emitter->mRadius = (s16) MUL_FIXED12_ROUNDED(size, 0xb85);
 }
 
-void UpdateBathEmitter37(struct Unk02081174 *emitter) {
+void UpdateBathEmitter37(struct ParticleEmitter *emitter) {
     void *dog;
     struct BathEmitters *bathEmitters;
     s32 level;
@@ -219,22 +219,22 @@ void UpdateBathEmitter37(struct Unk02081174 *emitter) {
     dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
     GetDogNeckPos(dog, &pos);
-    emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = pos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = pos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = pos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = pos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = pos.z + emitter->mResource->mHeader->mPositionOffset.z;
     level = bathEmitters->mEmitter37Level;
     if (level == 0) {
-        emitter->mUnk_1c |= 2;
+        emitter->mFlags |= 2;
     } else {
-        emitter->mUnk_1c &= ~2;
-        emitter->mUnk_5c = (MUL_FIXED12_ROUNDED(level, -0x5f000) >> 0xc) + 0x64;
+        emitter->mFlags &= ~2;
+        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED(level, -0x5f000) >> 0xc) + 0x64;
     }
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mSizeScale = (s16) GetDogScale(dog);
     size = GetDogScale(dog);
-    emitter->mUnk_44 = (s16) MUL_FIXED12_ROUNDED(size, 0xa66);
+    emitter->mRadius = (s16) MUL_FIXED12_ROUNDED(size, 0xa66);
 }
 
-void UpdateBathEmitter38(struct Unk02081174 *emitter) {
+void UpdateBathEmitter38(struct ParticleEmitter *emitter) {
     void *dog;
     struct BathEmitters *bathEmitters;
     s32 *levelPtr;
@@ -250,17 +250,17 @@ void UpdateBathEmitter38(struct Unk02081174 *emitter) {
     } else {
         GetBathEmitterPoint(dog, 3, &pos);
     }
-    emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
-    emitter->mUnk_20.y = pos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
-    emitter->mUnk_20.z = pos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mPosition.x = pos.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter->mPosition.y = pos.y + emitter->mResource->mHeader->mPositionOffset.y;
+    emitter->mPosition.z = pos.z + emitter->mResource->mHeader->mPositionOffset.z;
     level = *levelPtr;
     if (level == 0) {
-        emitter->mUnk_1c |= 2;
+        emitter->mFlags |= 2;
     } else {
-        emitter->mUnk_1c &= ~2;
-        emitter->mUnk_5c = (MUL_FIXED12_ROUNDED(level, -0x5f000) >> 0xc) + 0x64;
+        emitter->mFlags &= ~2;
+        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED(level, -0x5f000) >> 0xc) + 0x64;
     }
-    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    emitter->mSizeScale = (s16) GetDogScale(dog);
     size = GetDogScale(dog);
-    emitter->mUnk_44 = (s16) MUL_FIXED12_ROUNDED(size, 0xa8f);
+    emitter->mRadius = (s16) MUL_FIXED12_ROUNDED(size, 0xa8f);
 }

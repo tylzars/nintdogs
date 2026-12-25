@@ -199,7 +199,7 @@ void UpdateConsoleTouchEnabled(void) {
     gate3 = 0;
     allowed = 1;
     if (data_02159e74 != 0) {
-        record = data_02159e94;
+        record = gFieldControl;
         if (record->mStep != 1 && record->mState != 0x2d) {
             allowed = 0;
         }

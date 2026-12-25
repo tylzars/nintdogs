@@ -4,30 +4,30 @@
 #include "code_02067c84.h"
 #include "ov005/code_0215ee78.h"
 
-static inline void SetBathPartEmitter(struct Unk02081174 *emitter, s32 part, s32 level, s32 scale, s32 base) {
+static inline void SetBathPartEmitter(struct ParticleEmitter *emitter, s32 part, s32 level, s32 scale, s32 base) {
     if (level == 0) {
-        emitter->mUnk_1c = emitter->mUnk_1c | 2;
+        emitter->mFlags = emitter->mFlags | 2;
     } else {
-        emitter->mUnk_1c = emitter->mUnk_1c & ~2;
-        emitter->mUnk_5c = (MUL_FIXED12_ROUNDED_S64(level, scale) >> 0xc) + base;
+        emitter->mFlags = emitter->mFlags & ~2;
+        emitter->mEmitInterval = (MUL_FIXED12_ROUNDED_S64(level, scale) >> 0xc) + base;
     }
-    emitter->mUnk_5a = gBathEmitters->mPartColors[part];
+    emitter->mColor = gBathEmitters->mPartColors[part];
 }
 
 void UpdateBathPartEmitters(s32 part, s32 level, s32 ratio) {
     u16 color;
     s32 blend;
-    struct Unk02081174 *emitter42;
-    struct Unk02081174 *emitter21;
-    struct Unk02081174 *emitter22;
-    struct Unk02081174 *emitter43;
-    struct Unk02081174 *emitter43b;
-    struct Unk02081174 *emitter23;
-    struct Unk02081174 *emitter24;
-    struct Unk02081174 *emitter25;
-    struct Unk02081174 *emitter26;
-    struct Unk02081174 *emitter44;
-    struct Unk02081174 *emitter45;
+    struct ParticleEmitter *emitter42;
+    struct ParticleEmitter *emitter21;
+    struct ParticleEmitter *emitter22;
+    struct ParticleEmitter *emitter43;
+    struct ParticleEmitter *emitter43b;
+    struct ParticleEmitter *emitter23;
+    struct ParticleEmitter *emitter24;
+    struct ParticleEmitter *emitter25;
+    struct ParticleEmitter *emitter26;
+    struct ParticleEmitter *emitter44;
+    struct ParticleEmitter *emitter45;
 
     if (ratio < 0xcd) {
         color = 0x3e32;

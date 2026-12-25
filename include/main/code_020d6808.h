@@ -43,7 +43,7 @@ s32 LoadField(void *args);
 #include "code_0206b374.h"
 
 struct CellLayout;
-struct Unk02081174;
+struct ParticleEmitter;
 struct Unk020d467c;
 struct Unk0211cb24;
 struct NNSG2dCharacterData;
@@ -74,11 +74,11 @@ struct Unk0215a080 {
     /* 01c */ Vec3 mUnk_1c;
     /* 028 */ s16 mUnk_28;
     /* 02a */ u8 pad_2a[0x2];
-    /* 02c */ struct Unk02081174 *mUnk_2c;
-    /* 030 */ struct Unk02081174 *mUnk_30;
-    /* 034 */ struct Unk02081174 *mUnk_34;
-    /* 038 */ struct Unk02081174 *mUnk_38;
-    /* 03c */ struct Unk02081174 *mUnk_3c;
+    /* 02c */ struct ParticleEmitter *mUnk_2c;
+    /* 030 */ struct ParticleEmitter *mUnk_30;
+    /* 034 */ struct ParticleEmitter *mUnk_34;
+    /* 038 */ struct ParticleEmitter *mUnk_38;
+    /* 03c */ struct ParticleEmitter *mUnk_3c;
     /* 040 */ s16 mUnk_40;
     /* 042 */ u8 mUnk_42;
     /* 043 */ u8 pad_43[0x1];

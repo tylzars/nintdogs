@@ -153,7 +153,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     s32 compeKind;
     struct ClockAndTouch *clock;
 
-    dog = GetDogObject(gFieldSetup->mUnk_0e);
+    dog = GetDogObject(gFieldSetup->mDogIndex);
     save = GetDogSaveData(dog);
     place = compe->mUnk_04;
     compeClass = data_02159e74->mUnk_00;
@@ -180,16 +180,16 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
             break;
     }
     if (newClass != compeClass) {
-        SetDogContestClass(save, gFieldSetup->mUnk_06, newClass);
+        SetDogContestClass(save, gFieldSetup->mCompeKind, newClass);
     }
-    AddMoney(LookupCompePrizeMoney(gFieldSetup->mUnk_06, data_02159e74->mUnk_00, place));
+    AddMoney(LookupCompePrizeMoney(gFieldSetup->mCompeKind, data_02159e74->mUnk_00, place));
     pointIndex = place - 1;
     if (pointIndex < 0 || pointIndex >= 3) {
         pointIndex = 3;
     }
     AddDogAndTrainerPoints(dog, gCompePlacePoints[pointIndex]);
-    RecordDogContestResult(save, gFieldSetup->mUnk_06, data_02159e74->mUnk_00, place);
-    compeKind = gFieldSetup->mUnk_06;
+    RecordDogContestResult(save, gFieldSetup->mCompeKind, data_02159e74->mUnk_00, place);
+    compeKind = gFieldSetup->mCompeKind;
     switch (compeKind) {
         case 0:
             SetBestContestRecord(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_08, 0);
@@ -239,9 +239,9 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             }
             task->mState = 0x302;
             task->mStateFrames = 0;
-            startField = data_02159e94;
+            startField = gFieldControl;
             startField->mFlags |= 1;
-            startField2 = data_02159e94;
+            startField2 = gFieldControl;
             startField2->mFlags |= 2;
             RequestCurrentItemLoad();
             sound = GetAgLevelSoundId();
@@ -263,9 +263,9 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             }
             task->mState = 0x303;
             task->mStateFrames = 0;
-            endField = data_02159e94;
+            endField = gFieldControl;
             endField->mFlags &= ~1;
-            endField2 = data_02159e94;
+            endField2 = gFieldControl;
             endField2->mFlags &= ~2;
             OpenDcCountTxt();
             StopMusic(0x3c);
@@ -273,13 +273,13 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             SetTalkVolumePercent(0x64);
             return;
         case 0x303:
-            if (data_02159e94->mIsDiscThrown == 0) {
+            if (gFieldControl->mIsDiscThrown == 0) {
                 task->mStateFrames++;
             }
             if (task->mStateFrames < 0x78) {
                 return;
             }
-            RankDiscDogCompe(task->mArgs, data_02159e94->mTotalPoints);
+            RankDiscDogCompe(task->mArgs, gFieldControl->mTotalPoints);
             ApplyCompeResult(task, task->mArgs);
             task->mState = 0x304;
             task->mStateFrames = 0;

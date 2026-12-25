@@ -13,16 +13,16 @@
 #include "main/code_02102570.h"
 
 static inline void StartScriptLineMessage(struct Unk020f4f70 *scene, s32 fileIndex, s32 messageId, s32 variantIndex) {
-    struct Unk02159e7cB *record;
+    struct FieldSetup *record;
     s32 dogSlot;
     s32 kind;
 
     ResetScriptMessage(&scene->mScript);
     dogSlot = -1;
     record = gFieldSetup;
-    kind = record->mUnk_00;
+    kind = record->mMode;
     if (kind == 1 || kind == 3 || kind == 0x8003) {
-        dogSlot = record->mUnk_0e;
+        dogSlot = record->mDogIndex;
     }
     if (dogSlot >= 0) {
         GetDogSexBySlot(dogSlot);

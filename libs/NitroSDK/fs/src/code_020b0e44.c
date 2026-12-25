@@ -398,7 +398,7 @@ void CatchOrFreeItemOnDogTouch(struct ItemObject *item, s32 dogIndex) {
         case 1:
         case 3:
             RequestItemDogCatch(item, dogIndex);
-            data_02159e94->mMoveLevel = 0;
+            gFieldControl->mMoveLevel = 0;
             break;
         case 8:
             break;
