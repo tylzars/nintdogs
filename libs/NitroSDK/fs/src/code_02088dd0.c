@@ -23,7 +23,7 @@ NNSSndArc gSoundArc;
 
 enum SoundPan { SOUND_PAN_CENTER, func_02089c24_inline_enum_1 };
 
-static inline void SaveHeapLevel_inline(s32 level) {
+static inline void SoundSaveHeapLevel_inline(s32 level) {
     struct SndHeapLevels *levels;
     void *heap;
 
@@ -77,17 +77,7 @@ void InitSound(NNSFndHeapHandle parentHeap) {
     InitMusicBox();
     ResetMusicCueReaction();
     func_0207306c(0x1b, work->mHeap);
-    SaveHeapLevel_inline(0);
-}
-
-static inline void SoundSaveHeapLevel_inline(s32 level) {
-    struct SndHeapLevels *levels;
-    void *heap;
-
-    heap = gSoundWork.mHeap;
-    levels = &gSoundWork.mHeapLevels;
-    levels->mStateLevels[level] = NNS_SndHeapSaveState(heap);
-    levels->mTopLevel = level;
+    SoundSaveHeapLevel_inline(0);
 }
 
 void LoadSoundGroup(s32 groupNo, void *heap) {

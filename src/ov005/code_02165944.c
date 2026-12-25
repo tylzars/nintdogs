@@ -50,7 +50,7 @@ void UpdateBrushEmitter87(struct ParticleEmitter *emitter) {
     Vec3 tipPos;
 
     brush = gBrushItem;
-    dog = GetDogObject(GetBrushItemWork_inline(brush)->mDogIndex);
+    dog = GetDogObject(GetGroomItemWork_inline(brush)->mDogIndex);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         emitter->mFlags &= ~2;
         GetBrushTipPos(brush, &tipPos);
@@ -81,7 +81,7 @@ void UpdateBrushEmitter55(struct ParticleEmitter *emitter) {
     Vec3 startPos;
     Vec3 endPos;
 
-    dog = GetDogObject(GetBrushItemWork_inline(gBrushItem)->mDogIndex);
+    dog = GetDogObject(GetGroomItemWork_inline(gBrushItem)->mDogIndex);
     if (dog != NULL) {
         GetDogNeckPos(dog, &startPos);
         GetDogTailOffsetPos(dog, &endPos);

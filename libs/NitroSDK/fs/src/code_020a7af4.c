@@ -7,6 +7,7 @@
 #include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
+#include "code_020a6ff8.h"
 #include "code_020a85bc.h"
 #include "code_020a8a94.h"
 #include "code_020b7674.h"
@@ -128,17 +129,6 @@ void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShif
     AddScaledVec3(0x333, &dir, &motion->mVelocity, &motion->mVelocity);
 }
 
-static inline s16 GetFirstBumpingDog_inline(s32 contactFlags) {
-    s16 v1;
-
-    for (v1 = 0; v1 < 3; v1++) {
-        if (contactFlags & (1 << v1)) {
-            return v1;
-        }
-    }
-    return -1;
-}
-
 void SetItemBumpVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift) {
     s16 dogIndex;
     void *dog;
@@ -148,7 +138,7 @@ void SetItemBumpVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, 
     Vec3 dir;
     MtxFx43 jointRot;
 
-    dogIndex = GetFirstBumpingDog_inline(item->mContactFlags);
+    dogIndex = GetFirstContactDog_inline(item->mContactFlags);
     dog = GetDogObject(dogIndex);
     if (dog == NULL) {
         return;

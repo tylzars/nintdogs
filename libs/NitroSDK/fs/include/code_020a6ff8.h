@@ -22,3 +22,14 @@ BOOL IsItemReleasedAtOnce(s32 kind);
 s32 CallItemDebugCallback(struct ItemObject *item, s32 row);
 void SetItemLoadCallbacks(void (*queueModels)(struct ModelLoader *), void (*initItems)());
 void InitShadowedItems(struct ModelLoader *loader, void (*init)());
+
+static inline s16 GetFirstContactDog_inline(s32 contactFlags) {
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        if (contactFlags & (1 << i)) {
+            return i;
+        }
+    }
+    return -1;
+}

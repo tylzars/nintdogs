@@ -3279,30 +3279,23 @@ void ResetDogStat6(struct DogObject *dog) {
     }
 }
 
-static inline struct Trick *GetLessonTrickRecord_inline(struct DogObject *dog, s32 slot) {
-    if (slot < 0 || slot >= 0x14) {
-        return NULL;
-    }
-    return &dog->mSaveData->mTricks[(s16) slot];
-}
-
-static inline s32 GetRequestTrickStage(struct DogObject *dog, struct Trick *trick) {
-    struct ActionTrick *entry;
+static inline s32 GetVoiceTrickState_inline(struct DogObject *dog, struct Trick *record) {
+    struct ActionTrick *trickData;
     u16 trickId;
 
-    if (trick == NULL) {
+    if (record == NULL) {
         return 0;
     }
-    trickId = trick->mId;
+    trickId = record->mId;
     if (trickId == 0) {
         return 0;
     }
-    if (trick->mCount == 0) {
+    if (record->mCount == 0) {
         return 0;
     }
-    entry = (trickId >= 0x4f && trickId < 0x63) ? gDogTrickVariantTables.mSharedVariants
-                                                : gDogTrickVariantTables.mTrickVariants[trickId];
-    return trick->mCount < gTrickLearnCounts[entry->mValue - 1][dog->mSaveData->mTraits[3] - 1] ? 1 : 2;
+    trickData = (trickId >= 0x4f && trickId < 0x63) ? gDogTrickVariantTables.mSharedVariants
+                                                    : gDogTrickVariantTables.mTrickVariants[trickId];
+    return record->mCount < gTrickLearnCounts[trickData->mValue - 1][dog->mSaveData->mTraits[3] - 1] ? 1 : 2;
 }
 
 static inline BOOL HasRequestTrickAction(struct DogObject *dog, s16 trickId, u8 variant) {
@@ -3314,7 +3307,7 @@ static inline s16 FindRequestTrickIndex(struct DogObject *dog, u16 trickId, u8 v
     s16 i;
 
     for (i = 0; i < 0x14; i++) {
-        trick = GetLessonTrickRecord_inline(dog, i);
+        trick = GetSavedDogTrick_inline(dog, i);
         if (trick != NULL && trick->mId == trickId && trick->mVariantVotes[0] == variant) {
             return i;
         }
@@ -3350,8 +3343,8 @@ void RequestDogTrick(struct DogObject *dog, s16 trickIndex, s32 skipTraining) {
     struct Trick *trick;
     struct Trick *prevTrick;
 
-    trick = GetLessonTrickRecord_inline(dog, trickIndex);
-    if (GetRequestTrickStage(dog, trick) != 2) {
+    trick = GetSavedDogTrick_inline(dog, trickIndex);
+    if (GetVoiceTrickState_inline(dog, trick) != 2) {
         return;
     }
     if (dog->mHasTrickCandidate != 0 && dog->mCandidateTrickIdU == trick->mId &&
@@ -3376,8 +3369,8 @@ void RequestDogTrick(struct DogObject *dog, s16 trickIndex, s32 skipTraining) {
         dog->mTrickHeldFrames = 0;
         switch (trick->mId) {
             case 9:
-                prevTrick = GetLessonTrickRecord_inline(
-                    dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
+                prevTrick =
+                    GetSavedDogTrick_inline(dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
                 if (prevTrick != NULL && prevTrick->mCount >= 0x7d0 && prevTrick->mId == 4 &&
                     prevTrick->mVariantVotes[0] == 1) {
                     SetOrRequestDogAction(dog, 0x28, 1);
@@ -3385,8 +3378,8 @@ void RequestDogTrick(struct DogObject *dog, s16 trickIndex, s32 skipTraining) {
                 }
                 break;
             case 0x23:
-                prevTrick = GetLessonTrickRecord_inline(
-                    dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
+                prevTrick =
+                    GetSavedDogTrick_inline(dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
                 if (prevTrick != NULL && prevTrick->mCount >= 0x7d0) {
                     if (prevTrick->mId == 9 && prevTrick->mVariantVotes[0] == 1) {
                         switch (trick->mVariantVotes[0]) {
@@ -3415,8 +3408,8 @@ void RequestDogTrick(struct DogObject *dog, s16 trickIndex, s32 skipTraining) {
                 }
                 break;
             case 0x25:
-                prevTrick = GetLessonTrickRecord_inline(
-                    dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
+                prevTrick =
+                    GetSavedDogTrick_inline(dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
                 if (prevTrick != NULL && prevTrick->mCount >= 0x7d0) {
                     if (prevTrick->mId == 9 && prevTrick->mVariantVotes[0] == 2) {
                         SetOrRequestDogAction(dog, 0x2a, 1);
@@ -3437,24 +3430,24 @@ void RequestDogTrick(struct DogObject *dog, s16 trickIndex, s32 skipTraining) {
                 }
                 break;
             case 8:
-                prevTrick = GetLessonTrickRecord_inline(
-                    dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
+                prevTrick =
+                    GetSavedDogTrick_inline(dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
                 if (prevTrick != NULL && prevTrick->mCount >= 0x7d0 && prevTrick->mId == 7) {
                     SetOrRequestDogAction(dog, 0x2b, 1);
                     return;
                 }
                 break;
             case 7:
-                prevTrick = GetLessonTrickRecord_inline(
-                    dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
+                prevTrick =
+                    GetSavedDogTrick_inline(dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
                 if (prevTrick != NULL && prevTrick->mCount >= 0x7d0 && prevTrick->mId == 8) {
                     SetOrRequestDogAction(dog, 0x2b, 2);
                     return;
                 }
                 break;
             case 0x20:
-                prevTrick = GetLessonTrickRecord_inline(
-                    dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
+                prevTrick =
+                    GetSavedDogTrick_inline(dog, FindRequestTrickIndex(dog, dog->mAction - 0xc, dog->mActionVariant));
                 if (prevTrick != NULL && prevTrick->mCount >= 0x7d0 && prevTrick->mId == 0x20) {
                     if (trick->mVariantVotes[0] == 2 && prevTrick->mVariantVotes[0] == 1) {
                         SetOrRequestDogAction(dog, 0x2b, 1);
@@ -3558,7 +3551,7 @@ static inline BOOL HasVoiceTrick(struct DogObject *dog, u16 trickId) {
     s16 i;
 
     for (i = 0; i < 20; i++) {
-        struct Trick *trick = GetLessonTrickRecord_inline(dog, i);
+        struct Trick *trick = GetSavedDogTrick_inline(dog, i);
 
         if (GetMinuteTrickStage(dog, trick) == 2 && trick->mId == trickId) {
             return TRUE;
@@ -3567,7 +3560,7 @@ static inline BOOL HasVoiceTrick(struct DogObject *dog, u16 trickId) {
     return FALSE;
 }
 
-static inline BOOL IsVoiceActionLocked(const struct DogObject *dog) {
+static inline BOOL IsPoseActionActive(const struct DogObject *dog) {
     if (dog->mAction >= 4 && dog->mAction <= 8) {
         return TRUE;
     }
@@ -3584,7 +3577,7 @@ static inline BOOL IsVoiceActionLocked(const struct DogObject *dog) {
 }
 
 static inline BOOL CanSetVoiceAction(const struct DogObject *dog) {
-    if (IsVoiceActionLocked(dog)) {
+    if (IsPoseActionActive(dog)) {
         return FALSE;
     }
     if (dog->mState >= 0x478 && dog->mState <= 0x47e) {
@@ -4387,10 +4380,6 @@ static inline void SetMinuteDogStat(struct DogObject *dog, s32 i, s16 value) {
     dog->mSaveData->mStats[(s16) i] = value;
 }
 
-static inline s16 GetMinuteDogStat(struct DogObject *dog, u32 i) {
-    return dog->mSaveData->mStats[(s16) i];
-}
-
 static inline struct DogObject *GetMinuteDog(struct DogManager *manager, s16 i) {
     if (i < 0 || i >= 3) {
         return NULL;
@@ -4484,21 +4473,21 @@ static inline u16 GetMinuteFriendTrick(struct DogObject *dog, s16 i) {
 }
 
 void UpdateDogStatsPerMinute(struct DogObject *dog) {
-    SetMinuteDogStat(dog, 3, GetMinuteDogStat(dog, 3) + 8);
-    SetMinuteDogStat(dog, 4, GetMinuteDogStat(dog, 4) + 8);
+    SetMinuteDogStat(dog, 3, GetDogStat_inline(dog, 3) + 8);
+    SetMinuteDogStat(dog, 4, GetDogStat_inline(dog, 4) + 8);
     switch (gFieldSetup->mMode) {
         case 3:
         case 10:
-            SetMinuteDogStat(dog, 7, GetMinuteDogStat(dog, 7) - 50);
+            SetMinuteDogStat(dog, 7, GetDogStat_inline(dog, 7) - 50);
             break;
         case 7:
-            SetMinuteDogStat(dog, 7, GetMinuteDogStat(dog, 7) - 10);
+            SetMinuteDogStat(dog, 7, GetDogStat_inline(dog, 7) - 10);
             break;
         case 8:
         case 16:
             break;
         default:
-            SetMinuteDogStat(dog, 7, GetMinuteDogStat(dog, 7) - 1);
+            SetMinuteDogStat(dog, 7, GetDogStat_inline(dog, 7) - 1);
             break;
     }
     {
@@ -4542,7 +4531,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
 
         dog->mCounters.mStatDecayMinutes = 0;
         for (i = 0; i < 6; i++) {
-            s16 stat = GetMinuteDogStat(dog, i + 8);
+            s16 stat = GetDogStat_inline(dog, i + 8);
 
             if (stat > 2500) {
                 stat -= 6;
@@ -4553,7 +4542,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
             }
         }
         for (i = 0; i < 4; i++) {
-            s16 stat = GetMinuteDogStat(dog, i + 14);
+            s16 stat = GetDogStat_inline(dog, i + 14);
 
             if (stat > 2500) {
                 stat -= 6;
@@ -4564,7 +4553,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
             }
         }
         for (i = 0; i < 20; i++) {
-            struct Trick *trick = GetLessonTrickRecord_inline(dog, i);
+            struct Trick *trick = GetSavedDogTrick_inline(dog, i);
 
             if (trick != NULL && GetMinuteTrickCount(trick) > 2500) {
                 s16 count = GetMinuteTrickCount(trick) - 6;
@@ -4622,7 +4611,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
             break;
     }
     if (dog->mState >= 0x3b0 && dog->mState <= 0x3b7) {
-        SetMinuteDogStat(dog, 11, GetMinuteDogStat(dog, 11) + 50);
+        SetMinuteDogStat(dog, 11, GetDogStat_inline(dog, 11) + 50);
     }
     if (dog->mCounters.mBringDelayTimer != 0) {
         dog->mCounters.mBringDelayTimer--;
@@ -7028,14 +7017,14 @@ static inline BOOL IsCatchAnimAtEnd(const struct DogObject *dog) {
     return FALSE;
 }
 
-static inline BOOL IsCatchAnimFrameFrom(struct DogObject *dog, s32 frame) {
+static inline BOOL IsDogAnimFromFrame2_inline(struct DogObject *dog, s32 frame) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= frame) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsCatchAnimFrameUntil(struct DogObject *dog, s32 frame) {
+static inline BOOL IsDogAnimUpToFrame_inline(struct DogObject *dog, s32 frame) {
     if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex <= frame) {
         return TRUE;
     }
@@ -7050,57 +7039,57 @@ BOOL IsDogInCatchWindow(struct DogObject *dog) {
             return IsCatchAnimAtEnd(dog) == 0;
         case 0x3e3:
         case 0x3e4:
-            inWindow = IsCatchAnimFrameFrom(dog, 0x19) ? TRUE : FALSE;
+            inWindow = IsDogAnimFromFrame2_inline(dog, 0x19) ? TRUE : FALSE;
             if (inWindow != 0) {
-                inWindow = IsCatchAnimFrameUntil(dog, 0x32) ? TRUE : FALSE;
+                inWindow = IsDogAnimUpToFrame_inline(dog, 0x32) ? TRUE : FALSE;
             }
             return inWindow;
         case 0x3e5:
         case 0x3e6:
-            inWindow = IsCatchAnimFrameFrom(dog, 0xa) ? TRUE : FALSE;
+            inWindow = IsDogAnimFromFrame2_inline(dog, 0xa) ? TRUE : FALSE;
             if (inWindow != 0) {
-                inWindow = IsCatchAnimFrameUntil(dog, 0x27) ? TRUE : FALSE;
+                inWindow = IsDogAnimUpToFrame_inline(dog, 0x27) ? TRUE : FALSE;
             }
             return inWindow;
         case 0x3e7:
         case 0x3e8:
-            inWindow = IsCatchAnimFrameFrom(dog, 0xa) ? TRUE : FALSE;
+            inWindow = IsDogAnimFromFrame2_inline(dog, 0xa) ? TRUE : FALSE;
             if (inWindow != 0) {
-                inWindow = IsCatchAnimFrameUntil(dog, 0x25) ? TRUE : FALSE;
+                inWindow = IsDogAnimUpToFrame_inline(dog, 0x25) ? TRUE : FALSE;
             }
             return inWindow;
         case 0x3e9:
-            inWindow = IsCatchAnimFrameFrom(dog, 0xa) ? TRUE : FALSE;
+            inWindow = IsDogAnimFromFrame2_inline(dog, 0xa) ? TRUE : FALSE;
             if (inWindow != 0) {
-                inWindow = IsCatchAnimFrameUntil(dog, 0x32) ? TRUE : FALSE;
+                inWindow = IsDogAnimUpToFrame_inline(dog, 0x32) ? TRUE : FALSE;
             }
             return inWindow;
         case 0x3ea:
         case 0x4c2:
             return IsCatchAnimAtEnd(dog) == 0;
         case 0x3eb:
-            inWindow = IsCatchAnimFrameFrom(dog, 0x10) ? TRUE : FALSE;
+            inWindow = IsDogAnimFromFrame2_inline(dog, 0x10) ? TRUE : FALSE;
             if (inWindow != 0) {
-                inWindow = IsCatchAnimFrameUntil(dog, 0x1a) ? TRUE : FALSE;
+                inWindow = IsDogAnimUpToFrame_inline(dog, 0x1a) ? TRUE : FALSE;
             }
             return inWindow;
         case 0x3ec:
-            inWindow = IsCatchAnimFrameFrom(dog, 0xa) ? TRUE : FALSE;
+            inWindow = IsDogAnimFromFrame2_inline(dog, 0xa) ? TRUE : FALSE;
             if (inWindow != 0) {
                 inWindow = IsCatchAnimAtEnd(dog) == 0;
             }
             return inWindow;
         case 0x3ed:
-            inWindow = IsCatchAnimFrameFrom(dog, 0x14) ? TRUE : FALSE;
+            inWindow = IsDogAnimFromFrame2_inline(dog, 0x14) ? TRUE : FALSE;
             if (inWindow != 0) {
-                inWindow = IsCatchAnimFrameUntil(dog, 0x1e) ? TRUE : FALSE;
+                inWindow = IsDogAnimUpToFrame_inline(dog, 0x1e) ? TRUE : FALSE;
             }
             return inWindow;
         case 0x3ee:
         case 0x3ef:
-            inWindow = IsCatchAnimFrameFrom(dog, 0x14) ? TRUE : FALSE;
+            inWindow = IsDogAnimFromFrame2_inline(dog, 0x14) ? TRUE : FALSE;
             if (inWindow != 0) {
-                inWindow = IsCatchAnimFrameUntil(dog, 0x1e) ? TRUE : FALSE;
+                inWindow = IsDogAnimUpToFrame_inline(dog, 0x1e) ? TRUE : FALSE;
             }
             return inWindow;
         case 0x3f2:
@@ -7109,7 +7098,7 @@ BOOL IsDogInCatchWindow(struct DogObject *dog) {
             return IsCatchAnimAtEnd(dog) == 0;
         case 0x3f6:
         case 0x4c1:
-            inWindow = IsCatchAnimFrameFrom(dog, 0x14) ? TRUE : FALSE;
+            inWindow = IsDogAnimFromFrame2_inline(dog, 0x14) ? TRUE : FALSE;
             if (inWindow != 0) {
                 inWindow = IsCatchAnimAtEnd(dog) == 0;
             }
@@ -9498,7 +9487,7 @@ void TurnDogWideLeftOfCamera(void *dogArg) {
     UpdateDogWalkToTarget(dogArg, 0x200);
 }
 
-static inline BOOL IsLeadPullLocked_inline(struct DogObject *dog) {
+static inline BOOL IsDogActionLocked_inline(struct DogObject *dog) {
     s32 action;
     s32 state;
 
@@ -9516,7 +9505,7 @@ static inline BOOL IsLeadPullLocked_inline(struct DogObject *dog) {
 static inline BOOL CanLeadPullDog_inline(struct DogObject *dog) {
     s32 state;
 
-    if (IsLeadPullLocked_inline(dog)) {
+    if (IsDogActionLocked_inline(dog)) {
         return FALSE;
     }
     state = dog->mState;
@@ -9664,24 +9653,8 @@ BOOL SetDogRubState(struct DogObject *dog, s32 pose, u32 rubFrames) {
     return FALSE;
 }
 
-static inline BOOL IsSwipePoseActionActive(struct DogObject *dog) {
-    if (dog->mAction >= 4 && dog->mAction <= 8) {
-        return TRUE;
-    }
-    if (dog->mAction == 0x57) {
-        return TRUE;
-    }
-    if (dog->mState >= 0xf && dog->mState <= 0x4b) {
-        return TRUE;
-    }
-    if (dog->mState >= 0x119 && dog->mState <= 0x13c) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
 static inline BOOL CanReplaceSwipeAction(struct DogObject *dog) {
-    if (IsSwipePoseActionActive(dog)) {
+    if (IsDogInLesson_inline(dog)) {
         return FALSE;
     }
     if (dog->mState >= 0x478 && dog->mState <= 0x47e) {
@@ -10108,22 +10081,6 @@ static inline void ClearStartedDogAction_inline(struct DogObject *dog) {
     dog->mAction = 0x6f;
     dog->mActionVariant = 0;
     dog->mIsTrickCommanded = 0;
-}
-
-static inline BOOL IsPoseActionActive(const struct DogObject *dog) {
-    if (dog->mAction >= 4 && dog->mAction <= 8) {
-        return TRUE;
-    }
-    if (dog->mAction == 0x57) {
-        return TRUE;
-    }
-    if (dog->mState >= 0xf && dog->mState <= 0x4b) {
-        return TRUE;
-    }
-    if (dog->mState >= 0x119 && dog->mState <= 0x13c) {
-        return TRUE;
-    }
-    return FALSE;
 }
 
 static inline BOOL CanReplaceAction(const struct DogObject *dog) {
@@ -11952,21 +11909,6 @@ void SetDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg) {
     dog->mActionVariant = actionArg;
 }
 
-static inline BOOL IsDogActionLocked_inline(struct DogObject *dog) {
-    s32 action;
-    s32 state;
-
-    action = dog->mAction;
-    if (action >= 4 && action <= 8) {
-        return TRUE;
-    }
-    if (action == 0x57) {
-        return TRUE;
-    }
-    state = dog->mState;
-    return (state >= 0xf && state <= 0x4b) ? 1 : state >= 0x119 && state <= 0x13c;
-}
-
 static inline BOOL CanSetDogAction_inline(struct DogObject *dog) {
     s32 state;
 
@@ -13533,13 +13475,6 @@ static inline void AddDogFrontVelocity2_inline(struct DogObject *dog, s32 speed)
     }
 }
 
-static inline BOOL IsDogAnimFromFrame2_inline(struct DogObject *dog, s32 frame) {
-    if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= frame) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
 void SetDogSpeed20Motion(struct DogObject *dog) {
     s32 speedScale;
 
@@ -13863,13 +13798,6 @@ static inline void AddDogSideVelocity_inline(struct DogObject *dog, s32 speed) {
     } else {
         AddScaledVec3(speed, &dog->mSideAxis, &dog->mVelocity, &dog->mVelocity);
     }
-}
-
-static inline BOOL IsDogAnimUpToFrame_inline(struct DogObject *dog, s32 frame) {
-    if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex <= frame) {
-        return TRUE;
-    }
-    return FALSE;
 }
 
 BOOL AddDogFrontVelocityUpToFrame(struct DogObject *dog, s32 lastFrame, s32 speed) {
@@ -14224,7 +14152,7 @@ void WriteNewTrickRecord(struct DogObject *dog) {
     slot = dog->mLessonTrickIndex;
     trickId = dog->mLessonTrickId;
     variant = dog->mLessonVariant;
-    record = GetLessonTrickRecord_inline(dog, slot);
+    record = GetSavedDogTrick_inline(dog, slot);
     dog->mSaveDataPending = TRUE;
     dog->mEntrySavePending[slot] = TRUE;
     record->mCount = 1;
@@ -14246,8 +14174,8 @@ void WriteNewTrickRecord(struct DogObject *dog) {
         pattern = GetLastTune();
         MIi_CpuCopyFast(pattern, GetTrickPatternBuffer_inline(dogIndex, slot), 0x40);
     }
-    ClearTrickVotes_inline(GetLessonTrickRecord_inline(dog, slot));
-    AddTrickVote_inline(GetLessonTrickRecord_inline(dog, slot), variant);
+    ClearTrickVotes_inline(GetSavedDogTrick_inline(dog, slot));
+    AddTrickVote_inline(GetSavedDogTrick_inline(dog, slot), variant);
 }
 
 static inline u8 *GetTrickLearnRow_inline(s32 learnClass) {
@@ -14303,7 +14231,7 @@ static inline s32 CountLearnedTricks_inline(struct DogObject *dog) {
 
     count = 0;
     for (slot = 0; slot < 0x14; slot++) {
-        if (GetPassedTrickState_inline(dog, GetLessonTrickRecord_inline(dog, slot)) == 2) {
+        if (GetPassedTrickState_inline(dog, GetSavedDogTrick_inline(dog, slot)) == 2) {
             count++;
         }
     }
@@ -14354,7 +14282,7 @@ void PassTrickLesson(struct DogObject *dog, s32 fromVoice) {
     slot = lessonDog->mLessonTrickIndex;
     trickId = lessonDog->mLessonTrickId;
     variant = lessonDog->mLessonVariant;
-    record = GetLessonTrickRecord_inline(lessonDog, slot);
+    record = GetSavedDogTrick_inline(lessonDog, slot);
     if (fromVoice == 0) {
         if (IsTrickFarFromLearned_inline(lessonDog, record) == 0) {
             return;
@@ -14373,7 +14301,7 @@ void PassTrickLesson(struct DogObject *dog, s32 fromVoice) {
         pattern = GetLastTune();
         MIi_CpuCopyFast(pattern, GetTrickPatternBuffer_inline(dogIndex, slot), 0x40);
     }
-    AddTrickVote_inline(GetLessonTrickRecord_inline(lessonDog, slot), variant);
+    AddTrickVote_inline(GetSavedDogTrick_inline(lessonDog, slot), variant);
     if (GetPassedTrickState_inline(lessonDog, record) == 2) {
         if (CountLearnedTricks_inline(lessonDog) <= 0xf) {
             bestVariant = 0;
@@ -14434,7 +14362,7 @@ static inline s32 GetSlotTrickState_inline(struct DogObject *dog, struct Trick *
 void FailTrickLesson(struct DogObject *dog) {
     struct Trick *record;
 
-    record = GetLessonTrickRecord_inline(dog, dog->mLessonTrickIndex);
+    record = GetSavedDogTrick_inline(dog, dog->mLessonTrickIndex);
     dog->mSaveDataPending = TRUE;
     if (GetSlotTrickState_inline(dog, record) != 1) {
         return;
@@ -14458,7 +14386,7 @@ void FailTrickLesson(struct DogObject *dog) {
 }
 
 s32 GetDogTrickState(struct DogObject *dog, s32 slot) {
-    return GetSlotTrickState_inline(dog, GetLessonTrickRecord_inline(dog, slot));
+    return GetSlotTrickState_inline(dog, GetSavedDogTrick_inline(dog, slot));
 }
 
 s32 GetDogLessonSlot(struct DogObject *dog) {
@@ -14549,7 +14477,7 @@ s32 FindDogTrickSlot(struct DogObject *dog, s32 trickId, s32 variant) {
     struct Trick *record;
 
     for (slot = 0; slot < 0x14; slot++) {
-        record = GetLessonTrickRecord_inline(dog, slot);
+        record = GetSavedDogTrick_inline(dog, slot);
         if (record && record->mId == trickId && record->mVariantVotes[0] == variant) {
             return slot;
         }
@@ -14566,7 +14494,7 @@ s32 FindNewTrickSlot(struct DogObject *dog) {
     struct DateTimeStamp oldestDate;
 
     for (slot = 0; slot < 0x14; slot++) {
-        record = GetLessonTrickRecord_inline(dog, slot);
+        record = GetSavedDogTrick_inline(dog, slot);
         if (record && record->mCount == 0 && record->mId == 0) {
             return slot;
         }
@@ -14574,7 +14502,7 @@ s32 FindNewTrickSlot(struct DogObject *dog) {
     oldestSlot = -1;
     ClearDateTime(&oldestDate);
     for (oldSlot = 0; oldSlot < 0x14; oldSlot++) {
-        oldRecord = GetLessonTrickRecord_inline(dog, oldSlot);
+        oldRecord = GetSavedDogTrick_inline(dog, oldSlot);
         if (GetSlotTrickState_inline(dog, oldRecord) != 2 &&
             ((oldestDate.mLowWord == 0 && oldestDate.mHighWord == 0) ||
              IsDateTimeBefore(&((struct Trick *) oldRecord)->mLastLessonStamp, &oldestDate) != 0)) {
@@ -14592,7 +14520,7 @@ void RefreshTrickVoiceMasks(struct DogObject *dog) {
     dog->mMasteredTrick1Mask = 0;
     dog->mMasteredTrickMask = 0;
     for (slot = 0; slot < 0x14; slot++) {
-        record = GetLessonTrickRecord_inline(dog, slot);
+        record = GetSavedDogTrick_inline(dog, slot);
         if (GetSlotTrickState_inline(dog, record) == 2) {
             if (record->mId == 1) {
                 dog->mMasteredTrick1Mask |= (1 << slot);
@@ -14607,7 +14535,7 @@ void AddDogTrickRecord(struct DogObject *dog) {
     struct Trick *record;
 
     for (slot = 0; slot < 0x14; slot++) {
-        record = GetLessonTrickRecord_inline(dog, slot);
+        record = GetSavedDogTrick_inline(dog, slot);
         if (GetSlotTrickState_inline(dog, record) == 1 && IsStrongVoiceMatch(dog->mDogIndex, slot) != 0) {
             ClearDogTrickRecord(dog, record);
         }
@@ -14648,7 +14576,7 @@ s32 GetLearnedPatternTrickMask(struct DogObject *dog) {
 
     mask = 0;
     for (i = 0; i < 0x14; i++) {
-        record = GetLessonTrickRecord_inline(dog, i);
+        record = GetSavedDogTrick_inline(dog, i);
         if (GetMaskTrickState_inline(dog, record) >= 2 && record->mId >= 0x4f) {
             mask |= 1 << i;
         }
@@ -14671,7 +14599,7 @@ s32 GetDogLessonTrickId(struct DogObject *dog, s32 matchPattern) {
         if (matchPattern != 0) {
             patternMask = 0;
             for (i = 0; i < 0x14; i++) {
-                record = GetLessonTrickRecord_inline(dog, i);
+                record = GetSavedDogTrick_inline(dog, i);
                 if (GetMaskTrickState_inline(dog, record) >= 1 && record->mId >= 0x4f) {
                     patternMask |= 1 << i;
                 }
@@ -14830,7 +14758,7 @@ static inline s16 FindHeldTrickSlot_inline(struct DogObject *dog, u16 trickId, u
     struct Trick *record;
 
     for (i = 0; i < 0x14; i++) {
-        record = GetLessonTrickRecord_inline(dog, i);
+        record = GetSavedDogTrick_inline(dog, i);
         if (record && record->mId == trickId && record->mVariantVotes[0] == variant) {
             return i;
         }
@@ -14848,7 +14776,7 @@ s32 GetDogTrickHoldFrames(void *object) {
 
     if (IsDogHoldingTrick_inline(dog)) {
         trickId = dog->mAction - 0xc;
-        record = GetLessonTrickRecord_inline(dog, FindHeldTrickSlot_inline(dog, trickId, dog->mActionVariant));
+        record = GetSavedDogTrick_inline(dog, FindHeldTrickSlot_inline(dog, trickId, dog->mActionVariant));
         if (record) {
             frames = (record->mCount * 0x4cd >> 12) + 0x3c;
             if (frames > 0x5dc) {
@@ -15160,7 +15088,7 @@ static inline s16 FindLessonTrickSlot_inline(struct DogObject *dog, s32 trickId,
     s16 slot;
 
     for (slot = 0; slot < 0x14; slot++) {
-        record = GetLessonTrickRecord_inline(dog, slot);
+        record = GetSavedDogTrick_inline(dog, slot);
         if (record != NULL && record->mId == trickId && record->mVariantVotes[0] == variant) {
             return slot;
         }
@@ -15203,7 +15131,7 @@ static inline void SetRecordedVoiceMask_inline(struct DogObject *dog) {
 
     mask = 0;
     for (slot = 0; slot < 0x14; slot++) {
-        state = GetLessonTrickState_inline(dog, GetLessonTrickRecord_inline(dog, slot));
+        state = GetLessonTrickState_inline(dog, GetSavedDogTrick_inline(dog, slot));
         switch (state) {
             case 1:
             case 2:
@@ -15241,8 +15169,8 @@ BOOL StartDogTrickLesson(struct DogObject *dog) {
             if (trickId != 0) {
                 plainSlot = FindLessonTrickSlot_inline(dog, trickId, 0);
                 variantSlot = FindLessonTrickSlot_inline(dog, trickId, variant);
-                plainRecord = GetLessonTrickRecord_inline(dog, plainSlot);
-                variantRecord = GetLessonTrickRecord_inline(dog, variantSlot);
+                plainRecord = GetSavedDogTrick_inline(dog, plainSlot);
+                variantRecord = GetSavedDogTrick_inline(dog, variantSlot);
                 if (variantRecord != NULL) {
                     gDogManager->mTrickListenState = 1;
                     return FALSE;
@@ -15310,25 +15238,6 @@ static inline s32 FindVoiceTrickSlot_inline(struct DogObject *dog, s32 trickId, 
         }
     }
     return -1;
-}
-
-static inline s32 GetVoiceTrickState_inline(struct DogObject *dog, struct Trick *record) {
-    struct ActionTrick *trickData;
-    u16 trickId;
-
-    if (record == NULL) {
-        return 0;
-    }
-    trickId = record->mId;
-    if (trickId == 0) {
-        return 0;
-    }
-    if (record->mCount == 0) {
-        return 0;
-    }
-    trickData = (trickId >= 0x4f && trickId < 0x63) ? gDogTrickVariantTables.mSharedVariants
-                                                    : gDogTrickVariantTables.mTrickVariants[trickId];
-    return record->mCount < gTrickLearnCounts[trickData->mValue - 1][dog->mSaveData->mTraits[3] - 1] ? 1 : 2;
 }
 
 static inline void SetVoiceDogAction_inline(struct DogObject *dog, s16 action) {

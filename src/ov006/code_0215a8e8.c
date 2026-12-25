@@ -45,10 +45,6 @@ static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *p
     return point;
 }
 
-static inline s32 GetAgilityPathCount(const struct MapToolPath *path) {
-    return path->mPointCount;
-}
-
 // Dog state: weaving through the bars along their path.
 void UpdateDogState1262(struct DogObject *dog) {
     s32 isDone;

@@ -16,12 +16,8 @@
 s8 data_ov006_02163e40[8] = {0, 0, 0, 1, 2, 3, 0, 0};
 Vec3 data_ov006_02163e48 = {0, 0x2000, 0};
 
-static inline s32 func_ov006_0215f7d8_inline2(s32 a0, s32 a1) {
-    return MulFixedRounded_inline(a0, a0) + MulFixedRounded_inline(a1, a1);
-}
-
 static inline void func_ov006_0215f7d8_inline3(s32 a0, s32 a1, s32 a2) {
-    s32 v1 = func_ov006_0215f7d8_inline2(a1, a2);
+    s32 v1 = MulFixedRounded_inline(a1, a1) + MulFixedRounded_inline(a2, a2);
 
     if (v1 > MulFixedRounded_inline(a0, a0)) {
         s32 v2 = DivideUnlessZero(a0, FX_Sqrt(v1));
@@ -480,10 +476,6 @@ static inline s16 func_ov006_0215ead0_inline3(struct MapToolEntry *a0, s32 a1) {
     return v1;
 }
 
-static inline Vec3 *func_ov006_0215ead0_inline4(s32 a0) {
-    return a0 == 0xc ? &gDogManager->mTouchPos : 0;
-}
-
 void func_ov006_0215ead0(struct DogObject *a0) {
     Vec3 *v2;
     s32 v1;
@@ -516,7 +508,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
         SetDogTarget(a0, v1);
     }
     v4 = GetDogTargetGroup9Entry(a0);
-    v10 = func_ov006_0215ead0_inline4(a0->mTargetId);
+    v10 = a0->mTargetId == 0xc ? &gDogManager->mTouchPos : 0;
     v5 = (enum AgilityRadius) 0;
     v7 = 0;
     v9 = 0x3e8000;
@@ -1399,10 +1391,6 @@ static inline BOOL GetAgilityTunnelPath_inline(struct MapToolEntry *entry, struc
     return FALSE;
 }
 
-static inline s32 func_ov006_0215c720_inline3(const struct MapToolPath *a0) {
-    return a0->mPointCount;
-}
-
 static inline s16 func_ov006_0215c720_inline4(struct MapToolPath *a0, s16 a1) {
     if (a1 < 0) {
         a1 = 0;
@@ -1463,7 +1451,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
     if (GetAgilityTunnelPath_inline(v5, &v7, &v8) != 0) {
         v9 = 0;
         v10 = 0;
-        if (func_ov006_0215c720_inline3(v8) > 0) {
+        if (GetAgilityPathCount(v8) > 0) {
             v11 = &b44;
             do {
                 v14 = func_ov006_0215c720_inline4(v8, v10);

@@ -878,11 +878,6 @@ static inline s32 AddWalkRouteStep_inline3(u16 tile) {
     return 0;
 }
 
-static inline void AddWalkRouteStep_inline4(u32 x, u32 y, const u8 *corners) {
-    DrawWalkRouteTile(x, y,
-                      corners[AddWalkRouteStep_inline3(AddWalkRouteStep_inline2(AddWalkRouteStep_inline5(x, y)))]);
-}
-
 static inline void AddWalkRouteStep_inline7(u8 x, u32 y, const u8 *corners) {
     DrawWalkRouteTile(x, y,
                       corners[AddWalkRouteStep_inline3(AddWalkRouteStep_inline2(AddWalkRouteStep_inline5(x, y)))]);
@@ -2153,20 +2148,6 @@ void UpdateWalkStartScroll(void) {
     gWalkMap->mState = WALK_MAP_STATE_WALK;
 }
 
-static inline void UpdateWalkAlongRoute_inline4(void) {
-    void *dog = GetDogObject(gWalkRun->mDogIndex);
-    struct DogMapMark *mark;
-    s32 i;
-
-    for (i = 0; i < 0x40; i++) {
-        mark = GetDogMapMark(dog, (s16) i);
-        if (mark->mStrength != 0) {
-            mark->mStrength--;
-        }
-    }
-    SetDogSavePending(dog);
-}
-
 void UpdateWalkAlongRoute(void) {
     s32 handled = 0;
     void *dog = GetDogObject(gWalkRun->mDogIndex);
@@ -2231,7 +2212,19 @@ void UpdateWalkAlongRoute(void) {
                     case 0:
                         SetDogAction(dog, 0x54, 1);
                         gWalkMap->mEvent = 1;
-                        UpdateWalkAlongRoute_inline4();
+                        {
+                            void *dog = GetDogObject(gWalkRun->mDogIndex);
+                            struct DogMapMark *mark;
+                            s32 i;
+
+                            for (i = 0; i < 0x40; i++) {
+                                mark = GetDogMapMark(dog, (s16) i);
+                                if (mark->mStrength != 0) {
+                                    mark->mStrength--;
+                                }
+                            }
+                            SetDogSavePending(dog);
+                        }
                         if (gWalkMap->mRoute->mStepGain < 1) {
                             gWalkMap->mRoute->mStepGain = 1;
                         }

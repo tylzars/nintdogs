@@ -28,7 +28,7 @@ void UpdateBrushEmitter111(struct ParticleEmitter *emitter) {
     Vec3 tipPos;
 
     brush = gBrushItem;
-    dog = GetDogObject(GetBrushItemWork_inline(brush)->mDogIndex);
+    dog = GetDogObject(GetGroomItemWork_inline(brush)->mDogIndex);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         cleanliness = GetDogStat(dog, 7);
         GetBrushTipPos(brush, &tipPos);
@@ -65,7 +65,7 @@ void UpdateBrushEmitter112(struct ParticleEmitter *emitter) {
     Vec3 tipPos;
 
     brush = gBrushItem;
-    dog = GetDogObject(GetBrushItemWork_inline(brush)->mDogIndex);
+    dog = GetDogObject(GetGroomItemWork_inline(brush)->mDogIndex);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         cleanliness = GetDogStat(dog, 7);
         GetBrushTipPos(brush, &tipPos);
@@ -148,7 +148,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
     s32 length;
     Vec3 axis;
 
-    dog = GetDogObject(GetBrushItemWork_inline(item)->mDogIndex);
+    dog = GetDogObject(GetGroomItemWork_inline(item)->mDogIndex);
     if (dog == NULL) {
         return FALSE;
     }
@@ -178,7 +178,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
 }
 
 BOOL IsBrushedDogClean(struct ItemObject *item) {
-    return GetDogStat(GetDogObject(GetBrushItemWork_inline(item)->mDogIndex), 7) >= DOG_CLEAN_MAX;
+    return GetDogStat(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex), 7) >= DOG_CLEAN_MAX;
 }
 
 void SetupBrushItemForDog(struct ItemObject *item) {
@@ -439,7 +439,7 @@ void UpdateBrushItemModel(struct ItemObject *item) {
     Vec3 *shadowScale;
     Vec3 viewDir;
 
-    dog = GetDogObject(GetBrushItemWork_inline(item)->mDogIndex);
+    dog = GetDogObject(GetGroomItemWork_inline(item)->mDogIndex);
     item->mModelObject.mPos = item->mMotion.mPos;
     item->mModelObject.mModelMtx = item->mMotion.mRotation;
     if (item->mShadow == NULL) {

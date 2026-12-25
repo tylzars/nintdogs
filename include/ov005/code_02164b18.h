@@ -44,8 +44,8 @@ void UpdateBrushItemState3(struct ItemObject *item);
 void UpdateBrushItemState(struct ItemObject *item);
 void UpdateBrushItemModel(struct ItemObject *item);
 
-static inline struct BrushItemWork *GetBrushItemWork_inline(struct ItemObject *a0) {
-    return a0->mWork;
+static inline struct BrushItemWork *GetGroomItemWork_inline(struct ItemObject *item) {
+    return item->mWork;
 }
 
 static inline s32 IsState1130ItemCategory8(s32 itemIndex) {

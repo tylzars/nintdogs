@@ -45,10 +45,6 @@ void SetLead01Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     mtx->mRows[3].z = posZ;
 }
 
-static inline s32 MulLeadSegmentFx32(s32 left, s32 right) {
-    return MUL_FIXED12_ROUNDED(left, right);
-}
-
 void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     struct LeadObject *lead;
     struct DogObject *dog;
@@ -77,11 +73,11 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     } else {
         width = 0xc00;
     }
-    pitch =
-        -(u16) (((s64) FX_Atan2(dir.y, FX_Sqrt(MulLeadSegmentFx32(dir.z, dir.z) + MulLeadSegmentFx32(dir.x, dir.x))) *
-                     0x28be60db9391LL +
-                 0x80000000000LL) >>
-                44);
+    pitch = -(u16) (((s64) FX_Atan2(
+                         dir.y, FX_Sqrt(MulFixedRounded_inline(dir.z, dir.z) + MulFixedRounded_inline(dir.x, dir.x))) *
+                         0x28be60db9391LL +
+                     0x80000000000LL) >>
+                    44);
     yaw = ((s64) FX_Atan2(dir.x, dir.z) * 0x28be60db9391LL + 0x80000000000LL) >> 44;
     if (dir.y > 0) {
         roll = -yaw;

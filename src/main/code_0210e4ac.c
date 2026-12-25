@@ -245,13 +245,6 @@ void BurstBubble(struct ItemObject *item) {
     RequestItemAwaitTouch(item);
 }
 
-static inline struct ItemObject *GetBubbleItem(s32 i) {
-    if (i < 0 || gItemManager->mItemCount <= i) {
-        return NULL;
-    }
-    return gItemManager->mItems[i];
-}
-
 static inline struct BubbleWork *GetBubbleWork(struct ItemObject *item) {
     return item->mWork;
 }
@@ -278,7 +271,7 @@ void BlowBubble(struct ItemObject *item) {
     found = -1;
     leastLife = 0x12c0;
     for (i = 1; i < count; i = (s16) (i + 1)) {
-        bubble = GetBubbleItem(i);
+        bubble = GetItemOrNull_inline2(i);
         if (GetBubbleWork(bubble)->mPresent == 0) {
             found = i;
             i = count;
@@ -286,14 +279,14 @@ void BlowBubble(struct ItemObject *item) {
     }
     if (found == -1) {
         for (i = 1; i < count; i = (s16) (i + 1)) {
-            bubble = GetBubbleItem(i);
+            bubble = GetItemOrNull_inline2(i);
             if (GetBubbleWork(bubble)->mLifeTimer <= leastLife) {
                 leastLife = GetBubbleWork(bubble)->mLifeTimer;
                 found = i;
             }
         }
     }
-    bubble = GetBubbleItem(found);
+    bubble = GetItemOrNull_inline2(found);
     GetBubbleWork(bubble)->mLaunchRequested = 1;
     work->mSpawnTimer = 6;
     PlayItemSound(&item->mSound, 6);
@@ -360,7 +353,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
         item->mStatus.mMoveLevel = 0;
         return;
     }
-    wandPos = &GetBubbleItem(0)->mMotion.mPos;
+    wandPos = &GetItemOrNull_inline2(0)->mMotion.mPos;
     if (work->mEmitter != NULL) {
         SPLManager_DeleteEmitter(gEffects ? gEffects->mManager : NULL, work->mEmitter);
         work->mEmitter = NULL;

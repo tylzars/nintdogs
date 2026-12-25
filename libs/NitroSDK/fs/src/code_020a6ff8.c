@@ -31,17 +31,6 @@ void SetItemShadow(struct ItemObject *item, struct ItemObject *shadow) {
     shapeShadow->mModelObject.mShpId = 0;
 }
 
-static inline s16 GetFirstContactDog_inline(s32 contactFlags) {
-    s16 i;
-
-    for (i = 0; i < 3; i++) {
-        if (contactFlags & (1 << i)) {
-            return i;
-        }
-    }
-    return -1;
-}
-
 static inline BOOL IsItemSoundPositional_inline(s32 kind) {
     switch (kind) {
         case 0x4f:

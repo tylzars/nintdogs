@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02007de4.h"
 
 struct DogObject;
 struct MapToolEntry;
@@ -57,3 +58,7 @@ void func_ov006_0215cdc8(struct DogObject *a0);
 void func_ov006_0215c720(struct DogObject *a0);
 void func_ov006_0215c6ec(struct DogObject *a0);
 void func_ov006_0215c4a4(struct DogObject *a0);
+
+static inline s32 GetAgilityPathCount(const struct MapToolPath *path) {
+    return path->mPointCount;
+}
