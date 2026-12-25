@@ -28,7 +28,7 @@ static inline void UpdateDogState1179_inline(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x1e) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x49c);
+    SetDogState(dog, 0x49c);
 }
 
 void UpdateDogState1177(struct DogObject *dog) {

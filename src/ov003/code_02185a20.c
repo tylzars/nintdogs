@@ -38,7 +38,7 @@ static inline void func_ov003_02186254_inline(struct DogObject *a0, s32 a1, s32 
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, a2);
+    SetDogState(a0, a2);
 }
 
 void func_ov003_02186574(struct DogObject *a0) {
@@ -261,7 +261,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
     switch (v19) {
         case 0:
             if (func_02035450(a0, a7) != 0) {
-                func_0203e5ac(a0, 0, a8);
+                SetDogNextAnim(a0, 0, a8);
                 a0->mStep++;
             }
             break;
@@ -269,7 +269,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
             v20 = GetDogTrickHoldFrames(a0);
             a0->mStateValue++;
             if (a0->mStateValue > v20 || v3 != 0) {
-                func_0203e5ac(a0, 0, a9);
+                SetDogNextAnim(a0, 0, a9);
                 a0->mStep++;
             }
             break;
@@ -283,7 +283,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         return;
     }
     if (v1 != 0) {
-        func_0203e5e8(a0, (s16) (a1 + 0xec));
+        SetDogState(a0, (s16) (a1 + 0xec));
         return;
     }
     if (v2 != 0) {
@@ -292,10 +292,10 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
             return;
         }
         if (a6 == 0) {
-            func_0203e5e8(a0, (s16) (a1 + 0x199));
+            SetDogState(a0, (s16) (a1 + 0x199));
             return;
         }
-        func_0203e5e8(a0, (s16) (a1 + 0x1a2));
+        SetDogState(a0, (s16) (a1 + 0x1a2));
         return;
     }
     if (v3 != 0) {
@@ -306,15 +306,15 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
     }
     if (a0->mCounters.mUnk_1c == 0) {
         if (a6 == 0) {
-            func_0203e5e8(a0, (s16) (a1 + 0x199));
+            SetDogState(a0, (s16) (a1 + 0x199));
             return;
         }
-        func_0203e5e8(a0, (s16) (a1 + 0x1a2));
+        SetDogState(a0, (s16) (a1 + 0x1a2));
         return;
     }
     if (a6 == 0) {
-        func_0203e5e8(a0, (s16) (a1 + 0x173));
+        SetDogState(a0, (s16) (a1 + 0x173));
         return;
     }
-    func_0203e5e8(a0, (s16) (a1 + 0x17c));
+    SetDogState(a0, (s16) (a1 + 0x17c));
 }

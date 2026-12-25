@@ -122,7 +122,7 @@ void UpdateDogFlee(struct DogObject *dog, s32 picksOwnLook, s32 canRunStraight) 
             return;
         }
         dog->mOtherDogIndex = func_020276f8(other);
-        func_0203e5e8(dog, 0x302);
+        SetDogState(dog, 0x302);
         return;
     }
     if (func_020354a8(dog, 0) != 0) {
@@ -138,7 +138,7 @@ void UpdateDogFlee(struct DogObject *dog, s32 picksOwnLook, s32 canRunStraight) 
             return;
         }
         dog->mOtherDogIndex = func_020276f8(other);
-        func_0203e5e8(dog, 0x302);
+        SetDogState(dog, 0x302);
         return;
     }
     if (aheadIndex == -1) {
@@ -263,10 +263,10 @@ void UpdateDogSmellInvite(struct DogObject *dog, struct DogObject *other, s32 us
     }
     eventKind = dog->mPendingEventKind;
     if (eventKind == 0x19) {
-        func_0203e5e8(dog, 0x27a);
+        SetDogState(dog, 0x27a);
         dog->mPendingEventKind = 0;
     } else if (eventKind == 0x1a) {
-        func_0203e5e8(dog, 0x27b);
+        SetDogState(dog, 0x27b);
         dog->mPendingEventKind = 0;
     }
 }
@@ -297,13 +297,13 @@ void UpdateDogState634(struct DogObject *dog) {
             size = func_02028114(dog);
             AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
             if (func_0203535c(dog) != 0) {
-                func_0203e5ac(dog, 0, 0x17e);
+                SetDogNextAnim(dog, 0, 0x17e);
                 func_02026b9c(dog);
             }
             break;
         case 0x17e:
             if (func_0203535c(dog) != 0) {
-                func_0203e5ac(dog, 0, 0x17f);
+                SetDogNextAnim(dog, 0, 0x17f);
                 StopDogMotion(dog);
             }
             break;
@@ -384,7 +384,7 @@ void UpdateDogState635(struct DogObject *dog) {
                 return;
             }
             func_02035fcc(dog, (s16) (s32) otherDog->mDogIndex);
-            func_0203e5e8(dog, 0x273);
+            SetDogState(dog, 0x273);
             func_02035fcc(otherDog, (s16) (s32) dog->mDogIndex);
             RequestDogEvent(otherDog, 0x16);
             return;

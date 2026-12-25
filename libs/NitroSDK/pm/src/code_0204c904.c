@@ -13,47 +13,47 @@ void SetDogRandomGesture(struct DogObject *dog) {
     roll = PickRandomBelow_inline(8);
     switch (roll) {
         case 0:
-            func_0203e5ac(dog, 0, 0x17f);
+            SetDogNextAnim(dog, 0, 0x17f);
             func_02026468(dog);
             dog->mStateValue2 = 1;
             return;
         case 1:
-            func_0203e5ac(dog, 0, 0x180);
+            SetDogNextAnim(dog, 0, 0x180);
             func_02026468(dog);
             dog->mStateValue2 = 2;
             return;
         case 2:
-            func_0203e5ac(dog, 0, 0x182);
+            SetDogNextAnim(dog, 0, 0x182);
             func_02025e44(dog);
             dog->mStateValue2 = 3;
             return;
         case 3:
-            func_0203e5ac(dog, 0, 0x183);
+            SetDogNextAnim(dog, 0, 0x183);
             func_02026468(dog);
             dog->mStateValue2 = 4;
             return;
         case 4:
-            func_0203e5ac(dog, 0, 0x184);
+            SetDogNextAnim(dog, 0, 0x184);
             func_02026468(dog);
             dog->mStateValue2 = 5;
             return;
         case 5:
-            func_0203e5ac(dog, 0, 0x165);
+            SetDogNextAnim(dog, 0, 0x165);
             func_02025e44(dog);
             dog->mStateValue2 = 6;
             return;
         case 6:
-            func_0203e5ac(dog, 0, 0x168);
+            SetDogNextAnim(dog, 0, 0x168);
             func_02026468(dog);
             dog->mStateValue2 = 7;
             return;
         case 7:
-            func_0203e5ac(dog, 0, 0x169);
+            SetDogNextAnim(dog, 0, 0x169);
             func_02026468(dog);
             dog->mStateValue2 = 8;
             return;
         case 8:
-            func_0203e5ac(dog, 0, 0x181);
+            SetDogNextAnim(dog, 0, 0x181);
             func_02026468(dog);
             dog->mStateValue2 = 9;
             return;
@@ -184,11 +184,11 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
                 default:
                     return;
                 case 0:
-                    func_0203e5ac(dog, 0, 0xa7);
+                    SetDogNextAnim(dog, 0, 0xa7);
                     dog->mStep = 1;
                     return;
                 case 1:
-                    func_0203e5ac(dog, 0, 0xa8);
+                    SetDogNextAnim(dog, 0, 0xa8);
                     dog->mStep = 2;
                     return;
             }
@@ -203,7 +203,7 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
             if (func_0203535c(dog) == 0) {
                 return;
             }
-            func_0203e5ac(dog, 0, 8);
+            SetDogNextAnim(dog, 0, 8);
             dog->mStep = 0;
             dog->mStateValue++;
             return;
@@ -217,7 +217,7 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
             if (func_0203535c(dog) == 0) {
                 return;
             }
-            func_0203e5ac(dog, 0, 8);
+            SetDogNextAnim(dog, 0, 8);
             dog->mStep = 0;
             dog->mStateValue++;
             return;
@@ -236,7 +236,7 @@ BOOL TryStartDogState606Or607(struct DogObject *dog) {
     if (frames > 0xa && frames < 0x1e && (animId = dog->mNextAnimIds[0]) >= 0x14 && animId <= 0x16 &&
         ((prevState = dog->mPrevState) < 0x25e || prevState > 0x25f)) {
         if (PickRandomBelow_inline(0x78) == 0) {
-            func_0203e5e8(dog, 0x25e);
+            SetDogState(dog, 0x25e);
             return TRUE;
         }
     }
@@ -244,7 +244,7 @@ BOOL TryStartDogState606Or607(struct DogObject *dog) {
         (turnKind = dog->mTurnKind) >= 1 && turnKind <= 2 && (lastTurnKind = dog->mStateValue) >= 3 &&
         lastTurnKind <= 4) {
         if (PickRandomBelow_inline(6) == 0) {
-            func_0203e5e8(dog, 0x25f);
+            SetDogState(dog, 0x25f);
             return TRUE;
         }
     }

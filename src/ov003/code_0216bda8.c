@@ -19,7 +19,7 @@ void func_ov003_0216c940(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x153;
     func_02026b58(a0);
-    func_0203b458(a0);
+    SetDogCurrentSpeeds(a0);
     func_02025ad0(a0);
     v1 = func_020361ac(a0);
     if (v1 && v1->mStatus.mCategory == 0) {

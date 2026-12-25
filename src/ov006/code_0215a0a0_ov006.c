@@ -30,16 +30,16 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
     if (dog->mMoveState == 0) {
         switch (PickRandomBelow_inline(4)) {
             case 0:
-                func_0203e5e8(dog, 0x4d9);
+                SetDogState(dog, 0x4d9);
                 return;
             case 1:
-                func_0203e5e8(dog, 0x4da);
+                SetDogState(dog, 0x4da);
                 return;
             case 2:
-                func_0203e5e8(dog, 0x4db);
+                SetDogState(dog, 0x4db);
                 return;
             case 3:
-                func_0203e5e8(dog, 0x4dc);
+                SetDogState(dog, 0x4dc);
                 return;
         }
     } else {
@@ -51,16 +51,16 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
         if (func_02036164(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    func_0203e5e8(dog, 0x4d5);
+                    SetDogState(dog, 0x4d5);
                     return;
                 case 1:
-                    func_0203e5e8(dog, 0x4d6);
+                    SetDogState(dog, 0x4d6);
                     return;
                 case 2:
-                    func_0203e5e8(dog, 0x4d7);
+                    SetDogState(dog, 0x4d7);
                     return;
                 case 3:
-                    func_0203e5e8(dog, 0x4d8);
+                    SetDogState(dog, 0x4d8);
                     return;
             }
         }
@@ -95,16 +95,16 @@ void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWande
     if (mayChangeWait != 0 && dog->mStateFrames > 0x3c) {
         switch (PickRandomBelow_inline(4)) {
             case 0:
-                func_0203e5e8(dog, 0x4d9);
+                SetDogState(dog, 0x4d9);
                 return;
             case 1:
-                func_0203e5e8(dog, 0x4da);
+                SetDogState(dog, 0x4da);
                 return;
             case 2:
-                func_0203e5e8(dog, 0x4db);
+                SetDogState(dog, 0x4db);
                 return;
             case 3:
-                func_0203e5e8(dog, 0x4dc);
+                SetDogState(dog, 0x4dc);
                 return;
         }
     } else {
@@ -119,16 +119,16 @@ void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWande
         if (func_02036164(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    func_0203e5e8(dog, 0x4d5);
+                    SetDogState(dog, 0x4d5);
                     return;
                 case 1:
-                    func_0203e5e8(dog, 0x4d6);
+                    SetDogState(dog, 0x4d6);
                     return;
                 case 2:
-                    func_0203e5e8(dog, 0x4d7);
+                    SetDogState(dog, 0x4d7);
                     return;
                 case 3:
-                    func_0203e5e8(dog, 0x4d8);
+                    SetDogState(dog, 0x4d8);
                     return;
             }
         }

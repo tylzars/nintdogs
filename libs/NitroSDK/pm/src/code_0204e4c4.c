@@ -10,16 +10,16 @@ BOOL StartRandomDogChase(struct DogObject *dog) {
     level = func_020382c4(dog);
     switch (level) {
         case 0:
-            func_0203e5e8(dog, 0x26c);
+            SetDogState(dog, 0x26c);
             return TRUE;
         case 1:
-            func_0203e5e8(dog, 0x26d);
+            SetDogState(dog, 0x26d);
             return TRUE;
         case 2:
-            func_0203e5e8(dog, 0x26e);
+            SetDogState(dog, 0x26e);
             return TRUE;
         case 3:
-            func_0203e5e8(dog, 0x26f);
+            SetDogState(dog, 0x26f);
             return TRUE;
         default:
             return FALSE;
@@ -27,22 +27,22 @@ BOOL StartRandomDogChase(struct DogObject *dog) {
 }
 
 BOOL StartDogChaseState622(struct DogObject *dog) {
-    func_0203e5e8(dog, 0x26e);
+    SetDogState(dog, 0x26e);
     return TRUE;
 }
 
 BOOL StartDogChaseState623(struct DogObject *dog) {
-    func_0203e5e8(dog, 0x26f);
+    SetDogState(dog, 0x26f);
     return TRUE;
 }
 
 BOOL StartDogFleeState626(struct DogObject *dog) {
-    func_0203e5e8(dog, 0x272);
+    SetDogState(dog, 0x272);
     return TRUE;
 }
 
 BOOL StartDogFleeState627(struct DogObject *dog) {
-    func_0203e5e8(dog, 0x273);
+    SetDogState(dog, 0x273);
     return TRUE;
 }
 
@@ -54,7 +54,7 @@ BOOL TryStartDogChase(struct DogObject *dog, struct DogObject *other) {
         return FALSE;
     }
     func_02035fcc(dog, (s16) (s32) other->mDogIndex);
-    func_0203e5e8(dog, 0x26f);
+    SetDogState(dog, 0x26f);
     func_02035fcc(other, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(other, 0x18);
     return TRUE;
@@ -64,7 +64,7 @@ static inline s32 TrySetDogState771_inline(struct DogObject *dog, struct DogObje
     func_02035fd8(dog);
     if (func_02039268(dog) == 0 && other) {
         dog->mOtherDogIndex = func_020276f8(other);
-        func_0203e5e8(dog, 0x303);
+        SetDogState(dog, 0x303);
         return 1;
     }
     return 0;
@@ -100,10 +100,10 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
                 }
                 switch (PickRandomBelow_inline(2)) {
                     case 0:
-                        func_0203e5e8(dog, 0x2cd);
+                        SetDogState(dog, 0x2cd);
                         return TRUE;
                     case 1:
-                        func_0203e5e8(dog, 0x2ce);
+                        SetDogState(dog, 0x2ce);
                         return TRUE;
                     default:
                         return FALSE;

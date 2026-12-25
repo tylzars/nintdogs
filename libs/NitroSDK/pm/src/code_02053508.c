@@ -82,7 +82,7 @@ s32 func_02053d08(struct DogObject *a0) {
     if (!v1) {
         return 0;
     }
-    func_0203e5e8(a0, 0x282);
+    SetDogState(a0, 0x282);
     return 1;
 }
 
@@ -100,24 +100,24 @@ s32 func_02053a80(struct DogObject *a0) {
         return 0;
     }
     if (func_0202dfe4(a0) != 0) {
-        func_0203e5e8(a0, 0x286);
+        SetDogState(a0, 0x286);
         return 1;
     }
     v2 = func_02027884(a0, v1);
     switch (v2) {
         case 2:
-            func_0203e5e8(a0, 0x287);
+            SetDogState(a0, 0x287);
             return 1;
         case 1:
             v3 = func_020276f8(v1);
             if (IsDogChasing_inline(a0, v3) != 0) {
-                func_0203e5e8(a0, 0x285);
+                SetDogState(a0, 0x285);
                 return 1;
             }
             if (PickRandomBelow_inline(2) == 0) {
                 return 0;
             }
-            func_0203e5e8(a0, 0x286);
+            SetDogState(a0, 0x286);
             return 1;
         case 0:
             v12 = func_02027884(a0, v1);
@@ -132,7 +132,7 @@ s32 func_02053a80(struct DogObject *a0) {
                     RequestDogEvent(v1, 0x1d);
                     break;
             }
-            func_0203e5e8(a0, 0x288);
+            SetDogState(a0, 0x288);
             return 1;
     }
     return 0;
@@ -185,7 +185,7 @@ s32 func_02053508(struct DogObject *a0, struct DogObject *a1) {
                                 return 0;
                             }
                             func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
-                            func_0203e5e8(a0, 0x26e);
+                            SetDogState(a0, 0x26e);
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                             RequestDogEvent(a1, 0x17);
                             return 1;

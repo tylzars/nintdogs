@@ -159,7 +159,7 @@ void func_ov003_021851a8(struct DogObject *a0, s32 a1, s32 a2) {
             a0->mAimPoints[(s16) a2].y = a0->mNeckPos.y;
         }
     } else {
-        func_0203e5e8(a0, (s16) (a1 + 0xec));
+        SetDogState(a0, (s16) (a1 + 0xec));
     }
 }
 
@@ -184,15 +184,15 @@ void func_ov003_02184f9c(struct DogObject *a0, s32 a1) {
             v4 = a0->mTurnKind;
             switch (v4) {
                 case 0:
-                    func_0203e5ac(a0, 0, (s16) (a1 + 0x1ac));
+                    SetDogNextAnim(a0, 0, (s16) (a1 + 0x1ac));
                     break;
                 case 1:
                 case 3:
-                    func_0203e5ac(a0, 0, 0x1d);
+                    SetDogNextAnim(a0, 0, 0x1d);
                     break;
                 case 2:
                 case 4:
-                    func_0203e5ac(a0, 0, 0x1e);
+                    SetDogNextAnim(a0, 0, 0x1e);
                     break;
             }
             if (a0->mStateFrames <= 0x1e) {
@@ -208,16 +208,16 @@ void func_ov003_02184f9c(struct DogObject *a0, s32 a1) {
         if (a0->mNextAnimIds[0] == 0x1b) {
             return;
         }
-        func_0203e5ac(a0, 0, (s16) (a1 + 0x1b0));
+        SetDogNextAnim(a0, 0, (s16) (a1 + 0x1b0));
         if (func_0203535c(a0) == 0) {
             return;
         }
-        func_0203e5ac(a0, 0, 0x1b);
+        SetDogNextAnim(a0, 0, 0x1b);
         return;
     }
     if (a0->mNextAnimIds[0] == 0x1b) {
-        func_0203e5e8(a0, 0xee);
+        SetDogState(a0, 0xee);
         return;
     }
-    func_0203e5e8(a0, 0xed);
+    SetDogState(a0, 0xed);
 }

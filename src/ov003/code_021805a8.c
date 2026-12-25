@@ -12,7 +12,7 @@ static inline void UpdateFastSideMoveDogUntilAnimEnd(struct DogObject *dog, s32 
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, nextState);
+    SetDogState(dog, nextState);
 }
 
 void UpdateDogState554(struct DogObject *dog) {
@@ -42,7 +42,7 @@ void UpdateDogState557(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xf3);
+    SetDogState(dog, 0xf3);
 }
 
 void UpdateDogState558(struct DogObject *dog) {
@@ -52,7 +52,7 @@ void UpdateDogState558(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xf4);
+    SetDogState(dog, 0xf4);
 }
 
 void UpdateDogState559(struct DogObject *dog) {

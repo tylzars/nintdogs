@@ -43,7 +43,7 @@ void UpdateTutorialFieldState(struct Unk0203b934_108 *control);
 
 static inline s32 UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state) {
     if (func_02035264(dog, 1) != 0) {
-        func_0203e5ac(dog, 1, 0);
+        SetDogNextAnim(dog, 1, 0);
     }
     if (dog->mStateFrames > 0x64) {
         if (func_0202df7c(dog) != 0) {
@@ -51,7 +51,7 @@ static inline s32 UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state) 
         }
         SetLearnedTrick(dog->mDogIndex, dog->mLessonTrickIndex);
         func_02028fd4(dog, 0x57, 1);
-        func_0203e5e8(dog, state);
+        SetDogState(dog, state);
         return 1;
     }
     return 0;

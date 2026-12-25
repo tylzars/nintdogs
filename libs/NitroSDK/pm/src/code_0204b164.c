@@ -29,7 +29,7 @@ BOOL TryEndDogSmellReply(struct DogObject *dog, struct DogObject *other, s32 nee
         return TRUE;
     }
     if (dog->mPendingEventKind == 0x1b) {
-        func_0203e5e8(dog, 0x281);
+        SetDogState(dog, 0x281);
         dog->mPendingEventKind = 0;
     } else if (!other || (needsInviteState != 0 && IsDogInSmellInviteState_inline(other) == 0)) {
         func_02035fd8(dog);
@@ -54,13 +54,13 @@ void UpdateDogState636(struct DogObject *dog) {
             roll = PickRandomBelow_inline(0x78);
             switch (roll) {
                 case 0:
-                    func_0203e5ac(dog, 0, 0);
+                    SetDogNextAnim(dog, 0, 0);
                     break;
                 case 1:
-                    func_0203e5ac(dog, 0, 0x1a8);
+                    SetDogNextAnim(dog, 0, 0x1a8);
                     break;
                 case 2:
-                    func_0203e5ac(dog, 0, 0x1a9);
+                    SetDogNextAnim(dog, 0, 0x1a9);
                     break;
             }
         }
@@ -130,7 +130,7 @@ void UpdateDogState641(struct DogObject *dog) {
     animId = dog->mNextAnimIds[0];
     if (animId != 0x17) {
         if (animId == 0x1e3 && func_02035450(dog, 0x1e) != 0) {
-            func_0203e5ac(dog, 0, 0x17);
+            SetDogNextAnim(dog, 0, 0x17);
             dog->mLookMode = 5;
             dog->mSwingKind = 7;
             SetDogSlowRunBMotion(dog);
@@ -194,10 +194,10 @@ void UpdateDogState642(struct DogObject *dog) {
     }
     eventKind = dog->mPendingEventKind;
     if (eventKind == 0x1c) {
-        func_0203e5e8(dog, 0x283);
+        SetDogState(dog, 0x283);
         dog->mPendingEventKind = 0;
     } else if (eventKind == 0x1d) {
-        func_0203e5e8(dog, 0x284);
+        SetDogState(dog, 0x284);
         dog->mPendingEventKind = 0;
     }
 }
@@ -220,13 +220,13 @@ void UpdateDogState643(struct DogObject *dog) {
             size = func_02028114(dog);
             AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
             if (func_0203535c(dog) != 0) {
-                func_0203e5ac(dog, 0, 0x17e);
+                SetDogNextAnim(dog, 0, 0x17e);
                 func_02026b9c(dog);
             }
             break;
         case 0x17e:
             if (func_0203535c(dog) != 0) {
-                func_0203e5ac(dog, 0, 0x17f);
+                SetDogNextAnim(dog, 0, 0x17f);
                 StopDogMotion(dog);
             }
             break;
@@ -307,7 +307,7 @@ void UpdateDogState644(struct DogObject *dog) {
                 return;
             }
             func_02035fcc(dog, (s16) (s32) otherDog->mDogIndex);
-            func_0203e5e8(dog, 0x273);
+            SetDogState(dog, 0x273);
             func_02035fcc(otherDog, (s16) (s32) dog->mDogIndex);
             RequestDogEvent(otherDog, 0x16);
             return;

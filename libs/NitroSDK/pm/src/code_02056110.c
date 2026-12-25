@@ -25,7 +25,7 @@ s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
                     if (!v5) {
                         return 0;
                     }
-                    func_0203e5e8(a0, 0x289);
+                    SetDogState(a0, 0x289);
                     return 1;
                 case 1:
                     v6 = func_02036258(a0);
@@ -35,7 +35,7 @@ s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
                     if (!v6) {
                         return 0;
                     }
-                    func_0203e5e8(a0, 0x28f);
+                    SetDogState(a0, 0x28f);
                     return 1;
                 case 2:
                     return TryStartDogPairState661_inline(a0);

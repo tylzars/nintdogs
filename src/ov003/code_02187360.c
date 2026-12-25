@@ -34,22 +34,22 @@ s32 func_ov003_0218758c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     }
     if (a3 != 0) {
         if (func_0202df7c(a0) != 0) {
-            func_0203e5e8(a0, (s16) (a1 + 0xec));
+            SetDogState(a0, (s16) (a1 + 0xec));
             return 1;
         }
         if (a0->mConditionKind == 2) {
             switch (a1) {
                 case 5:
-                    func_0203e5e8(a0, 0x37c);
+                    SetDogState(a0, 0x37c);
                     break;
                 case 6:
-                    func_0203e5e8(a0, 0x37d);
+                    SetDogState(a0, 0x37d);
                     break;
                 case 7:
-                    func_0203e5e8(a0, 0x37e);
+                    SetDogState(a0, 0x37e);
                     break;
                 case 8:
-                    func_0203e5e8(a0, 0x37f);
+                    SetDogState(a0, 0x37f);
                     break;
                 case 0:
                 case 1:
@@ -57,11 +57,11 @@ s32 func_ov003_0218758c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 case 3:
                 case 4:
                 default:
-                    func_0203e5e8(a0, 0x380);
+                    SetDogState(a0, 0x380);
                     break;
             }
         } else {
-            func_0203e5e8(a0, (s16) (a1 + 0xec));
+            SetDogState(a0, (s16) (a1 + 0xec));
             return 1;
         }
     }

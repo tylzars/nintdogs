@@ -16,7 +16,7 @@ BOOL StartDogPairReplyState(struct DogObject *dog) {
     }
     if (func_0202dfe4(dog) != 0) {
         if (func_0202daec(dog) == 0) {
-            func_0203e5e8(dog, 0x2fe);
+            SetDogState(dog, 0x2fe);
         }
         return TRUE;
     }
@@ -24,16 +24,16 @@ BOOL StartDogPairReplyState(struct DogObject *dog) {
     switch (reaction) {
         case 2:
             if (func_0202daec(dog) == 0) {
-                func_0203e5e8(dog, 0x2ff);
+                SetDogState(dog, 0x2ff);
             }
             return TRUE;
         case 1:
             if (func_0202daec(dog) == 0) {
-                func_0203e5e8(dog, 0x2fe);
+                SetDogState(dog, 0x2fe);
             }
             return TRUE;
         case 0:
-            func_0203e5e8(dog, 0x300);
+            SetDogState(dog, 0x300);
             return TRUE;
     }
     return FALSE;

@@ -28,7 +28,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                 return FALSE;
             }
             dog->mOtherDogIndex = func_020276f8(other);
-            func_0203e5e8(dog, 0x302);
+            SetDogState(dog, 0x302);
             return TRUE;
         case 0x2fe:
             return FALSE;
@@ -49,10 +49,10 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         }
                         switch (PickRandomBelow_inline(2)) {
                             case 0:
-                                func_0203e5e8(dog, 0x278);
+                                SetDogState(dog, 0x278);
                                 return TRUE;
                             case 1:
-                                func_0203e5e8(dog, 0x279);
+                                SetDogState(dog, 0x279);
                                 return TRUE;
                             default:
                                 return FALSE;
@@ -66,7 +66,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         if (!circleOther) {
                             return FALSE;
                         }
-                        func_0203e5e8(dog, 0x282);
+                        SetDogState(dog, 0x282);
                         return TRUE;
                     case 2:
                         gestureOther = func_02036258(dog);
@@ -76,7 +76,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         if (!gestureOther) {
                             return FALSE;
                         }
-                        func_0203e5e8(dog, 0x289);
+                        SetDogState(dog, 0x289);
                         return TRUE;
                     case 3:
                         facingOther = func_02036258(dog);
@@ -86,7 +86,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         if (!facingOther) {
                             return FALSE;
                         }
-                        func_0203e5e8(dog, 0x28f);
+                        SetDogState(dog, 0x28f);
                         return TRUE;
                     case 4:
                         walkOther = func_02036258(dog);
@@ -97,7 +97,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                             return FALSE;
                         }
                         dog->mEventValue = func_02027884(dog, walkOther);
-                        func_0203e5e8(dog, 0x295);
+                        SetDogState(dog, 0x295);
                         return TRUE;
                     case 5:
                         lastOther = func_02036258(dog);
@@ -109,10 +109,10 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         }
                         switch (PickRandomBelow_inline(2)) {
                             case 0:
-                                func_0203e5e8(dog, 0x2cd);
+                                SetDogState(dog, 0x2cd);
                                 return TRUE;
                             case 1:
-                                func_0203e5e8(dog, 0x2ce);
+                                SetDogState(dog, 0x2ce);
                                 return TRUE;
                             default:
                                 return FALSE;

@@ -16,10 +16,10 @@ static inline void UpdateDogPoseUntilAnimEnd_inline(struct DogObject *a0) {
         return;
     }
     if (a0->mEventValue == 0) {
-        func_0203e5e8(a0, 0x20d);
+        SetDogState(a0, 0x20d);
         return;
     }
-    func_0203e5e8(a0, 0x20e);
+    SetDogState(a0, 0x20e);
 }
 
 static inline void UpdateDogPoseUntilFrame_inline(struct DogObject *a0, s32 a1) {
@@ -29,7 +29,7 @@ static inline void UpdateDogPoseUntilFrame_inline(struct DogObject *a0, s32 a1) 
     if (func_02035450(a0, a1) == 0) {
         return;
     }
-    func_0203e5e8(a0, (s16) (a0->mEventValue + 0x211));
+    SetDogState(a0, (s16) (a0->mEventValue + 0x211));
 }
 
 void func_ov003_0217d574(struct DogObject *a0) {

@@ -12,7 +12,7 @@ static inline s32 func_020517c0_inline4(struct DogObject *a0, struct DogObject *
         return 0;
     }
     func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
-    func_0203e5e8(a0, a2);
+    SetDogState(a0, a2);
     func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
     RequestDogEvent(a1, a3);
     return 1;
@@ -59,7 +59,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
                                 return 0;
                             }
                             a0->mEventValue = func_02027884(a0, v11);
-                            func_0203e5e8(a0, 0x295);
+                            SetDogState(a0, 0x295);
                             return 1;
                         case 1:
                             return func_0205146c_inline2(a0);

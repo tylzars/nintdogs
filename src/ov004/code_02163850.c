@@ -36,10 +36,10 @@ void UpdateDogState1159(struct DogObject *dog) {
         default:
             return;
         case 0:
-            func_0203e5e8(dog, 0x48d);
+            SetDogState(dog, 0x48d);
             return;
         case 1:
-            func_0203e5e8(dog, 0x48e);
+            SetDogState(dog, 0x48e);
             return;
     }
 }
@@ -64,10 +64,10 @@ void UpdateDogState1160(struct DogObject *dog) {
         default:
             return;
         case 0:
-            func_0203e5e8(dog, 0x48d);
+            SetDogState(dog, 0x48d);
             return;
         case 1:
-            func_0203e5e8(dog, 0x48e);
+            SetDogState(dog, 0x48e);
             return;
     }
 }
@@ -85,7 +85,7 @@ void UpdateDogState1161(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x48a);
+    SetDogState(dog, 0x48a);
 }
 
 void UpdateDogState1162(struct DogObject *dog) {
@@ -122,7 +122,7 @@ void UpdateDogState1162(struct DogObject *dog) {
     if (dog->mStateFrames != 0xa0) {
         return;
     }
-    func_0203e5e8(dog, 0x48b);
+    SetDogState(dog, 0x48b);
 }
 
 void UpdateDogState1163(struct DogObject *dog) {
@@ -145,10 +145,10 @@ void UpdateDogState1163(struct DogObject *dog) {
         default:
             return;
         case 0:
-            func_0203e5e8(dog, 0x48d);
+            SetDogState(dog, 0x48d);
             return;
         case 1:
-            func_0203e5e8(dog, 0x48e);
+            SetDogState(dog, 0x48e);
             return;
     }
 }
@@ -183,26 +183,26 @@ void UpdateDogState1164(struct DogObject *dog) {
             if (func_02036874(dog, &dog->mLookTargetPos) < 0x3000) {
                 dog->mStep = 1;
                 dog->mStateValue = 0;
-                func_0203e5ac(dog, 0, 0);
+                SetDogNextAnim(dog, 0, 0);
                 func_02026b9c(dog);
             } else if (distanceSquared < func_02028114(dog) * 3) {
                 dog->mStep = 3;
                 dog->mStateValue = 0;
                 dog->mLookMode = 5;
-                func_0203e5ac(dog, 0, 0x8e);
+                SetDogNextAnim(dog, 0, 0x8e);
                 SetDogBackWalkMotion(dog);
             }
             break;
         case 1:
             size = func_02028120(dog);
             if (dog->mLookTargetPos.y > MUL_FIXED12_ROUNDED(size, 0x300c)) {
-                func_0203e5ac(dog, 0, 0x85);
+                SetDogNextAnim(dog, 0, 0x85);
             } else {
                 size2 = func_02028120(dog);
                 if (dog->mLookTargetPos.y > MUL_FIXED12_ROUNDED(size2, 0x2008)) {
-                    func_0203e5ac(dog, 0, 0x86);
+                    SetDogNextAnim(dog, 0, 0x86);
                 } else {
-                    func_0203e5ac(dog, 0, 0x87);
+                    SetDogNextAnim(dog, 0, 0x87);
                 }
             }
             size3 = func_02028120(dog);
@@ -223,7 +223,7 @@ void UpdateDogState1164(struct DogObject *dog) {
                     dog->mStateValue2 = -MUL_FIXED12_ROUNDED(moveScale2, 0x120);
                 }
                 dog->mLookMode = 5;
-                func_0203e5ac(dog, 0, 0x8e);
+                SetDogNextAnim(dog, 0, 0x8e);
                 func_02025dc4(dog);
             }
             break;
@@ -238,7 +238,7 @@ void UpdateDogState1164(struct DogObject *dog) {
                 dog->mStep = 0;
                 dog->mStateValue = 0;
                 dog->mLookMode = 5;
-                func_0203e5ac(dog, 0, 0x12);
+                SetDogNextAnim(dog, 0, 0x12);
                 SetDogTrotMotion(dog);
             }
             break;
@@ -248,7 +248,7 @@ void UpdateDogState1164(struct DogObject *dog) {
                 dog->mStep = 0;
                 dog->mStateValue = 0;
                 dog->mLookMode = 5;
-                func_0203e5ac(dog, 0, 0x12);
+                SetDogNextAnim(dog, 0, 0x12);
                 SetDogTrotMotion(dog);
             }
             break;
@@ -260,7 +260,7 @@ void UpdateDogState1164(struct DogObject *dog) {
         dog->mStep = 4;
         dog->mStateValue = 0;
         dog->mLookMode = 5;
-        func_0203e5ac(dog, 0, 0x11);
+        SetDogNextAnim(dog, 0, 0x11);
         SetDogWalkMotion(dog);
     }
     frames = dog->mStateFrames;
@@ -282,13 +282,13 @@ void UpdateDogState1164(struct DogObject *dog) {
             switch (choice) {
                 case 1:
                 default:
-                    func_0203e5e8(dog, 0x480);
+                    SetDogState(dog, 0x480);
                     return;
                 case 2:
-                    func_0203e5e8(dog, 0x481);
+                    SetDogState(dog, 0x481);
                     return;
                 case 3:
-                    func_0203e5e8(dog, 0x482);
+                    SetDogState(dog, 0x482);
                     return;
             }
             break;
@@ -312,7 +312,7 @@ void UpdateDogState1164(struct DogObject *dog) {
             func_0202fa18(dog);
             return;
         case 0x4f:
-            func_0203e5e8(dog, 0x489);
+            SetDogState(dog, 0x489);
             return;
         default:
             func_0202fa18(dog);

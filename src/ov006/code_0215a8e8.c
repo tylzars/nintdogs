@@ -110,7 +110,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                     } else if (PickRandomBelow_inline(100) == 0) {
                         if ((stamina < 5000 && stamina + 4000 < PickRandomBelow_inline(10000)) ||
                             (stamina >= 5000 && stamina + 45000 < PickRandomBelow_inline(50000))) {
-                            func_0203e5ac(dog, 0, 8);
+                            SetDogNextAnim(dog, 0, 8);
                             StopDogMotion(dog);
                             dog->mStateValue2 = 2;
                         }
@@ -149,11 +149,11 @@ void UpdateDogState1262(struct DogObject *dog) {
                         dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
                     }
                     if (dog->mStateValue > 200) {
-                        func_0203e5ac(dog, 1, 6);
+                        SetDogNextAnim(dog, 1, 6);
                         dog->mWinkKind = 2;
                     }
                 } else {
-                    func_0203e5ac(dog, 1, 0);
+                    SetDogNextAnim(dog, 1, 0);
                     dog->mWinkKind = 0;
                     dog->mStateValue = 0;
                 }
@@ -167,7 +167,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                     for (i = dog->mStep + 1; i < GetAgilityPathCount(path); i++) {
                         point = GetAgilityBarBPathPoint(path, obstacle, i);
                         if (IsTouchHeldNear(gDogFieldControl, point, 0x24000) != 0) {
-                            func_0203e5ac(dog, 0, 0x11);
+                            SetDogNextAnim(dog, 0, 0x11);
                             SetDogWalkMotion(dog);
                             dog->mStateValue2 = 0;
                             break;

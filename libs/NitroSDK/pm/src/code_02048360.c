@@ -18,21 +18,21 @@ void UpdateDogState662(struct DogObject *dog) {
     if (func_02035450(dog, 0x14) != 0) {
         scale = func_02028120(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
-            func_0203e5e8(dog, 0x299);
+            SetDogState(dog, 0x299);
             return;
         }
     }
     if (func_02035450(dog, 0x2d) != 0) {
         scale2 = func_02028120(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4)) {
-            func_0203e5e8(dog, 0x297);
+            SetDogState(dog, 0x297);
             return;
         }
     }
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x298);
+    SetDogState(dog, 0x298);
 }
 
 void UpdateDogState663(struct DogObject *dog) {
@@ -46,14 +46,14 @@ void UpdateDogState663(struct DogObject *dog) {
     }
     scale = func_02028120(dog);
     if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c) + 0xcd0) {
-        func_0203e5e8(dog, 0x299);
+        SetDogState(dog, 0x299);
         return;
     }
     scale2 = func_02028120(dog);
     if (targetHeight >= MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4) - 0xcd0) {
         return;
     }
-    func_0203e5e8(dog, 0x298);
+    SetDogState(dog, 0x298);
 }
 
 void UpdateDogState664(struct DogObject *dog) {
@@ -68,7 +68,7 @@ void UpdateDogState664(struct DogObject *dog) {
     if (targetHeight <= MUL_FIXED12_ROUNDED_S64(scale, 0x1cd4)) {
         return;
     }
-    func_0203e5e8(dog, 0x297);
+    SetDogState(dog, 0x297);
 }
 
 void UpdateDogState665(struct DogObject *dog) {
@@ -83,7 +83,7 @@ void UpdateDogState665(struct DogObject *dog) {
     if (targetHeight >= MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
         return;
     }
-    func_0203e5e8(dog, 0x297);
+    SetDogState(dog, 0x297);
 }
 
 void UpdateDogState666(struct DogObject *dog) {
@@ -134,10 +134,10 @@ static inline void SetDogState717Or718AtAnimEnd_inline(struct DogObject *dog) {
         default:
             return;
         case 0:
-            func_0203e5e8(dog, 0x2cd);
+            SetDogState(dog, 0x2cd);
             return;
         case 1:
-            func_0203e5e8(dog, 0x2ce);
+            SetDogState(dog, 0x2ce);
             return;
     }
 }
@@ -174,16 +174,16 @@ static inline void SetDogState693Or703_inline(struct DogObject *dog, s32 kind) {
         case 1:
         case 2:
         case 3:
-            func_0203e5e8(dog, 0x2b5);
+            SetDogState(dog, 0x2b5);
             return;
         case 4:
-            func_0203e5e8(dog, 0x2bf);
+            SetDogState(dog, 0x2bf);
             return;
         case 7:
-            func_0203e5e8(dog, 0x2bf);
+            SetDogState(dog, 0x2bf);
             return;
         case 8:
-            func_0203e5e8(dog, 0x2bf);
+            SetDogState(dog, 0x2bf);
             return;
     }
 }

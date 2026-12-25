@@ -27,8 +27,8 @@ void UpdateDogState654(struct DogObject *dog) {
         size = func_02028114(dog);
         AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
         if (func_0203535c(dog) != 0) {
-            func_0203e5ac(dog, 0, 0x111);
-            func_0203e5ac(dog, 3, func_02034e44(dog));
+            SetDogNextAnim(dog, 0, 0x111);
+            SetDogNextAnim(dog, 3, func_02034e44(dog));
             func_02026b9c(dog);
         }
     }
@@ -238,8 +238,8 @@ void UpdateDogState660(struct DogObject *dog) {
         size = func_02028114(dog);
         AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
         if (func_0203535c(dog) != 0) {
-            func_0203e5ac(dog, 0, 0x111);
-            func_0203e5ac(dog, 3, func_02034e44(dog));
+            SetDogNextAnim(dog, 0, 0x111);
+            SetDogNextAnim(dog, 3, func_02034e44(dog));
             func_02026b9c(dog);
         }
     }
@@ -346,5 +346,5 @@ void UpdateDogState661(struct DogObject *dog) {
         func_02035fcc(other, (s16) (s32) dog->mDogIndex);
         RequestDogEvent(other, 0x10);
     }
-    func_0203e5e8(dog, 0x296);
+    SetDogState(dog, 0x296);
 }

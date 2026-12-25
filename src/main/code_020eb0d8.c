@@ -441,7 +441,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             actionDog = GetDogObject(data_02159e94->mUnk_11c);
             action = GetDogTrickId(actionDog);
             sub = GetDogTrickVariant(actionDog);
-            if (action != 0 && func_0203b8e8(action, sub)->mUnk_00 == 1 && (u32) func_02027478(actionDog) > 0x3c) {
+            if (action != 0 && LookupActionTrick(action, sub)->mUnk_00 == 1 && (u32) func_02027478(actionDog) > 0x3c) {
                 RequestFieldState(control, 0x12);
                 StartFieldLeave(control, 1);
                 control->mUnk_118 = 0x1c;

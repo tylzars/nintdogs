@@ -286,49 +286,49 @@ void UpdateDogState258(struct DogObject *dog) {
 void UpdateDogState259(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 5, 0x57);
     if (dog->mCounters.mUnk_1e > 0x28) {
-        func_0203e5ac(dog, 0, 0x72);
+        SetDogNextAnim(dog, 0, 0x72);
         return;
     }
     if (dog->mPrevState != 0x10c) {
         return;
     }
-    func_0203e5ac(dog, 0, 0x74);
+    SetDogNextAnim(dog, 0, 0x74);
 }
 
 void UpdateDogState260(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 6, 0x2f);
     if (dog->mCounters.mUnk_1e > 0x28) {
-        func_0203e5ac(dog, 0, 0x73);
+        SetDogNextAnim(dog, 0, 0x73);
         return;
     }
     if (dog->mPrevState != 0x10d) {
         return;
     }
-    func_0203e5ac(dog, 0, 0x75);
+    SetDogNextAnim(dog, 0, 0x75);
 }
 
 void UpdateDogState261(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 7, 0x7f);
     if (dog->mCounters.mUnk_1e > 0x1e) {
-        func_0203e5ac(dog, 0, 0x18d);
+        SetDogNextAnim(dog, 0, 0x18d);
         return;
     }
     if (dog->mPrevState != 0x10e) {
         return;
     }
-    func_0203e5ac(dog, 0, 0x18f);
+    SetDogNextAnim(dog, 0, 0x18f);
 }
 
 void UpdateDogState262(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 8, 0x7f);
     if (dog->mCounters.mUnk_1e > 0x1e) {
-        func_0203e5ac(dog, 0, 0x18e);
+        SetDogNextAnim(dog, 0, 0x18e);
         return;
     }
     if (dog->mPrevState != 0x10f) {
         return;
     }
-    func_0203e5ac(dog, 0, 0x190);
+    SetDogNextAnim(dog, 0, 0x190);
 }
 
 void UpdateDogState263(struct DogObject *dog) {
@@ -374,19 +374,19 @@ void UpdateDogState263(struct DogObject *dog) {
     facing = GetFrontOrSideSector(&depthAxis, &dog->mFrontAxis, &dog->mSideAxis);
     switch (facing) {
         case 1:
-            func_0203e5ac(dog, 0, 0x1e1);
-            func_0203e5ac(dog, 1, 0);
+            SetDogNextAnim(dog, 0, 0x1e1);
+            SetDogNextAnim(dog, 1, 0);
             dog->mLookMode = 0;
             dog->mHeadTwistAngle = 0;
             return;
         case 2:
-            func_0203e5ac(dog, 0, 0x1e2);
-            func_0203e5ac(dog, 1, 0);
+            SetDogNextAnim(dog, 0, 0x1e2);
+            SetDogNextAnim(dog, 1, 0);
             dog->mLookMode = 0;
             dog->mHeadTwistAngle = 0;
             return;
         default:
-            func_0203e5ac(dog, 0, 0);
+            SetDogNextAnim(dog, 0, 0);
             return;
     }
 }

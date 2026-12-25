@@ -28,7 +28,7 @@ struct DogManager;
 extern char gTanTasteBNsbcaName[];
 extern char data_02139bf8[];
 extern char data_02139c9c[];
-extern char data_02139c5c[];
+extern char gTanBreathANsbcaName[];
 extern char data_02139c84[];
 
 BOOL StartDogTrickLesson(struct DogObject *dog);
@@ -630,14 +630,15 @@ void func_02039600(struct DogObject *a0);
 void func_0203964c(struct DogObject *a0);
 void func_0203968c(void *a0);
 void func_020396cc(struct DogObject *a0);
-void func_02039708(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, u16 a5);
-void func_02039948(struct DogObject *a0);
+void PlayDogAnimWithVariants(struct DogObject *dog, s32 slot, s32 animId, s32 firstVariant, s16 secondVariant,
+                             u16 odds);
+void func_02039948(struct DogObject *dog);
 
-s32 func_020399a4(struct DogObject *a0);
+BOOL IsSelectedOrFocusDog(struct DogObject *dog);
 
-void func_020399e8(struct DogObject *a0);
+void UpdateDogStatsPerMinute(struct DogObject *dog);
 
-void func_0203aa00(struct DogObject *a0);
+void UpdateDogStatsPerSecond(struct DogObject *dog);
 
 #include "code_020142a4.h"
 
@@ -652,15 +653,15 @@ struct Unk02135274 {
     /* 6 */ s16 mUnk_06;
 };
 
-s32 func_0203b0ac(struct DogObject *a0);
-void func_0203b0dc(struct DogObject *a0);
-void func_0203b384(struct DogObject *a0);
-void func_0203b3c4(struct DogObject *a0);
-void func_0203b40c(struct DogObject *a0);
-void func_0203b458(struct DogObject *a0);
-void func_0203b474(struct DogObject *a0);
-struct Unk02023674B *func_0203b8e8(u32 a0, s32 a1);
-s32 func_0203b920(struct DogObject *a0);
+BOOL IsDogStat3Or4Full(struct DogObject *dog);
+void UpdateDogStats(struct DogObject *dog);
+void SetDogLookAtCamera(struct DogObject *dog);
+void SetDogLookAtTarget(struct DogObject *dog);
+void SetDogLookTargetAhead(struct DogObject *dog);
+void SetDogCurrentSpeeds(struct DogObject *dog);
+void EnterChangedDogState(struct DogObject *dog);
+struct Unk02023674B *LookupActionTrick(u32 trickId, s32 variant);
+s32 GetDogActionTrickId(struct DogObject *dog);
 
 void func_ov003_021620c8(struct DogObject *a0);
 void func_ov003_02162008(struct DogObject *a0);
@@ -1540,11 +1541,11 @@ void func_ov006_02163678(struct DogObject *a0);
 void func_ov006_02163634(struct DogObject *a0);
 void func_ov006_02163600(struct DogObject *a0);
 
-void func_0203b934(struct DogObject *a0);
+void UpdateDogVoiceReaction(struct DogObject *dog);
 
-void func_0203d0cc(struct DogObject *a0);
+void RequestDogHeardReaction(struct DogObject *dog);
 
-void func_0203d4b0(struct DogObject *a0, s16 a1, s32 a2);
+void RequestDogTrick(struct DogObject *dog, s16 trickIndex, s32 skipTraining);
 
 #include "code_020742bc.h"
 
@@ -1605,19 +1606,19 @@ struct Unk0215a078B {
 
 extern char *data_02139ccc[];
 
-void func_0203de80(struct DogObject *a0);
-void func_0203df68(struct DogObject *a0, s32 a1);
-void func_0203dfa0(struct DogObject *a0, s32 a1);
-void func_0203e138(struct Unk0203e1d4 *a0, s32 a1);
-void func_0203e1d4(struct Unk0203e1d4 *a0);
-void func_0203e3b4(struct Unk0203e3b4 *a0);
-void func_0203e5ac(struct DogObject *a0, s32 a1, s32 a2);
-void func_0203e5e8(struct DogObject *a0, s32 a1);
-void func_0203e5f0(struct DogObject *a0);
-void func_0203e6b8(struct DogObject *a0);
+void ResetDogStat6(struct DogObject *dog);
+void SetDogCommandedTrick(struct DogObject *dog, s32 trickIndex);
+void CountDogSettleEvent(struct DogObject *dog, s32 stage);
+void ClaimDogTan(struct Unk0203e1d4 *tan, s32 dogIndex);
+void UpdateDogTan(struct Unk0203e1d4 *tan);
+void UpdateDogShadow(struct Unk0203e3b4 *shadow);
+void SetDogNextAnim(struct DogObject *dog, s32 slot, s32 animId);
+void SetDogState(struct DogObject *dog, s32 state);
+void ReleaseDog(struct DogObject *dog);
+void SaveDogReactionLevels(struct DogObject *dog);
 
-void func_0203e860(struct DogObject *a0);
-void func_0203eb70(struct DogObject *a0);
+void ApplyFieldExitStats(struct DogObject *dog);
+void ApplyCompeExitStats(struct DogObject *dog);
 
 struct Unk020aaa80B;
 struct Unk0210efa4B;
@@ -1648,7 +1649,7 @@ extern char gWinkFNsbtpName[];
 extern char *data_02139ce4[];
 extern struct Unk0203ec80K data_0213a47c[25];
 
-void func_0203ec80(struct Unk020c7c48W *a0, s32 a1);
+void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease);
 
 void ResetDogBringDelay(struct DogObject *dog);
 void PlaceDogAfterSleep(struct DogObject *dog);
@@ -1881,22 +1882,22 @@ static inline void SetDogStateByRandomLevel_inline(struct DogObject *dog) {
 
     fieldMode = gFieldSetup->mUnk_00;
     if (fieldMode == 1 || fieldMode == 4) {
-        func_0203e5e8(dog, 0x3ab);
+        SetDogState(dog, 0x3ab);
         return;
     }
     level = func_020382c4(dog);
     switch (level) {
         case 0:
-            func_0203e5e8(dog, 0x3ab);
+            SetDogState(dog, 0x3ab);
             return;
         case 1:
-            func_0203e5e8(dog, 0x3ad);
+            SetDogState(dog, 0x3ad);
             return;
         case 2:
-            func_0203e5e8(dog, 0x3ae);
+            SetDogState(dog, 0x3ae);
             return;
         case 3:
-            func_0203e5e8(dog, 0x3af);
+            SetDogState(dog, 0x3af);
             return;
         default:
             return;
@@ -1923,7 +1924,7 @@ static inline s32 TryStartDogPairState661_inline(struct DogObject *dog) {
         return 0;
     }
     dog->mEventValue = func_02027884(dog, target);
-    func_0203e5e8(dog, 0x295);
+    SetDogState(dog, 0x295);
     return 1;
 }
 
@@ -1937,7 +1938,7 @@ static inline s32 TryStartDogPairState649_inline(struct DogObject *dog) {
     if (!target) {
         return 0;
     }
-    func_0203e5e8(dog, 0x289);
+    SetDogState(dog, 0x289);
     return 1;
 }
 
@@ -1951,7 +1952,7 @@ static inline s32 TryStartDogPairState655_inline(struct DogObject *dog) {
     if (!target) {
         return 0;
     }
-    func_0203e5e8(dog, 0x28f);
+    SetDogState(dog, 0x28f);
     return 1;
 }
 
@@ -1965,7 +1966,7 @@ static inline s32 TryStartDogPairState642_inline(struct DogObject *dog) {
     if (!target) {
         return 0;
     }
-    func_0203e5e8(dog, 0x282);
+    SetDogState(dog, 0x282);
     return 1;
 }
 
@@ -1974,10 +1975,10 @@ static inline void SetDogStateByTrick_inline(struct DogObject *dog, s32 state) {
 
     trickId = dog->mLessonTrickId;
     if (trickId >= 0x4f && trickId < 0x63) {
-        func_0203e5e8(dog, 0x438);
+        SetDogState(dog, 0x438);
         return;
     }
-    func_0203e5e8(dog, state);
+    SetDogState(dog, state);
 }
 
 static inline void TurnDogCameraRelative_inline(struct DogObject *dog, s32 facing) {
@@ -2008,7 +2009,7 @@ static inline s32 TryStartDogPairState623_inline(struct DogObject *dog, struct D
         return 0;
     }
     func_02035fcc(dog, (s16) (s32) otherDog->mDogIndex);
-    func_0203e5e8(dog, 0x26f);
+    SetDogState(dog, 0x26f);
     func_02035fcc(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, 0x18);
     return 1;
@@ -2022,7 +2023,7 @@ static inline s32 TryStartDogPairState627_inline(struct DogObject *dog, struct D
         return 0;
     }
     func_02035fcc(dog, (s16) (s32) otherDog->mDogIndex);
-    func_0203e5e8(dog, 0x273);
+    SetDogState(dog, 0x273);
     func_02035fcc(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, 0x16);
     return 1;
@@ -2037,7 +2038,7 @@ static inline s32 TryStartDogPairActionState_inline(struct DogObject *dog, struc
         return 0;
     }
     func_02035fcc(dog, (s16) (s32) otherDog->mDogIndex);
-    func_0203e5e8(dog, state);
+    SetDogState(dog, state);
     func_02035fcc(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, event);
     return 1;
@@ -2084,10 +2085,10 @@ static inline s32 func_0205146c_inline2(struct DogObject *a0) {
     }
     switch (PickRandomBelow_inline(2)) {
         case 0:
-            func_0203e5e8(a0, 0x2cd);
+            SetDogState(a0, 0x2cd);
             return 1;
         case 1:
-            func_0203e5e8(a0, 0x2ce);
+            SetDogState(a0, 0x2ce);
             return 1;
     }
     return 0;
@@ -2120,10 +2121,10 @@ static inline s32 TryStartDogState717Or718_inline(struct DogObject *dog) {
     }
     switch (PickRandomBelow_inline(2)) {
         case 0:
-            func_0203e5e8(dog, 0x2cd);
+            SetDogState(dog, 0x2cd);
             return 1;
         case 1:
-            func_0203e5e8(dog, 0x2ce);
+            SetDogState(dog, 0x2ce);
             return 1;
         default:
             return 0;

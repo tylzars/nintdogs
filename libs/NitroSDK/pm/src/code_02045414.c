@@ -58,7 +58,7 @@ void UpdateDogState752To760(struct DogObject *dog, s32 variant, s32 pushFrame, V
     if (changeState == 0) {
         return;
     }
-    func_0203e5e8(dog, nextState);
+    SetDogState(dog, nextState);
 }
 
 void UpdateDogState752(struct DogObject *dog) {
@@ -141,10 +141,10 @@ void UpdateDogState763(struct DogObject *dog) {
         default:
             return;
         case 0:
-            func_0203e5e8(dog, 0x2cd);
+            SetDogState(dog, 0x2cd);
             return;
         case 1:
-            func_0203e5e8(dog, 0x2ce);
+            SetDogState(dog, 0x2ce);
             return;
     }
 }
@@ -169,10 +169,10 @@ void UpdateDogState764(struct DogObject *dog) {
         default:
             return;
         case 0:
-            func_0203e5e8(dog, 0x2cd);
+            SetDogState(dog, 0x2cd);
             return;
         case 1:
-            func_0203e5e8(dog, 0x2ce);
+            SetDogState(dog, 0x2ce);
             return;
     }
 }
@@ -278,13 +278,13 @@ void UpdateDogState768(struct DogObject *dog) {
             bodySize = func_02028114(dog);
             AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(bodySize, -0x276));
             if (func_0203535c(dog) != 0) {
-                func_0203e5ac(dog, 0, 0x17e);
+                SetDogNextAnim(dog, 0, 0x17e);
                 func_02026b9c(dog);
             }
             break;
         case 0x17e:
             if (func_0203535c(dog) != 0) {
-                func_0203e5ac(dog, 0, 0x17f);
+                SetDogNextAnim(dog, 0, 0x17f);
                 StopDogMotion(dog);
             }
             break;

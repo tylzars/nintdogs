@@ -250,7 +250,7 @@ void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s3
     s32 replaceValue;
     s32 newValue;
 
-    trick = func_0203b8e8(action, sub);
+    trick = LookupActionTrick(action, sub);
     switch (roundType) {
         default:
             return;

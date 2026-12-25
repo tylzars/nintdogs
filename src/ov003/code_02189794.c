@@ -45,7 +45,7 @@ void func_ov003_0218a0f0(struct DogObject *a0, s32 a1) {
         return;
     }
     a0->mTapCount = 0;
-    if (func_020399a4(a0) == 0) {
+    if (IsSelectedOrFocusDog(a0) == 0) {
         return;
     }
     func_020a5a1c(1, -1);
@@ -71,7 +71,7 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     v1 = a0->mCounters.mUnk_1e;
     v2 = 0;
     if (v1 > 0x3c) {
-        func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
+        SetDogNextAnim(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
         a0->mWinkKind = 4;
         v3 = a0->mNextAnimIds[2];
         switch (v3) {
@@ -80,7 +80,7 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
             case 0x14:
             case 0x15:
                 if (func_ov003_02189e10_inline(a2) == 0) {
-                    func_0203e5ac(a0, 2, 3);
+                    SetDogNextAnim(a0, 2, 3);
                 }
                 break;
             case 0:
@@ -88,16 +88,16 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
                 if (func_020352ec(a0, 2, 0xa) != 0) {
                     switch (a4 + func_ov003_02189e10_inline(a3)) {
                         case 0:
-                            func_0203e5ac(a0, 2, 0x15);
+                            SetDogNextAnim(a0, 2, 0x15);
                             break;
                         case 1:
-                            func_0203e5ac(a0, 2, 0x12);
+                            SetDogNextAnim(a0, 2, 0x12);
                             break;
                         case 2:
-                            func_0203e5ac(a0, 2, 0x14);
+                            SetDogNextAnim(a0, 2, 0x14);
                             break;
                         default:
-                            func_0203e5ac(a0, 2, 4);
+                            SetDogNextAnim(a0, 2, 4);
                             break;
                     }
                 }
@@ -105,7 +105,7 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
         }
         v2 = 1;
     } else if (v1 > 0x14) {
-        func_0203e5ac(a0, 2, 4);
+        SetDogNextAnim(a0, 2, 4);
         a0->mWinkKind = 4;
         v2 = 1;
     }
@@ -114,17 +114,17 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
             case 5:
             case 7:
                 if (a0->mTouchPoints[0].y < 0) {
-                    func_0203e5ac(a0, 3, 6);
+                    SetDogNextAnim(a0, 3, 6);
                 } else {
-                    func_0203e5ac(a0, 3, 0);
+                    SetDogNextAnim(a0, 3, 0);
                 }
                 break;
             case 6:
             case 8:
                 if (a0->mTouchPoints[1].y < 0) {
-                    func_0203e5ac(a0, 3, 7);
+                    SetDogNextAnim(a0, 3, 7);
                 } else {
-                    func_0203e5ac(a0, 3, 0);
+                    SetDogNextAnim(a0, 3, 0);
                 }
                 break;
         }
@@ -132,7 +132,7 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
         switch (a1) {
             case 7:
             case 8:
-                func_0203e5ac(a0, 3, 0);
+                SetDogNextAnim(a0, 3, 0);
                 break;
         }
     }
@@ -161,9 +161,9 @@ void func_ov003_02189ca8(struct DogObject *a0, s32 a1) {
             return;
         case 2:
             if (a0->mCounters.mUnk_1e > 0x14) {
-                func_0203e5ac(a0, 2, 0x10);
+                SetDogNextAnim(a0, 2, 0x10);
             } else {
-                func_0203e5ac(a0, 2, 3);
+                SetDogNextAnim(a0, 2, 3);
             }
             a0->mWinkKind = 1;
             return;
@@ -202,7 +202,7 @@ void func_ov003_02189b1c(struct DogObject *a0) {
             return;
         case 2:
             a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-            func_0203e5ac(a0, 2, 0x10);
+            SetDogNextAnim(a0, 2, 0x10);
             a0->mSwingKind = 9;
             a0->mWinkKind = 1;
             return;
@@ -211,13 +211,13 @@ void func_ov003_02189b1c(struct DogObject *a0) {
             if (a0->mCounters.mUnk_1e != 0) {
                 a0->mWinkKind = 2;
                 a0->mLookTargetPos = a0->mFaceTargetPos;
-                func_0203e5ac(a0, 2, 4);
-                func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
+                SetDogNextAnim(a0, 2, 4);
+                SetDogNextAnim(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
             } else {
                 a0->mWinkKind = 0;
                 a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-                func_0203e5ac(a0, 2, 0);
-                func_0203e5ac(a0, 3, 0);
+                SetDogNextAnim(a0, 2, 0);
+                SetDogNextAnim(a0, 3, 0);
             }
             break;
     }
@@ -312,16 +312,16 @@ void func_ov003_02189794(struct DogObject *a0) {
         v14 = func_020382c4(a0);
         switch (v14) {
             case 0:
-                func_0203e5e8(a0, 0x30f);
+                SetDogState(a0, 0x30f);
                 break;
             case 1:
-                func_0203e5e8(a0, 0x311);
+                SetDogState(a0, 0x311);
                 break;
             case 2:
-                func_0203e5e8(a0, 0x312);
+                SetDogState(a0, 0x312);
                 break;
             case 3:
-                func_0203e5e8(a0, 0x313);
+                SetDogState(a0, 0x313);
                 break;
         }
         if (a0->mAction == 1) {
@@ -336,7 +336,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     }
     if (func_0202a5a8(a0) != 0) {
         CancelFocusDogReservation(a0->mDogIndex);
-        func_0203e5e8(a0, 0x35a);
+        SetDogState(a0, 0x35a);
         func_02033dd4(a0);
         return;
     }

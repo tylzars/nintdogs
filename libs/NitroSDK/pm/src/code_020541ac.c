@@ -30,12 +30,12 @@ s32 func_020545d0(struct DogObject *a0, struct DogObject *a1) {
                         case 0:
                             return 0;
                         case 1:
-                            func_0203e5e8(a0, 0x301);
+                            SetDogState(a0, 0x301);
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                             RequestDogEvent(a1, 3);
                             return 1;
                         default:
-                            func_0203e5e8(a0, 0x301);
+                            SetDogState(a0, 0x301);
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                             RequestDogEvent(a1, 0x1b);
                             return 1;
@@ -48,12 +48,12 @@ s32 func_020545d0(struct DogObject *a0, struct DogObject *a1) {
                             func_02035fd8(a0);
                             return func_0202f9a0(a0);
                         case 1:
-                            func_0203e5e8(a0, 0x301);
+                            SetDogState(a0, 0x301);
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                             RequestDogEvent(a1, 3);
                             return 1;
                         default:
-                            func_0203e5e8(a0, 0x301);
+                            SetDogState(a0, 0x301);
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                             RequestDogEvent(a1, 0x1b);
                             return 1;

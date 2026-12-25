@@ -173,7 +173,7 @@ void func_ov003_02167888(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d804(a0, 0);
-    func_0203dfa0(a0, 1);
+    CountDogSettleEvent(a0, 1);
 }
 
 void func_ov003_02167840(struct DogObject *a0) {
@@ -182,7 +182,7 @@ void func_ov003_02167840(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d804(a0, 1);
-    func_0203dfa0(a0, 1);
+    CountDogSettleEvent(a0, 1);
 }
 
 void func_ov003_021677f8(struct DogObject *a0) {
@@ -191,7 +191,7 @@ void func_ov003_021677f8(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d804(a0, 2);
-    func_0203dfa0(a0, 1);
+    CountDogSettleEvent(a0, 1);
 }
 
 void func_ov003_021677b4(struct DogObject *a0) {
@@ -199,7 +199,7 @@ void func_ov003_021677b4(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d804(a0, 3);
-    func_0203dfa0(a0, 1);
+    CountDogSettleEvent(a0, 1);
 }
 
 void func_ov003_0216776c(struct DogObject *a0) {
@@ -208,7 +208,7 @@ void func_ov003_0216776c(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d804(a0, 4);
-    func_0203dfa0(a0, 1);
+    CountDogSettleEvent(a0, 1);
 }
 
 void func_ov003_02167728(struct DogObject *a0) {
@@ -216,7 +216,7 @@ void func_ov003_02167728(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d804(a0, 5);
-    func_0203dfa0(a0, 1);
+    CountDogSettleEvent(a0, 1);
 }
 
 void func_ov003_021676e4(struct DogObject *a0) {
@@ -224,7 +224,7 @@ void func_ov003_021676e4(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d804(a0, 6);
-    func_0203dfa0(a0, 1);
+    CountDogSettleEvent(a0, 1);
 }
 
 void func_ov003_021676a4(struct DogObject *a0) {
@@ -232,7 +232,7 @@ void func_ov003_021676a4(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d804(a0, 7);
-    func_0203dfa0(a0, 1);
+    CountDogSettleEvent(a0, 1);
 }
 
 void func_ov003_02167660(struct DogObject *a0) {
@@ -240,7 +240,7 @@ void func_ov003_02167660(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d804(a0, 8);
-    func_0203dfa0(a0, 1);
+    CountDogSettleEvent(a0, 1);
 }
 
 void func_ov003_0216760c(struct DogObject *a0) {
@@ -285,7 +285,7 @@ void func_ov003_02167538(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x125;
     func_020264e4(a0);
     func_02025594(a0);
-    if (func_020399a4(a0) == 0) {
+    if (IsSelectedOrFocusDog(a0) == 0) {
         return;
     }
     func_020a5a1c(0xa, a0->mDogIndex);
@@ -297,7 +297,7 @@ void func_ov003_021674d4(struct DogObject *a0) {
     func_020264e4(a0);
     func_02025594(a0);
     func_02023644(a0, 0x1c, 1);
-    if (func_020399a4(a0) == 0) {
+    if (IsSelectedOrFocusDog(a0) == 0) {
         return;
     }
     func_020a5a1c(0xa, a0->mDogIndex);

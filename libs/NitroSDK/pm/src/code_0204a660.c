@@ -178,7 +178,7 @@ void UpdateDogState649(struct DogObject *dog) {
     }
     if (frames == 0x3c) {
         if (other->mState == 0x28c) {
-            func_0203e5e8(dog, 0x28a);
+            SetDogState(dog, 0x28a);
         }
         return;
     }

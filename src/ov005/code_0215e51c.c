@@ -46,45 +46,45 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
     if (GetHeldStateItemLine(&itemPos, &linePoint) != 0) {
         if (stateSet == 1) {
             if (IsNearHeldStateLine(dog, &dog->mTouchPoints[0], &itemPos, &linePoint, 0x4ce)) {
-                func_0203e5e8(dog, 0x468);
+                SetDogState(dog, 0x468);
                 return TRUE;
             }
         }
         if (IsNearHeldStateLine(dog, &dog->mTouchPoints[2], &itemPos, &linePoint, 0x334)) {
             switch (stateSet) {
                 case 1:
-                    func_0203e5e8(dog, 0x46a);
+                    SetDogState(dog, 0x46a);
                     break;
                 case 2:
-                    func_0203e5e8(dog, 0x457);
+                    SetDogState(dog, 0x457);
                     break;
                 case 3:
                     if (PickRandomBelow_inline(3) == 0) {
-                        func_0203e5e8(dog, 0x45e);
+                        SetDogState(dog, 0x45e);
                     } else {
-                        func_0203e5e8(dog, 0x457);
+                        SetDogState(dog, 0x457);
                     }
                     break;
             }
             return TRUE;
         }
         if (IsNearHeldStateLine(dog, &dog->mUnk_360, &itemPos, &linePoint, 0x802)) {
-            func_0203e5e8(dog, 0x469);
+            SetDogState(dog, 0x469);
             return TRUE;
         }
         if (IsNearHeldStateLine(dog, &dog->mUnk_348[0], &itemPos, &linePoint, 0x802)) {
             switch (stateSet) {
                 case 1:
-                    func_0203e5e8(dog, 0x467);
+                    SetDogState(dog, 0x467);
                     break;
                 case 2:
-                    func_0203e5e8(dog, 0x456);
+                    SetDogState(dog, 0x456);
                     break;
                 case 3:
                     if (PickRandomBelow_inline(3) == 0) {
-                        func_0203e5e8(dog, 0x45a);
+                        SetDogState(dog, 0x45a);
                     } else {
-                        func_0203e5e8(dog, 0x457);
+                        SetDogState(dog, 0x457);
                     }
                     break;
             }
@@ -93,16 +93,16 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
         if (IsNearHeldStateLine(dog, &dog->mUnk_384, &itemPos, &linePoint, 0x802)) {
             switch (stateSet) {
                 case 1:
-                    func_0203e5e8(dog, 0x467);
+                    SetDogState(dog, 0x467);
                     break;
                 case 2:
-                    func_0203e5e8(dog, 0x456);
+                    SetDogState(dog, 0x456);
                     break;
                 case 3:
                     if (PickRandomBelow_inline(3) == 0) {
-                        func_0203e5e8(dog, 0x461);
+                        SetDogState(dog, 0x461);
                     } else {
-                        func_0203e5e8(dog, 0x457);
+                        SetDogState(dog, 0x457);
                     }
                     break;
             }
@@ -111,13 +111,13 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
         if (IsNearHeldStateLine(dog, &dog->mHeadPos, &itemPos, &linePoint, 0x668)) {
             switch (stateSet) {
                 case 1:
-                    func_0203e5e8(dog, 0x466);
+                    SetDogState(dog, 0x466);
                     break;
                 case 2:
-                    func_0203e5e8(dog, 0x456);
+                    SetDogState(dog, 0x456);
                     break;
                 case 3:
-                    func_0203e5e8(dog, 0x457);
+                    SetDogState(dog, 0x457);
                     break;
             }
             return TRUE;

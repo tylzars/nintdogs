@@ -62,10 +62,10 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             if (MUL_FIXED12_ROUNDED(xOffset, xOffset) + MUL_FIXED12_ROUNDED(zOffset, zOffset) >
                 func_02028114(dog) * 0x19) {
                 dog->mStep = 1;
-                func_0203e5ac(dog, 0, 0x11f);
+                SetDogNextAnim(dog, 0, 0x11f);
             } else {
                 dog->mStep = 2;
-                func_0203e5ac(dog, 0, 0x11e);
+                SetDogNextAnim(dog, 0, 0x11e);
             }
             dog->mLookMode = 0;
             func_0202644c(dog);
@@ -77,22 +77,22 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
                 *condition2Seed = condition2Next;
                 switch (condition2Roll) {
                     case 0:
-                        func_0203e5ac(dog, 1, 0x3a);
+                        SetDogNextAnim(dog, 1, 0x3a);
                         return;
                     case 1:
-                        func_0203e5ac(dog, 1, 0x3b);
+                        SetDogNextAnim(dog, 1, 0x3b);
                         return;
                     case 2:
-                        func_0203e5ac(dog, 1, 0x3c);
+                        SetDogNextAnim(dog, 1, 0x3c);
                         return;
                     case 3:
-                        func_0203e5ac(dog, 1, 0x3d);
+                        SetDogNextAnim(dog, 1, 0x3d);
                         return;
                     case 4:
-                        func_0203e5ac(dog, 1, 0x3e);
+                        SetDogNextAnim(dog, 1, 0x3e);
                         return;
                     case 5:
-                        func_0203e5ac(dog, 1, 0x3f);
+                        SetDogNextAnim(dog, 1, 0x3f);
                         return;
                     default:
                         break;
@@ -104,22 +104,22 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
                 *elseSeed = elseNext;
                 switch (elseRoll) {
                     case 0:
-                        func_0203e5ac(dog, 1, 0x3a);
+                        SetDogNextAnim(dog, 1, 0x3a);
                         return;
                     case 1:
-                        func_0203e5ac(dog, 1, 0x3d);
+                        SetDogNextAnim(dog, 1, 0x3d);
                         return;
                     case 2:
-                        func_0203e5ac(dog, 1, 0x3e);
+                        SetDogNextAnim(dog, 1, 0x3e);
                         return;
                     case 3:
-                        func_0203e5ac(dog, 1, 0x3f);
+                        SetDogNextAnim(dog, 1, 0x3f);
                         return;
                     case 4:
-                        func_0203e5ac(dog, 1, 0x40);
+                        SetDogNextAnim(dog, 1, 0x40);
                         return;
                     case 5:
-                        func_0203e5ac(dog, 1, 0x41);
+                        SetDogNextAnim(dog, 1, 0x41);
                         return;
                     default:
                         break;
@@ -134,8 +134,8 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             func_0203910c(dog);
             func_02037130(dog, 0x300);
             if (func_0203535c(dog) != 0) {
-                func_0203e5ac(dog, 0, 0x13);
-                func_0203e5ac(dog, 1, 0);
+                SetDogNextAnim(dog, 0, 0x13);
+                SetDogNextAnim(dog, 1, 0);
                 SetDogRunAMotion(dog);
                 func_02025ba0(dog);
                 dog->mLookMode = 7;

@@ -13,7 +13,7 @@ static inline void func_ov003_0216fbf8_inline2(struct DogObject *a0, s32 a1) {
 
     v1 = a0->mLessonTrickId;
     if (v1 >= 0x4f && v1 < 0x63) {
-        func_0203e5e8(a0, 0x438);
+        SetDogState(a0, 0x438);
         return;
     }
     SetDogPoseEndState(a0, a1);
@@ -36,7 +36,7 @@ static inline void func_ov003_0216f2f4_inline(struct DogObject *a0, s32 a1, s32 
 
 static inline void func_ov003_0216f7f8_inline(struct DogObject *a0, s32 a1) {
     if (func_02035264(a0, 1) != 0) {
-        func_0203e5ac(a0, 1, 0);
+        SetDogNextAnim(a0, 1, 0);
     }
     if (a0->mStateFrames <= 0x64) {
         return;
@@ -46,7 +46,7 @@ static inline void func_ov003_0216f7f8_inline(struct DogObject *a0, s32 a1) {
     }
     SetLearnedTrick(a0->mDogIndex, a0->mLessonTrickIndex);
     func_02028fd4(a0, 0x57, 1);
-    func_0203e5e8(a0, a1);
+    SetDogState(a0, a1);
 }
 
 void func_ov003_0216fbf8(struct DogObject *a0) {

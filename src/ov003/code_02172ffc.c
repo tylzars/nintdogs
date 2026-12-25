@@ -26,7 +26,7 @@ void UpdateDogState945(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x3b0);
+    SetDogState(dog, 0x3b0);
 }
 
 void UpdateDogState946(struct DogObject *dog) {
@@ -49,7 +49,7 @@ static inline void UpdateDogState947And948_inline(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x3b2);
+    SetDogState(dog, 0x3b2);
 }
 
 void UpdateDogState947(struct DogObject *dog) {
@@ -75,7 +75,7 @@ void UpdateDogState950(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x3b0);
+    SetDogState(dog, 0x3b0);
 }
 
 void UpdateDogState951(struct DogObject *dog) {
@@ -89,5 +89,5 @@ void UpdateDogState951(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x3b0);
+    SetDogState(dog, 0x3b0);
 }

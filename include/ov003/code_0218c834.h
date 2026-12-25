@@ -232,7 +232,7 @@ static inline s32 TryDogHeldItemEvent_inline(struct DogObject *dog) {
 
     item = func_020350fc(dog);
     if (item) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = item->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -257,7 +257,7 @@ static inline void UpdateDogTimedPoseWaitState_inline(struct DogObject *dog, s32
     s32 timedOut;
 
     if (dog->mStateFrames == 0x50) {
-        func_0203e5ac(dog, 1, 0);
+        SetDogNextAnim(dog, 1, 0);
     }
     timedOut = dog->mStateFrames > 0x64;
     func_ov003_02182bf8(dog, pose, touchMask, 0, timedOut);

@@ -161,7 +161,7 @@ BOOL UpdateDogState717To727(struct DogObject *dog, s32 canInterrupt) {
         return TRUE;
     }
     if (dog->mPendingEventKind == 0x1e) {
-        func_0203e5e8(dog, 0x2d8);
+        SetDogState(dog, 0x2d8);
         dog->mPendingEventKind = 0;
     }
     return FALSE;
@@ -174,7 +174,7 @@ void UpdateDogState717(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x2ce);
+    SetDogState(dog, 0x2ce);
 }
 
 void UpdateDogState718(struct DogObject *dog) {

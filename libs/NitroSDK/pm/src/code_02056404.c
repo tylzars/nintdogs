@@ -23,7 +23,7 @@ s32 func_020568c4(struct DogObject *a0, struct DogObject *a1) {
                     if (!v6) {
                         return 0;
                     }
-                    func_0203e5e8(a0, 0x289);
+                    SetDogState(a0, 0x289);
                     return 1;
                 case 2:
                     return TryStartDogPairActionState_inline(a0, a1, 0x80, 0x26e, 0x17);

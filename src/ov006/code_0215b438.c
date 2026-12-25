@@ -175,39 +175,39 @@ void UpdateDogState1260(struct DogObject *dog) {
                 if (isTouched != 0) {
                     switch (pace) {
                         case 0:
-                            func_0203e5ac(dog, 0, 0x11);
+                            SetDogNextAnim(dog, 0, 0x11);
                             SetDogWalkMotion(dog);
                             break;
                         case 1:
-                            func_0203e5ac(dog, 0, 0x12);
+                            SetDogNextAnim(dog, 0, 0x12);
                             SetDogTrotMotion(dog);
                             break;
                         case 2:
-                            func_0203e5ac(dog, 0, 0x13);
+                            SetDogNextAnim(dog, 0, 0x13);
                             SetDogRunAMotion(dog);
                             break;
                         case 3:
-                            func_0203e5ac(dog, 0, 0x14);
+                            SetDogNextAnim(dog, 0, 0x14);
                             SetDogRunDMotion(dog);
                             break;
                         case 4:
-                            func_0203e5ac(dog, 0, 0x15);
+                            SetDogNextAnim(dog, 0, 0x15);
                             SetDogRunBMotion(dog);
                             break;
                         case 5:
-                            func_0203e5ac(dog, 0, 0x16);
+                            SetDogNextAnim(dog, 0, 0x16);
                             SetDogRunCMotion(dog);
                             break;
                     }
                     dog->mStateValue2 = 4;
                 } else if (isTouchAcross != 0) {
-                    func_0203e5ac(dog, 0, 0);
+                    SetDogNextAnim(dog, 0, 0);
                     func_02026b9c(dog);
                     dog->mLookMode = 3;
                     dog->mStateValue2 = 3;
                 } else if (isTooTired != 0) {
-                    func_0203e5ac(dog, 0, 0x162);
-                    func_0203e5ac(dog, 3, func_02034e44(dog));
+                    SetDogNextAnim(dog, 0, 0x162);
+                    SetDogNextAnim(dog, 3, func_02034e44(dog));
                     func_02026b9c(dog);
                     dog->mLookMode = 2;
                     dog->mSwingKind = 0;
@@ -221,33 +221,33 @@ void UpdateDogState1260(struct DogObject *dog) {
                 if (isTouched != 0) {
                     switch (pace) {
                         case 0:
-                            func_0203e5ac(dog, 0, 0x11);
+                            SetDogNextAnim(dog, 0, 0x11);
                             SetDogWalkMotion(dog);
                             break;
                         case 1:
-                            func_0203e5ac(dog, 0, 0x12);
+                            SetDogNextAnim(dog, 0, 0x12);
                             SetDogTrotMotion(dog);
                             break;
                         case 2:
-                            func_0203e5ac(dog, 0, 0x13);
+                            SetDogNextAnim(dog, 0, 0x13);
                             SetDogRunAMotion(dog);
                             break;
                         case 3:
-                            func_0203e5ac(dog, 0, 0x14);
+                            SetDogNextAnim(dog, 0, 0x14);
                             SetDogRunDMotion(dog);
                             break;
                         case 4:
-                            func_0203e5ac(dog, 0, 0x15);
+                            SetDogNextAnim(dog, 0, 0x15);
                             SetDogRunBMotion(dog);
                             break;
                         case 5:
-                            func_0203e5ac(dog, 0, 0x16);
+                            SetDogNextAnim(dog, 0, 0x16);
                             SetDogRunCMotion(dog);
                             break;
                     }
                     dog->mStateValue2 = 4;
                 } else if (isTouchAcross == 0 && (dog->mStateValue2 = step - 1) == 0) {
-                    func_0203e5ac(dog, 0, 0x11);
+                    SetDogNextAnim(dog, 0, 0x11);
                     SetDogWalkMotion(dog);
                     dog->mLookMode = 0;
                 }
@@ -257,12 +257,12 @@ void UpdateDogState1260(struct DogObject *dog) {
                 func_0203910c(dog);
                 func_02037130(dog, 0x310);
                 if (isTouchAcross != 0) {
-                    func_0203e5ac(dog, 0, 0);
+                    SetDogNextAnim(dog, 0, 0);
                     func_02026b9c(dog);
                     dog->mLookMode = 3;
                     dog->mStateValue2 = 3;
                 } else if (isTouchAlongBoard != 0) {
-                    func_0203e5ac(dog, 0, 0x11);
+                    SetDogNextAnim(dog, 0, 0x11);
                     SetDogWalkMotion(dog);
                     dog->mLookMode = 0;
                     dog->mStateValue2 = 0;
@@ -286,32 +286,32 @@ void UpdateDogState1260(struct DogObject *dog) {
                     pick = PickRandomBelow_inline(8);
                     switch (pick) {
                         case 0:
-                            func_0203e5ac(dog, 0, 0);
-                            func_0203e5ac(dog, 3, 0);
+                            SetDogNextAnim(dog, 0, 0);
+                            SetDogNextAnim(dog, 3, 0);
                             func_02026b9c(dog);
                             dog->mLookMode = 3;
                             dog->mSwingKind = 6;
                             dog->mWinkKind = 2;
                             break;
                         case 1:
-                            func_0203e5ac(dog, 0, 0x154);
-                            func_0203e5ac(dog, 3, 0);
+                            SetDogNextAnim(dog, 0, 0x154);
+                            SetDogNextAnim(dog, 3, 0);
                             func_02026b9c(dog);
                             dog->mLookMode = 5;
                             dog->mSwingKind = 6;
                             dog->mWinkKind = 2;
                             break;
                         case 2:
-                            func_0203e5ac(dog, 0, 0x155);
-                            func_0203e5ac(dog, 3, 0);
+                            SetDogNextAnim(dog, 0, 0x155);
+                            SetDogNextAnim(dog, 3, 0);
                             func_02026b9c(dog);
                             dog->mLookMode = 5;
                             dog->mSwingKind = 6;
                             dog->mWinkKind = 2;
                             break;
                         case 3:
-                            func_0203e5ac(dog, 0, 0x162);
-                            func_0203e5ac(dog, 3, func_02034e44(dog));
+                            SetDogNextAnim(dog, 0, 0x162);
+                            SetDogNextAnim(dog, 3, func_02034e44(dog));
                             func_02026b9c(dog);
                             dog->mLookMode = 2;
                             dog->mSwingKind = 0;
@@ -322,35 +322,35 @@ void UpdateDogState1260(struct DogObject *dog) {
                 if (isTouched != 0) {
                     switch (pace) {
                         case 0:
-                            func_0203e5ac(dog, 0, 0x11);
+                            SetDogNextAnim(dog, 0, 0x11);
                             SetDogWalkMotion(dog);
                             break;
                         case 1:
-                            func_0203e5ac(dog, 0, 0x12);
+                            SetDogNextAnim(dog, 0, 0x12);
                             SetDogTrotMotion(dog);
                             break;
                         case 2:
-                            func_0203e5ac(dog, 0, 0x13);
+                            SetDogNextAnim(dog, 0, 0x13);
                             SetDogRunAMotion(dog);
                             break;
                         case 3:
-                            func_0203e5ac(dog, 0, 0x14);
+                            SetDogNextAnim(dog, 0, 0x14);
                             SetDogRunDMotion(dog);
                             break;
                         case 4:
-                            func_0203e5ac(dog, 0, 0x15);
+                            SetDogNextAnim(dog, 0, 0x15);
                             SetDogRunBMotion(dog);
                             break;
                         case 5:
-                            func_0203e5ac(dog, 0, 0x16);
+                            SetDogNextAnim(dog, 0, 0x16);
                             SetDogRunCMotion(dog);
                             break;
                     }
-                    func_0203e5ac(dog, 3, 0);
+                    SetDogNextAnim(dog, 3, 0);
                     dog->mStateValue2 = 4;
                 } else if (isTooTired == 0) {
-                    func_0203e5ac(dog, 0, 0x11);
-                    func_0203e5ac(dog, 3, 0);
+                    SetDogNextAnim(dog, 0, 0x11);
+                    SetDogNextAnim(dog, 3, 0);
                     SetDogWalkMotion(dog);
                     dog->mLookMode = 0;
                     dog->mStateValue2 = 0;
@@ -358,7 +358,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                 break;
             case 6:
                 if (func_0203535c(dog) != 0) {
-                    func_0203e5ac(dog, 0, 0x14);
+                    SetDogNextAnim(dog, 0, 0x14);
                     SetDogRunDMotion(dog);
                     dog->mLookMode = 0;
                     dog->mStateValue2 = PickRandomBelow_inline(2) + 7;
@@ -391,7 +391,7 @@ void UpdateDogState1260(struct DogObject *dog) {
         dog->mStateValue3 = 1;
         func_02027dd8(dog, 2, 0x1e);
         if (stamina < PickRandomBelow_inline(0x7d0)) {
-            func_0203e5ac(dog, 0, (s16) (PickRandomBelow_inline(2) + 0xc3));
+            SetDogNextAnim(dog, 0, (s16) (PickRandomBelow_inline(2) + 0xc3));
             StopDogMotion(dog);
             dog->mLookMode = 0;
             dog->mStateValue2 = 6;

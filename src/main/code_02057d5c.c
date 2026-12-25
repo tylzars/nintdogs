@@ -26,12 +26,12 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         return FALSE;
                     }
                     dog->mOtherDogIndex = func_020276f8(other);
-                    func_0203e5e8(dog, 0x304);
+                    SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
                     if (other && func_0202daec(dog) == 0) {
                         dog->mOtherDogIndex = func_020276f8(other);
-                        func_0203e5e8(dog, 0x305);
+                        SetDogState(dog, 0x305);
                         return TRUE;
                     }
                     return FALSE;
@@ -41,16 +41,16 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         level2 = func_020382c4(dog);
                         switch (level2) {
                             case 0:
-                                func_0203e5e8(dog, 0x274);
+                                SetDogState(dog, 0x274);
                                 return TRUE;
                             case 1:
-                                func_0203e5e8(dog, 0x275);
+                                SetDogState(dog, 0x275);
                                 return TRUE;
                             case 2:
-                                func_0203e5e8(dog, 0x276);
+                                SetDogState(dog, 0x276);
                                 return TRUE;
                             case 3:
-                                func_0203e5e8(dog, 0x277);
+                                SetDogState(dog, 0x277);
                                 return TRUE;
                         }
                     }
@@ -71,12 +71,12 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         return FALSE;
                     }
                     dog->mOtherDogIndex = func_020276f8(other);
-                    func_0203e5e8(dog, 0x304);
+                    SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
                     if (other && func_0202daec(dog) == 0) {
                         dog->mOtherDogIndex = func_020276f8(other);
-                        func_0203e5e8(dog, 0x305);
+                        SetDogState(dog, 0x305);
                         return TRUE;
                     }
                     return FALSE;
@@ -86,16 +86,16 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         level1 = func_020382c4(dog);
                         switch (level1) {
                             case 0:
-                                func_0203e5e8(dog, 0x274);
+                                SetDogState(dog, 0x274);
                                 return TRUE;
                             case 1:
-                                func_0203e5e8(dog, 0x275);
+                                SetDogState(dog, 0x275);
                                 return TRUE;
                             case 2:
-                                func_0203e5e8(dog, 0x276);
+                                SetDogState(dog, 0x276);
                                 return TRUE;
                             case 3:
-                                func_0203e5e8(dog, 0x277);
+                                SetDogState(dog, 0x277);
                                 return TRUE;
                         }
                     }
@@ -116,12 +116,12 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         return FALSE;
                     }
                     dog->mOtherDogIndex = func_020276f8(other);
-                    func_0203e5e8(dog, 0x304);
+                    SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
                     if (other && func_0202daec(dog) == 0) {
                         dog->mOtherDogIndex = func_020276f8(other);
-                        func_0203e5e8(dog, 0x305);
+                        SetDogState(dog, 0x305);
                         return TRUE;
                     }
                     return FALSE;
@@ -130,14 +130,14 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         return FALSE;
                     }
                     dog->mOtherDogIndex = func_020276f8(other);
-                    func_0203e5e8(dog, 0x306);
+                    SetDogState(dog, 0x306);
                     return TRUE;
                 case 3:
                     if (!other) {
                         return FALSE;
                     }
                     dog->mOtherDogIndex = func_020276f8(other);
-                    func_0203e5e8(dog, 0x307);
+                    SetDogState(dog, 0x307);
                     return TRUE;
                 case 4:
                     if (other) {
@@ -145,16 +145,16 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                         level0 = func_020382c4(dog);
                         switch (level0) {
                             case 0:
-                                func_0203e5e8(dog, 0x274);
+                                SetDogState(dog, 0x274);
                                 return TRUE;
                             case 1:
-                                func_0203e5e8(dog, 0x275);
+                                SetDogState(dog, 0x275);
                                 return TRUE;
                             case 2:
-                                func_0203e5e8(dog, 0x276);
+                                SetDogState(dog, 0x276);
                                 return TRUE;
                             case 3:
-                                func_0203e5e8(dog, 0x277);
+                                SetDogState(dog, 0x277);
                                 return TRUE;
                         }
                     }

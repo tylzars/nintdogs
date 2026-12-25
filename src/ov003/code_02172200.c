@@ -30,12 +30,12 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
         if (func_02035264(a0, 1) != 0) {
             a0->mStep = 1;
             a0->mWinkKind = 0;
-            func_0203e5ac(a0, 1, 0);
+            SetDogNextAnim(a0, 1, 0);
         }
     } else if (func_0203535c(a0) != 0) {
         a0->mStep = 1;
         a0->mWinkKind = 0;
-        func_0203e5ac(a0, 0, a2);
+        SetDogNextAnim(a0, 0, a2);
     }
     v5 = a0->mStateValue;
     if (v5 > 0) {
@@ -47,14 +47,14 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
         }
         if (a0->mStateValue == 0x28) {
             DeleteDogEmitterByResource(a0, 0x12, 3);
-            func_0203e5ac(a0, 2, 0x14);
+            SetDogNextAnim(a0, 2, 0x14);
         }
         if (a0->mStateValue == 0) {
             if (PickRandomBelow_inline(5) == 0) {
                 PassTrickLesson(a0, 0);
             }
             if (a0->mAction == 8) {
-                func_0203e5e8(a0, a1);
+                SetDogState(a0, a1);
                 func_02029248(a0);
                 v2 = 1;
             }
@@ -88,7 +88,7 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 if (IsTouchHeldNear(gDogFieldControl, &a0->mUnk_2e8, MUL_FIXED12_ROUNDED_S64(v17, 0x19a)) != 0) {
                     DeleteDogEmitterByResource(a0, 0x13, 0);
                     CreateDogSizedEmitter(a0, 0x12, 3, 0, 1);
-                    func_0203e5ac(a0, 2, 0xd);
+                    SetDogNextAnim(a0, 2, 0xd);
                     a0->mStateValue = 0x5a;
                 }
                 a0->mLookTargetPos = b4;
@@ -126,11 +126,11 @@ s32 func_ov003_021728e4(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, s1
     v2 = 0;
     if (a2 == v1) {
         if (func_02035264(a0, a1) != 0) {
-            func_0203e5ac(a0, a1, a4);
+            SetDogNextAnim(a0, a1, a4);
         }
     } else if (a3 == v1) {
         if (func_02035264(a0, a1) != 0) {
-            func_0203e5ac(a0, a1, a5);
+            SetDogNextAnim(a0, a1, a5);
         }
     } else if (a4 == v1 || a5 == v1) {
         v3 = a0->mStateFrames;

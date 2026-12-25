@@ -15,7 +15,7 @@ void func_ov003_02184d6c(struct DogObject *a0, s32 a1) {
 
     if (func_ov003_02185208(a0, 3, a1) != 0) {
         if (data_02159e94->mUnk_88 < 0xa) {
-            func_0203e5ac(a0, 0, (s16) (a1 + 0x1b8));
+            SetDogNextAnim(a0, 0, (s16) (a1 + 0x1b8));
             if (a0->mStateFrames <= 0x1e) {
                 return;
             }
@@ -26,7 +26,7 @@ void func_ov003_02184d6c(struct DogObject *a0, s32 a1) {
             func_02023644(a0, 0xb, 2);
             return;
         }
-        func_0203e5ac(a0, 0, (s16) (a1 + 0x1be));
+        SetDogNextAnim(a0, 0, (s16) (a1 + 0x1be));
         if (a0->mStateFrames <= 0x1e) {
             return;
         }
@@ -40,26 +40,26 @@ void func_ov003_02184d6c(struct DogObject *a0, s32 a1) {
     v1 = a0->mNextAnimIds[0] - 0x1b8;
     switch (v1) {
         case 0:
-            func_0203e5ac(a0, 0, 0x1ba);
+            SetDogNextAnim(a0, 0, 0x1ba);
             a0->mAimModes[0] = 0;
             return;
         case 1:
-            func_0203e5ac(a0, 0, 0x1bb);
+            SetDogNextAnim(a0, 0, 0x1bb);
             a0->mAimModes[1] = 0;
             return;
         case 6:
-            func_0203e5ac(a0, 0, 0x1c0);
+            SetDogNextAnim(a0, 0, 0x1c0);
             a0->mAimModes[0] = 0;
             return;
         case 7:
-            func_0203e5ac(a0, 0, 0x1c1);
+            SetDogNextAnim(a0, 0, 0x1c1);
             a0->mAimModes[1] = 0;
             return;
     }
     if (func_0203535c(a0) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xef);
+    SetDogState(a0, 0xef);
 }
 
 void func_ov003_02184c74(struct DogObject *a0, s32 a1, s32 a2) {
@@ -78,20 +78,20 @@ void func_ov003_02184c74(struct DogObject *a0, s32 a1, s32 a2) {
         VEC_Subtract(&a0->mUnk_33c, &a0->mUnk_30c[(s16) a2], &b12);
         v3 = a2 != 0 ? IsDotPositive(&b0, &b12) == 0 : IsDotPositive(&b0, &b12);
         if (v3 != 0) {
-            func_0203e5ac(a0, 0, (s16) (0x83 - a2));
+            SetDogNextAnim(a0, 0, (s16) (0x83 - a2));
             return;
         }
-        func_0203e5ac(a0, 0, (s16) (0x7f - a2));
+        SetDogNextAnim(a0, 0, (s16) (0x7f - a2));
         return;
     }
-    func_0203e5e8(a0, (s16) (a1 + 0xec));
+    SetDogState(a0, (s16) (a1 + 0xec));
 }
 
 void func_ov003_02184c30(struct DogObject *a0, s32 a1, s32 a2) {
     if (func_ov003_02185208(a0, a1, a2) != 0) {
         return;
     }
-    func_0203e5e8(a0, (s16) (a1 + 0xec));
+    SetDogState(a0, (s16) (a1 + 0xec));
 }
 
 void func_ov003_02184bf8(struct DogObject *a0) {
@@ -335,7 +335,7 @@ void func_ov003_021845e4(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xec);
+    SetDogState(a0, 0xec);
 }
 
 void func_ov003_02184570(struct DogObject *a0) {
@@ -355,7 +355,7 @@ void func_ov003_02184570(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xed);
+    SetDogState(a0, 0xed);
 }
 
 void func_ov003_021844fc(struct DogObject *a0) {
@@ -375,7 +375,7 @@ void func_ov003_021844fc(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xee);
+    SetDogState(a0, 0xee);
 }
 
 void func_ov003_0218448c(struct DogObject *a0) {
@@ -395,7 +395,7 @@ void func_ov003_0218448c(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xef);
+    SetDogState(a0, 0xef);
 }
 
 void func_ov003_02184418(struct DogObject *a0) {
@@ -415,7 +415,7 @@ void func_ov003_02184418(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xf0);
+    SetDogState(a0, 0xf0);
 }
 
 void func_ov003_021843a8(struct DogObject *a0) {
@@ -435,5 +435,5 @@ void func_ov003_021843a8(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xf1);
+    SetDogState(a0, 0xf1);
 }

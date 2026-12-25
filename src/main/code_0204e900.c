@@ -13,7 +13,7 @@ static inline s32 TryStartDogPairState_inline(struct DogObject *dog, struct DogO
         return 0;
     }
     func_02035fcc(dog, (s16) (s32) other->mDogIndex);
-    func_0203e5e8(dog, state);
+    SetDogState(dog, state);
     func_02035fcc(other, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(other, eventKind);
     return 1;
@@ -25,7 +25,7 @@ static inline s32 SetDogState770_inline(struct DogObject *dog, struct DogObject 
         return 0;
     }
     dog->mOtherDogIndex = func_020276f8(other);
-    func_0203e5e8(dog, 0x302);
+    SetDogState(dog, 0x302);
     return 1;
 }
 

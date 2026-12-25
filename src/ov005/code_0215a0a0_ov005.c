@@ -56,10 +56,10 @@ void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2) {
     v13 = a0->mCounters.mUnk_1c;
     if (v13 > 0x14) {
         if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-            func_0203e5e8(a0, 0x43d);
+            SetDogState(a0, 0x43d);
             return;
         }
-        func_0203e5e8(a0, 0x440);
+        SetDogState(a0, 0x440);
         return;
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) == 0 && v13 <= 1) {
@@ -70,7 +70,7 @@ void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2) {
 
 void func_ov005_0215ab5c(struct DogObject *a0) {
     if (a0->mStateFrames > 0xc8) {
-        func_0203e5e8(a0, 0x448);
+        SetDogState(a0, 0x448);
     }
     func_ov005_0215ab98(a0, &a0->mUnk_384, 0x2008);
 }
@@ -90,10 +90,10 @@ void func_ov005_0215aabc(struct DogObject *a0) {
         v3 = GetFrontOrSideSector(&b0.mUnk_00, &a0->mFrontAxis, &a0->mSideAxis);
         switch (v3) {
             case 1:
-                func_0203e5e8(a0, 0x44b);
+                SetDogState(a0, 0x44b);
                 break;
             case 2:
-                func_0203e5e8(a0, 0x44c);
+                SetDogState(a0, 0x44c);
                 break;
         }
     }
@@ -122,7 +122,7 @@ static inline s32 func_ov005_0215a8f4_inline(struct DogObject *a0, s16 a1) {
     if (func_ov005_0215a408_inline2(GetItemOrNullShort_inline(a1)) ||
         func_ov005_0215a408_inline3(GetItemOrNullShort_inline(a1))) {
         if (a0->mConditionKind == 2 && func_02027f68(a0, 5) > GetDogStat5HighLimit(a0)) {
-            func_0203e5e8(a0, 0x440);
+            SetDogState(a0, 0x440);
             return 1;
         }
     }
@@ -142,7 +142,7 @@ s32 func_ov005_0215a8f4(struct DogObject *a0, s32 a1) {
     }
     if (a1 != 0) {
         if (func_ov005_0215a8f4_inline(a0, data_02159e94->mUnk_7a) == 0) {
-            func_0203e5e8(a0, 0x43d);
+            SetDogState(a0, 0x43d);
             return 1;
         }
     }
@@ -218,20 +218,20 @@ void func_ov005_0215a408(struct DogObject *a0, s16 a1) {
     if (a0->mCounters.mUnk_1e != 0) {
         a0->mWinkKind = 2;
         a0->mLookTargetPos = a0->mFaceTargetPos;
-        func_0203e5ac(a0, 2, 4);
-        func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
+        SetDogNextAnim(a0, 2, 4);
+        SetDogNextAnim(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
     } else {
         a0->mWinkKind = 0;
         a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-        func_0203e5ac(a0, 2, 0);
-        func_0203e5ac(a0, 3, 0);
+        SetDogNextAnim(a0, 2, 0);
+        SetDogNextAnim(a0, 3, 0);
     }
     v6 = func_02028120(a0);
     v7 = func_02028120(a0);
     v8 = MUL_FIXED12_ROUNDED(v7, v6);
     v9 = MUL_FIXED12_ROUNDED(v8, 0x334);
     if (IsTouchHeldNear(gDogFieldControl, &a0->mTouchPoints[a1], v9) == 0) {
-        func_0203e5e8(a0, 0x43d);
+        SetDogState(a0, 0x43d);
         return;
     }
     v10 = data_02159e94->mUnk_7a;
@@ -243,7 +243,7 @@ void func_ov005_0215a408(struct DogObject *a0, s16 a1) {
         return;
     }
     if (func_02027f68(a0, 5) > GetDogStat5HighLimit(a0)) {
-        func_0203e5e8(a0, 0x440);
+        SetDogState(a0, 0x440);
     }
 }
 
@@ -269,7 +269,7 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
     GetTouchPointFacingCamera(gDogFieldControl, &a0->mTailAimPoint, &a0->mUnk_360);
     a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     if (a0->mNextAnimIds[0] == 0x15c && func_0203535c(a0) != 0) {
-        func_0203e5ac(a0, 0, 0x15d);
+        SetDogNextAnim(a0, 0, 0x15d);
     }
     v1 = func_02028120(a0);
     v2 = func_02028120(a0);
@@ -307,11 +307,11 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
         }
     }
     if (a0->mStateValue4 > 5) {
-        func_0203e5e8(a0, 0x43d);
+        SetDogState(a0, 0x43d);
         return;
     }
     if (a0->mStateFrames > 0x3c) {
-        func_0203e5e8(a0, 0x44d);
+        SetDogState(a0, 0x44d);
         return;
     }
     v12 = data_02159e94->mUnk_7a;
@@ -326,5 +326,5 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
     if (v19 <= GetDogStat5HighLimit(a0)) {
         return;
     }
-    func_0203e5e8(a0, 0x440);
+    SetDogState(a0, 0x440);
 }

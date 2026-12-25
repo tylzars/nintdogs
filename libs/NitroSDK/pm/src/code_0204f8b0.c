@@ -19,10 +19,10 @@ s32 func_0204ff68(struct DogObject *a0) {
     v4 = PickRandomBelow_inline(2);
     switch (v4) {
         case 0:
-            func_0203e5e8(a0, 0x2cd);
+            SetDogState(a0, 0x2cd);
             return 1;
         case 1:
-            func_0203e5e8(a0, 0x2ce);
+            SetDogState(a0, 0x2ce);
             return 1;
         default:
             return 0;
@@ -39,29 +39,29 @@ s32 func_0204fd10(struct DogObject *a0, struct DogObject *a1) {
         case 4:
             switch (func_0202daec(a0)) {
                 case 0:
-                    func_0203e5e8(a0, 0x2da);
+                    SetDogState(a0, 0x2da);
                     return 1;
                 case 1:
                 case 2:
                 case 3:
-                    func_0203e5e8(a0, 0x2dc);
+                    SetDogState(a0, 0x2dc);
                     return 1;
                 case 4:
                 case 5:
                 case 6:
-                    func_0203e5e8(a0, 0x2de);
+                    SetDogState(a0, 0x2de);
                     return 1;
                 case 7:
                 case 9:
                 case 0xb:
                 case 0xd:
-                    func_0203e5e8(a0, 0x2e0);
+                    SetDogState(a0, 0x2e0);
                     return 1;
                 case 8:
                 case 0xa:
                 case 0xc:
                 case 0xe:
-                    func_0203e5e8(a0, 0x2e2);
+                    SetDogState(a0, 0x2e2);
                     return 1;
             }
             break;
@@ -69,34 +69,34 @@ s32 func_0204fd10(struct DogObject *a0, struct DogObject *a1) {
         case 6:
             switch (func_0202daec(a0)) {
                 case 0:
-                    func_0203e5e8(a0, 0x2d9);
+                    SetDogState(a0, 0x2d9);
                     return 1;
                 case 1:
                 case 2:
                 case 3:
-                    func_0203e5e8(a0, 0x2db);
+                    SetDogState(a0, 0x2db);
                     return 1;
                 case 4:
                 case 5:
                 case 6:
-                    func_0203e5e8(a0, 0x2dd);
+                    SetDogState(a0, 0x2dd);
                     return 1;
                 case 7:
                 case 9:
                 case 0xb:
                 case 0xd:
-                    func_0203e5e8(a0, 0x2df);
+                    SetDogState(a0, 0x2df);
                     return 1;
                 case 8:
                 case 0xa:
                 case 0xc:
                 case 0xe:
-                    func_0203e5e8(a0, 0x2e1);
+                    SetDogState(a0, 0x2e1);
                     return 1;
             }
             break;
     }
-    func_0203e5e8(a0, 0x2e5);
+    SetDogState(a0, 0x2e5);
     return 1;
 }
 
@@ -118,20 +118,20 @@ s32 func_0204fb34(struct DogObject *a0) {
     }
     if (func_0202dfe4(a0)) {
         if (!func_0204fb34_inline(a0, v1)) {
-            func_0203e5e8(a0, 0x2e5);
+            SetDogState(a0, 0x2e5);
             return 1;
         }
-        func_0203e5e8(a0, 0x2e4);
+        SetDogState(a0, 0x2e4);
         return 1;
     }
     switch (func_02027884(a0, v1)) {
         case 1:
         case 2:
             if (!func_0204fb34_inline(a0, v1)) {
-                func_0203e5e8(a0, 0x2e5);
+                SetDogState(a0, 0x2e5);
                 return 1;
             }
-            func_0203e5e8(a0, 0x2e4);
+            SetDogState(a0, 0x2e4);
             return 1;
         case 0:
             return func_0204fd10(a0, v1);
@@ -147,28 +147,28 @@ s32 func_0204f918(struct DogObject *a0) {
     v3 = PickRandomBelow_inline(0xa);
     switch (v3) {
         case 0:
-            func_0203e5e8(a0, 0x2cf);
+            SetDogState(a0, 0x2cf);
             return 1;
         case 1:
-            func_0203e5e8(a0, 0x2d0);
+            SetDogState(a0, 0x2d0);
             return 1;
         case 2:
-            func_0203e5e8(a0, 0x2d1);
+            SetDogState(a0, 0x2d1);
             return 1;
         case 3:
-            func_0203e5e8(a0, 0x2d2);
+            SetDogState(a0, 0x2d2);
             return 1;
         case 4:
-            func_0203e5e8(a0, 0x2d3);
+            SetDogState(a0, 0x2d3);
             return 1;
         case 5:
-            func_0203e5e8(a0, 0x2d4);
+            SetDogState(a0, 0x2d4);
             return 1;
         case 6:
-            func_0203e5e8(a0, 0x2d6);
+            SetDogState(a0, 0x2d6);
             return 1;
         case 7:
-            func_0203e5e8(a0, 0x2d7);
+            SetDogState(a0, 0x2d7);
             return 1;
         default:
             v4 = func_02036258(a0);
@@ -181,10 +181,10 @@ s32 func_0204f918(struct DogObject *a0) {
             v7 = PickRandomBelow_inline(2);
             switch (v7) {
                 case 0:
-                    func_0203e5e8(a0, 0x2cd);
+                    SetDogState(a0, 0x2cd);
                     return 1;
                 case 1:
-                    func_0203e5e8(a0, 0x2ce);
+                    SetDogState(a0, 0x2ce);
                     return 1;
                 default:
                     return 0;
@@ -203,6 +203,6 @@ s32 func_0204f8b0(struct DogObject *a0) {
     if (!v1) {
         return 0;
     }
-    func_0203e5e8(a0, 0x2fd);
+    SetDogState(a0, 0x2fd);
     return 1;
 }

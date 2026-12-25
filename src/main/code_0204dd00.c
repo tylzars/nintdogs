@@ -84,12 +84,12 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
             AddScaledVec3(-0x4000, &otherFront, &dog->mPos, &dog->mFaceTargetPos);
             func_02037130(dog, 0x300);
             if (distanceSquared > func_02028114(dog) * 25) {
-                func_0203e5ac(dog, 0, 0x12);
+                SetDogNextAnim(dog, 0, 0x12);
                 dog->mStep = 0;
             } else if (distanceSquared <= nearSquared) {
                 dog->mStep = 1;
             } else {
-                func_0203e5ac(dog, 0, 0x11);
+                SetDogNextAnim(dog, 0, 0x11);
                 dog->mStep = 0;
             }
             break;
@@ -106,48 +106,48 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
         if (!dog->mTurnKind) {
             if (picksSmellBySide) {
                 if (!IsOtherDogOnMinusSide_inline(dog, other)) {
-                    func_0203e5ac(dog, 0, 0x88);
+                    SetDogNextAnim(dog, 0, 0x88);
                 } else {
-                    func_0203e5ac(dog, 0, 0x89);
+                    SetDogNextAnim(dog, 0, 0x89);
                 }
                 switch (heightLevel) {
                     case 2:
-                        func_0203e5ac(dog, 1, 0x1f);
+                        SetDogNextAnim(dog, 1, 0x1f);
                         break;
                     case 1:
-                        func_0203e5ac(dog, 1, 0x20);
+                        SetDogNextAnim(dog, 1, 0x20);
                         break;
                     case 0:
-                        func_0203e5ac(dog, 1, 0x21);
+                        SetDogNextAnim(dog, 1, 0x21);
                         break;
                 }
             } else {
                 switch (heightLevel) {
                     case 2:
-                        func_0203e5ac(dog, 0, 0x85);
-                        func_0203e5ac(dog, 1, 0);
+                        SetDogNextAnim(dog, 0, 0x85);
+                        SetDogNextAnim(dog, 1, 0);
                         break;
                     case 1:
-                        func_0203e5ac(dog, 0, 0x86);
-                        func_0203e5ac(dog, 1, 0);
+                        SetDogNextAnim(dog, 0, 0x86);
+                        SetDogNextAnim(dog, 1, 0);
                         break;
                     case 0:
-                        func_0203e5ac(dog, 0, 0x87);
-                        func_0203e5ac(dog, 1, 0);
+                        SetDogNextAnim(dog, 0, 0x87);
+                        SetDogNextAnim(dog, 1, 0);
                         break;
                 }
             }
         } else {
-            func_0203e5ac(dog, 0, 0x8a);
+            SetDogNextAnim(dog, 0, 0x8a);
             switch (heightLevel) {
                 case 2:
-                    func_0203e5ac(dog, 1, 0x1f);
+                    SetDogNextAnim(dog, 1, 0x1f);
                     break;
                 case 1:
-                    func_0203e5ac(dog, 1, 0x20);
+                    SetDogNextAnim(dog, 1, 0x20);
                     break;
                 case 0:
-                    func_0203e5ac(dog, 1, 0x21);
+                    SetDogNextAnim(dog, 1, 0x21);
                     break;
             }
         }
@@ -162,8 +162,8 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
         if (targetDistanceSquared <= 0x6000) {
             return;
         }
-        func_0203e5ac(dog, 0, 0x12);
-        func_0203e5ac(dog, 1, 0);
+        SetDogNextAnim(dog, 0, 0x12);
+        SetDogNextAnim(dog, 1, 0);
         SetDogTrotMotion(dog);
         dog->mLookMode = 7;
         dog->mStep = 0;
@@ -171,7 +171,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
         if (targetDistanceSquared >= 0x3000) {
             return;
         }
-        func_0203e5ac(dog, 0, 0);
+        SetDogNextAnim(dog, 0, 0);
         func_02026b9c(dog);
         dog->mStep = 1;
     }

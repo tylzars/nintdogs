@@ -90,7 +90,7 @@ static inline void SetDogStateAtRandom91_inline(struct DogObject *dog, u16 frame
     if (PickRandomBelow_inline(frames) != 0) {
         return;
     }
-    func_0203e5e8(dog, state);
+    SetDogState(dog, state);
 }
 
 static inline s32 TryDogActionOrAnimEnd_inline(struct DogObject *dog) {
@@ -100,7 +100,7 @@ static inline s32 TryDogActionOrAnimEnd_inline(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return 0;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
     return 1;
 }
 
@@ -135,15 +135,15 @@ void SetRandomDogSubAnimOrAngle(struct DogObject *dog, BOOL isRandom) {
             case 0:
             case 1:
             case 2:
-                func_0203e5ac(dog, 1, 0x15);
+                SetDogNextAnim(dog, 1, 0x15);
                 break;
             case 3:
             case 4:
             case 5:
-                func_0203e5ac(dog, 1, 0x16);
+                SetDogNextAnim(dog, 1, 0x16);
                 break;
             case 6:
-                func_0203e5ac(dog, 1, 0x17);
+                SetDogNextAnim(dog, 1, 0x17);
                 break;
             case 7:
                 dog->mHeadTwistAngle = 0;
@@ -156,7 +156,7 @@ void SetRandomDogSubAnimOrAngle(struct DogObject *dog, BOOL isRandom) {
                 break;
         }
     } else {
-        func_0203e5ac(dog, 1, 0);
+        SetDogNextAnim(dog, 1, 0);
         dog->mHeadTwistAngle = 0;
     }
 }
@@ -382,7 +382,7 @@ void UpdateDogState92(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -412,7 +412,7 @@ void UpdateDogState92(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState93(struct DogObject *dog) {
@@ -422,7 +422,7 @@ void UpdateDogState93(struct DogObject *dog) {
 
     if (dog->mNextAnimIds[0] == 0x15c) {
         if (func_0203535c(dog) != 0) {
-            func_0203e5ac(dog, 0, 0x15d);
+            SetDogNextAnim(dog, 0, 0x15d);
         }
     } else {
         jitterStep = func_02028120(dog) >> 5;
@@ -441,7 +441,7 @@ void UpdateDogState93(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x28) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState143(struct DogObject *dog) {
@@ -460,7 +460,7 @@ void UpdateDogState143(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -490,7 +490,7 @@ void UpdateDogState143(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x87);
+    SetDogState(dog, 0x87);
 }
 
 void UpdateDogState144(struct DogObject *dog) {
@@ -509,7 +509,7 @@ void UpdateDogState144(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -539,7 +539,7 @@ void UpdateDogState144(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x88);
+    SetDogState(dog, 0x88);
 }
 
 void UpdateDogState145(struct DogObject *dog) {
@@ -558,7 +558,7 @@ void UpdateDogState145(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -588,7 +588,7 @@ void UpdateDogState145(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x89);
+    SetDogState(dog, 0x89);
 }
 
 void UpdateDogState146(struct DogObject *dog) {
@@ -607,7 +607,7 @@ void UpdateDogState146(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -637,7 +637,7 @@ void UpdateDogState146(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x8a);
+    SetDogState(dog, 0x8a);
 }
 
 void UpdateDogState147(struct DogObject *dog) {
@@ -656,7 +656,7 @@ void UpdateDogState147(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -686,7 +686,7 @@ void UpdateDogState147(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x8d);
+    SetDogState(dog, 0x8d);
 }
 
 void UpdateDogState148(struct DogObject *dog) {
@@ -705,7 +705,7 @@ void UpdateDogState148(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -735,7 +735,7 @@ void UpdateDogState148(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x8e);
+    SetDogState(dog, 0x8e);
 }
 
 void UpdateDogState149(struct DogObject *dog) {
@@ -755,7 +755,7 @@ void UpdateDogState149(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
@@ -775,7 +775,7 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
         case 0x45:
         case 0x46:
             if (func_02035264(dog, 1) != 0) {
-                func_0203e5ac(dog, 1, 0);
+                SetDogNextAnim(dog, 1, 0);
             }
             break;
         default:
@@ -939,7 +939,7 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
                     }
                     break;
             }
-            func_0203e5ac(dog, 1, newSubAnim);
+            SetDogNextAnim(dog, 1, newSubAnim);
             break;
     }
 }
@@ -971,7 +971,7 @@ void UpdateDogState150(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x257);
+    SetDogState(dog, 0x257);
 }
 
 void UpdateDogState151(struct DogObject *dog) {
@@ -1001,7 +1001,7 @@ void UpdateDogState151(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    func_0203e5e8(dog, 1);
+    SetDogState(dog, 1);
 }
 
 void UpdateDogState152(struct DogObject *dog) {
@@ -1031,7 +1031,7 @@ void UpdateDogState152(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    func_0203e5e8(dog, 2);
+    SetDogState(dog, 2);
 }
 
 void UpdateDogState153(struct DogObject *dog) {
@@ -1061,7 +1061,7 @@ void UpdateDogState153(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    func_0203e5e8(dog, 3);
+    SetDogState(dog, 3);
 }
 
 void UpdateDogState154(struct DogObject *dog) {
@@ -1091,7 +1091,7 @@ void UpdateDogState154(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    func_0203e5e8(dog, 4);
+    SetDogState(dog, 4);
 }
 
 void UpdateDogState598And599(void *object, BOOL setsState597) {
@@ -1151,7 +1151,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
         return;
     }
     if (setsState597 != 0) {
-        func_0203e5e8(object, 0x255);
+        SetDogState(object, 0x255);
         return;
     }
     func_0202fa5c(object);
@@ -1184,7 +1184,7 @@ void UpdateDogState597(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x78) != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x256);
+    SetDogState(dog, 0x256);
 }
 
 void UpdateDogState598(struct DogObject *dog) {
@@ -1203,7 +1203,7 @@ BOOL TryDogHeldItemEvent(struct DogObject *dog) {
 
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1243,7 +1243,7 @@ void UpdateDogState600(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1291,7 +1291,7 @@ void UpdateDogState601(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1339,7 +1339,7 @@ void UpdateDogState602(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1387,7 +1387,7 @@ void UpdateDogState603(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1501,7 +1501,7 @@ void UpdateDogState606(struct DogObject *dog) {
     }
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1835,7 +1835,7 @@ void UpdateDogState1038(struct DogObject *dog) {
     func_020394f8(dog);
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1877,7 +1877,7 @@ void UpdateDogState1039(struct DogObject *dog) {
     func_020394f8(dog);
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -1968,7 +1968,7 @@ void UpdateDogState1040(struct DogObject *dog) {
     if (dog->mPos.y != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x412);
+    SetDogState(dog, 0x412);
 }
 
 void UpdateDogState1041(struct DogObject *dog) {
@@ -1984,7 +1984,7 @@ void UpdateDogState1041(struct DogObject *dog) {
     if (dog->mPos.y != 0) {
         return;
     }
-    func_0203e5e8(dog, 0x412);
+    SetDogState(dog, 0x412);
 }
 
 void UpdateDogState1042(struct DogObject *dog) {
@@ -2155,12 +2155,12 @@ void UpdateDogState1142(struct DogObject *dog) {
     func_0203910c(dog);
     distanceSquared = func_02037130(dog, 0x300);
     if (distanceSquared < func_02028114(dog) * 9) {
-        func_0203e5ac(dog, 0, 0x90);
+        SetDogNextAnim(dog, 0, 0x90);
         SetDogBackRunMotion(dog);
         dog->mLookMode = 2;
     } else {
-        func_0203e5ac(dog, 0, 0x111);
-        func_0203e5ac(dog, 3, func_02034e44(dog));
+        SetDogNextAnim(dog, 0, 0x111);
+        SetDogNextAnim(dog, 3, func_02034e44(dog));
         func_02026b9c(dog);
         dog->mLookMode = 0;
         if (func_0203535c(dog) != 0) {
@@ -2259,7 +2259,7 @@ void UpdateDogState1144(struct DogObject *dog) {
     }
     PlayAmbientEffect(0x3c);
     func_02029248(dog);
-    func_0203e5e8(dog, 0x47a);
+    SetDogState(dog, 0x47a);
     if (gFieldSetup->mUnk_00 != 0) {
         return;
     }
@@ -2332,7 +2332,7 @@ void UpdateDogState1145(struct DogObject *dog) {
         }
     }
     if (func_020350fc(dog) != NULL) {
-        func_0203e5e8(dog, 0x47b);
+        SetDogState(dog, 0x47b);
         return;
     }
     dogFlags = &dog->mUnk_b5;
@@ -2458,7 +2458,7 @@ void UpdateDogState1147(struct DogObject *dog) {
         func_02029248(dog);
         func_020a5828();
     }
-    func_0203e5e8(dog, 0x47c);
+    SetDogState(dog, 0x47c);
 }
 
 void UpdateDogState1148(struct DogObject *dog) {
@@ -2467,7 +2467,7 @@ void UpdateDogState1148(struct DogObject *dog) {
     }
     MoveDogTowardCamera(dog);
     if (dog->mStateFrames >= 0x50 || (dog->mMoveState == 0 && dog->mTurnKind == 0)) {
-        func_0203e5e8(dog, 0x47d);
+        SetDogState(dog, 0x47d);
     }
 }
 
@@ -2480,24 +2480,24 @@ void UpdateDogState1149(struct DogObject *dog) {
         if (step < 0x3c) {
             dog->mStep = step + 1;
             if (dog->mStep == 0x3c) {
-                func_0203e5ac(dog, 2, 0);
-                func_0203e5ac(dog, 0, (s16) (PickRandomBelow_inline(3) + 0x9c));
+                SetDogNextAnim(dog, 2, 0);
+                SetDogNextAnim(dog, 0, (s16) (PickRandomBelow_inline(3) + 0x9c));
                 dog->mLookMode = 0;
                 dog->mStep++;
             }
         } else if (step == 0x3d) {
             if (func_0203535c(dog) != 0) {
-                func_0203e5ac(dog, 0, 0x9a);
+                SetDogNextAnim(dog, 0, 0x9a);
                 dog->mStep++;
             }
         } else if (step == 0x3e) {
             roll = PickRandomBelow_inline(0x12c);
             switch (roll) {
                 case 0:
-                    func_0203e5ac(dog, 0, 0x95);
+                    SetDogNextAnim(dog, 0, 0x95);
                     break;
                 case 1:
-                    func_0203e5ac(dog, 0, 0x9a);
+                    SetDogNextAnim(dog, 0, 0x9a);
                     break;
             }
         }
@@ -2551,10 +2551,10 @@ void UpdateDogState1151(struct DogObject *dog) {
                 if (func_02035264(dog, 1) == 0) {
                     break;
                 }
-                func_0203e5ac(dog, 1, 0);
+                SetDogNextAnim(dog, 1, 0);
             } else {
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    func_0203e5ac(dog, 1, 0x61);
+                    SetDogNextAnim(dog, 1, 0x61);
                 }
             }
             break;

@@ -23,14 +23,14 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             }
             switch (band) {
                 case 0:
-                    func_0203e5e8(dog, 0x367);
+                    SetDogState(dog, 0x367);
                     return TRUE;
                 case 4:
                 case 5:
-                    func_0203e5e8(dog, 0x362);
+                    SetDogState(dog, 0x362);
                     return TRUE;
                 case 6:
-                    func_0203e5e8(dog, 0x36b);
+                    SetDogState(dog, 0x36b);
                     return TRUE;
             }
             break;
@@ -44,14 +44,14 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             }
             switch (band) {
                 case 0:
-                    func_0203e5e8(dog, 0x365);
+                    SetDogState(dog, 0x365);
                     return TRUE;
                 case 4:
                 case 5:
-                    func_0203e5e8(dog, 0x362);
+                    SetDogState(dog, 0x362);
                     return TRUE;
                 case 6:
-                    func_0203e5e8(dog, 0x36b);
+                    SetDogState(dog, 0x36b);
                     return TRUE;
             }
             break;
@@ -65,14 +65,14 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             }
             switch (band) {
                 case 0:
-                    func_0203e5e8(dog, 0x36c);
+                    SetDogState(dog, 0x36c);
                     return TRUE;
                 case 4:
                 case 5:
-                    func_0203e5e8(dog, 0x362);
+                    SetDogState(dog, 0x362);
                     return TRUE;
                 case 6:
-                    func_0203e5e8(dog, 0x36b);
+                    SetDogState(dog, 0x36b);
                     return TRUE;
             }
             break;
@@ -84,28 +84,28 @@ BOOL PickDogCondition3State(struct DogObject *dog) {
     if (func_0203571c(dog) != 0) {
         switch (PickRandomBelow_inline(3)) {
             case 0:
-                func_0203e5e8(dog, 0x375);
+                SetDogState(dog, 0x375);
                 return TRUE;
             case 1:
-                func_0203e5e8(dog, 0x370);
+                SetDogState(dog, 0x370);
                 return TRUE;
             case 2:
-                func_0203e5e8(dog, 0x371);
+                SetDogState(dog, 0x371);
                 return TRUE;
         }
     } else {
         switch (PickRandomBelow_inline(4)) {
             case 0:
-                func_0203e5e8(dog, 0x375);
+                SetDogState(dog, 0x375);
                 return TRUE;
             case 1:
-                func_0203e5e8(dog, 0x376);
+                SetDogState(dog, 0x376);
                 return TRUE;
             case 2:
-                func_0203e5e8(dog, 0x377);
+                SetDogState(dog, 0x377);
                 return TRUE;
             case 3:
-                func_0203e5e8(dog, 0x367);
+                SetDogState(dog, 0x367);
                 return TRUE;
         }
     }
@@ -125,16 +125,16 @@ static inline BOOL SetDogCondition1Or3LookState(struct DogObject *dog) {
     }
     switch (band) {
         case 0:
-            func_0203e5e8(dog, 0x365);
+            SetDogState(dog, 0x365);
             return TRUE;
         case 4:
-            func_0203e5e8(dog, 0x362);
+            SetDogState(dog, 0x362);
             return TRUE;
         case 5:
-            func_0203e5e8(dog, 0x364);
+            SetDogState(dog, 0x364);
             return TRUE;
         case 6:
-            func_0203e5e8(dog, 0x368);
+            SetDogState(dog, 0x368);
             return TRUE;
     }
     return FALSE;
@@ -148,19 +148,19 @@ BOOL PickDogNextState(struct DogObject *dog) {
         return PickDogRandomState(dog);
     }
     if (dog->mDogIndex == func_020a5d54() && dog->mDogIndex == GetFocusDogIndex()) {
-        func_0203e5e8(dog, 0xec);
+        SetDogState(dog, 0xec);
         return TRUE;
     }
     if (func_020a5d38() == 0) {
-        func_0203e5e8(dog, 0x35e);
+        SetDogState(dog, 0x35e);
         return TRUE;
     }
     if (func_0202dfe4(dog) != 0) {
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-            func_0203e5e8(dog, 0x35f);
+            SetDogState(dog, 0x35f);
             return TRUE;
         }
-        func_0203e5e8(dog, 0x35e);
+        SetDogState(dog, 0x35e);
         return TRUE;
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
@@ -170,15 +170,15 @@ BOOL PickDogNextState(struct DogObject *dog) {
             case 1:
                 return SetDogCondition1Or3LookState(dog);
             case 2:
-                func_0203e5e8(dog, 0x360);
+                SetDogState(dog, 0x360);
                 return TRUE;
             case 3:
                 return SetDogCondition1Or3LookState(dog);
             case 4:
-                func_0203e5e8(dog, 0x374);
+                SetDogState(dog, 0x374);
                 return TRUE;
             case 5:
-                func_0203e5e8(dog, 0x373);
+                SetDogState(dog, 0x373);
                 return TRUE;
         }
     } else {
@@ -188,30 +188,30 @@ BOOL PickDogNextState(struct DogObject *dog) {
             case 1:
                 switch (PickRandomBelow_inline(4)) {
                     case 0:
-                        func_0203e5e8(dog, 0x363);
+                        SetDogState(dog, 0x363);
                         return TRUE;
                     case 1:
-                        func_0203e5e8(dog, 0x364);
+                        SetDogState(dog, 0x364);
                         return TRUE;
                     case 2:
-                        func_0203e5e8(dog, 0x370);
+                        SetDogState(dog, 0x370);
                         return TRUE;
                     case 3:
-                        func_0203e5e8(dog, 0x371);
+                        SetDogState(dog, 0x371);
                         return TRUE;
                     default:
                         return FALSE;
                 }
             case 2:
-                func_0203e5e8(dog, 0x360);
+                SetDogState(dog, 0x360);
                 return TRUE;
             case 3:
                 return PickDogCondition3State(dog);
             case 4:
-                func_0203e5e8(dog, 0x374);
+                SetDogState(dog, 0x374);
                 return TRUE;
             case 5:
-                func_0203e5e8(dog, 0x373);
+                SetDogState(dog, 0x373);
                 return TRUE;
         }
     }

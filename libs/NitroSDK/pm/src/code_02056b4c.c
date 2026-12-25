@@ -17,10 +17,10 @@ static inline BOOL PickCondition0State632(struct DogObject *dog) {
     }
     switch (PickRandomBelow_inline(2)) {
         case 0:
-            func_0203e5e8(dog, 0x278);
+            SetDogState(dog, 0x278);
             return TRUE;
         case 1:
-            func_0203e5e8(dog, 0x279);
+            SetDogState(dog, 0x279);
             return TRUE;
         default:
             return FALSE;
@@ -37,7 +37,7 @@ static inline BOOL SetCondition0State765(struct DogObject *dog) {
     if (!target) {
         return FALSE;
     }
-    func_0203e5e8(dog, 0x2fd);
+    SetDogState(dog, 0x2fd);
     return TRUE;
 }
 
@@ -59,7 +59,7 @@ BOOL PickDogCondition0PairState(struct DogObject *dog, struct DogObject *other) 
                     if (!target) {
                         return FALSE;
                     }
-                    func_0203e5e8(dog, 0x28f);
+                    SetDogState(dog, 0x28f);
                     return TRUE;
                 case 2:
                     return TryStartDogPairState661_inline(dog);

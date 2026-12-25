@@ -26,11 +26,11 @@ static inline s32 TryEndDogBesideState_inline(struct DogObject *dog, s32 nextSta
     u32 frames = dog->mStateFrames;
 
     if (frames > 0x1c20) {
-        func_0203e5e8(dog, nextState);
+        SetDogState(dog, nextState);
         return 1;
     }
     if (other == NULL) {
-        func_0203e5e8(dog, nextState);
+        SetDogState(dog, nextState);
         return 1;
     }
     if (frames == 250) {
@@ -42,7 +42,7 @@ static inline s32 TryEndDogBesideState_inline(struct DogObject *dog, s32 nextSta
                 return 0;
             case -1:
             case 0:
-                func_0203e5e8(dog, nextState);
+                SetDogState(dog, nextState);
                 return 1;
             default:
                 return 0;
@@ -177,12 +177,12 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
             case 35:
             case 36:
                 if (func_02035264(dog, 1) != 0) {
-                    func_0203e5ac(dog, 1, 0);
+                    SetDogNextAnim(dog, 1, 0);
                 }
                 break;
             case 0:
                 if (PickRandomBelow_inline(100) == 0) {
-                    func_0203e5ac(dog, 1, (s16) (PickRandomBelow_inline(2) + 34));
+                    SetDogNextAnim(dog, 1, (s16) (PickRandomBelow_inline(2) + 34));
                 }
                 break;
         }
@@ -198,28 +198,28 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         if ((dog->mPosChange.x > 0 ? dog->mPosChange.x : -dog->mPosChange.x) +
                 (dog->mPosChange.z > 0 ? dog->mPosChange.z : -dog->mPosChange.z) >
             amount) {
-            func_0203e5ac(dog, 0, movingAnim);
+            SetDogNextAnim(dog, 0, movingAnim);
         } else {
-            func_0203e5ac(dog, 0, stillAnim);
+            SetDogNextAnim(dog, 0, stillAnim);
         }
     }
     dog->mWinkKind = PickDogBesideWinkKind_inline(other, dog->mStateFrames);
     if (func_02028714(dog, 15, 0) != 0) {
-        func_0203e5e8(dog, nextState);
+        SetDogState(dog, nextState);
         return 1;
     }
     if (other == NULL ||
         (!IsBesideState661To665_inline(other->mState) && !IsBesideState673To716_inline(other->mState))) {
-        func_0203e5e8(dog, nextState);
+        SetDogState(dog, nextState);
         return 1;
     }
     if (distanceSquared > MulFixedRounded_inline(func_02028114(dog), 0x2008)) {
-        func_0203e5e8(dog, nextState);
+        SetDogState(dog, nextState);
         return 1;
     }
     if (other->mState == 0x2a9) {
         if (PickRandomBelow_inline(100) == 0) {
-            func_0203e5e8(dog, 0x29d);
+            SetDogState(dog, 0x29d);
             return 1;
         }
     }

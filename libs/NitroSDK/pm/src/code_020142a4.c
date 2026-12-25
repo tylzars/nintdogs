@@ -2092,7 +2092,7 @@ void UpdateDogState160(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 1);
+    SetDogState(dog, 1);
 }
 
 void UpdateDogState161(struct DogObject *dog) {
@@ -2110,7 +2110,7 @@ void UpdateDogState161(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 2);
+    SetDogState(dog, 2);
 }
 
 void UpdateDogState162(struct DogObject *dog) {
@@ -2128,7 +2128,7 @@ void UpdateDogState162(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 3);
+    SetDogState(dog, 3);
 }
 
 void UpdateDogState163(struct DogObject *dog) {
@@ -2146,7 +2146,7 @@ void UpdateDogState163(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 4);
+    SetDogState(dog, 4);
 }
 
 void UpdateDogState164(struct DogObject *dog) {
@@ -2167,7 +2167,7 @@ void UpdateDogState164(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 5);
+    SetDogState(dog, 5);
 }
 
 void UpdateDogState165(struct DogObject *dog) {
@@ -2188,7 +2188,7 @@ void UpdateDogState165(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 6);
+    SetDogState(dog, 6);
 }
 
 void UpdateDogState166(struct DogObject *dog) {
@@ -2209,7 +2209,7 @@ void UpdateDogState166(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 7);
+    SetDogState(dog, 7);
 }
 
 void UpdateDogState167(struct DogObject *dog) {
@@ -2230,7 +2230,7 @@ void UpdateDogState167(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 8);
+    SetDogState(dog, 8);
 }
 
 void UpdateDogState168(struct DogObject *dog) {
@@ -2255,7 +2255,7 @@ void UpdateDogState168(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 9);
+    SetDogState(dog, 9);
 }
 
 void UpdateDogState169(struct DogObject *dog) {
@@ -2280,7 +2280,7 @@ void UpdateDogState169(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xa);
+    SetDogState(dog, 0xa);
 }
 
 void DriveDogSideForAomStB(struct DogObject *dog, s32 sideSign) {
@@ -2343,7 +2343,7 @@ void UpdateDogState170(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xd);
+    SetDogState(dog, 0xd);
 }
 
 void UpdateDogState171(struct DogObject *dog) {
@@ -2375,7 +2375,7 @@ void UpdateDogState171(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xe);
+    SetDogState(dog, 0xe);
 }
 
 void UpdateDogState172(struct DogObject *dog) {
@@ -2393,7 +2393,7 @@ void UpdateDogState172(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState173(struct DogObject *dog) {
@@ -2411,7 +2411,7 @@ void UpdateDogState173(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 2);
+    SetDogState(dog, 2);
 }
 
 void UpdateDogState174(struct DogObject *dog) {
@@ -2429,7 +2429,7 @@ void UpdateDogState174(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 3);
+    SetDogState(dog, 3);
 }
 
 void UpdateDogState175(struct DogObject *dog) {
@@ -2447,7 +2447,7 @@ void UpdateDogState175(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 4);
+    SetDogState(dog, 4);
 }
 
 void UpdateDogState176(struct DogObject *dog) {
@@ -2465,7 +2465,7 @@ void UpdateDogState176(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 7);
+    SetDogState(dog, 7);
 }
 
 void UpdateDogState177(struct DogObject *dog) {
@@ -2483,7 +2483,7 @@ void UpdateDogState177(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 8);
+    SetDogState(dog, 8);
 }
 
 void UpdateDogState178(struct DogObject *dog) {
@@ -2501,7 +2501,7 @@ void UpdateDogState178(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState179(struct DogObject *dog) {
@@ -2519,7 +2519,7 @@ void UpdateDogState179(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState180(struct DogObject *dog) {
@@ -2537,7 +2537,7 @@ void UpdateDogState180(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 1);
+    SetDogState(dog, 1);
 }
 
 void UpdateDogState181(struct DogObject *dog) {
@@ -2555,7 +2555,7 @@ void UpdateDogState181(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 1);
+    SetDogState(dog, 1);
 }
 
 void UpdateDogState182(struct DogObject *dog) {
@@ -2573,7 +2573,7 @@ void UpdateDogState182(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 5);
+    SetDogState(dog, 5);
 }
 
 void UpdateDogState183(struct DogObject *dog) {
@@ -2591,7 +2591,7 @@ void UpdateDogState183(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 6);
+    SetDogState(dog, 6);
 }
 
 void UpdateDogState184(struct DogObject *dog) {
@@ -2609,7 +2609,7 @@ void UpdateDogState184(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 7);
+    SetDogState(dog, 7);
 }
 
 void UpdateDogState185(struct DogObject *dog) {
@@ -2627,7 +2627,7 @@ void UpdateDogState185(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 8);
+    SetDogState(dog, 8);
 }
 
 void UpdateDogState186(struct DogObject *dog) {
@@ -2645,7 +2645,7 @@ void UpdateDogState186(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState187(struct DogObject *dog) {
@@ -2663,7 +2663,7 @@ void UpdateDogState187(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 1);
+    SetDogState(dog, 1);
 }
 
 void UpdateDogState188(struct DogObject *dog) {
@@ -2681,7 +2681,7 @@ void UpdateDogState188(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 5);
+    SetDogState(dog, 5);
 }
 
 void UpdateDogState189(struct DogObject *dog) {
@@ -2699,7 +2699,7 @@ void UpdateDogState189(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 6);
+    SetDogState(dog, 6);
 }
 
 void UpdateDogState190(struct DogObject *dog) {
@@ -2724,7 +2724,7 @@ void UpdateDogState190(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 7);
+    SetDogState(dog, 7);
 }
 
 void UpdateDogState191(struct DogObject *dog) {
@@ -2749,7 +2749,7 @@ void UpdateDogState191(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 8);
+    SetDogState(dog, 8);
 }
 
 void UpdateDogState192(struct DogObject *dog) {
@@ -2770,7 +2770,7 @@ void UpdateDogState192(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState193(struct DogObject *dog) {
@@ -2791,7 +2791,7 @@ void UpdateDogState193(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState194(struct DogObject *dog) {
@@ -2809,7 +2809,7 @@ void UpdateDogState194(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 2);
+    SetDogState(dog, 2);
 }
 
 void UpdateDogState195(struct DogObject *dog) {
@@ -2827,7 +2827,7 @@ void UpdateDogState195(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 3);
+    SetDogState(dog, 3);
 }
 
 void UpdateDogState196(struct DogObject *dog) {
@@ -2845,7 +2845,7 @@ void UpdateDogState196(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 4);
+    SetDogState(dog, 4);
 }
 
 void UpdateDogState197(struct DogObject *dog) {
@@ -2863,7 +2863,7 @@ void UpdateDogState197(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 4);
+    SetDogState(dog, 4);
 }
 
 void UpdateDogState198(struct DogObject *dog) {
@@ -2888,7 +2888,7 @@ void UpdateDogState198(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 7);
+    SetDogState(dog, 7);
 }
 
 void UpdateDogState199(struct DogObject *dog) {
@@ -2913,7 +2913,7 @@ void UpdateDogState199(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 8);
+    SetDogState(dog, 8);
 }
 
 void UpdateDogState200(struct DogObject *dog) {
@@ -2931,7 +2931,7 @@ void UpdateDogState200(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 9);
+    SetDogState(dog, 9);
 }
 
 void UpdateDogState201(struct DogObject *dog) {
@@ -2949,7 +2949,7 @@ void UpdateDogState201(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xa);
+    SetDogState(dog, 0xa);
 }
 
 void UpdateDogState202(struct DogObject *dog) {
@@ -2970,7 +2970,7 @@ void UpdateDogState202(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState203(struct DogObject *dog) {
@@ -2991,7 +2991,7 @@ void UpdateDogState203(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState204(struct DogObject *dog) {
@@ -3009,7 +3009,7 @@ void UpdateDogState204(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 1);
+    SetDogState(dog, 1);
 }
 
 void UpdateDogState205(struct DogObject *dog) {
@@ -3027,7 +3027,7 @@ void UpdateDogState205(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 1);
+    SetDogState(dog, 1);
 }
 
 void UpdateDogState206(struct DogObject *dog) {
@@ -3045,7 +3045,7 @@ void UpdateDogState206(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 2);
+    SetDogState(dog, 2);
 }
 
 void UpdateDogState207(struct DogObject *dog) {
@@ -3063,7 +3063,7 @@ void UpdateDogState207(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 3);
+    SetDogState(dog, 3);
 }
 
 void UpdateDogState208(struct DogObject *dog) {
@@ -3088,7 +3088,7 @@ void UpdateDogState208(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 4);
+    SetDogState(dog, 4);
 }
 
 void UpdateDogState209(struct DogObject *dog) {
@@ -3113,7 +3113,7 @@ void UpdateDogState209(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 4);
+    SetDogState(dog, 4);
 }
 
 void UpdateDogState210(struct DogObject *dog) {
@@ -3138,7 +3138,7 @@ void UpdateDogState210(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 5);
+    SetDogState(dog, 5);
 }
 
 void UpdateDogState211(struct DogObject *dog) {
@@ -3163,7 +3163,7 @@ void UpdateDogState211(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 6);
+    SetDogState(dog, 6);
 }
 
 void UpdateDogState212(struct DogObject *dog) {
@@ -3184,7 +3184,7 @@ void UpdateDogState212(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 8);
+    SetDogState(dog, 8);
 }
 
 void UpdateDogState213(struct DogObject *dog) {
@@ -3205,7 +3205,7 @@ void UpdateDogState213(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 7);
+    SetDogState(dog, 7);
 }
 
 void UpdateDogState214(struct DogObject *dog) {
@@ -3223,7 +3223,7 @@ void UpdateDogState214(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 9);
+    SetDogState(dog, 9);
 }
 
 void UpdateDogState215(struct DogObject *dog) {
@@ -3241,7 +3241,7 @@ void UpdateDogState215(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xa);
+    SetDogState(dog, 0xa);
 }
 
 void UpdateDogState216(struct DogObject *dog) {
@@ -3266,7 +3266,7 @@ void UpdateDogState216(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xb);
+    SetDogState(dog, 0xb);
 }
 
 void UpdateDogState217(struct DogObject *dog) {
@@ -3291,7 +3291,7 @@ void UpdateDogState217(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xc);
+    SetDogState(dog, 0xc);
 }
 
 void UpdateDogState218(struct DogObject *dog) {
@@ -3312,7 +3312,7 @@ void UpdateDogState218(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xd);
+    SetDogState(dog, 0xd);
 }
 
 void UpdateDogState219(struct DogObject *dog) {
@@ -3333,7 +3333,7 @@ void UpdateDogState219(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xe);
+    SetDogState(dog, 0xe);
 }
 
 void UpdateDogState220(struct DogObject *dog) {
@@ -3351,7 +3351,7 @@ void UpdateDogState220(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 5);
+    SetDogState(dog, 5);
 }
 
 void UpdateDogState221(struct DogObject *dog) {
@@ -3369,7 +3369,7 @@ void UpdateDogState221(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 6);
+    SetDogState(dog, 6);
 }
 
 void UpdateDogState222(struct DogObject *dog) {
@@ -3387,7 +3387,7 @@ void UpdateDogState222(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 7);
+    SetDogState(dog, 7);
 }
 
 void UpdateDogState223(struct DogObject *dog) {
@@ -3405,7 +3405,7 @@ void UpdateDogState223(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 8);
+    SetDogState(dog, 8);
 }
 
 void UpdateDogState224(struct DogObject *dog) {
@@ -3423,7 +3423,7 @@ void UpdateDogState224(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 5);
+    SetDogState(dog, 5);
 }
 
 void UpdateDogState225(struct DogObject *dog) {
@@ -3441,7 +3441,7 @@ void UpdateDogState225(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 6);
+    SetDogState(dog, 6);
 }
 
 void UpdateDogState226(struct DogObject *dog) {
@@ -3459,7 +3459,7 @@ void UpdateDogState226(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 9);
+    SetDogState(dog, 9);
 }
 
 void UpdateDogState227(struct DogObject *dog) {
@@ -3477,7 +3477,7 @@ void UpdateDogState227(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0xa);
+    SetDogState(dog, 0xa);
 }
 
 void UpdateDogState228(struct DogObject *dog) {
@@ -3502,7 +3502,7 @@ void UpdateDogState228(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState229(struct DogObject *dog) {
@@ -3527,7 +3527,7 @@ void UpdateDogState229(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState230(struct DogObject *dog) {
@@ -3548,7 +3548,7 @@ void UpdateDogState230(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 7);
+    SetDogState(dog, 7);
 }
 
 void UpdateDogState231(struct DogObject *dog) {
@@ -3569,7 +3569,7 @@ void UpdateDogState231(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 8);
+    SetDogState(dog, 8);
 }
 
 void UpdateDogState156(struct DogObject *dog) {
@@ -3601,7 +3601,7 @@ void UpdateDogState156(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x7b);
+    SetDogState(dog, 0x7b);
 }
 
 void UpdateDogState157(struct DogObject *dog) {
@@ -3633,7 +3633,7 @@ void UpdateDogState157(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x7c);
+    SetDogState(dog, 0x7c);
 }
 
 void UpdateDogState158(struct DogObject *dog) {
@@ -3654,7 +3654,7 @@ void UpdateDogState158(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x7b);
+    SetDogState(dog, 0x7b);
 }
 
 void UpdateDogState159(struct DogObject *dog) {
@@ -3675,7 +3675,7 @@ void UpdateDogState159(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x7c);
+    SetDogState(dog, 0x7c);
 }
 
 void UpdateDogState131(struct DogObject *dog) {
@@ -3693,7 +3693,7 @@ void UpdateDogState131(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x8f);
+    SetDogState(dog, 0x8f);
 }
 
 void UpdateDogState132(struct DogObject *dog) {
@@ -3711,7 +3711,7 @@ void UpdateDogState132(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x90);
+    SetDogState(dog, 0x90);
 }
 
 void UpdateDogState133(struct DogObject *dog) {
@@ -3729,7 +3729,7 @@ void UpdateDogState133(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x91);
+    SetDogState(dog, 0x91);
 }
 
 void UpdateDogState134(struct DogObject *dog) {
@@ -3747,7 +3747,7 @@ void UpdateDogState134(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x92);
+    SetDogState(dog, 0x92);
 }
 
 void UpdateDogState135(struct DogObject *dog) {
@@ -3765,7 +3765,7 @@ void UpdateDogState135(struct DogObject *dog) {
     if (func_020353bc(dog, 4) == 0) {
         return;
     }
-    func_0203e5e8(dog, 2);
+    SetDogState(dog, 2);
 }
 
 void UpdateDogState136(struct DogObject *dog) {
@@ -3783,7 +3783,7 @@ void UpdateDogState136(struct DogObject *dog) {
     if (func_020353bc(dog, 4) == 0) {
         return;
     }
-    func_0203e5e8(dog, 3);
+    SetDogState(dog, 3);
 }
 
 void UpdateDogState137(struct DogObject *dog) {
@@ -3801,7 +3801,7 @@ void UpdateDogState137(struct DogObject *dog) {
     if (func_020353bc(dog, 5) == 0) {
         return;
     }
-    func_0203e5e8(dog, 2);
+    SetDogState(dog, 2);
 }
 
 void UpdateDogState138(struct DogObject *dog) {
@@ -3819,7 +3819,7 @@ void UpdateDogState138(struct DogObject *dog) {
     if (func_020353bc(dog, 5) == 0) {
         return;
     }
-    func_0203e5e8(dog, 3);
+    SetDogState(dog, 3);
 }
 
 void UpdateDogState139(struct DogObject *dog) {
@@ -3837,7 +3837,7 @@ void UpdateDogState139(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x93);
+    SetDogState(dog, 0x93);
 }
 
 void UpdateDogState140(struct DogObject *dog) {
@@ -3855,7 +3855,7 @@ void UpdateDogState140(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x94);
+    SetDogState(dog, 0x94);
 }
 
 void UpdateDogState141(struct DogObject *dog) {
@@ -3873,7 +3873,7 @@ void UpdateDogState141(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 5);
+    SetDogState(dog, 5);
 }
 
 void UpdateDogState142(struct DogObject *dog) {
@@ -3891,7 +3891,7 @@ void UpdateDogState142(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 6);
+    SetDogState(dog, 6);
 }
 
 void UpdateDogState103(struct DogObject *dog) {
@@ -3909,7 +3909,7 @@ void UpdateDogState103(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x75);
+    SetDogState(dog, 0x75);
 }
 
 void UpdateDogState104(struct DogObject *dog) {
@@ -3927,7 +3927,7 @@ void UpdateDogState104(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x76);
+    SetDogState(dog, 0x76);
 }
 
 void UpdateDogState105(struct DogObject *dog) {
@@ -3945,7 +3945,7 @@ void UpdateDogState105(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState106(struct DogObject *dog) {
@@ -3963,7 +3963,7 @@ void UpdateDogState106(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0);
+    SetDogState(dog, 0);
 }
 
 void UpdateDogState107(struct DogObject *dog) {
@@ -3981,7 +3981,7 @@ void UpdateDogState107(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x77);
+    SetDogState(dog, 0x77);
 }
 
 void UpdateDogState108(struct DogObject *dog) {
@@ -3999,7 +3999,7 @@ void UpdateDogState108(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x78);
+    SetDogState(dog, 0x78);
 }
 
 void UpdateDogState109(struct DogObject *dog) {
@@ -4017,7 +4017,7 @@ void UpdateDogState109(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 2);
+    SetDogState(dog, 2);
 }
 
 void UpdateDogState110(struct DogObject *dog) {
@@ -4035,7 +4035,7 @@ void UpdateDogState110(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 3);
+    SetDogState(dog, 3);
 }
 
 void UpdateDogState111(struct DogObject *dog) {
@@ -4053,7 +4053,7 @@ void UpdateDogState111(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x79);
+    SetDogState(dog, 0x79);
 }
 
 void UpdateDogState112(struct DogObject *dog) {
@@ -4071,7 +4071,7 @@ void UpdateDogState112(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x7a);
+    SetDogState(dog, 0x7a);
 }
 
 void UpdateDogState113(struct DogObject *dog) {
@@ -4089,7 +4089,7 @@ void UpdateDogState113(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 5);
+    SetDogState(dog, 5);
 }
 
 void UpdateDogState114(struct DogObject *dog) {
@@ -4107,7 +4107,7 @@ void UpdateDogState114(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 6);
+    SetDogState(dog, 6);
 }
 
 void UpdateDogState115(struct DogObject *dog) {
@@ -4125,7 +4125,7 @@ void UpdateDogState115(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x7d);
+    SetDogState(dog, 0x7d);
 }
 
 void UpdateDogState116(struct DogObject *dog) {
@@ -4143,7 +4143,7 @@ void UpdateDogState116(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(dog, 0x7e);
+    SetDogState(dog, 0x7e);
 }
 
 void UpdateDogSubPose(struct DogObject *dog, s32 subPose) {
@@ -4158,7 +4158,7 @@ void UpdateDogSubPose(struct DogObject *dog, s32 subPose) {
         return;
     }
     if (dog->mStateFrames > 0x64 && func_020354a8(dog, TRUE) != 0) {
-        func_0203e5e8(dog, (s16) (subPose + 0x4c));
+        SetDogState(dog, (s16) (subPose + 0x4c));
         return;
     }
     if (dog->mStateFrames > 0x64) {
@@ -4170,7 +4170,7 @@ void UpdateDogSubPose(struct DogObject *dog, s32 subPose) {
     if (dog->mStateFrames <= 0x96) {
         return;
     }
-    func_0203e5e8(dog, (s16) (subPose + 0x4c));
+    SetDogState(dog, (s16) (subPose + 0x4c));
 }
 
 void UpdateDogSubPoseCondition3(struct DogObject *dog, s32 subPose) {
@@ -4185,7 +4185,7 @@ void UpdateDogSubPoseCondition3(struct DogObject *dog, s32 subPose) {
         return;
     }
     if (dog->mStateFrames > 0x64 && func_020354a8(dog, TRUE) != 0) {
-        func_0203e5e8(dog, (s16) (subPose + 0x4c));
+        SetDogState(dog, (s16) (subPose + 0x4c));
         return;
     }
     if (subPose == 0) {
@@ -4201,13 +4201,13 @@ void UpdateDogSubPoseCondition3(struct DogObject *dog, s32 subPose) {
         }
     }
     if (subPose == 0 && dog->mStateFrames > 0x96) {
-        func_0203e5e8(dog, (s16) (subPose + 0x4c));
+        SetDogState(dog, (s16) (subPose + 0x4c));
         return;
     }
     if (dog->mStateFrames <= 0x3e8) {
         return;
     }
-    func_0203e5e8(dog, (s16) (subPose + 0x4c));
+    SetDogState(dog, (s16) (subPose + 0x4c));
 }
 
 void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
@@ -4223,7 +4223,7 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
     dog->mCounters.mUnk_08++;
     heldItem = func_020350fc(dog);
     if (heldItem) {
-        func_0203e5ac(dog, 2, 1);
+        SetDogNextAnim(dog, 2, 1);
         itemState = heldItem->mStatus.mState;
         switch (itemState) {
             case 4:
@@ -4263,7 +4263,7 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
     }
     dog->mCounters.mUnk_08 = 0;
     func_02027f30(dog, 0, 0x2710);
-    func_0203e5e8(dog, (s16) (subPose + 0x4c));
+    SetDogState(dog, (s16) (subPose + 0x4c));
 }
 
 void UpdateDogSubPoseCondition5(struct DogObject *dog, s32 subPose) {
@@ -4286,7 +4286,7 @@ void UpdateDogSubPoseCondition5(struct DogObject *dog, s32 subPose) {
     } else if (dog->mCounters.mUnk_06 > 0x8ca0) {
         dog->mCounters.mUnk_04 = 0x3c;
         dog->mCounters.mUnk_06 = 0;
-        func_0203e5e8(dog, (s16) (subPose + 0x4c));
+        SetDogState(dog, (s16) (subPose + 0x4c));
     } else if (dog->mStateFrames > 0x12c && PickRandomBelow_inline(0x64) == 0) {
         func_0202fa6c(dog, (s16) subPose);
     }

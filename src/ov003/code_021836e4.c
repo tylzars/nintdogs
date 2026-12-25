@@ -30,7 +30,7 @@ static inline void func_ov003_02184258_inline(struct DogObject *a0, s32 a1) {
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, a1);
+    SetDogState(a0, a1);
 }
 
 void func_ov003_02184338(struct DogObject *a0) {
@@ -53,13 +53,13 @@ void func_ov003_0218414c(struct DogObject *a0) {
         v1 = a0->mNextAnimIds[0];
         switch (v1) {
             case 0x15c:
-                func_0203e5ac(a0, 0, 0x15d);
+                SetDogNextAnim(a0, 0, 0x15d);
                 break;
             case 0x15e:
-                func_0203e5ac(a0, 0, 0x15f);
+                SetDogNextAnim(a0, 0, 0x15f);
                 break;
             case 0x160:
-                func_0203e5ac(a0, 0, 0x161);
+                SetDogNextAnim(a0, 0, 0x161);
                 break;
         }
     }
@@ -71,13 +71,13 @@ void func_ov003_0218414c(struct DogObject *a0) {
         default:
             return;
         case 0x18:
-            func_0203e5ac(a0, 1, 0x19);
+            SetDogNextAnim(a0, 1, 0x19);
             return;
         case 0x1a:
-            func_0203e5ac(a0, 1, 0x1b);
+            SetDogNextAnim(a0, 1, 0x1b);
             return;
         case 0x1c:
-            func_0203e5ac(a0, 1, 0x1d);
+            SetDogNextAnim(a0, 1, 0x1d);
             return;
     }
 }
@@ -175,18 +175,18 @@ void func_ov003_02183c34(struct DogObject *a0) {
     v7 = a0->mLookTurnState;
     switch (v7) {
         default:
-            func_0203e5ac(a0, 0, 0);
+            SetDogNextAnim(a0, 0, 0);
             break;
         case 1:
             v8 = a0->mNextAnimIds[0];
             if (v8 != 0x15e && v8 != 0x15f) {
-                func_0203e5ac(a0, 0, 0x15e);
+                SetDogNextAnim(a0, 0, 0x15e);
             }
             break;
         case 2:
             v9 = a0->mNextAnimIds[0];
             if (v9 != 0x160 && v9 != 0x161) {
-                func_0203e5ac(a0, 0, 0x160);
+                SetDogNextAnim(a0, 0, 0x160);
             }
             break;
     }
@@ -228,7 +228,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
     }
     a0->mUnk_b9 = 1;
     if (a0->mStateValue4 > 5) {
-        func_0203e5e8(a0, 0xec);
+        SetDogState(a0, 0xec);
         return;
     }
     if (func_0202df7c(a0) != 0) {
@@ -239,7 +239,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
     }
     v21 = a0->mConditionKind;
     if (v21 == 1 && a0->mStateValue5 > 0x3c) {
-        func_0203e5e8(a0, (s16) (func_ov003_02183c34_inline3(a0) + 0x3a2));
+        SetDogState(a0, (s16) (func_ov003_02183c34_inline3(a0) + 0x3a2));
         return;
     }
     if (a0->mStateValue5 <= 0xc8) {
@@ -270,7 +270,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
             v24 = 1;
             break;
     }
-    func_0203e5e8(a0, (s16) (v24 + ((v22 << 1) + 0x39c)));
+    SetDogState(a0, (s16) (v24 + ((v22 << 1) + 0x39c)));
 }
 
 void func_ov003_02183b9c(struct DogObject *a0) {
@@ -300,7 +300,7 @@ void func_ov003_02183b54(struct DogObject *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0x1c9);
+    SetDogState(a0, 0x1c9);
 }
 
 void func_ov003_02183ad0(struct DogObject *a0) {
@@ -309,13 +309,13 @@ void func_ov003_02183ad0(struct DogObject *a0) {
         return;
     }
     if (IsDogDoingAnyTrick(a0) != 0 && IsDogDoingTrick(a0, 0x1c) == 0) {
-        func_0203e5e8(a0, 0x1ca);
+        SetDogState(a0, 0x1ca);
         return;
     }
     if (a0->mStateFrames <= 0x12c) {
         return;
     }
-    func_0203e5e8(a0, 0x1ca);
+    SetDogState(a0, 0x1ca);
 }
 
 void func_ov003_021839e8(struct DogObject *a0) {
@@ -330,22 +330,22 @@ void func_ov003_021839e8(struct DogObject *a0) {
     }
     v1 = gFieldSetup->mUnk_00;
     if (v1 == 1 || v1 == 4) {
-        func_0203e5e8(a0, 0x3ab);
+        SetDogState(a0, 0x3ab);
         return;
     }
     v2 = func_020382c4(a0);
     switch (v2) {
         case 0:
-            func_0203e5e8(a0, 0x3ab);
+            SetDogState(a0, 0x3ab);
             return;
         case 1:
-            func_0203e5e8(a0, 0x3ad);
+            SetDogState(a0, 0x3ad);
             return;
         case 2:
-            func_0203e5e8(a0, 0x3ae);
+            SetDogState(a0, 0x3ae);
             return;
         case 3:
-            func_0203e5e8(a0, 0x3af);
+            SetDogState(a0, 0x3af);
             return;
         default:
             return;
@@ -361,7 +361,7 @@ void func_ov003_02183994(struct DogObject *a0) {
     if (a0->mStateFrames <= 0xc8) {
         return;
     }
-    func_0203e5e8(a0, 0x230);
+    SetDogState(a0, 0x230);
 }
 
 void func_ov003_02183938(struct DogObject *a0) {
@@ -373,7 +373,7 @@ void func_ov003_02183938(struct DogObject *a0) {
     if (a0->mStateFrames <= 0xc8) {
         return;
     }
-    func_0203e5e8(a0, 0x231);
+    SetDogState(a0, 0x231);
 }
 
 void func_ov003_021838ec(struct DogObject *a0) {
@@ -384,7 +384,7 @@ void func_ov003_021838ec(struct DogObject *a0) {
     if (a0->mStateFrames <= 0xc8) {
         return;
     }
-    func_0203e5e8(a0, 0x233);
+    SetDogState(a0, 0x233);
 }
 
 void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
@@ -419,8 +419,8 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
         return;
     }
     if (PickRandomBelow_inline(3) == 0) {
-        func_0203e5e8(a0, (s16) (a1 + 0xf3));
+        SetDogState(a0, (s16) (a1 + 0xf3));
         return;
     }
-    func_0203e5e8(a0, (s16) (a1 + 0x1ce));
+    SetDogState(a0, (s16) (a1 + 0x1ce));
 }

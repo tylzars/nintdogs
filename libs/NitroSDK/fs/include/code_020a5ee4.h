@@ -19,7 +19,7 @@ struct Unk021555f4 *func_020a5ee4(NNSFndHeapHandle a0);
 static inline void RequestDogCameraView2_inline(struct DogObject *dog) {
     struct Unk020b89fc *view;
 
-    if (func_020399a4(dog) != 0) {
+    if (IsSelectedOrFocusDog(dog) != 0) {
         view = &func_020a5fcc()->mUnk_88;
         view->mUnk_6c = 0;
         func_020a5a1c(2, dog->mDogIndex);

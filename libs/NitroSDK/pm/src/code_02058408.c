@@ -20,7 +20,7 @@ void EnterDogState776(struct DogObject *dog) {
 BOOL TrySetDogState771(struct DogObject *dog, struct DogObject *other) {
     if (func_02039268(dog) == 0 && other != NULL) {
         dog->mOtherDogIndex = func_020276f8(other);
-        func_0203e5e8(dog, 0x303);
+        SetDogState(dog, 0x303);
         return TRUE;
     }
     return FALSE;
