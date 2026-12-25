@@ -108,13 +108,13 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 0;
                         scene->mNextState = 3;
-                        func_0208ff8c(0);
+                        PlayCommonSound(0);
                     } else if (rectId == 5) {
                         InitButton(&scene->mButton, 2, 0x1b, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 1;
                         scene->mNextState = 3;
-                        func_0208ff8c(1);
+                        PlayCommonSound(1);
                     } else {
                         pressed = 1;
                         switch (rectId) {
@@ -149,7 +149,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                 if (UpdateButton(&scene->mButton) != NULL) {
                     func_02003c00(0x14);
                     scene->mNextState = 5;
-                    func_0208ff8c(0x34);
+                    PlayCommonSound(0x34);
                 }
                 break;
             }

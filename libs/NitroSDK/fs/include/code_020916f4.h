@@ -5,8 +5,8 @@
 #include "data_0212941c.h"
 
 struct MusicBoxData;
-void func_02091b4c(void);
-void func_02091aa8(struct MusicBoxData *a0, s32 a1);
-void func_02091784(s32 a0);
-void func_02091710(void);
-void func_020916f4(void);
+void InitMusicBox(void);
+void LoadMusicBoxFile(struct MusicBoxData *data, s32 boxNo);
+void TurnMusicBox(s32 turn);
+void UpdateMusicBox(void);
+void CloseMusicBox(void);

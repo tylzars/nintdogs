@@ -339,7 +339,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     SetKeepTouchEnabled(FALSE);
                     SetCellPalette(2, (u16) scene->mHomeDogIndex, 1);
                     CloseMessageWindow();
-                    func_0208ff8c(3);
+                    PlayCommonSound(3);
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
                 case PICK_SOURCE_HOTEL:
@@ -349,7 +349,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     SetKeepTouchEnabled(FALSE);
                     SetCellPalette(2, (u16) (scene->mHotelDogIndex + 3), 1);
                     CloseMessageWindow();
-                    func_0208ff8c(3);
+                    PlayCommonSound(3);
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
                 case PICK_SOURCE_BOTH:
@@ -368,7 +368,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     }
                     SetCellPalette(2, cell, 1);
                     CloseMessageWindow();
-                    func_0208ff8c(3);
+                    PlayCommonSound(3);
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
             }
@@ -575,7 +575,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     break;
             }
             OpenMessageWindow(8, doneMessageId, NULL, tagFunc, NULL);
-            func_0208ff28(0x43, 0x1e);
+            StopCommonSound(0x43, 0x1e);
             return;
         case HOTEL_SELECT_STATE_DONE_MESSAGE:
             if (gMessageWindow->mIsClosed == 0) {
@@ -639,7 +639,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     }
                     break;
             }
-            func_0208ff8c(0x43);
+            PlayCommonSound(0x43);
             scene->mState = HOTEL_SELECT_STATE_SAVE_WAIT;
             return;
         case HOTEL_SELECT_STATE_SHOW_DOG:

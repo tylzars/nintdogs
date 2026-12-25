@@ -164,8 +164,8 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             work->mState = 0x801;
             work->mStateFrames = 0;
             OpenDsCountNumber();
-            func_0208df98(0x78);
-            func_0208f1fc(0, 0x3c, 0x78);
+            StopMusic(0x78);
+            MoveAreaSoundVolume(0, 0x3c, 0x78);
             return;
         case 0x801:
             work->mStartTimer--;

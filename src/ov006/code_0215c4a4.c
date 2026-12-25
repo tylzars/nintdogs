@@ -258,7 +258,7 @@ void func_ov006_0215f7d8(void) {
         {
             Vec3 b112;
             ComputeViewPos(func_020a5fcc(), &gDogManager->mTouchPos, &b112);
-            func_0208f0e4(0xd, (struct Unk020e2924Z *) &b112);
+            PlayAreaSoundAt(0xd, (struct Unk020e2924Z *) &b112);
         }
     }
     func_ov006_0215f7d8_inline13();

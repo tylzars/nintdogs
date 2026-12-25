@@ -11153,7 +11153,7 @@ void func_0202a9cc(struct DogObject *a0) {
     switch (data_02154330.mUnk_08) {
         case 3:
         case 4:
-            func_0208dae8(1);
+            SetMusicMode(1);
             break;
     }
     if (IsTakeWalkActive() != 0 && gFieldSetup->mUnk_00 == 9) {
@@ -11349,7 +11349,7 @@ s32 func_0202a688(struct DogObject *a0) {
     u16 v8;
 
     a0->mVelocity = a0->mEventVector;
-    func_0208f828(0x2a, 2, func_0202a688_inline(&a0->mVelocity), &a0->mSoundPos);
+    PlaySoundByValueAt(0x2a, 2, func_0202a688_inline(&a0->mVelocity), &a0->mSoundPos);
     if (a0->mPos.y > 0x400) {
         a0->mVelocity.x >>= 2;
         a0->mVelocity.y += 0x400;
@@ -14266,7 +14266,7 @@ void WriteNewTrickRecord(struct DogObject *dog) {
     func_02094f1c(dog->mDogIndex, slot);
     if (trickId >= 0x4f && trickId < 0x63) {
         dogIndex = dog->mDogIndex;
-        pattern = func_02090d94();
+        pattern = GetLastTune();
         MIi_CpuCopyFast(pattern, GetTrickPatternBuffer_inline(dogIndex, slot), 0x40);
     }
     ClearTrickVotes_inline(GetLessonTrickRecord_inline(dog, slot));
@@ -14392,7 +14392,7 @@ void PassTrickLesson(struct DogObject *dog, s32 fromVoice) {
     if (trickId >= 0x4f && trickId < 0x63) {
         lessonDog->mEntrySavePending[slot] = TRUE;
         dogIndex = lessonDog->mDogIndex;
-        pattern = func_02090d94();
+        pattern = GetLastTune();
         MIi_CpuCopyFast(pattern, GetTrickPatternBuffer_inline(dogIndex, slot), 0x40);
     }
     AddTrickVote_inline(GetLessonTrickRecord_inline(lessonDog, slot), variant);
@@ -14698,12 +14698,12 @@ s32 GetDogLessonTrickId(struct DogObject *dog, s32 matchPattern) {
                     patternMask |= 1 << i;
                 }
             }
-            match = func_02090da0(patternMask, dog->mDogIndex);
+            match = MatchPlayedTune(patternMask, dog->mDogIndex);
             switch (match) {
-                case -3:
-                case -1:
+                case TUNE_MATCH_NONE:
+                case TUNE_MATCH_INVALID:
                     return 0;
-                case -2:
+                case TUNE_MATCH_UNKNOWN:
                     freeSlot = FindNewTrickSlot(dog);
                     if (freeSlot >= 0) {
                         freeId = freeSlot + 0x4f;
@@ -14715,7 +14715,7 @@ s32 GetDogLessonTrickId(struct DogObject *dog, s32 matchPattern) {
                     return (u16) (match + 0x4f);
             }
         }
-        if (func_02090d30(dog) != 0) {
+        if (IsUnrecognizedTunePlayed(dog) != 0) {
             anyPatternId = 0x4f;
         } else {
             anyPatternId = 0;
@@ -15110,7 +15110,7 @@ void StartDogPetEffect(void *object, s32 dogIndex, s32 kind, s32 slot, s32 withE
             func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, data_0213845c[dog->mDogIndex]);
             break;
     }
-    func_0208ff8c(0x42);
+    PlayCommonSound(0x42);
     if (withEmitters == 0) {
         return;
     }

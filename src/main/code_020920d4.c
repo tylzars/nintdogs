@@ -85,9 +85,9 @@ static inline void func_020920d4_inline6(s32 a0) {
 }
 
 static inline void func_020920d4_inline7(void *a0, s32 a1) {
-    struct Unk02091f0cZ *v1 = a0;
+    struct MusicCueReaction *v1 = a0;
 
-    switch (v1->mUnk_04) {
+    switch (v1->mRecency) {
         case 0:
             func_020920d4_inline2(2);
             break;
@@ -99,20 +99,20 @@ static inline void func_020920d4_inline7(void *a0, s32 a1) {
             func_020920d4_inline4(0, 0);
             break;
     }
-    v1->mUnk_00 = v1->mUnk_04;
-    v1->mUnk_08 = 0;
-    v1->mUnk_04 = a1;
+    v1->mPrevRecency = v1->mRecency;
+    v1->mFramesSinceCue = 0;
+    v1->mRecency = a1;
 }
 
-static inline void func_020920d4_inline8(struct Unk02091f0cZ *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_0c = 1;
-    a0->mUnk_14 = a1;
-    a0->mUnk_18 = a2;
-    a0->mUnk_10 = a3;
+static inline void func_020920d4_inline8(struct MusicCueReaction *a0, s32 a1, s32 a2, s32 a3) {
+    a0->mIsCuePending = 1;
+    a0->mPendingCue = a1;
+    a0->mIsLongCue = a2;
+    a0->mCueDelayTimer = a3;
 }
 
 static inline void func_020920d4_inline9(void *a0, s32 a1) {
-    struct Unk02091f0cZ *v1 = a0;
+    struct MusicCueReaction *v1 = a0;
 
     if (a1 < 0x1e) {
         return;
@@ -124,7 +124,7 @@ static inline void func_020920d4_inline9(void *a0, s32 a1) {
 }
 
 static inline void func_020920d4_inline10(void *a0, s32 a1) {
-    struct Unk02091f0cZ *v1 = a0;
+    struct MusicCueReaction *v1 = a0;
     enum { func_020920d4_enum } v3;
 
     if (a1 < 0x1e) {
@@ -194,7 +194,7 @@ void func_020920d4(struct NNSSndSeqPlayer **a0, s16 *a1) {
             func_02091d1c(0x4e, 3, 0);
             return;
         case 5:
-            func_02091578();
+            RequestRecordDogAction();
             return;
         case 6:
             func_020920d4_inline5(0x47);

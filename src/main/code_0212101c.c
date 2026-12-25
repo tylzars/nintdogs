@@ -134,10 +134,10 @@ void ChangeOptionBirthDate(u32 arrow, u8 *month, u8 *day) {
     *month = newMonth;
     *day = newDay;
     if (arrow <= 1) {
-        func_0208ff8c(0x19);
+        PlayCommonSound(0x19);
         return;
     }
-    func_0208ff8c(0x1a);
+    PlayCommonSound(0x1a);
 }
 
 void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
@@ -205,5 +205,5 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     }
     func_020f97b8();
     DrawOptionBirthScene(sceneArg);
-    func_0208ff8c(0x33);
+    PlayCommonSound(0x33);
 }

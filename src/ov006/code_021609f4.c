@@ -219,12 +219,12 @@ void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
                 hurdle->mFalling[barIndex] = 1;
                 hurdle->mResetTimers[barIndex] = 0x12c;
                 if (hurdle->mSoundPlayed[barIndex] == 0) {
-                    func_0208f08c(0xe, FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].z,
-                                                                   hurdle->mBarVelocities[barIndex].z) +
-                                               (MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].x,
-                                                                    hurdle->mBarVelocities[barIndex].x) +
-                                                MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].y,
-                                                                    hurdle->mBarVelocities[barIndex].y))));
+                    PlayAreaLevelSound(0xe, FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].z,
+                                                                        hurdle->mBarVelocities[barIndex].z) +
+                                                    (MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].x,
+                                                                         hurdle->mBarVelocities[barIndex].x) +
+                                                     MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].y,
+                                                                         hurdle->mBarVelocities[barIndex].y))));
                     hurdle->mSoundPlayed[barIndex] = 1;
                 }
             }

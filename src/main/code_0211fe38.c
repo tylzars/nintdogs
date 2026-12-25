@@ -139,7 +139,7 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     } else {
         SetCellVisible(2, 0x14, 0);
     }
-    func_0208ff8c(0x30);
+    PlayCommonSound(0x30);
 }
 
 void NopUpdateOwnerIconScene(void) {}
@@ -195,18 +195,18 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 0;
                         scene->mNextState = 2;
-                        func_0208ff8c(0);
+                        PlayCommonSound(0);
                     } else if (rectId == 1) {
                         InitButton(&scene->mButton, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 1;
                         scene->mNextState = 2;
-                        func_0208ff8c(1);
+                        PlayCommonSound(1);
                     } else {
                         for (icon = 0; icon < 8; icon++) {
                             if (rectId == gOwnerIconRectIds[icon]) {
                                 scene->mProfile.mIconNo = icon + 1;
-                                func_0208ff8c(0x32);
+                                PlayCommonSound(0x32);
                             }
                         }
                     }
@@ -222,7 +222,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                 } else {
                     func_02003c00(0x14);
                     scene->mNextState = 4;
-                    func_0208ff8c(0x31);
+                    PlayCommonSound(0x31);
                 }
             }
             break;
@@ -235,7 +235,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                 }
                 func_02003c00(0x14);
                 scene->mNextState = 4;
-                func_0208ff8c(0x31);
+                PlayCommonSound(0x31);
             }
             break;
         case 4:

@@ -216,7 +216,7 @@ void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
                     }
                     swayMtx->mRows[1].x -= pushX;
                     swayMtx->mRows[1].z -= along;
-                    func_0208f350(0xf);
+                    PlayAreaSound(0xf);
                 }
             }
         }

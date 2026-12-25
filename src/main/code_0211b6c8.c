@@ -152,7 +152,7 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
             }
         }
     }
-    func_0208ff8c(0x3c);
+    PlayCommonSound(0x3c);
 }
 
 void NopUpdateOptionSystemScene(void) {}
@@ -298,16 +298,16 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     }
                 }
                 scene->mNextState = 4;
-                func_0208ff8c(0x19);
+                PlayCommonSound(0x19);
             } else {
                 exitIndex = -1;
                 if (rectId == 9) {
                     exitIndex = 0;
-                    func_0208ff8c(exitIndex);
+                    PlayCommonSound(exitIndex);
                 }
                 if (rectId == 8) {
                     exitIndex = 1;
-                    func_0208ff8c(exitIndex);
+                    PlayCommonSound(exitIndex);
                 }
                 if (exitIndex != -1) {
                     InitButton(&scene->mButton, 2, gOptionExitCells[exitIndex], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
@@ -336,7 +336,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                             gSystemFlags.mUnk_02 = 0;
                         }
                         scene->mNextState = 7;
-                        func_0208ff8c(0x3d);
+                        PlayCommonSound(0x3d);
                     }
                 }
             } else if (UpdateButton(&scene->mButton) != NULL) {
@@ -352,14 +352,14 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     gSystemFlags.mUnk_02 = 1;
                 }
                 scene->mNextState = 7;
-                func_0208ff8c(0x3d);
+                PlayCommonSound(0x3d);
             }
             break;
         case 6:
             if (gMessageWindow->mIsClosed != 0) {
                 scene->mNextState = 7;
                 scene->mSettings.mUnk_28 = 0;
-                func_0208ff8c(0x3d);
+                PlayCommonSound(0x3d);
             }
             break;
         case 7:

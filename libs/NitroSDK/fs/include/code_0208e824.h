@@ -7,49 +7,53 @@
 #include "code_02088dd0.h"
 #include "code_02089c24.h"
 
-s32 func_020907d0(s32 a0, s32 a1);
-s32 func_020906e8(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_02090578(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_02090460(s32 a0, s32 a1);
-void func_02090454(s32 a0, s32 a1, s32 a2);
-s32 func_020903bc(s32 a0);
-s32 func_0209032c(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_020902d0(s32 a0);
-void func_0209026c(s32 a0);
-s32 func_0208ff8c(s32 a0);
-void func_0208ff28(s32 a0, s32 a1);
-s32 func_0208feac(void);
-s32 func_0208fe68(void);
-s32 func_0208fe1c(void);
-s32 func_0208fda4(s32 a0);
-void func_0208fd18(s32 a0, s32 a1);
-void func_0208fd08(s32 a0);
-s32 func_0208fc74(s32 a0, s32 a1, void *a2);
-s32 func_0208fb70(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2, Vec3 *a3);
-s32 func_0208f8d0(s32 a0, s32 a1, s32 a2);
-s32 func_0208f828(s32 a0, s32 a1, s32 a2, void *a3);
-s32 func_0208f6b0(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2, s32 a3, Vec3 *a4);
-s32 func_0208f588(s32 a0, s32 a1, Vec3 *a2);
-s32 func_0208f350(s32 a0);
-s32 func_0208f2fc(s32 a0, s32 a1, s32 a2);
-s32 func_0208f2a4(s32 a0);
-void func_0208f250(s32 a0, s32 a1);
-s32 func_0208f1fc(s32 a0, s32 a1, s32 a2);
-s32 func_0208f0e4(s32 a0, void *a1);
-s32 func_0208f08c(s32 a0, s32 a1);
-s32 func_0208f034(s32 a0, Vec3 *a1);
-s32 func_0208efe4(s32 a0);
-void func_0208efcc(void);
-s32 func_0208ef10(s32 a0, s32 a1);
-void func_0208eea4(s32 a0, s32 a1);
-void func_0208ee94(s32 a0);
-void func_0208ee78(s32 a0);
-s32 func_0208ee68(void);
-void func_0208ed84(s32 a0, s32 a1);
-void func_0208ed44(s32 a0, s32 a1);
-void func_0208ecc4(s32 a0);
-void func_0208ea64(void);
-s32 func_0208e824(s32 a0);
+// number of pooled sound players
+#define SOUND_PLAYER_COUNT 4
+// sequence archive of the common sounds
+#define SEQ_ARC_COMMON 0x13
+s32 PlaySound(s32 seqArcNo, s32 index);
+s32 PlayRampedSound(s32 seqArcNo, s32 index, s32 volume, s32 frames);
+s32 PlayLoopSound(s32 seqArcNo, s32 index, s32 volume, s32 frames);
+s32 PlaySoundIfNotPlaying(s32 seqArcNo, s32 index);
+void StopSound(s32 seqArcNo, s32 index, s32 frames);
+s32 StopRampedSound(s32 frames);
+s32 MoveSoundVolume(s32 seqArcNo, s32 index, s32 volume, s32 frames);
+void FadeOutSounds(s32 frames);
+void RestoreSoundVolumes(s32 frames);
+s32 PlayCommonSound(s32 index);
+void StopCommonSound(s32 index, s32 frames);
+s32 PlayScreenOffChime(void);
+s32 IsScreenOffChimePlaying(void);
+s32 IsKeepButtonSoundPlaying(void);
+s32 PlayTalkSoundByIndex(s32 index);
+void PlayItemPickSound(s32 itemType, s32 itemKind);
+void SetTalkVolumePercent(s32 percent);
+s32 PlaySoundAt(s32 seqArcNo, s32 index, void *pos);
+s32 StartSoundAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index, Vec3 *pos);
+s32 PlayLevelSound(s32 seqArcNo, s32 index, s32 level);
+s32 PlaySoundByValueAt(s32 seqArcNo, s32 index, s32 value, void *pos);
+s32 StartSoundByValueAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index, s32 value, Vec3 *pos);
+s32 PlayLoopSoundAt(s32 seqArcNo, s32 index, Vec3 *pos);
+s32 PlayAreaSound(s32 index);
+s32 PlayAreaRampedSound(s32 index, s32 volume, s32 frames);
+s32 PlayAreaLoopSound(s32 index);
+void StopAreaSound(s32 index, s32 frames);
+s32 MoveAreaSoundVolume(s32 index, s32 volume, s32 frames);
+s32 PlayAreaSoundAt(s32 index, void *pos);
+s32 PlayAreaLevelSound(s32 index, s32 level);
+s32 PlayAreaLoopSoundAt(s32 index, Vec3 *pos);
+s32 PlayAreaSoundIfNotPlaying(s32 index);
+void ResetDragSound(void);
+s32 PlayDragSound(s32 length, s32 touchX);
+void SetupAmbient(s32 areaId, s32 a1);
+void SetAmbientTimeOfDay(s32 timeOfDay);
+void SetAmbientVariant(s32 variant);
+s32 GetAmbientVariant(void);
+void PlayAmbient(s32 timeOfDay, s32 variant);
+void MoveAmbientVolume(s32 volume, s32 frames);
+void StopAmbient(s32 frames);
+void UpdateAmbient(void);
+s32 PlayAmbientEffect(s32 index);
 
 #include "main/code_020208f4.h"
 
@@ -58,11 +62,11 @@ struct Unk0204474c;
 struct DogSoundEmitter;
 struct TuneRecorder;
 
-extern s16 data_0213ceb8;
-extern s16 data_0213cebc;
-extern struct Unk0204474c *data_021544d8;
-extern struct TuneRecorder data_021544dc;
+extern s16 gNotePitchStep;
+extern s16 gCenterNote;
+extern struct Unk0204474c *gDogTrickPattern;
+extern struct TuneRecorder gTuneRecorder;
 
-void func_02090988(void);
-s32 func_02090ac0(void);
-s32 func_02090c1c(void);
+void PlayRandomSequence(void);
+s32 UpdateSounds(void);
+s32 InitSoundPlayers(void);

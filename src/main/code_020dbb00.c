@@ -81,15 +81,15 @@ void ScoreDiscCatch(s32 catchKind) {
         case 0:
         case 1:
             ShowDcPoints(3, v8);
-            func_0208f08c(8, rank);
+            PlayAreaLevelSound(8, rank);
             break;
         case 2:
             ShowDcPoints(2, v8);
-            func_0208f08c(9, v8);
+            PlayAreaLevelSound(9, v8);
             break;
         case 3:
             ShowDcPoints(1, v8);
-            func_0208f08c(0xa, v8);
+            PlayAreaLevelSound(0xa, v8);
             break;
     }
     SetScriptLine(9);

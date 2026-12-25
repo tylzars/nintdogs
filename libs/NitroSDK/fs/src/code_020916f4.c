@@ -32,174 +32,175 @@
 #include "sound_archive_open_and_lookup.h"
 #include "data_0212941c.h"
 
-extern char *data_0213cf14[5];
+extern char *gMusicBoxNames[5];
 
-struct Unk02154578 data_02154578;
+struct MusicBoxPlayer gMusicBox;
 
-void func_02091b4c(void) {
-    struct Unk02154578 *v1;
-    s16 v2;
+void InitMusicBox(void) {
+    struct MusicBoxPlayer *box;
+    s16 boxNo;
 
-    v1 = &data_02154578;
-    v1->mUnk_04 = 0;
-    v1->mUnk_34 = 0;
-    v1->mUnk_38 = 0;
-    func_02070efc(&data_02154578.mUnk_08);
-    v1->mUnk_00 = 0;
-    v1->mUnk_3c = 0;
-    v1->mUnk_40 = 0;
-    for (v2 = 0; v2 < 5; v2++) {
-        v1->mUnk_0c[v2] = 0x28;
-        v1->mUnk_20[v2] = 0;
+    box = &gMusicBox;
+    box->mBoxNo = 0;
+    box->mIsLoaded = FALSE;
+    box->mIsTurned = FALSE;
+    func_02070efc(&gMusicBox.mHandle);
+    box->mData = NULL;
+    box->mPan = 0;
+    box->mIsPanFalling = FALSE;
+    for (boxNo = 0; boxNo < 5; boxNo++) {
+        box->mNoteProgress[boxNo] = 0x28;
+        box->mNoteIndices[boxNo] = 0;
     }
 }
 
-void func_02091aa8(struct MusicBoxData *a0, s32 a1) {
-    struct Unk02154578 *v1;
-    FSFile b0;
-    char b68[0x80];
+void LoadMusicBoxFile(struct MusicBoxData *data, s32 boxNo) {
+    struct MusicBoxPlayer *box;
+    FSFile file;
+    char path[0x80];
 
-    v1 = &data_02154578;
-    InitFile(&b0);
-    snprintf(b68, 0x80, "/Audio/%s.mbox", data_0213cf14[a1]);
-    if (FS_OpenFile(&b0, b68) == 0) {
+    box = &gMusicBox;
+    InitFile(&file);
+    snprintf(path, 0x80, "/Audio/%s.mbox", gMusicBoxNames[boxNo]);
+    if (FS_OpenFile(&file, path) == 0) {
         return;
     }
-    FS_ReadFile(&b0, a0, b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
-    v1->mUnk_00 = a0;
-    v1->mUnk_04 = a1;
-    v1->mUnk_34 = 1;
-    v1->mUnk_3c = 0;
-    v1->mUnk_40 = 0;
-    FS_CloseFile(&b0);
+    FS_ReadFile(&file, data, file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
+    box->mData = data;
+    box->mBoxNo = boxNo;
+    box->mIsLoaded = TRUE;
+    box->mPan = 0;
+    box->mIsPanFalling = FALSE;
+    FS_CloseFile(&file);
 }
 
-void func_02091784(s32 a0) {
-    struct Unk02154578 *v1;
-    struct MusicBoxData *v2;
-    struct MusicBoxNote *v3;
-    s32 v4;
-    s32 *v5;
-    s32 *v6;
-    struct NNSSndSeqPlayer **v7;
-    s16 *v8;
-    s32 *v9;
-    s32 v10;
-    s32 v11;
+// moves through the notes of the box by the turn amount, forwards or backwards
+void TurnMusicBox(s32 turn) {
+    struct MusicBoxPlayer *box;
+    struct MusicBoxData *data;
+    struct MusicBoxNote *note;
+    s32 boxNo;
+    s32 *progress;
+    s32 *noteIndex;
+    struct NNSSndSeqPlayer **handle;
+    s16 *pan;
+    s32 *panFalling;
+    s32 previous;
+    s32 seqIndex;
 
-    if (a0 == 0) {
+    if (turn == 0) {
         return;
     }
-    v1 = &data_02154578;
-    v4 = v1->mUnk_04;
-    if (v4 == 3) {
-        v1->mUnk_38 = 1;
+    box = &gMusicBox;
+    boxNo = box->mBoxNo;
+    if (boxNo == 3) {
+        box->mIsTurned = TRUE;
     }
-    v5 = v1->mUnk_0c;
-    v6 = v1->mUnk_20;
-    v7 = &v1->mUnk_08;
-    v11 = data_0212941c[v4];
-    v2 = v1->mUnk_00;
-    v5[v4] += a0;
-    v5 += v4;
-    v6 += v4;
-    v8 = &v1->mUnk_3c;
-    v9 = &v1->mUnk_40;
-    if (a0 > 0) {
-        v3 = &v2->mNotes[*v6];
-        while (*v5 >= v3->mDuration << 5) {
-            NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
-            NNS_SndPlayerSetVolume(v7, v3->mVolume);
-            NNS_SndPlayerWriteVariable(v7, 4, v3->mKey);
-            NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
-            *v8 = 0;
-            if (*v9 != 0) {
-                *v9 = 0;
+    progress = box->mNoteProgress;
+    noteIndex = box->mNoteIndices;
+    handle = &box->mHandle;
+    seqIndex = data_0212941c[boxNo];
+    data = box->mData;
+    progress[boxNo] += turn;
+    progress += boxNo;
+    noteIndex += boxNo;
+    pan = &box->mPan;
+    panFalling = &box->mIsPanFalling;
+    if (turn > 0) {
+        note = &data->mNotes[*noteIndex];
+        while (*progress >= note->mDuration << 5) {
+            NNS_SndArcPlayerStartSeqArc(handle, 0x1e, seqIndex);
+            NNS_SndPlayerSetVolume(handle, note->mVolume);
+            NNS_SndPlayerWriteVariable(handle, 4, note->mKey);
+            NNS_SndPlayerWriteVariable(handle, 2, note->mUnk_06);
+            *pan = 0;
+            if (*panFalling != 0) {
+                *panFalling = 0;
             } else {
-                *v9 = 1;
+                *panFalling = 1;
             }
-            *v5 -= v3->mDuration << 5;
-            (*v6)++;
-            if (*v6 >= v2->mNoteCount) {
-                *v6 = 0;
+            *progress -= note->mDuration << 5;
+            (*noteIndex)++;
+            if (*noteIndex >= data->mNoteCount) {
+                *noteIndex = 0;
             }
-            v3 = &v2->mNotes[*v6];
+            note = &data->mNotes[*noteIndex];
         }
-        if (*v9 == 0) {
-            *v8 += 0xf;
-            if (*v8 > 0x3f) {
-                *v8 = 0x3f;
-                *v9 = 1;
+        if (*panFalling == 0) {
+            *pan += 0xf;
+            if (*pan > 0x3f) {
+                *pan = 0x3f;
+                *panFalling = 1;
             }
         } else {
-            *v8 -= 0xf;
-            if (*v8 < -0x40) {
-                *v8 = -0x40;
-                *v9 = 0;
+            *pan -= 0xf;
+            if (*pan < -0x40) {
+                *pan = -0x40;
+                *panFalling = 0;
             }
         }
-        func_02070d7c(v7, 0xffff, *v8);
-    } else if (a0 < 0) {
-        while (*v5 <= 0) {
-            if (*v6 > 0) {
-                v10 = *v6 - 1;
+        func_02070d7c(handle, 0xffff, *pan);
+    } else if (turn < 0) {
+        while (*progress <= 0) {
+            if (*noteIndex > 0) {
+                previous = *noteIndex - 1;
             } else {
-                v10 = v2->mNoteCount - 1;
+                previous = data->mNoteCount - 1;
             }
-            v3 = &v2->mNotes[v10];
-            NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
-            NNS_SndPlayerSetVolume(v7, v3->mVolume);
-            NNS_SndPlayerWriteVariable(v7, 4, v3->mKey);
-            NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
-            *v8 = 0;
-            if (*v9 != 0) {
-                *v9 = 0;
+            note = &data->mNotes[previous];
+            NNS_SndArcPlayerStartSeqArc(handle, 0x1e, seqIndex);
+            NNS_SndPlayerSetVolume(handle, note->mVolume);
+            NNS_SndPlayerWriteVariable(handle, 4, note->mKey);
+            NNS_SndPlayerWriteVariable(handle, 2, note->mUnk_06);
+            *pan = 0;
+            if (*panFalling != 0) {
+                *panFalling = 0;
             } else {
-                *v9 = 1;
+                *panFalling = 1;
             }
-            *v5 += v3->mDuration << 5;
-            *v6 = v10;
+            *progress += note->mDuration << 5;
+            *noteIndex = previous;
         }
-        if (*v9 == 0) {
-            *v8 -= 0xf;
-            if (*v8 < -0x40) {
-                *v8 = 0;
-                *v9 = 1;
+        if (*panFalling == 0) {
+            *pan -= 0xf;
+            if (*pan < -0x40) {
+                *pan = 0;
+                *panFalling = 1;
             }
         } else {
-            *v8 += 0xf;
-            if (*v8 > 0x3f) {
-                *v8 = 0x3f;
-                *v9 = 0;
+            *pan += 0xf;
+            if (*pan > 0x3f) {
+                *pan = 0x3f;
+                *panFalling = 0;
             }
         }
-        func_02070d7c(v7, 0xffff, *v8);
+        func_02070d7c(handle, 0xffff, *pan);
     }
 }
 
-void func_02091710(void) {
-    struct Unk02154578 *v1;
-    struct NNSSndSeqPlayer **v2;
+void UpdateMusicBox(void) {
+    struct MusicBoxPlayer *box;
+    struct NNSSndSeqPlayer **handle;
 
-    v1 = &data_02154578;
-    if (v1->mUnk_34 == 0) {
+    box = &gMusicBox;
+    if (box->mIsLoaded == 0) {
         return;
     }
-    if (v1->mUnk_38 == 0) {
-        v2 = &v1->mUnk_08;
-        if (v1->mUnk_04 == 3 && *v2) {
-            func_02070f88(v2, 0xa);
-            NNS_SndHandleReleaseSeq(v2);
+    if (box->mIsTurned == 0) {
+        handle = &box->mHandle;
+        if (box->mBoxNo == 3 && *handle) {
+            func_02070f88(handle, 0xa);
+            NNS_SndHandleReleaseSeq(handle);
         }
     }
-    v1->mUnk_38 = 0;
+    box->mIsTurned = FALSE;
 }
 
-void func_020916f4(void) {
-    struct Unk02154578 *v1;
+void CloseMusicBox(void) {
+    struct MusicBoxPlayer *box;
 
-    v1 = &data_02154578;
-    if (v1->mUnk_34 != 0) {
-        v1->mUnk_34 = 0;
+    box = &gMusicBox;
+    if (box->mIsLoaded != 0) {
+        box->mIsLoaded = FALSE;
     }
 }

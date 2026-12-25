@@ -264,8 +264,8 @@ void InitWalkMap(void *heap) {
         if (gWalkMap->mUnk_36c4->mUnk_2316 != 0) {
             gWalkMap->mUnk_36c4->mUnk_2316 = 0;
         } else {
-            func_0208e084(0x1b, 0x7f, 0);
-            func_0208dae8(2);
+            PlayMusicEx(0x1b, 0x7f, 0);
+            SetMusicMode(2);
         }
     } else {
         ResetWalkRoute();
@@ -277,7 +277,7 @@ void InitWalkMap(void *heap) {
         gWalkMap->mUnk_36c4->mUnk_2314 = 5;
         gWalkMap->mUnk_36c4->mUnk_22a5 = 0;
         gWalkMap->mUnk_36c4->mUnk_2316 = 0;
-        func_0208e084(0x1b, 0x7f, 0);
+        PlayMusicEx(0x1b, 0x7f, 0);
         gWalkMap->mUnk_36c4->mUnk_2317 = 1;
         gWalkMap->mUnk_36c4->mUnk_2318 = 0;
         gWalkMap->mUnk_36c4->mUnk_2319 = 0;
@@ -1174,7 +1174,7 @@ void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY) {
         prevX = *x;
         prevY = *y;
         if (gWalkMap->mUnk_36c4->mUnk_08 >= gWalkMap->mUnk_24) {
-            func_0208efe4(3);
+            PlayAreaSoundIfNotPlaying(3);
             return;
         }
         if (goalX - prevX >= -1 && goalX - prevX <= 1 && goalY - prevY >= -1 && goalY - prevY <= 1) {
@@ -1794,13 +1794,13 @@ void UpdateWalkRouteDraw(void) {
     if ((touch->mFlags & 2) && button == 0) {
         ResetWalkRoute();
         gWalkMap->mUnk_33b9 = 20;
-        func_0208f350(2);
+        PlayAreaSound(2);
         return;
     }
     if ((touch->mFlags & 2) && button == 1) {
         gWalkMap->mUnk_36c8 = 0;
         gWalkMap->mUnk_33b8 = 20;
-        func_0208ff8c(4);
+        PlayCommonSound(4);
         return;
     }
     if (touch->mFlags & 1) {
@@ -1846,7 +1846,7 @@ void UpdateWalkRouteDraw(void) {
             countOrAtEdge = gWalkMap->mUnk_36c4->mUnk_08;
             ExtendWalkRouteTo(&gWalkMap->mUnk_36c4->mUnk_00, &gWalkMap->mUnk_36c4->mUnk_01, tileX, tileY);
             if (gWalkMap->mUnk_36c4->mUnk_08 > countOrAtEdge) {
-                func_0208ef10(gWalkMap->mUnk_36c4->mUnk_08 - countOrAtEdge, touchX);
+                PlayDragSound(gWalkMap->mUnk_36c4->mUnk_08 - countOrAtEdge, touchX);
             }
         }
     }
@@ -1884,7 +1884,7 @@ void UpdateWalkRouteDraw(void) {
                         gWalkMap->mUnk_20 = 1;
                         gWalkMap->mUnk_12f4 = 0;
                     }
-                    func_0208efe4(1);
+                    PlayAreaSoundIfNotPlaying(1);
                     return;
                 }
                 gWalkMap->mUnk_12f4 = 0;
@@ -2093,7 +2093,7 @@ void UpdateWalkRouteConfirm(void) {
         }
         PickWalkMarkStops();
         PickWalkRandomStops();
-        func_0208dae8(1);
+        SetMusicMode(1);
         return;
     }
     if (gWalkMap->mUnk_36cc == 2) {
@@ -2280,7 +2280,7 @@ void UpdateWalkAlongRoute(void) {
                         }
                         func_0202816c(dog)->mWalkStepMax = j;
                         func_02028174(dog);
-                        func_0208df98(0xb4);
+                        StopMusic(0xb4);
                         handled = 1;
                         break;
                     case 1:
@@ -2325,7 +2325,7 @@ void UpdateWalkAlongRoute(void) {
                             gWalkMap->mUnk_33a0 = *PickRandomItem(func_02027c48(dog), 0, 0);
                         }
                         func_02028fd4(dog, 0x53, 1);
-                        func_0208deb4(0, 0x96);
+                        MoveMusicVolumeEx(0, 0x96);
                         i = 4;
                         handled = 1;
                     }
@@ -2412,7 +2412,7 @@ void UpdateWalkAlongRoute(void) {
                     gWalkMap->mUnk_36c4->mUnk_2315 = 1;
                     StopRoadProgress();
                     handled = 1;
-                    func_0208dae8(4);
+                    SetMusicMode(4);
                     i = 7;
                 }
             }
@@ -2424,7 +2424,7 @@ void UpdateWalkAlongRoute(void) {
                     gWalkMap->mUnk_36c4->mUnk_2315 = 1;
                     StopRoadProgress();
                     handled = 1;
-                    func_0208dae8(3);
+                    SetMusicMode(3);
                     i = 7;
                 }
             }
@@ -3139,7 +3139,7 @@ void SetWalkRoadItemReached(void) {
     }
     route2 = gWalkMap->mUnk_36c4;
     route2->mUnk_2314 -= 3;
-    func_0208f350(0xa);
+    PlayAreaSound(0xa);
 }
 
 void SetWalkEventReady(void) {

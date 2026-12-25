@@ -173,7 +173,7 @@ void StartAgilityRun(void) {
     StartFieldLeave(data_02159e94, 0);
     soundId = GetAgLevelSoundId();
     if (soundId >= 0) {
-        func_0208e084(soundId, 0x7f, 0);
+        PlayMusicEx(soundId, 0x7f, 0);
     }
     OpenAgPoint();
     data_02159e94->mUnk_68 = 0;
@@ -259,7 +259,7 @@ void UpdateAgilityRunCourse(struct Unk0203b934_108 *control) {
                 control->mUnk_66++;
                 if (control->mUnk_66 >= obstacleCount) {
                     control->mUnk_6a = 1;
-                    func_0208f350(0xc);
+                    PlayAreaSound(0xc);
                 }
             }
         }
@@ -269,7 +269,7 @@ void UpdateAgilityRunCourse(struct Unk0203b934_108 *control) {
                 control->mUnk_68 = frames + 1;
                 if (control->mUnk_68 >= 0x1770) {
                     control->mUnk_6a = 2;
-                    func_0208f350(7);
+                    PlayAreaSound(7);
                 }
             }
         }

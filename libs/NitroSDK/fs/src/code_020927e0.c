@@ -64,11 +64,11 @@ void func_0209281c(void) {
 }
 
 void func_020927e0(void) {
-    data_021545bc.mUnk_00 = 0;
-    data_021545bc.mUnk_04 = 0;
-    data_021545bc.mUnk_08 = 0xffff;
-    data_021545bc.mUnk_0c = 0;
-    data_021545bc.mUnk_10 = 0xffff;
-    data_021545bc.mUnk_14 = 0x7fff;
-    data_021545bc.mUnk_18 = 0;
+    data_021545bc.mPrevRecency = 0;
+    data_021545bc.mRecency = 0;
+    data_021545bc.mFramesSinceCue = 0xffff;
+    data_021545bc.mIsCuePending = 0;
+    data_021545bc.mCueDelayTimer = 0xffff;
+    data_021545bc.mPendingCue = 0x7fff;
+    data_021545bc.mIsLongCue = 0;
 }

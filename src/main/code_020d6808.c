@@ -972,7 +972,7 @@ s32 LoadField(void *args) {
     soundKind = soundSetup->mUnk_00;
     switch (soundKind) {
         case 0xa:
-            func_0208d438(0x1f, 0x7f);
+            PlayJingleAndLowerMusic(0x1f, 0x7f);
             break;
         case 0:
             activity = soundSetup->mUnk_0c + 1;
@@ -984,16 +984,16 @@ s32 LoadField(void *args) {
                 case 0xd:
                     break;
                 case 0xe:
-                    func_0208d438(0x1f, 0x7f);
+                    PlayJingleAndLowerMusic(0x1f, 0x7f);
                     break;
                 case 8:
                     if (IsInteriorOrderPending() != 0) {
-                        func_0208d438(0x1f, 0x7f);
+                        PlayJingleAndLowerMusic(0x1f, 0x7f);
                     }
                     break;
                 case 0xc:
                     if (soundSetup->mUnk_12 != 0) {
-                        func_0208d438(0x1f, 0x7f);
+                        PlayJingleAndLowerMusic(0x1f, 0x7f);
                     }
                     break;
                 case 1:
@@ -1005,12 +1005,12 @@ s32 LoadField(void *args) {
                 case 7:
                 default:
                     if (GetLastActivityDogSlot() >= 0) {
-                        func_0208d438(0x1f, 0x7f);
+                        PlayJingleAndLowerMusic(0x1f, 0x7f);
                     }
                     break;
             }
             if (IsTitlePending() != 0) {
-                func_0208e084(0, 0x46, 0);
+                PlayMusicEx(0, 0x46, 0);
             }
             break;
         case 0xc:
@@ -1018,33 +1018,33 @@ s32 LoadField(void *args) {
             switch (slotValue) {
                 default:
                     if (slotValue == 2) {
-                        func_0208e084(0x23, 0x7f, 0);
+                        PlayMusicEx(0x23, 0x7f, 0);
                     }
                     break;
                 case 1:
-                    func_0208e084(0x24, 0x7f, 0);
+                    PlayMusicEx(0x24, 0x7f, 0);
                     break;
                 case 0:
-                    func_0208e084(0x22, 0x7f, 0);
+                    PlayMusicEx(0x22, 0x7f, 0);
                     break;
             }
             break;
         case 7:
-            func_0208e084(0x1b, 0x7f, 0);
+            PlayMusicEx(0x1b, 0x7f, 0);
             break;
         case 1:
         case 3:
         case 4:
-            func_0208e084(5, 0x64, 0);
-            func_0208f2fc(0, 0x64, 0x3c);
+            PlayMusicEx(5, 0x64, 0);
+            PlayAreaRampedSound(0, 0x64, 0x3c);
             break;
         case 0xc002:
-            func_0208e00c();
-            func_0208f2fc(0, 0x6e, 0x3c);
+            PlayAreaMusic();
+            PlayAreaRampedSound(0, 0x6e, 0x3c);
             break;
         case 0x8003:
-            func_0208e084(5, 0x7f, 0);
-            func_0208f2fc(0, 0x50, 0x3c);
+            PlayMusicEx(5, 0x7f, 0);
+            PlayAreaRampedSound(0, 0x50, 0x3c);
             break;
         case 0x11:
             eventKind = soundSetup->mUnk_1a;

@@ -2254,7 +2254,7 @@ void func_0200d20c(struct DogObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0208e824(0x3c);
+    PlayAmbientEffect(0x3c);
     func_02029248(a0);
     func_0203e5e8(a0, 0x47a);
     if (gFieldSetup->mUnk_00 != 0) {
@@ -2516,7 +2516,7 @@ void func_0200c8c4(struct DogObject *a0) {
         return;
     }
     if (gFieldSetup->mUnk_00 == 9) {
-        func_0208deb4(0x7f, 0x3c);
+        MoveMusicVolumeEx(0x7f, 0x3c);
     }
     if (IsDogDoingTrick(a0, 0x46) != 0) {
         func_02029248(a0);

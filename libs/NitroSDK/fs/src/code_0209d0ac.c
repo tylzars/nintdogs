@@ -460,7 +460,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                 itemIndex = 0;
             }
             slot = GetScrollListRowSlot(&scene->mList, row);
-            func_0208ff8c(0x21);
+            PlayCommonSound(0x21);
             SetCellImage(2, slot + 0x14, GetCellImage(2, 0x19));
             SetCellOffset(2, scene->mPressCell, 0, (s16) (row * 0x30));
             SetCellVisible(2, scene->mPressCell, 1);

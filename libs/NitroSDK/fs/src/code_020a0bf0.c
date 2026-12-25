@@ -213,10 +213,10 @@ void UpdateScrollListInput(struct ScrollList *list) {
             SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), 0);
             SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 4), 1);
             if (pressedUp != 0) {
-                func_0208ff8c(0x27);
+                PlayCommonSound(0x27);
             }
         } else if (pressedUp != 0) {
-            func_0208ff8c(0x1f);
+            PlayCommonSound(0x1f);
         }
     } else if ((onDown != 0 && list->mIsButtonHeld != 0) || pressedDown != 0) {
         list->mIsButtonHeld = TRUE;
@@ -226,10 +226,10 @@ void UpdateScrollListInput(struct ScrollList *list) {
             SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, 0);
             SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 1), 1);
             if (pressedDown != 0) {
-                func_0208ff8c(0x27);
+                PlayCommonSound(0x27);
             }
         } else if (pressedDown != 0) {
-            func_0208ff8c(0x1f);
+            PlayCommonSound(0x1f);
         }
     } else {
         if (firstRect + 2 == rect && (gTouchState.mFlags & 2) != 0) {

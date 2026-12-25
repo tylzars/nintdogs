@@ -30,7 +30,7 @@ void UpdateDogState1159(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0208dae8(1);
+    SetMusicMode(1);
     coin = PickRandomBelow_inline(2);
     switch (coin) {
         default:
@@ -58,7 +58,7 @@ void UpdateDogState1160(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0208dae8(1);
+    SetMusicMode(1);
     coin = PickRandomBelow_inline(2);
     switch (coin) {
         default:
@@ -139,7 +139,7 @@ void UpdateDogState1163(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0208dae8(1);
+    SetMusicMode(1);
     coin = PickRandomBelow_inline(2);
     switch (coin) {
         default:

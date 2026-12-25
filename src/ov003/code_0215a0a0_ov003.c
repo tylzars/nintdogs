@@ -26,7 +26,7 @@ void func_ov003_0215a9e8(struct DogObject *a0) {
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x46, data_021384b0[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x47, data_021384b0[a0->mDogIndex]);
     ClearDogTrickCandidate(a0);
-    func_0208ff8c(0x51);
+    PlayCommonSound(0x51);
 }
 
 void func_ov003_0215a8e0(struct DogObject *a0) {

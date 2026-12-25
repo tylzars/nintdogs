@@ -116,7 +116,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             OpenMessageWindow(2, 0xc31, NULL, GetFieldTagText, NULL);
             return;
         case 4:
-            func_02090460(0x45, 0);
+            PlaySoundIfNotPlaying(0x45, 0);
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
@@ -125,7 +125,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             return;
         case 5:
             if (gMessageWindow->mUnk_ac != 0) {
-                func_0208ff8c(0x29);
+                PlayCommonSound(0x29);
             }
             if (gMessageWindow->mIsClosed == 0) {
                 return;
@@ -347,7 +347,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             OpenMessageWindow(2, 0xc50, NULL, GetFieldTagText, NULL);
             return;
         case 0x14:
-            func_02090460(0x46, 0);
+            PlaySoundIfNotPlaying(0x46, 0);
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }

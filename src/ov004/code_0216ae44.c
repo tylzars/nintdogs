@@ -60,7 +60,7 @@ void func_ov004_0216b258(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11b;
     StopDogMotionQuick(a0);
     func_02025ba0(a0);
-    func_0208dae8(5);
+    SetMusicMode(5);
 }
 
 void func_ov004_0216b220(struct DogObject *a0) {

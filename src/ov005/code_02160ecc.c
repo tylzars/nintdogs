@@ -150,7 +150,7 @@ void UpdateBath(void) {
         if (finishedWork->mUnk_88 == 0) {
             finishedWork->mUnk_88 = 1;
             gBath->mUnk_8c = 0xb4;
-            func_0208df98(0xb4);
+            StopMusic(0xb4);
         }
     } else {
         SetBathEmitter55Emitting(0);
@@ -169,7 +169,7 @@ void UpdateBath(void) {
     shakeFrames = gBath->mUnk_78;
     if (shakeFrames > 0x13 && shakeFrames < 0x45 && foamTotal < 0x1000) {
         SetBathEmitters56And57Emitting(1);
-        func_0208f2a4(1);
+        PlayAreaLoopSound(1);
     } else {
         SetBathEmitters56And57Emitting(0);
     }
@@ -688,7 +688,7 @@ void UpdateBathRinse(void) {
         }
     }
     if (hasSound != 0) {
-        func_0208f2a4(0);
+        PlayAreaLoopSound(0);
     }
     gBathEmitters->mRinsedPartMask = 0;
 }

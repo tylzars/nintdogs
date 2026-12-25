@@ -32,6 +32,7 @@
 #include "code_02093754.h"
 #include "code_0207d6f4.h"
 #include "sin_cos_table.h"
+#include "code_0208e824.h"
 
 #pragma define_section DTCM ".dtcm" abs32 RWX
 #pragma section DTCM begin
@@ -288,7 +289,7 @@ s32 func_02096518(void) {
             v2 = func_02094814(data_021545d8, data_0215465c, &data_02154658, 0, data_021545fc);
             func_02097a2c(data_02154608, 1, 0, 0x1f40, 0, data_02154658);
             func_02097ac0(0x39, 1, 0x3c, data_02154608);
-            NNS_SndArcPlayerStartSeqArc(&data_0215460c, 0x13, 0x7c);
+            NNS_SndArcPlayerStartSeqArc(&data_0215460c, SEQ_ARC_COMMON, 0x7c);
             NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
             if (v2 == 0) {
                 func_020958c8(data_0215483c, data_0213d174, 0);
@@ -312,7 +313,7 @@ s32 func_02096518(void) {
 void func_0209649c(void) {
     func_02097a2c(data_02154608, 1, 0, 0x1f40, 0, data_02154658);
     func_02097ac0(0x39, 1, 0x3c, data_02154608);
-    NNS_SndArcPlayerStartSeqArc(&data_0215460c, 0x13, 0x7c);
+    NNS_SndArcPlayerStartSeqArc(&data_0215460c, SEQ_ARC_COMMON, 0x7c);
     NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
 }
 
@@ -364,7 +365,7 @@ static inline void func_020959b8_inline3(void) {
 static inline void func_020959b8_inline4(void) {
     func_02097a2c(data_02154608, 1, 0, 0x1f40, 0, data_02154658);
     func_02097ac0(0x39, 1, 0x3c, data_02154608);
-    NNS_SndArcPlayerStartSeqArc(&data_0215460c, 0x13, 0x7c);
+    NNS_SndArcPlayerStartSeqArc(&data_0215460c, SEQ_ARC_COMMON, 0x7c);
     NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
 }
 

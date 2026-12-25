@@ -104,7 +104,7 @@ void func_020bb734(struct Unk020b89fc *a0) {
             case 3:
                 v2 = func_020b29bc(-1);
                 if (v2 != -1) {
-                    func_0208ff8c(0x4f);
+                    PlayCommonSound(0x4f);
                     func_020b95d0(a0, 4, v2, 0);
                     func_020b95a8(a0);
                 }
@@ -112,12 +112,12 @@ void func_020bb734(struct Unk020b89fc *a0) {
             case 4:
                 v2 = func_020b29bc(a0->mUnk_3e);
                 if (v2 == -1) {
-                    func_0208ff8c(0x50);
+                    PlayCommonSound(0x50);
                     v4 = func_020bb734_inline2();
                     func_020b95d0(a0, v4, -1, 0);
                     func_020b95a8(a0);
                 } else {
-                    func_0208ff8c(0x4f);
+                    PlayCommonSound(0x4f);
                     func_020b95d0(a0, 4, v2, 0);
                     func_020b95a8(a0);
                 }

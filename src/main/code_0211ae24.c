@@ -102,7 +102,7 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     func_020f97b8();
     func_020f9874();
     SetKeepTouchEnabled(0);
-    func_0208ff8c(0x2b);
+    PlayCommonSound(0x2b);
 }
 
 void NopUpdateOptionTopScene(void) {}
@@ -186,7 +186,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             PressButton(button, touchX, touchY);
             scene->mState = 2;
             SetKeepTouchEnabled(0);
-            func_0208ff8c(0x14);
+            PlayCommonSound(0x14);
             break;
         case 2:
             if (UpdateButton(&scene->mButtons[scene->mChoice]) == NULL) {
@@ -209,7 +209,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                 return;
             }
             *savedChoice = -1;
-            func_0208ff8c(0x2c);
+            PlayCommonSound(0x2c);
             func_02003c00(0x14);
             break;
         case 4:

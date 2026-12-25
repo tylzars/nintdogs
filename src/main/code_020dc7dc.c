@@ -134,9 +134,9 @@ void StartFieldLeave(struct Unk0203b934_108 *control, s32 screens) {
     if (screens & 1) {
         func_02003bd4();
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-            func_0208ff8c(0x28);
+            PlayCommonSound(0x28);
         } else {
-            func_0208ff8c(0x44);
+            PlayCommonSound(0x44);
         }
     } else if (screens & 2) {
         func_02003c00(0x14);

@@ -102,7 +102,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                             scene->mKind = i;
                             scene->mNextState = BEST_RECORDS_STATE_PRESS;
                             SetKeepTouchEnabled(FALSE);
-                            func_0208ff8c(2);
+                            PlayCommonSound(2);
                         }
                     }
                 }
@@ -119,7 +119,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                 scene->mNextState = BEST_RECORDS_STATE_LEAVE;
                 func_020f9800();
                 NNS_FndFreeByStateToFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
-                func_0208ff8c(0x3b);
+                PlayCommonSound(0x3b);
             }
             break;
         case BEST_RECORDS_STATE_OPEN_BUTTONS:
@@ -146,7 +146,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             if (riseDone != 0) {
                 scene->mNextState = BEST_RECORDS_STATE_OPEN_BG;
                 PrintBestRecords(scene);
-                func_0208ff8c(0x39);
+                PlayCommonSound(0x39);
             }
             break;
         case BEST_RECORDS_STATE_OPEN_BG:
@@ -192,7 +192,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                 scene->mNextState = BEST_RECORDS_STATE_CLOSE_OBJ;
                 func_020f9800();
                 SetKeepTouchEnabled(FALSE);
-                func_0208ff8c(0x3a);
+                PlayCommonSound(0x3a);
             }
             break;
         case BEST_RECORDS_STATE_CLOSE_OBJ:
@@ -224,7 +224,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             if (hideDone != 0) {
                 scene->mNextState = BEST_RECORDS_STATE_CLOSE_BUTTONS;
                 func_020f9874();
-                func_0208ff8c(0x38);
+                PlayCommonSound(0x38);
             }
             break;
         case BEST_RECORDS_STATE_CLOSE_BUTTONS:

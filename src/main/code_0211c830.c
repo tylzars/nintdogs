@@ -372,7 +372,7 @@ void UpdateRoadScenery(void) {
                 gRoad->mUnk_10 = 0;
                 gRoad->mUnk_14 = gRoad->mUnk_18;
                 gRoad->mUnk_12 = -1;
-                func_0208ee78(gRoad->mUnk_14);
+                SetAmbientVariant(gRoad->mUnk_14);
             }
         }
     }
@@ -504,7 +504,7 @@ void UpdateRoadEffect(void) {
                 gRoad->mUnk_3c = NULL;
             }
             RemoveUntouchedRoadEffect();
-            func_0208f350(4);
+            PlayAreaSound(4);
             gRoad->mUnk_42 = 1;
         }
     } else {
@@ -583,7 +583,7 @@ void SetupRoadArea(s32 area) {
             }
         }
     }
-    func_0208ee78(gRoad->mUnk_14);
+    SetAmbientVariant(gRoad->mUnk_14);
 }
 
 void RequestRoadArea(s32 area) {

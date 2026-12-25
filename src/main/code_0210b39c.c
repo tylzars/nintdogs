@@ -448,9 +448,9 @@ static inline void func_0210b9e8_inline(struct ItemObject *a0) {
         a0->mStatus.mReactionOverride = 2;
     }
     if (v1->mWindAmount > 0) {
-        func_0208d030(v2);
+        SetItemMusicSpeed(v2);
     } else {
-        func_0208d030(0);
+        SetItemMusicSpeed(0);
     }
 }
 

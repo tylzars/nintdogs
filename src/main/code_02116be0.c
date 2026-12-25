@@ -171,7 +171,7 @@ void PlayRecordFromArm(struct ItemObject *item) {
                 }
             }
             if (player->mUseSeqSound != 0) {
-                func_0208cdac(item->mStatus.mKind, (s16) soundPos);
+                StartRecordSoundAt(item->mStatus.mKind, (s16) soundPos);
                 return;
             }
             StartVoiceRecording((s16) soundPos);

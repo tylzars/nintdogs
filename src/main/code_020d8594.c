@@ -547,7 +547,7 @@ static inline void StartSaveDataReset(struct BootScreen *screen) {
         screen->mState = 5;
         screen->mStateFrames = 0;
         OpenMessageWindow(1, 0x835, 1, NULL, NULL);
-        func_0208ff8c(0x43);
+        PlayCommonSound(0x43);
         InvalidateSaveEntry(0, 0, 0);
         StartSaveQueue();
         QueueSaveEntry(0, 0, 0, 1);
@@ -569,7 +569,7 @@ void UpdateBootScreen(void) {
             }
             screen->mState = 1;
             screen->mStateFrames = 0;
-            func_02090988();
+            PlayRandomSequence();
             break;
         case 1:
             func_020c82a0();
@@ -635,7 +635,7 @@ void UpdateBootScreen(void) {
                 screen->mState = 10;
                 screen->mStateFrames = 0;
                 CloseMessageWindow();
-                func_0208ff28(0x43, 0x1e);
+                StopCommonSound(0x43, 0x1e);
             } else {
                 screen->mState = 7;
                 screen->mStateFrames = 0;
@@ -651,7 +651,7 @@ void UpdateBootScreen(void) {
             screen->mState = 10;
             screen->mStateFrames = 0;
             CloseMessageWindow();
-            func_0208ff28(0x43, 0x1e);
+            StopCommonSound(0x43, 0x1e);
             break;
         case 8: {
             s32 intact;
@@ -693,7 +693,7 @@ void UpdateBootScreen(void) {
                 screen->mStateFrames = 0;
                 WriteAllSaveFooters(TRUE);
                 OpenMessageWindow(1, 0x835, 1, NULL, NULL);
-                func_0208ff8c(0x43);
+                PlayCommonSound(0x43);
                 QueueAllSaveData(1);
             }
             break;
@@ -1958,13 +1958,13 @@ s32 func_020d85bc(void) {
     pos.y = 0x9000;
     pos.z = depth;
     ComputeViewPos(camera, &pos, &worldPos);
-    func_0208fc74(0x31, 2, &worldPos);
+    PlaySoundAt(0x31, 2, &worldPos);
     depth2 = gField->mUnk_10;
     pos.x = -0x6000;
     pos.y = 0;
     pos.z = depth2;
     ComputeViewPos(camera, &pos, &worldPos);
-    return func_0208fc74(0x31, 3, &worldPos);
+    return PlaySoundAt(0x31, 3, &worldPos);
 }
 
 s32 func_020d8594(void) {

@@ -95,7 +95,7 @@ void UpdateTimeOfDay(void) {
     if (timeOfDay == gPrevTimeOfDay) {
         return;
     }
-    func_0208ee94((u16) timeOfDay);
+    SetAmbientTimeOfDay((u16) timeOfDay);
     gPrevTimeOfDay = gTimeOfDay;
 }
 

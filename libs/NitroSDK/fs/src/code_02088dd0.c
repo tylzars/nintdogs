@@ -107,11 +107,11 @@ void InitSound(struct Unk0207d42cB **parentHeap) {
     work->mChimeFrames = 0;
     gSoundWork.mScreenSoundKind = -1;
     gSoundWork.mUnk_40 = 0;
-    func_0208e408();
-    func_02090c1c();
+    InitMusic();
+    InitSoundPlayers();
     InitItemSound();
-    func_02091590();
-    func_02091b4c();
+    InitTuneRecorder();
+    InitMusicBox();
     func_020927e0();
     func_0207306c(0x1b, work->mHeap);
     SaveHeapLevel_inline(0);
@@ -150,7 +150,7 @@ void LoadAreaSound(s32 areaId) {
     func_02070b98(7, (s16) areaId);
     func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
     gSoundWork.mSeqHeapLevel = -1;
-    func_0208fd08(0x64);
+    SetTalkVolumePercent(0x64);
     gItemSoundWork.mRecordKind = -1;
     gItemSoundWork.mUnk_06 = -1;
     gSoundWork.mScreenSoundKind = -1;
@@ -164,7 +164,7 @@ void LoadAreaSound(s32 areaId) {
             func_0207306c(0x37, heap);
         } else if ((areaBit & 0x3e000) != 0) {
             if (gSoundWork.mUnk_40 != 0) {
-                func_0208e084(0x26, 0x7f, 0);
+                PlayMusicEx(0x26, 0x7f, 0);
                 func_0207306c(0x3d, heap);
             } else {
                 func_0207306c(0x37, heap);
@@ -173,7 +173,7 @@ void LoadAreaSound(s32 areaId) {
     } else {
         if (areaId == 0x18) {
             func_0207306c(0x4a, subHeap);
-            func_0208efcc();
+            ResetDragSound();
         }
         if (groupNo != 0xff) {
             func_0207306c(groupNo, heap);
@@ -189,21 +189,21 @@ void LoadAreaSound(s32 areaId) {
         func_020719e8(NNS_SndHeapAlloc(heap, 0x1000, NULL, NULL, 0), 0x1000, 0, 0x7d00, 0x3c);
     }
     SoundSaveHeapLevel_inline(1);
-    func_0208eea4(areaId, 1);
+    SetupAmbient(areaId, 1);
     switch (areaId) {
         case 0x1c:
-            func_0208e084(0x1c, 0x7f, 0);
+            PlayMusicEx(0x1c, 0x7f, 0);
             break;
         case 0x1e:
-            func_0208e084(0x17, 0x7f, 0x12c);
-            func_020906e8(0x44, 1, 0x7f, 0x3c);
+            PlayMusicEx(0x17, 0x7f, 0x12c);
+            PlayRampedSound(0x44, 1, 0x7f, 0x3c);
             break;
         case 0x1d:
-            func_0208e084(0x17, 0x7f, 0x12c);
+            PlayMusicEx(0x17, 0x7f, 0x12c);
             break;
         case 0x1b:
-            func_0208f350(4);
-            func_0208e084(0x7c, 0x7f, 0);
+            PlayAreaSound(4);
+            PlayMusicEx(0x7c, 0x7f, 0);
             break;
         case 0:
         case 1:
@@ -227,7 +227,7 @@ void StartScreenSound(s32 kind) {
     u32 hour;
 
     gSoundWork.mScreenSoundKind = kind;
-    func_0208fd08(0x64);
+    SetTalkVolumePercent(0x64);
     gItemSoundWork.mRecordKind = -1;
     gItemSoundWork.mUnk_06 = -1;
     data_02154350.mUnk_10c = 0;
@@ -235,7 +235,7 @@ void StartScreenSound(s32 kind) {
         case 0:
             RestoreSoundHeapLevel(0);
             gSoundWork.mAreaId = 0x1d;
-            func_0208e084(0x7d, 0x7f, 0);
+            PlayMusicEx(0x7d, 0x7f, 0);
             return;
         case 1:
             func_0207306c(0x50, gSoundWork.mHeap);
@@ -251,26 +251,26 @@ void StartScreenSound(s32 kind) {
             hour = data_0214d750->mUnk_2c.mHour;
             func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
             gSoundWork.mSeqHeapLevel = -1;
-            func_0208fd08(0x64);
+            SetTalkVolumePercent(0x64);
             RestoreSoundHeapLevel(0);
             func_0207306c(0x4f, gSoundWork.mHeap);
             SoundSaveHeapLevel_inline(1);
-            func_0208e084(0x17, 0x7f, 0x12c);
+            PlayMusicEx(0x17, 0x7f, 0x12c);
             if (hour >= 7 && hour <= 0x13) {
-                func_020906e8(0x44, 0, 0x7f, 0x3c);
+                PlayRampedSound(0x44, 0, 0x7f, 0x3c);
                 return;
             }
-            func_020906e8(0x44, 1, 0x7f, 0x3c);
+            PlayRampedSound(0x44, 1, 0x7f, 0x3c);
             return;
         case 4:
             func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
             gSoundWork.mSeqHeapLevel = -1;
-            func_0208fd08(0x64);
+            SetTalkVolumePercent(0x64);
             RestoreSoundHeapLevel(0);
             func_0207306c(0x52, gSoundWork.mHeap);
             SoundSaveHeapLevel_inline(1);
-            func_020907d0(0x47, 0);
-            func_0208e084(0x27, 0x7f, 0);
+            PlaySound(0x47, 0);
+            PlayMusicEx(0x27, 0x7f, 0);
             return;
         default:
             return;
@@ -281,8 +281,8 @@ void UpdateSound(void) {
     struct SoundWork *work;
 
     work = &gSoundWork;
-    func_0208d540();
-    func_02090ac0();
+    UpdateMusic();
+    UpdateSounds();
     func_02091f0c();
     work->mAnimTrackIndex++;
     if (work->mAnimTrackIndex >= 3) {
@@ -337,10 +337,10 @@ s32 NopSound(void) {
 }
 
 void StopBackgroundSounds(s32 fadeFrames) {
-    func_020903bc(fadeFrames);
-    func_0208df98(fadeFrames);
-    func_0208d26c(fadeFrames);
-    func_0208ecc4(fadeFrames);
+    StopRampedSound(fadeFrames);
+    StopMusic(fadeFrames);
+    StopItemMusic(fadeFrames);
+    StopAmbient(fadeFrames);
     func_02071988(fadeFrames);
 }
 
@@ -359,18 +359,18 @@ void MuteSound(s32 fadeFrames) {
         }
     }
     data_02154350.mUnk_10 = data_02154350.mUnk_0e;
-    func_0208dd94(0, fadeFrames);
-    func_0208cf5c(0, fadeFrames);
-    func_0208ed44(0, fadeFrames);
-    func_020902d0(fadeFrames);
+    MoveMusicPercentEx(0, fadeFrames);
+    MoveItemMusicPercent(0, fadeFrames);
+    MoveAmbientVolume(0, fadeFrames);
+    FadeOutSounds(fadeFrames);
     gSoundWork.mIsMuted = 1;
 }
 
 void UnmuteSound(void) {
-    func_0208dd94(data_02154350.mUnk_10, 0x3c);
-    func_0208cf5c(0x64, 0x3c);
-    func_0208ed44(0x7f, 0x3c);
-    func_0209026c(0x3c);
+    MoveMusicPercentEx(data_02154350.mUnk_10, 0x3c);
+    MoveItemMusicPercent(0x64, 0x3c);
+    MoveAmbientVolume(0x7f, 0x3c);
+    RestoreSoundVolumes(0x3c);
     gSoundWork.mIsMuted = 0;
 }
 
@@ -384,13 +384,13 @@ s32 PlayScreenOffDogSound(void) {
     if (player != 0) {
         return player;
     }
-    func_0208dd94(0, 0);
+    MoveMusicPercentEx(0, 0);
     NNS_SndArcPlayerStartSeqArc(handle, data_02154350.mUnk_20, 0x14);
     return NNS_SndPlayerWriteVariable(handle, 8, gSoundWork.mScreenOffDogIndex);
 }
 
 BOOL IsScreenOffSoundPlaying(void) {
-    if (func_0208fe68() != 0 || gSoundWork.mScreenOffPlayer != NULL) {
+    if (IsScreenOffChimePlaying() != 0 || gSoundWork.mScreenOffPlayer != NULL) {
         return TRUE;
     }
     return FALSE;
@@ -459,7 +459,7 @@ BOOL PlayFriendInfoVoice(void) {
         return FALSE;
     }
     func_02098bac((u32) voice, 0x39, 1);
-    func_0208ff8c(0x7d);
+    PlayCommonSound(0x7d);
     return TRUE;
 }
 
@@ -471,13 +471,13 @@ BOOL PlayMessageVoice(void) {
         return FALSE;
     }
     func_02098bac((u32) voice, 0x39, 1);
-    func_0208ff8c(0x7e);
+    PlayCommonSound(0x7e);
     return TRUE;
 }
 
 void StopPartnerVoice(void) {
-    func_02070f18(0x13, 0x7d, 0x3c);
-    func_02070f18(0x13, 0x7e, 0x3c);
+    func_02070f18(SEQ_ARC_COMMON, 0x7d, 0x3c);
+    func_02070f18(SEQ_ARC_COMMON, 0x7e, 0x3c);
 }
 
 // Returns FALSE for 3600 frames after it last returned TRUE

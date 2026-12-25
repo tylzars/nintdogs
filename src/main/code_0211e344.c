@@ -250,7 +250,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
         scene->mInfoBgLoaded = 1;
         func_020f97b8();
         SetKeepTouchEnabled(0);
-        func_0208ff8c(0x2d);
+        PlayCommonSound(0x2d);
     }
     scene->mNextState = scene->mState;
     UpdateOwnerInfoSceneCells(scene);
@@ -356,7 +356,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 scene->mNextState = 1;
                 func_020f9874();
                 if (gConsole->mPrevScene == 0xf) {
-                    func_0208ff8c(0x2e);
+                    PlayCommonSound(0x2e);
                 }
             }
             break;
@@ -385,7 +385,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 scene->mNextState = 7;
                 SetKeepTouchEnabled(0);
                 SetKeepTouchEnabled(0);
-                func_0208ff8c(0x2f);
+                PlayCommonSound(0x2f);
                 return;
             }
             if ((gTouchState.mFlags & 2) == 0) {
@@ -417,13 +417,13 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             request->mShowInfoPage = 1;
             scene->mNextState = 7;
             SetKeepTouchEnabled(0);
-            func_0208ff8c(2);
+            PlayCommonSound(2);
             break;
         case 3:
             if (gConsole->mKeepPressDone == 1) {
                 scene->mNextState = 9;
                 func_020f9800();
-                func_0208ff8c(0x35);
+                PlayCommonSound(0x35);
             }
             break;
         case 4:
@@ -505,7 +505,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
         case 6:
             SetKeepTouchEnabled(1);
             if (gConsole->mKeepPress == 1) {
-                func_0208ff8c(0x41);
+                PlayCommonSound(0x41);
                 scene->mNextState = 8;
                 return;
             }
@@ -538,7 +538,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             request->mShowInfoPage = 0;
             scene->mNextState = 7;
             SetKeepTouchEnabled(0);
-            func_0208ff8c(2);
+            PlayCommonSound(2);
             break;
         case 7:
             if (UpdateButton(&scene->mButton) != NULL) {
@@ -683,7 +683,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             if (arrived != 0) {
                 scene->mNextState = 10;
-                func_0208ff8c(0x2e);
+                PlayCommonSound(0x2e);
             }
             break;
         case 12:

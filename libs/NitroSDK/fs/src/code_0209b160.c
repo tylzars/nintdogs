@@ -137,7 +137,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                     scene->mTouchY = touchY;
                     SetCellVisible(2, 1, 1);
                     SetKeepTouchEnabled(0);
-                    func_0208ff8c(0x22);
+                    PlayCommonSound(0x22);
                     scene->mState = 3;
                     scene->mChoice = 0;
                     return;
@@ -146,7 +146,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                     scene->mTouchY = touchY;
                     SetCellVisible(2, 3, 1);
                     SetKeepTouchEnabled(0);
-                    func_0208ff8c(0x22);
+                    PlayCommonSound(0x22);
                     scene->mState = 3;
                     scene->mChoice = 1;
                     return;

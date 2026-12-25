@@ -365,7 +365,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                 return;
             }
             iconRowCell = GetScrollListRowSlot(&list->mList, list->mIconRow);
-            func_0208ff8c(0x18);
+            PlayCommonSound(0x18);
             SetCellImage(2, iconRowCell + 0xc, GetCellImage(2, 0x11));
             savedScroll->mScroll = list->mList.mScroll;
             list->mState = ACCESSORY_STATE_PRESSED;

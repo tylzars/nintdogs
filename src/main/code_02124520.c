@@ -102,5 +102,5 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     func_020f9874();
     SetKeepTouchEnabled(FALSE);
     NNS_FndRecordStateForFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
-    func_0208ff8c(0x38);
+    PlayCommonSound(0x38);
 }

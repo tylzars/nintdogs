@@ -117,7 +117,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             OpenMessageWindow(2, 0xce7, 0, GetNewItemMessageInsert, 0);
             func_020c2648(object);
             ResetFieldItem(control);
-            func_0208d438(0x1d, 0x7f);
+            PlayJingleAndLowerMusic(0x1d, 0x7f);
             return;
         case 2:
             if (gMessageWindow->mIsClosed != 0) {
@@ -443,11 +443,11 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                                 break;
                             default:
                                 if (firstResult == 2) {
-                                    func_0208dae8(7);
+                                    SetMusicMode(7);
                                 }
                                 break;
                             case 0:
-                                func_0208dae8(8);
+                                SetMusicMode(8);
                                 break;
                         }
                     }
@@ -470,11 +470,11 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                                 break;
                             default:
                                 if (lateResult == 2) {
-                                    func_0208dae8(7);
+                                    SetMusicMode(7);
                                 }
                                 break;
                             case 0:
-                                func_0208dae8(8);
+                                SetMusicMode(8);
                                 break;
                         }
                     }

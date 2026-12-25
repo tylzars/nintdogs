@@ -4465,7 +4465,7 @@ void func_ov003_0218cbd4(struct DogObject *a0) {
                 v7 = a0->mAction - 0x5b;
                 if (v7 != a0->mStateValue3) {
                     a0->mStateValue3 = v7;
-                    func_020914bc(a0, v7);
+                    StartDogTrickPattern(a0, v7);
                 }
                 a0->mTrickHeldFrames++;
                 if (a0->mStateValue2 > 0x78) {
@@ -4478,7 +4478,7 @@ void func_ov003_0218cbd4(struct DogObject *a0) {
                     v9 = GetDogTrickRecord(a0, FindDogTrickSlot(a0, func_0203b920(a0), 1));
                     a0->mStateValue3 = v8;
                     if (v9) {
-                        func_02091344(a0, v8, v9->mCount);
+                        StartDogTrickPatternPart(a0, v8, v9->mCount);
                     }
                 }
                 break;

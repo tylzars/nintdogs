@@ -204,7 +204,7 @@ void UpdateScrollList(struct ScrollList *list) {
     if (oldScroll == list->mScroll) {
         return;
     }
-    func_0208ff8c(0xf);
+    PlayCommonSound(0xf);
 }
 
 s32 GetScrollListItemIndex(struct ScrollList *list, s32 row) {

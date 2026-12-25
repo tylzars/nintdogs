@@ -235,8 +235,8 @@ void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
             task->mUnk_04 = 0x702;
             task->mUnk_06 = 0;
             OpenAgiMapAndCountNumber();
-            func_0208df98(0x78);
-            func_0208f1fc(0, 0x28, 0x78);
+            StopMusic(0x78);
+            MoveAreaSoundVolume(0, 0x28, 0x78);
             break;
         case 0x702:
             task->mUnk_08--;
@@ -245,7 +245,7 @@ void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
             }
             task->mUnk_04 = 0x703;
             task->mUnk_06 = 0;
-            func_0208f350(5);
+            PlayAreaSound(5);
             data_02159e94->mUnk_20 |= 1;
             data_02159e94->mUnk_20 |= 2;
             StartAgilityRun();
@@ -256,7 +256,7 @@ void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
             }
             task->mUnk_04 = 0x704;
             task->mUnk_06 = 0;
-            func_0208df98(0x3c);
+            StopMusic(0x3c);
             data_02159e94->mUnk_20 &= ~1;
             data_02159e94->mUnk_20 &= ~2;
             break;

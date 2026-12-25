@@ -297,7 +297,7 @@ void RunScreenOffLoop(void) {
         } else {
             switch (wakeReason) {
                 case 1:
-                    func_0208feac();
+                    PlayScreenOffChime();
                     break;
                 case 2:
                     PlayScreenOffDogSound();
@@ -383,7 +383,7 @@ void UpdateSleep(void) {
             }
             gSleepState->mState = SLEEP_STATE_LID_CLOSED;
             gSleepState->mLidClosedFrames = 0;
-            func_0208ff8c(0x7f);
+            PlayCommonSound(0x7f);
             setup = gFieldSetup;
             kind = setup != NULL ? setup->mUnk_00 : 0xfff;
             delayFrames = kind == 0 ? 0xb4 : 0x3c;
@@ -423,7 +423,7 @@ void UpdateSleep(void) {
             }
             gSleepState->mState = SLEEP_STATE_LID_OPEN;
             gSleepState->mLidClosedFrames = 0;
-            func_0208ff8c(0x80);
+            PlayCommonSound(0x80);
             if (gDogManager != NULL) {
                 SetupDogsAfterSleep();
             }

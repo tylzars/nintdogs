@@ -291,7 +291,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 }
                 rowSlot = GetScrollListRowSlot(&scene->mList, scene->mTouchedRow);
                 item = &scene->mItems[scene->mTouchedItemIndex];
-                func_0208fd18(item->mKind, item->mId);
+                PlayItemPickSound(item->mKind, item->mId);
                 SetCellOffset(2, 0x1d, 0, (s16) (scene->mTouchedRow * 0x24));
                 SetCellVisible(2, 0x1d, 1);
                 SetCellImage(2, rowSlot + 7, GetCellImage(2, 0xd));
@@ -309,7 +309,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 return;
             }
             detailSlot = GetScrollListRowSlot(&scene->mList, scene->mTouchedDetailRow);
-            func_0208ff8c(0x18);
+            PlayCommonSound(0x18);
             SetCellImage(2, detailSlot + 0x15, GetCellImage(2, 0x1b));
             scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
             scene->mState = 1;

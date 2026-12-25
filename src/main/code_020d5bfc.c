@@ -144,7 +144,7 @@ s32 RunField(void *args) {
         case 3:
         case 0x8003:
         case 0xc002:
-            func_0208f250(0, 0x3c);
+            StopAreaSound(0, 0x3c);
             break;
     }
     func_02003aa0((void (*)()) UpdateField, UploadFieldFrame);

@@ -90,7 +90,7 @@ void InitSaveScreen(void) {
     UploadMessageWindow();
     if (IsSaveCardOk() != 0) {
         OpenMessageWindow(0, 0x4b1, NULL, NULL, NULL);
-        func_0208ff8c(0x43);
+        PlayCommonSound(0x43);
     } else {
         gSaveScreen->mState = SAVE_SCREEN_LOAD_ERROR;
         gSaveScreen->mStateFrames = 0;

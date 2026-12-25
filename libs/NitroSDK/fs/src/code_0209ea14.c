@@ -189,7 +189,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             }
             scene->mStateFrames = 0;
             scene->mState = 1;
-            func_0208ff8c(3);
+            PlayCommonSound(3);
             SetCellVisible(2, 0x12, 1);
             SetCellVisible(2, (u16) (*dogIndex + 3), 0);
             SetCellVisible(2, (u16) (*dogIndex + 6), 1);

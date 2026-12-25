@@ -30,7 +30,7 @@ void func_ov003_02162008(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_00);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -44,7 +44,7 @@ void func_ov003_02161f48(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_04);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -58,7 +58,7 @@ void func_ov003_02161e88(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_08);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -72,7 +72,7 @@ void func_ov003_02161dc8(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_0c);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -86,7 +86,7 @@ void func_ov003_02161d08(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_10);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -100,7 +100,7 @@ void func_ov003_02161c48(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_14);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -114,7 +114,7 @@ void func_ov003_02161b88(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_18);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -128,7 +128,7 @@ void func_ov003_02161ac8(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_1c);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -142,7 +142,7 @@ void func_ov003_02161a08(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_20);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -156,7 +156,7 @@ void func_ov003_02161948(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_24);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }
 
@@ -170,6 +170,6 @@ void func_ov003_02161888(struct DogObject *a0) {
     func_0202d6e0(a0, data_02139dd0.mUnk_28);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
-    func_0208d438(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }

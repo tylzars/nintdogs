@@ -174,7 +174,7 @@ BOOL TryStartNewItem(void *control) {
         dog = GetDogObject(GetBringingDogIndex());
         stat3 = func_02027f68(dog, 3);
         if (gFieldSetup->mUnk_00 == 0) {
-            func_0208e824(0x3d);
+            PlayAmbientEffect(0x3d);
         }
         if (stat3 >= 0x2710 && gFieldSetup->mUnk_00 == 0) {
             SetDogItem(func_0202816c(dog), -1);
@@ -515,8 +515,8 @@ void UpdateTitleFieldState(struct Unk0203b934_108 *control) {
             RequestFieldState(control, 2);
             StartFieldLeave(control, 0);
             control->mUnk_30 = 0;
-            func_0208df98(0x78);
-            func_0208ff8c(0x40);
+            StopMusic(0x78);
+            PlayCommonSound(0x40);
             RequestHomeScene();
             return;
         case 4:

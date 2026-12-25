@@ -245,7 +245,7 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
     if (endHeight > 0x3000) {
         axisZ.y = seesaw->mTiltMax;
         if (seesaw->mAtMaxTilt == 0) {
-            func_0208f08c(0x10, soundSpeed);
+            PlayAreaLevelSound(0x10, soundSpeed);
         }
         seesaw->mAtMaxTilt = 1;
         if (seesaw->mTiltPerFrame > 0) {
@@ -253,14 +253,14 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
         }
     } else {
         if (seesaw->mAtMaxTilt != 0) {
-            func_0208f350(0x11);
+            PlayAreaSound(0x11);
         }
         seesaw->mAtMaxTilt = 0;
     }
     if (endHeight < -0x3000) {
         axisZ.y = -seesaw->mTiltMax;
         if (seesaw->mAtMinTilt == 0) {
-            func_0208f08c(0x10, soundSpeed);
+            PlayAreaLevelSound(0x10, soundSpeed);
         }
         seesaw->mAtMinTilt = 1;
         if (seesaw->mTiltPerFrame < 0) {
@@ -268,7 +268,7 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
         }
     } else {
         if (seesaw->mAtMinTilt != 0) {
-            func_0208f350(0x11);
+            PlayAreaSound(0x11);
         }
         seesaw->mAtMinTilt = 0;
     }

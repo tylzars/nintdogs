@@ -1570,7 +1570,7 @@ void func_ov004_02167338(struct DogObject *a0) {
     if (a0->mState == 0x4c6) {
         return;
     }
-    func_0208dae8(1);
+    SetMusicMode(1);
 }
 
 void func_ov004_02167318(struct DogObject *a0) {
@@ -2618,7 +2618,7 @@ void func_ov004_021643d4(struct DogObject *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
-    func_0208dae8(1);
+    SetMusicMode(1);
     v5 = PickRandomBelow_inline(2);
     switch (v5) {
         default:

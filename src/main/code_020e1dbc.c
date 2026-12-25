@@ -68,7 +68,7 @@ void EmitCompeLogoEffects(void) {
     SPLManager_CreateEmitter(manager, 0xc, &pos);
     SPLManager_CreateEmitter(manager, 0xb, &pos);
     SPLManager_CreateEmitter(manager, 0xd, &pos);
-    func_0208f0e4(1, &pos);
+    PlayAreaSoundAt(1, &pos);
 }
 
 void UpdateCompeLogoTask(struct CompeLogoTask *task) {

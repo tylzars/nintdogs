@@ -229,8 +229,8 @@ void UpdateDiscDogCompeTask(struct Unk020e16d8Z *task) {
             task->mUnk_04 = 0x301;
             task->mUnk_06 = 0;
             OpenDcCountNumber();
-            func_0208df98(0x78);
-            func_0208f1fc(0, 0x28, 0x78);
+            StopMusic(0x78);
+            MoveAreaSoundVolume(0, 0x28, 0x78);
             return;
         case 0x301:
             task->mUnk_08--;
@@ -246,16 +246,16 @@ void UpdateDiscDogCompeTask(struct Unk020e16d8Z *task) {
             RequestCurrentItemLoad();
             sound = GetAgLevelSoundId();
             if (sound >= 0) {
-                func_0208e084(sound, 0x7f, 0);
+                PlayMusicEx(sound, 0x7f, 0);
             }
-            func_0208f1fc(0, 0x3c, 0x3c);
+            MoveAreaSoundVolume(0, 0x3c, 0x3c);
             return;
         case 0x302:
             task->mUnk_02--;
             framesLeft = task->mUnk_02;
             if (framesLeft > 0 && framesLeft <= 0x258) {
                 if (framesLeft % 0x3c == 0) {
-                    func_0208f350(6);
+                    PlayAreaSound(6);
                 }
             }
             if (task->mUnk_02 > 0) {
@@ -268,9 +268,9 @@ void UpdateDiscDogCompeTask(struct Unk020e16d8Z *task) {
             endField2 = data_02159e94;
             endField2->mUnk_20 &= ~2;
             OpenDcCountTxt();
-            func_0208df98(0x3c);
-            func_0208f1fc(0, 0x6e, 0x78);
-            func_0208fd08(0x64);
+            StopMusic(0x3c);
+            MoveAreaSoundVolume(0, 0x6e, 0x78);
+            SetTalkVolumePercent(0x64);
             return;
         case 0x303:
             if (data_02159e94->mUnk_5e == 0) {
@@ -473,5 +473,5 @@ void PlaySoundAtTouch(void) {
     VEC_MultAdd(width * touchX * 0x14 / 0x80, &right, &point, &point);
     VEC_MultAdd(height * touchY * 0x14 / 0xc0, &upward, &point, &point);
     ComputeViewPos(camera, &point, &soundPos);
-    func_0208fc74(0x31, 0, &soundPos);
+    PlaySoundAt(0x31, 0, &soundPos);
 }

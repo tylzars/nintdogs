@@ -44,7 +44,7 @@ void UpdateTrainingState(void) {
                 gTrainingBook->mUnk_2c = TRUE;
                 gTrainingBook->mUnk_10 = gTrainingBook->mUnk_0c - 1;
                 gTrainingBook->mUnk_04 = 2;
-                func_020907d0(0x47, 2);
+                PlaySound(0x47, 2);
                 SetKeepTouchEnabled(0);
                 SetKeepTouchEnabled(0);
             }
@@ -53,7 +53,7 @@ void UpdateTrainingState(void) {
                 gTrainingBook->mUnk_30 = TRUE;
                 gTrainingBook->mUnk_10 = gTrainingBook->mUnk_0c + 1;
                 gTrainingBook->mUnk_04 = 2;
-                func_020907d0(0x47, 3);
+                PlaySound(0x47, 3);
                 SetKeepTouchEnabled(0);
                 SetKeepTouchEnabled(0);
             }
@@ -140,7 +140,7 @@ void UpdateTrainingState(void) {
         case 5:
             if (gConsole->mKeepPressDone == 1) {
                 func_02003c90(30);
-                func_0208df98(30);
+                StopMusic(30);
             }
             if (func_02003a6c() != 0) {
                 gTrainingBook->mUnk_08 = TRUE;

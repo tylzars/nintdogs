@@ -36,7 +36,7 @@ void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
 
     if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
         task->mTapCount = 2;
-        func_0208f350(1);
+        PlayAreaSound(1);
     }
     if (task->mTapCount < 2) {
         task->mNoTapFrames++;
@@ -88,8 +88,8 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
                 return;
             }
             func_020a59e4();
-            func_0208f250(4, 0x1e);
-            func_0208ff8c(0x52);
+            StopAreaSound(4, 0x1e);
+            PlayCommonSound(0x52);
             return;
         case 0x101:
             task->mUnk_06++;

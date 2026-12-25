@@ -226,14 +226,14 @@ void func_02113938(struct ItemObject *a0) {
                             v1->mUnk_08 = v17;
                             v16 = 1;
                             v17 = 3;
-                            func_0208ff8c(0x4f);
+                            PlayCommonSound(0x4f);
                         }
                     }
                     if (v16 != 0) {
                         return;
                     }
                     v1->mUnk_08 = -1;
-                    func_0208ff8c(0x50);
+                    PlayCommonSound(0x50);
                     return;
                 }
                 break;

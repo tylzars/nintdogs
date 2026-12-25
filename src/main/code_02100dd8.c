@@ -736,7 +736,7 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
             SetCellVisible(2, (u16) (row + gWornMarkCells[list->mButtonDog]), FALSE);
             SetCellImage(2, row + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x28));
             list->mWornItemIds[dogIndex] = -1;
-            func_0208ff8c(0x26);
+            PlayCommonSound(0x26);
             RefreshAccessoryRow(list, wornItemId);
             func_020a5c0c(dogIndex);
             isChanged = TRUE;
@@ -745,7 +745,7 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
             if (ownedCount > wornCount) {
                 func_021154b4(dogIndex, itemId);
                 func_020280b0(dog, item->mId);
-                func_0208e718(item->mId);
+                PlayJingleByIndex(item->mId);
                 SetCellVisible(2, (u16) (row + gWornMarkCells[list->mButtonDog]), TRUE);
                 SetCellImage(2, row + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x29));
                 list->mWornItemIds[dogIndex] = item->mId;
@@ -762,7 +762,7 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
                 if (wornItemId != -1) {
                     RefreshAccessoryRow(list, wornItemId);
                 }
-                func_0208ff8c(0x25);
+                PlayCommonSound(0x25);
                 func_020a5c0c(dogIndex);
                 isChanged = TRUE;
             }

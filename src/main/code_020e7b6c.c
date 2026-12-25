@@ -80,7 +80,7 @@ void UpdateSaveScreen(void) {
             screen->mState = SAVE_SCREEN_ASK_POWER_OFF;
             screen->mStateFrames = 0;
             OpenMessageWindow(0, 0x4c5, NULL, NULL, NULL);
-            func_0208ff28(0x43, 0x1e);
+            StopCommonSound(0x43, 0x1e);
             return;
         case SAVE_SCREEN_ASK_POWER_OFF:
             window = gMessageWindow;
@@ -148,7 +148,7 @@ s32 RunSaveScreen(void) {
                 screen->mState = SAVE_SCREEN_ASK_POWER_OFF;
                 screen->mStateFrames = 0;
                 OpenMessageWindow(0, 0x4c5, NULL, NULL, NULL);
-                func_0208ff28(0x43, 0x1e);
+                StopCommonSound(0x43, 0x1e);
                 break;
             case SAVE_SCREEN_ASK_POWER_OFF:
                 window = gMessageWindow;

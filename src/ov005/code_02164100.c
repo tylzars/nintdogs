@@ -313,7 +313,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
         splash->mUnk_20.y = splashPos.y + splash->mUnk_18->mHeader->mPositionOffset.y;
         splash->mUnk_20.z = splashPos.z + splash->mUnk_18->mHeader->mPositionOffset.z;
         work->mSplashEmitter->mUnk_54 = (s16) func_02028120(dog);
-        func_0208f034(2, &splashPos);
+        PlayAreaLoopSoundAt(2, &splashPos);
     } else {
         work->mWaterAlpha -= 2;
         if (work->mWaterAlpha < 0) {

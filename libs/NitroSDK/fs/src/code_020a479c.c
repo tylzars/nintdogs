@@ -151,7 +151,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
     if (soundId <= 0) {
         return;
     }
-    func_0208ff8c(soundId);
+    PlayCommonSound(soundId);
 }
 
 void NopUpdateFriendListScene(void) {}
@@ -282,7 +282,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                 SetCellPalette(2, (u16) (slot + 6), 2);
                 SetCellOffset(2, (u16) (slot + 0xc), 2, 2);
                 SetCellOffset(2, (u16) (u32) (slot + 6), 2, 2);
-                func_0208ff8c(2);
+                PlayCommonSound(2);
                 *savedScroll = scene->mScrollList.mScroll;
                 scene->mState = FRIEND_LIST_STATE_FLASH;
                 return;

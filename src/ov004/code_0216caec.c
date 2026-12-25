@@ -159,7 +159,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             Vec3 soundPos;
 
             ComputeViewPos(func_020a5fcc(), &lead->mUnk_a8, &soundPos);
-            func_0208f0e4(5, &soundPos);
+            PlayAreaSoundAt(5, &soundPos);
             lead->mUnk_a4 = TRUE;
         }
     }

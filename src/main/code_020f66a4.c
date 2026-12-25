@@ -262,10 +262,10 @@ void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window
             player->mUnk_14 = 1;
             break;
         case 9:
-            func_0208fd08(window->mUnk_1c);
+            SetTalkVolumePercent(window->mUnk_1c);
             break;
         case 0xa:
-            func_0208de24(window->mUnk_1c);
+            MoveMusicPercent(window->mUnk_1c);
             break;
         case 0xb:
             player->mUnk_18 = 1;

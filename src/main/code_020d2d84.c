@@ -257,13 +257,13 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     soundKind = tagResult.mUnk_06;
     switch (soundKind) {
         case 0:
-            func_0208ff8c(9);
+            PlayCommonSound(9);
             break;
         case 1:
-            func_0208ff8c(0xa);
+            PlayCommonSound(0xa);
             break;
         case 2:
-            func_0208ff8c(0xb);
+            PlayCommonSound(0xb);
             break;
     }
     window->mUnk_76 = 0;
@@ -448,7 +448,7 @@ void UpdateMessageWindow(void) {
             gMessageWindow->mUnk_8c = SetupMessageWindowSlideIn;
             gMessageWindow->mUnk_90 = 0;
             gMessageWindow->mUnk_92 = -0xc0;
-            func_0208d984();
+            LowerMusicForMessage();
             break;
         case 1:
             gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
@@ -500,7 +500,7 @@ void UpdateMessageWindow(void) {
                     }
                     if (isDismissed != 0) {
                         QueuePromptRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
-                        func_0208ff8c(0xe);
+                        PlayCommonSound(0xe);
                     }
                     break;
                 case 2:
@@ -513,7 +513,7 @@ void UpdateMessageWindow(void) {
                     }
                     if (isDismissed != 0) {
                         QueueOtherButtonRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
-                        func_0208ff8c(0xe);
+                        PlayCommonSound(0xe);
                     }
                     break;
                 case 3:
@@ -527,10 +527,10 @@ void UpdateMessageWindow(void) {
                         isDismissed = 1;
                         if (gMessageWindow->mChoice != 0) {
                             gMessageWindow->mUnk_96 = 0;
-                            func_0208ff8c(1);
+                            PlayCommonSound(1);
                         } else {
                             gMessageWindow->mUnk_96 = 1;
-                            func_0208ff8c(0);
+                            PlayCommonSound(0);
                         }
                     }
                     break;
@@ -544,7 +544,7 @@ void UpdateMessageWindow(void) {
                     if (gMessageWindow->mChoice >= 0) {
                         isDismissed = 1;
                         gMessageWindow->mUnk_96 = 1;
-                        func_0208ff8c(0xc);
+                        PlayCommonSound(0xc);
                     }
                     break;
             }
@@ -589,7 +589,7 @@ void UpdateMessageWindow(void) {
                 gMessageWindow->mState = 8;
                 gMessageWindow->mUnk_6e = 0;
                 gMessageWindow->mUnk_8c = SetupMessageWindowSlideOut;
-                func_0208d820();
+                RestoreMusicForMessage();
                 return;
             }
             gMessageWindow->mState = 5;

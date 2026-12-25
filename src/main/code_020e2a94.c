@@ -404,7 +404,7 @@ void UpdateCompeEndTask(struct Unk020e2ba4 *task) {
             if (soundPlace >= 1 && soundPlace <= 3) {
                 sound = 6;
             }
-            func_0208d438(sound, 0x7f);
+            PlayJingleAndLowerMusic(sound, 0x7f);
             return;
         case 0x602:
             if (IsScriptTextDone() != 0) {
@@ -450,7 +450,7 @@ void UpdateScriptState(struct Unk0203b934_108 *field) {
                     RequestFieldState(field, 4);
                     StartFieldLeave(field, 0);
                     CloseScriptScene();
-                    func_0208df28(0x4c);
+                    MoveMusicVolume(0x4c);
                     return;
                 case 2:
                     return;

@@ -272,7 +272,7 @@ void UpdateNetConnectSearch(struct Unk020e4538 *work) {
                     work->mUnk_20 = 4;
                     OpenMessageWindow(9, 0x27da, NULL, GetNetConnectMessageInsert, NULL);
                     StartBlockExchange(data_02159e74->mUnk_18, 0x74f8);
-                    func_0208dae8(1);
+                    SetMusicMode(1);
                     return;
                 case 1:
                     work->mUnk_20 = 2;
