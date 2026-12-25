@@ -6,28 +6,28 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-extern struct SceneHandlers data_02146e20;
-extern struct SceneHandlers data_02146dec;
+extern struct SceneHandlers gAgiMapSceneHandlers;
+extern struct SceneHandlers gFightSceneHandlers;
 
-s32 func_02105560(void);
-void func_021054e4(void);
-void func_021054c4(s32 *a0);
-void func_021054b8(void);
-void func_021054b4(void);
-void func_021054b0(void);
-void func_021054a4(void);
-void func_021054a0(void);
-void func_02105438(void);
-void func_0210540c(void);
-void func_021053e0(s32 *a0);
-void func_021053ac(void);
-void func_021053a0(s32 *a0);
-void func_0210539c(void);
-void func_02105398(void);
-void func_02105394(void);
-void func_02105390(void);
-void func_0210538c(void);
-void func_02105388(void);
-void func_02105350(s32 *a0);
-void func_0210534c(void);
-void func_0210531c(s32 *a0);
+s32 GetHomeResult(void);
+void ResetHomeButtons(void);
+void InitAgiMapScene(s32 *frames);
+void UpdateAgiMapScene(void);
+void NopSetupAgiMapSceneMain(void);
+void NopUpdateAgiMapSceneMain(void);
+void AgiMapSceneBeforeTransfer(void);
+void NopAgiMapSceneAfterTransfer(void);
+void SetupAgiMapSceneEnter(void);
+void UpdateAgiMapSceneEnter(void);
+void SetupAgiMapSceneLeave(s32 *frames);
+void UpdateAgiMapSceneLeave(void);
+void InitFightScene(s32 *frames);
+void NopUpdateFightScene(void);
+void NopSetupFightSceneMain(void);
+void NopUpdateFightSceneMain(void);
+void NopFightSceneBeforeTransfer(void);
+void NopFightSceneAfterTransfer(void);
+void NopSetupFightSceneEnter(void);
+void UpdateFightSceneEnter(s32 *frames);
+void NopSetupFightSceneLeave(void);
+void UpdateFightSceneLeave(s32 *frames);

@@ -151,9 +151,9 @@ void func_020fb770(struct Unk020fb66c *a0) {
         v1->mUnk_00 = 0;
     }
     if (a0->mUnk_a4 >= 0x64) {
-        a0->mUnk_2c.mUnk_1a = 3;
+        a0->mUnk_2c.mDigitCount = 3;
     } else {
-        a0->mUnk_2c.mUnk_1a = 2;
+        a0->mUnk_2c.mDigitCount = 2;
         func_02102c14(0, 0x1d, 0);
     }
     func_020ecc78(&a0->mUnk_2c, a0->mUnk_a4);

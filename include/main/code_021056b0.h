@@ -3,7 +3,7 @@
 #include "types.h"
 #include "graphic_resource_unpack.h"
 
-struct Unk02106454X;
+struct HomeScene;
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -13,10 +13,10 @@ struct Unk02106454X;
 struct TouchButton;
 struct Unk0214cf5cB;
 
-void func_021056b0(struct Unk02106454X *a0);
-void func_0210581c(struct Unk02106454X *a0);
-void func_02105abc(void);
-void func_02105ac0(struct Unk02106454X *a0);
-void func_02105c24(struct Unk02106454X *a0);
-void func_02106218(struct Unk02106454X *a0);
-void func_0210625c(struct Unk02106454X *a0);
+void UpdateHomeSceneEnter(struct HomeScene *home);
+void SetupHomeSceneEnter(struct HomeScene *home);
+void NopHomeSceneAfterTransfer(void);
+void HomeSceneBeforeTransfer(struct HomeScene *home);
+void UpdateHomeSceneMain(struct HomeScene *home);
+void SetupHomeSceneMain(struct HomeScene *frames);
+void UpdateHomeScene(struct HomeScene *home);

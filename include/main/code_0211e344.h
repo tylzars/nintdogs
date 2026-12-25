@@ -42,9 +42,9 @@ struct Unk0211fa88 {
     /* 0050 */ s8 mUnk_50;
     /* 0051 */ u8 pad_51[0x3];
     /* 0054 */ struct TouchButton mUnk_54;
-    /* 0090 */ struct Unk020ecc78 mUnk_90;
-    /* 00b8 */ struct Unk020ecc78 mUnk_b8;
-    /* 00e0 */ struct Unk020ecc78 mUnk_e0;
+    /* 0090 */ struct NumberDisplay mUnk_90;
+    /* 00b8 */ struct NumberDisplay mUnk_b8;
+    /* 00e0 */ struct NumberDisplay mUnk_e0;
     /* 0108 */ s32 mUnk_108[4];
     /* 0118 */ s32 mUnk_118;
     /* 011c */ s32 mUnk_11c;

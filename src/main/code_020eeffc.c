@@ -121,19 +121,19 @@ struct SceneHandlers data_02144894 = {0,
 
 static inline void func_020ef118_inline(struct Unk020efe44 *a0, struct TouchButton *a1) {
     if (a1 != &a0->mUnk_04) {
-        func_02107c68(&a0->mUnk_04);
+        DisableButton(&a0->mUnk_04);
     }
     if (a1 != &a0->mUnk_40) {
-        func_02107c68(&a0->mUnk_40);
+        DisableButton(&a0->mUnk_40);
     }
     if (a1 != &a0->mUnk_7c) {
-        func_02107c68(&a0->mUnk_7c);
+        DisableButton(&a0->mUnk_7c);
     }
     if (a1 != &a0->mUnk_b8) {
-        func_02107c68(&a0->mUnk_b8);
+        DisableButton(&a0->mUnk_b8);
     }
     if (a1 != &a0->mUnk_f4) {
-        func_02107c68(&a0->mUnk_f4);
+        DisableButton(&a0->mUnk_f4);
     }
 }
 
@@ -193,11 +193,11 @@ void func_020ef4fc(struct Unk020efe44 *a0) {
     func_02102608(2, 2);
     ShowMoneyCounter();
     func_02102bc0(2, data_02144888, 0);
-    func_02107ebc(&v1->mUnk_04, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    func_02107ebc(&v1->mUnk_40, 2, 3, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    func_02107ebc(&v1->mUnk_7c, 2, 2, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    func_02107ebc(&v1->mUnk_b8, 2, 0, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    func_02107ebc(&v1->mUnk_f4, 2, 4, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&v1->mUnk_04, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&v1->mUnk_40, 2, 3, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&v1->mUnk_7c, 2, 2, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&v1->mUnk_b8, 2, 0, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&v1->mUnk_f4, 2, 4, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
 }
 
 void func_020ef4f8(void) {}
@@ -217,11 +217,11 @@ void func_020ef498(void) {
         return;
     }
     v2 = func_020ef498_inline(v1);
-    func_02107c74(&v2->mUnk_04);
-    func_02107c74(&v2->mUnk_40);
-    func_02107c74(&v2->mUnk_7c);
-    func_02107c74(&v2->mUnk_b8);
-    func_02107c74(&v2->mUnk_f4);
+    ResetButton(&v2->mUnk_04);
+    ResetButton(&v2->mUnk_40);
+    ResetButton(&v2->mUnk_7c);
+    ResetButton(&v2->mUnk_b8);
+    ResetButton(&v2->mUnk_f4);
     SetKeepTouchEnabled(1);
 }
 
@@ -236,18 +236,18 @@ void func_020ef118(struct Unk020efe44 *a0) {
 
     v1 = a0;
     if (data_02159eb4->mKeepPress == 1) {
-        func_02107c68(&v1->mUnk_04);
-        func_02107c68(&v1->mUnk_40);
-        func_02107c68(&v1->mUnk_7c);
-        func_02107c68(&v1->mUnk_b8);
-        func_02107c68(&v1->mUnk_f4);
+        DisableButton(&v1->mUnk_04);
+        DisableButton(&v1->mUnk_40);
+        DisableButton(&v1->mUnk_7c);
+        DisableButton(&v1->mUnk_b8);
+        DisableButton(&v1->mUnk_f4);
     } else if (data_02159eb4->mSubTouchEnabled != 0) {
         if ((gTouchState.mFlags & 2) != 0) {
             v2 = func_020ef118_inline2(gTouchState.mX);
             v3 = func_020ef118_inline2(gTouchState.mY);
             switch (func_021027bc(2, v2, v3)) {
                 case 1:
-                    if (func_02107e14(&v1->mUnk_04, v2, v3) != 0) {
+                    if (PressButton(&v1->mUnk_04, v2, v3) != 0) {
                         func_02102bc0(2, data_02144878, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_04);
@@ -255,7 +255,7 @@ void func_020ef118(struct Unk020efe44 *a0) {
                     }
                     break;
                 case 3:
-                    if (func_02107e14(&v1->mUnk_40, v2, v3) != 0) {
+                    if (PressButton(&v1->mUnk_40, v2, v3) != 0) {
                         func_02102bc0(2, data_02144880, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_40);
@@ -263,7 +263,7 @@ void func_020ef118(struct Unk020efe44 *a0) {
                     }
                     break;
                 case 2:
-                    if (func_02107e14(&v1->mUnk_7c, v2, v3) != 0) {
+                    if (PressButton(&v1->mUnk_7c, v2, v3) != 0) {
                         func_02102bc0(2, data_02144884, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_7c);
@@ -271,7 +271,7 @@ void func_020ef118(struct Unk020efe44 *a0) {
                     }
                     break;
                 case 0:
-                    if (func_02107e14(&v1->mUnk_b8, v2, v3) != 0) {
+                    if (PressButton(&v1->mUnk_b8, v2, v3) != 0) {
                         func_02102bc0(2, data_0214487c, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_b8);
@@ -279,7 +279,7 @@ void func_020ef118(struct Unk020efe44 *a0) {
                     }
                     break;
                 case 4:
-                    if (func_02107e14(&v1->mUnk_f4, v2, v3) != 0) {
+                    if (PressButton(&v1->mUnk_f4, v2, v3) != 0) {
                         func_02102bc0(2, data_02144874, 1);
                         func_020f4e00();
                         func_020ef118_inline(v1, &v1->mUnk_f4);

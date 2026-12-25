@@ -42,58 +42,59 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-void func_021083fc(struct CellSlide *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6) {
-    a0->mLayer = a1;
-    a0->mCells = a2;
-    a0->mAnchorCell = a3;
-    a0->mStartX = a4;
-    a0->mStartY = a5;
-    a0->mFrameCount = a6;
-    a0->mDelayFrameCount = 0;
-    a0->mState = 0;
-    a0->mFrameIndex = 0;
-    a0->mHomeX = func_0210306c(a1, a3);
-    a0->mHomeY = func_0210303c(a1, a3);
-    a0->mDelayTimer = a0->mDelayFrameCount;
+void InitSlide(struct CellSlide *slide, s32 layer, u16 *cells, s32 anchor, s16 startX, s16 startY, u16 frameCount) {
+    slide->mLayer = layer;
+    slide->mCells = cells;
+    slide->mAnchorCell = anchor;
+    slide->mStartX = startX;
+    slide->mStartY = startY;
+    slide->mFrameCount = frameCount;
+    slide->mDelayFrameCount = 0;
+    slide->mState = SLIDE_STATE_NONE;
+    slide->mFrameIndex = 0;
+    slide->mHomeX = func_0210306c(layer, anchor);
+    slide->mHomeY = func_0210303c(layer, anchor);
+    slide->mDelayTimer = slide->mDelayFrameCount;
 }
 
-void func_02108378(struct CellSlide *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6) {
-    a0->mLayer = a1;
-    a0->mCells = a2;
-    a0->mAnchorCell = a3;
-    a0->mFrameCount = a6;
-    a0->mDelayFrameCount = 0;
-    a0->mState = 0;
-    a0->mFrameIndex = 0;
-    a0->mHomeX = func_0210306c(a1, a3);
-    a0->mHomeY = func_0210303c(a1, a3);
-    a0->mStartX = a0->mHomeX + a4;
-    a0->mStartY = a0->mHomeY + a5;
-    a0->mDelayTimer = a0->mDelayFrameCount;
+void InitSlideByOffset(struct CellSlide *slide, s32 layer, u16 *cells, s32 anchor, s16 offsetX, s16 offsetY,
+                       u16 frameCount) {
+    slide->mLayer = layer;
+    slide->mCells = cells;
+    slide->mAnchorCell = anchor;
+    slide->mFrameCount = frameCount;
+    slide->mDelayFrameCount = 0;
+    slide->mState = SLIDE_STATE_NONE;
+    slide->mFrameIndex = 0;
+    slide->mHomeX = func_0210306c(layer, anchor);
+    slide->mHomeY = func_0210303c(layer, anchor);
+    slide->mStartX = slide->mHomeX + offsetX;
+    slide->mStartY = slide->mHomeY + offsetY;
+    slide->mDelayTimer = slide->mDelayFrameCount;
 }
 
-void func_021082b0(struct CellSlide *a0) {
-    struct CellSlide *v1;
+void StartSlideIn(struct CellSlide *slide) {
+    struct CellSlide *group;
 
-    v1 = a0;
-    if (v1->mState != 0 && v1->mState != 1 && v1->mState != 4) {
+    group = slide;
+    if (group->mState != SLIDE_STATE_NONE && group->mState != SLIDE_STATE_OUT && group->mState != SLIDE_STATE_LEAVING) {
         return;
     }
-    v1->mState = 2;
-    v1->mFrameIndex = 0;
-    v1->mDelayTimer = v1->mDelayFrameCount;
-    AdvanceSlideUneased(v1);
+    group->mState = SLIDE_STATE_ENTERING;
+    group->mFrameIndex = 0;
+    group->mDelayTimer = group->mDelayFrameCount;
+    AdvanceSlideUneased(group);
 }
 
-void func_021081f0(struct CellSlide *a0) {
-    struct CellSlide *v1;
+void StartSlideOut(struct CellSlide *slide) {
+    struct CellSlide *group;
 
-    v1 = a0;
-    if (v1->mState != 2 && v1->mState != 3) {
+    group = slide;
+    if (group->mState != SLIDE_STATE_ENTERING && group->mState != SLIDE_STATE_IN) {
         return;
     }
-    v1->mState = 4;
-    v1->mFrameIndex = v1->mFrameCount;
-    v1->mDelayTimer = v1->mDelayFrameCount;
-    AdvanceSlideUneased(v1);
+    group->mState = SLIDE_STATE_LEAVING;
+    group->mFrameIndex = group->mFrameCount;
+    group->mDelayTimer = group->mDelayFrameCount;
+    AdvanceSlideUneased(group);
 }

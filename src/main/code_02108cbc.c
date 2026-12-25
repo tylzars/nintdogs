@@ -42,25 +42,26 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB data_02147300 = {func_02108d4c, func_02108d48, func_02108d3c, func_02108cf4,
-                                     func_02108cf0, func_02108cd8, func_02108cd4, func_02108cbc};
+struct Unk02144f7cB gAgCountHandlers = {InitAgCount,          NopAdvanceAgCount,   SetupAgCountMain,
+                                        AdvanceAgCountMain,   NopSetupAgCountOpen, AdvanceAgCountOpen,
+                                        NopSetupAgCountClose, AdvanceAgCountClose};
 
-void func_02108d4c(struct Unk02108d4c *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
+void InitAgCount(struct AgCountScreen *screen) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *layout;
+    void *objBank;
+    NNSG2dBinaryFileHeader *palette;
 
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = 0;
-    v1 = func_020ff0dc(0, "/ag_count.bnbl");
-    v2 = func_020ff0dc(0, "/ag_count.bncl");
-    v3 = func_020ff0dc(0, "/ag_count_obj.nce.bncd");
-    v4 = func_020ff0dc(0, "/ag_count_obj.NCLR");
-    func_0210350c(0, v1);
-    func_02103540(0, v2);
-    func_0210334c(0, v3);
-    func_021032f0(0, v4);
+    screen->mStateFrames = 0;
+    screen->mUnk_00 = 0;
+    rects = func_020ff0dc(0, "/ag_count.bnbl");
+    layout = func_020ff0dc(0, "/ag_count.bncl");
+    objBank = func_020ff0dc(0, "/ag_count_obj.nce.bncd");
+    palette = func_020ff0dc(0, "/ag_count_obj.NCLR");
+    func_0210350c(0, rects);
+    func_02103540(0, layout);
+    func_0210334c(0, objBank);
+    func_021032f0(0, palette);
     func_02102c14(0, 0, 0);
     func_02102c14(0, 1, 0);
     func_02102c14(0, 2, 0);
@@ -69,29 +70,29 @@ void func_02108d4c(struct Unk02108d4c *a0) {
     func_02102c14(0, 3, 1);
 }
 
-void func_02108d48(void) {}
+void NopAdvanceAgCount(void) {}
 
-void func_02108d3c(struct Unk02108d4c *a0) {
-    a0->mUnk_04 = 0;
+void SetupAgCountMain(struct AgCountScreen *screen) {
+    screen->mStateFrames = 0;
 }
 
-void func_02108cf4(struct Unk02108d4c *a0) {
-    a0->mUnk_04 = a0->mUnk_04 + 1;
-    if (a0->mUnk_04 <= 0x78) {
+void AdvanceAgCountMain(struct AgCountScreen *screen) {
+    screen->mStateFrames = screen->mStateFrames + 1;
+    if (screen->mStateFrames <= 0x78) {
         return;
     }
     func_02102c14(0, 3, 0);
     func_020fb008();
 }
 
-void func_02108cf0(void) {}
+void NopSetupAgCountOpen(void) {}
 
-void func_02108cd8(void) {
+void AdvanceAgCountOpen(void) {
     data_0215a008->mOpenDone = 1;
 }
 
-void func_02108cd4(void) {}
+void NopSetupAgCountClose(void) {}
 
-void func_02108cbc(void) {
+void AdvanceAgCountClose(void) {
     data_0215a008->mCloseDone = 1;
 }

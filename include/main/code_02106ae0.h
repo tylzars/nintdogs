@@ -2,20 +2,20 @@
 
 #include "types.h"
 
-struct Unk02106454X;
+struct HomeScene;
 
-void func_02106ae0(struct Unk02106454X *a0);
-void func_02106bcc(struct Unk02106454X *a0);
-s32 func_02106e6c(s32 a0);
-void func_02106ec8(void);
-void func_02106efc(void);
-void func_02106f30(void);
-void func_02106f34(void);
-void func_02106f68(void);
-void func_02106f9c(void);
-void func_02106fb8(void);
-void func_02106fd4(void);
-void func_02106fd8(void);
-void func_02106ff8(void);
-void func_02107018(struct Unk02106454X *a0);
-void func_0210717c(void);
+void UpdateHomeButtons(struct HomeScene *home);
+void InitHomeButtons(struct HomeScene *home);
+BOOL func_02106e6c(s32 slot);
+void ShowHomeResult2Cells(void);
+void HideHomeResult2Cells(void);
+void NopHomeResult2ButtonDone(void);
+void ShowHomeResult2IdleCell(void);
+void ShowHomeResult2PressedCell(void);
+void ShowHomeResult3Cells(void);
+void HideHomeResult3Cells(void);
+void NopHomeResult3ButtonDone(void);
+void ResetHomeResult3Cells(void);
+void OffsetHomeResult3Cells(void);
+void UpdateHomeUnlocks(struct HomeScene *home);
+void QueueHomeClockImages(void);

@@ -38,68 +38,70 @@
 #include "ov006/code_021609f4.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB data_02147390 = {func_021091d4, func_021090ac, func_02109098, func_02108fc8,
-                                     func_02108f0c, func_02108ee0, func_02108e70, func_02108e44};
+struct Unk02144f7cB gAgPointHandlers = {InitAgPoint,      AdvanceAgPoint,     SetupAgPointMain,  AdvanceAgPointMain,
+                                        SetupAgPointOpen, AdvanceAgPointOpen, SetupAgPointClose, AdvanceAgPointClose};
 
 u16 data_0214736c[2] = {0, 0xffff};
 u16 data_02147370[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
 u16 data_02147380[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0xffff};
 u16 data_021473b0[18] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
 
-void func_02109490(s32 a0, struct Unk021091d4 *a1) {
-    s32 v1;
-    s32 v2;
+void UpdateAgPointBg(s32 archive, struct AgPointScreen *screen) {
+    s32 showTimer;
+    s32 background;
 
-    v1 = a1->mUnk_14;
-    if (v1 > 0 && (a1->mUnk_14 = v1 - 1) == 0) {
+    showTimer = screen->mBgShowTimer;
+    if (showTimer > 0 && (screen->mBgShowTimer = showTimer - 1) == 0) {
         func_020ed280(0, 4, 1);
     }
-    v2 = a1->mUnk_0c;
-    switch (v2) {
+    background = screen->mNextBg;
+    switch (background) {
         case 1:
             if (data_02159eb4->mMode == 7) {
-                func_020ed370(a0, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_01.NSCR",
+                func_020ed370(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_01.NSCR",
                               "/ag_point_bg_01.NSCR");
             } else {
-                func_020ed370(a0, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_04.NSCR",
+                func_020ed370(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_04.NSCR",
                               "/ag_point_bg_04.NSCR");
             }
             func_020f4ce4();
-            a1->mUnk_10 = 0x1e;
-            a1->mUnk_14 = 2;
+            screen->mBgTimer = 0x1e;
+            screen->mBgShowTimer = 2;
             break;
         case 2:
-            func_020ed370(a0, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_02.NSCR", "/ag_point_bg_02.NSCR");
+            func_020ed370(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_02.NSCR",
+                          "/ag_point_bg_02.NSCR");
             func_020f4c98();
-            a1->mUnk_10 = 0x1e;
-            a1->mUnk_14 = 2;
+            screen->mBgTimer = 0x1e;
+            screen->mBgShowTimer = 2;
             break;
         case 3:
-            func_020ed370(a0, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_03.NSCR", "/ag_point_bg_03.NSCR");
+            func_020ed370(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_03.NSCR",
+                          "/ag_point_bg_03.NSCR");
             func_020f4c4c();
-            a1->mUnk_10 = 0x1e;
-            a1->mUnk_14 = 2;
+            screen->mBgTimer = 0x1e;
+            screen->mBgShowTimer = 2;
             break;
         case 0:
             break;
     }
-    a1->mUnk_0c = 0;
+    screen->mNextBg = 0;
 }
 
-void func_021091d4(struct Unk021091d4 *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
+void InitAgPoint(struct AgPointScreen *screen) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *layout;
+    void *objBank;
+    NNSG2dBinaryFileHeader *palette;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_b8 = data_02159e94->mUnk_64;
-    a0->mUnk_bc = data_02159e94->mUnk_68;
-    a0->mUnk_c0 = (s16) func_ov006_021600ec() * (s16) 0x64;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_184 = 0;
+    screen->mStateFrames = 0;
+    screen->mUnk_b8 = data_02159e94->mUnk_64;
+    screen->mTimeHundredths = data_02159e94->mUnk_68;
+    screen->mUnk_c0 = (s16) func_ov006_021600ec() * (s16) 0x64;
+    screen->mNextBg = 0;
+    screen->mBgTimer = 0;
+    screen->mBgShowTimer = 0;
+    screen->mUnk_184 = 0;
     if (data_02159eb4->mMode == 8) {
         func_0210350c(0, 0);
         func_02103540(0, 0);
@@ -107,88 +109,88 @@ void func_021091d4(struct Unk021091d4 *a0) {
         func_021032f0(0, 0);
         return;
     }
-    v1 = func_020ff0dc(0, "/ag_point.bnbl");
-    v2 = func_020ff0dc(0, "/ag_point.bncl");
-    v3 = func_020ff0dc(0, "/ag_point_obj.nce.bncd");
-    v4 = func_020ff0dc(0, "/ag_point_obj.NCLR");
-    func_0210350c(0, v1);
-    func_02103540(0, v2);
-    func_0210334c(0, v3);
-    func_021032f0(0, v4);
-    func_020ecdcc(&a0->mUnk_18, 0, 0x18, 2, 2, a0->mUnk_b8, 0, 0);
-    func_020ecdcc(&a0->mUnk_40, 0, 0x18, 7, 4, a0->mUnk_bc, 0, 0);
-    func_020ecdcc(&a0->mUnk_68, 0, 0x18, 0xd, 4, a0->mUnk_c0, 0, 0);
-    func_020ecdcc(&a0->mUnk_90, 0, 0x22, 0x14, 4, a0->mUnk_c0, 0, 0);
-    func_02108378(&a0->mUnk_c4, 0, data_021473b0, 1, 0, -0x40, 0x10);
-    func_02108378(&a0->mUnk_e4, 0, data_0214736c, 0, -0x100, 0, 0x10);
-    func_02108378(&a0->mUnk_104, 0, data_02147380, 0x11, 0, 0xc8, 0x10);
-    func_02108378(&a0->mUnk_124, 0, data_02147380, 0x11, 0x28, -0x6e, 0x10);
-    func_02108154(&a0->mUnk_c4);
-    func_02108154(&a0->mUnk_e4);
-    func_021080b8(&a0->mUnk_124);
-    func_02108154(&a0->mUnk_104);
+    rects = func_020ff0dc(0, "/ag_point.bnbl");
+    layout = func_020ff0dc(0, "/ag_point.bncl");
+    objBank = func_020ff0dc(0, "/ag_point_obj.nce.bncd");
+    palette = func_020ff0dc(0, "/ag_point_obj.NCLR");
+    func_0210350c(0, rects);
+    func_02103540(0, layout);
+    func_0210334c(0, objBank);
+    func_021032f0(0, palette);
+    func_020ecdcc(&screen->mUnk_18, 0, 0x18, 2, 2, screen->mUnk_b8, 0, 0);
+    func_020ecdcc(&screen->mTimeDigits, 0, 0x18, 7, 4, screen->mTimeHundredths, 0, 0);
+    func_020ecdcc(&screen->mUnk_68, 0, 0x18, 0xd, 4, screen->mUnk_c0, 0, 0);
+    func_020ecdcc(&screen->mUnk_90, 0, 0x22, 0x14, 4, screen->mUnk_c0, 0, 0);
+    InitSlideByOffset(&screen->mUnk_c4, 0, data_021473b0, 1, 0, -0x40, 0x10);
+    InitSlideByOffset(&screen->mUnk_e4, 0, data_0214736c, 0, -0x100, 0, 0x10);
+    InitSlideByOffset(&screen->mUnk_104, 0, data_02147380, 0x11, 0, 0xc8, 0x10);
+    InitSlideByOffset(&screen->mUnk_124, 0, data_02147380, 0x11, 0x28, -0x6e, 0x10);
+    PlaceSlideOut(&screen->mUnk_c4);
+    PlaceSlideOut(&screen->mUnk_e4);
+    PlaceSlideIn(&screen->mUnk_124);
+    PlaceSlideOut(&screen->mUnk_104);
     func_02102c14(0, 0x2c, 0);
 }
 
-void func_021090ac(struct Unk021091d4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void AdvanceAgPoint(struct AgPointScreen *screen) {
+    s32 panelState;
+    s32 scaledFrames;
+    s32 timer;
 
     if (data_02159eb4->mMode == 7) {
-        func_02107f2c(&a0->mUnk_c4, 1);
-        func_02107f2c(&a0->mUnk_e4, 1);
-        v1 = data_0215a008->mState;
-        switch (v1) {
+        UpdateSlide(&screen->mUnk_c4, 1);
+        UpdateSlide(&screen->mUnk_e4, 1);
+        panelState = data_0215a008->mState;
+        switch (panelState) {
             case 1:
             case 2:
-                func_02107f2c(&a0->mUnk_104, 0);
+                UpdateSlide(&screen->mUnk_104, 0);
                 break;
             default:
-                func_02107f2c(&a0->mUnk_124, 0);
+                UpdateSlide(&screen->mUnk_124, 0);
                 break;
         }
-        a0->mUnk_b8 = (s16) -data_02159e94->mUnk_64;
-        v2 = (s16) data_02159e94->mUnk_68 * (s16) 0x64;
-        a0->mUnk_bc = v2 / 0x3c;
-        func_020ecc78(&a0->mUnk_18, a0->mUnk_b8);
-        func_020ecc78(&a0->mUnk_40, a0->mUnk_bc);
+        screen->mUnk_b8 = (s16) -data_02159e94->mUnk_64;
+        scaledFrames = (s16) data_02159e94->mUnk_68 * (s16) 0x64;
+        screen->mTimeHundredths = scaledFrames / 0x3c;
+        func_020ecc78(&screen->mUnk_18, screen->mUnk_b8);
+        func_020ecc78(&screen->mTimeDigits, screen->mTimeHundredths);
     }
-    func_02109490(0, a0);
-    v3 = a0->mUnk_10;
-    if (v3 <= 0) {
+    UpdateAgPointBg(0, screen);
+    timer = screen->mBgTimer;
+    if (timer <= 0) {
         return;
     }
-    a0->mUnk_10 = v3 - 1;
-    if (a0->mUnk_10 != 0) {
+    screen->mBgTimer = timer - 1;
+    if (screen->mBgTimer != 0) {
         return;
     }
     func_020ed280(0, 4, 0);
 }
 
-void func_02109098(struct Unk021091d4 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_184 = 1;
+void SetupAgPointMain(struct AgPointScreen *screen) {
+    screen->mStateFrames = 0;
+    screen->mUnk_184 = 1;
 }
 
-void func_02108fc8(struct Unk021091d4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void AdvanceAgPointMain(struct AgPointScreen *screen) {
+    s32 firstTimer;
+    s32 mode;
+    s32 secondTimer;
 
-    v1 = a0->mUnk_04;
-    if (v1 > 0 && (a0->mUnk_04 = v1 - 1) == 0 && (v2 = data_02159eb4->mMode) == 7) {
-        if (v2 == 7) {
+    firstTimer = screen->mUnk_04;
+    if (firstTimer > 0 && (screen->mUnk_04 = firstTimer - 1) == 0 && (mode = data_02159eb4->mMode) == 7) {
+        if (mode == 7) {
             func_02102c14(0, 0, 0);
         }
-        func_021081f0(&a0->mUnk_124);
+        StartSlideOut(&screen->mUnk_124);
     }
-    v3 = a0->mUnk_08;
-    if (v3 <= 0) {
+    secondTimer = screen->mUnk_08;
+    if (secondTimer <= 0) {
         return;
     }
-    a0->mUnk_08 = v3 - 1;
-    if (a0->mUnk_08 != 0) {
+    screen->mUnk_08 = secondTimer - 1;
+    if (screen->mUnk_08 != 0) {
         return;
     }
     if (data_02159eb4->mMode != 7) {
@@ -198,18 +200,18 @@ void func_02108fc8(struct Unk021091d4 *a0) {
     func_02102bc0(0, data_02147370, 1);
 }
 
-void func_02108f0c(struct Unk021091d4 *a0) {
-    a0->mUnk_00 = 0;
+void SetupAgPointOpen(struct AgPointScreen *screen) {
+    screen->mStateFrames = 0;
     if (data_02159eb4->mMode == 7) {
-        func_021082b0(&a0->mUnk_c4);
-        func_021082b0(&a0->mUnk_e4);
-        func_021082b0(&a0->mUnk_104);
+        StartSlideIn(&screen->mUnk_c4);
+        StartSlideIn(&screen->mUnk_e4);
+        StartSlideIn(&screen->mUnk_104);
     }
-    a0->mUnk_04 = 0x3c;
+    screen->mUnk_04 = 0x3c;
     if (data_02159eb4->mMode == 7) {
         func_02102c14(0, 0, 1);
     }
-    a0->mUnk_08 = 0x4c;
+    screen->mUnk_08 = 0x4c;
     if (data_02159eb4->mMode != 7) {
         return;
     }
@@ -217,19 +219,19 @@ void func_02108f0c(struct Unk021091d4 *a0) {
     func_02102bc0(0, data_02147370, 0);
 }
 
-void func_02108ee0(struct Unk021091d4 *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
-    if (a0->mUnk_00 >= 0x10) {
+void AdvanceAgPointOpen(struct AgPointScreen *frames) {
+    frames->mStateFrames = frames->mStateFrames + 1;
+    if (frames->mStateFrames >= 0x10) {
         data_0215a008->mOpenDone = 1;
     }
 }
 
-void func_02108e70(struct Unk021091d4 *a0) {
-    a0->mUnk_00 = 0;
+void SetupAgPointClose(struct AgPointScreen *screen) {
+    screen->mStateFrames = 0;
     if (data_02159eb4->mMode != 7) {
         return;
     }
-    func_021081f0(&a0->mUnk_c4);
+    StartSlideOut(&screen->mUnk_c4);
     if (data_02159eb4->mMode != 7) {
         return;
     }

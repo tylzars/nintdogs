@@ -393,7 +393,7 @@ void func_021018d0(struct Unk021018d0Y *a0) {
     v7 = a0->mUnk_04;
     v8 = 0;
     do {
-        func_02107ebc(v7, 2, (u16) v6, 1, v8, 1, v8, v8, v8, 0xa, 0xa);
+        InitButton(v7, 2, (u16) v6, 1, v8, 1, v8, v8, v8, 0xa, 0xa);
         v6++;
         v7++;
     } while (v6 < 3);
@@ -403,12 +403,12 @@ void func_021018d0(struct Unk021018d0Y *a0) {
     v12 = func_0210303c(2, 3);
     v13 = func_0210303c(2, 4);
     v14 = func_0210303c(2, 5);
-    func_021083fc(&a0->mUnk_b8, 2, data_021458ec, 3, v9, v12, 0x14);
-    func_021083fc(&a0->mUnk_d8, 2, data_021458e4, 4, v10, v13, 0x14);
-    func_021083fc(&a0->mUnk_f8, 2, data_021458f4, 5, v11, v14, 0x14);
-    func_02108154(&a0->mUnk_b8);
-    func_02108154(&a0->mUnk_d8);
-    func_02108154(&a0->mUnk_f8);
+    InitSlide(&a0->mUnk_b8, 2, data_021458ec, 3, v9, v12, 0x14);
+    InitSlide(&a0->mUnk_d8, 2, data_021458e4, 4, v10, v13, 0x14);
+    InitSlide(&a0->mUnk_f8, 2, data_021458f4, 5, v11, v14, 0x14);
+    PlaceSlideOut(&a0->mUnk_b8);
+    PlaceSlideOut(&a0->mUnk_d8);
+    PlaceSlideOut(&a0->mUnk_f8);
 }
 
 struct SceneHandlers data_021458fc = {0,
@@ -431,16 +431,16 @@ void func_02101844(struct Unk021018d0Y *a0) {
     struct TouchButton *v2;
 
     v1 = &a0->mUnk_1c84;
-    func_02107f2c(&a0->mUnk_b8, 0);
-    func_02107f2c(&a0->mUnk_d8, 0);
-    func_02107f2c(&a0->mUnk_f8, 0);
+    UpdateSlide(&a0->mUnk_b8, 0);
+    UpdateSlide(&a0->mUnk_d8, 0);
+    UpdateSlide(&a0->mUnk_f8, 0);
     if (v1->mUnk_04 >= 0) {
         return;
     }
     v2 = a0->mUnk_04;
     v3 = 0;
     do {
-        if (func_02107d0c(v2) != 0 && func_01ffdb08((s16) v3) != 0) {
+        if (UpdateButton(v2) != 0 && func_01ffdb08((s16) v3) != 0) {
             v1->mUnk_04 = v3;
         }
         v3++;
@@ -477,7 +477,7 @@ void func_0210165c(struct Unk021018d0Y *a0) {
             if (func_01ffdb08(0) == 0) {
                 return;
             }
-            if (func_02107e14(&a0->mUnk_04[0], v2, v3) == 0) {
+            if (PressButton(&a0->mUnk_04[0], v2, v3) == 0) {
                 return;
             }
             SetKeepTouchEnabled(0);
@@ -488,7 +488,7 @@ void func_0210165c(struct Unk021018d0Y *a0) {
             if (func_01ffdb08(1) == 0) {
                 return;
             }
-            if (func_02107e14(&a0->mUnk_04[1], v2, v3) == 0) {
+            if (PressButton(&a0->mUnk_04[1], v2, v3) == 0) {
                 return;
             }
             SetKeepTouchEnabled(0);
@@ -499,7 +499,7 @@ void func_0210165c(struct Unk021018d0Y *a0) {
             if (func_01ffdb08(2) == 0) {
                 return;
             }
-            if (func_02107e14(&a0->mUnk_04[2], v2, v3) == 0) {
+            if (PressButton(&a0->mUnk_04[2], v2, v3) == 0) {
                 return;
             }
             SetKeepTouchEnabled(0);
@@ -523,9 +523,9 @@ void func_021015f0(struct Unk021018d0Y *a0) {
         return;
     }
     func_020f4afc();
-    func_021082b0(&a0->mUnk_b8);
-    func_021082b0(&a0->mUnk_d8);
-    func_021082b0(&a0->mUnk_f8);
+    StartSlideIn(&a0->mUnk_b8);
+    StartSlideIn(&a0->mUnk_d8);
+    StartSlideIn(&a0->mUnk_f8);
 }
 
 s32 func_0210157c(struct Unk0210165cZ *a0) {
@@ -582,9 +582,9 @@ void func_021014a8(struct Unk021018d0Y *a0) {
 
 void func_02101478(struct Unk021018d0Y *a0) {
     a0->mUnk_00 = 0;
-    func_021081f0(&a0->mUnk_b8);
-    func_021081f0(&a0->mUnk_d8);
-    func_021081f0(&a0->mUnk_f8);
+    StartSlideOut(&a0->mUnk_b8);
+    StartSlideOut(&a0->mUnk_d8);
+    StartSlideOut(&a0->mUnk_f8);
 }
 
 void func_02101448(struct Unk021018d0Y *a0) {

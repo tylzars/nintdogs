@@ -266,7 +266,7 @@ void func_020e9d88(struct Unk0203b934_108 *a0) {
         func_020dec04(a0, 0);
         return;
     }
-    v2 = func_02105560();
+    v2 = GetHomeResult();
     switch (v2) {
         case 2:
             func_020decd0(a0, 4);
@@ -411,7 +411,7 @@ void func_020e9a9c(struct Unk0203b934_108 *a0) {
                 case 1:
                     func_020decd0(a0, 2);
                     func_020dec04(a0, 0);
-                    func_021054e4();
+                    ResetHomeButtons();
                     return;
             }
             break;
@@ -524,7 +524,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
             v5 = 0;
             v6 = data_02159eb4;
             if (v6->mScene == 3) {
-                v5 = GetHomeSceneWork(v6)->mUnk_300;
+                v5 = GetHomeSceneWork(v6)->mScrollResetPending;
             }
             if (v5 == 0) {
                 return;

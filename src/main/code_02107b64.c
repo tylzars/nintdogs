@@ -46,255 +46,256 @@
 #include "screen_data_unpack.h"
 #include "sin_cos_table.h"
 
-void func_02108154(struct CellSlide *a0) {
-    a0->mState = 1;
-    a0->mFrameIndex = 0;
-    AdvanceSlideUneased(a0);
+void PlaceSlideOut(struct CellSlide *slide) {
+    slide->mState = SLIDE_STATE_OUT;
+    slide->mFrameIndex = 0;
+    AdvanceSlideUneased(slide);
 }
 
-void func_021080b8(struct CellSlide *a0) {
-    struct CellSlide *v1;
+void PlaceSlideIn(struct CellSlide *slide) {
+    struct CellSlide *group;
 
-    v1 = a0;
-    v1->mState = 3;
-    v1->mFrameIndex = v1->mFrameCount;
-    AdvanceSlideUneased(v1);
+    group = slide;
+    group->mState = SLIDE_STATE_IN;
+    group->mFrameIndex = group->mFrameCount;
+    AdvanceSlideUneased(group);
 }
 
-void func_02108008(struct CellSlide *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y) {
+    s32 delay;
+    s32 state;
 
-    func_02102a1c(a0->mLayer, a0->mCells, a1, a2);
-    v1 = a0->mDelayTimer;
-    if (v1 != 0) {
-        a0->mDelayTimer = v1 - 1;
+    func_02102a1c(slide->mLayer, slide->mCells, x, y);
+    delay = slide->mDelayTimer;
+    if (delay != 0) {
+        slide->mDelayTimer = delay - 1;
         return;
     }
-    v2 = (s32) a0->mState;
-    switch (v2) {
+    state = (s32) slide->mState;
+    switch (state) {
         default:
             return;
-        case 2:
-            a0->mFrameIndex = a0->mFrameIndex + 1;
-            if (a0->mFrameIndex > a0->mFrameCount) {
-                a0->mState = 3;
-                a0->mFrameIndex = a0->mFrameCount;
+        case SLIDE_STATE_ENTERING:
+            slide->mFrameIndex = slide->mFrameIndex + 1;
+            if (slide->mFrameIndex > slide->mFrameCount) {
+                slide->mState = SLIDE_STATE_IN;
+                slide->mFrameIndex = slide->mFrameCount;
             }
             return;
-        case 4:
-            a0->mFrameIndex = a0->mFrameIndex - 1;
-            if (a0->mFrameIndex == 0) {
-                a0->mState = 1;
-                a0->mFrameIndex = 0;
+        case SLIDE_STATE_LEAVING:
+            slide->mFrameIndex = slide->mFrameIndex - 1;
+            if (slide->mFrameIndex == 0) {
+                slide->mState = SLIDE_STATE_OUT;
+                slide->mFrameIndex = 0;
             }
             return;
     }
 }
 
-void func_02107f2c(struct CellSlide *a0, s32 a1) {
-    struct CellSlide *v1;
-    s32 v2;
-    u32 v3;
+void UpdateSlide(struct CellSlide *slide, s32 eased) {
+    struct CellSlide *group;
+    s32 frame;
+    u32 frameCount;
 
-    v1 = a0;
-    if (!v1->mState) {
+    group = slide;
+    if (!group->mState) {
         return;
     }
-    if (a1 != 0) {
-        v3 = v1->mFrameCount;
-        v2 = (u16) ((v3 >> 1) *
-                        (data_02124e64[((u16) (((u32) v1->mFrameIndex << 15) / v3 + 0xc000) >> 4) * 2] + 0x1000) >>
-                    12);
+    if (eased != 0) {
+        frameCount = group->mFrameCount;
+        frame = (u16) ((frameCount >> 1) *
+                           (data_02124e64[((u16) (((u32) group->mFrameIndex << 15) / frameCount + 0xc000) >> 4) * 2] +
+                            0x1000) >>
+                       12);
     } else {
-        v2 = v1->mFrameIndex;
+        frame = group->mFrameIndex;
     }
-    func_02107f2c_inline(v1, v2);
+    AdvanceSlideAtFrame(group, frame);
 }
 
-void func_02107ebc(struct TouchButton *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, s32 a6, s16 a7, s16 a8, s16 a9,
-                   s16 a10) {
-    a0->mLayer = a1;
-    a0->mCell = a2;
-    a0->mChangesPalette = a3;
-    a0->mPalette = a4;
-    a0->mPressedPalette = a5;
-    a0->mMoves = a6;
-    a0->mMoveX = a7;
-    a0->mMoveY = a8;
-    a0->mPressFrameCount = a9;
-    a0->mReleaseFrameCount = a10;
-    a0->mState = 0;
-    a0->mTimer = 0;
-    a0->mTouchX = 0;
-    a0->mTouchY = 0;
-    a0->mPressCallback = 0;
-    a0->mReleaseCallback = 0;
-    a0->mDoneCallback = 0;
-    a0->mHideCallback = 0;
-    a0->mShowCallback = 0;
+void InitButton(struct TouchButton *button, s32 layer, s32 cell, s32 changesPalette, u16 palette, u16 pressedPalette,
+                s32 moves, s16 moveX, s16 moveY, s16 pressFrames, s16 releaseFrames) {
+    button->mLayer = layer;
+    button->mCell = cell;
+    button->mChangesPalette = changesPalette;
+    button->mPalette = palette;
+    button->mPressedPalette = pressedPalette;
+    button->mMoves = moves;
+    button->mMoveX = moveX;
+    button->mMoveY = moveY;
+    button->mPressFrameCount = pressFrames;
+    button->mReleaseFrameCount = releaseFrames;
+    button->mState = BUTTON_STATE_IDLE;
+    button->mTimer = 0;
+    button->mTouchX = 0;
+    button->mTouchY = 0;
+    button->mPressCallback = 0;
+    button->mReleaseCallback = 0;
+    button->mDoneCallback = 0;
+    button->mHideCallback = 0;
+    button->mShowCallback = 0;
 }
 
-s32 func_02107e14(struct TouchButton *a0, s16 a1, s16 a2) {
-    s32 v1;
-    s32 v2;
-    void (*v3)();
+BOOL PressButton(struct TouchButton *button, s16 x, s16 y) {
+    s32 pressed;
+    s32 cell;
+    void (*callback)();
 
-    v1 = 0;
-    if (a0->mState == 0) {
-        a0->mState = 1;
-        a0->mTimer = a0->mPressFrameCount;
-        a0->mTouchX = a1;
-        a0->mTouchY = a2;
-        v2 = a0->mCell;
-        if (v2 != 0xffff) {
-            if (a0->mChangesPalette != 0) {
-                func_02102d24(a0->mLayer, v2, a0->mPressedPalette);
+    pressed = 0;
+    if (button->mState == BUTTON_STATE_IDLE) {
+        button->mState = BUTTON_STATE_PRESSED;
+        button->mTimer = button->mPressFrameCount;
+        button->mTouchX = x;
+        button->mTouchY = y;
+        cell = button->mCell;
+        if (cell != 0xffff) {
+            if (button->mChangesPalette != 0) {
+                func_02102d24(button->mLayer, cell, button->mPressedPalette);
             }
-            if (a0->mMoves != 0) {
-                func_02102df4(a0->mLayer, a0->mCell, a0->mMoveX, a0->mMoveY);
+            if (button->mMoves != 0) {
+                func_02102df4(button->mLayer, button->mCell, button->mMoveX, button->mMoveY);
             }
         }
-        v3 = a0->mPressCallback;
-        v1 = 1;
-        if (v3 != 0) {
-            v3(a0);
+        callback = button->mPressCallback;
+        pressed = 1;
+        if (callback != 0) {
+            callback(button);
         }
     }
-    return v1;
+    return pressed;
 }
 
-BOOL func_02107d0c(struct TouchButton *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    void (*v4)();
-    void (*v5)();
+BOOL UpdateButton(struct TouchButton *button) {
+    s32 state;
+    s32 done;
+    s32 cell;
+    void (*onRelease)();
+    void (*onDone)();
 
-    v1 = a0->mState;
-    v2 = 0;
-    if (v1 != 5) {
-        switch (v1) {
-            case 1:
-                a0->mTimer = a0->mTimer - 1;
-                if (a0->mTimer < 0) {
-                    a0->mState = 2;
-                    a0->mTimer = a0->mReleaseFrameCount;
-                    v3 = a0->mCell;
-                    if (v3 != 0xffff) {
-                        if (a0->mChangesPalette != 0) {
-                            func_02102d24(a0->mLayer, v3, a0->mPalette);
+    state = button->mState;
+    done = 0;
+    if (state != BUTTON_STATE_HIDDEN) {
+        switch (state) {
+            case BUTTON_STATE_PRESSED:
+                button->mTimer = button->mTimer - 1;
+                if (button->mTimer < 0) {
+                    button->mState = BUTTON_STATE_RELEASED;
+                    button->mTimer = button->mReleaseFrameCount;
+                    cell = button->mCell;
+                    if (cell != 0xffff) {
+                        if (button->mChangesPalette != 0) {
+                            func_02102d24(button->mLayer, cell, button->mPalette);
                         }
-                        if (a0->mMoves != 0) {
-                            func_02102df4(a0->mLayer, a0->mCell, 0, 0);
+                        if (button->mMoves != 0) {
+                            func_02102df4(button->mLayer, button->mCell, 0, 0);
                         }
                     }
-                    v4 = a0->mReleaseCallback;
-                    if (v4 != 0) {
-                        v4(a0);
+                    onRelease = button->mReleaseCallback;
+                    if (onRelease != 0) {
+                        onRelease(button);
                     }
                 }
                 break;
-            case 2:
-                a0->mTimer = a0->mTimer - 1;
-                if (a0->mTimer < 0) {
-                    a0->mState = 3;
-                    v5 = a0->mDoneCallback;
-                    v2 = 1;
-                    if (v5 != 0) {
-                        v5(a0);
+            case BUTTON_STATE_RELEASED:
+                button->mTimer = button->mTimer - 1;
+                if (button->mTimer < 0) {
+                    button->mState = BUTTON_STATE_DONE;
+                    onDone = button->mDoneCallback;
+                    done = 1;
+                    if (onDone != 0) {
+                        onDone(button);
                     }
                 }
                 break;
-            case 3:
-                a0->mState = v2;
+            case BUTTON_STATE_DONE:
+                button->mState = done;
                 break;
         }
     }
-    return v2;
+    return done;
 }
 
-void func_02107c74(struct TouchButton *a0) {
-    s32 v1;
-    s32 v2;
-    void (*v3)();
+void ResetButton(struct TouchButton *button) {
+    s32 state;
+    s32 cell;
+    void (*onRelease)();
 
-    v1 = a0->mState;
-    if (v1 != 1) {
-        if (v1 == 4) {
-            a0->mState = 0;
+    state = button->mState;
+    if (state != BUTTON_STATE_PRESSED) {
+        if (state == BUTTON_STATE_DISABLED) {
+            button->mState = BUTTON_STATE_IDLE;
         }
     } else {
-        v2 = a0->mCell;
-        if (v2 != 0xffff) {
-            if (a0->mChangesPalette != 0) {
-                func_02102d24(a0->mLayer, v2, a0->mPalette);
+        cell = button->mCell;
+        if (cell != 0xffff) {
+            if (button->mChangesPalette != 0) {
+                func_02102d24(button->mLayer, cell, button->mPalette);
             }
-            if (a0->mMoves != 0) {
-                func_02102df4(a0->mLayer, a0->mCell, 0, 0);
+            if (button->mMoves != 0) {
+                func_02102df4(button->mLayer, button->mCell, 0, 0);
             }
         }
-        v3 = a0->mReleaseCallback;
-        if (v3 != 0) {
-            v3(a0);
+        onRelease = button->mReleaseCallback;
+        if (onRelease != 0) {
+            onRelease(button);
         }
-        a0->mState = 0;
+        button->mState = BUTTON_STATE_IDLE;
     }
 }
 
-void func_02107c68(struct TouchButton *a0) {
-    a0->mState = 4;
+void DisableButton(struct TouchButton *button) {
+    button->mState = BUTTON_STATE_DISABLED;
 }
 
-void func_02107c10(struct TouchButton *a0) {
-    void (*v1)();
-    s32 v2;
+void HideButton(struct TouchButton *button) {
+    void (*onHide)();
+    s32 cell;
 
-    if (a0->mState != 5) {
-        a0->mState = 5;
-        v1 = a0->mHideCallback;
-        if (v1 != 0) {
-            v1(a0);
+    if (button->mState != BUTTON_STATE_HIDDEN) {
+        button->mState = BUTTON_STATE_HIDDEN;
+        onHide = button->mHideCallback;
+        if (onHide != 0) {
+            onHide(button);
         }
     }
-    v2 = a0->mCell;
-    if (v2 == 0xffff) {
+    cell = button->mCell;
+    if (cell == 0xffff) {
         return;
     }
-    func_02102c14(a0->mLayer, v2, 0);
+    func_02102c14(button->mLayer, cell, 0);
 }
 
-void func_02107b64(struct TouchButton *a0, s32 a1) {
-    void (*v1)();
-    s32 v2;
-    void (*v3)();
-    s32 v4;
+void SetButtonVisible(struct TouchButton *button, s32 visible) {
+    void (*onHide)();
+    s32 hiddenCell;
+    void (*onShow)();
+    s32 shownCell;
 
-    if (a1 != 0) {
-        if (a0->mState == 5) {
-            a0->mState = 0;
-            v3 = a0->mShowCallback;
-            if (v3 != 0) {
-                v3(a0);
+    if (visible != 0) {
+        if (button->mState == BUTTON_STATE_HIDDEN) {
+            button->mState = BUTTON_STATE_IDLE;
+            onShow = button->mShowCallback;
+            if (onShow != 0) {
+                onShow(button);
             }
         }
-        v4 = a0->mCell;
-        if (v4 == 0xffff) {
+        shownCell = button->mCell;
+        if (shownCell == 0xffff) {
             return;
         }
-        func_02102c14(a0->mLayer, v4, 1);
+        func_02102c14(button->mLayer, shownCell, 1);
     } else {
-        if (a0->mState != 5) {
-            a0->mState = 5;
-            v1 = a0->mHideCallback;
-            if (v1 != 0) {
-                v1(a0);
+        if (button->mState != BUTTON_STATE_HIDDEN) {
+            button->mState = BUTTON_STATE_HIDDEN;
+            onHide = button->mHideCallback;
+            if (onHide != 0) {
+                onHide(button);
             }
         }
-        v2 = a0->mCell;
-        if (v2 == 0xffff) {
+        hiddenCell = button->mCell;
+        if (hiddenCell == 0xffff) {
             return;
         }
-        func_02102c14(a0->mLayer, v2, 0);
+        func_02102c14(button->mLayer, hiddenCell, 0);
     }
 }

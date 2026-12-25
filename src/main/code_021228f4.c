@@ -255,8 +255,8 @@ void func_021229f8(struct Unk021229f8 *a0) {
                 v9 = gTouchState.mY;
                 v10 = func_021027bc(2, v8, v9);
                 if ((gTouchState.mFlags & 2) != 0 && v10 == 0) {
-                    func_02107ebc(&a0->mUnk_24, 2, 0x37, 0, 0, 0, 1, 2, 2, 0xa, 0);
-                    func_02107e14(&a0->mUnk_24, (s16) v8, (s16) v9);
+                    InitButton(&a0->mUnk_24, 2, 0x37, 0, 0, 0, 1, 2, 2, 0xa, 0);
+                    PressButton(&a0->mUnk_24, (s16) v8, (s16) v9);
                     a0->mUnk_04 = 5;
                     SetKeepTouchEnabled(0);
                     func_0208ff8c(0x2a);
@@ -300,7 +300,7 @@ void func_021229f8(struct Unk021229f8 *a0) {
             }
             break;
         case 5:
-            if (func_02107d0c(&a0->mUnk_24) != 0) {
+            if (UpdateButton(&a0->mUnk_24) != 0) {
                 func_020d2c64(0xb, 0x2fa9, 0, 0, 0);
                 a0->mUnk_04 = 6;
             }

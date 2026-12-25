@@ -41,42 +41,42 @@
 #include "main/code_02108968.h"
 #include "main/code_02108470.h"
 
-void func_02107558(struct Unk021076a4 *a0) {
-    a0->mUnk_00 = 0;
+void SetupHomeClockSceneMain(struct HomeClockScene *frames) {
+    frames->mStateFrames = 0;
     if (data_02159eb4->mMode != 3) {
         return;
     }
     func_020fb044(8);
 }
 
-void func_02107554(void) {}
+void NopUpdateHomeClockSceneMain(void) {}
 
-void func_02107550(void) {}
+void NopHomeClockSceneBeforeTransfer(void) {}
 
-void func_0210754c(void) {}
+void NopHomeClockSceneAfterTransfer(void) {}
 
-void func_02107540(struct Unk021076a4 *a0) {
-    a0->mUnk_00 = 0;
+void SetupHomeClockSceneEnter(struct HomeClockScene *frames) {
+    frames->mStateFrames = 0;
 }
 
-void func_02107500(struct Unk021076a4 *a0) {
-    if (a0->mUnk_00 == 1) {
-        func_0210717c();
+void UpdateHomeClockSceneEnter(struct HomeClockScene *frames) {
+    if (frames->mStateFrames == 1) {
+        QueueHomeClockImages();
     }
-    a0->mUnk_00 = a0->mUnk_00 + 1;
-    if (a0->mUnk_00 <= 0xa) {
+    frames->mStateFrames = frames->mStateFrames + 1;
+    if (frames->mStateFrames <= 0xa) {
         return;
     }
     func_020edc34();
 }
 
-void func_021074f4(struct Unk021076a4 *a0) {
-    a0->mUnk_00 = 0;
+void SetupHomeClockSceneLeave(struct HomeClockScene *frames) {
+    frames->mStateFrames = 0;
 }
 
-void func_021074c4(struct Unk021076a4 *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
-    if (a0->mUnk_00 > 0xa) {
+void UpdateHomeClockSceneLeave(struct HomeClockScene *frames) {
+    frames->mStateFrames = frames->mStateFrames + 1;
+    if (frames->mStateFrames > 0xa) {
         data_02159eb4->mLeaveDone = 1;
     }
 }

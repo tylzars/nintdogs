@@ -968,6 +968,6 @@ static inline struct Unk020a2428 *GetHotelSelectSceneWork(struct Console *consol
     return (struct Unk020a2428 *) console->mSceneWork;
 }
 
-static inline struct Unk02106454X *GetHomeSceneWork(struct Console *console) {
-    return (struct Unk02106454X *) console->mSceneWork;
+static inline struct HomeScene *GetHomeSceneWork(struct Console *console) {
+    return (struct HomeScene *) console->mSceneWork;
 }

@@ -45,38 +45,38 @@
 #include "main/code_021074c4.h"
 #include "screen_data_unpack.h"
 
-u16 data_02146fa8[2] = {2, 0xffff};
-u16 data_02146fa4[2] = {0, 0xffff};
-u16 data_02146fac[2] = {1, 0xffff};
-u16 data_02146fb0[4] = {0x11, 0x12, 0x13, 0xffff};
-u16 data_02146fc4[6] = {6, 9, 0xc, 0xf, 0xffff};
-u16 data_02146fb8[6] = {5, 8, 0xb, 0xe, 0xffff};
-u16 *data_02146fdc[3] = {data_02146fd0, data_02146fb8, data_02146fc4};
-u16 *data_02146fe8[3] = {data_02146fa4, data_02146fac, data_02146fa8};
-u16 data_02146fd0[6] = {4, 7, 0xa, 0xd, 0xffff};
-u16 data_02146ff4[6] = {0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0xffff};
+u16 gClockThirdNoDogCells[2] = {2, 0xffff};
+u16 gClockFirstNoDogCells[2] = {0, 0xffff};
+u16 gClockSecondNoDogCells[2] = {1, 0xffff};
+u16 gClockAnalogCells[4] = {0x11, 0x12, 0x13, 0xffff};
+u16 gClockThirdDogCells[6] = {6, 9, 0xc, 0xf, 0xffff};
+u16 gClockSecondDogCells[6] = {5, 8, 0xb, 0xe, 0xffff};
+u16 *gClockDogCellLists[3] = {gClockFirstDogCells, gClockSecondDogCells, gClockThirdDogCells};
+u16 *gClockNoDogCellLists[3] = {gClockFirstNoDogCells, gClockSecondNoDogCells, gClockThirdNoDogCells};
+u16 gClockFirstDogCells[6] = {4, 7, 0xa, 0xd, 0xffff};
+u16 gClockDigitalCells[6] = {0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0xffff};
 
-struct SceneHandlers data_02147000 = {0,
-                                      'Clck',
-                                      'Home',
-                                      func_021076a4,
-                                      func_0210759c,
-                                      func_02107558,
-                                      func_02107554,
-                                      func_02107550,
-                                      (s32(*)()) func_0210754c,
-                                      func_02107540,
-                                      func_02107500,
-                                      func_021074f4,
-                                      func_021074c4};
+struct SceneHandlers gHomeClockSceneHandlers = {0,
+                                                'Clck',
+                                                'Home',
+                                                InitHomeClockScene,
+                                                UpdateHomeClockScene,
+                                                SetupHomeClockSceneMain,
+                                                NopUpdateHomeClockSceneMain,
+                                                NopHomeClockSceneBeforeTransfer,
+                                                (s32(*)()) NopHomeClockSceneAfterTransfer,
+                                                SetupHomeClockSceneEnter,
+                                                UpdateHomeClockSceneEnter,
+                                                SetupHomeClockSceneLeave,
+                                                UpdateHomeClockSceneLeave};
 
-void func_021076a4(struct Unk021076a4 *a0) {
-    struct Unk021076a4 *v1;
-    NNSG2dBinaryFileHeader *v2;
-    NNSG2dBinaryFileHeader *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
-    NNSG2dBinaryFileHeader *v6;
+void InitHomeClockScene(struct HomeClockScene *clockScene) {
+    struct HomeClockScene *thisScene;
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *layout;
+    void *objBank;
+    NNSG2dBinaryFileHeader *palette;
+    NNSG2dBinaryFileHeader *labels;
     s32 v9;
     Unk02085d14 *v7;
     struct Unk020fbde0 *v8;
@@ -101,26 +101,26 @@ void func_021076a4(struct Unk021076a4 *a0) {
     s32 v28;
     s32 v29;
 
-    v1 = a0;
+    thisScene = clockScene;
     func_020ff1b4(0x1c);
     if (data_02159eb4->mMode == 3) {
         func_020ff1b4(0x1a);
     }
-    v2 = func_020ff0dc(0x1c, "/clock.bnbl");
-    v3 = func_020ff0dc(0x1c, "/clock.bncl");
-    v4 = func_020ff0dc(0x1c, "/fs_home_clock_obj.nce.bncd");
-    v5 = func_020ff0dc(0x1c, "/fs_home_clock_obj.NCLR");
-    v6 = func_020ff0dc(0x1c, "/clock.bnll");
-    func_0210350c(2, v2);
-    func_02103540(2, v3);
-    func_0210334c(2, v4);
-    func_021032f0(2, v5);
-    func_021034d8(2, v6);
+    rects = func_020ff0dc(0x1c, "/clock.bnbl");
+    layout = func_020ff0dc(0x1c, "/clock.bncl");
+    objBank = func_020ff0dc(0x1c, "/fs_home_clock_obj.nce.bncd");
+    palette = func_020ff0dc(0x1c, "/fs_home_clock_obj.NCLR");
+    labels = func_020ff0dc(0x1c, "/clock.bnll");
+    func_0210350c(2, rects);
+    func_02103540(2, layout);
+    func_0210334c(2, objBank);
+    func_021032f0(2, palette);
+    func_021034d8(2, labels);
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ed458(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
-    v1->mUnk_00 = 0;
+    thisScene->mStateFrames = 0;
     func_020f2774();
     v7 = func_021032b0(2);
     v8 = func_021032d0(2);
@@ -154,30 +154,30 @@ void func_021076a4(struct Unk021076a4 *a0) {
     v21 = 0;
     do {
         if (func_01ffdb08((s16) v19) != 0) {
-            func_02102bc0(2, data_02146fdc[v19], 1);
-            func_02102bc0(2, data_02146fe8[v19], v21);
+            func_02102bc0(2, gClockDogCellLists[v19], 1);
+            func_02102bc0(2, gClockNoDogCellLists[v19], v21);
             if (func_02106e6c(v19) != 0) {
                 func_02102d24(2, (u16) (v19 + 4), 2);
             }
         } else {
-            func_02102bc0(2, data_02146fdc[v19], v20);
-            func_02102bc0(2, data_02146fe8[v19], 1);
+            func_02102bc0(2, gClockDogCellLists[v19], v20);
+            func_02102bc0(2, gClockNoDogCellLists[v19], 1);
         }
         v19++;
     } while (v19 < 3);
     v22 = data_02159eb4;
     v23 = v22->mClock.mNow.mDateHour.mYear;
     v24 = &v22->mClock;
-    func_020ecdcc(&v1->mUnk_08, 2, 0x15, 0x20, 4, v23, 0, 0);
-    func_020ecdcc(&v1->mUnk_30, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, 0, 0);
-    func_020ecdcc(&v1->mUnk_58, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, 0, 0);
-    func_020ecdcc(&v1->mUnk_80, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
-    func_020ecdcc(&v1->mUnk_a8, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
+    func_020ecdcc(&thisScene->mYearDigits, 2, 0x15, 0x20, 4, v23, 0, 0);
+    func_020ecdcc(&thisScene->mMonthDigits, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, 0, 0);
+    func_020ecdcc(&thisScene->mDayDigits, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, 0, 0);
+    func_020ecdcc(&thisScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
+    func_020ecdcc(&thisScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
     func_02102c14(2, 0x1f, 0);
     v25 = func_020fc51c();
-    func_02102bc0(2, data_02146fb0, v25);
+    func_02102bc0(2, gClockAnalogCells, v25);
     v26 = v25 == 0;
-    func_02102bc0(2, data_02146ff4, v26);
+    func_02102bc0(2, gClockDigitalCells, v26);
     ResetKeepButtons();
     HideMoneyCounter();
     v27 = data_02159eb4;
@@ -200,38 +200,38 @@ void func_021076a4(struct Unk021076a4 *a0) {
     }
 }
 
-void func_0210759c(struct Unk021076a4 *a0) {
-    struct ClockState *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210759cZ *v4;
-    s32 v5;
-    struct Unk0210759cZ b0;
+void UpdateHomeClockScene(struct HomeClockScene *clock) {
+    struct ClockState *time;
+    s32 selected;
+    s32 index;
+    struct SelectedDogFlags *flags;
+    s32 zero;
+    struct SelectedDogFlags selectedDogs;
 
-    v1 = &data_02159eb4->mClock;
-    if (v1->mChanged != 0) {
-        func_020ecc78(&a0->mUnk_08, v1->mNow.mDateHour.mYear);
-        func_020ecc78(&a0->mUnk_30, v1->mNow.mDateHour.mMonth);
-        func_020ecc78(&a0->mUnk_58, v1->mNow.mDateHour.mDay);
+    time = &data_02159eb4->mClock;
+    if (time->mChanged != 0) {
+        func_020ecc78(&clock->mYearDigits, time->mNow.mDateHour.mYear);
+        func_020ecc78(&clock->mMonthDigits, time->mNow.mDateHour.mMonth);
+        func_020ecc78(&clock->mDayDigits, time->mNow.mDateHour.mDay);
         if (func_020fc51c() == 0) {
-            func_020ecc78(&a0->mUnk_80, v1->mNow.mDateHour.mHour);
-            func_020ecc78(&a0->mUnk_a8, v1->mNow.mMinute);
+            func_020ecc78(&clock->mHourDigits, time->mNow.mDateHour.mHour);
+            func_020ecc78(&clock->mMinuteDigits, time->mNow.mMinute);
         }
     }
     func_020fc27c(2, 0x11, 0x12, 0xffff);
-    v2 = func_020a5d54();
-    v3 = 0;
-    v4 = &b0;
-    v5 = 0;
+    selected = func_020a5d54();
+    index = 0;
+    flags = &selectedDogs;
+    zero = 0;
     do {
-        v4->mUnk_00[v3] = v5;
-        v3++;
-    } while (v3 < 3);
-    if (v2 >= 0 && v2 < 3) {
-        v4->mUnk_00[v2] = 1;
+        flags->mUnk_00[index] = zero;
+        index++;
+    } while (index < 3);
+    if (selected >= 0 && selected < 3) {
+        flags->mUnk_00[selected] = 1;
     }
-    func_02102c14(2, 0xd, b0.mUnk_00[0]);
-    func_02102c14(2, 0xe, b0.mUnk_04);
-    func_02102c14(2, 0xf, b0.mUnk_08);
-    func_02106324(0xd);
+    func_02102c14(2, 0xd, selectedDogs.mUnk_00[0]);
+    func_02102c14(2, 0xe, selectedDogs.mUnk_04);
+    func_02102c14(2, 0xf, selectedDogs.mUnk_08);
+    UpdateSelectedDogMarks(0xd);
 }

@@ -19,7 +19,7 @@ void func_02109a30(void);
 void func_02109a24(struct Unk02109b68 *a0);
 void func_021099f4(struct Unk02109b68 *a0);
 
-struct Unk020ecc78;
+struct NumberDisplay;
 struct CellSlide;
 struct Unk0210a3d0;
 struct SceneHandlers;
@@ -35,10 +35,10 @@ struct Unk02109b68 {
 struct Unk0210a3d0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020ecc78 mUnk_08;
-    /* 30 */ struct Unk020ecc78 mUnk_30;
-    /* 58 */ struct Unk020ecc78 mUnk_58;
-    /* 80 */ struct Unk020ecc78 mUnk_80;
+    /* 08 */ struct NumberDisplay mUnk_08;
+    /* 30 */ struct NumberDisplay mUnk_30;
+    /* 58 */ struct NumberDisplay mUnk_58;
+    /* 80 */ struct NumberDisplay mUnk_80;
 };
 
 extern u16 data_021475ec[];

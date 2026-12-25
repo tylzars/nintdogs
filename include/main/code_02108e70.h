@@ -7,26 +7,26 @@
 #include "main/code_020ec1ec.h"
 #include "code_0209b160.h"
 
-struct Unk020ecc78;
+struct NumberDisplay;
 struct Unk020ff1b4Y;
 struct CellSlide;
-struct Unk021091d4;
-struct Unk021098acZ;
+struct AgPointScreen;
+struct ScriptNextScreen;
 struct Unk02144f7cB;
 
-struct Unk021091d4 {
-    /* 000 */ s32 mUnk_00;
+struct AgPointScreen {
+    /* 000 */ s32 mStateFrames;
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ struct Unk020ecc78 mUnk_18;
-    /* 040 */ struct Unk020ecc78 mUnk_40;
-    /* 068 */ struct Unk020ecc78 mUnk_68;
-    /* 090 */ struct Unk020ecc78 mUnk_90;
+    /* 00c */ s32 mNextBg;
+    /* 010 */ s32 mBgTimer;
+    /* 014 */ s32 mBgShowTimer;
+    /* 018 */ struct NumberDisplay mUnk_18;
+    /* 040 */ struct NumberDisplay mTimeDigits;
+    /* 068 */ struct NumberDisplay mUnk_68;
+    /* 090 */ struct NumberDisplay mUnk_90;
     /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ s32 mUnk_bc;
+    /* 0bc */ s32 mTimeHundredths;
     /* 0c0 */ s32 mUnk_c0;
     /* 0c4 */ struct CellSlide mUnk_c4;
     /* 0e4 */ struct CellSlide mUnk_e4;
@@ -36,25 +36,25 @@ struct Unk021091d4 {
     /* 184 */ s32 mUnk_184;
 };
 
-struct Unk021098acZ {
+struct ScriptNextScreen {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct TouchButton mUnk_08;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
+    /* 04 */ s32 mBlinkFrames;
+    /* 08 */ struct TouchButton mNextButton;
+    /* 44 */ s32 mNextPressed;
+    /* 48 */ s32 mNextRequested;
 };
 
-extern struct Unk02144f7cB data_02147390;
+extern struct Unk02144f7cB gAgPointHandlers;
 extern u16 data_0214736c[];
 extern u16 data_02147370[];
 extern u16 data_02147380[];
 extern u16 data_021473b0[];
 
-void func_02108e70(struct Unk021091d4 *a0);
-void func_02108ee0(struct Unk021091d4 *a0);
-void func_02108f0c(struct Unk021091d4 *a0);
-void func_02108fc8(struct Unk021091d4 *a0);
-void func_02109098(struct Unk021091d4 *a0);
-void func_021090ac(struct Unk021091d4 *a0);
-void func_021091d4(struct Unk021091d4 *a0);
-void func_02109490(s32 a0, struct Unk021091d4 *a1);
+void SetupAgPointClose(struct AgPointScreen *screen);
+void AdvanceAgPointOpen(struct AgPointScreen *frames);
+void SetupAgPointOpen(struct AgPointScreen *screen);
+void AdvanceAgPointMain(struct AgPointScreen *screen);
+void SetupAgPointMain(struct AgPointScreen *screen);
+void AdvanceAgPoint(struct AgPointScreen *screen);
+void InitAgPoint(struct AgPointScreen *screen);
+void UpdateAgPointBg(s32 archive, struct AgPointScreen *screen);

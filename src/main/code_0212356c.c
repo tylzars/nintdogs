@@ -96,8 +96,8 @@ void func_0212375c(struct Unk0212375c *a0) {
                         if (v10 == data_02131a84[v3]) {
                             v16 = (u16) v3;
                             v17 = (u16) (v3 + 6);
-                            func_02107ebc(&a0->mUnk_50, 2, data_02131a80[v3], 1, v16, v17, 0, 0, 0, 0xa, 0xa);
-                            func_02107e14(&a0->mUnk_50, v7, v8);
+                            InitButton(&a0->mUnk_50, 2, data_02131a80[v3], 1, v16, v17, 0, 0, 0, 0xa, 0xa);
+                            PressButton(&a0->mUnk_50, v7, v8);
                             a0->mUnk_0c = v3;
                             a0->mUnk_04 = 2;
                             SetKeepTouchEnabled(0);
@@ -108,7 +108,7 @@ void func_0212375c(struct Unk0212375c *a0) {
             }
             break;
         case 2:
-            if (func_02107d0c(&a0->mUnk_50) != 0) {
+            if (UpdateButton(&a0->mUnk_50) != 0) {
                 func_020f9800();
                 a0->mUnk_04 = 4;
             }

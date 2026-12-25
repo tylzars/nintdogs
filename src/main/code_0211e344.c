@@ -414,8 +414,8 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             v2 = gTouchState.mX;
             v3 = gTouchState.mY;
             if (func_021027bc(2, v2, v3) == 0) {
-                func_02107ebc(&a0->mUnk_54, 2, 0x20, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-                func_02107e14(&a0->mUnk_54, (s16) v2, (s16) v3);
+                InitButton(&a0->mUnk_54, 2, 0x20, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+                PressButton(&a0->mUnk_54, (s16) v2, (s16) v3);
                 a0->mUnk_50 = -2;
                 a0->mUnk_04 = 7;
                 SetKeepTouchEnabled(0);
@@ -442,12 +442,12 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                 break;
             }
             if (a0->mUnk_50 == 0) {
-                func_02107ebc(&a0->mUnk_54, 2, 7, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+                InitButton(&a0->mUnk_54, 2, 7, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
                 func_02102c14(2, 0x42, 1);
             } else {
-                func_02107ebc(&a0->mUnk_54, 2, data_021319ac[a0->mUnk_50].mUnk_00[0], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                InitButton(&a0->mUnk_54, 2, data_021319ac[a0->mUnk_50].mUnk_00[0], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
             }
-            func_02107e14(&a0->mUnk_54, (s16) v2, (s16) v3);
+            PressButton(&a0->mUnk_54, (s16) v2, (s16) v3);
             v0->mUnk_04 = 1;
             a0->mUnk_04 = 7;
             SetKeepTouchEnabled(0);
@@ -566,15 +566,15 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             if (v8 == 0) {
                 break;
             }
-            func_02107ebc(&a0->mUnk_54, 2, data_021319ac[a0->mUnk_50].mUnk_00[0], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-            func_02107e14(&a0->mUnk_54, (s16) v6, (s16) v7);
+            InitButton(&a0->mUnk_54, 2, data_021319ac[a0->mUnk_50].mUnk_00[0], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+            PressButton(&a0->mUnk_54, (s16) v6, (s16) v7);
             v0->mUnk_04 = 0;
             a0->mUnk_04 = 7;
             SetKeepTouchEnabled(0);
             func_0208ff8c(2);
             break;
         case 7:
-            if (func_02107d0c(&a0->mUnk_54) != 0) {
+            if (UpdateButton(&a0->mUnk_54) != 0) {
                 if (a0->mUnk_50 == -2) {
                     a0->mUnk_04 = 4;
                 } else {
@@ -582,7 +582,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     a0->mUnk_04 = 0xc;
                 }
             }
-            if (a0->mUnk_54.mState == 2) {
+            if (a0->mUnk_54.mState == BUTTON_STATE_RELEASED) {
                 func_02102c14(2, 0x42, 0);
             }
             break;

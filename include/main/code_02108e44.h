@@ -6,5 +6,5 @@
 #include "code_020033f8.h"
 #include "main/code_020ec1ec.h"
 
-struct Unk021091d4;
-void func_02108e44(struct Unk021091d4 *a0);
+struct AgPointScreen;
+void AdvanceAgPointClose(struct AgPointScreen *frames);

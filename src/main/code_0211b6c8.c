@@ -280,8 +280,8 @@ void func_0211b6c8(struct Unk0211bed4V *a0) {
                         }
                         break;
                 }
-                func_02107ebc(&a0->mUnk_2c, 2, data_02131854[v4].mUnk_00[v5 + 1 >> 1], 1, 1, 2, 0, 0, 0, 0xa, 0);
-                func_02107e14(&a0->mUnk_2c, (s16) v1, (s16) v2);
+                InitButton(&a0->mUnk_2c, 2, data_02131854[v4].mUnk_00[v5 + 1 >> 1], 1, 1, 2, 0, 0, 0, 0xa, 0);
+                PressButton(&a0->mUnk_2c, (s16) v1, (s16) v2);
                 a0->mUnk_28 = v4;
                 a0->mUnk_29 = v6;
                 a0->mUnk_68[a0->mUnk_28] = a0->mUnk_29;
@@ -307,8 +307,8 @@ void func_0211b6c8(struct Unk0211bed4V *a0) {
                     func_0208ff8c(v7);
                 }
                 if (v7 != -1) {
-                    func_02107ebc(&a0->mUnk_2c, 2, data_02131838[v7], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-                    func_02107e14(&a0->mUnk_2c, (s16) v1, (s16) v2);
+                    InitButton(&a0->mUnk_2c, 2, data_02131838[v7], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                    PressButton(&a0->mUnk_2c, (s16) v1, (s16) v2);
                     a0->mUnk_2a = v7;
                     a0->mUnk_04 = 4;
                 }
@@ -316,7 +316,7 @@ void func_0211b6c8(struct Unk0211bed4V *a0) {
             break;
         case 4:
             if (a0->mUnk_2a != -1) {
-                if (func_02107d0c(&a0->mUnk_2c) != 0) {
+                if (UpdateButton(&a0->mUnk_2c) != 0) {
                     if (a0->mUnk_2a == 0 && a0->mUnk_c0.mUnk_28 == 0 &&
                         (u32) ((s8) (a0->mUnk_6c.mUnk_28 - 1) & 0xff) <= 1) {
                         if (func_020c8d30() != 0 && func_020c0ab8() != 0) {
@@ -336,7 +336,7 @@ void func_0211b6c8(struct Unk0211bed4V *a0) {
                         func_0208ff8c(0x3d);
                     }
                 }
-            } else if (func_02107d0c(&a0->mUnk_2c) != 0) {
+            } else if (UpdateButton(&a0->mUnk_2c) != 0) {
                 a0->mUnk_04 = 3;
             }
             break;

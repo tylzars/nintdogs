@@ -38,66 +38,67 @@
 #include "ov006/code_021609f4.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB data_02147580 = {func_021098ac, func_021098a8, func_0210989c, func_0210969c,
-                                     func_02109698, func_02109680, func_0210962c, func_02109614};
+struct Unk02144f7cB gScriptNextHandlers = {InitScriptNext,        NopAdvanceScriptNext,   SetupScriptNextMain,
+                                           AdvanceScriptNextMain, NopSetupScriptNextOpen, AdvanceScriptNextOpen,
+                                           SetupScriptNextClose,  AdvanceScriptNextClose};
 
-void func_021099dc(void) {
+void ClearScriptNextPressed(void) {
     data_0215a008->mUnk_54 = 0;
 }
 
-void func_021098ac(struct Unk021098acZ *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
+void InitScriptNext(struct ScriptNextScreen *screen) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *layout;
+    void *objBank;
+    NNSG2dBinaryFileHeader *palette;
 
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = 0;
-    a0->mUnk_44 = 0;
-    a0->mUnk_48 = 0;
-    v1 = func_020ff0dc(9, "/script_next.bnbl");
-    v2 = func_020ff0dc(9, "/script_next.bncl");
-    v3 = func_020ff0dc(9, "/script.nce.bncd");
-    v4 = func_020ff0dc(9, "/script.NCLR");
-    func_0210350c(0, v1);
-    func_02103540(0, v2);
-    func_0210334c(0, v3);
-    func_021032f0(0, v4);
-    func_02107ebc(&a0->mUnk_08, 2, 0xffff, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    a0->mUnk_08.mReleaseCallback = (void (*)()) func_021099dc;
+    screen->mBlinkFrames = 0;
+    screen->mUnk_00 = 0;
+    screen->mNextPressed = 0;
+    screen->mNextRequested = 0;
+    rects = func_020ff0dc(9, "/script_next.bnbl");
+    layout = func_020ff0dc(9, "/script_next.bncl");
+    objBank = func_020ff0dc(9, "/script.nce.bncd");
+    palette = func_020ff0dc(9, "/script.NCLR");
+    func_0210350c(0, rects);
+    func_02103540(0, layout);
+    func_0210334c(0, objBank);
+    func_021032f0(0, palette);
+    InitButton(&screen->mNextButton, 2, 0xffff, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    screen->mNextButton.mReleaseCallback = (void (*)()) ClearScriptNextPressed;
     func_02102c14(0, 0, 0);
     func_02102c14(0, 3, 0);
     func_02102c14(0, 1, 0);
     func_02102c14(0, 2, 0);
 }
 
-void func_021098a8(void) {}
+void NopAdvanceScriptNext(void) {}
 
-void func_0210989c(struct Unk021098acZ *a0) {
-    a0->mUnk_04 = 0;
+void SetupScriptNextMain(struct ScriptNextScreen *screen) {
+    screen->mBlinkFrames = 0;
 }
 
-void func_0210969c(struct Unk021098acZ *a0) {
-    s16 v1;
-    s16 v2;
+void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
+    s16 x;
+    s16 y;
 
     if (data_02159eb4->mMainTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
-        v1 = (s16) (s32) gTouchState.mX;
-        v2 = (s16) (s32) gTouchState.mY;
-        if (func_021027bc(0, v1, v2) == 0 && func_02107e14(&a0->mUnk_08, v1, v2) != 0) {
-            a0->mUnk_44 = 1;
+        x = (s16) (s32) gTouchState.mX;
+        y = (s16) (s32) gTouchState.mY;
+        if (func_021027bc(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y) != 0) {
+            screen->mNextPressed = 1;
             func_020f4b3c();
         }
     }
-    if (func_02107d0c(&a0->mUnk_08) != 0) {
-        a0->mUnk_48 = 1;
+    if (UpdateButton(&screen->mNextButton) != 0) {
+        screen->mNextRequested = 1;
     }
-    a0->mUnk_04 = a0->mUnk_04 + 1;
-    if (a0->mUnk_04 > 0x3c) {
-        a0->mUnk_04 = 0;
+    screen->mBlinkFrames = screen->mBlinkFrames + 1;
+    if (screen->mBlinkFrames > 0x3c) {
+        screen->mBlinkFrames = 0;
     }
-    if (a0->mUnk_04 > 0x32) {
-        if (a0->mUnk_44 != 0) {
+    if (screen->mBlinkFrames > 0x32) {
+        if (screen->mNextPressed != 0) {
             func_02102c14(0, 0, 0);
             func_02102c14(0, 3, 0);
             func_02102c14(0, 1, 1);
@@ -110,7 +111,7 @@ void func_0210969c(struct Unk021098acZ *a0) {
         func_02102c14(0, 2, 0);
         return;
     }
-    if (a0->mUnk_44 != 0) {
+    if (screen->mNextPressed != 0) {
         func_02102c14(0, 0, 0);
         func_02102c14(0, 3, 0);
         func_02102c14(0, 1, 0);
@@ -123,19 +124,19 @@ void func_0210969c(struct Unk021098acZ *a0) {
     func_02102c14(0, 2, 0);
 }
 
-void func_02109698(void) {}
+void NopSetupScriptNextOpen(void) {}
 
-void func_02109680(void) {
+void AdvanceScriptNextOpen(void) {
     data_0215a008->mOpenDone = 1;
 }
 
-void func_0210962c(void) {
+void SetupScriptNextClose(void) {
     func_02102c14(0, 0, 0);
     func_02102c14(0, 3, 0);
     func_02102c14(0, 1, 0);
     func_02102c14(0, 2, 0);
 }
 
-void func_02109614(void) {
+void AdvanceScriptNextClose(void) {
     data_0215a008->mCloseDone = 1;
 }

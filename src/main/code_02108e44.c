@@ -43,9 +43,9 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-void func_02108e44(struct Unk021091d4 *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
-    if (a0->mUnk_00 >= 0x10) {
+void AdvanceAgPointClose(struct AgPointScreen *frames) {
+    frames->mStateFrames = frames->mStateFrames + 1;
+    if (frames->mStateFrames >= 0x10) {
         data_0215a008->mCloseDone = 1;
     }
 }

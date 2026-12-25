@@ -9,7 +9,7 @@ struct Unk020ec1ecZ;
 struct Unk020ecadc;
 struct Unk020ecb28;
 struct Unk020ecc60;
-struct Unk020ecc78;
+struct NumberDisplay;
 
 struct Unk020ec1ecZ {
     /* 0 */ u16 mUnk_00;
@@ -35,15 +35,15 @@ struct Unk020ecc60 {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk020ecc78 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04[10];
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
+struct NumberDisplay {
+    /* 00 */ s32 mLayer;
+    /* 04 */ u16 mDigitCells[10];
+    /* 18 */ u16 mFirstEntry;
+    /* 1a */ u16 mDigitCount;
+    /* 1c */ u16 mHiddenDigitShift;
     /* 1e */ u8 pad_1e[0x2];
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mHideLeadingZeros;
 };
 
 extern u16 data_021445f4[];
@@ -65,5 +65,5 @@ void func_020ecbf4(void);
 void func_020ecbf8(s32 a0);
 void func_020ecc2c(s32 a0);
 void func_020ecc60(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3, s32 a4);
-void func_020ecc78(struct Unk020ecc78 *a0, u32 a1);
-void func_020ecdcc(struct Unk020ecc78 *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5, s32 a6, u16 a7);
+void func_020ecc78(struct NumberDisplay *a0, u32 a1);
+void func_020ecdcc(struct NumberDisplay *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5, s32 a6, u16 a7);

@@ -50,45 +50,45 @@
 #include "code_020a54c0.h"
 #include "code_020a5ee4.h"
 
-u16 data_02146e54[2] = {2, 0xffff};
-u16 data_02146e5c[2] = {1, 0xffff};
+u16 gThirdNoDogCells[2] = {2, 0xffff};
+u16 gSecondNoDogCells[2] = {1, 0xffff};
 u16 data_02146e58[2] = {0x11, 0xffff};
-u16 data_02146e60[2] = {0, 0xffff};
+u16 gFirstNoDogCells[2] = {0, 0xffff};
 u16 data_02146e64[4] = {9, 0xa, 0xffff, 0};
-u16 *data_02146e8c[3] = {data_02146e60, data_02146e5c, data_02146e54};
-struct SceneHandlers data_02146ee0 = {0,
-                                      '@@@@',
-                                      'Home',
-                                      func_02106454,
-                                      func_0210625c,
-                                      func_02106218,
-                                      func_02105c24,
-                                      func_02105ac0,
-                                      (s32(*)()) func_02105abc,
-                                      func_0210581c,
-                                      func_021056b0,
-                                      func_021055c8,
-                                      func_02105578};
+u16 *gNoDogCellLists[3] = {gFirstNoDogCells, gSecondNoDogCells, gThirdNoDogCells};
+struct SceneHandlers gHomeSceneHandlers = {0,
+                                           '@@@@',
+                                           'Home',
+                                           InitHomeScene,
+                                           UpdateHomeScene,
+                                           SetupHomeSceneMain,
+                                           UpdateHomeSceneMain,
+                                           HomeSceneBeforeTransfer,
+                                           (s32(*)()) NopHomeSceneAfterTransfer,
+                                           SetupHomeSceneEnter,
+                                           UpdateHomeSceneEnter,
+                                           SetupHomeSceneLeave,
+                                           UpdateHomeSceneLeave};
 u16 data_02146e6c[4] = {0x10, 0xf, 0xffff, 0};
-u16 data_02146eb0[8] = {4, 0x15, 7, 0x18, 0x1b, 0xd, 1, 0xffff};
-u16 data_02146ec0[8] = {5, 0x16, 8, 0x19, 0x1c, 0xe, 2, 0xffff};
-u16 data_02146e74[6] = {5, 22, 8, 25, 14, 0xffff};
-u16 *data_02146e80[3] = {data_02146e98, data_02146ea4, data_02146e74};
-u16 data_02146ed0[8] = {3, 0x14, 6, 0x17, 0x1a, 0xc, 0, 0xffff};
-u16 data_02146e98[6] = {3, 20, 6, 23, 12, 0xffff};
-u16 data_02146ea4[6] = {4, 21, 7, 24, 13, 0xffff};
+u16 gSecondDogSlideCells[8] = {4, 0x15, 7, 0x18, 0x1b, 0xd, 1, 0xffff};
+u16 gThirdDogSlideCells[8] = {5, 0x16, 8, 0x19, 0x1c, 0xe, 2, 0xffff};
+u16 gThirdDogCells[6] = {5, 22, 8, 25, 14, 0xffff};
+u16 *gDogCellLists[3] = {gFirstDogCells, gSecondDogCells, gThirdDogCells};
+u16 gFirstDogSlideCells[8] = {3, 0x14, 6, 0x17, 0x1a, 0xc, 0, 0xffff};
+u16 gFirstDogCells[6] = {3, 20, 6, 23, 12, 0xffff};
+u16 gSecondDogCells[6] = {4, 21, 7, 24, 13, 0xffff};
 
-void func_02106454(struct Unk02106454X *a0) {
-    struct Unk02106454Y *v1;
-    NNSG2dBinaryFileHeader *v2;
-    NNSG2dBinaryFileHeader *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
-    NNSG2dBinaryFileHeader *v6;
-    struct Console *v7;
-    s32 v8;
-    s32 *v9;
-    s32 v10;
+void InitHomeScene(struct HomeScene *homeScene) {
+    struct HomeStatus *unlock;
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *layout;
+    void *objBank;
+    NNSG2dBinaryFileHeader *palette;
+    NNSG2dBinaryFileHeader *labels;
+    struct Console *system;
+    s32 count;
+    s32 *hasDog;
+    s32 zero;
     s32 v13;
     Unk02085d14 *v11;
     struct Unk020fbde0 *v12;
@@ -112,46 +112,46 @@ void func_02106454(struct Unk02106454X *a0) {
     struct Unk020cf098 *v32;
     s32 v33;
 
-    v1 = &a0->mUnk_1cb8;
+    unlock = &homeScene->mStatus;
     func_020ff1b4(0x1b);
     if (data_02159eb4->mMode == 3) {
         func_020ff1b4(0x1a);
     }
-    v2 = func_020ff0dc(0x1b, "/home.bnbl");
-    v3 = func_020ff0dc(0x1b, "/home.bncl");
-    v4 = func_020ff0dc(0x1b, "/fs_home_obj.nce.bncd");
-    v5 = func_020ff0dc(0x1b, "/fs_home_obj.NCLR");
-    v6 = func_020ff0dc(0x1b, "/home.bnll");
-    func_0210350c(2, v2);
-    func_02103540(2, v3);
-    func_0210334c(2, v4);
-    func_021032f0(2, v5);
-    func_021034d8(2, v6);
-    v7 = data_02159eb4;
-    if (v7->mPrevScene == 0x22) {
-        v7->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+    rects = func_020ff0dc(0x1b, "/home.bnbl");
+    layout = func_020ff0dc(0x1b, "/home.bncl");
+    objBank = func_020ff0dc(0x1b, "/fs_home_obj.nce.bncd");
+    palette = func_020ff0dc(0x1b, "/fs_home_obj.NCLR");
+    labels = func_020ff0dc(0x1b, "/home.bnll");
+    func_0210350c(2, rects);
+    func_02103540(2, layout);
+    func_0210334c(2, objBank);
+    func_021032f0(2, palette);
+    func_021034d8(2, labels);
+    system = data_02159eb4;
+    if (system->mPrevScene == 0x22) {
+        system->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
         data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     } else {
-        v7->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+        system->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
         data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     }
     func_020ed458(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
-    v8 = 0;
-    a0->mUnk_00 = v8;
-    a0->mUnk_2f4 = v8;
-    a0->mUnk_300 = v8;
-    v9 = a0->mUnk_0c;
-    v10 = 0;
+    count = 0;
+    homeScene->mStateFrames = count;
+    homeScene->mScrolling = count;
+    homeScene->mScrollResetPending = count;
+    hasDog = homeScene->mHasDog;
+    zero = 0;
     do {
-        v8++;
-        *v9 = v10;
-        v9++;
-    } while (v8 < 3);
-    v1->mUnk_04 = v10;
-    v1->mUnk_00 = func_020ce6b4();
-    a0->mUnk_304 = 1;
-    func_02106bcc(a0);
+        count++;
+        *hasDog = zero;
+        hasDog++;
+    } while (count < 3);
+    unlock->mResult = zero;
+    unlock->mUnlockLevel = func_020ce6b4();
+    homeScene->mWindowResetPending = 1;
+    InitHomeButtons(homeScene);
     func_020f2774();
     v11 = func_021032b0(2);
     v12 = func_021032d0(2);
@@ -184,27 +184,27 @@ void func_02106454(struct Unk02106454X *a0) {
         }
         v13++;
     } while (v13 < 3);
-    func_021083fc(&a0->mUnk_234, 2, data_02146ed0, 3, 0x132, 0x98, 0x10);
-    func_021083fc(&a0->mUnk_254, 2, data_02146eb0, 4, -0x32, 0x98, 0x10);
-    func_021083fc(&a0->mUnk_274, 2, data_02146ec0, 5, 0x132, 0x4b, 0x10);
-    func_021083fc(&a0->mUnk_294, 2, data_02146e6c, 0xf, -0x2d, 0x12, 0x10);
-    func_021083fc(&a0->mUnk_2b4, 2, data_02146e58, 0x11, -0x2d, 0x39, 0x10);
-    func_021083fc(&a0->mUnk_2d4, 2, data_02146e64, 9, -0x1a, 0x59, 0x10);
-    a0->mUnk_294.mDelayFrameCount = 0;
-    a0->mUnk_2b4.mDelayFrameCount = 0;
+    InitSlide(&homeScene->mFirstDogSlide, 2, gFirstDogSlideCells, 3, 0x132, 0x98, 0x10);
+    InitSlide(&homeScene->mSecondDogSlide, 2, gSecondDogSlideCells, 4, -0x32, 0x98, 0x10);
+    InitSlide(&homeScene->mThirdDogSlide, 2, gThirdDogSlideCells, 5, 0x132, 0x4b, 0x10);
+    InitSlide(&homeScene->mUnk_294, 2, data_02146e6c, 0xf, -0x2d, 0x12, 0x10);
+    InitSlide(&homeScene->mUnk_2b4, 2, data_02146e58, 0x11, -0x2d, 0x39, 0x10);
+    InitSlide(&homeScene->mUnk_2d4, 2, data_02146e64, 9, -0x1a, 0x59, 0x10);
+    homeScene->mUnk_294.mDelayFrameCount = 0;
+    homeScene->mUnk_2b4.mDelayFrameCount = 0;
     func_020f9640(0);
-    a0->mUnk_2d4.mDelayFrameCount = 0;
-    func_02108154(&a0->mUnk_234);
-    func_02108154(&a0->mUnk_254);
-    func_02108154(&a0->mUnk_274);
-    func_02108154(&a0->mUnk_294);
-    func_02108154(&a0->mUnk_2b4);
-    func_02108154(&a0->mUnk_2d4);
+    homeScene->mUnk_2d4.mDelayFrameCount = 0;
+    PlaceSlideOut(&homeScene->mFirstDogSlide);
+    PlaceSlideOut(&homeScene->mSecondDogSlide);
+    PlaceSlideOut(&homeScene->mThirdDogSlide);
+    PlaceSlideOut(&homeScene->mUnk_294);
+    PlaceSlideOut(&homeScene->mUnk_2b4);
+    PlaceSlideOut(&homeScene->mUnk_2d4);
     func_02102c14(2, 9, 1);
     func_02102c14(2, 0xa, 0);
-    func_021063a0(a0);
+    ShowHomeDogCells(homeScene);
     v26 = 0;
-    v27 = a0->mUnk_180;
+    v27 = homeScene->mUnk_180;
     v28 = 0;
     v29 = 0;
     do {
@@ -223,7 +223,7 @@ void func_02106454(struct Unk02106454X *a0) {
         if (v30 != 0) {
             func_02102c14(2, (u16) (v26 + 0x1a), v29);
         } else {
-            func_02107c10(v27);
+            HideButton(v27);
             func_02102c14(2, (u16) (v26 + 0x17), v28);
         }
         v26++;
@@ -234,80 +234,80 @@ void func_02106454(struct Unk02106454X *a0) {
     if (data_02159eb4->mMode != 0) {
         return;
     }
-    v33 = v1->mUnk_00;
+    v33 = unlock->mUnlockLevel;
     switch (v33) {
         default:
             return;
         case 0:
-            func_02107b64(&a0->mUnk_18, 0);
+            SetButtonVisible(&homeScene->mUnk_18, 0);
             data_02159eb4->mKeep.mOtherButtonsHidden = 1;
             func_02102c14(2, 0x11, 0);
-            func_02107b64(&a0->mUnk_54, 0);
+            SetButtonVisible(&homeScene->mUnk_54, 0);
             return;
         case 1:
-            func_02107b64(&a0->mUnk_18, 1);
+            SetButtonVisible(&homeScene->mUnk_18, 1);
             data_02159eb4->mKeep.mOtherButtonsHidden = 1;
             func_02102c14(2, 0x11, 0);
-            func_02107b64(&a0->mUnk_54, 0);
+            SetButtonVisible(&homeScene->mUnk_54, 0);
             return;
         case 2:
-            func_02107b64(&a0->mUnk_18, 1);
+            SetButtonVisible(&homeScene->mUnk_18, 1);
             data_02159eb4->mKeep.mOtherButtonsHidden = 0;
             func_02102c14(2, 0x11, 1);
-            func_02107b64(&a0->mUnk_54, 1);
+            SetButtonVisible(&homeScene->mUnk_54, 1);
             return;
     }
 }
 
-void func_021063a0(struct Unk02106454X *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void ShowHomeDogCells(struct HomeScene *home) {
+    s32 slot;
+    s32 hideDogCells;
+    s32 noDog;
+    s32 hideNoDogCells;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = 0;
-    v4 = 0;
+    slot = 0;
+    hideDogCells = 0;
+    noDog = 0;
+    hideNoDogCells = 0;
     do {
-        if (func_01ffdb08((s16) v1) != 0) {
-            func_02102bc0(2, data_02146e80[v1], 1);
-            func_02102bc0(2, data_02146e8c[v1], v4);
-            a0->mUnk_0c[v1] = 1;
+        if (func_01ffdb08((s16) slot) != 0) {
+            func_02102bc0(2, gDogCellLists[slot], 1);
+            func_02102bc0(2, gNoDogCellLists[slot], hideNoDogCells);
+            home->mHasDog[slot] = 1;
         } else {
-            func_02102bc0(2, data_02146e80[v1], v2);
-            func_02102bc0(2, data_02146e8c[v1], 1);
-            a0->mUnk_0c[v1] = v3;
+            func_02102bc0(2, gDogCellLists[slot], hideDogCells);
+            func_02102bc0(2, gNoDogCellLists[slot], 1);
+            home->mHasDog[slot] = noDog;
         }
-        v1++;
-    } while (v1 < 3);
+        slot++;
+    } while (slot < 3);
 }
 
-void func_02106324(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 *v4;
-    s32 v5;
-    s32 v6;
-    s32 b0[3];
+void UpdateSelectedDogMarks(s32 firstCell) {
+    s32 cell;
+    s32 selected;
+    s32 index;
+    s32 *flags;
+    s32 zero;
+    s32 slot;
+    s32 selectedFlags[3];
 
-    v1 = a0;
-    v2 = func_020a5d54();
-    v3 = 0;
-    v4 = b0;
-    v5 = 0;
+    cell = firstCell;
+    selected = func_020a5d54();
+    index = 0;
+    flags = selectedFlags;
+    zero = 0;
     do {
-        v4[v3] = v5;
-        v3++;
-    } while (v3 < 3);
-    if (v2 >= 0 && v2 < 3) {
-        v4[v2] = 1;
+        flags[index] = zero;
+        index++;
+    } while (index < 3);
+    if (selected >= 0 && selected < 3) {
+        flags[selected] = 1;
     }
-    v6 = 0;
+    slot = 0;
     do {
-        func_02102c14(2, (u16) v1, b0[v6]);
-        v6++;
-        v1++;
-    } while (v6 < 3);
+        func_02102c14(2, (u16) cell, selectedFlags[slot]);
+        slot++;
+        cell++;
+    } while (slot < 3);
 }

@@ -188,14 +188,14 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0) {
                 v8 = func_021027bc(2, v6, v7);
                 if ((gTouchState.mFlags & 2) != 0) {
                     if (v8 == 0) {
-                        func_02107ebc(&a0->mUnk_34, 2, 0, 1, 4, 5, 0, 0, 0, 0xa, 0);
-                        func_02107e14(&a0->mUnk_34, (s16) v6, (s16) v7);
+                        InitButton(&a0->mUnk_34, 2, 0, 1, 4, 5, 0, 0, 0, 0xa, 0);
+                        PressButton(&a0->mUnk_34, (s16) v6, (s16) v7);
                         a0->mUnk_70 = 0;
                         a0->mUnk_04 = 2;
                         func_0208ff8c(0);
                     } else if (v8 == 1) {
-                        func_02107ebc(&a0->mUnk_34, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-                        func_02107e14(&a0->mUnk_34, (s16) v6, (s16) v7);
+                        InitButton(&a0->mUnk_34, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                        PressButton(&a0->mUnk_34, (s16) v6, (s16) v7);
                         a0->mUnk_70 = 1;
                         a0->mUnk_04 = 2;
                         func_0208ff8c(1);
@@ -211,7 +211,7 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0) {
             }
             break;
         case 2:
-            if (func_02107d0c(&a0->mUnk_34) != 0) {
+            if (UpdateButton(&a0->mUnk_34) != 0) {
                 func_020cf170(&b28);
                 if (b28.mUnk_58 >= 9 && a0->mUnk_74.mUnk_58 < 9) {
                     func_020d2c64(0xb, 0x2f79, 0, 0, 0);

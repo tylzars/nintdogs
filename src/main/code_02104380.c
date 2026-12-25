@@ -87,36 +87,36 @@ void func_02104720(struct Unk02104720Z *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_1cac = -1;
     ShowMoneyCounter();
-    func_02107ebc(&a0->mUnk_08, 2, 0, 1, 0, 3, 0, 2, 2, 0xa, 0xa);
-    func_02107ebc(&a0->mUnk_44, 2, 1, 1, 1, 4, 0, 2, 2, 0xa, 0xa);
-    func_02107ebc(&a0->mUnk_80, 2, 2, 1, 2, 5, 0, 2, 2, 0xa, 0xa);
+    InitButton(&a0->mUnk_08, 2, 0, 1, 0, 3, 0, 2, 2, 0xa, 0xa);
+    InitButton(&a0->mUnk_44, 2, 1, 1, 1, 4, 0, 2, 2, 0xa, 0xa);
+    InitButton(&a0->mUnk_80, 2, 2, 1, 2, 5, 0, 2, 2, 0xa, 0xa);
     v5 = func_0210306c(2, 0) - 0x100;
     v6 = func_0210306c(2, 1) + 0x100;
     v7 = func_0210306c(2, 2) - 0x100;
     v8 = func_0210303c(2, 0);
     v9 = func_0210303c(2, 1);
     v10 = func_0210303c(2, 2);
-    func_021083fc(&a0->mUnk_bc, 2, data_02146294, 0, v5, v8, 0x10);
-    func_021083fc(&a0->mUnk_dc, 2, data_02146290, 1, v6, v9, 0x10);
-    func_021083fc(&a0->mUnk_fc, 2, data_0214628c, 2, v7, v10, 0x10);
-    func_02108154(&a0->mUnk_bc);
-    func_02108154(&a0->mUnk_dc);
-    func_02108154(&a0->mUnk_fc);
+    InitSlide(&a0->mUnk_bc, 2, data_02146294, 0, v5, v8, 0x10);
+    InitSlide(&a0->mUnk_dc, 2, data_02146290, 1, v6, v9, 0x10);
+    InitSlide(&a0->mUnk_fc, 2, data_0214628c, 2, v7, v10, 0x10);
+    PlaceSlideOut(&a0->mUnk_bc);
+    PlaceSlideOut(&a0->mUnk_dc);
+    PlaceSlideOut(&a0->mUnk_fc);
 }
 
 void func_02104688(struct Unk02104720Z *a0) {
-    if (func_02107d0c(&a0->mUnk_08) != 0) {
+    if (UpdateButton(&a0->mUnk_08) != 0) {
         data_02159eb4->mCompeChoice = 0;
     }
-    if (func_02107d0c(&a0->mUnk_44) != 0) {
+    if (UpdateButton(&a0->mUnk_44) != 0) {
         data_02159eb4->mCompeChoice = 1;
     }
-    if (func_02107d0c(&a0->mUnk_80) != 0) {
+    if (UpdateButton(&a0->mUnk_80) != 0) {
         data_02159eb4->mCompeChoice = 2;
     }
-    func_02107f2c(&a0->mUnk_bc, 0);
-    func_02107f2c(&a0->mUnk_dc, 0);
-    func_02107f2c(&a0->mUnk_fc, 0);
+    UpdateSlide(&a0->mUnk_bc, 0);
+    UpdateSlide(&a0->mUnk_dc, 0);
+    UpdateSlide(&a0->mUnk_fc, 0);
 }
 
 void func_0210467c(void) {
@@ -130,21 +130,21 @@ void func_02104630(void) {
         return;
     }
     v2 = (struct Unk02104720Z *) (&data_02159eb4->mSceneWork);
-    func_02107c74(&v2->mUnk_08);
-    func_02107c74(&v2->mUnk_44);
-    func_02107c74(&v2->mUnk_80);
+    ResetButton(&v2->mUnk_08);
+    ResetButton(&v2->mUnk_44);
+    ResetButton(&v2->mUnk_80);
     SetKeepTouchEnabled(1);
 }
 
 static inline void func_02104450_inline(struct Unk02104720Z *a0, struct TouchButton *a1) {
     if (a1 != &a0->mUnk_08) {
-        func_02107c68(&a0->mUnk_08);
+        DisableButton(&a0->mUnk_08);
     }
     if (a1 != &a0->mUnk_44) {
-        func_02107c68(&a0->mUnk_44);
+        DisableButton(&a0->mUnk_44);
     }
     if (a1 != &a0->mUnk_80) {
-        func_02107c68(&a0->mUnk_80);
+        DisableButton(&a0->mUnk_80);
     }
     SetKeepTouchEnabled(0);
 }
@@ -157,9 +157,9 @@ void func_02104450(struct Unk02104720Z *a0) {
     s32 v5;
 
     if (data_02159eb4->mKeepPress == 1) {
-        func_02107c68(&a0->mUnk_08);
-        func_02107c68(&a0->mUnk_44);
-        func_02107c68(&a0->mUnk_80);
+        DisableButton(&a0->mUnk_08);
+        DisableButton(&a0->mUnk_44);
+        DisableButton(&a0->mUnk_80);
         return;
     }
     if (data_02159eb4->mSubTouchEnabled == 0) {
@@ -179,19 +179,19 @@ void func_02104450(struct Unk02104720Z *a0) {
     }
     switch (v3) {
         case 0:
-            if (func_02107e14(&a0->mUnk_08, v1, v2)) {
+            if (PressButton(&a0->mUnk_08, v1, v2)) {
                 func_020f4e10();
                 func_02104450_inline(a0, &a0->mUnk_08);
             }
             break;
         case 1:
-            if (func_02107e14(&a0->mUnk_44, v1, v2)) {
+            if (PressButton(&a0->mUnk_44, v1, v2)) {
                 func_020f4e10();
                 func_02104450_inline(a0, &a0->mUnk_44);
             }
             break;
         case 2:
-            if (func_02107e14(&a0->mUnk_80, v1, v2)) {
+            if (PressButton(&a0->mUnk_80, v1, v2)) {
                 func_020f4e10();
                 func_02104450_inline(a0, &a0->mUnk_80);
             }
@@ -205,9 +205,9 @@ void func_02104448(void) {}
 
 void func_02104410(struct Unk02104720Z *a0) {
     a0->mUnk_00 = 0;
-    func_021082b0(&a0->mUnk_bc);
-    func_021082b0(&a0->mUnk_dc);
-    func_021082b0(&a0->mUnk_fc);
+    StartSlideIn(&a0->mUnk_bc);
+    StartSlideIn(&a0->mUnk_dc);
+    StartSlideIn(&a0->mUnk_fc);
     func_02003d80(0x10);
 }
 

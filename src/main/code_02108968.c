@@ -42,85 +42,86 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB data_02147294 = {func_02108a98, func_02108a64, func_02108a60, func_02108a5c,
-                                     func_02108a50, func_02108984, func_02108980, func_02108968};
+struct Unk02144f7cB gDsJudgeHandlers = {InitDsJudge,           AdvanceDsJudge,     NopSetupDsJudgeMain,
+                                        NopAdvanceDsJudgeMain, SetupDsJudgeOpen,   AdvanceDsJudgeOpen,
+                                        NopSetupDsJudgeClose,  AdvanceDsJudgeClose};
 
 u16 data_02147278[6] = {1, 8, 9, 0xa, 0xb, 0xffff};
 u16 data_0214726c[6] = {0, 4, 5, 6, 7, 0xffff};
 u16 data_02147260[6] = {2, 0xc, 0xd, 0xe, 0xf, 0xffff};
 u16 data_02147284[8] = {3, 0x10, 0x11, 0x12, 0x13, 0x14, 0xffff, 0};
 
-void func_02108a98(struct Unk02108a98 *a0) {
-    s32 v7;
-    struct CellSlide *v6;
-    NNSG2dBinaryFileHeader *v5;
-    void *v4;
-    NNSG2dBinaryFileHeader *v3;
-    NNSG2dBinaryFileHeader *v2;
-    struct Unk02108a98B *v1;
+void InitDsJudge(struct DsJudgeScreen *screen) {
+    s32 index;
+    struct CellSlide *slide;
+    NNSG2dBinaryFileHeader *palette;
+    void *objBank;
+    NNSG2dBinaryFileHeader *layout;
+    NNSG2dBinaryFileHeader *rects;
+    struct Unk02108a98B *values;
 
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = 0;
-    v1 = &a0->mUnk_174;
-    v2 = func_020ff0dc(0, "/ds_judge.bnbl");
-    v3 = func_020ff0dc(0, "/ds_judge.bncl");
-    v4 = func_020ff0dc(0, "/ds_judge_obj.nce.bncd");
-    v5 = func_020ff0dc(0, "/ds_judge_obj.NCLR");
-    func_0210350c(0, v2);
-    func_02103540(0, v3);
-    func_0210334c(0, v4);
-    func_021032f0(0, v5);
-    func_020ecdcc(&a0->mUnk_08, 0, 0x15, 4, 3, a0->mUnk_174.mUnk_00, 0, 0);
-    func_020ecdcc(&a0->mUnk_30, 0, 0x15, 8, 3, v1->mUnk_04, 0, 0);
-    func_020ecdcc(&a0->mUnk_58, 0, 0x15, 0xc, 3, v1->mUnk_08, 0, 0);
-    func_020ecdcc(&a0->mUnk_80, 0, 0x1f, 0x10, 4, v1->mUnk_0c, 0, 0);
-    func_02108378(&a0->mUnk_a8, 0, data_0214726c, 0, 0, -0x40, 8);
-    func_02108378(&a0->mUnk_c8, 0, data_02147278, 1, 0, -0x40, 8);
-    func_02108378(&a0->mUnk_e8, 0, data_02147260, 2, 0, -0x40, 8);
-    func_02108378(&a0->mUnk_108, 0, data_02147284, 3, 0x80, 0, 8);
-    v6 = &a0->mUnk_a8;
-    v7 = 0;
+    screen->mStateFrames = 0;
+    screen->mUnk_00 = 0;
+    values = &screen->mUnk_174;
+    rects = func_020ff0dc(0, "/ds_judge.bnbl");
+    layout = func_020ff0dc(0, "/ds_judge.bncl");
+    objBank = func_020ff0dc(0, "/ds_judge_obj.nce.bncd");
+    palette = func_020ff0dc(0, "/ds_judge_obj.NCLR");
+    func_0210350c(0, rects);
+    func_02103540(0, layout);
+    func_0210334c(0, objBank);
+    func_021032f0(0, palette);
+    func_020ecdcc(&screen->mUnk_08, 0, 0x15, 4, 3, screen->mUnk_174.mUnk_00, 0, 0);
+    func_020ecdcc(&screen->mUnk_30, 0, 0x15, 8, 3, values->mUnk_04, 0, 0);
+    func_020ecdcc(&screen->mUnk_58, 0, 0x15, 0xc, 3, values->mUnk_08, 0, 0);
+    func_020ecdcc(&screen->mUnk_80, 0, 0x1f, 0x10, 4, values->mUnk_0c, 0, 0);
+    InitSlideByOffset(&screen->mUnk_a8, 0, data_0214726c, 0, 0, -0x40, 8);
+    InitSlideByOffset(&screen->mUnk_c8, 0, data_02147278, 1, 0, -0x40, 8);
+    InitSlideByOffset(&screen->mUnk_e8, 0, data_02147260, 2, 0, -0x40, 8);
+    InitSlideByOffset(&screen->mUnk_108, 0, data_02147284, 3, 0x80, 0, 8);
+    slide = &screen->mUnk_a8;
+    index = 0;
     do {
-        func_02108154(v6);
-        v7++;
-        v6++;
-    } while (v7 < 4);
+        PlaceSlideOut(slide);
+        index++;
+        slide++;
+    } while (index < 4);
 }
 
-void func_02108a64(struct Unk02108a98 *a0) {
-    s32 v3;
-    s32 v2;
-    struct CellSlide *v1;
+void AdvanceDsJudge(struct DsJudgeScreen *screen) {
+    s32 eased;
+    s32 index;
+    struct CellSlide *slide;
 
-    v1 = &a0->mUnk_a8;
-    v2 = 0;
-    v3 = 0;
+    slide = &screen->mUnk_a8;
+    index = 0;
+    eased = 0;
     do {
-        func_02107f2c(v1, v3);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        UpdateSlide(slide, eased);
+        index++;
+        slide++;
+    } while (index < 4);
 }
 
-void func_02108a60(void) {}
+void NopSetupDsJudgeMain(void) {}
 
-void func_02108a5c(void) {}
+void NopAdvanceDsJudgeMain(void) {}
 
-void func_02108a50(struct Unk02108a98 *a0) {
-    a0->mUnk_04 = 0;
+void SetupDsJudgeOpen(struct DsJudgeScreen *screen) {
+    screen->mStateFrames = 0;
 }
 
-void func_02108984(struct Unk02108a98 *a0, s32 a1) {
-    s32 v1;
-    struct Unk02108a98B *v2;
-    u32 v4;
+void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
+    s32 row;
+    struct Unk02108a98B *values;
+    u32 fourthValue;
 
-    v1 = 0;
-    v2 = &a0->mUnk_174;
+    row = 0;
+    values = &screen->mUnk_174;
     do {
-        if (a0->mUnk_04 == v1 * 0x28) {
-            func_021082b0((&(&a0->mUnk_a8)[v1]));
-            switch (v1) {
+        if (screen->mStateFrames == row * 0x28) {
+            StartSlideIn((&(&screen->mUnk_a8)[row]));
+            switch (row) {
                 case 0:
                     func_020f4bdc();
                     break;
@@ -132,21 +133,21 @@ void func_02108984(struct Unk02108a98 *a0, s32 a1) {
                     break;
             }
         }
-        v1++;
-    } while (v1 < 3);
-    if (a0->mUnk_04 == 0x8c) {
-        func_021082b0(&a0->mUnk_108);
-        v4 = v2->mUnk_0c;
-        func_020f4b6c(v4 / 0x64);
+        row++;
+    } while (row < 3);
+    if (screen->mStateFrames == 0x8c) {
+        StartSlideIn(&screen->mUnk_108);
+        fourthValue = values->mUnk_0c;
+        func_020f4b6c(fourthValue / 0x64);
     }
-    a0->mUnk_04 = a0->mUnk_04 + 1;
-    if (a0->mUnk_04 > 0xbe) {
+    screen->mStateFrames = screen->mStateFrames + 1;
+    if (screen->mStateFrames > 0xbe) {
         data_0215a008->mOpenDone = 1;
     }
 }
 
-void func_02108980(void) {}
+void NopSetupDsJudgeClose(void) {}
 
-void func_02108968(void) {
+void AdvanceDsJudgeClose(void) {
     data_0215a008->mCloseDone = 1;
 }

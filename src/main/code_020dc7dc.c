@@ -176,7 +176,7 @@ s32 func_020deb3c(void) {
 
     v1 = -1;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-        if (func_02105560() == 1) {
+        if (GetHomeResult() == 1) {
             v1 = 1;
         }
     } else if (data_02159eb4->mKeepPress == 5) {

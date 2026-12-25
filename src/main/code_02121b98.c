@@ -52,15 +52,15 @@ void func_02121b98(struct Unk02121e38Z *a0) {
                 return;
             }
             if (v5 == 0) {
-                func_02107ebc(&a0->mUnk_0c, 2, 0, 1, 0, 1, 0, 0, 0, 0xa, 0);
-                func_02107e14(&a0->mUnk_0c, (s16) v4, (s16) v3);
+                InitButton(&a0->mUnk_0c, 2, 0, 1, 0, 1, 0, 0, 0, 0xa, 0);
+                PressButton(&a0->mUnk_0c, (s16) v4, (s16) v3);
                 a0->mUnk_48 = 0;
                 a0->mUnk_04 = 1;
                 SetKeepTouchEnabled(0);
                 func_0208ff8c(0x2a);
             } else if (v5 == 1) {
-                func_02107ebc(&a0->mUnk_0c, 2, 1, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
-                func_02107e14(&a0->mUnk_0c, (s16) v4, (s16) v3);
+                InitButton(&a0->mUnk_0c, 2, 1, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
+                PressButton(&a0->mUnk_0c, (s16) v4, (s16) v3);
                 a0->mUnk_48 = 1;
                 a0->mUnk_04 = 1;
                 SetKeepTouchEnabled(0);
@@ -68,7 +68,7 @@ void func_02121b98(struct Unk02121e38Z *a0) {
             }
             return;
         case 1:
-            if (func_02107d0c(&a0->mUnk_0c) == 0) {
+            if (UpdateButton(&a0->mUnk_0c) == 0) {
                 return;
             }
             func_02003c00(0x14);

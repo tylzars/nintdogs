@@ -87,21 +87,21 @@ void func_020efe44(struct Unk020efe44 *a0) {
     func_02103540(2, v2);
     func_0210334c(2, v3);
     func_021032f0(2, v4);
-    func_02107ebc(&a0->mUnk_04, 2, 0, 1, 2, 3, 0, 0, 0, 0xa, 5);
-    func_02107ebc(&a0->mUnk_40, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 5);
-    func_02107ebc(&a0->mUnk_7c, 2, 2, 1, 6, 7, 0, 0, 0, 0xa, 5);
-    func_02107ebc(&a0->mUnk_b8, 2, 3, 1, 8, 9, 0, 0, 0, 0xa, 5);
-    func_02107ebc(&a0->mUnk_f4, 2, 4, 1, 0xa, 0xb, 0, 0, 0, 0xa, 5);
-    func_021083fc(&a0->mUnk_130, 2, data_021449a8, 0, 0x80, 0x6b, 0x10);
-    func_021083fc(&a0->mUnk_150, 2, data_021449a0, 1, 0x80, 0x6b, 0x10);
-    func_021083fc(&a0->mUnk_170, 2, data_021449b8, 2, 0x80, 0x6b, 0x10);
-    func_021083fc(&a0->mUnk_190, 2, data_021449c0, 3, 0x80, 0x6b, 0x10);
-    func_021083fc(&a0->mUnk_1b0, 2, data_021449b0, 4, 0x120, 0x95, 0x10);
-    func_02108154(&a0->mUnk_130);
-    func_02108154(&a0->mUnk_150);
-    func_02108154(&a0->mUnk_170);
-    func_02108154(&a0->mUnk_190);
-    func_02108154(&a0->mUnk_1b0);
+    InitButton(&a0->mUnk_04, 2, 0, 1, 2, 3, 0, 0, 0, 0xa, 5);
+    InitButton(&a0->mUnk_40, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 5);
+    InitButton(&a0->mUnk_7c, 2, 2, 1, 6, 7, 0, 0, 0, 0xa, 5);
+    InitButton(&a0->mUnk_b8, 2, 3, 1, 8, 9, 0, 0, 0, 0xa, 5);
+    InitButton(&a0->mUnk_f4, 2, 4, 1, 0xa, 0xb, 0, 0, 0, 0xa, 5);
+    InitSlide(&a0->mUnk_130, 2, data_021449a8, 0, 0x80, 0x6b, 0x10);
+    InitSlide(&a0->mUnk_150, 2, data_021449a0, 1, 0x80, 0x6b, 0x10);
+    InitSlide(&a0->mUnk_170, 2, data_021449b8, 2, 0x80, 0x6b, 0x10);
+    InitSlide(&a0->mUnk_190, 2, data_021449c0, 3, 0x80, 0x6b, 0x10);
+    InitSlide(&a0->mUnk_1b0, 2, data_021449b0, 4, 0x120, 0x95, 0x10);
+    PlaceSlideOut(&a0->mUnk_130);
+    PlaceSlideOut(&a0->mUnk_150);
+    PlaceSlideOut(&a0->mUnk_170);
+    PlaceSlideOut(&a0->mUnk_190);
+    PlaceSlideOut(&a0->mUnk_1b0);
     data_02159eb4->mUnk_1ce0 = 6;
     data_02159eb4->mMainMenuChoice = 6;
     ResetKeepButtons();
@@ -123,27 +123,27 @@ void func_020efccc(struct Unk020efe44 *a0) {
     v3 = func_021027bc(2, v1, v2);
     switch (v3) {
         case 3:
-            func_02107e14(&a0->mUnk_b8, v1, v2);
+            PressButton(&a0->mUnk_b8, v1, v2);
             func_020f4e20();
             a0->mUnk_1d0 = data_021449c0;
             return;
         case 4:
-            func_02107e14(&a0->mUnk_f4, v1, v2);
+            PressButton(&a0->mUnk_f4, v1, v2);
             func_020f4e20();
             a0->mUnk_1d0 = data_021449b0;
             return;
         case 1:
-            func_02107e14(&a0->mUnk_04, v1, v2);
+            PressButton(&a0->mUnk_04, v1, v2);
             func_020f4e20();
             a0->mUnk_1d0 = data_021449a8;
             return;
         case 0:
-            func_02107e14(&a0->mUnk_40, v1, v2);
+            PressButton(&a0->mUnk_40, v1, v2);
             func_020f4e20();
             a0->mUnk_1d0 = data_021449a0;
             return;
         case 2:
-            func_02107e14(&a0->mUnk_7c, v1, v2);
+            PressButton(&a0->mUnk_7c, v1, v2);
             func_020f4e20();
             a0->mUnk_1d0 = data_021449b8;
             return;
@@ -172,11 +172,11 @@ void func_020efc00(struct Unk020efe44 *a0) {
     s32 v2;
     struct Unk020efc00B *v1;
 
-    func_02107f2c(&a0->mUnk_130, 1);
-    func_02107f2c(&a0->mUnk_150, 1);
-    func_02107f2c(&a0->mUnk_170, 1);
-    func_02107f2c(&a0->mUnk_190, 1);
-    func_02107f2c(&a0->mUnk_1b0, 1);
+    UpdateSlide(&a0->mUnk_130, 1);
+    UpdateSlide(&a0->mUnk_150, 1);
+    UpdateSlide(&a0->mUnk_170, 1);
+    UpdateSlide(&a0->mUnk_190, 1);
+    UpdateSlide(&a0->mUnk_1b0, 1);
     v1 = a0->mUnk_1d0;
     if (!v1) {
         return;
@@ -190,23 +190,23 @@ void func_020efbfc(void) {}
 
 void func_020efaf0(struct Unk020efe44 *a0) {
     func_020efccc(a0);
-    if (func_02107d0c(&a0->mUnk_04) != 0) {
+    if (UpdateButton(&a0->mUnk_04) != 0) {
         data_02159eb4->mUnk_1ce0 = 3;
         data_02159eb4->mMainMenuChoice = 3;
     }
-    if (func_02107d0c(&a0->mUnk_40) != 0) {
+    if (UpdateButton(&a0->mUnk_40) != 0) {
         data_02159eb4->mUnk_1ce0 = 4;
         data_02159eb4->mMainMenuChoice = 4;
     }
-    if (func_02107d0c(&a0->mUnk_7c) != 0) {
+    if (UpdateButton(&a0->mUnk_7c) != 0) {
         data_02159eb4->mUnk_1ce0 = 5;
         data_02159eb4->mMainMenuChoice = 5;
     }
-    if (func_02107d0c(&a0->mUnk_b8) != 0) {
+    if (UpdateButton(&a0->mUnk_b8) != 0) {
         data_02159eb4->mUnk_1ce0 = 1;
         data_02159eb4->mMainMenuChoice = 1;
     }
-    if (func_02107d0c(&a0->mUnk_f4) == 0) {
+    if (UpdateButton(&a0->mUnk_f4) == 0) {
         return;
     }
     data_02159eb4->mUnk_1ce0 = 2;
@@ -223,17 +223,17 @@ void func_020efa04(struct Unk020efe44 *a0) {
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ed458(0xd, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
     if (data_02159eb4->mPrevScene == 3) {
-        func_021082b0(&a0->mUnk_130);
-        func_021082b0(&a0->mUnk_150);
-        func_021082b0(&a0->mUnk_170);
-        func_021082b0(&a0->mUnk_190);
-        func_021082b0(&a0->mUnk_1b0);
+        StartSlideIn(&a0->mUnk_130);
+        StartSlideIn(&a0->mUnk_150);
+        StartSlideIn(&a0->mUnk_170);
+        StartSlideIn(&a0->mUnk_190);
+        StartSlideIn(&a0->mUnk_1b0);
     } else {
-        func_021080b8(&a0->mUnk_130);
-        func_021080b8(&a0->mUnk_150);
-        func_021080b8(&a0->mUnk_170);
-        func_021080b8(&a0->mUnk_190);
-        func_021080b8(&a0->mUnk_1b0);
+        PlaceSlideIn(&a0->mUnk_130);
+        PlaceSlideIn(&a0->mUnk_150);
+        PlaceSlideIn(&a0->mUnk_170);
+        PlaceSlideIn(&a0->mUnk_190);
+        PlaceSlideIn(&a0->mUnk_1b0);
     }
     func_02003d80(0x10);
     ShowMoneyCounter();
@@ -260,11 +260,11 @@ void func_020ef944(struct Unk020efe44 *a0) {
             break;
         case 0:
         case 6:
-            func_021081f0(&a0->mUnk_130);
-            func_021081f0(&a0->mUnk_150);
-            func_021081f0(&a0->mUnk_170);
-            func_021081f0(&a0->mUnk_190);
-            func_021081f0(&a0->mUnk_1b0);
+            StartSlideOut(&a0->mUnk_130);
+            StartSlideOut(&a0->mUnk_150);
+            StartSlideOut(&a0->mUnk_170);
+            StartSlideOut(&a0->mUnk_190);
+            StartSlideOut(&a0->mUnk_1b0);
             func_02003c00(0x10);
             break;
     }
@@ -285,23 +285,23 @@ void func_020ef8e4(struct Unk020efe44 *a0) {
 }
 
 void func_020ef7b8(struct Unk020efe44 *a0) {
-    if (func_02107d0c(&a0->mUnk_04) != 0) {
+    if (UpdateButton(&a0->mUnk_04) != 0) {
         data_02159eb4->mMapChoice = 1;
         func_02102bc0(2, data_02144878, 0);
     }
-    if (func_02107d0c(&a0->mUnk_40) != 0) {
+    if (UpdateButton(&a0->mUnk_40) != 0) {
         data_02159eb4->mMapChoice = 2;
         func_02102bc0(2, data_02144880, 0);
     }
-    if (func_02107d0c(&a0->mUnk_7c) != 0) {
+    if (UpdateButton(&a0->mUnk_7c) != 0) {
         data_02159eb4->mMapChoice = 3;
         func_02102bc0(2, data_02144884, 0);
     }
-    if (func_02107d0c(&a0->mUnk_b8) != 0) {
+    if (UpdateButton(&a0->mUnk_b8) != 0) {
         data_02159eb4->mMapChoice = 4;
         func_02102bc0(2, data_0214487c, 0);
     }
-    if (func_02107d0c(&a0->mUnk_f4) == 0) {
+    if (UpdateButton(&a0->mUnk_f4) == 0) {
         return;
     }
     data_02159eb4->mMapChoice = 5;

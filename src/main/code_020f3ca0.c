@@ -84,8 +84,8 @@ void func_020f45a8(struct KeepState *a0) {
         func_02102c14(1, 0x1b, v1);
         func_02102c14(1, 0x1d, v1);
         func_02102c14(3, 0x1d, v1);
-        func_02107c10(&a0->mUnk_120);
-        func_02107c10(&a0->mUnk_e4);
+        HideButton(&a0->mUnk_120);
+        HideButton(&a0->mUnk_e4);
         return;
     }
     v2 = 0;
@@ -138,12 +138,12 @@ void func_020f45a8(struct KeepState *a0) {
     if (v6 == 4) {
         func_02102c14(1, 0x1c, v5);
     } else {
-        func_02107b64(&a0->mUnk_120, v5);
+        SetButtonVisible(&a0->mUnk_120, v5);
     }
-    if (a0->mUnk_e4.mState == 4) {
+    if (a0->mUnk_e4.mState == BUTTON_STATE_DISABLED) {
         func_02102c14(3, 0x1c, v7);
     } else {
-        func_02107b64(&a0->mUnk_e4, v7);
+        SetButtonVisible(&a0->mUnk_e4, v7);
     }
     if (data_02159eb4->mScene == 3) {
         func_02102c14(1, 0x1d, 0);
@@ -309,11 +309,11 @@ void InitKeep(struct KeepState *keep, s32 isEnabled) {
     keep->mUnk_60 = 0;
     keep->mBackButtonVisible = 1;
     keep->mUseAltBackButton = 0;
-    func_02107ebc(&keep->mSubBackButton, 3, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    func_02107ebc(&keep->mMainBackButton, 1, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    func_02107ebc(&keep->mUnk_e4, 3, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    func_02107ebc(&keep->mUnk_120, 1, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    func_02107ebc(&keep->mUnk_15c, 1, 0x1e, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mSubBackButton, 3, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mMainBackButton, 1, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mUnk_e4, 3, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mUnk_120, 1, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mUnk_15c, 1, 0x1e, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
 }
 
 void SetupKeep(struct KeepState *keep) {
@@ -325,14 +325,14 @@ void SetupKeep(struct KeepState *keep) {
         ShowKeepNumber(data_02159eb4->mMoney);
         HideMoneyCounter();
         data_02159eb4->mKeep.mOtherButtonsHidden = 1;
-        func_02108378(&keep->mSubBackSlide, 3, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
-        func_02108378(&keep->mMainBackSlide, 1, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
-        func_021083fc(&keep->mUnk_1d8, 3, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
-        func_021083fc(&keep->mUnk_1f8, 1, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
-        func_021080b8(&keep->mSubBackSlide);
-        func_021080b8(&keep->mMainBackSlide);
-        func_021080b8(&keep->mUnk_1d8);
-        func_021080b8(&keep->mUnk_1f8);
+        InitSlideByOffset(&keep->mSubBackSlide, 3, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
+        InitSlideByOffset(&keep->mMainBackSlide, 1, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
+        InitSlide(&keep->mUnk_1d8, 3, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
+        InitSlide(&keep->mUnk_1f8, 1, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
+        PlaceSlideIn(&keep->mSubBackSlide);
+        PlaceSlideIn(&keep->mMainBackSlide);
+        PlaceSlideIn(&keep->mUnk_1d8);
+        PlaceSlideIn(&keep->mUnk_1f8);
         SetKeepBlink(0);
         return;
     }

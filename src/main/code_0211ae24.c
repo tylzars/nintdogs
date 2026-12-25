@@ -181,14 +181,14 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
             }
             i = (s8) a0->mUnk_08;
             v7 = &a0->mUnk_0c[i];
-            func_02107ebc(v7, 2, data_02131820[i], 1, (u16) (i * 2 + 1), (u16) (i * 2 + 2), 0, 0, 0, 0xa, 0xa);
-            func_02107e14(v7, (s16) v4, (s16) v3);
+            InitButton(v7, 2, data_02131820[i], 1, (u16) (i * 2 + 1), (u16) (i * 2 + 2), 0, 0, 0, 0xa, 0xa);
+            PressButton(v7, (s16) v4, (s16) v3);
             a0->mUnk_00 = 2;
             SetKeepTouchEnabled(0);
             func_0208ff8c(0x14);
             break;
         case 2:
-            if (func_02107d0c(&a0->mUnk_0c[a0->mUnk_08]) == 0) {
+            if (UpdateButton(&a0->mUnk_0c[a0->mUnk_08]) == 0) {
                 return;
             }
             for (i = 0; i < 4; i++) {

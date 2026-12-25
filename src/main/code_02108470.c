@@ -42,32 +42,36 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB data_021470dc = {func_021086a4, func_02108514, func_02108510, func_0210850c,
-                                     func_02108508, func_021084f0, func_021084c8, func_02108470};
+struct Unk02144f7cB gDsPointHandlers = {InitDsPoint,           AdvanceDsPoint,      NopSetupDsPointMain,
+                                        NopAdvanceDsPointMain, NopSetupDsPointOpen, AdvanceDsPointOpen,
+                                        SetupDsPointClose,     AdvanceDsPointClose};
 
-u16 data_021470cc[4] = {3, 4, 0xffff, 0};
-u16 data_021470d4[4] = {0, 1, 2, 0xffff};
+u16 gDsPointTopSlideCells[4] = {3, 4, 0xffff, 0};
+u16 gDsPointLeftSlideCells[4] = {0, 1, 2, 0xffff};
 
-void func_0210885c(s32 a0, struct Unk021086a4Z *a1) {
-    s32 v1;
-    s32 v2;
+void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen) {
+    s32 background;
+    s32 lastRequestKind;
 
-    v1 = a1->mUnk_38;
-    switch (v1) {
+    background = screen->mNextBg;
+    switch (background) {
         case 1:
-            func_020ed370(a0, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_01.NSCR", "/ds_point_bg_01.NSCR");
+            func_020ed370(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_01.NSCR",
+                          "/ds_point_bg_01.NSCR");
             func_020f4c3c();
-            a1->mUnk_3c = 0x78;
+            screen->mBgTimer = 0x78;
             break;
         case 2:
-            func_020ed370(a0, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_02.NSCR", "/ds_point_bg_02.NSCR");
+            func_020ed370(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_02.NSCR",
+                          "/ds_point_bg_02.NSCR");
             func_020f4c2c();
-            a1->mUnk_3c = 0x78;
+            screen->mBgTimer = 0x78;
             break;
         case 3:
-            func_020ed370(a0, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_03.NSCR", "/ds_point_bg_03.NSCR");
-            v2 = GetDsLastRoundKind();
-            switch (v2) {
+            func_020ed370(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_03.NSCR",
+                          "/ds_point_bg_03.NSCR");
+            lastRequestKind = GetDsLastRoundKind();
+            switch (lastRequestKind) {
                 case 1:
                 case 2:
                     func_020f4c1c();
@@ -76,45 +80,45 @@ void func_0210885c(s32 a0, struct Unk021086a4Z *a1) {
                     func_020f4c0c();
                     break;
             }
-            a1->mUnk_3c = 0x78;
+            screen->mBgTimer = 0x78;
             break;
         case 0:
             break;
     }
-    a1->mUnk_38 = 0;
+    screen->mNextBg = 0;
 }
 
-void func_021086a4(struct Unk021086a4Z *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    void *v2;
-    NNSG2dBinaryFileHeader *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
+void InitDsPoint(struct DsPointScreen *screen) {
+    NNSG2dBinaryFileHeader *rects;
+    void *layout;
+    NNSG2dBinaryFileHeader *labels;
+    void *objBank;
+    NNSG2dBinaryFileHeader *palette;
 
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = 0;
-    a0->mUnk_30 = 0x63;
-    a0->mUnk_38 = 0;
-    a0->mUnk_3c = 0;
-    a0->mUnk_150.mUnk_00 = 0;
-    v1 = func_020ff0dc(0, "/ds_point.bnbl");
-    v2 = func_020ff0dc(0, "/ds_point.bncl");
-    v3 = func_020ff0dc(0, "/ds_point.bnll");
-    v4 = func_020ff0dc(0, "/ds_point_obj.nce.bncd");
-    v5 = func_020ff0dc(0, "/ds_point_obj.NCLR");
-    func_0210350c(0, v1);
-    func_02103540(0, v2);
-    func_021034d8(0, v3);
-    func_0210334c(0, v4);
-    func_021032f0(0, v5);
+    screen->mStateFrames = 0;
+    screen->mUnk_00 = 0;
+    screen->mSeconds = 0x63;
+    screen->mNextBg = 0;
+    screen->mBgTimer = 0;
+    screen->mText.mUnk_00 = 0;
+    rects = func_020ff0dc(0, "/ds_point.bnbl");
+    layout = func_020ff0dc(0, "/ds_point.bncl");
+    labels = func_020ff0dc(0, "/ds_point.bnll");
+    objBank = func_020ff0dc(0, "/ds_point_obj.nce.bncd");
+    palette = func_020ff0dc(0, "/ds_point_obj.NCLR");
+    func_0210350c(0, rects);
+    func_02103540(0, layout);
+    func_021034d8(0, labels);
+    func_0210334c(0, objBank);
+    func_021032f0(0, palette);
     func_020ed59c(0, 0, 5);
-    func_020ecdcc(&a0->mUnk_08, 0, 5, 0, 2, a0->mUnk_30, 0, 0xc);
-    a0->mUnk_34 = func_020f2314(1, v4, v2, 4, data_02159eb4->mUnk_483c);
-    func_020f2664(a0->mUnk_34, 0);
-    func_02108378(&a0->mUnk_40, 0, data_021470d4, 0, -0x40, 0, 0x10);
-    func_02108378(&a0->mUnk_60, 0, data_021470cc, 4, 0, -0x40, 0x10);
-    func_02108154(&a0->mUnk_40);
-    func_02108154(&a0->mUnk_60);
+    func_020ecdcc(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, 0, 0xc);
+    screen->mUnk_34 = func_020f2314(1, objBank, layout, 4, data_02159eb4->mUnk_483c);
+    func_020f2664(screen->mUnk_34, 0);
+    InitSlideByOffset(&screen->mLeftSlide, 0, gDsPointLeftSlideCells, 0, -0x40, 0, 0x10);
+    InitSlideByOffset(&screen->mTopSlide, 0, gDsPointTopSlideCells, 4, 0, -0x40, 0x10);
+    PlaceSlideOut(&screen->mLeftSlide);
+    PlaceSlideOut(&screen->mTopSlide);
 }
 
 void func_0210867c(void) {
@@ -122,66 +126,66 @@ void func_0210867c(void) {
     SetDsPointBg(1);
 }
 
-void func_02108514(struct Unk021086a4Z *a0) {
-    struct Unk02108514B *v1;
-    s32 v2;
-    struct Unk02085ce8 *v3;
-    s32 v4;
-    s32 v5;
+void AdvanceDsPoint(struct DsPointScreen *screen) {
+    struct DsPointText *text;
+    s32 frames;
+    struct Unk02085ce8 *font;
+    s32 timer;
+    s32 remaining;
 
-    v1 = &a0->mUnk_150;
-    v2 = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
-    a0->mUnk_30 = (u16) (v2 / 0x3c);
-    func_020ecc78(&a0->mUnk_08, a0->mUnk_30);
-    func_02107f2c(&a0->mUnk_40, 1);
-    func_02107f2c(&a0->mUnk_60, 1);
+    text = &screen->mText;
+    frames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
+    screen->mSeconds = (u16) (frames / 0x3c);
+    func_020ecc78(&screen->mSecondsDigits, screen->mSeconds);
+    UpdateSlide(&screen->mLeftSlide, 1);
+    UpdateSlide(&screen->mTopSlide, 1);
     if (GetDsRoundKind() == 4) {
-        func_021081f0(&a0->mUnk_40);
-        func_021081f0(&a0->mUnk_60);
-    } else if (v1->mUnk_20 != 0) {
-        v3 = func_02103290(0);
-        func_020f2664(a0->mUnk_34, 0);
-        func_020f1ba4(1, v3, 4, 0, v1->mUnk_1c);
-        v1->mUnk_20 = 0;
-        func_021082b0(&a0->mUnk_40);
-        func_021082b0(&a0->mUnk_60);
+        StartSlideOut(&screen->mLeftSlide);
+        StartSlideOut(&screen->mTopSlide);
+    } else if (text->mTextRequested != 0) {
+        font = func_02103290(0);
+        func_020f2664(screen->mUnk_34, 0);
+        func_020f1ba4(1, font, 4, 0, text->mText);
+        text->mTextRequested = 0;
+        StartSlideIn(&screen->mLeftSlide);
+        StartSlideIn(&screen->mTopSlide);
     }
-    func_0210885c(0, a0);
-    v4 = a0->mUnk_3c;
-    if (v4 <= 0) {
+    LoadNextDsPointBg(0, screen);
+    timer = screen->mBgTimer;
+    if (timer <= 0) {
         return;
     }
-    a0->mUnk_3c = v4 - 1;
-    v5 = a0->mUnk_3c;
-    if (v5 == 0x75) {
+    screen->mBgTimer = timer - 1;
+    remaining = screen->mBgTimer;
+    if (remaining == 0x75) {
         func_020ed280(0, 4, 1);
         return;
     }
-    if (v5 != 0) {
+    if (remaining != 0) {
         return;
     }
     func_020ed280(0, 4, 0);
 }
 
-void func_02108510(void) {}
+void NopSetupDsPointMain(void) {}
 
-void func_0210850c(void) {}
+void NopAdvanceDsPointMain(void) {}
 
-void func_02108508(void) {}
+void NopSetupDsPointOpen(void) {}
 
-void func_021084f0(void) {
+void AdvanceDsPointOpen(void) {
     data_0215a008->mOpenDone = 1;
 }
 
-void func_021084c8(struct Unk021086a4Z *a0) {
-    func_021081f0(&a0->mUnk_40);
-    func_021081f0(&a0->mUnk_60);
-    a0->mUnk_04 = 0;
+void SetupDsPointClose(struct DsPointScreen *screen) {
+    StartSlideOut(&screen->mLeftSlide);
+    StartSlideOut(&screen->mTopSlide);
+    screen->mStateFrames = 0;
 }
 
-void func_02108470(struct Unk021086a4Z *a0) {
-    a0->mUnk_04 = a0->mUnk_04 + 1;
-    if (a0->mUnk_04 <= 2) {
+void AdvanceDsPointClose(struct DsPointScreen *screen) {
+    screen->mStateFrames = screen->mStateFrames + 1;
+    if (screen->mStateFrames <= 2) {
         return;
     }
     func_020ed280(0, 4, 0);

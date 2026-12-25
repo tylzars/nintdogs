@@ -42,25 +42,25 @@
 #include "registers.h"
 #include "sin_cos_table.h"
 
-void func_0210625c(struct Unk02106454X *a0) {
-    struct Console *v1;
-    s32 v2;
+void UpdateHomeScene(struct HomeScene *home) {
+    struct Console *system;
+    s32 mode;
 
-    func_02106324(0xc);
-    func_02107f2c(&a0->mUnk_234, 0);
-    func_02107f2c(&a0->mUnk_254, 0);
-    func_02107f2c(&a0->mUnk_274, 0);
-    func_02107f2c(&a0->mUnk_294, 0);
-    func_02107f2c(&a0->mUnk_2b4, 0);
-    func_02107f2c(&a0->mUnk_2d4, 0);
-    v1 = data_02159eb4;
-    v2 = v1->mMode;
-    switch (v2) {
+    UpdateSelectedDogMarks(0xc);
+    UpdateSlide(&home->mFirstDogSlide, 0);
+    UpdateSlide(&home->mSecondDogSlide, 0);
+    UpdateSlide(&home->mThirdDogSlide, 0);
+    UpdateSlide(&home->mUnk_294, 0);
+    UpdateSlide(&home->mUnk_2b4, 0);
+    UpdateSlide(&home->mUnk_2d4, 0);
+    system = data_02159eb4;
+    mode = system->mMode;
+    switch (mode) {
         case 0:
-            func_02107018(a0);
+            UpdateHomeUnlocks(home);
             return;
         case 4:
-            v1->mKeep.mOtherButtonsHidden = 0;
+            system->mKeep.mOtherButtonsHidden = 0;
             func_02102c14(2, 0x11, 1);
             return;
         default:
@@ -69,84 +69,84 @@ void func_0210625c(struct Unk02106454X *a0) {
     }
 }
 
-void func_02106218(struct Unk02106454X *a0) {
-    a0->mUnk_00 = 0;
+void SetupHomeSceneMain(struct HomeScene *frames) {
+    frames->mStateFrames = 0;
     if (data_02159eb4->mMode != 3) {
         return;
     }
     func_020fb044(8);
 }
 
-static inline void func_02105c24_inline(struct Unk02106454X *a0, struct TouchButton *a1) {
-    s32 v3;
-    struct TouchButton *v1;
-    struct TouchButton *v2;
+static inline void DisableOtherHomeButtons(struct HomeScene *home, struct TouchButton *pressed) {
+    s32 i;
+    struct TouchButton *selectButton;
+    struct TouchButton *resultButton;
 
-    if (a1 != &a0->mUnk_18) {
-        func_02107c68(&a0->mUnk_18);
+    if (pressed != &home->mUnk_18) {
+        DisableButton(&home->mUnk_18);
     }
-    if (a1 != &a0->mUnk_54) {
-        func_02107c68(&a0->mUnk_54);
+    if (pressed != &home->mUnk_54) {
+        DisableButton(&home->mUnk_54);
     }
-    if (a1 != &a0->mUnk_90) {
-        func_02107c68(&a0->mUnk_90);
+    if (pressed != &home->mUnk_90) {
+        DisableButton(&home->mUnk_90);
     }
-    v1 = &a0->mUnk_cc[0];
-    v2 = &a0->mUnk_180[0];
-    v3 = 0;
+    selectButton = &home->mDogSelectButtons[0];
+    resultButton = &home->mUnk_180[0];
+    i = 0;
     do {
-        if (a1 != v1) {
-            func_02107c68(v1);
+        if (pressed != selectButton) {
+            DisableButton(selectButton);
         }
-        if (a1 != v2) {
-            func_02107c68(v2);
+        if (pressed != resultButton) {
+            DisableButton(resultButton);
         }
-        v3++;
-        v1++;
-        v2++;
-    } while (v3 < 3);
+        i++;
+        selectButton++;
+        resultButton++;
+    } while (i < 3);
 }
 
-void func_02105c24(struct Unk02106454X *a0) {
-    s16 v1;
-    s16 v2;
-    s32 v3;
-    s32 v16;
-    void *v17;
-    struct Unk020cf098 *v18;
-    s32 v27;
-    void *v28;
-    struct Unk020cf098 *v29;
-    s32 v37;
-    void *v38;
-    struct Unk020cf098 *v39;
+void UpdateHomeSceneMain(struct HomeScene *home) {
+    s16 touchX;
+    s16 touchY;
+    s32 rectIndex;
+    s32 firstCanPress;
+    void *firstDog;
+    struct Unk020cf098 *firstData;
+    s32 secondCanPress;
+    void *secondDog;
+    struct Unk020cf098 *secondData;
+    s32 thirdCanPress;
+    void *thirdDog;
+    struct Unk020cf098 *thirdData;
 
-    a0->mUnk_1cb8.mUnk_04 = 0;
+    home->mStatus.mResult = 0;
     if (data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
-        v1 = (s16) (s32) gTouchState.mX;
-        v2 = (s16) (s32) gTouchState.mY;
-        v3 = func_021027bc(2, v1, v2);
-        switch (v3) {
+        touchX = (s16) (s32) gTouchState.mX;
+        touchY = (s16) (s32) gTouchState.mY;
+        rectIndex = func_021027bc(2, touchX, touchY);
+        switch (rectIndex) {
             case 8:
-                func_02107e14(&a0->mUnk_90, v1, v2);
+                PressButton(&home->mUnk_90, touchX, touchY);
                 func_020f4e70();
                 break;
             case 0:
-                if (func_02107e14(&a0->mUnk_54, v1, v2) != 0) {
+                if (PressButton(&home->mUnk_54, touchX, touchY) != 0) {
                     func_020f4da0();
-                    func_02105c24_inline(a0, &a0->mUnk_54);
+                    DisableOtherHomeButtons(home, &home->mUnk_54);
                     SetKeepTouchEnabled(0);
                 }
                 break;
             case 7:
-                if (func_02107e14(&a0->mUnk_18, v1, v2) != 0) {
+                if (PressButton(&home->mUnk_18, touchX, touchY) != 0) {
                     func_020f4db0();
-                    func_02105c24_inline(a0, &a0->mUnk_18);
+                    DisableOtherHomeButtons(home, &home->mUnk_18);
                     SetKeepTouchEnabled(0);
                 }
                 break;
             case 1:
-                if (func_02107e14(&a0->mUnk_cc[0], v1, v2) != 0 && a0->mUnk_0c[0] != 0) {
+                if (PressButton(&home->mDogSelectButtons[0], touchX, touchY) != 0 && home->mHasDog[0] != 0) {
                     if (func_020a5d54() == 0) {
                         func_020a5bf0();
                         func_020f4d50();
@@ -157,7 +157,7 @@ void func_02105c24(struct Unk02106454X *a0) {
                 }
                 break;
             case 2:
-                if (func_02107e14(&a0->mUnk_cc[1], v1, v2) != 0 && a0->mUnk_0c[1] != 0) {
+                if (PressButton(&home->mDogSelectButtons[1], touchX, touchY) != 0 && home->mHasDog[1] != 0) {
                     if (func_020a5d54() == 1) {
                         func_020a5bf0();
                         func_020f4d50();
@@ -168,7 +168,7 @@ void func_02105c24(struct Unk02106454X *a0) {
                 }
                 break;
             case 3:
-                if (func_02107e14(&a0->mUnk_cc[2], v1, v2) != 0 && a0->mUnk_0c[2] != 0) {
+                if (PressButton(&home->mDogSelectButtons[2], touchX, touchY) != 0 && home->mHasDog[2] != 0) {
                     if (func_020a5d54() == 2) {
                         func_020a5bf0();
                         func_020f4d50();
@@ -179,176 +179,176 @@ void func_02105c24(struct Unk02106454X *a0) {
                 }
                 break;
             case 4:
-                v16 = 0;
-                v17 = func_01ffdb08(v16);
-                if (v17 != 0) {
-                    v18 = func_0202816c(v17);
-                    if (v18->mUnk_78[0] != 0) {
-                        if (func_020d0298(v18) != 0) {
-                            v16 = 1;
-                        } else if (v18->mUnk_640.mUnk_00 != 0xffff || v18->mUnk_640.mUnk_04 != 0xffff) {
-                            v16 = 1;
+                firstCanPress = 0;
+                firstDog = func_01ffdb08(firstCanPress);
+                if (firstDog != 0) {
+                    firstData = func_0202816c(firstDog);
+                    if (firstData->mUnk_78[0] != 0) {
+                        if (func_020d0298(firstData) != 0) {
+                            firstCanPress = 1;
+                        } else if (firstData->mUnk_640.mUnk_00 != 0xffff || firstData->mUnk_640.mUnk_04 != 0xffff) {
+                            firstCanPress = 1;
                         }
                     }
                 }
-                if (v16 != 0 && func_02107e14(&a0->mUnk_180[0], v1, v2) != 0) {
+                if (firstCanPress != 0 && PressButton(&home->mUnk_180[0], touchX, touchY) != 0) {
                     func_020f4d80();
-                    func_02105c24_inline(a0, &a0->mUnk_180[0]);
+                    DisableOtherHomeButtons(home, &home->mUnk_180[0]);
                     SetKeepTouchEnabled(0);
                 }
                 break;
             case 5:
-                v27 = 0;
-                v28 = func_01ffdb08(1);
-                if (v28 != 0) {
-                    v29 = func_0202816c(v28);
-                    if (v29->mUnk_78[0] != 0) {
-                        if (func_020d0298(v29) != 0) {
-                            v27 = 1;
-                        } else if (v29->mUnk_640.mUnk_00 != 0xffff || v29->mUnk_640.mUnk_04 != 0xffff) {
-                            v27 = 1;
+                secondCanPress = 0;
+                secondDog = func_01ffdb08(1);
+                if (secondDog != 0) {
+                    secondData = func_0202816c(secondDog);
+                    if (secondData->mUnk_78[0] != 0) {
+                        if (func_020d0298(secondData) != 0) {
+                            secondCanPress = 1;
+                        } else if (secondData->mUnk_640.mUnk_00 != 0xffff || secondData->mUnk_640.mUnk_04 != 0xffff) {
+                            secondCanPress = 1;
                         }
                     }
                 }
-                if (v27 != 0 && func_02107e14(&a0->mUnk_180[1], v1, v2) != 0) {
+                if (secondCanPress != 0 && PressButton(&home->mUnk_180[1], touchX, touchY) != 0) {
                     func_020f4d80();
-                    func_02105c24_inline(a0, &a0->mUnk_180[1]);
+                    DisableOtherHomeButtons(home, &home->mUnk_180[1]);
                     SetKeepTouchEnabled(0);
                 }
                 break;
             case 6:
-                v37 = 0;
-                v38 = func_01ffdb08(2);
-                if (v38 != 0) {
-                    v39 = func_0202816c(v38);
-                    if (v39->mUnk_78[0] != 0) {
-                        if (func_020d0298(v39) != 0) {
-                            v37 = 1;
-                        } else if (v39->mUnk_640.mUnk_00 != 0xffff || v39->mUnk_640.mUnk_04 != 0xffff) {
-                            v37 = 1;
+                thirdCanPress = 0;
+                thirdDog = func_01ffdb08(2);
+                if (thirdDog != 0) {
+                    thirdData = func_0202816c(thirdDog);
+                    if (thirdData->mUnk_78[0] != 0) {
+                        if (func_020d0298(thirdData) != 0) {
+                            thirdCanPress = 1;
+                        } else if (thirdData->mUnk_640.mUnk_00 != 0xffff || thirdData->mUnk_640.mUnk_04 != 0xffff) {
+                            thirdCanPress = 1;
                         }
                     }
                 }
-                if (v37 != 0 && func_02107e14(&a0->mUnk_180[2], v1, v2) != 0) {
+                if (thirdCanPress != 0 && PressButton(&home->mUnk_180[2], touchX, touchY) != 0) {
                     func_020f4d80();
-                    func_02105c24_inline(a0, &a0->mUnk_180[2]);
+                    DisableOtherHomeButtons(home, &home->mUnk_180[2]);
                     SetKeepTouchEnabled(0);
                 }
                 break;
         }
     }
-    func_02106ae0(a0);
+    UpdateHomeButtons(home);
 }
 
-void func_02105ac0(struct Unk02106454X *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void HomeSceneBeforeTransfer(struct HomeScene *home) {
+    s32 scrollY;
+    s32 scrollX;
+    s32 windowRight;
+    s32 windowTop;
 
-    if (a0->mUnk_2f4 != 0) {
-        v1 = a0->mUnk_2fc;
-        v2 = a0->mUnk_2f8;
-        v3 = 0xff - v2;
-        v4 = -v1;
-        if (v4 >= 0xbf) {
-            v4 = 0xbf;
+    if (home->mScrolling != 0) {
+        scrollY = home->mScrollY;
+        scrollX = home->mScrollX;
+        windowRight = 0xff - scrollX;
+        windowTop = -scrollY;
+        if (windowTop >= 0xbf) {
+            windowTop = 0xbf;
         }
-        if (v3 < 0) {
-            v3 = 0;
+        if (windowRight < 0) {
+            windowRight = 0;
         }
-        *(volatile s32 *) 0x400101c = (v2 & 0x1ff) | (0x1ff0000 & (v1 << 0x10));
+        *(volatile s32 *) 0x400101c = (scrollX & 0x1ff) | (0x1ff0000 & (scrollY << 0x10));
         SetWindowPlanes_inline(&reg_G2S_DB_WININ, 8, 0);
         SetWindowPlanes_inline(&reg_G2S_DB_WINOUT, 0x17, 0);
-        SetSubWindow0Rect_inline(0, v4, v3, 0xbf);
+        SetSubWindow0Rect_inline(0, windowTop, windowRight, 0xbf);
         *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
-    } else if (a0->mUnk_300 != 0) {
-        a0->mUnk_300 = 0;
-        a0->mUnk_304 = 0;
+    } else if (home->mScrollResetPending != 0) {
+        home->mScrollResetPending = 0;
+        home->mWindowResetPending = 0;
         *(volatile s32 *) 0x400101c = 0;
         SetSubWindow0Rect_inline(0, 0, 0xff, 0xbf);
         *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
-    } else if (a0->mUnk_304 != 0) {
-        a0->mUnk_304 = 0;
+    } else if (home->mWindowResetPending != 0) {
+        home->mWindowResetPending = 0;
         *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
     }
 }
 
-void func_02105abc(void) {}
+void NopHomeSceneAfterTransfer(void) {}
 
-void func_0210581c(struct Unk02106454X *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    void *v7;
-    u16 v8;
-    struct Unk020c7c48W *v9;
+void SetupHomeSceneEnter(struct HomeScene *home) {
+    s32 prevScene;
+    s32 scrollLevel;
+    s32 placeLevel;
+    s32 slideLevel;
+    s32 mode;
+    s32 slot;
+    void *dog;
+    u16 cell;
+    struct Unk020c7c48W *image;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_2f4 = 0;
-    a0->mUnk_2f8 = 0;
-    a0->mUnk_2fc = 0;
-    v1 = data_02159eb4->mPrevScene;
-    switch (v1) {
+    home->mStateFrames = 0;
+    home->mScrolling = 0;
+    home->mScrollX = 0;
+    home->mScrollY = 0;
+    prevScene = data_02159eb4->mPrevScene;
+    switch (prevScene) {
         case 0x22:
-            func_021080b8(&a0->mUnk_234);
-            func_021080b8(&a0->mUnk_254);
-            func_021080b8(&a0->mUnk_274);
-            v2 = a0->mUnk_1cb8.mUnk_00;
-            switch (v2) {
+            PlaceSlideIn(&home->mFirstDogSlide);
+            PlaceSlideIn(&home->mSecondDogSlide);
+            PlaceSlideIn(&home->mThirdDogSlide);
+            scrollLevel = home->mStatus.mUnlockLevel;
+            switch (scrollLevel) {
                 case 0:
                     break;
                 case 1:
-                    func_021080b8(&a0->mUnk_294);
+                    PlaceSlideIn(&home->mUnk_294);
                     break;
                 case 2:
-                    func_021080b8(&a0->mUnk_294);
-                    func_021080b8(&a0->mUnk_2b4);
-                    func_021080b8(&a0->mUnk_2d4);
+                    PlaceSlideIn(&home->mUnk_294);
+                    PlaceSlideIn(&home->mUnk_2b4);
+                    PlaceSlideIn(&home->mUnk_2d4);
                     break;
             }
-            a0->mUnk_2f4 = 1;
+            home->mScrolling = 1;
             func_020ed280(2, 8, 1);
             break;
         case 4:
         case 0x1e:
-            func_021080b8(&a0->mUnk_234);
-            func_021080b8(&a0->mUnk_254);
-            func_021080b8(&a0->mUnk_274);
-            v3 = a0->mUnk_1cb8.mUnk_00;
-            switch (v3) {
+            PlaceSlideIn(&home->mFirstDogSlide);
+            PlaceSlideIn(&home->mSecondDogSlide);
+            PlaceSlideIn(&home->mThirdDogSlide);
+            placeLevel = home->mStatus.mUnlockLevel;
+            switch (placeLevel) {
                 case 0:
                     break;
                 case 1:
-                    func_021080b8(&a0->mUnk_294);
+                    PlaceSlideIn(&home->mUnk_294);
                     break;
                 case 2:
-                    func_021080b8(&a0->mUnk_294);
-                    func_021080b8(&a0->mUnk_2b4);
-                    func_021080b8(&a0->mUnk_2d4);
+                    PlaceSlideIn(&home->mUnk_294);
+                    PlaceSlideIn(&home->mUnk_2b4);
+                    PlaceSlideIn(&home->mUnk_2d4);
                     break;
             }
             break;
         case 0xa:
             func_020ed280(2, 8, 0);
         default:
-            func_021082b0(&a0->mUnk_234);
-            func_021082b0(&a0->mUnk_254);
-            func_021082b0(&a0->mUnk_274);
-            v4 = a0->mUnk_1cb8.mUnk_00;
-            switch (v4) {
+            StartSlideIn(&home->mFirstDogSlide);
+            StartSlideIn(&home->mSecondDogSlide);
+            StartSlideIn(&home->mThirdDogSlide);
+            slideLevel = home->mStatus.mUnlockLevel;
+            switch (slideLevel) {
                 case 0:
                     break;
                 case 1:
-                    func_021082b0(&a0->mUnk_294);
+                    StartSlideIn(&home->mUnk_294);
                     break;
                 case 2:
-                    func_021082b0(&a0->mUnk_294);
-                    func_021082b0(&a0->mUnk_2b4);
-                    func_021082b0(&a0->mUnk_2d4);
+                    StartSlideIn(&home->mUnk_294);
+                    StartSlideIn(&home->mUnk_2b4);
+                    StartSlideIn(&home->mUnk_2d4);
                     break;
             }
             func_02003d80(0x10);
@@ -357,53 +357,53 @@ void func_0210581c(struct Unk02106454X *a0) {
             func_020f4d70();
             break;
     }
-    v5 = data_02159eb4->mMode;
-    if (v5 == 4 || v5 == 0xa || v5 == 0xe) {
+    mode = data_02159eb4->mMode;
+    if (mode == 4 || mode == 0xa || mode == 0xe) {
         func_020f98f8(1);
-        func_02107c10(&a0->mUnk_18);
-        func_02107c10(&a0->mUnk_54);
-    } else if (v5 == 0) {
+        HideButton(&home->mUnk_18);
+        HideButton(&home->mUnk_54);
+    } else if (mode == 0) {
         func_020f98f8(0);
     }
-    for (v6 = 0; v6 < 3; v6++) {
-        v7 = func_01ffdb08((s16) v6);
-        if (v7 != 0) {
-            v8 = v6 + 6;
-            v9 = func_020449ac(func_020276f8(v7));
-            func_020ff5e8(2, v8, func_02102cd0(2, v8), v9->mUnk_88, v9->mUnk_8c, v9->mUnk_90, 1, 1);
+    for (slot = 0; slot < 3; slot++) {
+        dog = func_01ffdb08((s16) slot);
+        if (dog != 0) {
+            cell = slot + 6;
+            image = func_020449ac(func_020276f8(dog));
+            func_020ff5e8(2, cell, func_02102cd0(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1, 1);
         }
     }
 }
 
-void func_021056b0(struct Unk02106454X *a0) {
-    s32 v1;
-    u32 v2;
-    u16 v3;
-    s32 v4;
-    s32 v5;
+void UpdateHomeSceneEnter(struct HomeScene *home) {
+    s32 frames;
+    u32 phase;
+    u16 depth;
+    s32 shiftX;
+    s32 shiftY;
 
-    if (a0->mUnk_2f4 != 0) {
-        if (a0->mUnk_00 <= 0x19) {
+    if (home->mScrolling != 0) {
+        if (home->mStateFrames <= 0x19) {
             func_020ed280(2, 8, 1);
-            v2 = (u32) (a0->mUnk_00 << 0x10) >> 1;
-            v3 = (data_02124e64[((u16) (v2 / 0x19 + 0xc000) >> 4) * 2] + 0x1000) * 0xc >> 0xc;
-            v4 = v3 << 7;
-            v5 = v3 * -0xc8;
-            a0->mUnk_2f8 = v4 / 0x19;
-            a0->mUnk_2fc = v5 / 0x19;
-            a0->mUnk_00 = a0->mUnk_00 + 1;
+            phase = (u32) (home->mStateFrames << 0x10) >> 1;
+            depth = (data_02124e64[((u16) (phase / 0x19 + 0xc000) >> 4) * 2] + 0x1000) * 0xc >> 0xc;
+            shiftX = depth << 7;
+            shiftY = depth * -0xc8;
+            home->mScrollX = shiftX / 0x19;
+            home->mScrollY = shiftY / 0x19;
+            home->mStateFrames = home->mStateFrames + 1;
         } else {
             data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
             data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
             func_020ed280(2, 8, 0);
-            a0->mUnk_2f4 = 0;
-            a0->mUnk_300 = 1;
+            home->mScrolling = 0;
+            home->mScrollResetPending = 1;
             func_020edc34();
         }
     } else {
-        v1 = a0->mUnk_00;
-        if (v1 < 0x10) {
-            a0->mUnk_00 = v1 + 1;
+        frames = home->mStateFrames;
+        if (frames < 0x10) {
+            home->mStateFrames = frames + 1;
             return;
         }
         if (data_02159eb4->mPrevScene == 4) {

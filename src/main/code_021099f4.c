@@ -151,8 +151,8 @@ void func_02109b68(struct Unk02109b68 *a0) {
             func_020ed458(v2, "/ht_title_bg_02.NCLR", "/ht_title_bg_02.NCGR", "", "/ht_title_bg_02.NSCR");
             break;
     }
-    func_02108378(&a0->mUnk_08, 2, data_021475ec, 1, 0x11b, 0, 0xf);
-    func_021080b8(&a0->mUnk_08);
+    InitSlideByOffset(&a0->mUnk_08, 2, data_021475ec, 1, 0x11b, 0, 0xf);
+    PlaceSlideIn(&a0->mUnk_08);
     func_020f9a28();
     data_02159eb4->mFadeEnabled = 0;
     func_02102c14(2, 0, 1);
@@ -161,7 +161,7 @@ void func_02109b68(struct Unk02109b68 *a0) {
 }
 
 void func_02109b54(struct Unk02109b68 *a0) {
-    func_02107f2c(&a0->mUnk_08, 0);
+    UpdateSlide(&a0->mUnk_08, 0);
 }
 
 struct SceneHandlers data_021475f4 = {0,
@@ -190,7 +190,7 @@ void func_02109a74(struct Unk02109b68 *a0) {
     switch (v1) {
         case 0:
             if (a0->mUnk_28 == 0) {
-                func_021081f0(&a0->mUnk_08);
+                StartSlideOut(&a0->mUnk_08);
             }
             if (a0->mUnk_28 >= 0x23) {
                 a0->mUnk_04 = 1;

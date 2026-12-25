@@ -199,7 +199,7 @@ void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 tou
     if (isVisible == 0) {
         return;
     }
-    if (slideState != 3) {
+    if (slideState != SLIDE_STATE_IN) {
         return;
     }
     isBlocked = keep->mBackButtonBlocked;
@@ -214,10 +214,10 @@ void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 tou
         }
     }
     if (layout == 1) {
-        if (func_02107e14(&keep->mMainBackButton, touchX, touchY) != 0) {
+        if (PressButton(&keep->mMainBackButton, touchX, touchY) != 0) {
             data_02159eb4->mKeepPress = 1;
         }
-    } else if (layout == 3 && func_02107e14(&keep->mSubBackButton, touchX, touchY) != 0) {
+    } else if (layout == 3 && PressButton(&keep->mSubBackButton, touchX, touchY) != 0) {
         data_02159eb4->mKeepPress = 1;
     }
     keep->mTouchEnabled = 0;
@@ -261,13 +261,13 @@ void UpdateKeepTouch(struct KeepState *keep) {
                 }
                 break;
             case 2:
-                if (keep->mUnk_5c != 0 && func_020eefc0() != 0 && func_02107e14(&keep->mUnk_15c, touchX, touchY) != 0) {
+                if (keep->mUnk_5c != 0 && func_020eefc0() != 0 && PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
                     func_020f4f64(0x29);
                     data_02159eb4->mTouchBlocked = 1;
                 }
                 break;
             case 3:
-                if (keep->mOtherButtonsHidden == 0 && func_02107e14(&keep->mUnk_120, touchX, touchY) != 0) {
+                if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mUnk_120, touchX, touchY) != 0) {
                     func_020f4d90();
                     keep->mTouchEnabled = 0;
                     data_02159eb4->mKeepPress = 4;
@@ -296,13 +296,13 @@ void UpdateKeepTouch(struct KeepState *keep) {
             PressKeepBackButton(3, keep, touchX, touchY);
             break;
         case 2:
-            if (keep->mUnk_60 != 0 && func_020eefc0() != 0 && func_02107e14(&keep->mUnk_15c, touchX, touchY) != 0) {
+            if (keep->mUnk_60 != 0 && func_020eefc0() != 0 && PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
                 func_020f4f64(0x29);
                 data_02159eb4->mTouchBlocked = 1;
             }
             break;
         case 3:
-            if (keep->mOtherButtonsHidden == 0 && func_02107e14(&keep->mUnk_e4, touchX, touchY) != 0) {
+            if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mUnk_e4, touchX, touchY) != 0) {
                 func_020f4d90();
                 keep->mTouchEnabled = 0;
                 data_02159eb4->mKeepPress = 4;
@@ -347,10 +347,10 @@ void UpdateKeepCells(struct KeepState *keep) {
         UpdateKeepTouch(keep);
     }
     ReportKeepPress(keep);
-    func_02107f2c(&keep->mSubBackSlide, 1);
-    func_02107f2c(&keep->mMainBackSlide, 1);
-    func_02107f2c(&keep->mUnk_1d8, 0);
-    func_02107f2c(&keep->mUnk_1f8, 0);
+    UpdateSlide(&keep->mSubBackSlide, 1);
+    UpdateSlide(&keep->mMainBackSlide, 1);
+    UpdateSlide(&keep->mUnk_1d8, 0);
+    UpdateSlide(&keep->mUnk_1f8, 0);
     if (keep->mBlinkEnabled == 0) {
         return;
     }

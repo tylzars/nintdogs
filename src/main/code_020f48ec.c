@@ -264,23 +264,23 @@ static inline void ReportKeepScreenPress(void) {
 }
 
 void ReportKeepPress(struct KeepState *keep) {
-    if (func_02107d0c(&keep->mSubBackButton) != 0) {
+    if (UpdateButton(&keep->mSubBackButton) != 0) {
         data_02159eb4->mKeepPressDone = 1;
         return;
     }
-    if (func_02107d0c(&keep->mMainBackButton) != 0) {
+    if (UpdateButton(&keep->mMainBackButton) != 0) {
         data_02159eb4->mKeepPressDone = 1;
         return;
     }
-    if (func_02107d0c(&keep->mUnk_e4) != 0) {
+    if (UpdateButton(&keep->mUnk_e4) != 0) {
         ReportKeepScreenPress();
         return;
     }
-    if (func_02107d0c(&keep->mUnk_120) != 0) {
+    if (UpdateButton(&keep->mUnk_120) != 0) {
         ReportKeepScreenPress();
         return;
     }
-    if (func_02107d0c(&keep->mUnk_15c) != 0) {
+    if (UpdateButton(&keep->mUnk_15c) != 0) {
         data_02159eb4->mTouchBlocked = 0;
         data_02159eb4->mKeepPressDone = 3;
     }
@@ -297,15 +297,15 @@ void UpdateKeepBackButton(struct KeepState *keep) {
     if (keep->mBackButtonVisible != 0 && keep->mBackButtonBlocked == 0 && (showMain = keep->mTouchOnMain) == 0) {
         showSub = 1;
     }
-    if (keep->mMainBackButton.mState == 4) {
+    if (keep->mMainBackButton.mState == BUTTON_STATE_DISABLED) {
         func_02102c14(1, 0x17, showMain);
     } else {
-        func_02107b64(&keep->mMainBackButton, showMain);
+        SetButtonVisible(&keep->mMainBackButton, showMain);
     }
-    if (keep->mMainBackButton.mState == 4) {
+    if (keep->mMainBackButton.mState == BUTTON_STATE_DISABLED) {
         func_02102c14(3, 0x17, showSub);
     } else {
-        func_02107b64(&keep->mSubBackButton, showSub);
+        SetButtonVisible(&keep->mSubBackButton, showSub);
     }
     useVariant = 0;
     screenId = data_02159eb4->mScene;

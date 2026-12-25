@@ -7,14 +7,14 @@
 #include "main/code_020ec1ec.h"
 #include "code_0209b160.h"
 
-struct Unk02108d4c;
-extern struct Unk02144f7cB data_02147300;
+struct AgCountScreen;
+extern struct Unk02144f7cB gAgCountHandlers;
 
-void func_02108d4c(struct Unk02108d4c *a0);
-void func_02108d48(void);
-void func_02108d3c(struct Unk02108d4c *a0);
-void func_02108cf4(struct Unk02108d4c *a0);
-void func_02108cf0(void);
-void func_02108cd8(void);
-void func_02108cd4(void);
-void func_02108cbc(void);
+void InitAgCount(struct AgCountScreen *screen);
+void NopAdvanceAgCount(void);
+void SetupAgCountMain(struct AgCountScreen *screen);
+void AdvanceAgCountMain(struct AgCountScreen *screen);
+void NopSetupAgCountOpen(void);
+void AdvanceAgCountOpen(void);
+void NopSetupAgCountClose(void);
+void AdvanceAgCountClose(void);

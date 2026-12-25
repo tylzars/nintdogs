@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-struct Unk02106454X;
+struct HomeScene;
 #include "main/code_020ec1ec.h"
 #include "code_0209b160.h"
 
-struct Unk020ecc78;
+struct NumberDisplay;
 struct Unk02104de0;
 struct Unk02105214;
 struct SceneHandlers;
@@ -15,8 +15,8 @@ struct Unk02144f7cB;
 struct Unk02104de0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020ecc78 mUnk_08;
-    /* 30 */ struct Unk020ecc78 mUnk_30;
+    /* 08 */ struct NumberDisplay mUnk_08;
+    /* 30 */ struct NumberDisplay mUnk_30;
 };
 
 struct Unk02105214 {

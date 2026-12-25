@@ -4,7 +4,7 @@
 
 #include "main/code_020ec1ec.h"
 
-struct Unk020ecc78;
+struct NumberDisplay;
 struct Unk02144f7cB;
 struct Unk020fb42c;
 struct Unk020fb590;
@@ -30,10 +30,10 @@ struct Unk020fb770 {
 
 struct Unk020fb66c {
     /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unk020ecc78 mUnk_04;
-    /* 02c */ struct Unk020ecc78 mUnk_2c;
-    /* 054 */ struct Unk020ecc78 mUnk_54;
-    /* 07c */ struct Unk020ecc78 mUnk_7c;
+    /* 004 */ struct NumberDisplay mUnk_04;
+    /* 02c */ struct NumberDisplay mUnk_2c;
+    /* 054 */ struct NumberDisplay mUnk_54;
+    /* 07c */ struct NumberDisplay mUnk_7c;
     /* 0a4 */ u16 mUnk_a4;
     /* 0a6 */ u16 mUnk_a6;
     /* 0a8 */ u16 mUnk_a8;

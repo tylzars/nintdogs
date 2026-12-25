@@ -53,145 +53,145 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct SceneHandlers data_02146dec = {0,
-                                      't@@@',
-                                      'Figh',
-                                      func_021053a0,
-                                      func_0210539c,
-                                      func_02105398,
-                                      func_02105394,
-                                      func_02105390,
-                                      (s32(*)()) func_0210538c,
-                                      func_02105388,
-                                      func_02105350,
-                                      func_0210534c,
-                                      func_0210531c};
+struct SceneHandlers gFightSceneHandlers = {0,
+                                            't@@@',
+                                            'Figh',
+                                            InitFightScene,
+                                            NopUpdateFightScene,
+                                            NopSetupFightSceneMain,
+                                            NopUpdateFightSceneMain,
+                                            NopFightSceneBeforeTransfer,
+                                            (s32(*)()) NopFightSceneAfterTransfer,
+                                            NopSetupFightSceneEnter,
+                                            UpdateFightSceneEnter,
+                                            NopSetupFightSceneLeave,
+                                            UpdateFightSceneLeave};
 
-struct SceneHandlers data_02146e20 = {0,
-                                      'ap@@',
-                                      'AgiM',
-                                      func_021054c4,
-                                      func_021054b8,
-                                      func_021054b4,
-                                      func_021054b0,
-                                      func_021054a4,
-                                      (s32(*)()) func_021054a0,
-                                      func_02105438,
-                                      func_0210540c,
-                                      func_021053e0,
-                                      func_021053ac};
+struct SceneHandlers gAgiMapSceneHandlers = {0,
+                                             'ap@@',
+                                             'AgiM',
+                                             InitAgiMapScene,
+                                             UpdateAgiMapScene,
+                                             NopSetupAgiMapSceneMain,
+                                             NopUpdateAgiMapSceneMain,
+                                             AgiMapSceneBeforeTransfer,
+                                             (s32(*)()) NopAgiMapSceneAfterTransfer,
+                                             SetupAgiMapSceneEnter,
+                                             UpdateAgiMapSceneEnter,
+                                             SetupAgiMapSceneLeave,
+                                             UpdateAgiMapSceneLeave};
 
-s32 func_02105560(void) {
+s32 GetHomeResult(void) {
     return data_02159eb4->mHomeChoice;
 }
 
-void func_021054e4(void) {
-    s32 v4;
-    struct TouchButton *v3;
-    struct TouchButton *v2;
-    struct Unk02106454X *v1;
+void ResetHomeButtons(void) {
+    s32 slot;
+    struct TouchButton *resultButton;
+    struct TouchButton *selectButton;
+    struct HomeScene *scene;
 
     data_02159eb4->mHomeChoice = 0;
-    v1 = GetHomeSceneWork(data_02159eb4);
-    func_02107c74(&v1->mUnk_18);
-    func_02107c74(&v1->mUnk_54);
-    func_02107c74(&v1->mUnk_90);
-    v2 = v1->mUnk_cc;
-    v3 = v1->mUnk_180;
-    v4 = 0;
+    scene = GetHomeSceneWork(data_02159eb4);
+    ResetButton(&scene->mUnk_18);
+    ResetButton(&scene->mUnk_54);
+    ResetButton(&scene->mUnk_90);
+    selectButton = scene->mDogSelectButtons;
+    resultButton = scene->mUnk_180;
+    slot = 0;
     do {
-        func_02107c74(v2);
-        func_02107c74(v3);
-        v4++;
-        v2++;
-        v3++;
-    } while (v4 < 3);
+        ResetButton(selectButton);
+        ResetButton(resultButton);
+        slot++;
+        selectButton++;
+        resultButton++;
+    } while (slot < 3);
     SetKeepTouchEnabled(1);
 }
 
-void func_021054c4(s32 *a0) {
+void InitAgiMapScene(s32 *frames) {
     func_020ff1b4(0x10);
-    *a0 = 0;
+    *frames = 0;
 }
 
-void func_021054b8(void) {
+void UpdateAgiMapScene(void) {
     func_ov006_02163050();
 }
 
-void func_021054b4(void) {}
+void NopSetupAgiMapSceneMain(void) {}
 
-void func_021054b0(void) {}
+void NopUpdateAgiMapSceneMain(void) {}
 
-void func_021054a4(void) {
+void AgiMapSceneBeforeTransfer(void) {
     func_ov006_02162ef8();
 }
 
-void func_021054a0(void) {}
+void NopAgiMapSceneAfterTransfer(void) {}
 
-void func_02105438(void) {
-    s32 v1;
+void SetupAgiMapSceneEnter(void) {
+    s32 mode;
 
     func_02003d80(0x10);
     func_ov006_02162a30(1);
-    v1 = data_02159eb4->mMode;
-    if (v1 == 7) {
+    mode = data_02159eb4->mMode;
+    if (mode == 7) {
         func_020f98f8(0);
         return;
     }
-    if (v1 != 8) {
+    if (mode != 8) {
         return;
     }
     func_020f98f8(1);
 }
 
-void func_0210540c(void) {
+void UpdateAgiMapSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
     func_020edc34();
 }
 
-void func_021053e0(s32 *a0) {
-    *a0 = 0;
+void SetupAgiMapSceneLeave(s32 *frames) {
+    *frames = 0;
     func_02003c00(0x10);
     func_ov006_02162a30(0);
 }
 
-void func_021053ac(void) {
+void UpdateAgiMapSceneLeave(void) {
     if (func_02003a34()) {
         data_02159eb4->mLeaveDone = 1;
     }
 }
 
-void func_021053a0(s32 *a0) {
-    *a0 = 0;
+void InitFightScene(s32 *frames) {
+    *frames = 0;
 }
 
-void func_0210539c(void) {}
+void NopUpdateFightScene(void) {}
 
-void func_02105398(void) {}
+void NopSetupFightSceneMain(void) {}
 
-void func_02105394(void) {}
+void NopUpdateFightSceneMain(void) {}
 
-void func_02105390(void) {}
+void NopFightSceneBeforeTransfer(void) {}
 
-void func_0210538c(void) {}
+void NopFightSceneAfterTransfer(void) {}
 
-void func_02105388(void) {}
+void NopSetupFightSceneEnter(void) {}
 
-void func_02105350(s32 *a0) {
-    *a0 = *a0 + 1;
-    if (*a0 <= 0x14) {
+void UpdateFightSceneEnter(s32 *frames) {
+    *frames = *frames + 1;
+    if (*frames <= 0x14) {
         return;
     }
     func_020edc34();
 }
 
-void func_0210534c(void) {}
+void NopSetupFightSceneLeave(void) {}
 
-void func_0210531c(s32 *a0) {
-    *a0 = *a0 + 1;
-    if (*a0 > 0x14) {
+void UpdateFightSceneLeave(s32 *frames) {
+    *frames = *frames + 1;
+    if (*frames > 0x14) {
         data_02159eb4->mLeaveDone = 1;
     }
 }

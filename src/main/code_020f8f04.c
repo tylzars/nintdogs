@@ -169,14 +169,14 @@ static inline void func_020f9874_inline(struct CellSlide *a0, struct CellSlide *
     s32 v4;
 
     v3 = a0->mState;
-    if (v3 == 0 || v3 == 1 || v3 == 4) {
-        func_021082b0(a0);
+    if (v3 == SLIDE_STATE_NONE || v3 == SLIDE_STATE_OUT || v3 == SLIDE_STATE_LEAVING) {
+        StartSlideIn(a0);
     }
     v4 = a1->mState;
-    if (v4 != 0 && v4 != 1 && v4 != 4) {
+    if (v4 != SLIDE_STATE_NONE && v4 != SLIDE_STATE_OUT && v4 != SLIDE_STATE_LEAVING) {
         return;
     }
-    func_021082b0(a1);
+    StartSlideIn(a1);
 }
 
 void func_020f9874(void) {
@@ -197,16 +197,16 @@ static inline void func_020f9800_inline(struct CellSlide *a0, struct CellSlide *
 
     v3 = a0->mState;
     switch (v3) {
-        case 2:
-        case 3:
-            func_021081f0(a0);
+        case SLIDE_STATE_ENTERING:
+        case SLIDE_STATE_IN:
+            StartSlideOut(a0);
             break;
     }
     v4 = a1->mState;
     switch (v4) {
-        case 2:
-        case 3:
-            func_021081f0(a1);
+        case SLIDE_STATE_ENTERING:
+        case SLIDE_STATE_IN:
+            StartSlideOut(a1);
             break;
     }
 }
@@ -232,8 +232,8 @@ void func_020f97b8(void) {
     if (manager->mKeep.mEnabled == 0) {
         return;
     }
-    func_02108154(&buttons->mSubBackSlide);
-    func_02108154(&buttons->mMainBackSlide);
+    PlaceSlideOut(&buttons->mSubBackSlide);
+    PlaceSlideOut(&buttons->mMainBackSlide);
 }
 
 void func_020f9734(void) {
@@ -269,8 +269,8 @@ void func_020f9678(void) {
     if (manager->mKeep.mEnabled == 0) {
         return;
     }
-    func_02108154(&buttons->mUnk_1d8);
-    func_02108154(&buttons->mUnk_1f8);
+    PlaceSlideOut(&buttons->mUnk_1d8);
+    PlaceSlideOut(&buttons->mUnk_1f8);
 }
 
 void func_020f9640(s32 a0) {

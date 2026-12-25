@@ -53,58 +53,58 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-void func_021055c8(struct Unk02106454X *a0) {
-    s32 v1;
-    s32 v2;
+void SetupHomeSceneLeave(struct HomeScene *home) {
+    s32 nextScene;
+    s32 unlockLevel;
 
-    a0->mUnk_00 = 0;
-    v1 = data_02159eb4->mNextScene;
-    if (v1 == 4 || v1 == 0x1e || v1 == 0x26) {
-        func_021080b8(&a0->mUnk_234);
-        func_021080b8(&a0->mUnk_254);
-        func_021080b8(&a0->mUnk_274);
-        v2 = a0->mUnk_1cb8.mUnk_00;
-        if (v2 == 0) {
+    home->mStateFrames = 0;
+    nextScene = data_02159eb4->mNextScene;
+    if (nextScene == 4 || nextScene == 0x1e || nextScene == 0x26) {
+        PlaceSlideIn(&home->mFirstDogSlide);
+        PlaceSlideIn(&home->mSecondDogSlide);
+        PlaceSlideIn(&home->mThirdDogSlide);
+        unlockLevel = home->mStatus.mUnlockLevel;
+        if (unlockLevel == 0) {
             return;
         }
-        switch (v2) {
+        switch (unlockLevel) {
             default:
                 return;
             case 1:
-                func_021080b8(&a0->mUnk_294);
+                PlaceSlideIn(&home->mUnk_294);
                 return;
             case 2:
-                func_021080b8(&a0->mUnk_294);
-                func_021080b8(&a0->mUnk_2b4);
-                func_021080b8(&a0->mUnk_2d4);
+                PlaceSlideIn(&home->mUnk_294);
+                PlaceSlideIn(&home->mUnk_2b4);
+                PlaceSlideIn(&home->mUnk_2d4);
                 return;
         }
         return;
     }
-    func_021081f0(&a0->mUnk_234);
-    func_021081f0(&a0->mUnk_254);
-    func_021081f0(&a0->mUnk_274);
-    func_021081f0(&a0->mUnk_294);
-    func_021081f0(&a0->mUnk_2b4);
-    func_021081f0(&a0->mUnk_2d4);
+    StartSlideOut(&home->mFirstDogSlide);
+    StartSlideOut(&home->mSecondDogSlide);
+    StartSlideOut(&home->mThirdDogSlide);
+    StartSlideOut(&home->mUnk_294);
+    StartSlideOut(&home->mUnk_2b4);
+    StartSlideOut(&home->mUnk_2d4);
     func_020f96c0();
 }
 
-void func_02105578(struct Unk02106454X *a0) {
-    struct Console *v1;
-    s32 v2;
-    s32 v3;
+void UpdateHomeSceneLeave(struct HomeScene *frames) {
+    struct Console *system;
+    s32 nextScene;
+    s32 count;
 
-    v1 = data_02159eb4;
-    v2 = v1->mNextScene;
-    if (v2 == 4 || v2 == 0x26) {
-        v1->mLeaveDone = 1;
+    system = data_02159eb4;
+    nextScene = system->mNextScene;
+    if (nextScene == 4 || nextScene == 0x26) {
+        system->mLeaveDone = 1;
         return;
     }
-    v3 = a0->mUnk_00;
-    if (v3 < 0x10) {
-        a0->mUnk_00 = v3 + 1;
+    count = frames->mStateFrames;
+    if (count < 0x10) {
+        frames->mStateFrames = count + 1;
     } else {
-        v1->mLeaveDone = 1;
+        system->mLeaveDone = 1;
     }
 }

@@ -125,7 +125,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
         case 3:
             if (data_02159e7c->mUnk_00 != 9) {
                 func_020decd0(a0, 2);
-                func_021054e4();
+                ResetHomeButtons();
             } else {
                 func_020decd0(a0, 0x2a);
             }
