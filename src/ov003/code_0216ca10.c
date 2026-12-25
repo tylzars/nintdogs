@@ -71,8 +71,8 @@ void func_ov003_0216d300(struct DogObject *a0) {
     func_02026b9c(a0);
     func_02025908(a0);
     v1 = 1;
-    if (func_02027f68(a0, 3) > 0x7d0) {
-        func_02027f30(a0, 3, 0x7d0);
+    if (GetDogStat(a0, 3) > 0x7d0) {
+        SetDogStat(a0, 3, 0x7d0);
         v1 = 0;
     }
     v2 = GetDogEventValue(a0);
@@ -81,32 +81,32 @@ void func_ov003_0216d300(struct DogObject *a0) {
             return;
         case 0x3a:
             CreateDogSizedEmitter(a0, 0x6a, 3, 0, 1);
-            func_02028174(a0);
+            SetDogSavePending(a0);
             a0->mSaveData->mUnk_70 = 0x3a;
-            func_02027ed0(a0, 5, 0xfffff448);
+            AddDogStat(a0, 5, 0xfffff448);
             if (v1 != 0) {
-                func_02027ed0(a0, 3, -0xc8);
+                AddDogStat(a0, 3, -0xc8);
             }
-            func_0202801c(a0, 0, 5);
-            func_0202801c(a0, 1, -5);
-            func_0202801c(a0, 2, 5);
-            func_0202801c(a0, 3, 5);
-            func_0202801c(a0, 4, -5);
+            AddDogDriftStat(a0, 0, 5);
+            AddDogDriftStat(a0, 1, -5);
+            AddDogDriftStat(a0, 2, 5);
+            AddDogDriftStat(a0, 3, 5);
+            AddDogDriftStat(a0, 4, -5);
             func_02027b28(a0, -0x12c);
             return;
         case 0x3b:
             CreateDogSizedEmitter(a0, 0x6b, 3, 0, 1);
-            func_02028174(a0);
+            SetDogSavePending(a0);
             a0->mSaveData->mUnk_70 = 0x3b;
-            func_02027f30(a0, 5, 0);
+            SetDogStat(a0, 5, 0);
             if (v1 != 0) {
-                func_02027ed0(a0, 3, -0x190);
+                AddDogStat(a0, 3, -0x190);
             }
-            func_0202801c(a0, 0, 0xa);
-            func_0202801c(a0, 1, -0xa);
-            func_0202801c(a0, 2, 0xa);
-            func_0202801c(a0, 3, 0xa);
-            func_0202801c(a0, 4, -0xa);
+            AddDogDriftStat(a0, 0, 0xa);
+            AddDogDriftStat(a0, 1, -0xa);
+            AddDogDriftStat(a0, 2, 0xa);
+            AddDogDriftStat(a0, 3, 0xa);
+            AddDogDriftStat(a0, 4, -0xa);
             func_02027b28(a0, -0x258);
             return;
     }
@@ -194,7 +194,7 @@ void func_ov003_0216d00c(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x8e;
     a0->mSwingKind = 1;
-    v1 = func_02028114(a0);
+    v1 = GetDogBodySize(a0);
     a0->mSpeed = MUL_FIXED12_ROUNDED_S64(v1, -0x4c);
     a0->mTurnSpeed = 0x111;
     a0->mDecayFactor = 0xb36;
@@ -375,16 +375,16 @@ void func_ov003_0216ca10(struct DogObject *a0) {
     v1 = GetDogTargetItem(a0);
     if (v1 && v1->mStatus.mCategory == 0) {
         v2 = v1->mStatus.mKind;
-        func_02028174(a0);
+        SetDogSavePending(a0);
         a0->mSaveData->mUnk_70 = v2;
-        if (func_02027f68(a0, 3) <= 0x7d0) {
+        if (GetDogStat(a0, 3) <= 0x7d0) {
             return;
         }
-        func_02027f30(a0, 3, 0x7d0);
+        SetDogStat(a0, 3, 0x7d0);
     } else {
-        if (func_02027f68(a0, 4) <= 0x3e8) {
+        if (GetDogStat(a0, 4) <= 0x3e8) {
             return;
         }
-        func_02027f30(a0, 4, 0x3e8);
+        SetDogStat(a0, 4, 0x3e8);
     }
 }

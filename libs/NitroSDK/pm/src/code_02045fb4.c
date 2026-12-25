@@ -8,7 +8,7 @@
 void UpdateDogState728(struct DogObject *dog) {
     s32 bodySize;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(bodySize, -0x276));
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
@@ -29,9 +29,9 @@ void UpdateDogState729To738(struct DogObject *dog, s32 turnAngle, s32 turnLastFr
             func_02025538(dog);
         }
         if (targetDog && IsDogAnimFrameAtLeast(dog, 0x12) != 0 && IsDogAnimFrameAtMost(dog, 0x1c) != 0 &&
-            IsDogCollidingWithDog(dog, func_020276f8(targetDog)) != 0 && dog->mStep == 0) {
+            IsDogCollidingWithDog(dog, GetDogIndex(targetDog)) != 0 && dog->mStep == 0) {
             dog->mStep = 1;
-            func_02027658(targetDog, &targetPush);
+            GetDogPos(targetDog, &targetPush);
             push = &targetPush;
             VEC_Subtract(push, &dog->mPos, push);
             targetPush.x = MUL_FIXED12_ROUNDED(targetPush.x, 0x400);
@@ -104,7 +104,7 @@ void UpdateDogState739(struct DogObject *dog) {
     targetDog = GetDogTargetDog(dog);
     if (targetDog) {
         SetDogMoveTargetToPos(dog);
-        func_02027644(targetDog, &dog->mFaceTargetPos);
+        GetDogHeadPos(targetDog, &dog->mFaceTargetPos);
         UpdateDogWalkToTarget(dog, 0x300);
     }
     if (dog->mStateFrames <= 0x28) {
@@ -140,10 +140,10 @@ BOOL TryEndDogState740To760(struct DogObject *dog, s32 variant, s32 lookAtTarget
 
     targetDog = GetDogTargetDog(dog);
     if (targetDog && lookAtTarget != 0) {
-        func_02027644(targetDog, &dog->mLookTargetPos);
+        GetDogHeadPos(targetDog, &dog->mLookTargetPos);
     }
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0xf, 0) != 0) {
+    if (TryStartDogAction(dog, 0xf, 0) != 0) {
         SetDogState(dog, (s16) (variant + 0x2f9));
         return TRUE;
     }

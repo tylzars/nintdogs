@@ -24,7 +24,7 @@ static inline s32 SetDogState770_inline(struct DogObject *dog, struct DogObject 
     if (!other) {
         return 0;
     }
-    dog->mOtherDogIndex = func_020276f8(other);
+    dog->mOtherDogIndex = GetDogIndex(other);
     SetDogState(dog, 0x302);
     return 1;
 }
@@ -37,7 +37,7 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
     otherState = other->mState;
     switch (otherState) {
         case 0x2fe:
-            reaction = func_02027700(dog, other);
+            reaction = PickDogPairReaction(dog, other);
             switch (reaction) {
                 case 1:
                     switch (PickRandomBelow_inline(3)) {
@@ -65,7 +65,7 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
         case 0x2ff:
             return SetDogState770_inline(dog, other);
         case 0x300:
-            reaction2 = func_02027700(dog, other);
+            reaction2 = PickDogPairReaction(dog, other);
             switch (reaction2) {
                 case 1:
                     switch (PickRandomBelow_inline(2)) {

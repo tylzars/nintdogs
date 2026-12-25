@@ -11,17 +11,17 @@
 static inline s16 IsOtherDogOnMinusSide_inline(struct DogObject *dog, void *other) {
     Vec3 otherPos;
 
-    func_02027658(other, &otherPos);
+    GetDogPos(other, &otherPos);
     return MulFixedRounded_inline((otherPos.x - dog->mPos.x), dog->mSideAxis.x) +
                MulFixedRounded_inline((otherPos.z - dog->mPos.z), dog->mSideAxis.z) <=
            0;
 }
 
 static inline s32 GetDogSmellHeightLevel_inline(struct DogObject *dog) {
-    if (dog->mLookTargetPos.y > MulFixedRounded_inline(func_02028120(dog), 0x300c)) {
+    if (dog->mLookTargetPos.y > MulFixedRounded_inline(GetDogScale(dog), 0x300c)) {
         return 2;
     }
-    if (dog->mLookTargetPos.y > MulFixedRounded_inline(func_02028120(dog), 0x2008)) {
+    if (dog->mLookTargetPos.y > MulFixedRounded_inline(GetDogScale(dog), 0x2008)) {
         return 1;
     }
     return 0;
@@ -55,13 +55,13 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
             UpdateDogWalkToTarget(dog, 0x304);
             break;
         case DOG_OTE_BESIDE:
-            func_02027658(other, &otherPos);
-            func_0202766c(other, &otherSide);
-            func_02027680(other, &otherFront);
+            GetDogPos(other, &otherPos);
+            GetDogSideAxis(other, &otherSide);
+            GetDogFrontAxis(other, &otherFront);
             xOffset = otherPos.x - dog->mPos.x;
             zOffset = otherPos.z - dog->mPos.z;
             distanceSquared = MulFixedRounded_inline(xOffset, xOffset) + MulFixedRounded_inline(zOffset, zOffset);
-            sideOffset = MulFixedRounded_inline(func_02028120(other), 0x2000);
+            sideOffset = MulFixedRounded_inline(GetDogScale(other), 0x2000);
             if (!IsOtherDogOnMinusSide_inline(dog, other)) {
                 xOffset += MulFixedRounded_inline(otherSide.x, sideOffset);
                 zOffset += MulFixedRounded_inline(otherSide.z, sideOffset);
@@ -69,13 +69,13 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
                 xOffset -= MulFixedRounded_inline(otherSide.x, sideOffset);
                 zOffset -= MulFixedRounded_inline(otherSide.z, sideOffset);
             }
-            nearSquared = func_02028114(dog) * 9;
+            nearSquared = GetDogBodySize(dog) * 9;
             if (distanceSquared > nearSquared) {
                 angle = FX_Atan2Idx(xOffset, zOffset);
-                dog->mVelocity.x +=
-                    MulFixedRounded_inline(MulFixedRounded_inline((SIN_OF_ANGLE(angle) * 3), func_02028114(dog)), 0x29);
-                dog->mVelocity.z +=
-                    MulFixedRounded_inline(MulFixedRounded_inline((COS_OF_ANGLE(angle) * 3), func_02028114(dog)), 0x29);
+                dog->mVelocity.x += MulFixedRounded_inline(
+                    MulFixedRounded_inline((SIN_OF_ANGLE(angle) * 3), GetDogBodySize(dog)), 0x29);
+                dog->mVelocity.z += MulFixedRounded_inline(
+                    MulFixedRounded_inline((COS_OF_ANGLE(angle) * 3), GetDogBodySize(dog)), 0x29);
             } else {
                 dog->mVelocity.x += MulFixedRounded_inline(xOffset, 0x29);
                 dog->mVelocity.z += MulFixedRounded_inline(zOffset, 0x29);
@@ -83,7 +83,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
             SetDogMoveTargetToPos(dog);
             AddScaledVec3(-0x4000, &otherFront, &dog->mPos, &dog->mFaceTargetPos);
             UpdateDogWalkToTarget(dog, 0x300);
-            if (distanceSquared > func_02028114(dog) * 25) {
+            if (distanceSquared > GetDogBodySize(dog) * 25) {
                 SetDogNextAnim(dog, 0, 0x12);
                 dog->mStep = 0;
             } else if (distanceSquared <= nearSquared) {
@@ -151,7 +151,7 @@ void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint
                     break;
             }
         }
-        if (targetDistanceSquared < MulFixedRounded_inline(func_02028120(dog), 0x300c)) {
+        if (targetDistanceSquared < MulFixedRounded_inline(GetDogScale(dog), 0x300c)) {
             dog->mLookMode = 16;
         } else {
             dog->mLookMode = 7;

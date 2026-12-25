@@ -140,7 +140,7 @@ void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
     if (dog == NULL) {
         return;
     }
-    func_02027658(dog, &dogPos);
+    GetDogPos(dog, &dogPos);
     distX = dogPos.x - barB->mModel->mPos.x;
     if (distX <= 0) {
         distX = -distX;
@@ -160,15 +160,15 @@ void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
         for (pointIndex = 0; pointIndex < 3; pointIndex++) {
             switch (pointIndex) {
                 case 0:
-                    pointRadius = MulFixedRounded_inline(func_02028120(dog), 0xb33);
-                    func_02027644(dog, &point);
+                    pointRadius = MulFixedRounded_inline(GetDogScale(dog), 0xb33);
+                    GetDogHeadPos(dog, &point);
                     break;
                 case 1:
-                    pointRadius = MulFixedRounded_inline(func_02028120(dog), 0xccd);
+                    pointRadius = MulFixedRounded_inline(GetDogScale(dog), 0xccd);
                     func_02027608(dog, &point);
                     break;
                 case 2:
-                    pointRadius = MulFixedRounded_inline(func_02028120(dog), 0xccd);
+                    pointRadius = MulFixedRounded_inline(GetDogScale(dog), 0xccd);
                     func_020275cc(dog, &point);
                     break;
             }

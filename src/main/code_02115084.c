@@ -99,16 +99,16 @@ void func_0211576c(struct Unk021153a0 *a0) {
             }
             break;
     }
-    v5 = func_02028108(v2);
-    v6 = func_02028120(v2);
-    if (v5 == 2 && (u32) func_020280fc(v2) >= 1 && (u32) func_020280fc(v2) <= 3) {
+    v5 = GetDogBreed(v2);
+    v6 = GetDogScale(v2);
+    if (v5 == 2 && (u32) GetDogVariant(v2) >= 1 && (u32) GetDogVariant(v2) <= 3) {
         v5 = 0x16;
     }
     if (v4 == 0xb) {
-        func_0202761c(v2, &b0[0]);
+        GetDogNeckPos(v2, &b0[0]);
     }
     if (v4 == 0xc) {
-        func_02027644(v2, &b0[0]);
+        GetDogHeadPos(v2, &b0[0]);
     }
     GetDogJointRotation(v2, &a0->mUnk_00.mModelMtx, v4);
     SetVec3_inline(&b0[1], a0->mUnk_00.mModelMtx.mRows[0].x, a0->mUnk_00.mModelMtx.mRows[0].y,
@@ -229,7 +229,7 @@ s32 func_021154b4(s32 a0, s32 a1) {
     }
     b0.mDogIndex = a0;
     b0.mKind = a1;
-    b0.mVariant = gBreedDogAcceVariants[func_02028108(v1)];
+    b0.mVariant = gBreedDogAcceVariants[GetDogBreed(v1)];
     b0.mObjectSize = 0x94;
     if (func_021147b8(&b0) != 0) {
         data_0215a078->mUnk_00[a0] = 1;
@@ -289,7 +289,7 @@ void func_021153a0(s32 a0) {
 s32 func_02115354(struct DogObject *a0) {
     s32 v1;
 
-    v1 = func_020280c8(a0);
+    v1 = GetDogWornItemId(a0);
     if (v1 >= 0 && v1 <= 0xf) {
         return v1;
     }
@@ -310,10 +310,10 @@ void func_02115084(Vec3 *a0, void *a1, s32 a2) {
     Vec3 b68;
     MtxFx43 b80;
 
-    v2 = func_02028108(a1);
-    v3 = func_02028120(a1);
+    v2 = GetDogBreed(a1);
+    v3 = GetDogScale(a1);
     v4 = &data_02132514[a2];
-    func_0202761c(a1, &b0[0]);
+    GetDogNeckPos(a1, &b0[0]);
     GetDogJointRotation(a1, &b80, 0xb);
     SetVec3_inline(&b0[1], b80.mRows[0].x, b80.mRows[0].y, b80.mRows[0].z);
     SetVec3_inline(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);

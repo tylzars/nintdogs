@@ -13,9 +13,9 @@ void ResetLoneDogLead(struct Unkov004_0216d678 *lead) {
 
     dog = func_ov004_0216c5a8(lead->mUnk_dc);
     if (dog != NULL) {
-        sizeX = func_02028120(dog);
+        sizeX = GetDogScale(dog);
         startPos.x = MUL_FIXED12_ROUNDED(sizeX, -0x6000);
-        sizeY = func_02028120(dog);
+        sizeY = GetDogScale(dog);
         startPos.y = MUL_FIXED12_ROUNDED(sizeY, 0x6000);
         startPos.z = 0x1000;
     } else {

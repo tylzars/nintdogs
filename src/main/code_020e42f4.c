@@ -91,14 +91,14 @@ void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work) {
     s32 stat7;
 
     if (work->mStartStat7 < 0) {
-        work->mStartStat7 = func_02027f68(GetDogObject(gFieldSetup->mUnk_0e), 7);
+        work->mStartStat7 = GetDogStat(GetDogObject(gFieldSetup->mUnk_0e), 7);
     }
     if (data_02159e94->mUnk_100 != 7) {
         return;
     }
     dog = GetDogObject(gFieldSetup->mUnk_0e);
     if (work->mArgs) {
-        stat7 = func_02027f68(dog, 7);
+        stat7 = GetDogStat(dog, 7);
         if ((s16) (stat7 - work->mStartStat7) > 0) {
             work->mArgs->mRaisedStat7 = stat7;
         } else {
@@ -172,11 +172,11 @@ u16 *GetNetConnectMessageInsert(s32 tag, s32 variant) {
     dog = GetDogObject(gFieldSetup->mUnk_0e);
     switch (tag) {
         case 0x30002:
-            text = func_0202816c(dog)->mName;
+            text = GetDogSaveData(dog)->mName;
             break;
         case 0x30005:
             if (dog != NULL) {
-                text = func_020cabcc(func_020280f0(dog), variant);
+                text = func_020cabcc(GetDogSex(dog), variant);
             }
             break;
     }
@@ -200,9 +200,9 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
     dogData = GetNetDataDog(data_02159e74->mUnk_1c);
     item = GetNetDataItem(data_02159e74->mUnk_1c);
     dog = GetDogObject(gFieldSetup->mUnk_0e);
-    trickIndex = LearnTrickFromDog(func_0202816c(dog), dogData);
+    trickIndex = LearnTrickFromDog(GetDogSaveData(dog), dogData);
     if (trickIndex >= 0) {
-        func_02028174(dog);
+        SetDogSavePending(dog);
     }
     KeepOnlyTrick(dogData, trickIndex);
     StoreNetPartnerData(dogData, item);

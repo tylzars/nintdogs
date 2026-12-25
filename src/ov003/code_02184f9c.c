@@ -111,14 +111,14 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
     b0 = data_02159e94->mUnk_1c->mUnk_00.mForward;
     AddScaledVec3(-0x400, &b0, &a0->mTouchPoints[2] + v1, &b12);
     GetTouchPointFacingCamera(gDogFieldControl, &a0->mAimPoints[v1], &b12);
-    v4 = func_02028120(a0);
+    v4 = GetDogScale(a0);
     AddScaledVec3(MUL_FIXED12_ROUNDED(v4, -0x300c), &b0, &a0->mPos, &b12);
     GetTouchPointFacingCamera(gDogFieldControl, &a0->mFaceTargetPos, &b12);
     SetDogMoveTargetToPos(a0);
     if (a1 <= 4) {
         UpdateDogWalkToTarget(a0, 0x300);
     }
-    func_02027ed0(a0, 5, 0xa);
+    AddDogStat(a0, 5, 0xa);
     func_ov003_0218a0f0(a0, 1);
     a0->mCounters.mUnk_1c = 0;
     v5 = data_02159e94;
@@ -140,11 +140,11 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
     }
     func_ov003_02189b1c(a0);
     a0->mUnk_b9 = 1;
-    func_02029874(a0, a1);
+    TryStartDogCondition2State(a0, a1);
     v9 = 0;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        v10 = func_02028120(a0);
-        v11 = func_02028120(a0);
+        v10 = GetDogScale(a0);
+        v11 = GetDogScale(a0);
         v12 = MUL_FIXED12_ROUNDED(v11, v10);
         if (IsTouchHeldNear(gDogFieldControl, &a0->mTouchPoints[2] + v1, MUL_FIXED12_ROUNDED(v12, 0x334)) != 0) {
             v9 = 1;
@@ -178,7 +178,7 @@ void func_ov003_02184f9c(struct DogObject *a0, s32 a1) {
         b0.y = v1;
         b0.z = v2;
         VEC_Subtract(&a0->mPos, &a0->mTouchPoints[2] + (s16) a1, &b12);
-        v3 = func_02028120(a0);
+        v3 = GetDogScale(a0);
         b12.y += MUL_FIXED12_ROUNDED(v3, 0x1c00);
         if (IsDotPositive(&b0, &b12) != 0) {
             v4 = a0->mTurnKind;

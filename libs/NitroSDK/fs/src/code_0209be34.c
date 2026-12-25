@@ -614,7 +614,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         dog = GetDogObject(*dogIndex);
         v30 = func_02027554(dog);
         infoText = func_020cbbe8(
-            data_02159e30->mUnk_04[8], messageIds.mUnk_00[v30][func_020280f0(dog)],
+            data_02159e30->mUnk_04[8], messageIds.mUnk_00[v30][GetDogSex(dog)],
             (((struct DogMessageVariants *) dogIndex)->mVariants[((struct DogMessageVariants *) dogIndex)->mDogIndex]));
     } else {
         infoText = CopyConsoleMessage(2, messageFile, item->mMessageId, 1);

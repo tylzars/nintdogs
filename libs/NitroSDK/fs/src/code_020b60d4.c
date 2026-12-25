@@ -48,7 +48,7 @@ void func_020b6964(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v2 = data_0213eeb0;
-    v3 = func_02028120(v1);
+    v3 = GetDogScale(v1);
     v4 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v3, v2), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = ((s64) v4 * 0x1680000 + 0x80000) >> 20;
 }
@@ -79,12 +79,12 @@ void func_020b6740(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_00 = *a1;
         a0->mUnk_00.y = v10;
         func_020b2a54(v12, &a0->mUnk_0c);
-        v13 = func_02028120(v12);
+        v13 = GetDogScale(v12);
         a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v11, v13);
         a0->mUnk_18.x = 0;
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
-        v14 = func_02028120(v12);
+        v14 = GetDogScale(v12);
         v15 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v9, v14), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
         a0->mUnk_24 = ((s64) v15 * 0x1680000 + 0x80000) >> 20;
         return;
@@ -99,12 +99,12 @@ void func_020b6740(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_00 = *a1;
     a0->mUnk_00.y = v4;
     func_020b2a54(v5, &a0->mUnk_0c);
-    v6 = func_02028120(v5);
+    v6 = GetDogScale(v5);
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v3, v6);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v7 = func_02028120(v5);
+    v7 = GetDogScale(v5);
     v8 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v2, v7), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = ((s64) v8 * 0x1680000 + 0x80000) >> 20;
 }
@@ -135,12 +135,12 @@ void func_020b651c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_00 = *a1;
         a0->mUnk_00.y = v10;
         func_020b2a54(v12, &a0->mUnk_0c);
-        v13 = func_02028120(v12);
+        v13 = GetDogScale(v12);
         a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v11, v13);
         a0->mUnk_18.x = 0;
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
-        v14 = func_02028120(v12);
+        v14 = GetDogScale(v12);
         v15 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v9, v14), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
         a0->mUnk_24 = ((s64) v15 * 0x1680000 + 0x80000) >> 20;
         return;
@@ -155,12 +155,12 @@ void func_020b651c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_00 = *a1;
     a0->mUnk_00.y = v4;
     func_020b2a54(v5, &a0->mUnk_0c);
-    v6 = func_02028120(v5);
+    v6 = GetDogScale(v5);
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v3, v6);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v7 = func_02028120(v5);
+    v7 = GetDogScale(v5);
     v8 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v2, v7), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = ((s64) v8 * 0x1680000 + 0x80000) >> 20;
 }
@@ -191,12 +191,12 @@ void func_020b62f8(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_00 = *a1;
         a0->mUnk_00.y = v10;
         func_020b2a54(v12, &a0->mUnk_0c);
-        v13 = func_02028120(v12);
+        v13 = GetDogScale(v12);
         a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v11, v13);
         a0->mUnk_18.x = 0;
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
-        v14 = func_02028120(v12);
+        v14 = GetDogScale(v12);
         v15 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v9, v14), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
         a0->mUnk_24 = ((s64) v15 * 0x1680000 + 0x80000) >> 20;
         return;
@@ -211,12 +211,12 @@ void func_020b62f8(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_00 = *a1;
     a0->mUnk_00.y = v4;
     func_020b2a54(v5, &a0->mUnk_0c);
-    v6 = func_02028120(v5);
+    v6 = GetDogScale(v5);
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v3, v6);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v7 = func_02028120(v5);
+    v7 = GetDogScale(v5);
     v8 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v2, v7), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = ((s64) v8 * 0x1680000 + 0x80000) >> 20;
 }
@@ -247,12 +247,12 @@ void func_020b60d4(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_00 = *a1;
         a0->mUnk_00.y = v10;
         func_020b2a54(v12, &a0->mUnk_0c);
-        v13 = func_02028120(v12);
+        v13 = GetDogScale(v12);
         a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v11, v13);
         a0->mUnk_18.x = 0;
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
-        v14 = func_02028120(v12);
+        v14 = GetDogScale(v12);
         v15 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v9, v14), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
         a0->mUnk_24 = ((s64) v15 * 0x1680000 + 0x80000) >> 20;
         return;
@@ -267,12 +267,12 @@ void func_020b60d4(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_00 = *a1;
     a0->mUnk_00.y = v4;
     func_020b2a54(v5, &a0->mUnk_0c);
-    v6 = func_02028120(v5);
+    v6 = GetDogScale(v5);
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v3, v6);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v7 = func_02028120(v5);
+    v7 = GetDogScale(v5);
     v8 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v2, v7), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = ((s64) v8 * 0x1680000 + 0x80000) >> 20;
 }

@@ -37,7 +37,7 @@ void UpdateDogState645(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, other);
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, 1) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
@@ -56,7 +56,7 @@ void UpdateDogState645(struct DogObject *dog) {
 }
 
 static inline s32 TryEndDogCircleReply_inline(struct DogObject *dog, struct DogObject *other) {
-    if (func_02028714(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, 1) != 0) {
         return 1;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
@@ -78,9 +78,9 @@ void UpdateDogState646(struct DogObject *dog) {
 
     other = GetDogTargetDog(dog);
     if (other) {
-        func_02027658(other, &otherPos);
+        GetDogPos(other, &otherPos);
         VEC_Subtract(&dog->mPos, &otherPos, &dog->mMoveTargetPos);
-        func_02027644(other, &dog->mLookTargetPos);
+        GetDogHeadPos(other, &dog->mLookTargetPos);
         SetDogFaceTargetAhead(dog);
         UpdateDogWalkToTarget(dog, 0x302);
     }
@@ -101,7 +101,7 @@ void UpdateDogState647(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogCircleDog(dog, other, TRUE);
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, 1) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
@@ -124,15 +124,15 @@ void UpdateDogState648(struct DogObject *dog) {
     s32 size;
 
     other = GetDogTargetDog(dog);
-    size = func_02028114(dog);
+    size = GetDogBodySize(dog);
     AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(size, 0x117));
     if (other) {
         SetDogMoveTargetToPos(dog);
-        func_02027644(other, &dog->mFaceTargetPos);
+        GetDogHeadPos(other, &dog->mFaceTargetPos);
         UpdateDogWalkToTarget(dog, 0x300);
     }
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, 1) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
@@ -193,12 +193,12 @@ void UpdateDogState650(struct DogObject *dog) {
 
     other = GetDogTargetDog(dog);
     if (other) {
-        func_02027644(other, &dog->mMoveTargetPos);
+        GetDogHeadPos(other, &dog->mMoveTargetPos);
         SetDogFaceTargetAhead(dog);
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, 1) != 0) {
         isDone = 1;
     } else if (TrySetDogConditionState(dog, NULL) != 0) {
         isDone = 1;
@@ -225,7 +225,7 @@ void UpdateDogState651(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, other);
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, 1) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
@@ -257,14 +257,14 @@ void UpdateDogState652(struct DogObject *dog) {
 
     other = GetDogTargetDog(dog);
     if (other) {
-        func_02027658(other, &otherPos);
+        GetDogPos(other, &otherPos);
         VEC_Subtract(&dog->mPos, &otherPos, &dog->mMoveTargetPos);
-        func_02027644(other, &dog->mLookTargetPos);
+        GetDogHeadPos(other, &dog->mLookTargetPos);
         SetDogFaceTargetAhead(dog);
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, 1) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
@@ -296,7 +296,7 @@ void UpdateDogState653(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogRandomGesture(dog, other);
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, 1) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {

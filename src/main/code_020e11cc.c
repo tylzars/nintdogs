@@ -154,7 +154,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     struct Unk0214d750B *clock;
 
     dog = GetDogObject(gFieldSetup->mUnk_0e);
-    save = func_0202816c(dog);
+    save = GetDogSaveData(dog);
     place = compe->mUnk_04;
     compeClass = data_02159e74->mUnk_00;
     newClass = compeClass;
@@ -187,7 +187,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     if (pointIndex < 0 || pointIndex >= 3) {
         pointIndex = 3;
     }
-    func_02027bcc(dog, gCompePlacePoints[pointIndex]);
+    AddDogAndTrainerPoints(dog, gCompePlacePoints[pointIndex]);
     RecordDogContestResult(save, gFieldSetup->mUnk_06, data_02159e74->mUnk_00, place);
     compeKind = gFieldSetup->mUnk_06;
     switch (compeKind) {
@@ -203,7 +203,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     }
     clock = data_0214d750;
     AddContestEntry(save, &clock->mUnk_1c, &clock->mUnk_2c);
-    func_02028174(dog);
+    SetDogSavePending(dog);
 }
 
 void UpdateDiscDogCompeTask(struct Unk020dc008 *task) {

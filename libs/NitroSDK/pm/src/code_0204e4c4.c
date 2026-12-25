@@ -63,7 +63,7 @@ BOOL TryStartDogChase(struct DogObject *dog, struct DogObject *other) {
 static inline s32 TrySetDogState771_inline(struct DogObject *dog, struct DogObject *other) {
     FinishDogTarget(dog);
     if (TryStopDogRun(dog) == 0 && other) {
-        dog->mOtherDogIndex = func_020276f8(other);
+        dog->mOtherDogIndex = GetDogIndex(other);
         SetDogState(dog, 0x303);
         return 1;
     }
@@ -89,7 +89,7 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
         if (chaseKind <= 2) {
             return TrySetDogState771_inline(dog, other);
         }
-        switch (func_02027700(dog, other)) {
+        switch (PickDogPairReaction(dog, other)) {
             case 1:
                 otherDog = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 0x20) == 0) {

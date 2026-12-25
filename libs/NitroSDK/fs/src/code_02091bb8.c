@@ -163,7 +163,7 @@ void RequestDogSoundReaction(struct DogObject *dog) {
     if (CanDogsReactToSound_inline() == 0) {
         return;
     }
-    func_02029008(dog, 0x4b, 1);
+    RequestDogActionIfFree(dog, 0x4b, 1);
 }
 
 void RaiseAllDogsStat(s32 statIndex) {
@@ -174,9 +174,9 @@ void RaiseAllDogsStat(s32 statIndex) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {
             if (statIndex == 2) {
-                func_02027ed0(dog, statIndex, 0x12c);
+                AddDogStat(dog, statIndex, 0x12c);
             } else if (statIndex == 5) {
-                func_02027f30(dog, statIndex, 0x2710);
+                SetDogStat(dog, statIndex, 0x2710);
             }
         }
     }
@@ -195,9 +195,9 @@ void RequestAllDogsSoundAction(s32 actionOffset, s32 variant, s32 setNow) {
         if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
             action = actionOffset + 0xcu;
             if (setNow != 0) {
-                func_02028ec4(dog, action, variant);
+                SetDogActionIfFree(dog, action, variant);
             } else {
-                func_02029008(dog, action, variant);
+                RequestDogActionIfFree(dog, action, variant);
             }
         }
     }

@@ -63,15 +63,15 @@ void UpdateBrushEmitter111(struct Unk02081174 *emitter) {
     brush = gBrushItem;
     dog = GetDogObject(GetBrushItemWork_inline(brush)->mUnk_00);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
-        cleanliness = func_02027f68(dog, 7);
+        cleanliness = GetDogStat(dog, 7);
         GetBrushTipPos(brush, &tipPos);
         emitter->mUnk_20.x = tipPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
         emitter->mUnk_20.y = tipPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
         emitter->mUnk_20.z = tipPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-        emitter->mUnk_54 = (s16) func_02028120(dog);
-        sizeForRadius = func_02028120(dog);
+        emitter->mUnk_54 = (s16) GetDogScale(dog);
+        sizeForRadius = GetDogScale(dog);
         emitter->mUnk_44 = MulFixedRoundedWide_inline(sizeForRadius, 0x400);
-        sizeForParticle = func_02028120(dog);
+        sizeForParticle = GetDogScale(dog);
         emitter->mUnk_4c = (s16) MulFixedRoundedWide_inline(sizeForParticle, 0x29);
         if (cleanliness >= 0x1770) {
             emitter->mUnk_1c |= 2;
@@ -100,15 +100,15 @@ void UpdateBrushEmitter112(struct Unk02081174 *emitter) {
     brush = gBrushItem;
     dog = GetDogObject(GetBrushItemWork_inline(brush)->mUnk_00);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
-        cleanliness = func_02027f68(dog, 7);
+        cleanliness = GetDogStat(dog, 7);
         GetBrushTipPos(brush, &tipPos);
         emitter->mUnk_20.x = tipPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
         emitter->mUnk_20.y = tipPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
         emitter->mUnk_20.z = tipPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-        emitter->mUnk_54 = (s16) func_02028120(dog);
-        sizeForRadius = func_02028120(dog);
+        emitter->mUnk_54 = (s16) GetDogScale(dog);
+        sizeForRadius = GetDogScale(dog);
         emitter->mUnk_44 = MulFixedRoundedWide_inline(sizeForRadius, 0x733);
-        sizeForParticle = func_02028120(dog);
+        sizeForParticle = GetDogScale(dog);
         emitter->mUnk_4c = (s16) MulFixedRoundedWide_inline(sizeForParticle, 0x29);
         if (cleanliness >= 0x2328) {
             emitter->mUnk_1c &= ~2;
@@ -197,7 +197,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
             axis.x = item->mMotion.mRotation.mRows[2].x;
             axis.y = axisY;
             axis.z = axisZ;
-            dogSize = func_02028120(dog);
+            dogSize = GetDogScale(dog);
             length = MulFixedRoundedWide_inline(dogSize, scale);
             AddScaledVec3(MulFixedRoundedWide_inline(length, -0xccd), &axis, &item->mMotion.mPos, outPos);
             return TRUE;
@@ -211,7 +211,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
 }
 
 BOOL IsBrushedDogClean(struct ItemObject *item) {
-    return func_02027f68(GetDogObject(GetBrushItemWork_inline(item)->mUnk_00), 7) >= DOG_CLEAN_MAX;
+    return GetDogStat(GetDogObject(GetBrushItemWork_inline(item)->mUnk_00), 7) >= DOG_CLEAN_MAX;
 }
 
 void SetupBrushItemForDog(struct ItemObject *item) {
@@ -248,7 +248,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     work->mUnk_00 = func_020c2b8c(-1);
     dog = GetDogObject(work->mUnk_00);
     work->mUnk_04 = func_020c2b08(dog);
-    dogSize = func_02028120(dog);
+    dogSize = GetDogScale(dog);
     scale = gBrushScale;
     itemScale = MUL_FIXED12_ROUNDED(dogSize, scale);
     splMgr = NULL;
@@ -293,10 +293,10 @@ void SetupBrushItemForDog(struct ItemObject *item) {
         emitter112->mUnk_1c |= 2;
         work->mUnk_14->mUnk_6c = UpdateBrushEmitter112;
     }
-    if (func_02027f68(dog, 7) <= 0x2648) {
+    if (GetDogStat(dog, 7) <= 0x2648) {
         return;
     }
-    func_02027f30(dog, 7, 0x2648);
+    SetDogStat(dog, 7, 0x2648);
 }
 
 void EnterBrushItemState(struct ItemObject *item) {
@@ -384,8 +384,8 @@ void UpdateBrushItemState3(struct ItemObject *item) {
     planeNormal.z = 0x1000;
     planeNormal.x = 0;
     planeNormal.y = 0;
-    func_02027658(dog, &dogPos);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(gBrushPlaneOffset, func_02028120(dog)), &planeNormal, &dogPos, &planePos);
+    GetDogPos(dog, &dogPos);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(gBrushPlaneOffset, GetDogScale(dog)), &planeNormal, &dogPos, &planePos);
     GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePos, &planeNormal);
     sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mUnk_00);
     kind = item->mStatus.mKind;
@@ -394,7 +394,7 @@ void UpdateBrushItemState3(struct ItemObject *item) {
     } else if (kind == 0x3e) {
         minHeight = gBrushBMinHeight;
     }
-    dogSize = func_02028120(sizedDog);
+    dogSize = GetDogScale(sizedDog);
     if (item->mMotion.mPos.y < MUL_FIXED12_ROUNDED(minHeight, dogSize)) {
         clampDog = GetDogObject(GetGroomItemWork_inline(item)->mUnk_00);
         clampKind = item->mStatus.mKind;
@@ -403,7 +403,7 @@ void UpdateBrushItemState3(struct ItemObject *item) {
         } else if (clampKind == 0x3e) {
             clampHeight = gBrushBMinHeight;
         }
-        clampDogSize = func_02028120(clampDog);
+        clampDogSize = GetDogScale(clampDog);
         item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(clampHeight, clampDogSize);
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
@@ -451,12 +451,12 @@ void UpdateBrushItemState(struct ItemObject *item) {
             } else if (kind == 0x3e) {
                 minHeight = gBrushBMinHeight;
             }
-            dogSize = func_02028120(sizedDog);
+            dogSize = GetDogScale(sizedDog);
             item->mHitRadius = MUL_FIXED12_ROUNDED(minHeight, dogSize);
-            func_02027658(dog, &dogPos);
+            GetDogPos(dog, &dogPos);
             targetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
             distance = VEC_Distance(&targetPos, &dogPos);
-            distance -= MulFixedRounded_inline(gBrushPlaneOffset, func_02028120(dog));
+            distance -= MulFixedRounded_inline(gBrushPlaneOffset, GetDogScale(dog));
             func_020b2748(item, distance);
             SetBrushItemRot(item);
             return;

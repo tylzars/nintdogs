@@ -65,16 +65,16 @@ void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a
     }
     if (v10 != 0) {
         if (a1 != 0) {
-            v11 = func_02028120(a0);
-            v12 = func_02028120(a0);
+            v11 = GetDogScale(a0);
+            v12 = GetDogScale(a0);
             v13 = MUL_FIXED12_ROUNDED(v12, v11);
             if (MeasureSquaredDistanceToLine(a1, &b0, &b12) < MUL_FIXED12_ROUNDED(v13, a2)) {
                 a0->mCounters.mUnk_1c = 0;
             }
         }
         if (a3 != 0) {
-            v14 = func_02028120(a0);
-            v15 = func_02028120(a0);
+            v14 = GetDogScale(a0);
+            v15 = GetDogScale(a0);
             v16 = MUL_FIXED12_ROUNDED(v15, v14);
             if (MeasureSquaredDistanceToLine(a3, &b0, &b12) < MUL_FIXED12_ROUNDED(v16, a4)) {
                 a0->mCounters.mUnk_1c = 0;
@@ -178,7 +178,7 @@ void func_ov005_0215df68(struct DogObject *a0) {
         a0->mStep = 1 - a0->mStep;
     }
     if (a0->mStep == 0) {
-        AddScaledVec3(func_02028120(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
+        AddScaledVec3(GetDogScale(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
     } else {
         a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     }
@@ -200,7 +200,7 @@ void func_ov005_0215de54(struct DogObject *a0) {
         a0->mStep = 1 - a0->mStep;
     }
     if (a0->mStep == 0) {
-        AddScaledVec3(func_02028120(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
+        AddScaledVec3(GetDogScale(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
     } else {
         a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     }
@@ -222,7 +222,7 @@ void func_ov005_0215dd40(struct DogObject *a0) {
         a0->mStep = 1 - a0->mStep;
     }
     if (a0->mStep == 0) {
-        AddScaledVec3(func_02028120(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
+        AddScaledVec3(GetDogScale(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
     } else {
         a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     }

@@ -217,8 +217,8 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
             if (func_02026db0(dog, (s16) seesaw->mIndex) == 0) {
                 seesaw->mTiltPerFrame += 6;
             } else {
-                func_02027658(dog, &dogPos);
-                dogSize = func_02028120(dog);
+                GetDogPos(dog, &dogPos);
+                dogSize = GetDogScale(dog);
                 AddScaledVec3(0x1000, &axisY, &seesaw->mPivotPos, &pivot);
                 VEC_Subtract(&dogPos, &pivot, &fromPivot);
                 along = VEC_DotProduct(&fromPivot, &axisZ);

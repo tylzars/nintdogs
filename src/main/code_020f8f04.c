@@ -67,7 +67,7 @@ void *GetDogName(s32 slot) {
     name = NULL;
     dog = GetDogObject(slot);
     if (dog != NULL) {
-        name = func_020280e4(dog);
+        name = GetDogNameText(dog);
     }
     return name;
 }
@@ -79,7 +79,7 @@ s32 func_020f9b58(s32 slot) {
     value = 0;
     dog = GetDogObject(slot);
     if (dog != NULL) {
-        value = func_020280f0(dog);
+        value = GetDogSex(dog);
     }
     return value;
 }
@@ -91,7 +91,7 @@ s32 func_020f9b30(s32 slot) {
     value = 0;
     dog = GetDogObject(slot);
     if (dog != NULL) {
-        value = func_02028108(dog);
+        value = GetDogBreed(dog);
     }
     return value;
 }

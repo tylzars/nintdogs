@@ -47,5 +47,5 @@ void UpdateDogState15(struct DogObject *dog) {
     if (SetDogSubPoseActionState(dog, 0) == 0) {
         return;
     }
-    func_02029248(dog);
+    ClearDogAction(dog);
 }

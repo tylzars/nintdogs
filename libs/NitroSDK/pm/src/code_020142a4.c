@@ -1554,7 +1554,7 @@ void EnterDogState1040(struct DogObject *dog) {
     dog->mWinkKind = 4;
     StopDogMotionSlow(dog);
     func_02025ba0(dog);
-    inverseScale = InvertUnlessZero(func_02028120(dog));
+    inverseScale = InvertUnlessZero(GetDogScale(dog));
     dog->mGravity = MUL_FIXED12_ROUNDED(inverseScale, -0xc0);
     ResetDogLook(dog);
     func_02023644(dog, 0x26, 1);
@@ -1576,7 +1576,7 @@ void EnterDogState1041(struct DogObject *dog) {
     dog->mWinkKind = 4;
     StopDogMotionSlow(dog);
     func_02025ba0(dog);
-    inverseScale = InvertUnlessZero(func_02028120(dog));
+    inverseScale = InvertUnlessZero(GetDogScale(dog));
     dog->mGravity = MUL_FIXED12_ROUNDED(inverseScale, -0xc0);
     ResetDogLook(dog);
     func_02023644(dog, 0x26, 2);
@@ -1709,7 +1709,7 @@ void EnterDogState1143(struct DogObject *dog) {
     roll2 = (u16) (seed2 & 0xfff);
     manager2->mRandomSeed = seed2;
     dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(roll2, 0x14000) - 0xa000;
-    func_02029248(dog);
+    ClearDogAction(dog);
 }
 
 void EnterDogState1144(struct DogObject *dog) {
@@ -1934,7 +1934,7 @@ void UpdateDogState80(struct DogObject *dog) {
 void UpdateDogState81(struct DogObject *dog) {
     s32 bodySize;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(bodySize, -0x111));
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, 1);
@@ -1947,7 +1947,7 @@ void UpdateDogState81(struct DogObject *dog) {
 void UpdateDogState82(struct DogObject *dog) {
     s32 bodySize;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(bodySize, -0x111));
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, 1);
@@ -1960,7 +1960,7 @@ void UpdateDogState82(struct DogObject *dog) {
 void UpdateDogState83(struct DogObject *dog) {
     s32 bodySize;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(bodySize, 0x102));
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, 1);
@@ -1973,7 +1973,7 @@ void UpdateDogState83(struct DogObject *dog) {
 void UpdateDogState84(struct DogObject *dog) {
     s32 bodySize;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(bodySize, 0x102));
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, 1);
@@ -1987,9 +1987,9 @@ void UpdateDogState85(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityUpToFrame(dog, 0x18, -MUL_FIXED12_ROUNDED(bodySize, 0x55)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED(bodySize2, 0x7e));
     }
     UpdateDogFaceAndLookByCondition(dog);
@@ -2004,9 +2004,9 @@ void UpdateDogState86(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityUpToFrame(dog, 0x18, MUL_FIXED12_ROUNDED(bodySize, 0x55)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED(bodySize2, 0x7e));
     }
     UpdateDogFaceAndLookByCondition(dog);
@@ -2020,7 +2020,7 @@ void UpdateDogState86(struct DogObject *dog) {
 void UpdateDogState87(struct DogObject *dog) {
     s32 bodySize;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(bodySize, 0x102));
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, 1);
@@ -2033,7 +2033,7 @@ void UpdateDogState87(struct DogObject *dog) {
 void UpdateDogState88(struct DogObject *dog) {
     s32 bodySize;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(bodySize, 0x102));
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, 1);
@@ -2047,9 +2047,9 @@ void UpdateDogState89(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED(bodySize, 0xa3)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, MUL_FIXED12_ROUNDED(bodySize2, 0x5e));
     }
     UpdateDogFaceAndLookByCondition(dog);
@@ -2064,9 +2064,9 @@ void UpdateDogState90(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED(bodySize, 0xa3)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, -MUL_FIXED12_ROUNDED(bodySize2, 0x5e));
     }
     UpdateDogFaceAndLookByCondition(dog);
@@ -2153,7 +2153,7 @@ void UpdateDogState164(struct DogObject *dog) {
     s32 bodySize;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_04(dog);
@@ -2174,7 +2174,7 @@ void UpdateDogState165(struct DogObject *dog) {
     s32 bodySize;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_04(dog);
@@ -2195,7 +2195,7 @@ void UpdateDogState166(struct DogObject *dog) {
     s32 bodySize;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_08(dog);
@@ -2216,7 +2216,7 @@ void UpdateDogState167(struct DogObject *dog) {
     s32 bodySize;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
@@ -2238,9 +2238,9 @@ void UpdateDogState168(struct DogObject *dog) {
     s32 bodySize2;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityUpToFrame(dog, 0x18, MUL_FIXED12_ROUNDED_S64(bodySize, 0x55)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7e));
     }
     if (func_02026fd0(dog) != 0) {
@@ -2263,9 +2263,9 @@ void UpdateDogState169(struct DogObject *dog) {
     s32 bodySize2;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityUpToFrame(dog, 0x18, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x55)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7e));
     }
     if (func_02026fd0(dog) != 0) {
@@ -2287,11 +2287,11 @@ void DriveDogSideForAomStB(struct DogObject *dog, s32 sideSign) {
     s32 bodySize;
     s32 bodySize2;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize, 0xa3)) != 0) {
         return;
     }
-    bodySize2 = func_02028114(dog);
+    bodySize2 = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize2, 0x5e));
 }
 
@@ -2301,16 +2301,16 @@ void DriveDogFrontAndSideForAomStD(struct DogObject *dog, s32 sideSign) {
     s32 bodySize3;
     s32 bodySize4;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
     }
-    bodySize3 = func_02028114(dog);
+    bodySize3 = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d)) != 0) {
         return;
     }
-    bodySize4 = func_02028114(dog);
+    bodySize4 = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
 }
 
@@ -2321,14 +2321,14 @@ void UpdateDogState170(struct DogObject *dog) {
     s32 bodySize4;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
     }
-    bodySize3 = func_02028114(dog);
+    bodySize3 = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, -MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d)) == 0) {
-        bodySize4 = func_02028114(dog);
+        bodySize4 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, -MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
     }
     if (func_02026fd0(dog) != 0) {
@@ -2353,14 +2353,14 @@ void UpdateDogState171(struct DogObject *dog) {
     s32 bodySize4;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
     }
-    bodySize3 = func_02028114(dog);
+    bodySize3 = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d)) == 0) {
-        bodySize4 = func_02028114(dog);
+        bodySize4 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
     }
     if (func_02026fd0(dog) != 0) {
@@ -2707,9 +2707,9 @@ void UpdateDogState190(struct DogObject *dog) {
     s32 bodySize2;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(bodySize, 0x73)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
     }
     if (func_02026fd0(dog) != 0) {
@@ -2732,9 +2732,9 @@ void UpdateDogState191(struct DogObject *dog) {
     s32 bodySize2;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x73)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
     }
     if (func_02026fd0(dog) != 0) {
@@ -2756,7 +2756,7 @@ void UpdateDogState192(struct DogObject *dog) {
     s32 bodySize;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_04(dog);
@@ -2777,7 +2777,7 @@ void UpdateDogState193(struct DogObject *dog) {
     s32 bodySize;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_04(dog);
@@ -2871,9 +2871,9 @@ void UpdateDogState198(struct DogObject *dog) {
     s32 bodySize2;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, MUL_FIXED12_ROUNDED_S64(bodySize, 0x62)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
     }
     if (func_02026fd0(dog) != 0) {
@@ -2896,9 +2896,9 @@ void UpdateDogState199(struct DogObject *dog) {
     s32 bodySize2;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x62)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
     }
     if (func_02026fd0(dog) != 0) {
@@ -2956,7 +2956,7 @@ void UpdateDogState202(struct DogObject *dog) {
     s32 bodySize;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_04(dog);
@@ -2977,7 +2977,7 @@ void UpdateDogState203(struct DogObject *dog) {
     s32 bodySize;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_04(dog);
@@ -3071,9 +3071,9 @@ void UpdateDogState208(struct DogObject *dog) {
     s32 bodySize2;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x73)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3096,9 +3096,9 @@ void UpdateDogState209(struct DogObject *dog) {
     s32 bodySize2;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(bodySize, 0x73)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3121,9 +3121,9 @@ void UpdateDogState210(struct DogObject *dog) {
     s32 bodySize2;
     s32 handled;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x62)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3146,9 +3146,9 @@ void UpdateDogState211(struct DogObject *dog) {
     s32 bodySize2;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0x17, 0x25, MUL_FIXED12_ROUNDED_S64(bodySize, 0x62)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x25, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3170,7 +3170,7 @@ void UpdateDogState212(struct DogObject *dog) {
     s32 bodySize;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityUpToFrame(dog, 0x6a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x22));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
@@ -3191,7 +3191,7 @@ void UpdateDogState213(struct DogObject *dog) {
     s32 bodySize;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocityUpToFrame(dog, 0x6a, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x22));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_08(dog);
@@ -3249,9 +3249,9 @@ void UpdateDogState216(struct DogObject *dog) {
     s32 bodySize2;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityUpToFrame(dog, 0x14, MUL_FIXED12_ROUNDED_S64(bodySize, -0x14)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x41, MUL_FIXED12_ROUNDED_S64(bodySize2, 0xb));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3274,9 +3274,9 @@ void UpdateDogState217(struct DogObject *dog) {
     s32 bodySize2;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityUpToFrame(dog, 0x14, -MUL_FIXED12_ROUNDED_S64(bodySize, -0x14)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x41, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0xb));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3298,7 +3298,7 @@ void UpdateDogState218(struct DogObject *dog) {
     s32 bodySize;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_04(dog);
@@ -3319,7 +3319,7 @@ void UpdateDogState219(struct DogObject *dog) {
     s32 bodySize;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_04(dog);
@@ -3485,9 +3485,9 @@ void UpdateDogState228(struct DogObject *dog) {
     s32 bodySize2;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED_S64(bodySize, 0xa3)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x5e));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3510,9 +3510,9 @@ void UpdateDogState229(struct DogObject *dog) {
     s32 bodySize2;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED_S64(bodySize, 0xa3)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x5e));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3534,7 +3534,7 @@ void UpdateDogState230(struct DogObject *dog) {
     s32 bodySize;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_08(dog);
@@ -3555,7 +3555,7 @@ void UpdateDogState231(struct DogObject *dog) {
     s32 bodySize;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_0c(dog);
@@ -3579,14 +3579,14 @@ void UpdateDogState156(struct DogObject *dog) {
     s32 bodySize4;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
     }
-    bodySize3 = func_02028114(dog);
+    bodySize3 = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, -MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d)) == 0) {
-        bodySize4 = func_02028114(dog);
+        bodySize4 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, -MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3611,14 +3611,14 @@ void UpdateDogState157(struct DogObject *dog) {
     s32 bodySize4;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogFrontVelocityBetweenFrames(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
     }
-    bodySize3 = func_02028114(dog);
+    bodySize3 = GetDogBodySize(dog);
     if (AddDogSideVelocityBetweenFrames(dog, 6, 0x1c, MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d)) == 0) {
-        bodySize4 = func_02028114(dog);
+        bodySize4 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
     }
     if (func_02026fd0(dog) != 0) {
@@ -3640,7 +3640,7 @@ void UpdateDogState158(struct DogObject *dog) {
     s32 bodySize;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocity(dog, MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_10(dog);
@@ -3661,7 +3661,7 @@ void UpdateDogState159(struct DogObject *dog) {
     s32 bodySize;
     s32 eventTaken;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogSideVelocity(dog, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x1a));
     if (func_02026fd0(dog) != 0) {
         gDogCameraTurnFuncs.mUnk_14(dog);
@@ -4151,9 +4151,9 @@ void UpdateDogSubPose(struct DogObject *dog, s32 subPose) {
     s32 handled;
 
     eventTaken = TryDogHeldItemEvent_inline(dog);
-    handled = eventTaken != 0                           ? TRUE
-              : func_02028714(dog, subPose, FALSE) != 0 ? TRUE
-                                                        : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
+    handled = eventTaken != 0                               ? TRUE
+              : TryStartDogAction(dog, subPose, FALSE) != 0 ? TRUE
+                                                            : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
     if (handled != 0) {
         return;
     }
@@ -4178,9 +4178,9 @@ void UpdateDogSubPoseCondition3(struct DogObject *dog, s32 subPose) {
     s32 handled;
 
     eventTaken = TryDogHeldItemEvent_inline(dog);
-    handled = eventTaken != 0                           ? TRUE
-              : func_02028714(dog, subPose, FALSE) != 0 ? TRUE
-                                                        : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
+    handled = eventTaken != 0                               ? TRUE
+              : TryStartDogAction(dog, subPose, FALSE) != 0 ? TRUE
+                                                            : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
     if (handled != 0) {
         return;
     }
@@ -4243,9 +4243,9 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
     } else {
         eventTaken = FALSE;
     }
-    handled = eventTaken != 0                           ? TRUE
-              : func_02028714(dog, subPose, FALSE) != 0 ? TRUE
-                                                        : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
+    handled = eventTaken != 0                               ? TRUE
+              : TryStartDogAction(dog, subPose, FALSE) != 0 ? TRUE
+                                                            : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
     if (handled != 0) {
         dog->mCounters.mUnk_08 = 0;
         return;
@@ -4256,13 +4256,13 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
             return;
         }
     }
-    statShortfall = 0x2710 - func_02027f68(dog, 0);
+    statShortfall = 0x2710 - GetDogStat(dog, 0);
     waitedFrames = dog->mCounters.mUnk_08;
     if (waitedFrames <= statShortfall >> 2) {
         return;
     }
     dog->mCounters.mUnk_08 = 0;
-    func_02027f30(dog, 0, 0x2710);
+    SetDogStat(dog, 0, 0x2710);
     SetDogState(dog, (s16) (subPose + 0x4c));
 }
 
@@ -4272,15 +4272,15 @@ void UpdateDogSubPoseCondition5(struct DogObject *dog, s32 subPose) {
 
     dog->mCounters.mUnk_06++;
     eventTaken = TryDogHeldItemEvent_inline(dog);
-    handled = eventTaken != 0                           ? TRUE
-              : func_02028714(dog, subPose, FALSE) != 0 ? TRUE
-                                                        : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
+    handled = eventTaken != 0                               ? TRUE
+              : TryStartDogAction(dog, subPose, FALSE) != 0 ? TRUE
+                                                            : SetDogSubPoseActionState(dog, (s16) subPose) != 0;
     if (handled != 0) {
         if (IsDogSleepTime(dog) != 0 && (dog->mUnk_b8 = dog->mUnk_b8 + 1) >= 2) {
             func_0202812c(dog);
             dog->mUnk_b8 = 0;
         }
-        func_02027ed0(dog, 2, 0xfffff448);
+        AddDogStat(dog, 2, 0xfffff448);
         dog->mCounters.mUnk_04 = 0xa;
         dog->mCounters.mUnk_06 = 0;
     } else if (dog->mCounters.mUnk_06 > 0x8ca0) {
@@ -4624,10 +4624,10 @@ void RewardDogCommandedTrick(struct DogObject *dog, s32 petKind) {
     }
     withEmitters = PickRandomBelow_inline(0xa) == 0;
     StartDogPetEffect(dog, dog->mDogIndex, petKind, dog->mCommandTrickIndex, withEmitters);
-    func_02028174(dog);
+    SetDogSavePending(dog);
     if (dog->mCommandTrickIndex == 0) {
-        func_0202801c(dog, 1, -0xa);
-        func_0202801c(dog, 2, 0xa);
+        AddDogDriftStat(dog, 1, -0xa);
+        AddDogDriftStat(dog, 2, 0xa);
     }
     trickRecord->mCount += 0x32;
     dog->mIsTrickCommanded = FALSE;
@@ -4748,7 +4748,7 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
             switch (turnStep) {
                 case 0:
                     frontDot = VEC_DotProduct(&dog->mFrontAxis, &xAxis);
-                    frontMin = func_02028120(dog);
+                    frontMin = GetDogScale(dog);
                     if (frontDot < frontMin) {
                         frontPtr = &xAxis;
                         AddScaledVec3(frontMin - frontDot, &dog->mFrontAxis, frontPtr, frontPtr);
@@ -4756,7 +4756,7 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                     break;
                 case 4:
                     frontDot4 = VEC_DotProduct(&dog->mFrontAxis, &xAxis);
-                    frontMin4 = func_02028120(dog) << 2;
+                    frontMin4 = GetDogScale(dog) << 2;
                     if (frontDot4 < frontMin4) {
                         frontPtr4 = &xAxis;
                         AddScaledVec3(frontMin4 - frontDot4, &dog->mFrontAxis, frontPtr4, frontPtr4);
@@ -4764,13 +4764,13 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                     break;
                 case 5:
                     sideDot5 = VEC_DotProduct(&dog->mSideAxis, &xAxis);
-                    sideMin5 = func_02028120(dog);
+                    sideMin5 = GetDogScale(dog);
                     if (sideDot5 < sideMin5) {
                         sidePtr5 = &xAxis;
                         AddScaledVec3(sideMin5 - sideDot5, &dog->mSideAxis, sidePtr5, sidePtr5);
                     }
                     frontDot5 = VEC_DotProduct(&dog->mFrontAxis, &xAxis);
-                    frontMin5 = func_02028120(dog) << 2;
+                    frontMin5 = GetDogScale(dog) << 2;
                     if (frontDot5 < frontMin5) {
                         frontPtr5 = &xAxis;
                         AddScaledVec3(frontMin5 - frontDot5, &dog->mFrontAxis, frontPtr5, frontPtr5);
@@ -4778,13 +4778,13 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                     break;
                 case 6:
                     sideDot6 = VEC_DotProduct(&dog->mSideAxis, &xAxis);
-                    sideMin6 = func_02028120(dog);
+                    sideMin6 = GetDogScale(dog);
                     if (sideDot6 > -sideMin6) {
                         sidePtr6 = &xAxis;
                         AddScaledVec3(-(sideDot6 + sideMin6), &dog->mSideAxis, sidePtr6, sidePtr6);
                     }
                     frontDot6 = VEC_DotProduct(&dog->mFrontAxis, &xAxis);
-                    frontMin6 = func_02028120(dog) << 2;
+                    frontMin6 = GetDogScale(dog) << 2;
                     if (frontDot6 < frontMin6) {
                         frontPtr6 = &xAxis;
                         AddScaledVec3(frontMin6 - frontDot6, &dog->mFrontAxis, frontPtr6, frontPtr6);
@@ -4793,13 +4793,13 @@ void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                 case 1:
                     if (IsDotPositive(&dog->mSideAxis, &xAxis) != 0) {
                         sidePtr1 = &xAxis;
-                        AddScaledVec3(func_02028120(dog) << 3, &dog->mSideAxis, sidePtr1, sidePtr1);
+                        AddScaledVec3(GetDogScale(dog) << 3, &dog->mSideAxis, sidePtr1, sidePtr1);
                     }
                     break;
                 case 2:
                     if (IsDotPositive(&dog->mSideAxis, &xAxis) == 0) {
                         sidePtr2 = &xAxis;
-                        AddScaledVec3(-(func_02028120(dog) << 3), &dog->mSideAxis, sidePtr2, sidePtr2);
+                        AddScaledVec3(-(GetDogScale(dog) << 3), &dog->mSideAxis, sidePtr2, sidePtr2);
                     }
                     break;
             }
@@ -4982,7 +4982,7 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
             switch (turnStep) {
                 case 0:
                     frontDot = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
-                    frontMin = func_02028120(dog);
+                    frontMin = GetDogScale(dog);
                     if (frontDot < frontMin) {
                         frontPtr = &toTarget;
                         AddScaledVec3(frontMin - frontDot, &dog->mFrontAxis, frontPtr, frontPtr);
@@ -4990,7 +4990,7 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                     break;
                 case 4:
                     frontDot4 = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
-                    frontMin4 = func_02028120(dog) << 2;
+                    frontMin4 = GetDogScale(dog) << 2;
                     if (frontDot4 < frontMin4) {
                         frontPtr4 = &toTarget;
                         AddScaledVec3(frontMin4 - frontDot4, &dog->mFrontAxis, frontPtr4, frontPtr4);
@@ -4998,13 +4998,13 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                     break;
                 case 5:
                     sideDot5 = VEC_DotProduct(&dog->mSideAxis, &toTarget);
-                    sideMin5 = func_02028120(dog);
+                    sideMin5 = GetDogScale(dog);
                     if (sideDot5 < sideMin5) {
                         sidePtr5 = &toTarget;
                         AddScaledVec3(sideMin5 - sideDot5, &dog->mSideAxis, sidePtr5, sidePtr5);
                     }
                     frontDot5 = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
-                    frontMin5 = func_02028120(dog) << 2;
+                    frontMin5 = GetDogScale(dog) << 2;
                     if (frontDot5 < frontMin5) {
                         frontPtr5 = &toTarget;
                         AddScaledVec3(frontMin5 - frontDot5, &dog->mFrontAxis, frontPtr5, frontPtr5);
@@ -5012,13 +5012,13 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                     break;
                 case 6:
                     sideDot6 = VEC_DotProduct(&dog->mSideAxis, &toTarget);
-                    sideMin6 = func_02028120(dog);
+                    sideMin6 = GetDogScale(dog);
                     if (sideDot6 > -sideMin6) {
                         sidePtr6 = &toTarget;
                         AddScaledVec3(-(sideDot6 + sideMin6), &dog->mSideAxis, sidePtr6, sidePtr6);
                     }
                     frontDot6 = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
-                    frontMin6 = func_02028120(dog) << 2;
+                    frontMin6 = GetDogScale(dog) << 2;
                     if (frontDot6 < frontMin6) {
                         frontPtr6 = &toTarget;
                         AddScaledVec3(frontMin6 - frontDot6, &dog->mFrontAxis, frontPtr6, frontPtr6);
@@ -5027,13 +5027,13 @@ void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                 case 1:
                     if (IsDotPositive(&dog->mSideAxis, &toTarget) != 0) {
                         sidePtr1 = &toTarget;
-                        AddScaledVec3(func_02028120(dog) << 3, &dog->mSideAxis, sidePtr1, sidePtr1);
+                        AddScaledVec3(GetDogScale(dog) << 3, &dog->mSideAxis, sidePtr1, sidePtr1);
                     }
                     break;
                 case 2:
                     if (IsDotPositive(&dog->mSideAxis, &toTarget) == 0) {
                         sidePtr2 = &toTarget;
-                        AddScaledVec3(-(func_02028120(dog) << 3), &dog->mSideAxis, sidePtr2, sidePtr2);
+                        AddScaledVec3(-(GetDogScale(dog) << 3), &dog->mSideAxis, sidePtr2, sidePtr2);
                     }
                     break;
             }
@@ -5153,63 +5153,63 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
             switch (turnStep) {
                 case 0:
                     frontDot = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
-                    frontMin = func_02028120(dog);
+                    frontMin = GetDogScale(dog);
                     if (frontDot < frontMin) {
                         AddScaledVec3(frontMin - frontDot, &dog->mFrontAxis, &toTarget, &toTarget);
                     }
                     limitDot2 = VEC_DotProduct(&dog->mLookRestLimitAxis, &toTarget);
-                    limitMin2 = func_02028120(dog) >> 4;
+                    limitMin2 = GetDogScale(dog) >> 4;
                     if (limitDot2 < limitMin2) {
                         AddScaledVec3(limitMin2 - limitDot2, &dog->mLookRestLimitAxis, &toTarget, &toTarget);
                     }
                     limitDot = VEC_DotProduct(&dog->mLookLimitAxis, &toTarget);
-                    limitMin = func_02028120(dog);
+                    limitMin = GetDogScale(dog);
                     if (limitDot < limitMin) {
                         AddScaledVec3(limitMin - limitDot, &dog->mLookLimitAxis, &toTarget, &toTarget);
                     }
                     break;
                 case 4:
                     frontDot4 = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
-                    frontMin4 = func_02028120(dog) << 2;
+                    frontMin4 = GetDogScale(dog) << 2;
                     if (frontDot4 < frontMin4) {
                         AddScaledVec3(frontMin4 - frontDot4, &dog->mFrontAxis, &toTarget, &toTarget);
                     }
                     limitDot4 = VEC_DotProduct(&dog->mLookLimitAxis, &toTarget);
-                    limitMin4 = func_02028120(dog) << 2;
+                    limitMin4 = GetDogScale(dog) << 2;
                     if (limitDot4 < limitMin4) {
                         AddScaledVec3(limitMin4 - limitDot4, &dog->mLookLimitAxis, &toTarget, &toTarget);
                     }
                     break;
                 case 5:
                     sideDot5 = VEC_DotProduct(&dog->mSideAxis, &toTarget);
-                    sideMin5 = func_02028120(dog);
+                    sideMin5 = GetDogScale(dog);
                     if (sideDot5 < sideMin5) {
                         AddScaledVec3(sideMin5 - sideDot5, &dog->mSideAxis, &toTarget, &toTarget);
                     }
                     frontDot5 = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
-                    frontMin5 = func_02028120(dog) << 2;
+                    frontMin5 = GetDogScale(dog) << 2;
                     if (frontDot5 < frontMin5) {
                         AddScaledVec3(frontMin5 - frontDot5, &dog->mFrontAxis, &toTarget, &toTarget);
                     }
                     limitDot5 = VEC_DotProduct(&dog->mLookLimitAxis, &toTarget);
-                    limitMin5 = func_02028120(dog) << 2;
+                    limitMin5 = GetDogScale(dog) << 2;
                     if (limitDot5 < limitMin5) {
                         AddScaledVec3(limitMin5 - limitDot5, &dog->mLookLimitAxis, &toTarget, &toTarget);
                     }
                     break;
                 case 6:
                     sideDot6 = VEC_DotProduct(&dog->mSideAxis, &toTarget);
-                    sideMin6 = func_02028120(dog);
+                    sideMin6 = GetDogScale(dog);
                     if (sideDot6 > -sideMin6) {
                         AddScaledVec3(-(sideDot6 + sideMin6), &dog->mSideAxis, &toTarget, &toTarget);
                     }
                     frontDot6 = VEC_DotProduct(&dog->mFrontAxis, &toTarget);
-                    frontMin6 = func_02028120(dog) << 2;
+                    frontMin6 = GetDogScale(dog) << 2;
                     if (frontDot6 < frontMin6) {
                         AddScaledVec3(frontMin6 - frontDot6, &dog->mFrontAxis, &toTarget, &toTarget);
                     }
                     limitDot6 = VEC_DotProduct(&dog->mLookLimitAxis, &toTarget);
-                    limitMin6 = func_02028120(dog) << 2;
+                    limitMin6 = GetDogScale(dog) << 2;
                     if (limitDot6 < limitMin6) {
                         AddScaledVec3(limitMin6 - limitDot6, &dog->mLookLimitAxis, &toTarget, &toTarget);
                     }
@@ -5217,7 +5217,7 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
                 case 1:
                 case 2:
                     limitDot3 = VEC_DotProduct(&dog->mLookTurnLimitAxis, &toTarget);
-                    limitMin3 = dog->mLookMode == 6 ? func_02028120(dog) : func_02028120(dog) * 0x14;
+                    limitMin3 = dog->mLookMode == 6 ? GetDogScale(dog) : GetDogScale(dog) * 0x14;
                     if (limitDot3 < limitMin3) {
                         AddScaledVec3(limitMin3 - limitDot3, &dog->mLookTurnLimitAxis, &toTarget, &toTarget);
                     }
@@ -5396,11 +5396,11 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
             zAxis3.x = jointMtx->mRows[2].x;
             zAxis3.y = zAxis3Y;
             zAxis3.z = zAxis3Z;
-            boneLength = MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mUnk_08, func_02028120(dog));
+            boneLength = MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mUnk_08, GetDogScale(dog));
             ComputeMiddleJointPos(
                 &dog->mEarDragBendPoints[side], jointPos3.x, jointPos3.y, jointPos3.z, dog->mEarDragPoints[side].x,
                 dog->mEarDragPoints[side].y, dog->mEarDragPoints[side].z,
-                MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mUnk_08, func_02028120(dog)), boneLength,
+                MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mUnk_08, GetDogScale(dog)), boneLength,
                 yAxis3.x, yAxis3.y, yAxis3.z);
             VEC_Subtract(&dog->mEarDragBendPoints[side], &jointPos3, &boneDir);
             TryNormalizeVec3(&boneDir);
@@ -5656,7 +5656,7 @@ void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     if (reachMode == 0) {
         SwingDogTailJoint(dog, jointMtx, 0);
     } else {
-        boneLength = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[dog->mSaveData->mBreed].mUnk_0c, func_02028120(dog));
+        boneLength = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[dog->mSaveData->mBreed].mUnk_0c, GetDogScale(dog));
         ConcatMtx43(jointMtx, &dog->mWorldMtx, jointMtx);
         posZ = jointMtx->mRows[3].z;
         posY = jointMtx->mRows[3].y;

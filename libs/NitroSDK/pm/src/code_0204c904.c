@@ -75,7 +75,7 @@ s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
         switch (gesture) {
             default:
                 SetDogMoveTargetToPos(dog);
-                func_02027644(other, &dog->mFaceTargetPos);
+                GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
                 if (IsDogAnimFrameAtMost(dog, 0xd) != 0) {
                     UpdateDogWalkToTarget(dog, 0x300);
@@ -87,14 +87,14 @@ s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
             case 1:
             case 2:
             case 9:
-                func_02027644(other, &dog->mLookTargetPos);
+                GetDogHeadPos(other, &dog->mLookTargetPos);
                 if (PickRandomBelow_inline(0x50) == 0) {
                     SetDogRandomGesture(dog);
                 }
                 return 1;
             case 3:
                 SetDogMoveTargetToPos(dog);
-                func_02027644(other, &dog->mFaceTargetPos);
+                GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
                 if (IsDogAnimFrameAtLeast(dog, 0x14) != 0 && IsDogAnimFrameAtMost(dog, 0x28) != 0) {
                     UpdateDogWalkToTarget(dog, 0x300);
@@ -106,19 +106,19 @@ s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
             case 4:
             case 5:
                 SetDogMoveTargetToPos(dog);
-                func_02027644(other, &dog->mFaceTargetPos);
+                GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
                 UpdateDogWalkToTarget(dog, 0x300);
                 if (IsDogAnimFrame(dog, 8) != 0) {
-                    gravitySize = func_02028114(dog);
+                    gravitySize = GetDogBodySize(dog);
                     dog->mGravity = MUL_FIXED12_ROUNDED(gravitySize, -0x31);
                     dog->mVelocity.y = dog->mGravity * -5;
                 }
                 if (dog->mStateValue2 == 4) {
-                    plusRangeSize = func_02028114(dog);
+                    plusRangeSize = GetDogBodySize(dog);
                     AddDogSideVelocityBetweenFrames(dog, 8, 0x1a, MUL_FIXED12_ROUNDED(plusRangeSize, 0x13e));
                 } else {
-                    minusRangeSize = func_02028114(dog);
+                    minusRangeSize = GetDogBodySize(dog);
                     AddDogSideVelocityBetweenFrames(dog, 8, 0x1a, -MUL_FIXED12_ROUNDED(minusRangeSize, 0x13e));
                 }
                 if (IsDogAnimAtEnd(dog) != 0) {
@@ -127,7 +127,7 @@ s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
                 return 0;
             case 6:
                 SetDogMoveTargetToPos(dog);
-                func_02027644(other, &dog->mFaceTargetPos);
+                GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
                 if (IsDogAnimFrameAtLeast(dog, 3) != 0) {
                     UpdateDogWalkToTarget(dog, 0x300);
@@ -139,16 +139,16 @@ s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
             case 7:
             case 8:
                 SetDogMoveTargetToPos(dog);
-                func_02027644(other, &dog->mFaceTargetPos);
+                GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
                 if (IsDogAnimFrameAtLeast(dog, 3) != 0) {
                     UpdateDogWalkToTarget(dog, 0x300);
                 }
                 if (dog->mStateValue2 == 7) {
-                    plusStartSize = func_02028114(dog);
+                    plusStartSize = GetDogBodySize(dog);
                     AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED(plusStartSize, 0x1eb));
                 } else {
-                    minusStartSize = func_02028114(dog);
+                    minusStartSize = GetDogBodySize(dog);
                     AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED(minusStartSize, 0x1eb));
                 }
                 if (IsDogAnimAtEnd(dog) != 0) {
@@ -173,7 +173,7 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
     switch (step) {
         default:
             SetDogMoveTargetToPos(dog);
-            func_02027644(other, &dog->mFaceTargetPos);
+            GetDogHeadPos(other, &dog->mFaceTargetPos);
             dog->mLookTargetPos = dog->mFaceTargetPos;
             UpdateDogWalkToTarget(dog, 0x300);
             seed = &gDogManager->mRandomSeed;
@@ -195,7 +195,7 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
             break;
         case 1:
             SetDogMoveTargetToPos(dog);
-            func_02027644(other, &dog->mFaceTargetPos);
+            GetDogHeadPos(other, &dog->mFaceTargetPos);
             dog->mLookTargetPos = dog->mFaceTargetPos;
             if (IsDogAnimFrameAtMost(dog, 0x1a) != 0) {
                 UpdateDogWalkToTarget(dog, 0x300);
@@ -209,7 +209,7 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
             return;
         case 2:
             SetDogMoveTargetToPos(dog);
-            func_02027644(other, &dog->mFaceTargetPos);
+            GetDogHeadPos(other, &dog->mFaceTargetPos);
             dog->mLookTargetPos = dog->mFaceTargetPos;
             if (IsDogAnimFrameAtMost(dog, 0x12) != 0) {
                 UpdateDogWalkToTarget(dog, 0x300);
@@ -286,15 +286,15 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
     otherIndex = -1;
     other = GetDogTargetDog(dog);
     if (other) {
-        func_02027644(other, &dog->mMoveTargetPos);
+        GetDogHeadPos(other, &dog->mMoveTargetPos);
         dog->mLookTargetPos = dog->mMoveTargetPos;
         SetDogFaceTargetAhead(dog);
         distance = UpdateDogWalkToTarget(dog, 0x302);
         aheadIndex = FindCollidingDogAhead(dog);
-        otherIndex = func_020276f8(other);
+        otherIndex = GetDogIndex(other);
     }
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0, 1) != 0) {
+    if (TryStartDogAction(dog, 0, 1) != 0) {
         return;
     }
     if (TrySetDogConditionState(dog, NULL) != 0) {
@@ -312,7 +312,7 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         if (aheadDog == NULL) {
             return;
         }
-        func_02027658(aheadDog, &aheadPos);
+        GetDogPos(aheadDog, &aheadPos);
         SetDogDodgeState(dog, &aheadPos, aheadIndex);
         return;
     }
@@ -320,11 +320,11 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         return;
     }
     if (IsDogFleeing_inline(other) == 0 || dog->mStateFrames <= 0x12c ||
-        (distance >= func_02028114(dog) && IsDogCollidingWithDog(dog, func_020276f8(other)) == 0)) {
+        (distance >= GetDogBodySize(dog) && IsDogCollidingWithDog(dog, GetDogIndex(other)) == 0)) {
         if (IsDogFleeing_inline(other) != 0) {
             return;
         }
-        if (distance >= func_02028114(dog) && IsDogCollidingWithDog(dog, func_020276f8(other)) == 0) {
+        if (distance >= GetDogBodySize(dog) && IsDogCollidingWithDog(dog, GetDogIndex(other)) == 0) {
             return;
         }
     }

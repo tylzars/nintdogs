@@ -76,7 +76,7 @@ u16 *GetNetItemMessageInsert(s32 tag, s32 a1) {
         case 0x30002:
             dog = GetDogObject(gFieldSetup->mUnk_0e);
             if (dog != 0) {
-                text = func_0202816c(dog)->mName;
+                text = GetDogSaveData(dog)->mName;
             }
             break;
         case 0x30006:

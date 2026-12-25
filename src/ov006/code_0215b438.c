@@ -77,7 +77,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     isTouched = 0;
     seesawIndex = 0;
     boardMtx = NULL;
-    stamina = func_02027e3c(dog, 2);
+    stamina = GetDogAgilitySkill(dog, 2);
     obstacle = GetDogTargetGroup9Entry(dog);
     hasPath = GetAgilitySeesawPath(obstacle, &placement, &path);
     if (hasPath) {
@@ -158,14 +158,14 @@ void UpdateDogState1260(struct DogObject *dog) {
         if (stamina >= 0x3e8) {
             pace = GetDogScoreLevelRow2(dog, stamina);
         } else {
-            AddScaledVec3(func_02028120(dog) << 1, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
+            AddScaledVec3(GetDogScale(dog) << 1, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
             isTooTired = dog->mStep > 1 && dog->mStateValue + stamina <= 0x3e8;
             pace = stamina < 0x12c ? 0 : stamina < 0x2bc ? 1 : 2;
         }
         step = dog->mStateValue2;
         switch (step) {
             case 0:
-                dogSize = func_02028114(dog);
+                dogSize = GetDogBodySize(dog);
                 distance = AccelerateDogToTarget(dog, 0x100, pace);
                 reachedPoint = distance < MUL_FIXED12_ROUNDED(dogSize, 0x4000) ? 1 : 0;
                 if (stamina < 0x3e8) {
@@ -383,13 +383,13 @@ void UpdateDogState1260(struct DogObject *dog) {
         }
         if (reachedPoint != 0) {
             (dog->mStep)++;
-            func_02027dd8(dog, 2, 0x1e);
+            AddDogAgilitySkill(dog, 2, 0x1e);
         }
     }
-    func_02029248(dog);
+    ClearDogAction(dog);
     if (dog->mStateValue3 == 0 && IsAgilitySeesawTippedOver((s16) obstacle->mUnk_2c) != 0) {
         dog->mStateValue3 = 1;
-        func_02027dd8(dog, 2, 0x1e);
+        AddDogAgilitySkill(dog, 2, 0x1e);
         if (stamina < PickRandomBelow_inline(0x7d0)) {
             SetDogNextAnim(dog, 0, (s16) (PickRandomBelow_inline(2) + 0xc3));
             StopDogMotion(dog);

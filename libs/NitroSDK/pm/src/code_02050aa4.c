@@ -8,7 +8,7 @@
 static inline s16 func_02050cbc_inline3(struct DogObject *a0, struct DogObject *a1) {
     Vec3 b0;
 
-    func_02027658(a1, &b0);
+    GetDogPos(a1, &b0);
     if (MulFixedRoundedWide_inline(b0.x - a0->mPos.x, a0->mSideAxis.x) +
             MulFixedRoundedWide_inline(b0.z - a0->mPos.z, a0->mSideAxis.z) <=
         0) {
@@ -79,7 +79,7 @@ s32 func_02050bfc(struct DogObject *a0) {
         a0->mEventValue = 1;
         return func_02050cbc(a0, v1);
     }
-    v2 = func_02027884(a0, v1);
+    v2 = PickDogReaction(a0, v1);
     switch (v2) {
         case 2:
         case 1:
@@ -98,13 +98,13 @@ s32 func_02050aa4(void *a0, void *a1, s32 a2) {
     s32 v2;
     s32 v3;
 
-    if (func_02027884(a1, a0) >= 1 && func_0202dfe4(a1) == 0) {
+    if (PickDogReaction(a1, a0) >= 1 && func_0202dfe4(a1) == 0) {
         v1 = 1;
     } else {
         v1 = 0;
     }
     if (v1 != 0) {
-        v2 = func_02027700(a0, a1);
+        v2 = PickDogPairReaction(a0, a1);
         switch (v2) {
             case -1:
             case 1:
@@ -114,7 +114,7 @@ s32 func_02050aa4(void *a0, void *a1, s32 a2) {
                 return 1;
         }
     } else {
-        v3 = func_02027700(a0, a1);
+        v3 = PickDogPairReaction(a0, a1);
         switch (v3) {
             case 1:
                 switch (a2) {

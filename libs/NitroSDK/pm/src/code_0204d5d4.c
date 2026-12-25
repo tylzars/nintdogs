@@ -34,8 +34,8 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
         default:
             return;
         case 0:
-            func_02027658(other, &otherPos);
-            func_02027644(other, &dog->mLookTargetPos);
+            GetDogPos(other, &otherPos);
+            GetDogHeadPos(other, &dog->mLookTargetPos);
             posX = dog->mPos.x;
             xOffset = otherPos.x - posX;
             zOffset = otherPos.z - dog->mPos.z;
@@ -60,7 +60,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
                 return;
             }
             if (MUL_FIXED12_ROUNDED(xOffset, xOffset) + MUL_FIXED12_ROUNDED(zOffset, zOffset) >
-                func_02028114(dog) * 0x19) {
+                GetDogBodySize(dog) * 0x19) {
                 dog->mStep = 1;
                 SetDogNextAnim(dog, 0, 0x11f);
             } else {
@@ -127,10 +127,10 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             }
             break;
         case 1:
-            size = func_02028114(dog);
+            size = GetDogBodySize(dog);
             AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(size, 0x117));
         case 2:
-            func_02027658(other, &dog->mMoveTargetPos);
+            GetDogPos(other, &dog->mMoveTargetPos);
             SetDogFaceTargetAhead(dog);
             UpdateDogWalkToTarget(dog, 0x300);
             if (IsDogAnimAtEnd(dog) != 0) {
@@ -147,7 +147,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             if (IsDogAnimFrameAtLeast(dog, 0xa) == 0) {
                 return;
             }
-            if (IsDogCollidingWithDog(dog, func_020276f8(other)) == 0) {
+            if (IsDogCollidingWithDog(dog, GetDogIndex(other)) == 0) {
                 return;
             }
             eventSeed = &gDogManager->mRandomSeed;
@@ -177,24 +177,24 @@ void UpdateDogLookAroundDog(struct DogObject *dog, struct DogObject *other) {
     step = dog->mStep;
     switch (step) {
         case 0:
-            func_02027644(other, &dog->mLookTargetPos);
+            GetDogHeadPos(other, &dog->mLookTargetPos);
             sideTarget = &dog->mLookTargetPos;
             AddScaledVec3(0x6000, &dog->mSideAxis, sideTarget, sideTarget);
             break;
         case 1:
-            func_02027644(other, &dog->mLookTargetPos);
+            GetDogHeadPos(other, &dog->mLookTargetPos);
             oppositeTarget = &dog->mLookTargetPos;
             AddScaledVec3(-0x6000, &dog->mSideAxis, oppositeTarget, oppositeTarget);
             break;
         case 2:
-            func_02027644(other, &dog->mLookTargetPos);
+            GetDogHeadPos(other, &dog->mLookTargetPos);
             lowTarget = &dog->mLookTargetPos;
             AddScaledVec3(-0x3000, &dog->mUpAxis, lowTarget, lowTarget);
             lowSideTarget = &dog->mLookTargetPos;
             AddScaledVec3(0x6000, &dog->mSideAxis, lowSideTarget, lowSideTarget);
             break;
         case 3:
-            func_02027644(other, &dog->mLookTargetPos);
+            GetDogHeadPos(other, &dog->mLookTargetPos);
             lowTarget2 = &dog->mLookTargetPos;
             AddScaledVec3(-0x3000, &dog->mUpAxis, lowTarget2, lowTarget2);
             lowOppositeTarget = &dog->mLookTargetPos;

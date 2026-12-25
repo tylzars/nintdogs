@@ -46,7 +46,7 @@ s32 func_02053d70(struct DogObject *a0) {
         return SetDogState599(a0);
     }
     if (IsDogAnimAtEnd(v1) != 0) {
-        v2 = func_02027700(a0, v1);
+        v2 = PickDogPairReaction(a0, v1);
         switch (v2) {
             case 1:
                 switch (PickRandomBelow_inline(2)) {
@@ -103,13 +103,13 @@ s32 func_02053a80(struct DogObject *a0) {
         SetDogState(a0, 0x286);
         return 1;
     }
-    v2 = func_02027884(a0, v1);
+    v2 = PickDogReaction(a0, v1);
     switch (v2) {
         case 2:
             SetDogState(a0, 0x287);
             return 1;
         case 1:
-            v3 = func_020276f8(v1);
+            v3 = GetDogIndex(v1);
             if (IsDogChasing_inline(a0, v3) != 0) {
                 SetDogState(a0, 0x285);
                 return 1;
@@ -120,7 +120,7 @@ s32 func_02053a80(struct DogObject *a0) {
             SetDogState(a0, 0x286);
             return 1;
         case 0:
-            v12 = func_02027884(a0, v1);
+            v12 = PickDogReaction(a0, v1);
             switch (v12) {
                 case 1:
                 case 2:
@@ -146,7 +146,7 @@ s32 func_02053508(struct DogObject *a0, struct DogObject *a1) {
     v1 = a1->mState;
     switch (v1) {
         default:
-            v2 = func_02027700(a0, a1);
+            v2 = PickDogPairReaction(a0, a1);
             switch (v2) {
                 case 1:
                     return func_0205146c_inline2(a0);
@@ -166,7 +166,7 @@ s32 func_02053508(struct DogObject *a0, struct DogObject *a1) {
             }
             break;
         case 0x287:
-            v10 = func_02027700(a0, a1);
+            v10 = PickDogPairReaction(a0, a1);
             switch (v10) {
                 case 1:
                     switch (PickRandomBelow_inline(4)) {

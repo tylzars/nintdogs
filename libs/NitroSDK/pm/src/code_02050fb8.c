@@ -19,9 +19,9 @@ s32 func_0205146c(struct DogObject *a0) {
         FinishDogTarget(a0);
         return SetDogState599(a0);
     }
-    if (IsDogCollidingWithDog(a0, func_020276f8(v1)) != 0) {
+    if (IsDogCollidingWithDog(a0, GetDogIndex(v1)) != 0) {
         if (func_0202dfe4(v1) != 0) {
-            v2 = func_02027700(a0, v1);
+            v2 = PickDogPairReaction(a0, v1);
             switch (v2) {
                 case 1:
                     return func_0205146c_inline2(a0);
@@ -31,7 +31,7 @@ s32 func_0205146c(struct DogObject *a0) {
                     return PickDogConditionState(a0);
             }
         } else {
-            v7 = func_02027700(a0, v1);
+            v7 = PickDogPairReaction(a0, v1);
             switch (v7) {
                 case 1:
                     return func_0205146c_inline2(a0);
@@ -127,7 +127,7 @@ s32 func_020511a8(struct DogObject *a0) {
     if (!v1) {
         return 0;
     }
-    a0->mEventValue = func_02027884(a0, v1);
+    a0->mEventValue = PickDogReaction(a0, v1);
     SetDogState(a0, 0x295);
     return 1;
 }
@@ -170,7 +170,7 @@ s32 func_02050fb8(struct DogObject *a0, struct DogObject *a1) {
             v4 = PickRandomBelow_inline(2);
             switch (v4) {
                 case 0:
-                    func_02027658(a1, &b0);
+                    GetDogPos(a1, &b0);
                     v5 = b0.x - a0->mPos.x;
                     v6 = a0->mSideAxis.x;
                     v7 = b0.z - a0->mPos.z;

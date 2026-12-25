@@ -117,7 +117,7 @@ BOOL StartDogTrickPattern(void *dog, s32 trick) {
     struct DogSoundEmitter *emitter;
 
     emitter = GetDogSoundEmitter(dog);
-    gDogTrickPattern = GetDogTrickPatternEntry(func_020276f8(dog), trick);
+    gDogTrickPattern = GetDogTrickPatternEntry(GetDogIndex(dog), trick);
     emitter->mUnk_80 = trick;
     emitter->mUnk_84 = 0;
     emitter->mUnk_8a = TUNE_NOTE_COUNT;
@@ -128,7 +128,7 @@ BOOL StartDogTrickPatternPart(void *dog, s32 trick, s32 progress) {
     struct DogSoundEmitter *emitter;
 
     emitter = GetDogSoundEmitter(dog);
-    gDogTrickPattern = GetDogTrickPatternEntry(func_020276f8(dog), trick);
+    gDogTrickPattern = GetDogTrickPatternEntry(GetDogIndex(dog), trick);
     emitter->mUnk_80 = trick;
     emitter->mUnk_84 = 0;
     emitter->mUnk_8a = 3;

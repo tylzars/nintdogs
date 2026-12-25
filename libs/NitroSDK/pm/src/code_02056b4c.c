@@ -45,7 +45,7 @@ BOOL PickDogCondition0PairState(struct DogObject *dog, struct DogObject *other) 
     s32 reaction;
     struct DogObject *target;
 
-    reaction = func_0202774c(dog, other);
+    reaction = PickDogReactionAndAdjust(dog, other);
     switch (reaction) {
         case 2:
             switch (PickRandomBelow_inline(4)) {

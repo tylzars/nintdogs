@@ -39,7 +39,7 @@ s32 func_02050044(struct DogObject *a0, struct DogObject *a1, s32 a2) {
     Vec3 b24;
     Vec3 b36;
 
-    if (func_02027884(a0, a1) >= 1 && func_0202dfe4(a0) == 0) {
+    if (PickDogReaction(a0, a1) >= 1 && func_0202dfe4(a0) == 0) {
         v1 = 1;
     } else {
         v1 = 0;
@@ -78,7 +78,7 @@ s32 func_02050044(struct DogObject *a0, struct DogObject *a1, s32 a2) {
                         SetDogState(a0, 0x2b6);
                         return 1;
                     case 1:
-                        func_02027658(a1, &b0);
+                        GetDogPos(a1, &b0);
                         v19 = b0.x - a0->mPos.x;
                         v20 = a0->mSideAxis.x;
                         v21 = b0.z - a0->mPos.z;
@@ -99,7 +99,7 @@ s32 func_02050044(struct DogObject *a0, struct DogObject *a1, s32 a2) {
                     SetDogState(a0, 0x2ba);
                     return 1;
                 }
-                func_02027658(a1, &b12);
+                GetDogPos(a1, &b12);
                 v7 = b12.x - a0->mPos.x;
                 v8 = a0->mSideAxis.x;
                 v9 = b12.z - a0->mPos.z;
@@ -172,7 +172,7 @@ s32 func_02050044(struct DogObject *a0, struct DogObject *a1, s32 a2) {
                         SetDogState(a0, 0x2b4);
                         return 1;
                     case 4:
-                        func_02027658(a1, &b24);
+                        GetDogPos(a1, &b24);
                         v44 = b24.x - a0->mPos.x;
                         v45 = a0->mSideAxis.x;
                         v46 = b24.z - a0->mPos.z;
@@ -211,7 +211,7 @@ s32 func_02050044(struct DogObject *a0, struct DogObject *a1, s32 a2) {
                         SetDogState(a0, 0x2c0);
                         return 1;
                     case 5:
-                        func_02027658(a1, &b36);
+                        GetDogPos(a1, &b36);
                         v30 = b36.x - a0->mPos.x;
                         v31 = a0->mSideAxis.x;
                         v32 = b36.z - a0->mPos.z;

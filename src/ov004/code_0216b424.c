@@ -64,7 +64,7 @@ void func_ov004_0216be20(struct DogObject *a0) {
     if (IsTakeWalkActive() != 0) {
         a0->mMoveTargetPos.x = 0;
         a0->mMoveTargetPos.y = 0;
-        a0->mMoveTargetPos.z = func_02028114(a0) * -3;
+        a0->mMoveTargetPos.z = GetDogBodySize(a0) * -3;
         return;
     }
     v1 = gDogManager;

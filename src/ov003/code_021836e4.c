@@ -87,8 +87,8 @@ static inline s32 func_ov003_02183c34_inline(struct DogObject *a0) {
     s32 v11;
     s32 v12;
 
-    v10 = func_02028120(a0);
-    v11 = func_02028120(a0);
+    v10 = GetDogScale(a0);
+    v11 = GetDogScale(a0);
     v12 = MUL_FIXED12_ROUNDED(v11, v10);
     return IsTouchHeldNear(gDogFieldControl, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v12, 0x802));
 }
@@ -165,7 +165,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
     v2 = b0.mUnk_00.x;
     v3 = b0.mUnk_00.y;
     v4 = MUL_FIXED12_ROUNDED(v1, v1) + (MUL_FIXED12_ROUNDED(v2, v2) + MUL_FIXED12_ROUNDED(v3, v3));
-    v5 = func_02028120(a0);
+    v5 = GetDogScale(a0);
     v6 = MUL_FIXED12_ROUNDED(v5, 0x19a0);
     if (v4 < MUL_FIXED12_ROUNDED(v6, v6)) {
         AddScaledVec3(FX_Div(v6, FX_Sqrt(v4)), &b0.mUnk_00, a0->mUnk_348, &a0->mTailAimPoint);
@@ -206,7 +206,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
     } else {
         a0->mStateValue4++;
     }
-    func_02027ed0(a0, 5, 0xa);
+    AddDogStat(a0, 5, 0xa);
     func_ov003_0218a0f0(a0, 1);
     a0->mCounters.mUnk_1c = 0;
     v17 = data_02159e94;
@@ -234,7 +234,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
     if (func_0202df7c(a0) != 0) {
         return;
     }
-    if (func_02029874(a0, 0) != 0) {
+    if (TryStartDogCondition2State(a0, 0) != 0) {
         return;
     }
     v21 = a0->mConditionKind;
@@ -401,11 +401,11 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
     } else {
         TurnDogWideLeftOfCamera(a0);
     }
-    v3 = func_02028114(a0);
+    v3 = GetDogBodySize(a0);
     if (AddDogSideVelocityBetweenFrames(a0, 8, 0x23, v2 * MUL_FIXED12_ROUNDED(v3, 0x97)) == 0) {
-        v4 = func_02028114(a0);
+        v4 = GetDogBodySize(a0);
         if (AddDogSideVelocityBetweenFrames(a0, 0x23, 0x3b, v2 * MUL_FIXED12_ROUNDED(v4, 0x36)) == 0) {
-            v5 = func_02028114(a0);
+            v5 = GetDogBodySize(a0);
             AddDogSideVelocityBetweenFrames(a0, 0x3b, 0x56, v2 * MUL_FIXED12_ROUNDED(v5, 0x97));
         }
     }

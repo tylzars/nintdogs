@@ -34,7 +34,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
     v1 = a1->mState;
     switch (v1) {
         default:
-            v2 = func_02027700(a0, a1);
+            v2 = PickDogPairReaction(a0, a1);
             switch (v2) {
                 case 1:
                     return func_0205146c_inline2(a0);
@@ -46,7 +46,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
             }
             break;
         case 0x293:
-            v7 = func_02027700(a0, a1);
+            v7 = PickDogPairReaction(a0, a1);
             switch (v7) {
                 case 1:
                     switch (PickRandomBelow_inline(3)) {
@@ -58,7 +58,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
                             if (!v11) {
                                 return 0;
                             }
-                            a0->mEventValue = func_02027884(a0, v11);
+                            a0->mEventValue = PickDogReaction(a0, v11);
                             SetDogState(a0, 0x295);
                             return 1;
                         case 1:
@@ -80,7 +80,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
             }
             break;
         case 0x294:
-            v19 = func_02027700(a0, a1);
+            v19 = PickDogPairReaction(a0, a1);
             switch (v19) {
                 case 1:
                     return func_0205146c_inline2(a0);

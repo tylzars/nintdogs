@@ -348,7 +348,7 @@ void ReleaseItem(struct ItemObject *item) {
 }
 
 BOOL IsDogBigEnoughForItem(void *dog, struct ItemObject *item) {
-    return func_02028120(dog) > data_0212c05c[item->mStatus.mKind];
+    return GetDogScale(dog) > data_0212c05c[item->mStatus.mKind];
 }
 
 BOOL IsItemUpright(struct DogObject *dog, struct ItemObject *item) {
@@ -383,7 +383,7 @@ s32 GetPassedItemScaleMask(void *dog, struct ItemObject *item) {
     s32 i;
 
     mask = 0;
-    dogScale = func_02028120(dog);
+    dogScale = GetDogScale(dog);
     for (i = 0; i < 4; i++) {
         if (dogScale > data_0212c170[item->mStatus.mKind].mLimits[i]) {
             mask += 1 << i;

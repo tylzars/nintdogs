@@ -24,17 +24,17 @@ void func_ov003_0216c940(struct DogObject *a0) {
     v1 = GetDogTargetItem(a0);
     if (v1 && v1->mStatus.mCategory == 0) {
         v2 = v1->mStatus.mKind;
-        func_02028174(a0);
+        SetDogSavePending(a0);
         a0->mSaveData->mUnk_70 = v2;
-        if (func_02027f68(a0, 3) <= 0x7d0) {
+        if (GetDogStat(a0, 3) <= 0x7d0) {
             return;
         }
-        func_02027f30(a0, 3, 0x7d0);
+        SetDogStat(a0, 3, 0x7d0);
     } else {
-        if (func_02027f68(a0, 4) <= 0x3e8) {
+        if (GetDogStat(a0, 4) <= 0x3e8) {
             return;
         }
-        func_02027f30(a0, 4, 0x3e8);
+        SetDogStat(a0, 4, 0x3e8);
     }
 }
 
@@ -144,7 +144,7 @@ void func_ov003_0216c5d8(struct DogObject *a0) {
     func_02025ec4(a0);
     func_020259c0(a0);
     AddDogToFrontRow(a0);
-    v1 = func_02028114(a0);
+    v1 = GetDogBodySize(a0);
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x50);
     a0->mVelocity.y = -(a0->mGravity << 4);
 }
@@ -157,7 +157,7 @@ void func_ov003_0216c554(struct DogObject *a0) {
     func_02025ec4(a0);
     func_020259c0(a0);
     AddDogToFrontRow(a0);
-    v1 = func_02028114(a0);
+    v1 = GetDogBodySize(a0);
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x54);
     a0->mVelocity.y = a0->mGravity * -0xc;
 }
@@ -190,7 +190,7 @@ void func_ov003_0216c438(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotionSlow(a0);
     func_02025ba0(a0);
-    v1 = InvertUnlessZero(func_02028120(a0));
+    v1 = InvertUnlessZero(GetDogScale(a0));
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xc0);
 }
 
@@ -201,7 +201,7 @@ void func_ov003_0216c3c8(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotionSlow(a0);
     func_02025ba0(a0);
-    v1 = InvertUnlessZero(func_02028120(a0));
+    v1 = InvertUnlessZero(GetDogScale(a0));
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xc0);
 }
 

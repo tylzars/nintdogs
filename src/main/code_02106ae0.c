@@ -60,7 +60,7 @@ void QueueHomeClockImages(void) {
         dog = GetDogObject((s16) slot);
         if (dog != 0) {
             cell = slot + 7;
-            image = GetDogLoader(func_020276f8(dog));
+            image = GetDogLoader(GetDogIndex(dog));
             QueueCellImageUpload(2, cell, GetCellPalette(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1,
                                  1);
         }
@@ -193,7 +193,7 @@ static inline s32 IsNotOwnDog(s32 dogIndex) {
     isNotOwn = 0;
     dog = GetDogObject((s16) dogIndex);
     if (dog != 0) {
-        dogData = func_0202816c(dog);
+        dogData = GetDogSaveData(dog);
         if ((dogData->mUnk_640.mUnk_00 == 0xffff && dogData->mUnk_640.mUnk_04 == 0xffff) || IsOwnDog(dogData) == 0) {
             isNotOwn = 1;
         }
@@ -209,7 +209,7 @@ BOOL func_02106e6c(s32 slot) {
     unmatched = 0;
     dog = GetDogObject((s16) slot);
     if (dog != 0) {
-        data = func_0202816c(dog);
+        data = GetDogSaveData(dog);
         if ((data->mUnk_640.mUnk_00 == 0xffff && data->mUnk_640.mUnk_04 == 0xffff) || IsOwnDog(data) == 0) {
             unmatched = 1;
         }

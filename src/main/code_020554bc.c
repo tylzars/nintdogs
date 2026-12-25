@@ -136,7 +136,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
         if (!a1) {
             return 0;
         }
-        a0->mOtherDogIndex = func_020276f8(a1);
+        a0->mOtherDogIndex = GetDogIndex(a1);
         SetDogState(a0, 0x302);
         return 1;
     }
@@ -213,7 +213,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             if (!v32) {
                                 return 0;
                             }
-                            a0->mEventValue = func_02027884(a0, v32);
+                            a0->mEventValue = PickDogReaction(a0, v32);
                             SetDogState(a0, 0x295);
                             return 1;
                         case 0x20:
@@ -275,12 +275,12 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             if (!a1) {
                                 return 0;
                             }
-                            a0->mOtherDogIndex = func_020276f8(a1);
+                            a0->mOtherDogIndex = GetDogIndex(a1);
                             SetDogState(a0, 0x304);
                             return 1;
                         case 0x400:
                             if (a1) {
-                                a0->mOtherDogIndex = func_020276f8(a1);
+                                a0->mOtherDogIndex = GetDogIndex(a1);
                                 switch (PickDogRandomLevel(a0)) {
                                     case 0:
                                         SetDogState(a0, 0x274);
@@ -301,11 +301,11 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             if (!a1) {
                                 return 0;
                             }
-                            func_02027658(a1, &b0);
-                            return SetDogDodgeState(a0, &b0, func_020276f8(a1));
+                            GetDogPos(a1, &b0);
+                            return SetDogDodgeState(a0, &b0, GetDogIndex(a1));
                         case 0x1000:
                             if (a1 && !GetDogAnimSubPose(a0)) {
-                                a0->mOtherDogIndex = func_020276f8(a1);
+                                a0->mOtherDogIndex = GetDogIndex(a1);
                                 SetDogState(a0, 0x305);
                                 return 1;
                             }
@@ -314,14 +314,14 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             if (!a1) {
                                 return 0;
                             }
-                            a0->mOtherDogIndex = func_020276f8(a1);
+                            a0->mOtherDogIndex = GetDogIndex(a1);
                             SetDogState(a0, 0x306);
                             return 1;
                         case 0x4000:
                             if (!a1) {
                                 return 0;
                             }
-                            a0->mOtherDogIndex = func_020276f8(a1);
+                            a0->mOtherDogIndex = GetDogIndex(a1);
                             SetDogState(a0, 0x307);
                             return 1;
                         default:

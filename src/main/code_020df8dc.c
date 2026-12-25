@@ -468,13 +468,13 @@ u16 *GetSelectedDogMessageInsert(s32 tag, s32 index) {
         case 0x30002:
             nameDog = GetDogObject(func_020a5d54());
             if (nameDog != NULL) {
-                text = func_0202816c(nameDog)->mName;
+                text = GetDogSaveData(nameDog)->mName;
             }
             break;
         case 0x30005:
             wordDog = GetDogObject(func_020a5d54());
             if (wordDog != NULL) {
-                text = func_020cabcc(func_020280f0(wordDog), index);
+                text = func_020cabcc(GetDogSex(wordDog), index);
             }
             break;
     }
@@ -491,13 +491,13 @@ u16 *GetFirstDogMessageInsert(s32 tag, s32 index) {
         case 0x30002:
             nameDog = GetDogObject(0);
             if (nameDog != NULL) {
-                text = func_0202816c(nameDog)->mName;
+                text = GetDogSaveData(nameDog)->mName;
             }
             break;
         case 0x30005:
             wordDog = GetDogObject(0);
             if (wordDog != NULL) {
-                text = func_020cabcc(func_020280f0(wordDog), index);
+                text = func_020cabcc(GetDogSex(wordDog), index);
             }
             break;
     }
@@ -517,7 +517,7 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
     switch (tag) {
         case 0x30000:
             if (index == 1) {
-                text = FindFriendByDogOwner(func_0202816c(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
+                text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
             }
             break;
         case 0x30002:
@@ -539,12 +539,12 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
                     }
                     break;
             }
-            text = func_0202816c(GetDogObject(dogSlot))->mName;
+            text = GetDogSaveData(GetDogObject(dogSlot))->mName;
             break;
         case 0x30005:
             dog = GetDogObject(func_020a5d54());
             if (dog != NULL) {
-                text = func_020cabcc(func_020280f0(dog), index);
+                text = func_020cabcc(GetDogSex(dog), index);
             }
             break;
     }

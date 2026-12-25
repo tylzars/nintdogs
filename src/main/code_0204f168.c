@@ -19,7 +19,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
     otherState = other->mState;
     switch (otherState) {
         default:
-            reaction = func_02027700(dog, other);
+            reaction = PickDogPairReaction(dog, other);
             if (reaction != -1 && reaction != 0 && reaction != 1) {
                 break;
             }
@@ -27,13 +27,13 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
             if (!other) {
                 return FALSE;
             }
-            dog->mOtherDogIndex = func_020276f8(other);
+            dog->mOtherDogIndex = GetDogIndex(other);
             SetDogState(dog, 0x302);
             return TRUE;
         case 0x2fe:
             return FALSE;
         case 0x2ff:
-            reaction2 = func_02027700(dog, other);
+            reaction2 = PickDogPairReaction(dog, other);
             if (reaction2 != -1 && reaction2 != 0) {
                 if (reaction2 != 1) {
                     break;
@@ -96,7 +96,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                         if (!walkOther) {
                             return FALSE;
                         }
-                        dog->mEventValue = func_02027884(dog, walkOther);
+                        dog->mEventValue = PickDogReaction(dog, walkOther);
                         SetDogState(dog, 0x295);
                         return TRUE;
                     case 5:
@@ -149,7 +149,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
             }
             break;
         case 0x300:
-            reaction3 = func_02027700(dog, other);
+            reaction3 = PickDogPairReaction(dog, other);
             if (reaction3 != -1 && reaction3 != 0 && reaction3 != 1) {
                 break;
             }

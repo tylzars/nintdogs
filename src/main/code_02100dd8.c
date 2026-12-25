@@ -570,7 +570,7 @@ void UpdateDogSelectSceneEnter(struct DogSelectScene *stateFrames) {
             dog = GetDogObject((s16) i);
             if (dog != NULL) {
                 cell = i + 3;
-                icon = GetDogLoader(func_020276f8(dog));
+                icon = GetDogLoader(GetDogIndex(dog));
                 QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1,
                                      1);
             }
@@ -734,7 +734,7 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
     if (dog != NULL && list->mButtonDog < list->mDogCount) {
         if (itemId == list->mWornItemIds[dogIndex]) {
             func_02115428(dogIndex);
-            func_020280b0(dog, -1);
+            SetDogWornItemId(dog, -1);
             SetCellVisible(2, (u16) (row + gWornMarkCells[list->mButtonDog]), FALSE);
             SetCellImage(2, row + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x28));
             list->mWornItemIds[dogIndex] = -1;
@@ -746,7 +746,7 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
             ownedCount = item->mCount;
             if (ownedCount > wornCount) {
                 func_021154b4(dogIndex, itemId);
-                func_020280b0(dog, item->mId);
+                SetDogWornItemId(dog, item->mId);
                 PlayJingleByIndex(item->mId);
                 SetCellVisible(2, (u16) (row + gWornMarkCells[list->mButtonDog]), TRUE);
                 SetCellImage(2, row + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x29));

@@ -55,7 +55,7 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
             }
             if (a0->mAction == 8) {
                 SetDogState(a0, a1);
-                func_02029248(a0);
+                ClearDogAction(a0);
                 v2 = 1;
             }
             v1 = 1;
@@ -65,7 +65,7 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     } else {
         b4 = a0->mEventVector;
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-            v9 = func_02028120(a0);
+            v9 = GetDogScale(a0);
             if (IsTouchHeldNear(gDogFieldControl, &b4, MUL_FIXED12_ROUNDED_S64(v9, 0xcd0)) != 0) {
                 v11 = FindDogEmitterSlot(a0, 0x13, 0);
                 GetTouchPointFacingCamera(gDogFieldControl, &b4, &b4);
@@ -82,8 +82,8 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                     DeleteDogEmitterByResource(a0, 0x4e, 0);
                     CreateDogSizedEmitter(a0, 0x13, 0, &b4, 1);
                 }
-                v14 = func_02028120(a0);
-                v15 = func_02028120(a0);
+                v14 = GetDogScale(a0);
+                v15 = GetDogScale(a0);
                 v17 = MUL_FIXED12_ROUNDED_S64(v15, v14);
                 if (IsTouchHeldNear(gDogFieldControl, &a0->mUnk_2e8, MUL_FIXED12_ROUNDED_S64(v17, 0x19a)) != 0) {
                     DeleteDogEmitterByResource(a0, 0x13, 0);

@@ -15,9 +15,9 @@ void UpdateDogState1159(struct DogObject *dog) {
     s32 moveScale2;
     u16 coin;
 
-    moveScale = func_02028114(dog);
+    moveScale = GetDogBodySize(dog);
     AddDogFrontVelocityBetweenFrames(dog, 1, 0x17, MUL_FIXED12_ROUNDED(moveScale, 0xba));
-    moveScale2 = func_02028114(dog);
+    moveScale2 = GetDogBodySize(dog);
     AddDogSideVelocityBetweenFrames(dog, 3, 0x18, -MUL_FIXED12_ROUNDED(moveScale2, 0x3a));
     dog->mEventValue = 0;
     dog->mPos.x -= dog->mEventValue;
@@ -101,10 +101,10 @@ void UpdateDogState1162(struct DogObject *dog) {
     }
     func_ov004_02168094(dog);
     if (dog->mStateFrames == 0x50 && IsRoadLoaded() != 0) {
-        CreateRoadEffect(&dog->mUnk_348[1], func_02028120(dog));
+        CreateRoadEffect(&dog->mUnk_348[1], GetDogScale(dog));
     }
     if (dog->mStateFrames == 0x50 && IsTakeWalkActive() != 0 && dog->mAction == 0x4f) {
-        func_02029248(dog);
+        ClearDogAction(dog);
         pendingAction = dog->mUnk_b7B;
         switch (pendingAction) {
             case 1:
@@ -185,7 +185,7 @@ void UpdateDogState1164(struct DogObject *dog) {
                 dog->mStateValue = 0;
                 SetDogNextAnim(dog, 0, 0);
                 func_02026b9c(dog);
-            } else if (distanceSquared < func_02028114(dog) * 3) {
+            } else if (distanceSquared < GetDogBodySize(dog) * 3) {
                 dog->mStep = 3;
                 dog->mStateValue = 0;
                 dog->mLookMode = 5;
@@ -194,18 +194,18 @@ void UpdateDogState1164(struct DogObject *dog) {
             }
             break;
         case 1:
-            size = func_02028120(dog);
+            size = GetDogScale(dog);
             if (dog->mLookTargetPos.y > MUL_FIXED12_ROUNDED(size, 0x300c)) {
                 SetDogNextAnim(dog, 0, 0x85);
             } else {
-                size2 = func_02028120(dog);
+                size2 = GetDogScale(dog);
                 if (dog->mLookTargetPos.y > MUL_FIXED12_ROUNDED(size2, 0x2008)) {
                     SetDogNextAnim(dog, 0, 0x86);
                 } else {
                     SetDogNextAnim(dog, 0, 0x87);
                 }
             }
-            size3 = func_02028120(dog);
+            size3 = GetDogScale(dog);
             if (GetDogFrontDistanceSquared(dog, &dog->mLookTargetPos) < MUL_FIXED12_ROUNDED(size3, 0x300c)) {
                 dog->mLookMode = 0x10;
             } else {
@@ -216,10 +216,10 @@ void UpdateDogState1164(struct DogObject *dog) {
                 dog->mStep = 2;
                 dog->mStateValue = 0;
                 if (PickRandomBelow_inline(2) != 0) {
-                    moveScale = func_02028114(dog);
+                    moveScale = GetDogBodySize(dog);
                     dog->mStateValue2 = MUL_FIXED12_ROUNDED(moveScale, 0x120);
                 } else {
-                    moveScale2 = func_02028114(dog);
+                    moveScale2 = GetDogBodySize(dog);
                     dog->mStateValue2 = -MUL_FIXED12_ROUNDED(moveScale2, 0x120);
                 }
                 dog->mLookMode = 5;
@@ -293,7 +293,7 @@ void UpdateDogState1164(struct DogObject *dog) {
             }
             break;
         case 0x4d:
-            func_02029248(dog);
+            ClearDogAction(dog);
             if (IsTakeWalkActive() != 0) {
                 pendingAction = dog->mUnk_b7B;
                 switch (pendingAction) {

@@ -351,7 +351,7 @@ void func_ov003_021625f8(struct DogObject *a0) {
         v4 = (s16) (u16) (v3 & 0xfff);
         v5 = MUL_FIXED12_ROUNDED(v4, 0x6000) - 0x3000;
     } else {
-        func_020285d8(a0, &a0->mMoveTargetPos, &a0->mLookTargetPos);
+        GetDogViewSpot(a0, &a0->mMoveTargetPos, &a0->mLookTargetPos);
         v2 = gDogManager;
         v3 = v2->mRandomSeed * 0x10dcd + 1;
         v2->mRandomSeed = v3;
@@ -364,7 +364,7 @@ void func_ov003_021625f8(struct DogObject *a0) {
     a0->mMoveTargetPos.z += MUL_FIXED12_ROUNDED(v5, v7);
     v8 = a0->mMoveTargetPos.z;
     v9 = a0->mMoveTargetPos.x;
-    v5 = gField->mUnk_0c - MUL_FIXED12_ROUNDED(func_02028120(a0), 0x14cc);
+    v5 = gField->mUnk_0c - MUL_FIXED12_ROUNDED(GetDogScale(a0), 0x14cc);
     if (MUL_FIXED12_ROUNDED(v9, v9) + MUL_FIXED12_ROUNDED(v8, v8) <= MUL_FIXED12_ROUNDED(v5, v5)) {
         return;
     }

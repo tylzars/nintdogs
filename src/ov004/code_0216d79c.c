@@ -86,7 +86,7 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     VEC_Subtract(&end, &start, &dir);
     length = VEC_Mag(&dir);
     if (dog != NULL) {
-        width = MUL_FIXED12_ROUNDED_S64(func_02028120(dog), 0xc00);
+        width = MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0xc00);
     } else {
         width = 0xc00;
     }

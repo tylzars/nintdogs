@@ -261,7 +261,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
         if ((item->mContactFlags & (1 << i + 3)) != 0) {
             dog = GetDogObject(i);
             if (dog != NULL) {
-                func_02027658(dog, &toward);
+                GetDogPos(dog, &toward);
                 VEC_Subtract(&toward, &item->mMotion.mPos, &toward);
                 if (NormalizeCarVec(&toward) == 0) {
                     return;

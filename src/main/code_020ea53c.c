@@ -242,12 +242,12 @@ u16 *GetTrickMessageInsert(s32 tag, s32 variant) {
     text = gEmptyTrickText;
     switch (tag) {
         case 0x30002:
-            text = func_0202816c(GetDogObject(data_02159e94->mUnk_112))->mName;
+            text = GetDogSaveData(GetDogObject(data_02159e94->mUnk_112))->mName;
             break;
         case 0x30005:
             dog = GetDogObject(data_02159e94->mUnk_112);
             if (dog != NULL) {
-                text = func_020cabcc(func_020280f0(dog), variant);
+                text = func_020cabcc(GetDogSex(dog), variant);
             }
             break;
         case 0x3000d:
@@ -415,12 +415,12 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
                         StartFieldLeave(control, 0);
                     }
                     dog = GetDogObject(control->mUnk_112);
-                    dogData = func_0202816c(dog);
+                    dogData = GetDogSaveData(dog);
                     trick = &dogData->mTricks[control->mUnk_114];
                     SetTrickName(trick, GetKeyboardText());
                     saveData = data_0214d750;
                     AddTrickLesson(dogData, &saveData->mUnk_1c, &saveData->mUnk_2c);
-                    func_02028174(dog);
+                    SetDogSavePending(dog);
                     return;
                 case 1:
                     RequestFieldState(control, 0x16);
@@ -503,7 +503,7 @@ void UpdateTrickNamedFieldState(struct Unk0203b934_108 *control) {
             }
             dog = GetDogObject(control->mUnk_112);
             if (dog != NULL) {
-                func_0202911c(dog, 0x58, 1);
+                RequestDogAction(dog, 0x58, 1);
             }
             control->mUnk_112 = -1;
             control->mUnk_114 = -1;

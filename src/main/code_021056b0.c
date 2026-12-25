@@ -182,7 +182,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 firstCanPress = 0;
                 firstDog = GetDogObject(firstCanPress);
                 if (firstDog != 0) {
-                    firstData = func_0202816c(firstDog);
+                    firstData = GetDogSaveData(firstDog);
                     if (firstData->mName[0] != 0) {
                         if (IsOwnDog(firstData) != 0) {
                             firstCanPress = 1;
@@ -201,7 +201,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 secondCanPress = 0;
                 secondDog = GetDogObject(1);
                 if (secondDog != 0) {
-                    secondData = func_0202816c(secondDog);
+                    secondData = GetDogSaveData(secondDog);
                     if (secondData->mName[0] != 0) {
                         if (IsOwnDog(secondData) != 0) {
                             secondCanPress = 1;
@@ -220,7 +220,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 thirdCanPress = 0;
                 thirdDog = GetDogObject(2);
                 if (thirdDog != 0) {
-                    thirdData = func_0202816c(thirdDog);
+                    thirdData = GetDogSaveData(thirdDog);
                     if (thirdData->mName[0] != 0) {
                         if (IsOwnDog(thirdData) != 0) {
                             thirdCanPress = 1;
@@ -369,7 +369,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
         dog = GetDogObject((s16) slot);
         if (dog != 0) {
             cell = slot + 6;
-            image = GetDogLoader(func_020276f8(dog));
+            image = GetDogLoader(GetDogIndex(dog));
             QueueCellImageUpload(2, cell, GetCellPalette(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1,
                                  1);
         }

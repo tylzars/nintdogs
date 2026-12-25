@@ -93,24 +93,24 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (IsDogDoingTrick(a0, 1) != 0) {
         if (gFieldSetup->mUnk_00 != 0x11) {
             SetDogCommandedTrick(a0, FindDogTrickSlot(a0, (u16) (a0->mAction - 0xc), a0->mActionVariant));
-            func_02028ec4(a0, 0xe, (a1 + 1) & 0xff);
+            SetDogActionIfFree(a0, 0xe, (a1 + 1) & 0xff);
         } else {
             SetDogCommandedTrick(a0, FindDogTrickSlot(a0, (u16) (a0->mAction - 0xc), a0->mActionVariant));
-            func_02028ec4(a0, 0xe, 1);
+            SetDogActionIfFree(a0, 0xe, 1);
         }
     }
     if (IsDogDoingTrickVariant(a0, a2, a3) == 0 && SetDogPoseActionState(a0, a1) != 0) {
         return;
     }
-    if (IsDogTargetingCamera(a0) == 0 || func_0202a520(a0) != 0) {
+    if (IsDogTargetingCamera(a0) == 0 || IsDogOutOfFocus(a0) != 0) {
         SetDogPoseEndState(a0, a1);
         return;
     }
     if (IsDogTouchEffectActive(a0->mDogIndex) != 0) {
-        func_0202937c(a0, a1);
+        SetDogState272(a0, a1);
         return;
     }
-    if (a0->mPos.y <= 0 && func_020298c0(a0, a1, a4, v1) != 0) {
+    if (a0->mPos.y <= 0 && TryStartDogTouchState(a0, a1, a4, v1) != 0) {
         return;
     }
     if (a0->mIsTrickCommanded != 0 && IsDogDoingTrickVariant(a0, a2, a3) != 0) {
@@ -216,8 +216,8 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     v1 = 7;
     UpdateDogTouchStats(a0, *(s8 *) &a5);
     func_ov003_0218a0f0(a0, 1);
-    v2 = func_02028120(a0);
-    v3 = func_02028120(a0);
+    v2 = GetDogScale(a0);
+    v3 = GetDogScale(a0);
     v4 = MUL_FIXED12_ROUNDED(v3, v2);
     if (IsTouchHeldNear(gDogFieldControl, a3, MUL_FIXED12_ROUNDED(v4, a4)) == 0) {
         a0->mCounters.mUnk_1c++;
@@ -258,24 +258,24 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     if (IsDogDoingTrick(a0, 1) != 0) {
         if (gFieldSetup->mUnk_00 != 0x11) {
             SetDogCommandedTrick(a0, FindDogTrickSlot(a0, (u16) (a0->mAction - 0xc), a0->mActionVariant));
-            func_02028ec4(a0, 0xe, (a1 + 1) & 0xff);
+            SetDogActionIfFree(a0, 0xe, (a1 + 1) & 0xff);
         } else {
-            func_02029248(a0);
+            ClearDogAction(a0);
         }
     }
     if (SetDogPoseActionState(a0, a1) != 0) {
         return;
     }
-    if (IsDogTargetingCamera(a0) == 0 || func_0202a520(a0) != 0) {
+    if (IsDogTargetingCamera(a0) == 0 || IsDogOutOfFocus(a0) != 0) {
         SetDogPoseEndState(a0, a1);
         return;
     }
     if (IsDogTouchEffectActive(a0->mDogIndex) != 0) {
-        func_0202937c(a0, a1);
+        SetDogState272(a0, a1);
         return;
     }
     if (a0->mStateFrames == 2 && a0->mCounters.mUnk_1c != 0) {
-        func_0202a0bc(a0);
+        ApplyDogTouchEffect(a0);
         SetDogState(a0, (s16) (a1 + 0x13d));
         return;
     }
@@ -284,7 +284,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
         SetDogState(a0, (s16) (a1 + 0xec));
         return;
     }
-    if (((data_02159e94->mUnk_82.mFlags & 2) != 0 || v10 > 1) && func_020298c0(a0, a1, a2, v1) != 0) {
+    if (((data_02159e94->mUnk_82.mFlags & 2) != 0 || v10 > 1) && TryStartDogTouchState(a0, a1, a2, v1) != 0) {
         return;
     }
     if (func_0202df7c(a0) != 0) {
@@ -341,6 +341,6 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     if (SetDogRubState(a0, a1, a0->mCounters.mUnk_1e) != 0) {
         return;
     }
-    func_02029874(a0, a1);
+    TryStartDogCondition2State(a0, a1);
     return;
 }

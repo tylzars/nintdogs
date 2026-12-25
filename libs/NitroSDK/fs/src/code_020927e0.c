@@ -32,7 +32,7 @@ void SetAllDogsRandomCueAction(void) {
             if ((u16) ((u32) (seed << 0x10) >> 0x1f) != 0) {
                 variant = 2;
             }
-            func_02028ec4(dog, 0x31, variant & 0xff);
+            SetDogActionIfFree(dog, 0x31, variant & 0xff);
         }
     }
 }
@@ -58,7 +58,7 @@ void RequestAllDogsTempoAction(void) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
             dogVariant = variant;
-            func_02029008(dog, 0x5a, dogVariant);
+            RequestDogActionIfFree(dog, 0x5a, dogVariant);
         }
     }
 }

@@ -254,7 +254,7 @@ void func_ov006_02163050(void) {
     for (v4 = 0; v4 < 3; v4++) {
         v15 = GetDogObject((s16) v4);
         if (v15 != 0) {
-            func_02027658(v15, &b32);
+            GetDogPos(v15, &b32);
             v16 = gField;
             b16.mOffsetX = b32.x * 0x84 / v16->mUnk_0c + 0x80;
             v17 = gAgiMap;

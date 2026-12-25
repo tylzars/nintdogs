@@ -50,7 +50,7 @@ void GetHeldItemPos(struct ItemObject *item, Vec3 *pos) {
             ConcatMtx43(&item->mGripMtx, &jointRot, &item->mMotion.mRotation);
             return;
         case 1:
-            func_02028120(dog);
+            GetDogScale(dog);
             func_02027438(dog);
             func_02027630(dog, &anchor);
             GetDogJointRotation(dog, &tipRot, 0xc);
@@ -69,8 +69,8 @@ void GetHeldItemPos(struct ItemObject *item, Vec3 *pos) {
             return;
         case 2:
             gripLength = item->mGripLength;
-            reach = &gBreedItemReach[func_02028108(dog)];
-            func_02027658(dog, &dogPos);
+            reach = &gBreedItemReach[GetDogBreed(dog)];
+            GetDogPos(dog, &dogPos);
             GetDogModelMtx(dog, &dogMtx);
             side.x = dogMtx.mRows[0].x;
             side.y = dogMtx.mRows[0].y;
@@ -78,8 +78,8 @@ void GetHeldItemPos(struct ItemObject *item, Vec3 *pos) {
             forward.x = dogMtx.mRows[2].x;
             forward.y = dogMtx.mRows[2].y;
             forward.z = dogMtx.mRows[2].z;
-            func_02028120(dog);
-            scaledReach = MulFixedRounded_inline(reach->mHeldReach, func_02028120(dog));
+            GetDogScale(dog);
+            scaledReach = MulFixedRounded_inline(reach->mHeldReach, GetDogScale(dog));
             AddScaledVec3(0, &side, &dogPos, pos);
             AddScaledVec3(gripLength + scaledReach, &forward, pos, pos);
             pos->y = item->mGripLength;
@@ -114,15 +114,15 @@ void SwingHeldItem(struct ItemObject *item) {
 
     dog = GetDogObject(item->mStatus.mHolderIndex);
     gripLength = item->mGripLength;
-    reach = &gBreedItemReach[func_02028108(dog)];
-    func_02027658(dog, &dogPos);
+    reach = &gBreedItemReach[GetDogBreed(dog)];
+    GetDogPos(dog, &dogPos);
     GetDogModelMtx(dog, &dogMtx);
     forwardY = dogMtx.mRows[2].y;
     forward.x = dogMtx.mRows[2].x;
     forwardZ = dogMtx.mRows[2].z;
     forward.y = forwardY;
     forward.z = forwardZ;
-    scale = func_02028120(dog);
+    scale = GetDogScale(dog);
     AddScaledVec3(gripLength + MUL_FIXED12_ROUNDED(reach->mSwingReach, scale), &forward, &dogPos, &target);
     if (IsDogSwingFlingFrame(dog) != 0) {
         GetDogModelMtx(dog, &flingMtx);

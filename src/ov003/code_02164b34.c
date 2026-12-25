@@ -22,7 +22,7 @@ void func_ov003_021656a4(struct DogObject *a0) {
     a0->mSwingKind = 1;
     SetDogSpeedClassMotion(a0);
     func_02025538(a0);
-    func_020285d8(a0, &a0->mMoveTargetPos, 0);
+    GetDogViewSpot(a0, &a0->mMoveTargetPos, 0);
     v1 = a0->mMoveTargetPos.z;
     v2 = a0->mMoveTargetPos.x;
     v3 = gField->mUnk_0c;

@@ -20,7 +20,7 @@ BOOL StartDogPairReplyState(struct DogObject *dog) {
         }
         return TRUE;
     }
-    reaction = func_02027884(dog, other);
+    reaction = PickDogReaction(dog, other);
     switch (reaction) {
         case 2:
             if (GetDogAnimSubPose(dog) == 0) {

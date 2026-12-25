@@ -151,8 +151,8 @@ void InitHomeScene(struct HomeScene *homeScene) {
     }
     for (v13 = 0; v13 < 3; v13++) {
         v23 = GetDogObject((s16) v13);
-        if (v23 != 0 && (v24 = func_020280e4(v23)) != 0) {
-            v25 = func_0202816c(v23);
+        if (v23 != 0 && (v24 = GetDogNameText(v23)) != 0) {
+            v25 = GetDogSaveData(v23);
             if (v25->mUnk_640.mUnk_00 == 0xffff && v25->mUnk_640.mUnk_04 == 0xffff) {
                 PrintTextBox(0, v14, v13 + 0x17, v13 + 3, v24);
             } else if (IsOwnDog(v25) != 0) {
@@ -186,7 +186,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
         v30 = 0;
         v31 = GetDogObject((s16) v26);
         if (v31 != 0) {
-            v32 = func_0202816c(v31);
+            v32 = GetDogSaveData(v31);
             if (v32->mName[0] != 0) {
                 if (IsOwnDog(v32) != 0) {
                     v30 = 1;

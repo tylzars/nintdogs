@@ -182,11 +182,11 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
             dogColumn = func_0209a094(dogSlot);
             dogModel = func_02099ff0(dogSlot);
             if (dogModel != NULL) {
-                icon = GetDogLoader(func_020276f8(dogModel));
+                icon = GetDogLoader(GetDogIndex(dogModel));
                 iconCell = iconCells.mCells[dogSlot];
                 QueueCellImageUpload(2, iconCell, GetCellPalette(2, iconCell), icon->mUnk_88, icon->mUnk_8c,
                                      icon->mUnk_90, 0, 0);
-                list->mWornItemIds[dogColumn] = func_020280c8(dogModel);
+                list->mWornItemIds[dogColumn] = GetDogWornItemId(dogModel);
             }
         }
     }
@@ -224,7 +224,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     for (snapshotSlot = 0; snapshotSlot < 3; snapshotSlot++) {
         snapshotDog = GetDogObject((s16) snapshotSlot);
         if (snapshotDog != NULL && IsGuestDog((s16) (s32) snapshotSlot) == 0) {
-            list->mStartWornItemIds[snapshotSlot] = func_020280c8(snapshotDog);
+            list->mStartWornItemIds[snapshotSlot] = GetDogWornItemId(snapshotDog);
         } else {
             list->mStartWornItemIds[snapshotSlot] = -1;
         }
@@ -420,7 +420,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             for (dogSlot = 0; dogSlot < 3; dogSlot++) {
                 dog = GetDogObject((s16) (u32) dogSlot);
                 if (dog != NULL && IsGuestDog((s16) dogSlot) == 0 &&
-                    list->mStartWornItemIds[dogSlot] != func_020280c8(dog)) {
+                    list->mStartWornItemIds[dogSlot] != GetDogWornItemId(dog)) {
                     changed = 1;
                     break;
                 }

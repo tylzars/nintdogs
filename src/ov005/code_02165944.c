@@ -20,7 +20,7 @@ void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
     s32 count;
 
     work = item->mWork;
-    cleanliness = func_02027f68(dog, 7);
+    cleanliness = GetDogStat(dog, 7);
     matchOrStrokes = (item->mStatus.mKind == 0x3e && GetDogBrushType(dog) == 0)
                          ? 1
                          : item->mStatus.mKind == 0x3f && GetDogBrushType(dog) == 1;
@@ -42,7 +42,7 @@ void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
         cleanliness = (s16) (cleanliness + 1);
         work->mUnk_18 = 0;
     }
-    func_02027f30(dog, 7, cleanliness);
+    SetDogStat(dog, 7, cleanliness);
 }
 
 void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
@@ -60,11 +60,11 @@ void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         emitter->mUnk_1c &= ~2;
         GetBrushTipPos(brush, &tipPos);
-        tipPos.z = func_02028120(dog);
+        tipPos.z = GetDogScale(dog);
         emitter->mUnk_20.x = tipPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
         emitter->mUnk_20.y = tipPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
         emitter->mUnk_20.z = tipPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
-        emitter->mUnk_54 = (s16) func_02028120(dog);
+        emitter->mUnk_54 = (s16) GetDogScale(dog);
         touch = data_02159e94;
         moveX = touch->mUnk_94;
         if (moveX == 0 && touch->mUnk_98 == 0) {
@@ -89,14 +89,14 @@ void UpdateBrushEmitter55(struct Unk02081174 *emitter) {
 
     dog = GetDogObject(GetBrushItemWork_inline(gBrushItem)->mUnk_00);
     if (dog != NULL) {
-        func_0202761c(dog, &startPos);
+        GetDogNeckPos(dog, &startPos);
         func_020275cc(dog, &endPos);
-        startPos.z += MUL_FIXED12_ROUNDED(func_02028120(dog), 0x99a);
-        endPos.z += MUL_FIXED12_ROUNDED(func_02028120(dog), 0x99a);
+        startPos.z += MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
+        endPos.z += MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
         SPLUtil_SetCylinderEmitterDir(emitter, &startPos, &endPos);
-        emitter->mUnk_44 = MUL_FIXED12_ROUNDED(func_02028120(dog), 0x800);
-        emitter->mUnk_54 = (s16) func_02028120(dog);
-        if (func_02027f68(dog, 7) >= 0x2329) {
+        emitter->mUnk_44 = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x800);
+        emitter->mUnk_54 = (s16) GetDogScale(dog);
+        if (GetDogStat(dog, 7) >= 0x2329) {
             emitter->mUnk_1c &= ~2;
         } else {
             emitter->mUnk_1c |= 2;

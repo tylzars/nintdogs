@@ -102,11 +102,11 @@ void func_ov003_02183140(struct DogObject *a0) {
     s32 v2;
     s32 v3;
 
-    v1 = func_02028114(a0);
+    v1 = GetDogBodySize(a0);
     if (AddDogFrontVelocityUpToFrame(a0, 0xc, MUL_FIXED12_ROUNDED(v1, 0xaf)) == 0) {
-        v2 = func_02028114(a0);
+        v2 = GetDogBodySize(a0);
         if (AddDogFrontVelocityBetweenFrames(a0, 0xc, 0x31, MUL_FIXED12_ROUNDED(v2, -0x1d8)) == 0) {
-            v3 = func_02028114(a0);
+            v3 = GetDogBodySize(a0);
             AddDogFrontVelocityBetweenFrames(a0, 0x31, 0x49, MUL_FIXED12_ROUNDED(v3, 0x69));
         }
     }
@@ -169,7 +169,7 @@ s32 func_ov003_02182bf8(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    if (func_020298c0(a0, a1, a2, 0) != 0) {
+    if (TryStartDogTouchState(a0, a1, a2, 0) != 0) {
         return 1;
     }
     if (a3 != 0) {

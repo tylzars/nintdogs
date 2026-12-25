@@ -39,8 +39,8 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
     if (IsTouchCounterItemCategory10(data_02159e94->mUnk_7a) != 0) {
         item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
         if (item && GetShowerSprayLine(item, &lineStart, &lineEnd) != 0) {
-            sizeA = func_02028120(dog);
-            sizeB = func_02028120(dog);
+            sizeA = GetDogScale(dog);
+            sizeB = GetDogScale(dog);
             if (MeasureSquaredDistanceToLine(point, &lineStart, &lineEnd) <
                 MulFixedRounded_inline(MulFixedRounded_inline(sizeB, sizeA), factor)) {
                 dog->mCounters.mUnk_1c = 0;
@@ -111,7 +111,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
         }
     } else {
         dog->mLookMode = 5;
-        AddScaledVec3(func_02028120(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
+        AddScaledVec3(GetDogScale(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     }
     if (SetDogStateByTouchPoint(dog, 1) != 0) {
         stateSet = TRUE;

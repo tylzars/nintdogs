@@ -148,7 +148,7 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
     pushStart->x = 0;
     pushStart->y = 0;
     pushStart->z = isHit;
-    func_02027658(dog, &dogPos);
+    GetDogPos(dog, &dogPos);
     distX = dogPos.x - hurdle->mBar->mPos.x;
     if (distX <= 0) {
         distX = -distX;
@@ -166,15 +166,15 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
     for (pointIndex = 0; pointIndex < 3; pointIndex++) {
         switch (pointIndex) {
             case 0:
-                pointRadius = MUL_FIXED12_ROUNDED(func_02028120(dog), 0xb33);
-                func_02027644(dog, &point);
+                pointRadius = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0xb33);
+                GetDogHeadPos(dog, &point);
                 break;
             case 1:
-                pointRadius = MUL_FIXED12_ROUNDED(func_02028120(dog), 0xccd);
+                pointRadius = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0xccd);
                 func_02027608(dog, &point);
                 break;
             case 2:
-                pointRadius = MUL_FIXED12_ROUNDED(func_02028120(dog), 0xccd);
+                pointRadius = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0xccd);
                 func_020275cc(dog, &point);
                 break;
         }

@@ -69,7 +69,7 @@ void func_ov005_0215b6e4(struct DogObject *a0) {
 }
 
 void func_ov005_0215b6a8(struct DogObject *a0) {
-    func_02027ed0(a0, 5, -0x32);
+    AddDogStat(a0, 5, -0x32);
     if (a0->mStateFrames <= 0x50) {
         return;
     }
@@ -109,17 +109,17 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
                 v3 = -v3;
             }
             if (v3 + v2 > 0xa) {
-                func_02027ed0(a0, 1, 0x1e);
-                func_02027ed0(a0, 2, -3);
+                AddDogStat(a0, 1, 0x1e);
+                AddDogStat(a0, 2, -3);
             } else {
                 a0->mTouchStillFrames++;
                 if (a0->mTouchStillFrames >= 0x3c) {
                     a0->mTouchStillFrames = 0;
                     func_02027b28(a0, -0x14);
                 }
-                func_02027ed0(a0, 1, -0xa);
-                func_02027ed0(a0, 5, -0xa);
-                func_02027ed0(a0, 2, 1);
+                AddDogStat(a0, 1, -0xa);
+                AddDogStat(a0, 5, -0xa);
+                AddDogStat(a0, 2, 1);
             }
         }
     }
@@ -128,8 +128,8 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
     } else {
         a0->mCounters.mUnk_1a = 0;
     }
-    v4 = func_02028120(a0);
-    v5 = func_02028120(a0);
+    v4 = GetDogScale(a0);
+    v5 = GetDogScale(a0);
     v6 = MUL_FIXED12_ROUNDED(v5, v4);
     if (IsTouchHeldNear(gDogFieldControl, a1, MUL_FIXED12_ROUNDED(v6, a2)) == 0) {
         a0->mCounters.mUnk_1c++;
@@ -204,7 +204,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
     if (a0->mConditionKind != 2) {
         return;
     }
-    v23 = func_02027f68(a0, 5);
+    v23 = GetDogStat(a0, 5);
     if (v23 <= GetDogStat5HighLimit(a0)) {
         return;
     }

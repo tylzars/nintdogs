@@ -109,7 +109,7 @@ void EnterTreatState(struct ItemObject *item) {
             for (dogIndex = 0; dogIndex < 3; dogIndex++) {
                 dog = GetDogObject(dogIndex);
                 if (dog != NULL) {
-                    func_02029008(dog, 0x4b, 1);
+                    RequestDogActionIfFree(dog, 0x4b, 1);
                 }
             }
             return;

@@ -16,7 +16,7 @@ static inline void func_ov003_02170878_inline3(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    func_0202911c(a0, (s16) (v1->mId + 0xc), v1->mVariantVotes[0]);
+    RequestDogAction(a0, (s16) (v1->mId + 0xc), v1->mVariantVotes[0]);
 }
 
 void func_ov003_02170878(struct DogObject *a0) {

@@ -54,7 +54,7 @@ static inline void RequestAllDogsAction_inline(s32 action, s32 variant) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {
-            func_02029008(dog, action, variant);
+            RequestDogActionIfFree(dog, action, variant);
         }
     }
 }
@@ -66,7 +66,7 @@ static inline void RequestFirstDogAction_inline(s32 action) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {
-            func_02029008(dog, action, 1);
+            RequestDogActionIfFree(dog, action, 1);
             return;
         }
     }
@@ -79,7 +79,7 @@ static inline void AddAllDogsDriftStat_inline(s32 statIndex) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
-            func_0202801c(dog, statIndex, 1);
+            AddDogDriftStat(dog, statIndex, 1);
         }
     }
 }

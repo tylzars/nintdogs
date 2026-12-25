@@ -31,7 +31,7 @@ static inline void func_ov003_02186254_inline(struct DogObject *a0, s32 a1, s32 
     } else {
         a0->mUnk_b9 = 0;
     }
-    v6 = SetDogTouchActionState(a0, a1) != 0 ? 1 : func_020298c0(a0, a1, 0x1f, 0) != 0;
+    v6 = SetDogTouchActionState(a0, a1) != 0 ? 1 : TryStartDogTouchState(a0, a1, 0x1f, 0) != 0;
     if (v6 != 0) {
         return;
     }
@@ -231,8 +231,8 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         v3 = 1;
     }
     func_ov003_0218a0f0(a0, 1);
-    v4 = func_02028120(a0);
-    v5 = func_02028120(a0);
+    v4 = GetDogScale(a0);
+    v5 = GetDogScale(a0);
     v6 = &(&a0->mTouchPoints[2])[(s16) a6];
     v9 = MUL_FIXED12_ROUNDED_S64(v5, v4);
     if (IsTouchHeldNear(gDogFieldControl, v6, MUL_FIXED12_ROUNDED(v9, 0xcd)) == 0) {
@@ -279,7 +279,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
             }
             break;
     }
-    if (func_020298c0(a0, a1, a4, a5) != 0) {
+    if (TryStartDogTouchState(a0, a1, a4, a5) != 0) {
         return;
     }
     if (v1 != 0) {

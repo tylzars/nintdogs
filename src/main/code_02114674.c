@@ -58,7 +58,7 @@ u8 gDogAcceNarcPathFormat[] = "/DogAcce/%s.narc";
 struct DogAcceManager *gDogAcce;
 
 s32 func_02115060(struct DogObject *a0) {
-    return gBreedDogAcceVariants[func_02028108(a0)];
+    return gBreedDogAcceVariants[GetDogBreed(a0)];
 }
 
 struct DogAcceManager *func_02115050(void) {

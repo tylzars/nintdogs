@@ -175,7 +175,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
         if (action != 0) {
             textVariant = GetDogCommandedSlot(dog);
             AddDogShowTrick(work, round->mKind, action, sub,
-                            (s16) textVariant * 0x3c + (u32) func_0202816c(dog)->mTricks + 0x12);
+                            (s16) textVariant * 0x3c + (u32) GetDogSaveData(dog)->mTricks + 0x12);
         } else {
             lastTrick = LookupActionTrick(work->mUnk_24, work->mUnk_26 & 0xff);
             roundType = round->mKind;

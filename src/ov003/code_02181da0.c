@@ -20,7 +20,7 @@ void UpdateDogMoveAsideState(struct DogObject *dog) {
         func_02025d60(dog);
     }
     UpdateDogWalkToTarget(dog, 0x300);
-    if (func_020298c0(dog, 0, 0x1ff, 0) == 0 && dog->mTurnKind == 0) {
+    if (TryStartDogTouchState(dog, 0, 0x1ff, 0) == 0 && dog->mTurnKind == 0) {
         SetDogState(dog, 0xec);
     }
 }

@@ -16,14 +16,14 @@ void UpdateDogState662(struct DogObject *dog) {
         return;
     }
     if (IsDogAnimFrameAtLeast(dog, 0x14) != 0) {
-        scale = func_02028120(dog);
+        scale = GetDogScale(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
             SetDogState(dog, 0x299);
             return;
         }
     }
     if (IsDogAnimFrameAtLeast(dog, 0x2d) != 0) {
-        scale2 = func_02028120(dog);
+        scale2 = GetDogScale(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4)) {
             SetDogState(dog, 0x297);
             return;
@@ -44,12 +44,12 @@ void UpdateDogState663(struct DogObject *dog) {
     if (UpdateDogBesideTarget(dog, &targetHeight, 0, 0xb5, 0xb8, 0x29a) != 0) {
         return;
     }
-    scale = func_02028120(dog);
+    scale = GetDogScale(dog);
     if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c) + 0xcd0) {
         SetDogState(dog, 0x299);
         return;
     }
-    scale2 = func_02028120(dog);
+    scale2 = GetDogScale(dog);
     if (targetHeight >= MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4) - 0xcd0) {
         return;
     }
@@ -64,7 +64,7 @@ void UpdateDogState664(struct DogObject *dog) {
     if (UpdateDogBesideTarget(dog, &targetHeight, 0, 0xb6, 0xb9, 0x29b) != 0) {
         return;
     }
-    scale = func_02028120(dog);
+    scale = GetDogScale(dog);
     if (targetHeight <= MUL_FIXED12_ROUNDED_S64(scale, 0x1cd4)) {
         return;
     }
@@ -79,7 +79,7 @@ void UpdateDogState665(struct DogObject *dog) {
     if (UpdateDogBesideTarget(dog, &targetHeight, 0, 0xb7, 0xba, 0x29c) != 0) {
         return;
     }
-    scale = func_02028120(dog);
+    scale = GetDogScale(dog);
     if (targetHeight >= MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
         return;
     }
@@ -90,9 +90,9 @@ void UpdateDogState666(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     if (AddDogFrontVelocityBetweenFrames(dog, 0xa, 0x14, MUL_FIXED12_ROUNDED_S64(bodySize, 0x28)) == 0) {
-        bodySize2 = func_02028114(dog);
+        bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityFromFrame(dog, 0x15, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x66));
     }
     EndDogStateAtAnimEnd_inline(dog);
@@ -101,7 +101,7 @@ void UpdateDogState666(struct DogObject *dog) {
 void UpdateDogState667(struct DogObject *dog) {
     s32 bodySize;
 
-    bodySize = func_02028114(dog);
+    bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityFromFrame(dog, 0x15, MUL_FIXED12_ROUNDED_S64(bodySize, 0x66));
     EndDogStateAtAnimEnd_inline(dog);
 }
@@ -194,7 +194,7 @@ void UpdateDogState673To716(struct DogObject *dog, s32 kind) {
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0xf, 0) != 0) {
+    if (TryStartDogAction(dog, 0xf, 0) != 0) {
         SetDogState693Or703_inline(dog, kind);
     } else {
         if (TrySetDogConditionState(dog, NULL) != 0) {
@@ -221,7 +221,7 @@ void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, s32 isDone) {
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
-    if (func_02028714(dog, 0xf, 0) != 0) {
+    if (TryStartDogAction(dog, 0xf, 0) != 0) {
         SetDogState693Or703_inline(dog, kind);
     } else {
         if (TrySetDogConditionState(dog, NULL) != 0) {

@@ -16,7 +16,7 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
     Vec3 otherPos1;
     Vec3 otherPos0;
 
-    reaction = func_0202774c(dog, other);
+    reaction = PickDogReactionAndAdjust(dog, other);
     switch (reaction) {
         case 2:
             roll2 = PickRandomBelow_inline(extraRollRange + 2);
@@ -25,19 +25,19 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                     if (!other) {
                         return FALSE;
                     }
-                    dog->mOtherDogIndex = func_020276f8(other);
+                    dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
                     if (other && GetDogAnimSubPose(dog) == 0) {
-                        dog->mOtherDogIndex = func_020276f8(other);
+                        dog->mOtherDogIndex = GetDogIndex(other);
                         SetDogState(dog, 0x305);
                         return TRUE;
                     }
                     return FALSE;
                 case 2:
                     if (other) {
-                        dog->mOtherDogIndex = func_020276f8(other);
+                        dog->mOtherDogIndex = GetDogIndex(other);
                         level2 = PickDogRandomLevel(dog);
                         switch (level2) {
                             case 0:
@@ -59,8 +59,8 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                     if (!other) {
                         return FALSE;
                     }
-                    func_02027658(other, &otherPos2);
-                    return SetDogDodgeState(dog, &otherPos2, func_020276f8(other));
+                    GetDogPos(other, &otherPos2);
+                    return SetDogDodgeState(dog, &otherPos2, GetDogIndex(other));
             }
             return FALSE;
         case 1:
@@ -70,19 +70,19 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                     if (!other) {
                         return FALSE;
                     }
-                    dog->mOtherDogIndex = func_020276f8(other);
+                    dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
                     if (other && GetDogAnimSubPose(dog) == 0) {
-                        dog->mOtherDogIndex = func_020276f8(other);
+                        dog->mOtherDogIndex = GetDogIndex(other);
                         SetDogState(dog, 0x305);
                         return TRUE;
                     }
                     return FALSE;
                 case 2:
                     if (other) {
-                        dog->mOtherDogIndex = func_020276f8(other);
+                        dog->mOtherDogIndex = GetDogIndex(other);
                         level1 = PickDogRandomLevel(dog);
                         switch (level1) {
                             case 0:
@@ -104,8 +104,8 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                     if (!other) {
                         return FALSE;
                     }
-                    func_02027658(other, &otherPos1);
-                    return SetDogDodgeState(dog, &otherPos1, func_020276f8(other));
+                    GetDogPos(other, &otherPos1);
+                    return SetDogDodgeState(dog, &otherPos1, GetDogIndex(other));
             }
             return FALSE;
         case 0:
@@ -115,12 +115,12 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                     if (!other) {
                         return FALSE;
                     }
-                    dog->mOtherDogIndex = func_020276f8(other);
+                    dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
                     if (other && GetDogAnimSubPose(dog) == 0) {
-                        dog->mOtherDogIndex = func_020276f8(other);
+                        dog->mOtherDogIndex = GetDogIndex(other);
                         SetDogState(dog, 0x305);
                         return TRUE;
                     }
@@ -129,19 +129,19 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                     if (!other) {
                         return FALSE;
                     }
-                    dog->mOtherDogIndex = func_020276f8(other);
+                    dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x306);
                     return TRUE;
                 case 3:
                     if (!other) {
                         return FALSE;
                     }
-                    dog->mOtherDogIndex = func_020276f8(other);
+                    dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x307);
                     return TRUE;
                 case 4:
                     if (other) {
-                        dog->mOtherDogIndex = func_020276f8(other);
+                        dog->mOtherDogIndex = GetDogIndex(other);
                         level0 = PickDogRandomLevel(dog);
                         switch (level0) {
                             case 0:
@@ -163,8 +163,8 @@ BOOL PickDogCondition0OtherDogState(struct DogObject *dog, struct DogObject *oth
                     if (!other) {
                         return FALSE;
                     }
-                    func_02027658(other, &otherPos0);
-                    return SetDogDodgeState(dog, &otherPos0, func_020276f8(other));
+                    GetDogPos(other, &otherPos0);
+                    return SetDogDodgeState(dog, &otherPos0, GetDogIndex(other));
             }
             return FALSE;
     }

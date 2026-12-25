@@ -1563,7 +1563,7 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
     if (data_02154350.mUnk_100 == 0) {
         return;
     }
-    SetMusicTrackMix(func_02027f68(GetDogObject(emitter->mUnk_24), 7));
+    SetMusicTrackMix(GetDogStat(GetDogObject(emitter->mUnk_24), 7));
 }
 
 void ReleaseDogSound(struct DogSoundEmitter *emitter) {

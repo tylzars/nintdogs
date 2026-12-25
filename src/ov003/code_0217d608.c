@@ -52,9 +52,9 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
                 heldDelta1 = -heldDelta1;
             }
             if (heldDelta1 + heldDelta2 > 0xa) {
-                func_02027ed0(dog, 5, 0x1e);
+                AddDogStat(dog, 5, 0x1e);
             } else {
-                func_02027ed0(dog, 5, -0xa);
+                AddDogStat(dog, 5, -0xa);
             }
         }
     }
@@ -89,7 +89,7 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
     if (ClearDogOtherActionEx(dog, pose, setState) != 0) {
         return TRUE;
     }
-    if (IsDogTargetingCamera(dog) == 0 || func_0202a520(dog) != 0) {
+    if (IsDogTargetingCamera(dog) == 0 || IsDogOutOfFocus(dog) != 0) {
         return SetDogPoseEndState(dog, pose);
     }
     if (PickRandomBelow_inline(0x190) != 0) {
@@ -151,7 +151,7 @@ void UpdateDogState525And526(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, (s16) (dog->mEventValue + 7), 1) != 0) {
         return;
     }
-    if (func_0202958c(dog) != 0) {
+    if (TryStartDogBodyTouchState(dog) != 0) {
         return;
     }
     if (PickRandomBelow_inline(0x64) != 0) {
@@ -214,7 +214,7 @@ static inline void UpdateDogState529And530_inline(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, (s16) (dog->mEventValue + 5), 1) != 0) {
         return;
     }
-    if (func_0202938c(dog) != 0) {
+    if (TryStartDogSideTouchState(dog) != 0) {
         return;
     }
     roll = PickRandomBelow_inline(0x32);

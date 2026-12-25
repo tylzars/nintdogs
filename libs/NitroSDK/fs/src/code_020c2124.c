@@ -81,7 +81,7 @@ const struct ItemPickEntry *func_020c260c(struct ItemObject *a0) {
     v1 = a0->mWork;
     v2 = GetDogObject(a0->mStatus.mHolderIndex);
     if (*v1 == NULL) {
-        *v1 = PickRandomItem(func_02027c48(v2), 1, 0);
+        *v1 = PickRandomItem(GetDogPoints(v2), 1, 0);
     }
     return *v1;
 }

@@ -79,7 +79,7 @@ void UpdateDogState1262(struct DogObject *dog) {
 
     isDone = 0;
     isOutside = 0;
-    stamina = func_02027e3c(dog, 3);
+    stamina = GetDogAgilitySkill(dog, 3);
     obstacle = GetDogTargetGroup9Entry(dog);
     if (GetAgilityBarBPath(obstacle, &placement, &path)) {
         if (stamina < 0x3e8) {
@@ -93,8 +93,8 @@ void UpdateDogState1262(struct DogObject *dog) {
                 dog->mLookTargetPos = lastPoint->mUnk_00;
                 dog->mMoveTargetPos = point->mUnk_00;
                 dog->mFaceTargetPos = nextPoint->mUnk_00;
-                speed = func_02028114(dog);
-                if (AccelerateDogToTarget(dog, 0x100, GetDogScoreLevelRow2(dog, func_02027e3c(dog, 3))) <
+                speed = GetDogBodySize(dog);
+                if (AccelerateDogToTarget(dog, 0x100, GetDogScoreLevelRow2(dog, GetDogAgilitySkill(dog, 3))) <
                     MulFixedRounded_inline(speed, 0x1000)) {
                     dog->mStep++;
                     if (dog->mStep >= path->mUnk_02) {
@@ -204,13 +204,13 @@ void UpdateDogState1262(struct DogObject *dog) {
                         }
                         dog->mStateValue3 |= barBit;
                         dog->mStateValue4 = j;
-                        func_02027dd8(dog, 3, 15);
+                        AddDogAgilitySkill(dog, 3, 15);
                     }
                 }
             }
         }
     }
-    func_02029248(dog);
+    ClearDogAction(dog);
     if (isDone != 0 || isOutside != 0) {
         switch (func_ov006_0215e870(dog, obstacle, 1, 1)) {
             case 0:

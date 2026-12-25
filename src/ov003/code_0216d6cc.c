@@ -283,7 +283,7 @@ void func_ov003_0216db24(struct DogObject *a0) {
     a0->mNextAnimIds[2] = 4;
     a0->mWinkKind = 4;
     a0->mSwingKind = 1;
-    v1 = func_02028114(a0);
+    v1 = GetDogBodySize(a0);
     a0->mSpeed = MUL_FIXED12_ROUNDED(v1, -0x400);
     a0->mTurnSpeed = 0x111;
     a0->mDecayFactor = 0x99c;

@@ -45,7 +45,7 @@ static inline void func_ov003_0216f7f8_inline(struct DogObject *a0, s32 a1) {
         SetTutorialDogAction(3);
     }
     SetLearnedTrick(a0->mDogIndex, a0->mLessonTrickIndex);
-    func_02028fd4(a0, 0x57, 1);
+    SetDogAction(a0, 0x57, 1);
     SetDogState(a0, a1);
 }
 

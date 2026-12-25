@@ -80,7 +80,7 @@ void UpdateDogState308(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
+    SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState309(struct DogObject *dog) {
@@ -94,7 +94,7 @@ void UpdateDogState309(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
+    SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState310(struct DogObject *dog) {
@@ -108,7 +108,7 @@ void UpdateDogState310(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
+    SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState311(struct DogObject *dog) {
@@ -122,7 +122,7 @@ void UpdateDogState311(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
+    SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState312(struct DogObject *dog) {
@@ -136,7 +136,7 @@ void UpdateDogState312(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
+    SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState313(struct DogObject *dog) {
@@ -150,7 +150,7 @@ void UpdateDogState313(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
+    SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState314(struct DogObject *dog) {
@@ -164,7 +164,7 @@ void UpdateDogState314(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
+    SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState315(struct DogObject *dog) {
@@ -178,7 +178,7 @@ void UpdateDogState315(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
+    SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState316(struct DogObject *dog) {
@@ -192,5 +192,5 @@ void UpdateDogState316(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
+    SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }

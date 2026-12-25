@@ -45,7 +45,7 @@ static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct ItemObject *a1) {
 void func_020b1ad0(struct DogObject *a0, struct ItemObject *a1) {
     Vec3 b0;
 
-    func_02027658(a0, &b0);
+    GetDogPos(a0, &b0);
     VEC_Subtract(&b0, &a1->mMotion.mPos, &b0);
     if (NormalizeVecUnlessTiny_inline(&b0) == 0) {
         return;

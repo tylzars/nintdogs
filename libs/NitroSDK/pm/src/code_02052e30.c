@@ -18,7 +18,7 @@ s32 func_02053154(struct DogObject *a0) {
         return SetDogState599(a0);
     }
     if (IsDogAnimAtEnd(v1) != 0) {
-        v2 = func_02027700(a0, v1);
+        v2 = PickDogPairReaction(a0, v1);
         switch (v2) {
             case 1:
                 switch (PickRandomBelow_inline(2)) {
@@ -77,7 +77,7 @@ s32 func_02052e30(struct DogObject *a0) {
         SetDogState(a0, 0x28c);
         return 1;
     }
-    v2 = func_02027884(a0, v1);
+    v2 = PickDogReaction(a0, v1);
     switch (v2) {
         case 2:
             v5 = PickRandomBelow_inline(2);
@@ -90,7 +90,7 @@ s32 func_02052e30(struct DogObject *a0) {
             }
             break;
         case 1:
-            v7 = func_020276f8(v1);
+            v7 = GetDogIndex(v1);
             if (IsDogChasing_inline(a0, v7) != 0) {
                 SetDogState(a0, 0x28b);
                 return 1;

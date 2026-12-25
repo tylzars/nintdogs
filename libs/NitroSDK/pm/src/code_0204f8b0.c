@@ -32,7 +32,7 @@ s32 func_0204ff68(struct DogObject *a0) {
 s32 func_0204fd10(struct DogObject *a0, struct DogObject *a1) {
     Vec3 b0;
 
-    func_02027644(a1, &b0);
+    GetDogHeadPos(a1, &b0);
     VEC_Subtract(&b0, &a0->mPos, &b0);
     switch (GetEightWaySector(&b0, &a0->mFrontAxis, &a0->mSideAxis)) {
         case 0:
@@ -103,7 +103,7 @@ s32 func_0204fd10(struct DogObject *a0, struct DogObject *a1) {
 static inline s16 func_0204fb34_inline(struct DogObject *a0, struct DogObject *a1) {
     Vec3 b0;
 
-    func_02027658(a0, &b0);
+    GetDogPos(a0, &b0);
     return MulFixedRounded_inline(b0.x - a1->mPos.x, a1->mSideAxis.x) +
                MulFixedRounded_inline(b0.z - a1->mPos.z, a1->mSideAxis.z) <=
            0;
@@ -124,7 +124,7 @@ s32 func_0204fb34(struct DogObject *a0) {
         SetDogState(a0, 0x2e4);
         return 1;
     }
-    switch (func_02027884(a0, v1)) {
+    switch (PickDogReaction(a0, v1)) {
         case 1:
         case 2:
             if (!func_0204fb34_inline(a0, v1)) {

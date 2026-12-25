@@ -24,7 +24,7 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
     gDogManager->mTouchPos = dog->mPos;
     if (dog->mAction == 9) {
         func_ov006_0215f3e4(dog);
-        func_02029248(dog);
+        ClearDogAction(dog);
         return;
     }
     if (dog->mMoveState == 0) {
@@ -89,7 +89,7 @@ void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWande
     gDogManager->mTouchPos = dog->mPos;
     if (dog->mAction == 9) {
         func_ov006_0215f3e4(dog);
-        func_02029248(dog);
+        ClearDogAction(dog);
         return;
     }
     if (mayChangeWait != 0 && dog->mStateFrames > 0x3c) {
@@ -152,9 +152,9 @@ void UpdateDogState1243(struct DogObject *dog) {
     s32 mayChangeWait;
 
     isPenNear = 0;
-    dogSize = func_02028114(dog);
+    dogSize = GetDogBodySize(dog);
     if (AddDogFrontVelocityBetweenFrames(dog, 0x4d, 0x60, MUL_FIXED12_ROUNDED(dogSize, 0x81)) != 0 ||
-        AddDogFrontVelocityBetweenFrames(dog, 0x74, 0x87, MUL_FIXED12_ROUNDED(func_02028114(dog), 0x81)) != 0) {
+        AddDogFrontVelocityBetweenFrames(dog, 0x74, 0x87, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x81)) != 0) {
         isPenNear = 1;
     }
     mayWander = 0;

@@ -131,7 +131,7 @@ BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
 static inline s32 ScaleByDogSize2(s32 value, struct DogObject *dog) {
     s32 dogSize;
 
-    dogSize = func_02028120(dog);
+    dogSize = GetDogScale(dog);
     return MUL_FIXED12_ROUNDED(dogSize, value);
 }
 
@@ -152,7 +152,7 @@ void EnterShowerItemState(struct ItemObject *item) {
             ShowItem(item);
             work->mDogIndex = func_020c2b8c(-1);
             item->mHitRadius = MulFixedRounded_inline(
-                gShowerHitRadius, func_02028120(GetDogObject(((struct ShowerWork *) item->mWork)->mDogIndex)));
+                gShowerHitRadius, GetDogScale(GetDogObject(((struct ShowerWork *) item->mWork)->mDogIndex)));
             scale = ScaleByDogSize2(gShowerScale, GetDogObject(work->mDogIndex));
             item->mModelObject.mScale.x = scale;
             item->mModelObject.mScale.y = scale;
@@ -178,10 +178,10 @@ void UpdateShowerItemState2(struct ItemObject *item) {
     work = item->mWork;
     GetFieldControl(item->mStatus.mUnk_10);
     dog = GetDogObject(work->mDogIndex);
-    func_02027658(dog, &dogPos);
+    GetDogPos(dog, &dogPos);
     targetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     distance = VEC_Distance(&targetPos, &dogPos);
-    distance -= MulFixedRounded_inline(gShowerPlaneOffset, func_02028120(dog));
+    distance -= MulFixedRounded_inline(gShowerPlaneOffset, GetDogScale(dog));
     func_020b2748(item, distance);
     {
         Vec3 axis = {0x1000, 0, 0};
@@ -240,13 +240,13 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     planeNormal.x = 0;
     planeNormal.y = 0;
     planeNormal.z = 0x1000;
-    func_02027658(dog, &dogPos);
-    AddScaledVec3(MulFixedRounded_inline(gShowerPlaneOffset, func_02028120(dog)), &planeNormal, &dogPos, &planePos);
+    GetDogPos(dog, &dogPos);
+    AddScaledVec3(MulFixedRounded_inline(gShowerPlaneOffset, GetDogScale(dog)), &planeNormal, &dogPos, &planePos);
     GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePos, &planeNormal);
     if (item->mMotion.mPos.y <
-        MulFixedRounded_inline(gShowerHitRadius, func_02028120(GetDogObject(GetShowerWork(item)->mDogIndex)))) {
+        MulFixedRounded_inline(gShowerHitRadius, GetDogScale(GetDogObject(GetShowerWork(item)->mDogIndex)))) {
         item->mMotion.mPos.y =
-            MulFixedRounded_inline(gShowerHitRadius, func_02028120(GetDogObject(GetShowerWork(item)->mDogIndex)));
+            MulFixedRounded_inline(gShowerHitRadius, GetDogScale(GetDogObject(GetShowerWork(item)->mDogIndex)));
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
         PlayItemSound(&item->mSound, 5);
@@ -304,15 +304,15 @@ void UpdateShowerItemState3(struct ItemObject *item) {
         splashNormal.x = 0;
         splashNormal.y = 0;
         splashNormal.z = 0x1000;
-        func_02027658(dog, &splashPlanePos);
-        splashPlanePos.z += MulFixedRounded_inline(gShowerSplashOffset, func_02028120(dog));
+        GetDogPos(dog, &splashPlanePos);
+        splashPlanePos.z += MulFixedRounded_inline(gShowerSplashOffset, GetDogScale(dog));
         ComputeLinePlanePoint(&splashPos, sprayStart, sprayEnd, &splashPlanePos, &splashNormal);
         work->mSplashEmitter->mUnk_1c &= ~2;
         splash = work->mSplashEmitter;
         splash->mUnk_20.x = splashPos.x + splash->mUnk_18->mHeader->mPositionOffset.x;
         splash->mUnk_20.y = splashPos.y + splash->mUnk_18->mHeader->mPositionOffset.y;
         splash->mUnk_20.z = splashPos.z + splash->mUnk_18->mHeader->mPositionOffset.z;
-        work->mSplashEmitter->mUnk_54 = (s16) func_02028120(dog);
+        work->mSplashEmitter->mUnk_54 = (s16) GetDogScale(dog);
         PlayAreaLoopSoundAt(2, &splashPos);
     } else {
         work->mWaterAlpha -= 2;

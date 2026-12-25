@@ -37,7 +37,7 @@ void UpdateDogState1167(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            func_0202afa0(dog, &offset);
+            StartDogSideState1175(dog, &offset);
             return;
         }
     }
@@ -65,7 +65,7 @@ void UpdateDogState1168(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            func_0202afa0(dog, &offset);
+            StartDogSideState1175(dog, &offset);
             return;
         }
     }
@@ -93,7 +93,7 @@ void UpdateDogState1169(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            func_0202afa0(dog, &offset);
+            StartDogSideState1175(dog, &offset);
             return;
         }
     }
@@ -118,7 +118,7 @@ void UpdateDogState1170(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            func_0202afa0(dog, &offset);
+            StartDogSideState1175(dog, &offset);
             return;
         }
     }
@@ -143,7 +143,7 @@ void UpdateDogState1171(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            func_0202afa0(dog, &offset);
+            StartDogSideState1175(dog, &offset);
             return;
         }
     }
@@ -171,7 +171,7 @@ void UpdateDogState1172(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            func_0202afa0(dog, &offset);
+            StartDogSideState1175(dog, &offset);
             return;
         }
     }
@@ -199,7 +199,7 @@ void UpdateDogState1173(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            func_0202afa0(dog, &offset);
+            StartDogSideState1175(dog, &offset);
             return;
         }
     }
@@ -224,7 +224,7 @@ void UpdateDogState1174(struct DogObject *dog) {
     offset = dog->mEventVector;
     if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
         if (PickRandomBelow_inline(0xb4) == 0) {
-            func_0202afa0(dog, &offset);
+            StartDogSideState1175(dog, &offset);
             return;
         }
     }

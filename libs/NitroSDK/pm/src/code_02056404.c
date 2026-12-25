@@ -9,7 +9,7 @@ s32 func_020568c4(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
     struct DogObject *v6;
 
-    v1 = func_0202774c(a0, a1);
+    v1 = PickDogReactionAndAdjust(a0, a1);
     switch (v1) {
         case 2:
             switch (PickRandomBelow_inline(3)) {
@@ -42,7 +42,7 @@ s32 func_020568c4(struct DogObject *a0, struct DogObject *a1) {
 s32 func_02056404(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
 
-    v1 = func_0202774c(a0, a1);
+    v1 = PickDogReactionAndAdjust(a0, a1);
     switch (v1) {
         case 2:
             switch (PickRandomBelow_inline(3)) {

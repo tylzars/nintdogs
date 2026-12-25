@@ -177,7 +177,7 @@ u16 *GetVoiceMessageInsert(s32 tag, s32 a1) {
 
     text = NULL;
     if (tag == 0x30000) {
-        text = FindFriendByDogOwner(func_0202816c(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
+        text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
     }
     return text;
 }
@@ -336,7 +336,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
                     dog = GetDogObject(guestSlot);
                     break;
             }
-            text = func_0202816c(dog)->mName;
+            text = GetDogSaveData(dog)->mName;
         }
     } else if (variant == 1) {
         messageFile = data_02159e30->mUnk_04[13];

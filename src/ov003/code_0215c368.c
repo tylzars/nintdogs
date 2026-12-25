@@ -90,7 +90,7 @@ static inline void func_ov003_0215c7f0_inline(struct DogObject *a0, s32 a1) {
     func_02025594(a0);
     RequestDogActionCamera(a0, a1);
     b4.mUnk_00 = a0->mHeadPos;
-    v1 = func_02028120(a0);
+    v1 = GetDogScale(a0);
     v2 = &b4;
     b4.mUnk_00.y = b4.mUnk_00.y + MUL_FIXED12_ROUNDED_S64(v1, 0x1ccd);
     a0->mEventVector = v2->mUnk_00;

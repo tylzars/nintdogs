@@ -239,13 +239,13 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
     message = &draft;
     if (HasUntouchedRoadEffect() != 0) {
         ClearUntouchedRoadEffects();
-    } else if ((gNpcMessageDoneFlags & 1) == 0 && func_02027f68(dog, 3) == 0x2710) {
+    } else if ((gNpcMessageDoneFlags & 1) == 0 && GetDogStat(dog, 3) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 1;
         gNpcMessageDoneFlags |= 1;
-    } else if ((gNpcMessageDoneFlags & 2) == 0 && func_02027f68(dog, 4) == 0x2710) {
+    } else if ((gNpcMessageDoneFlags & 2) == 0 && GetDogStat(dog, 4) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 2;
         gNpcMessageDoneFlags |= 2;
-    } else if ((gNpcMessageDoneFlags & 4) == 0 && func_02027f68(dog, 7) == 0) {
+    } else if ((gNpcMessageDoneFlags & 4) == 0 && GetDogStat(dog, 7) == 0) {
         message->mMessageId.mMessageId = baseId + 3;
         gNpcMessageDoneFlags |= 4;
     } else {
@@ -253,7 +253,7 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
             message->mMessageId.mMessageId = baseId + 4;
             switch (npcIndex) {
                 case 0:
-                    dogValue = func_020280a0(draft.mDog, 3);
+                    dogValue = GetDogTrait(draft.mDog, 3);
                     valueVariant = dogValue < 2 ? 0 : dogValue < 4 ? 1 : 2;
                     draft.mMessageId.mVariant = valueVariant;
                     break;
@@ -273,7 +273,7 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
                     PickNpcMessageRecord(&draft);
                     break;
                 case 6:
-                    dogScale = func_02028120(draft.mDog);
+                    dogScale = GetDogScale(draft.mDog);
                     scaleVariant = dogScale < 0xccc ? 2 : dogScale < 0x1199;
                     draft.mMessageId.mVariant = scaleVariant;
                     break;
@@ -320,7 +320,7 @@ void func_0210ab30(struct NpcMessage *message) {
     u32 value;
     s32 variant;
 
-    value = func_02027c48(message->mDog);
+    value = GetDogPoints(message->mDog);
     variant = value < 0x12c ? 0 : value < 0x3e8 ? 1 : value < 0x7d0 ? 2 : value < 0x1388 ? 3 : value < 0x2710 ? 4 : 5;
     message->mMessageId.mVariant = variant;
 }
@@ -338,7 +338,7 @@ void func_0210aa68(struct NpcMessage *message) {
     s32 value;
     s32 variant;
 
-    value = func_02027f68(message->mDog, 7);
+    value = GetDogStat(message->mDog, 7);
     variant = value == 0 ? 0 : value <= 0xbb8 ? 1 : value <= 0x1770 ? 2 : value <= 0x2328 ? 3 : 4;
     message->mMessageId.mVariant = variant;
 }
@@ -354,7 +354,7 @@ void PickNpcMessageRecord(struct NpcMessage *message) {
     s32 passed;
     struct RecordPick *pick;
 
-    dogData = func_0202816c(message->mDog);
+    dogData = GetDogSaveData(message->mDog);
     usedCount = 0;
     picks[0].mRecord = &dogData->mDiscDogRecord.mUnk_00;
     picks[1].mRecord = &dogData->mAgilityRecord.mUnk_00;
@@ -466,12 +466,12 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
                     dog = GetDogObject(flaggedIndex);
                     break;
             }
-            text = func_0202816c(dog)->mName;
+            text = GetDogSaveData(dog)->mName;
             break;
         case 0x30005:
             text = NULL;
             wordTexts = data_02159e30->mUnk_04[0];
-            wordKind = func_020280f0(GetDogObject(info->mUnk_0e));
+            wordKind = GetDogSex(GetDogObject(info->mUnk_0e));
             switch (wordKind) {
                 case 0:
                     text = func_020cbbe8(wordTexts, 0x546, tagIndex);
@@ -491,7 +491,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
                     breedDog = GetDogObject(flaggedIndex);
                     break;
             }
-            text = func_020cac38(func_0202816c(breedDog)->mBreed);
+            text = func_020cac38(GetDogSaveData(breedDog)->mBreed);
             break;
         case 0x3000e:
             recordIndex = gRecordIndex;

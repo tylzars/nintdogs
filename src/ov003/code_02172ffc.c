@@ -15,7 +15,7 @@ void UpdateDogState945(struct DogObject *dog) {
     s32 pushed;
 
     notPushed = 1;
-    scale = func_02028114(dog);
+    scale = GetDogBodySize(dog);
     pushed = AddDogFrontVelocityBetweenFrames(dog, 5, 0x11, MUL_FIXED12_ROUNDED_S64(scale, -0x276));
     if (pushed != 0) {
         notPushed = 0;
@@ -38,7 +38,7 @@ static inline void UpdateDogState947And948_inline(struct DogObject *dog) {
     s32 inRange;
 
     if (IsDogAnimFrame(dog, 3) != 0) {
-        scale = func_02028114(dog);
+        scale = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED_S64(scale, -0x20);
         dog->mVelocity.y = -(dog->mGravity << 3);
     }
@@ -67,7 +67,7 @@ void UpdateDogState949(struct DogObject *dog) {
 void UpdateDogState950(struct DogObject *dog) {
     s32 scale;
 
-    scale = func_02028114(dog);
+    scale = GetDogBodySize(dog);
     AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
     if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
         return;
@@ -81,7 +81,7 @@ void UpdateDogState950(struct DogObject *dog) {
 void UpdateDogState951(struct DogObject *dog) {
     s32 scale;
 
-    scale = func_02028114(dog);
+    scale = GetDogBodySize(dog);
     AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
     if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
         return;

@@ -120,7 +120,7 @@ void EnterWalkItemState(struct ItemObject *item) {
             item->mMotion.mPos.y = gWalkItemRadii[item->mStatus.mKind - 0x72] + 0xfffffe66;
             dog = GetDogObject(gWalkRun->mUnk_02);
             if (dog != NULL) {
-                scale = func_02028114(dog);
+                scale = GetDogBodySize(dog);
             }
             item->mMotion.mPos.z = -MUL_FIXED12_ROUNDED(scale, 0x6800);
             return;

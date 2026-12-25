@@ -191,12 +191,12 @@ static inline void func_020b50d0_inline(struct Unk020b8774B *a0, Vec3 *a1, s32 a
     a0->mUnk_00 = *a1;
     a0->mUnk_00.y = v3;
     func_020b2a54(v4, &a0->mUnk_0c);
-    v5 = func_02028120(v4);
+    v5 = GetDogScale(v4);
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v2, v5);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v6 = func_02028120(v4);
+    v6 = GetDogScale(v4);
     v7 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v1, v6), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v7 * 0x1680000 + 0x80000) >> 20);
 }
@@ -283,12 +283,12 @@ void func_020b52f4(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_00 = *a1;
     a0->mUnk_00.y = v3;
     func_020b2a54(v4, &a0->mUnk_0c);
-    v5 = func_02028120(v4);
+    v5 = GetDogScale(v4);
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v2, v5);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v6 = func_02028120(v4);
+    v6 = GetDogScale(v4);
     v7 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v1, v6), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v7 * 0x1680000 + 0x80000) >> 20);
 }
@@ -437,7 +437,7 @@ void func_020b450c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     for (v7 = 0; v7 < 3; v7++) {
         v8 = GetDogObject((s16) v7);
         if (v8 != 0) {
-            v9 = func_02028120(v8);
+            v9 = GetDogScale(v8);
             if (v6 > v9) {
                 v6 = v9;
             }
@@ -508,7 +508,7 @@ void func_020b43d0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v5 = GetCameraViewDistance();
-    v6 = func_02028120(GetDogObject(a3)) << 1;
+    v6 = GetDogScale(GetDogObject(a3)) << 1;
     v7 = v6 / 2 << 1;
     v8 = data_0213ed14;
     a0->mUnk_00.y = data_0213ed18 + MUL_FIXED12_ROUNDED(v8, v7);
@@ -531,7 +531,7 @@ void func_020b4310(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v3 = func_02028120(v1);
+    v3 = GetDogScale(v1);
     v4 = func_02068654(FX_Div(func_020b4310_inline(v3), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v4 * 0x1680000 + 0x80000) >> 20);
 }
@@ -571,7 +571,7 @@ void func_020b410c(struct Unk020b8774B *a0, s32 a1) {
     v1 = GetDogObject(a1);
     func_020b2a54(v1, &a0->mUnk_0c);
     v2 = data_0213ed0c;
-    v3 = func_02028120(v1);
+    v3 = GetDogScale(v1);
     func_020b780c(&a0->mUnk_00, &a0->mUnk_0c, MUL_FIXED12_ROUNDED(v3, v2), 0, data_02155620);
     a0->mUnk_00.y = data_02155630;
     v5 = a0->mUnk_00.z;
@@ -720,7 +720,7 @@ void func_020b3cd8(void *a0, s32 a1, struct ItemObject *a2, s32 a3) {
     b56.z = 0;
     func_020b780c(&b20, &b56, gField->mUnk_0c, 0, v2);
     b20.y = data_02155624;
-    func_02027658(v1, &b32);
+    GetDogPos(v1, &b32);
     v3 = &b44;
     *v3 = a2->mMotion.mPos;
     func_020b3ea4(a0, &b32, 0x1000, v3, 0xa000, (struct Unk020b8774B *) (&b20), a3, 0xa000, 0x3c000);
@@ -809,7 +809,7 @@ void func_020b3a08(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v5 = GetCameraViewDistance();
-    v7 = (func_02028120(GetDogObject(a3)) << 1) / 2;
+    v7 = (GetDogScale(GetDogObject(a3)) << 1) / 2;
     v8 = data_0213ec80;
     v9 = MUL_FIXED12_ROUNDED(v7, v8);
     v10 = data_0213ecf8;
@@ -849,7 +849,7 @@ void func_020b382c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
     b12.x = v5;
     b12.z = a1->z;
     AddScaledVec3(v3, &b0, &b12, &a0->mUnk_00);
-    v7 = func_02028120(v2);
+    v7 = GetDogScale(v2);
     a0->mUnk_00.y = data_0213ecec + MUL_FIXED12_ROUNDED(data_0213ecf0, v7);
     v8 = data_0213ece8;
     b24.x = -a1->x;
@@ -866,7 +866,7 @@ void func_020b382c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v12 = (func_02028120(v2) << 1) / 2;
+    v12 = (GetDogScale(v2) << 1) / 2;
     v13 = data_0213ece0;
     v14 = FX_Atan2Idx(FX_Div(MUL_FIXED12_ROUNDED(v12, v13), a2), v1);
     a0->mUnk_24 = (s32) (((s64) v14 * 0x1680000 + 0x80000) >> 20);
@@ -1026,29 +1026,29 @@ void func_020b31c4(struct Unk020b8774B *a0, s32 a1) {
 
     v1 = GetDogObject(a1);
     v2 = data_0213ec9c;
-    v3 = func_02028120(v1);
+    v3 = GetDogScale(v1);
     v5 = data_0213eca0 + MUL_FIXED12_ROUNDED(v3, v2);
     v4 = data_0213eca4;
-    v6 = func_02028120(v1);
+    v6 = GetDogScale(v1);
     v7 = data_0213eca8 + MUL_FIXED12_ROUNDED(v6, v4);
     a0->mUnk_00.x = data_0215562c;
     a0->mUnk_00.y = v7;
     a0->mUnk_00.z = v5;
-    func_02027658(v1, &a0->mUnk_0c);
+    GetDogPos(v1, &a0->mUnk_0c);
     v8 = a0->mUnk_0c.x;
     v9 = data_0213ec98;
     a0->mUnk_0c.x = MUL_FIXED12_ROUNDED(v8, v9);
     v10 = data_0213ec90;
-    v11 = func_02028120(v1);
+    v11 = GetDogScale(v1);
     a0->mUnk_0c.y = data_0213ec94 + MUL_FIXED12_ROUNDED(v11, v10);
     a0->mUnk_0c.z = 0;
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v12 = data_0213ec9c;
-    v13 = func_02028120(v1);
+    v13 = GetDogScale(v1);
     v14 = data_0213ec88;
-    v15 = func_02028120(v1);
+    v15 = GetDogScale(v1);
     v16 = func_02068654(
         FX_Div(data_0213ec8c + MUL_FIXED12_ROUNDED(v15, v14), data_0213eca0 + MUL_FIXED12_ROUNDED(v13, v12)));
     a0->mUnk_24 = (s32) (((s64) v16 * 0x1680000 + 0x80000) >> 20);
@@ -1091,10 +1091,10 @@ void func_020b300c(struct Unk020b8774B *a0, s32 a1) {
     v1 = GetDogObject(a1);
     func_020b2a54(v1, &a0->mUnk_0c);
     v2 = data_0213ec60;
-    v3 = func_02028120(v1);
+    v3 = GetDogScale(v1);
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v3, v2);
     v4 = data_0213ec68;
-    v5 = func_02028120(v1);
+    v5 = GetDogScale(v1);
     v6 = a0->mUnk_0c.z + MUL_FIXED12_ROUNDED(v5, v4);
     v7 = data_0213ec6c;
     a0->mUnk_00.x = a0->mUnk_0c.x;
@@ -1104,7 +1104,7 @@ void func_020b300c(struct Unk020b8774B *a0, s32 a1) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v8 = data_0213ec64;
-    v9 = func_02028120(v1);
+    v9 = GetDogScale(v1);
     v10 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v9, v8), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v10 * 0x1680000 + 0x80000) >> 20);
 }
@@ -1129,19 +1129,19 @@ void func_020b2ea8(struct Unk020b8774B *a0, s32 a1) {
     a0->mUnk_00.y = v3;
     a0->mUnk_00.z = v2;
     func_020b2a54(v1, &a0->mUnk_0c);
-    func_02027658(v1, &a0->mUnk_0c);
-    func_02027680(v1, &b0);
+    GetDogPos(v1, &a0->mUnk_0c);
+    GetDogFrontAxis(v1, &b0);
     v4 = data_0213ec50;
-    v5 = func_02028120(v1);
+    v5 = GetDogScale(v1);
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v5, v4);
     v6 = data_0213ec4c;
-    v7 = func_02028120(v1);
+    v7 = GetDogScale(v1);
     AddScaledVec3(MUL_FIXED12_ROUNDED(v7, v6), &b0, &a0->mUnk_0c, &a0->mUnk_0c);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v9 = data_0213ec54;
-    v10 = func_02028120(v1);
+    v10 = GetDogScale(v1);
     v11 = func_02068654(FX_Div(MUL_FIXED12_ROUNDED(v10, v9), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v11 * 0x1680000 + 0x80000) >> 20);
 }
@@ -1216,7 +1216,7 @@ s32 func_020b2c40(Vec3 *a0) {
     for (v2 = 0; v2 < 3; v2++) {
         v4 = GetDogObject(v2);
         if (v4 != 0 && GetDogCameraSkipBit(v4) == 0) {
-            func_02027658(v4, &b0);
+            GetDogPos(v4, &b0);
             VEC_Add(&b0, a0, a0);
             v1++;
         }
@@ -1251,8 +1251,8 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
     for (v4 = 0; v4 < 3; v4++) {
         v6 = GetDogObject(v4);
         if (v6 != 0 && GetDogCameraSkipBit(v6) == 0) {
-            func_02027658(v6, &b16);
-            v7 = func_02028120(v6);
+            GetDogPos(v6, &b16);
+            v7 = GetDogScale(v6);
             b16.y += MUL_FIXED12_ROUNDED(v7, 0x2000);
             VEC_Subtract(&b16, a2, &b4);
             v8 = VEC_DotProduct(&b4, a4);
@@ -1272,7 +1272,7 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
 s32 func_020b2af4(s32 a0) {
     s32 v1;
 
-    v1 = func_02028120(GetDogObject(a0));
+    v1 = GetDogScale(GetDogObject(a0));
     return MUL_FIXED12_ROUNDED(v1, 0x3000);
 }
 
@@ -1283,12 +1283,12 @@ void func_020b2a54(struct DogObject *a0, Vec3 *a1) {
     s32 v4;
     Vec3 b0;
 
-    func_02027658(a0, a1);
-    func_02027680(a0, &b0);
+    GetDogPos(a0, a1);
+    GetDogFrontAxis(a0, &b0);
     v1 = data_0213ec38;
-    v2 = func_02028120(a0);
+    v2 = GetDogScale(a0);
     a1->y += MUL_FIXED12_ROUNDED(v2, v1);
     v3 = data_0213ec3c;
-    v4 = func_02028120(a0);
+    v4 = GetDogScale(a0);
     AddScaledVec3(MUL_FIXED12_ROUNDED(v4, v3), &b0, a1, a1);
 }

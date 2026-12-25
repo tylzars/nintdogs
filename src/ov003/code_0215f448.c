@@ -23,7 +23,7 @@ void func_ov003_0215fe78(struct DogObject *a0) {
     func_02025538(a0);
     RequestDogActionCamera(a0, data_02139dd0[14]);
     b4.mUnk_00 = a0->mHeadPos;
-    v1 = func_02028120(a0);
+    v1 = GetDogScale(a0);
     v2 = &b4;
     b4.mUnk_00.y += MUL_FIXED12_ROUNDED_S64(v1, 0x1ccd);
     a0->mEventVector = v2->mUnk_00;

@@ -96,8 +96,8 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     b60 = *a1;
     func_020b7674(&b48, &b36, &b24, &b60, &b12);
     func_020b2b3c(&b4, &b6, &b60, &b24, &b48);
-    func_02027658(GetDogObject(b4), &b72);
-    func_02027658(GetDogObject(b6), &b84);
+    GetDogPos(GetDogObject(b4), &b72);
+    GetDogPos(GetDogObject(b6), &b84);
     v3 = GetDogObject(b4);
     v4 = GetDogObject(b6);
     GetDogVelocity(v3, &b144);

@@ -195,13 +195,13 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
     if (v1 && func_02115354(v1) == -1) {
         v7 = data_02132514;
         v2 = v7->mJointIndex;
-        v3 = func_02028108(v1);
-        v4 = func_02028120(v1);
+        v3 = GetDogBreed(v1);
+        v4 = GetDogScale(v1);
         if (v2 == 0xb) {
-            func_0202761c(v1, &b0[0]);
+            GetDogNeckPos(v1, &b0[0]);
         }
         if (v2 == 0xc) {
-            func_02027644(v1, &b0[0]);
+            GetDogHeadPos(v1, &b0[0]);
         }
         GetDogJointRotation(v1, &a0->mUnk_00.mModelMtx, v2);
         SetVec3_inline(&b0[1], a0->mUnk_00.mModelMtx.mRows[0].x, a0->mUnk_00.mModelMtx.mRows[0].y,

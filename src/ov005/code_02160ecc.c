@@ -133,7 +133,7 @@ void UpdateBath(void) {
         gBath->mUnk_2c += gBath->mUnk_30[washedPart];
         gBath->mUnk_2c += gBath->mUnk_48[washedPart];
     }
-    func_02027f30(dog, 7, gBath->mUnk_2c);
+    SetDogStat(dog, 7, gBath->mUnk_2c);
     bathWork = gBath;
     for (doneCount = 0; doneCount < 6; doneCount++) {
         if (bathWork->mUnk_30[doneCount] < bathWork->mUnk_3c[doneCount]) {
@@ -237,7 +237,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
 
     switch (emitterPoint) {
         case 0:
-            dogSize = func_02028120(dog);
+            dogSize = GetDogScale(dog);
             GetDogJointWorldMtx(dog, &boneMtx0, 0xb);
             SetVec3_inline(outPos, boneMtx0.mRows[3].x, boneMtx0.mRows[3].y, boneMtx0.mRows[3].z);
             boneAxis0.x = boneMtx0.mRows[0].x;
@@ -246,7 +246,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint0Offset, dogSize), &boneAxis0, outPos, outPos);
             return;
         case 1:
-            dogSize = func_02028120(dog);
+            dogSize = GetDogScale(dog);
             GetDogJointWorldMtx(dog, &boneMtx1, 0xb);
             SetVec3_inline(outPos, boneMtx1.mRows[3].x, boneMtx1.mRows[3].y, boneMtx1.mRows[3].z);
             boneAxis1.x = boneMtx1.mRows[0].x;
@@ -255,7 +255,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint1Offset, dogSize), &boneAxis1, outPos, outPos);
             return;
         case 2:
-            dogSize = func_02028120(dog);
+            dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx2);
             sideAxis2.x = headMtx2.mRows[0].x;
             sideAxis2.y = headMtx2.mRows[0].y;
@@ -272,7 +272,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetZ, dogSize), &frontAxis2, outPos, outPos);
             return;
         case 3:
-            dogSize = func_02028120(dog);
+            dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx3);
             sideAxis3.x = headMtx3.mRows[0].x;
             sideAxis3.y = headMtx3.mRows[0].y;
@@ -289,7 +289,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetZ, dogSize), &frontAxis3, outPos, outPos);
             return;
         case 4:
-            dogSize = func_02028120(dog);
+            dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx4);
             headAxis4.x = headMtx4.mRows[1].x;
             headAxis4.y = headMtx4.mRows[1].y;
@@ -298,7 +298,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint4Offset, dogSize), &headAxis4, outPos, outPos);
             return;
         case 5:
-            dogSize = func_02028120(dog);
+            dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx5);
             headAxis5.x = headMtx5.mRows[1].x;
             headAxis5.y = headMtx5.mRows[1].y;
@@ -307,13 +307,13 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint4Offset, dogSize), &headAxis5, outPos, outPos);
             return;
         case 6:
-            dogSize = func_02028120(dog);
+            dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx6);
             func_020275e0(dog, &offset);
             headMtx6.mRows[3].x = offset.x;
             headMtx6.mRows[3].y = offset.y;
             headMtx6.mRows[3].z = offset.z;
-            offset = gBathPoint6Offsets[func_02028108(dog)];
+            offset = gBathPoint6Offsets[GetDogBreed(dog)];
             offset.x = MUL_FIXED12_ROUNDED(offset.x, dogSize);
             offset.y = MUL_FIXED12_ROUNDED(offset.y, dogSize);
             offset.z = MUL_FIXED12_ROUNDED(offset.z, dogSize);
@@ -350,7 +350,7 @@ void GetBathPart5Sphere(void *dog, Vec3 *outPos, s32 *outRadius) {
     Vec3 upAxis;
     Vec3 frontAxis;
 
-    dogSize = func_02028120(dog);
+    dogSize = GetDogScale(dog);
     GetDogModelMtx(dog, &dogMtx);
     rowXy = dogMtx.mRows[0].y;
     sideAxis.x = dogMtx.mRows[0].x;
@@ -382,7 +382,7 @@ void GetBathPart5Sphere(void *dog, Vec3 *outPos, s32 *outRadius) {
     func_020275a4(dog, &endPos);
     VEC_Subtract(&endPos, &startPos, &along);
     AddScaledVec3(0x800, &along, &startPos, outPos);
-    sizeNow = func_02028120(dog);
+    sizeNow = GetDogScale(dog);
     radiusScale = gBathPart5RadiusScale;
     *outRadius = MUL_FIXED12_ROUNDED(radiusScale, sizeNow);
 }
@@ -413,7 +413,7 @@ void GetBathPart6Sphere(void *dog, Vec3 *outPos, s32 *outRadius) {
     Vec3 upAxis;
     Vec3 frontAxis;
 
-    dogSize = func_02028120(dog);
+    dogSize = GetDogScale(dog);
     GetDogModelMtx(dog, &dogMtx);
     rowXy = dogMtx.mRows[0].y;
     sideAxis.x = dogMtx.mRows[0].x;
@@ -445,7 +445,7 @@ void GetBathPart6Sphere(void *dog, Vec3 *outPos, s32 *outRadius) {
     func_02027590(dog, &endPos);
     VEC_Subtract(&endPos, &startPos, &along);
     AddScaledVec3(0x800, &along, &startPos, outPos);
-    sizeNow = func_02028120(dog);
+    sizeNow = GetDogScale(dog);
     radiusScale = gBathPart5RadiusScale;
     *outRadius = MUL_FIXED12_ROUNDED(radiusScale, sizeNow);
 }
@@ -485,14 +485,14 @@ void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
     switch (part) {
         case 0:
             func_02027608(dog, outPos);
-            *outRadius = MUL_FIXED12_ROUNDED(gBathPart0RadiusScale, func_02028120(dog));
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart0RadiusScale, GetDogScale(dog));
             return;
         case 1:
             func_020275e0(dog, outPos);
-            *outRadius = MUL_FIXED12_ROUNDED(gBathPart1RadiusScale, func_02028120(dog));
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart1RadiusScale, GetDogScale(dog));
             return;
         case 2:
-            dogSize = func_02028120(dog);
+            dogSize = GetDogScale(dog);
             GetDogModelMtx(dog, &headMtx);
             frontY = headMtx.mRows[2].y;
             frontAxis.x = headMtx.mRows[2].x;
@@ -502,7 +502,7 @@ void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
             func_020275cc(dog, outPos);
             offsetScale = gBathPart2OffsetScale;
             AddScaledVec3(MUL_FIXED12_ROUNDED(offsetScale, dogSize), &frontAxis, outPos, outPos);
-            *outRadius = MUL_FIXED12_ROUNDED(gBathPart2RadiusScale, func_02028120(dog));
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart2RadiusScale, GetDogScale(dog));
             return;
         case 3:
             GetDogJointWorldMtx(dog, &boneMtx3, 3);
@@ -519,7 +519,7 @@ void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
             bonePos4.z = endZ;
             VEC_Subtract(&bonePos4, &bonePos3, &along3);
             AddScaledVec3(0x800, &along3, &bonePos3, outPos);
-            *outRadius = MUL_FIXED12_ROUNDED(gBathPart3RadiusScale, func_02028120(dog));
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart3RadiusScale, GetDogScale(dog));
             return;
         case 4:
             GetDogJointWorldMtx(dog, &boneMtx7, 7);
@@ -536,7 +536,7 @@ void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
             bonePos8.z = endZ4;
             VEC_Subtract(&bonePos8, &bonePos7, &along4);
             AddScaledVec3(0x800, &along4, &bonePos7, outPos);
-            *outRadius = MUL_FIXED12_ROUNDED(gBathPart3RadiusScale, func_02028120(dog));
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart3RadiusScale, GetDogScale(dog));
             return;
         case 5:
             GetBathPart5Sphere(dog, outPos, outRadius);
@@ -555,7 +555,7 @@ void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
             outPos->x = tailMtx.mRows[3].x;
             outPos->y = posY;
             outPos->z = posZ;
-            *outRadius = MUL_FIXED12_ROUNDED(gBathPart7RadiusScale, func_02028120(dog));
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart7RadiusScale, GetDogScale(dog));
             return;
         default:
             return;
@@ -714,16 +714,16 @@ void UpdateBathEmitter42(struct Unk02081174 *emitter) {
     axisZ = dogMtx.mRows[2].z;
     frontAxis.y = axisY;
     frontAxis.z = axisZ;
-    dogSize = func_02028120(dog);
+    dogSize = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(dogSize, 0x800), &frontAxis, &basePos, &endPos);
     func_02027608(dog, &startPos);
-    sizeForEnd = func_02028120(dog);
+    sizeForEnd = GetDogScale(dog);
     endPos.z += MUL_FIXED12_ROUNDED(sizeForEnd, 0x800);
-    sizeForStart = func_02028120(dog);
+    sizeForStart = GetDogScale(dog);
     startPos.z += MUL_FIXED12_ROUNDED(sizeForStart, 0x800);
     SPLUtil_SetCylinderEmitterDir(emitter, &endPos, &startPos);
-    sizeForRadius = func_02028120(dog);
-    radiusScale = gBathPoint6RadiusScales[func_02028108(dog)];
+    sizeForRadius = GetDogScale(dog);
+    radiusScale = gBathPoint6RadiusScales[GetDogBreed(dog)];
     emitter->mUnk_44 = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
     emitter->mUnk_54 = gBathEmitters->mParticleScale;
 }
@@ -753,18 +753,18 @@ void UpdateBathEmitter43Part1(struct Unk02081174 *emitter) {
     axisZ = dogMtx.mRows[2].z;
     frontAxis.y = axisY;
     frontAxis.z = axisZ;
-    dogSize = func_02028120(dog);
+    dogSize = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(dogSize, 0x800), &frontAxis, &basePos, &endPos);
-    sizeForStart = func_02028120(dog);
+    sizeForStart = GetDogScale(dog);
     negSize = 1 - (s64) sizeForStart;
     AddScaledVec3((s32) ((negSize << 11) >> 12), &frontAxis, &basePos, &startPos);
-    sizeForEnd = func_02028120(dog);
+    sizeForEnd = GetDogScale(dog);
     endPos.z += MUL_FIXED12_ROUNDED(sizeForEnd, 0x800);
-    sizeForStartZ = func_02028120(dog);
+    sizeForStartZ = GetDogScale(dog);
     startPos.z += MUL_FIXED12_ROUNDED(sizeForStartZ, 0x800);
     SPLUtil_SetCylinderEmitterDir(emitter, &endPos, &startPos);
-    sizeForRadius = func_02028120(dog);
-    radiusScale = gBathPoint6RadiusScales[func_02028108(dog)];
+    sizeForRadius = GetDogScale(dog);
+    radiusScale = gBathPoint6RadiusScales[GetDogBreed(dog)];
     emitter->mUnk_44 = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
     emitter->mUnk_54 = gBathEmitters->mParticleScale;
 }
@@ -794,18 +794,18 @@ void UpdateBathEmitter43Part2(struct Unk02081174 *emitter) {
     axisZ = dogMtx.mRows[2].z;
     frontAxis.mAxis.y = axisY;
     frontAxis.mAxis.z = axisZ;
-    dogSize = func_02028120(dog);
+    dogSize = GetDogScale(dog);
     negSize = 1 - (s64) dogSize;
     AddScaledVec3((s32) ((negSize << 11) >> 12), &frontAxis.mAxis, &basePos, &startPos);
-    sizeForEnd = func_02028120(dog);
+    sizeForEnd = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(sizeForEnd, -0x1800), &frontAxis.mAxis, &basePos, &endPos);
-    sizeForStartZ = func_02028120(dog);
+    sizeForStartZ = GetDogScale(dog);
     startPos.z += MUL_FIXED12_ROUNDED(sizeForStartZ, 0x800);
-    sizeForEndZ = func_02028120(dog);
+    sizeForEndZ = GetDogScale(dog);
     endPos.z += MUL_FIXED12_ROUNDED(sizeForEndZ, 0x800);
     SPLUtil_SetCylinderEmitterDir(emitter, &startPos, &endPos);
-    sizeForRadius = func_02028120(dog);
-    radiusScale = gBathPoint6RadiusScales[func_02028108(dog)];
+    sizeForRadius = GetDogScale(dog);
+    radiusScale = gBathPoint6RadiusScales[GetDogBreed(dog)];
     emitter->mUnk_44 = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
     emitter->mUnk_54 = gBathEmitters->mParticleScale;
 }

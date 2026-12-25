@@ -131,7 +131,7 @@ void CheckRopeJumps(struct ItemObject *item) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && IsDogJumpState(dog) != 0) {
             if (rope->mDogPassed[dogIndex] == 0 && rope->mDogHit[dogIndex] == 0) {
-                func_02027658(dog, &dogPos);
+                GetDogPos(dog, &dogPos);
                 pointPos = rope->mPoints;
                 pointVelocity = rope->mVelocities;
                 for (point = 0; point < 0xb; point++) {

@@ -126,7 +126,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                 case 0x12:
                     dog = dogSlots[box];
                     if (dog != -1) {
-                        PrintTextBox(0, labelLayout, boxIds[box], labelIds[box], func_020280e4(GetDogObject(dog)));
+                        PrintTextBox(0, labelLayout, boxIds[box], labelIds[box], GetDogNameText(GetDogObject(dog)));
                     }
                     break;
                 case 0x13:
@@ -161,7 +161,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         record = GetDogObject((s16) dogIndex);
         if (record != NULL) {
-            icon = GetDogLoader(func_020276f8(record));
+            icon = GetDogLoader(GetDogIndex(record));
             cellId = gOwnerInfoDogCellIds[markIndex];
             QueueCellImageUpload(2, cellId, GetCellPalette(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 0,
                                  0);

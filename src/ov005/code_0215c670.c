@@ -85,8 +85,8 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
 
     v2 = 0;
     if (func_ov005_0215c9ac_inline4(&b0, &b12) != 0) {
-        v12 = func_02028120(a0);
-        v13 = func_02028120(a0);
+        v12 = GetDogScale(a0);
+        v13 = GetDogScale(a0);
         v14 = MUL_FIXED12_ROUNDED(v13, v12);
         if (MeasureSquaredDistanceToLine(a0->mTouchPoints, &b0, &b12) < MUL_FIXED12_ROUNDED(v14, 0x4ce)) {
             v15 = a0->mEarDragPoints;
@@ -96,7 +96,7 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
             v17 = b24.x;
             v18 = b24.y;
             v19 = MUL_FIXED12_ROUNDED(v16, v16) + (MUL_FIXED12_ROUNDED(v17, v17) + MUL_FIXED12_ROUNDED(v18, v18));
-            v20 = func_02028120(a0);
+            v20 = GetDogScale(a0);
             v21 = MUL_FIXED12_ROUNDED(v20, 0x19a0);
             if (v19 < MUL_FIXED12_ROUNDED(v21, v21)) {
                 AddScaledVec3(FX_Div(v21, FX_Sqrt(v19)), &b24, &a0->mHeadPos, a0->mEarDragPoints);
@@ -110,22 +110,21 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
                    NNS_G3dGlb.mCameraMtx.mRows[2].z);
     v27 = data_02159e94;
     v28 = v27->mUnk_86;
-    AddScaledVec3(func_ov005_0215c9ac_inline6(func_02028120(a0), v28 - 0x3c >> 3), &b48, &a0->mPos,
-                  &a0->mLookTargetPos);
+    AddScaledVec3(func_ov005_0215c9ac_inline6(GetDogScale(a0), v28 - 0x3c >> 3), &b48, &a0->mPos, &a0->mLookTargetPos);
     v29 = data_02159e94->mUnk_88;
-    AddScaledVec3(func_ov005_0215c9ac_inline6(func_02028120(a0), 0xa - v29 >> 3), &b36, &a0->mLookTargetPos,
+    AddScaledVec3(func_ov005_0215c9ac_inline6(GetDogScale(a0), 0xa - v29 >> 3), &b36, &a0->mLookTargetPos,
                   &a0->mLookTargetPos);
     v31 = data_02159e94;
     if ((v31->mUnk_82.mFlags & 1) != 0) {
         if (func_ov005_0215c9ac_inline5(v31) > 0xa) {
-            func_02027ed0(a0, 1, 0x1e);
+            AddDogStat(a0, 1, 0x1e);
         } else {
             a0->mTouchStillFrames++;
             if (a0->mTouchStillFrames >= 0x3c) {
                 a0->mTouchStillFrames = 0;
                 func_02027b28(a0, -0x14);
             }
-            func_02027ed0(a0, 1, -0xa);
+            AddDogStat(a0, 1, -0xa);
         }
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
@@ -176,8 +175,8 @@ void func_ov005_0215c684(struct DogObject *a0) {
 
     a0->mStep++;
     if (func_ov005_0215c9ac_inline4(&b0, &b12) != 0) {
-        v11 = func_02028120(a0);
-        v12 = func_02028120(a0);
+        v11 = GetDogScale(a0);
+        v12 = GetDogScale(a0);
         v13 = MUL_FIXED12_ROUNDED(v12, v11);
         if (MeasureSquaredDistanceToLine(&a0->mUnk_360, &b0, &b12) < MUL_FIXED12_ROUNDED(v13, 0x802)) {
             a0->mTailAimPoint = b0;
@@ -191,14 +190,14 @@ void func_ov005_0215c684(struct DogObject *a0) {
     v14 = data_02159e94;
     if ((v14->mUnk_82.mFlags & 1) != 0) {
         if (func_ov005_0215c9ac_inline5(v14) > 0xa) {
-            func_02027ed0(a0, 1, 0x1e);
+            AddDogStat(a0, 1, 0x1e);
         } else {
             a0->mTouchStillFrames++;
             if (a0->mTouchStillFrames >= 0x3c) {
                 a0->mTouchStillFrames = 0;
                 func_02027b28(a0, -0x14);
             }
-            func_02027ed0(a0, 1, -0xa);
+            AddDogStat(a0, 1, -0xa);
         }
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {

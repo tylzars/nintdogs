@@ -357,13 +357,13 @@ u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant) {
     switch (tag) {
         case 0x30002:
             if (variant == 0 && (dog = GetDogObject(gFieldSetup->mUnk_0e)) != NULL) {
-                text = func_0202816c(dog)->mName;
+                text = GetDogSaveData(dog)->mName;
             }
             break;
         case 0x30005:
             trickDog = GetDogObject(gFieldSetup->mUnk_0e);
             if (trickDog != NULL) {
-                text = func_020cabcc(func_020280f0(trickDog), variant);
+                text = func_020cabcc(GetDogSex(trickDog), variant);
             }
             break;
     }

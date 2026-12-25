@@ -51,7 +51,7 @@ void func_ov004_0216b28c(struct DogObject *a0) {
     v4 = gDogManager;
     v5 = v4->mRandomSeed * 0x10dcd + 1;
     v4->mRandomSeed = v5;
-    func_02028174(a0);
+    SetDogSavePending(a0);
     a0->mSaveData->mUnk_70 = (u16) ((u32) ((u16) v5 * 0x14) >> 0x10) + 0x75;
     MarkWalkItemReached(v3);
 }
@@ -162,19 +162,19 @@ void func_ov004_0216ae98(struct DogObject *a0, s32 a1) {
         default:
             return;
         case 1:
-            func_02028fd4(a0, 0x4d, 1);
+            SetDogAction(a0, 0x4d, 1);
             a0->mUnk_b7 = a1;
             return;
         case 2:
-            if (func_020280f0(a0) == 0) {
-                func_02028fd4(a0, 0x4e, PickRandomBelow_inline(2) + 1 & 0xff);
+            if (GetDogSex(a0) == 0) {
+                SetDogAction(a0, 0x4e, PickRandomBelow_inline(2) + 1 & 0xff);
             } else {
-                func_02028fd4(a0, 0x4e, 3);
+                SetDogAction(a0, 0x4e, 3);
             }
             a0->mUnk_b7 = a1;
             return;
         case 3:
-            func_02028fd4(a0, 0x4f, 1);
+            SetDogAction(a0, 0x4f, 1);
             a0->mUnk_b7 = a1;
             return;
     }

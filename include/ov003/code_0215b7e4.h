@@ -29,7 +29,7 @@ static inline void StartDogOverheadEffect_inline(struct DogObject *dog) {
     struct Unkov003_0215bbe8Z above;
 
     above.mUnk_00 = dog->mHeadPos;
-    scale = func_02028120(dog);
+    scale = GetDogScale(dog);
     emitPos = &above;
     above.mUnk_00.y = above.mUnk_00.y + MUL_FIXED12_ROUNDED_S64(scale, 0x1ccd);
     dog->mEventVector = emitPos->mUnk_00;

@@ -252,7 +252,7 @@ void func_ov005_02162a24(s32 a0, s32 a1) {
     gBath->mUnk_28 = func_020c2b08(v1);
     DeleteBathEmitters();
     CreateBathEmitters(a0);
-    gBath->mUnk_2c = func_02027f68(v1, 7);
+    gBath->mUnk_2c = GetDogStat(v1, 7);
     if (gBath->mUnk_2c > 0x2328) {
         gBath->mUnk_2c = 0x2328;
     }

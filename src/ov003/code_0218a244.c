@@ -255,13 +255,13 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
         dog->mTouchMoveFrames++;
         if (dog->mTouchMoveFrames >= 0x258) {
             dog->mTouchMoveFrames = 0;
-            func_0202801c(dog, 0, 0x19);
-            func_0202801c(dog, 1, 0x19);
-            func_0202801c(dog, 3, -0x19);
-            func_0202801c(dog, 4, -0x19);
+            AddDogDriftStat(dog, 0, 0x19);
+            AddDogDriftStat(dog, 1, 0x19);
+            AddDogDriftStat(dog, 3, -0x19);
+            AddDogDriftStat(dog, 4, -0x19);
         }
-        func_02027ed0(dog, 1, 0x1e);
-        func_02027ed0(dog, 2, -3);
+        AddDogStat(dog, 1, 0x1e);
+        AddDogStat(dog, 2, -3);
         return;
     }
     dog->mTouchStillFrames++;
@@ -272,15 +272,15 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
     dog->mTouchStillLongFrames++;
     if (dog->mTouchStillLongFrames >= 0x258) {
         dog->mTouchStillLongFrames = 0;
-        func_0202801c(dog, 0, -0x19);
-        func_0202801c(dog, 1, -0x19);
-        func_0202801c(dog, 2, 0x19);
-        func_0202801c(dog, 3, 0x19);
-        func_0202801c(dog, 4, 0x19);
+        AddDogDriftStat(dog, 0, -0x19);
+        AddDogDriftStat(dog, 1, -0x19);
+        AddDogDriftStat(dog, 2, 0x19);
+        AddDogDriftStat(dog, 3, 0x19);
+        AddDogDriftStat(dog, 4, 0x19);
         chanceHit = PickRandomBelow_inline(0xa) == 0;
         StartDogPetEffect(dog, dog->mDogIndex, pointIndex, 0x14, chanceHit);
     }
-    func_02027ed0(dog, 1, -0xa);
-    func_02027ed0(dog, 5, -0xa);
-    func_02027ed0(dog, 2, 1);
+    AddDogStat(dog, 1, -0xa);
+    AddDogStat(dog, 5, -0xa);
+    AddDogStat(dog, 2, 1);
 }

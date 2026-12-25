@@ -111,10 +111,10 @@ void func_ov005_02163ebc(struct ItemObject *a0) {
     ShowItem(a0);
     v1->mUnk_00 = func_020c2b8c(-1);
     a0->mHitRadius =
-        MUL_FIXED12_ROUNDED(data_ov005_02165f14, func_02028120(GetDogObject(func_ov005_02163ebc_inline(a0)->mUnk_00)));
+        MUL_FIXED12_ROUNDED(data_ov005_02165f14, GetDogScale(GetDogObject(func_ov005_02163ebc_inline(a0)->mUnk_00)));
     v4 = GetDogObject(v1->mUnk_00);
     v1->mUnk_08 = func_020c2b08(v4);
-    v6 = func_02028120(v4);
+    v6 = GetDogScale(v4);
     v9 = MUL_FIXED12_ROUNDED(v6, data_ov005_02165f18);
     a0->mModelObject.mScale.x = v9;
     a0->mModelObject.mScale.y = v9;
@@ -162,10 +162,10 @@ void func_ov005_02163d34(struct ItemObject *a0) {
     v1 = a0->mWork;
     GetFieldControl(a0->mStatus.mUnk_10);
     v2 = GetDogObject(v1->mUnk_00);
-    func_02027658(v2, &b12);
+    GetDogPos(v2, &b12);
     b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     v4 = VEC_Distance(&b0, &b12);
-    v6 = func_02028120(v2);
+    v6 = GetDogScale(v2);
     v4 -= MUL_FIXED12_ROUNDED(data_ov005_02165f1c, v6);
     func_020b2748(a0, v4);
     b24 = data_ov005_02165f20;
@@ -214,12 +214,12 @@ void func_ov005_021639d8(struct ItemObject *a0) {
     b12.x = 0;
     b12.y = 0;
     b12.z = 0x1000;
-    func_02027658(v2, &b24);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165f1c, func_02028120(v2)), &b12, &b24, &b0);
+    GetDogPos(v2, &b24);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165f1c, GetDogScale(v2)), &b12, &b24, &b0);
     GetTouchPointOnPlane(GetFieldControl(0), &a0->mMotion.mPos, &b0, &b12);
-    v4 = func_02028120(GetDogObject(GetGroomItemWork_inline(a0)->mUnk_00));
+    v4 = GetDogScale(GetDogObject(GetGroomItemWork_inline(a0)->mUnk_00));
     if (a0->mMotion.mPos.y < MUL_FIXED12_ROUNDED(data_ov005_02165f14, v4)) {
-        v5 = func_02028120(GetDogObject(GetGroomItemWork_inline(a0)->mUnk_00));
+        v5 = GetDogScale(GetDogObject(GetGroomItemWork_inline(a0)->mUnk_00));
         a0->mMotion.mPos.y = MUL_FIXED12_ROUNDED(data_ov005_02165f14, v5);
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
@@ -249,7 +249,7 @@ void func_ov005_021639d8(struct ItemObject *a0) {
             func_ov005_021627bc(v15);
             if (v15 != 0) {
                 b72 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-                v18 = func_02028120(GetDogObject(GetGroomItemWork_inline(a0)->mUnk_00));
+                v18 = GetDogScale(GetDogObject(GetGroomItemWork_inline(a0)->mUnk_00));
                 AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165f14, v18), &b72, &a0->mMotion.mPos, &b72);
                 v19 = v1->mUnk_04;
                 v19->mUnk_1c &= ~2;

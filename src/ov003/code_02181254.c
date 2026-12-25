@@ -41,8 +41,8 @@ void UpdateDogState551(struct DogObject *dog) {
 }
 
 void UpdateDogState552(struct DogObject *dog) {
-    if (AddDogFrontVelocityUpToFrame(dog, 0x17, MulFixedRoundedWide_inline(func_02028114(dog), -249)) == 0) {
-        AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, MulFixedRoundedWide_inline(func_02028114(dog), 0x4a));
+    if (AddDogFrontVelocityUpToFrame(dog, 0x17, MulFixedRoundedWide_inline(GetDogBodySize(dog), -249)) == 0) {
+        AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, MulFixedRoundedWide_inline(GetDogBodySize(dog), 0x4a));
     }
     UpdateSideMoveDogTouch(dog);
     TurnDogToCamera(dog);

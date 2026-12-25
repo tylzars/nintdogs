@@ -17,11 +17,11 @@ s32 func_020523b4(struct DogObject *a0) {
         FinishDogTarget(a0);
         return SetDogState599(a0);
     }
-    if (IsDogCollidingWithDog(a0, func_020276f8(v1)) != 0) {
+    if (IsDogCollidingWithDog(a0, GetDogIndex(v1)) != 0) {
         if (func_0202dfe4(v1) != 0) {
             return func_0205146c_inline2(a0);
         } else {
-            v6 = func_02027700(a0, v1);
+            v6 = PickDogPairReaction(a0, v1);
             switch (v6) {
                 case 1:
                     return func_0205146c_inline2(a0);

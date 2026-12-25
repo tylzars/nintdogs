@@ -23,7 +23,7 @@ s32 func_020545d0(struct DogObject *a0, struct DogObject *a1) {
             if (v4 != 0 && v1 == 0x27c) {
                 v3 = 5;
             }
-            v5 = func_02027700(a0, a1);
+            v5 = PickDogPairReaction(a0, a1);
             switch (v5) {
                 case 1:
                     switch (PickRandomBelow_inline(v3 + 2)) {
@@ -65,7 +65,7 @@ s32 func_020545d0(struct DogObject *a0, struct DogObject *a1) {
             return 0;
         case 0x27e:
         case 0x27f:
-            v12 = func_02027700(a0, a1);
+            v12 = PickDogPairReaction(a0, a1);
             switch (v12) {
                 case 1:
                     switch (PickRandomBelow_inline(4)) {
@@ -124,7 +124,7 @@ s32 func_020541ac(struct DogObject *a0, struct DogObject *a1) {
                 FinishDogTarget(a0);
                 return SetDogState599(a0);
             }
-            v2 = func_02027700(a0, a1);
+            v2 = PickDogPairReaction(a0, a1);
             switch (v2) {
                 case 1:
                     switch (PickRandomBelow_inline(5)) {

@@ -51,7 +51,7 @@ void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
     axisY.x = yAxisX;
     axisY.y = yAxisY;
     axisY.z = yAxisZ;
-    dogScale = func_02028120(dog);
+    dogScale = GetDogScale(dog);
     breedValue = func_02027438(dog);
     scaledValue = MUL_FIXED12_ROUNDED(breedValue, dogScale);
     halfValue = MUL_FIXED12_ROUNDED(scaledValue, 0x800);

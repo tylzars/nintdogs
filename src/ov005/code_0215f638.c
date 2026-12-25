@@ -39,8 +39,8 @@ void UpdateBathEmitter39(struct Unk02081174 *emitter) {
         emitter->mUnk_1c &= ~2;
         emitter->mUnk_5c = (MUL_FIXED12_ROUNDED(level, -0x5a000) >> 0xc) + 0x64;
     }
-    emitter->mUnk_54 = (s16) func_02028120(dog);
-    size = func_02028120(dog);
+    emitter->mUnk_54 = (s16) GetDogScale(dog);
+    size = GetDogScale(dog);
     emitter->mUnk_44 = (s16) MUL_FIXED12_ROUNDED(size, 0x30a);
 }
 
@@ -65,14 +65,14 @@ void UpdateBathEmitter55(struct Unk02081174 *emitter) {
     axisZ = dogMtx.mRows[2].z;
     axis.y = axisY;
     axis.z = axisZ;
-    size = func_02028120(dog);
+    size = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(size, 0xe66), &axis, &center, &end);
-    size2 = func_02028120(dog);
+    size2 = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(size2, -0xe66), &axis, &center, &start);
     SPLUtil_SetCylinderEmitterDir(emitter, &end, &start);
-    size3 = func_02028120(dog);
+    size3 = GetDogScale(dog);
     emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size3, 0xe66);
-    emitter->mUnk_54 = (s16) func_02028120(dog);
+    emitter->mUnk_54 = (s16) GetDogScale(dog);
 }
 
 void UpdateBathEmitter56And57(struct Unk02081174 *emitter) {
@@ -95,13 +95,13 @@ void UpdateBathEmitter56And57(struct Unk02081174 *emitter) {
     axisZ = dogMtx.mRows[2].z;
     axis.y = axisY;
     axis.z = axisZ;
-    size = func_02028120(dog);
+    size = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(size, 0xc00), &axis, &center, &end);
-    size2 = func_02028120(dog);
+    size2 = GetDogScale(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(size2, -0xc00), &axis, &center, &start);
     SPLUtil_SetCylinderEmitterDir(emitter, &end, &start);
-    emitter->mUnk_44 = (s16) func_02028120(dog);
-    emitter->mUnk_54 = (s16) func_02028120(dog);
+    emitter->mUnk_44 = (s16) GetDogScale(dog);
+    emitter->mUnk_54 = (s16) GetDogScale(dog);
 }
 
 static inline struct Unk02081174 *CreateBathEmitter(s32 resourceId, Vec3 *pos) {
@@ -126,7 +126,7 @@ void CreateBathEmitters(s32 dogIndex) {
     gBathEmitters->mDogIndex = dogIndex;
     gBathEmitters->mFacesLeft = func_020c2b08(dog);
     scale = gBathParticleScale;
-    size = func_02028120(dog);
+    size = GetDogScale(dog);
     gBathEmitters->mParticleScale = MUL_FIXED12_ROUNDED(size, scale);
     gBathEmitters->mEmitter42 = CreateBathEmitter(0x2a, &zeroPos);
     gBathEmitters->mEmitter42->mUnk_6c = UpdateBathEmitter42;

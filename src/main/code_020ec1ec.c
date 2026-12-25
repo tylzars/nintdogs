@@ -349,16 +349,16 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
             text = GetOwnerName();
             break;
         case 0x30002:
-            text = which != 0 ? GetKeyboardText() : func_0202816c(GetDogObject(data_02159e94->mUnk_11c))->mName;
+            text = which != 0 ? GetKeyboardText() : GetDogSaveData(GetDogObject(data_02159e94->mUnk_11c))->mName;
             break;
         case 0x3000d:
-            entry = &(func_0202816c(GetDogObject(data_02159e94->mUnk_11c)))->mTricks[data_02159e94->mUnk_11e];
+            entry = &(GetDogSaveData(GetDogObject(data_02159e94->mUnk_11c)))->mTricks[data_02159e94->mUnk_11e];
             text = entry->mUnk_12;
             break;
         case 0x30005:
             dog = GetDogObject(data_02159e94->mUnk_11c);
             if (dog != NULL) {
-                text = func_020cabcc(func_020280f0(dog), which);
+                text = func_020cabcc(GetDogSex(dog), which);
             }
             break;
     }
@@ -416,7 +416,7 @@ BOOL func_020ec38c(struct Unk0203b934_108 *a0) {
                 v1 = 1;
                 func_02027cbc(v3, 2);
                 ClearDogTrickSlot(v3, 0);
-                func_02028174(v3);
+                SetDogSavePending(v3);
             } else if (v4 == 4) {
                 a0->mUnk_118 = 0x10;
                 a0->mUnk_11a = 3;
@@ -432,7 +432,7 @@ BOOL func_020ec38c(struct Unk0203b934_108 *a0) {
         for (v9 = 0; v9 < 3; v9++) {
             v10 = GetDogObject(v9);
             if (v10 != NULL) {
-                func_0202816c(v10);
+                GetDogSaveData(v10);
                 if (func_02027dcc(v10) == 0) {
                     v8 = v9;
                     break;
@@ -451,7 +451,7 @@ BOOL func_020ec38c(struct Unk0203b934_108 *a0) {
             for (v12 = 0; v12 < 3; v12++) {
                 v13 = GetDogObject(v12);
                 if (v13 != NULL) {
-                    func_0202816c(v13);
+                    GetDogSaveData(v13);
                     if (func_02027dcc(v13) == 2) {
                         v11 = v12;
                         break;
@@ -476,7 +476,7 @@ void AddStarterItems(void) {
     struct DogSaveData *record;
     struct Unk02131554 entry;
 
-    record = func_0202816c(GetDogObject(data_02159e94->mUnk_11c));
+    record = GetDogSaveData(GetDogObject(data_02159e94->mUnk_11c));
     entry.mUnk_00 = 0;
     entry.mUnk_02 = 0x64;
     AddItem(&entry, 1);

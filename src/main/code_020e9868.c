@@ -64,7 +64,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
     text = gEmptyNewItemText;
     switch ((u32) tag) {
         case 0x30000:
-            text = FindFriendByDogOwner(func_0202816c(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
+            text = FindFriendByDogOwner(GetDogSaveData(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
             break;
         case 0x30002:
             if (variant == 0) {
@@ -74,7 +74,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             }
             dog = GetDogObject(dogIndex);
             if (dog != NULL) {
-                text = func_0202816c(dog)->mName;
+                text = GetDogSaveData(dog)->mName;
             }
             break;
         case 0x30005:
@@ -85,7 +85,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             }
             trickDog = GetDogObject(dogIndex);
             if (trickDog != NULL) {
-                text = func_020cabcc(func_020280f0(trickDog), variant);
+                text = func_020cabcc(GetDogSex(trickDog), variant);
             }
             break;
         case 0x30006:
@@ -172,13 +172,13 @@ BOOL TryStartNewItem(void *control) {
     }
     if (IsBroughtItemReady() != 0 && triggered != 0) {
         dog = GetDogObject(GetBringingDogIndex());
-        stat3 = func_02027f68(dog, 3);
+        stat3 = GetDogStat(dog, 3);
         if (gFieldSetup->mUnk_00 == 0) {
             PlayAmbientEffect(0x3d);
         }
         if (stat3 >= 0x2710 && gFieldSetup->mUnk_00 == 0) {
-            SetDogItem(func_0202816c(dog), -1);
-            func_02028174(dog);
+            SetDogItem(GetDogSaveData(dog), -1);
+            SetDogSavePending(dog);
             EndBroughtItemWait();
         } else {
             started = 1;
@@ -312,7 +312,7 @@ static inline BOOL UpdateHomeFieldState_inline(struct Unk0203b934_108 *control) 
         case 2:
             RequestFieldState(control, 0xa);
             StartFieldLeave(control, 0);
-            func_0202911c(GetDogObject(gFieldSetup->mUnk_1c), 0x59, 1);
+            RequestDogAction(GetDogObject(gFieldSetup->mUnk_1c), 0x59, 1);
             handled = 1;
             break;
     }

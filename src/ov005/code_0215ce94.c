@@ -85,10 +85,10 @@ void UpdateDogState1126(struct DogObject *dog) {
     SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                    NNS_G3dGlb.mCameraMtx.mRows[2].z);
     touchX = data_02159e94->mUnk_86;
-    size = func_02028120(dog);
+    size = GetDogScale(dog);
     AddScaledVec3(size * ((touchX - 0x3c) >> 3), &cameraFront, &dog->mPos, &dog->mLookTargetPos);
     touchY = data_02159e94->mUnk_88;
-    size2 = func_02028120(dog);
+    size2 = GetDogScale(dog);
     AddScaledVec3(size2 * ((0xa - touchY) >> 3), &cameraSide, &dog->mLookTargetPos, &dog->mLookTargetPos);
     touchInput = data_02159e94;
     if ((touchInput->mUnk_82.mFlags & 1) != 0) {
@@ -101,14 +101,14 @@ void UpdateDogState1126(struct DogObject *dog) {
             moveX = -moveX;
         }
         if (moveX + moveY > 0xa) {
-            func_02027ed0(dog, 1, 0x1e);
+            AddDogStat(dog, 1, 0x1e);
         } else {
             dog->mTouchStillFrames++;
             if (dog->mTouchStillFrames >= 0x3c) {
                 dog->mTouchStillFrames = 0;
                 func_02027b28(dog, -0x14);
             }
-            func_02027ed0(dog, 1, -0xa);
+            AddDogStat(dog, 1, -0xa);
         }
     }
     func_ov005_0215e288(dog, &dog->mHeadPos, 0x668, NULL, 0);
@@ -131,8 +131,8 @@ void UpdateDogState1127(struct DogObject *dog) {
     s32 animId;
     s32 size;
 
-    AddScaledVec3(func_02028120(dog) << 1, &dog->mFrontAxis, &dog->mHeadPos, &dog->mLookTargetPos);
-    size = func_02028120(dog);
+    AddScaledVec3(GetDogScale(dog) << 1, &dog->mFrontAxis, &dog->mHeadPos, &dog->mLookTargetPos);
+    size = GetDogScale(dog);
     dog->mLookTargetPos.y = (dog->mCounters.mUnk_1e - 0xa) * MUL_FIXED12_ROUNDED(size, 0x40) + dog->mLookTargetPos.y;
     animId = dog->mNextAnimIds[0];
     switch (animId) {
@@ -185,14 +185,14 @@ void UpdateDogState1127(struct DogObject *dog) {
             moveX = -moveX;
         }
         if (moveX + moveY > 0xa) {
-            func_02027ed0(dog, 1, 0x1e);
+            AddDogStat(dog, 1, 0x1e);
         } else {
             dog->mTouchStillFrames++;
             if (dog->mTouchStillFrames >= 0x3c) {
                 dog->mTouchStillFrames = 0;
                 func_02027b28(dog, -0x14);
             }
-            func_02027ed0(dog, 1, -0xa);
+            AddDogStat(dog, 1, -0xa);
         }
     }
     func_ov005_0215e288(dog, &dog->mUnk_384, 0x802, dog->mUnk_348, 0x802);
@@ -293,13 +293,13 @@ void UpdateDogState1130(struct DogObject *dog) {
                 ComputeLinePlanePoint(&planePoint, cameraCopy, &itemPos, &jointPosA, &cameraFront);
                 if (IsNearState1130Line(dog, &jointPosB, &itemPos, &planePoint, 0x2008)) {
                     VEC_Subtract(&planePoint, &jointPosA, &toItem);
-                    size = func_02028120(dog);
+                    size = GetDogScale(dog);
                     maxX = MUL_FIXED12_ROUNDED(size, -0x200);
                     if (toItem.x > maxX) {
                         toItem.x = maxX;
                     }
                     TryNormalizeVec3(&toItem);
-                    AddScaledVec3(func_02028120(dog) << 1, &toItem, &jointPosA, dog->mAimPoints);
+                    AddScaledVec3(GetDogScale(dog) << 1, &toItem, &jointPosA, dog->mAimPoints);
                     touchY = data_02159e94->mUnk_88;
                     if (touchY > 0x1e) {
                         dog->mStep = 2;
@@ -335,14 +335,14 @@ void UpdateDogState1130(struct DogObject *dog) {
             moveX = -moveX;
         }
         if (moveX + moveY > 0xa) {
-            func_02027ed0(dog, 1, 0x1e);
+            AddDogStat(dog, 1, 0x1e);
         } else {
             dog->mTouchStillFrames++;
             if (dog->mTouchStillFrames >= 0x3c) {
                 dog->mTouchStillFrames = 0;
                 func_02027b28(dog, -0x14);
             }
-            func_02027ed0(dog, 1, -0xa);
+            AddDogStat(dog, 1, -0xa);
         }
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {

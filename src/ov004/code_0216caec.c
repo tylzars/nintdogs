@@ -94,7 +94,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
     } else if (lead->mUnk_a4 == FALSE) {
         xValue = lead->mUnk_a8.x;
         limit = xValue - collarPos.x;
-        value = MulFixedRounded_inline(func_02028120(dog), 0x99a) * 9;
+        value = MulFixedRounded_inline(GetDogScale(dog), 0x99a) * 9;
         if ((limit > 0 ? limit : -limit) > value) {
             if (limit > 0) {
                 xValue = collarPos.x + value;
@@ -167,7 +167,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         lead->mUnk_a8.y = 0x333;
     }
     if (lead->mUnk_e0 != 0) {
-        func_02028120(dog);
+        GetDogScale(dog);
     }
     VEC_Subtract(&collarPos, &lead->mUnk_a8, &lead->mUnk_cc);
     if (!TryNormalizeLeadVec3(&lead->mUnk_cc)) {
@@ -198,7 +198,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         Vec3 push;
         Vec3 apart;
 
-        maxSlack = MUL_FIXED12_ROUNDED(func_02028120(dog), 0x99a);
+        maxSlack = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
         moveX = data_02159e94->mUnk_94;
         moveY = data_02159e94->mUnk_98;
         GetLeadCameraSideAxis(&sideShift);
@@ -216,14 +216,14 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             }
         }
         lead->mUnk_d8 = lead->mUnk_a0 * 9;
-        func_02027644(dog, &bodyPoints[0]);
+        GetDogHeadPos(dog, &bodyPoints[0]);
         func_02027608(dog, &bodyPoints[1]);
         func_020275f4(dog, &bodyPoints[2]);
         func_020275e0(dog, &bodyPoints[3]);
-        radii[0] = MulFixedRounded_inline(func_02028120(dog), 0xd00);
-        radii[1] = MulFixedRounded_inline(func_02028120(dog), 0xb00);
-        radii[2] = MulFixedRounded_inline(func_02028120(dog), 0xe00);
-        radii[3] = MulFixedRounded_inline(func_02028120(dog), 0xb00);
+        radii[0] = MulFixedRounded_inline(GetDogScale(dog), 0xd00);
+        radii[1] = MulFixedRounded_inline(GetDogScale(dog), 0xb00);
+        radii[2] = MulFixedRounded_inline(GetDogScale(dog), 0xe00);
+        radii[3] = MulFixedRounded_inline(GetDogScale(dog), 0xb00);
         for (j = 0; j < 4; j++) {
             radiiSquared[j] = MulFixedRounded_inline(radii[j], radii[j]);
         }
@@ -248,7 +248,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             func_020bd018((struct PointChain *) lead->mUnk_88, i, &push);
         }
         if (lead->mUnk_e0 == FALSE && func_ov004_0216c5e0() != 0) {
-            func_0202818c(dog);
+            PullDogByLead(dog);
         }
     }
     func_020bcf5c((struct PointChain *) lead->mUnk_88);

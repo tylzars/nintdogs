@@ -37,7 +37,7 @@ static inline s32 TryEndDogBesideState_inline(struct DogObject *dog, s32 nextSta
         return func_02050aa4(dog, other, nextState);
     }
     if (frames == 1000) {
-        switch (func_02027700(dog, other)) {
+        switch (PickDogPairReaction(dog, other)) {
             case 1:
                 return 0;
             case -1:
@@ -84,9 +84,9 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         s32 sideOffset;
         s32 bodyPointKind;
 
-        func_02027680(other, &frontAxis);
-        func_0202766c(other, &sideAxis);
-        func_02027658(other, &otherPos);
+        GetDogFrontAxis(other, &frontAxis);
+        GetDogSideAxis(other, &sideAxis);
+        GetDogPos(other, &otherPos);
         AddScaledVec3(0x5000, &frontAxis, &dog->mPos, &dog->mFaceTargetPos);
         if (sideAxis.x * (otherPos.x - dog->mPos.x) + sideAxis.z * (otherPos.z - dog->mPos.z) > 0) {
             AddScaledVec3(0x4000, &sideAxis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
@@ -149,11 +149,11 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         x = otherPoint.x - dog->mUnk_2c4.x;
         z = otherPoint.z - dog->mUnk_2c4.z;
         if (amount == 1) {
-            amount = MulFixedRounded_inline(func_02028120(other), -0x600);
+            amount = MulFixedRounded_inline(GetDogScale(other), -0x600);
         } else {
-            amount = MulFixedRounded_inline(func_02028120(other), -0x200);
+            amount = MulFixedRounded_inline(GetDogScale(other), -0x200);
         }
-        sideOffset = MulFixedRounded_inline(func_02028120(other), 0xa00);
+        sideOffset = MulFixedRounded_inline(GetDogScale(other), 0xa00);
         if (side == 0) {
             x += MulFixedRounded_inline(frontAxis.x, amount);
             z += MulFixedRounded_inline(frontAxis.z, amount);
@@ -194,7 +194,7 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
             }
             dog->mHeadTwistAngle += (u16) ((PickRandomBelow_inline(7) << 11) + 0xe800);
         }
-        amount = MulFixedRounded_inline(func_02028114(dog), 0x10);
+        amount = MulFixedRounded_inline(GetDogBodySize(dog), 0x10);
         if ((dog->mPosChange.x > 0 ? dog->mPosChange.x : -dog->mPosChange.x) +
                 (dog->mPosChange.z > 0 ? dog->mPosChange.z : -dog->mPosChange.z) >
             amount) {
@@ -204,7 +204,7 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         }
     }
     dog->mWinkKind = PickDogBesideWinkKind_inline(other, dog->mStateFrames);
-    if (func_02028714(dog, 15, 0) != 0) {
+    if (TryStartDogAction(dog, 15, 0) != 0) {
         SetDogState(dog, nextState);
         return 1;
     }
@@ -213,7 +213,7 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         SetDogState(dog, nextState);
         return 1;
     }
-    if (distanceSquared > MulFixedRounded_inline(func_02028114(dog), 0x2008)) {
+    if (distanceSquared > MulFixedRounded_inline(GetDogBodySize(dog), 0x2008)) {
         SetDogState(dog, nextState);
         return 1;
     }

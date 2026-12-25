@@ -140,8 +140,8 @@ s32 func_020b1f88(void *a0, void *a1, s32 a2, void *a3) {
     b0.x >>= 1;
     b0.y >>= 1;
     b0.z >>= 1;
-    v1 = func_02028120(a0);
-    v2 = func_02028120(a0);
+    v1 = GetDogScale(a0);
+    v2 = GetDogScale(a0);
     return func_020b1ddc_inline(&b0, a1, a2 + ((v1 << 1) + (v2 >> 2)), a3);
 }
 

@@ -144,7 +144,7 @@ void func_ov003_02163fdc(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x92;
     a0->mLookMode = 0x13;
     func_02026484(a0);
-    v1 = func_02028120(a0);
+    v1 = GetDogScale(a0);
     a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1338);
     a0->mPushPriority = 2;
     AddDogToFrontRow(a0);

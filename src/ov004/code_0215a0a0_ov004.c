@@ -145,7 +145,7 @@ void InitWalkMap(void *heap) {
             for (i = 0; i < 21; i++) {
                 breedUsed[i] = 0;
             }
-            breedUsed[func_02028108(dog)] = 1;
+            breedUsed[GetDogBreed(dog)] = 1;
             for (i = 0; i < 32; i++) {
                 npcUsed[i] = 0;
             }
@@ -237,7 +237,7 @@ void InitWalkMap(void *heap) {
     gWalkMap->mUnk_1c = 0x20;
     gWalkMap->mUnk_1d = 0x17;
     gWalkMap->mUnk_00 = WALK_MAP_STATE_DRAW;
-    gWalkMap->mUnk_24 = func_0202816c(dog)->mWalkStepMax;
+    gWalkMap->mUnk_24 = GetDogSaveData(dog)->mWalkStepMax;
     gWalkMap->mUnk_04 = 0;
     gWalkMap->mUnk_08 = 0;
     gWalkMap->mUnk_0c = 0;
@@ -438,7 +438,7 @@ void InitWalkMarkLayer(void) {
     }
     dog = GetDogObject(gWalkRun->mUnk_02);
     for (i = 0; i < 0x40; i++) {
-        mark = func_020280d4(dog, (s16) i);
+        mark = GetDogMapMark(dog, (s16) i);
         markX = mark->mX;
         markY = mark->mY;
         offset =
@@ -1384,7 +1384,7 @@ void PickWalkRandomStops(void) {
     stops = 0;
     chosen = 0;
     tries = 0;
-    stat = func_02027f68(dog, 3);
+    stat = GetDogStat(dog, 3);
     for (slot = 0; slot < 3; slot++) {
         gWalkMap->mUnk_36c4->mUnk_2308[slot] = -1;
     }
@@ -1489,7 +1489,7 @@ s32 HighlightWalkMarksAt(s32 x, s32 y) {
         gWalkMap->mUnk_36c4->mUnk_22c5[i] = 0;
     }
     for (slot = 0; slot < 0x40; slot++) {
-        mark = func_020280d4(dog, (s16) slot);
+        mark = GetDogMapMark(dog, (s16) slot);
         width = gWalkMarkWidths[mark->mStrength];
         if (width != 0) {
             distX = mark->mX - x;
@@ -2073,7 +2073,7 @@ void UpdateWalkRouteConfirm(void) {
             struct WalkMarkRanges altRanges = gWalkMarkRangesAlt;
             struct WalkMarkRanges ranges = gWalkMarkRanges;
 
-            band = func_02027f68(dog, 4) / 300;
+            band = GetDogStat(dog, 4) / 300;
             if (band > 5) {
                 band = 5;
             }
@@ -2181,12 +2181,12 @@ static inline void UpdateWalkAlongRoute_inline4(void) {
     s32 i;
 
     for (i = 0; i < 0x40; i++) {
-        mark = func_020280d4(dog, (s16) i);
+        mark = GetDogMapMark(dog, (s16) i);
         if (mark->mStrength != 0) {
             mark->mStrength--;
         }
     }
-    func_02028174(dog);
+    SetDogSavePending(dog);
 }
 
 void UpdateWalkAlongRoute(void) {
@@ -2199,7 +2199,7 @@ void UpdateWalkAlongRoute(void) {
         for (i = 0; i < 0x40; i++) {
             if (gWalkMap->mUnk_36c4->mUnk_22c5[i] == 1) {
                 s32 tileIndex = -1;
-                struct DogMapMark *mark = func_020280d4(dog, (s16) i);
+                struct DogMapMark *mark = GetDogMapMark(dog, (s16) i);
                 s32 offset = UpdateWalkAlongRoute_inline2(mark->mX, mark->mY);
                 s32 entry = offset >> 1;
                 u16 tile = gWalkMap->mUnk_1394[entry];
@@ -2249,7 +2249,7 @@ void UpdateWalkAlongRoute(void) {
             if (stepTile == (gWalkMap->mUnk_c1a[WALK_TILE_PLACE][i] & 0x3ff)) {
                 switch (i) {
                     case 0:
-                        func_02028fd4(dog, 0x54, 1);
+                        SetDogAction(dog, 0x54, 1);
                         gWalkMap->mUnk_36c8 = 1;
                         UpdateWalkAlongRoute_inline4();
                         if (gWalkMap->mUnk_36c4->mUnk_2314 < 1) {
@@ -2258,34 +2258,34 @@ void UpdateWalkAlongRoute(void) {
                         if (gWalkMap->mUnk_36c4->mUnk_2314 > 0xf) {
                             gWalkMap->mUnk_36c4->mUnk_2314 = 0xf;
                         }
-                        func_02027ed0(dog, 0, (s16) - (gWalkMap->mUnk_36c4->mUnk_2264 * 0x2710 / gWalkMap->mUnk_24));
-                        func_02027f30(dog, 2, 0x7d0);
-                        func_02027ed0(dog, 3, 0x64);
-                        func_02027ed0(dog, 4, 0x1f4);
-                        func_02027f30(dog, 1, 0x2710);
-                        func_02027f30(dog, 5, 0);
-                        func_02027f30(dog, 6, 0);
-                        func_02027ed0(dog, 7, (s16) (-gWalkMap->mUnk_36c4->mUnk_2264 * 2));
-                        func_02027bcc(dog, (u16) (gWalkMap->mUnk_36c4->mUnk_2264 / 2));
+                        AddDogStat(dog, 0, (s16) - (gWalkMap->mUnk_36c4->mUnk_2264 * 0x2710 / gWalkMap->mUnk_24));
+                        SetDogStat(dog, 2, 0x7d0);
+                        AddDogStat(dog, 3, 0x64);
+                        AddDogStat(dog, 4, 0x1f4);
+                        SetDogStat(dog, 1, 0x2710);
+                        SetDogStat(dog, 5, 0);
+                        SetDogStat(dog, 6, 0);
+                        AddDogStat(dog, 7, (s16) (-gWalkMap->mUnk_36c4->mUnk_2264 * 2));
+                        AddDogAndTrainerPoints(dog, (u16) (gWalkMap->mUnk_36c4->mUnk_2264 / 2));
                         if (gWalkMap->mUnk_36c4->mUnk_2319 < 0) {
                             AddTrainerPoints(-0xa);
                         }
-                        j = gWalkMap->mUnk_36c4->mUnk_2314 + func_0202816c(dog)->mWalkStepMax;
+                        j = gWalkMap->mUnk_36c4->mUnk_2314 + GetDogSaveData(dog)->mWalkStepMax;
                         if (j >= 0x12c) {
                             j = 0x12c;
                         }
-                        func_0202816c(dog)->mWalkStepMax = j;
-                        func_02028174(dog);
+                        GetDogSaveData(dog)->mWalkStepMax = j;
+                        SetDogSavePending(dog);
                         StopMusic(0xb4);
                         handled = 1;
                         break;
                     case 1:
-                        func_02028fd4(dog, 0x54, 1);
+                        SetDogAction(dog, 0x54, 1);
                         gWalkMap->mUnk_36c8 = 4;
                         handled = 1;
                         break;
                     case 2:
-                        func_02028fd4(dog, 0x54, 2);
+                        SetDogAction(dog, 0x54, 2);
                         gWalkMap->mUnk_36c8 = 3;
                         handled = 1;
                         break;
@@ -2295,7 +2295,7 @@ void UpdateWalkAlongRoute(void) {
                         if (i == 4) {
                             gWalkMap->mUnk_36c4->mUnk_2306 = 1;
                         }
-                        func_02028fd4(dog, 0x54, 2);
+                        SetDogAction(dog, 0x54, 2);
                         gWalkMap->mUnk_36c8 = 2;
                         handled = 1;
                         break;
@@ -2317,9 +2317,9 @@ void UpdateWalkAlongRoute(void) {
                             GetAbsValue_inline(gWalkMap->mUnk_1d - gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_01) < 0xd) {
                             gWalkMap->mUnk_33a0 = *PickRandomItem(0, 0, 0);
                         } else {
-                            gWalkMap->mUnk_33a0 = *PickRandomItem(func_02027c48(dog), 0, 0);
+                            gWalkMap->mUnk_33a0 = *PickRandomItem(GetDogPoints(dog), 0, 0);
                         }
-                        func_02028fd4(dog, 0x53, 1);
+                        SetDogAction(dog, 0x53, 1);
                         MoveMusicVolumeEx(0, 0x96);
                         i = 4;
                         handled = 1;
@@ -2349,7 +2349,7 @@ void UpdateWalkAlongRoute(void) {
                                     0xd) {
                                 map->mUnk_33a0 = *PickRandomItem(0, 0, 2);
                             } else {
-                                map->mUnk_33a0 = *PickRandomItem(func_02027c48(dog), 0, 2);
+                                map->mUnk_33a0 = *PickRandomItem(GetDogPoints(dog), 0, 2);
                             }
                             map->mUnk_33ac = 0x70;
                         } else {
@@ -2380,13 +2380,13 @@ void UpdateWalkAlongRoute(void) {
                         }
                         switch (gWalkMap->mUnk_36c4->mUnk_22a3) {
                             case 0:
-                                func_02028fd4(dog, 0x54, 3);
+                                SetDogAction(dog, 0x54, 3);
                                 break;
                             case 1:
-                                func_02028fd4(dog, 0x54, 1);
+                                SetDogAction(dog, 0x54, 1);
                                 break;
                             case 2:
-                                func_02028fd4(dog, 0x54, 2);
+                                SetDogAction(dog, 0x54, 2);
                                 break;
                         }
                         gWalkMap->mUnk_36c8 = 5;
@@ -2869,7 +2869,7 @@ void ClearWalkMarkHighlights(void) {
     for (i = 0; i < 0x40; i++) {
         gWalkMap->mUnk_36c4->mUnk_22c5[i] = 0;
         tileIndex = -1;
-        mark = func_020280d4(dog, (s16) i);
+        mark = GetDogMapMark(dog, (s16) i);
         x = mark->mX;
         y = mark->mY;
         offset = x < 0x20   ? y < 0x20 ? x + (y << 5) << 1 : (x + (y - 0x20 << 5) << 1) + 0x1000
@@ -3046,7 +3046,7 @@ void EndWalkMarkStop(s32 leaveMark) {
         dog = GetDogObject(gWalkRun->mUnk_02);
         slot = -1;
         for (i = 0; i < 0x40; i++) {
-            other = func_020280d4(dog, (s16) i);
+            other = GetDogMapMark(dog, (s16) i);
             if (other->mX == x && other->mY == y) {
                 slot = i;
                 i = 0x40;
@@ -3054,14 +3054,14 @@ void EndWalkMarkStop(s32 leaveMark) {
         }
         if (slot == -1) {
             for (j = 0; j < 0x40; j++) {
-                if (((struct DogMapMark *) func_020280d4(dog, (s16) j))->mStrength == 0) {
+                if (((struct DogMapMark *) GetDogMapMark(dog, (s16) j))->mStrength == 0) {
                     slot = j;
                     j = 0x40;
                 }
             }
         }
-        mark = func_020280d4(dog, (s16) slot);
-        if (func_020280f0(dog) == 0) {
+        mark = GetDogMapMark(dog, (s16) slot);
+        if (GetDogSex(dog) == 0) {
             mark->mStrength = 6;
         } else {
             mark->mStrength = 4;
@@ -3073,7 +3073,7 @@ void EndWalkMarkStop(s32 leaveMark) {
         map = gWalkMap;
         map->mUnk_1394[tileIndex] = map->mUnk_1384[markTile];
         NNS_GfdRegisterNewVramTransferTask(0x1b, offset, &gWalkMap->mUnk_1394[tileIndex], 2);
-        func_02028174(dog);
+        SetDogSavePending(dog);
         route2 = gWalkMap->mUnk_36c4;
         (route2->mUnk_22a5)++;
     } else {
@@ -3142,15 +3142,15 @@ void SetWalkEventReady(void) {
 }
 
 void func_ov004_0215a174(void) {
-    func_02028fd4(GetDogObject(gWalkRun->mUnk_02), 0x51, 1);
+    SetDogAction(GetDogObject(gWalkRun->mUnk_02), 0x51, 1);
 }
 
 void func_ov004_0215a140(void) {
-    func_02028fd4(GetDogObject(gWalkRun->mUnk_02), 0x52, 1);
+    SetDogAction(GetDogObject(gWalkRun->mUnk_02), 0x52, 1);
 }
 
 void func_ov004_0215a10c(void) {
-    func_02028fd4(GetDogObject(gWalkRun->mUnk_02), 0x50, 1);
+    SetDogAction(GetDogObject(gWalkRun->mUnk_02), 0x50, 1);
 }
 
 BOOL HasWalkedMinSteps(void) {

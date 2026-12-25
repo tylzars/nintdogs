@@ -62,7 +62,7 @@ u16 *GetTrickListTagText(s32 tag, s32 a1) {
     switch (tag) {
         case 0x30002:
             if (dog != NULL) {
-                text = func_020280e4(dog);
+                text = GetDogNameText(dog);
             }
             break;
         case 0x3000d:

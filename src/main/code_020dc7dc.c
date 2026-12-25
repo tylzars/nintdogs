@@ -227,10 +227,10 @@ void func_020de854(struct Unk0203b934_108 *control) {
         dogIndex = func_020a5d54();
         if (dogIndex >= 0) {
             dogData = GetDogObject(dogIndex);
-            record = func_0202816c(dogData);
+            record = GetDogSaveData(dogData);
             clock = data_0214d750;
             refusal = GetTrickLessonRefusal(record, &clock->mUnk_1c, &clock->mUnk_2c);
-            func_02028174(dogData);
+            SetDogSavePending(dogData);
             if (refusal == TRICK_REFUSAL_NONE) {
                 if (StartDogTrickLesson(dogData) != 0) {
                     control->mUnk_34 = -4;

@@ -67,7 +67,7 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
         if (dog != NULL) {
             SetCellVisible(2, gOwnerInfoDogCellIds[dogCount], 1);
             SetCellShift(2, gOwnerInfoDogCellIds[dogCount], 0, scene->mPageSlideY << 4 >> 0x10);
-            if (func_020280f0(dog) == 0) {
+            if (GetDogSex(dog) == 0) {
                 SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mFirstCellId, 1);
                 SetCellVisible(2, gOwnerInfoDogMarkCells[dogCount].mSecondCellId, 0);
             } else {
