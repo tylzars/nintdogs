@@ -37,14 +37,14 @@ void WriteG3dCameraWithBase(void) {
     NNS_G3dGlb.mFlag = flag & ~2;
 }
 
-NNSG3dGlb *NNS_G3dGlbSetBaseTrans(const Vec3 *a0) {
-    NNS_G3dGlb.mPrmBaseTrans = *a0;
+NNSG3dGlb *NNS_G3dGlbSetBaseTrans(const Vec3 *trans) {
+    NNS_G3dGlb.mPrmBaseTrans = *trans;
     NNS_G3dGlb.mFlag &= ~0xa4;
     return &NNS_G3dGlb;
 }
 
-NNSG3dGlb *NNS_G3dGlbSetBaseScale(const Vec3 *a0) {
-    NNS_G3dGlb.mPrmBaseScale = *a0;
+NNSG3dGlb *NNS_G3dGlbSetBaseScale(const Vec3 *scale) {
+    NNS_G3dGlb.mPrmBaseScale = *scale;
     NNS_G3dGlb.mFlag &= ~0xa4;
     return &NNS_G3dGlb;
 }

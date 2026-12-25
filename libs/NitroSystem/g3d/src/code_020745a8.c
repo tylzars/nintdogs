@@ -52,9 +52,9 @@ void NNS_G3dAnmObjInit(NNSG3dAnmObj *anmObj, void *resAnm, const NNSG3dResMdl *r
 }
 
 void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl) {
-    vu32 v1 = 0;
+    vu32 zero = 0;
 
-    MIi_CpuClear32(v1, renderObj, sizeof(NNSG3dRenderObj));
+    MIi_CpuClear32(zero, renderObj, sizeof(NNSG3dRenderObj));
     renderObj->mFuncBlendMat = NNS_G3dFuncBlendMatDefault;
     renderObj->mFuncBlendJnt = NNS_G3dFuncBlendJntDefault;
     renderObj->mFuncBlendVis = NNS_G3dFuncBlendVisDefault;
