@@ -10,7 +10,7 @@ struct WalkMeetStepGains;
 struct DogMapMark;
 struct ItemPickEntry;
 struct WalkMeetNpcs;
-struct Unkov004_0216e3c0B;
+struct WalkMap;
 
 struct WalkNpcLevels {
     /* 0 */ s32 mLevels[8];
@@ -36,7 +36,7 @@ extern const struct WalkMeetNpcs gWalkMeetNpcs[];
 extern const s8 gWalkPairNpcs[][2][2];
 extern struct WalkMeetStepGains gWalkMeetStepGains;
 extern struct WalkNpcLevels gWalkNpcLevels;
-extern struct Unkov004_0216e3c0B *gWalkMap;
+extern struct WalkMap *gWalkMap;
 
 s32 GetWalkStepGain(void);
 BOOL HasWalkedMinSteps(void);
@@ -103,7 +103,7 @@ void UpdateWalkMapPageScroll(void);
 
 void UpdateWalkRouteDraw(void);
 
-struct Unkov004_0215b5a4;
+struct WalkRoute;
 struct WalkOpenSidesData;
 struct WalkOpenSides;
 
