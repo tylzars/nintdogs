@@ -13,82 +13,84 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020b0180.h"
 
-void func_020a8ac8(struct ItemObject *a0, void *a1, void *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s64 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    MtxFx43 b0;
-    Vec3 b48;
-    Vec3 b60;
-    Vec3 b72;
+// Point of the dog mouth where the item is gripped.
+void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
+    s32 xAxisY;
+    s32 xAxisZ;
+    s32 yAxisX;
+    s32 yAxisY;
+    s32 yAxisZ;
+    s32 dogScale;
+    s32 breedValue;
+    s32 scaledValue;
+    s32 halfValue;
+    s32 offsetKind;
+    s32 thickness0;
+    s64 negated;
+    s32 length1;
+    s32 thickness1;
+    s32 aheadLength1;
+    s32 thickness2;
+    s32 thickness3;
+    s32 length4;
+    MtxFx43 jointRot;
+    Vec3 anchor;
+    Vec3 axisX;
+    Vec3 axisY;
 
-    func_02027630(a1, &b48);
-    GetDogJointRotation(a1, &b0, 0xc);
-    v1 = b0.mRows[0].y;
-    v2 = b0.mRows[0].z;
-    v3 = b0.mRows[1].x;
-    b60.x = b0.mRows[0].x;
-    v4 = b0.mRows[1].y;
-    b60.y = v1;
-    v5 = b0.mRows[1].z;
-    b60.z = v2;
-    b72.x = v3;
-    b72.y = v4;
-    b72.z = v5;
-    v6 = func_02028120(a1);
-    v7 = func_02027438(a1);
-    v8 = MUL_FIXED12_ROUNDED(v7, v6);
-    v9 = MUL_FIXED12_ROUNDED(v8, 0x800);
-    v10 = a0->mGripOffsetKind;
-    switch (v10) {
+    func_02027630(dog, &anchor);
+    GetDogJointRotation(dog, &jointRot, 0xc);
+    xAxisY = jointRot.mRows[0].y;
+    xAxisZ = jointRot.mRows[0].z;
+    yAxisX = jointRot.mRows[1].x;
+    axisX.x = jointRot.mRows[0].x;
+    yAxisY = jointRot.mRows[1].y;
+    axisX.y = xAxisY;
+    yAxisZ = jointRot.mRows[1].z;
+    axisX.z = xAxisZ;
+    axisY.x = yAxisX;
+    axisY.y = yAxisY;
+    axisY.z = yAxisZ;
+    dogScale = func_02028120(dog);
+    breedValue = func_02027438(dog);
+    scaledValue = MUL_FIXED12_ROUNDED(breedValue, dogScale);
+    halfValue = MUL_FIXED12_ROUNDED(scaledValue, 0x800);
+    offsetKind = item->mGripOffsetKind;
+    switch (offsetKind) {
         case 0:
-            v11 = a0->mGripThickness;
-            v12 = (1 - (s64) v11);
-            AddScaledVec3((v12 << 11) >> 12, &b72, &b48, a2);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(v9, -0x400), &b60, a2, a2);
+            thickness0 = item->mGripThickness;
+            negated = (1 - (s64) thickness0);
+            AddScaledVec3((negated << 11) >> 12, &axisY, &anchor, pos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(halfValue, -0x400), &axisX, pos, pos);
             return;
         case 1:
-            v13 = a0->mGripLength;
-            v14 = a0->mGripThickness;
-            AddScaledVec3(-(MUL_FIXED12_ROUNDED(v14, 0x800) + MUL_FIXED12_ROUNDED(v13, 0x333)), &b72, &b48, a2);
-            v15 = a0->mGripLength;
-            AddScaledVec3(MUL_FIXED12_ROUNDED(v15, 0xccd), &b60, a2, a2);
+            length1 = item->mGripLength;
+            thickness1 = item->mGripThickness;
+            AddScaledVec3(-(MUL_FIXED12_ROUNDED(thickness1, 0x800) + MUL_FIXED12_ROUNDED(length1, 0x333)), &axisY,
+                          &anchor, pos);
+            aheadLength1 = item->mGripLength;
+            AddScaledVec3(MUL_FIXED12_ROUNDED(aheadLength1, 0xccd), &axisX, pos, pos);
             return;
         case 2:
-            v16 = a0->mGripThickness;
-            AddScaledVec3(-MUL_FIXED12_ROUNDED(v16, 0x800), &b72, &b48, a2);
-            AddScaledVec3(a0->mGripLength - v9, &b60, a2, a2);
+            thickness2 = item->mGripThickness;
+            AddScaledVec3(-MUL_FIXED12_ROUNDED(thickness2, 0x800), &axisY, &anchor, pos);
+            AddScaledVec3(item->mGripLength - halfValue, &axisX, pos, pos);
             return;
         case 3:
-            v17 = a0->mGripThickness;
-            AddScaledVec3(-MUL_FIXED12_ROUNDED(v17, 0xb33), &b72, &b48, a2);
-            AddScaledVec3(a0->mGripLength, &b60, a2, a2);
+            thickness3 = item->mGripThickness;
+            AddScaledVec3(-MUL_FIXED12_ROUNDED(thickness3, 0xb33), &axisY, &anchor, pos);
+            AddScaledVec3(item->mGripLength, &axisX, pos, pos);
             return;
         case 4:
-            v18 = a0->mGripLength;
-            AddScaledVec3(MUL_FIXED12_ROUNDED(v18, -0x333), &b72, &b48, a2);
-            AddScaledVec3(a0->mGripLength - v9, &b60, a2, a2);
+            length4 = item->mGripLength;
+            AddScaledVec3(MUL_FIXED12_ROUNDED(length4, -0x333), &axisY, &anchor, pos);
+            AddScaledVec3(item->mGripLength - halfValue, &axisX, pos, pos);
             return;
         default:
             return;
     }
 }
 
-void func_020a8a94(struct ItemObject *a0, u8 *a1) {
-    func_020a8ac8(a0, GetDogObject(a0->mStatus.mHolderIndex), a1);
+void GetHolderGripPos(struct ItemObject *item, u8 *pos) {
+    GetItemGripPos(item, GetDogObject(item->mStatus.mHolderIndex), pos);
 }

@@ -52,39 +52,41 @@
 #include "ov005/code_02164b18.h"
 #include "main/data_0212c05c.h"
 
-void func_020a78ac(struct ItemObject *a0, struct ItemObject *a1) {
-    struct ItemObject *v1;
-    struct ItemObject *v2;
-    struct ItemObject *v3;
+#define ITEM_FREE_FRAMES_MAX 0xea60
+#define ITEM_CONTACT_FRAMES 0x32
+void SetItemShadow(struct ItemObject *item, struct ItemObject *shadow) {
+    struct ItemObject *hiddenShadow;
+    struct ItemObject *unlistedShadow;
+    struct ItemObject *shapeShadow;
 
-    a0->mShadow = a1;
-    if (!a0->mShadow) {
+    item->mShadow = shadow;
+    if (!item->mShadow) {
         return;
     }
-    func_020ca7a0(&a0->mShadow->mModelObject, TakePolygonId(1));
-    v1 = a0->mShadow;
-    v1->mModelObject.mModelFlags |= 1;
-    v2 = a0->mShadow;
-    v2->mModelObject.mNode.mListFlags |= 1;
-    v3 = a0->mShadow;
-    v3->mModelObject.mModelFlags |= 8;
-    v3->mModelObject.mMatId = 0;
-    v3->mModelObject.mShpId = 0;
+    func_020ca7a0(&item->mShadow->mModelObject, TakePolygonId(1));
+    hiddenShadow = item->mShadow;
+    hiddenShadow->mModelObject.mModelFlags |= 1;
+    unlistedShadow = item->mShadow;
+    unlistedShadow->mModelObject.mNode.mListFlags |= 1;
+    shapeShadow = item->mShadow;
+    shapeShadow->mModelObject.mModelFlags |= 8;
+    shapeShadow->mModelObject.mMatId = 0;
+    shapeShadow->mModelObject.mShpId = 0;
 }
 
-static inline s16 func_020a74b8_inline(s32 a0) {
+static inline s16 GetFirstContactDog_inline(s32 contactFlags) {
     s16 i;
 
     for (i = 0; i < 3; i++) {
-        if (a0 & (1 << i)) {
+        if (contactFlags & (1 << i)) {
             return i;
         }
     }
     return -1;
 }
 
-static inline BOOL func_020a74b8_inline2(s32 a0) {
-    switch (a0) {
+static inline BOOL IsItemSoundPositional_inline(s32 kind) {
+    switch (kind) {
         case 0x4f:
         case 0x50:
         case 0x51:
@@ -113,287 +115,288 @@ static inline BOOL func_020a74b8_inline2(s32 a0) {
     }
 }
 
-void func_020a74b8(struct ItemObject *a0) {
-    s32 v1;
-    struct ItemObject *v2;
-    struct ItemObject *v3;
-    struct ItemObject *v4;
-    s32 v6;
-    Vec3 *v7;
-    s32 v8;
-    void (*v9)(struct ItemObject *);
-    void (*v10)(struct ItemObject *);
-    s32 v11;
-    u32 v12;
-    s32 v13;
-    s32 v14;
-    s16 v15;
-    void (*v17)(struct ItemObject *);
-    Vec3 *v18;
-    struct ItemObject *v19;
-    void (*v20)(struct ItemObject *);
-    struct Unk021555f4 *v21;
-    void (*v24)(struct ItemObject *);
-    s32 v25;
-    Vec3 b4;
-    Vec3 b16;
+// Per frame: applies a pending state, moves the item, then updates its shadow and sound.
+void UpdateItem(struct ItemObject *item) {
+    s32 nextState;
+    struct ItemObject *shadow;
+    struct ItemObject *hiddenShadow;
+    struct ItemObject *shownShadow;
+    s32 shadowScale;
+    Vec3 *scale;
+    s32 newState;
+    void (*enterState)(struct ItemObject *);
+    void (*updateState)(struct ItemObject *);
+    s32 state;
+    u32 activeFrames;
+    s32 freeState;
+    s32 contactTimer;
+    s16 contactDog;
+    void (*place)(struct ItemObject *);
+    Vec3 *pos;
+    struct ItemObject *placedShadow;
+    void (*playSound)(struct ItemObject *);
+    struct Unk021555f4 *camera;
+    void (*moveLevel)(struct ItemObject *);
+    s32 addBoost;
+    Vec3 viewPos;
+    Vec3 moved;
 
-    if (a0->mStatus.mKind == -1) {
+    if (item->mStatus.mKind == -1) {
         return;
     }
-    a0->mStatus.mPrevUpdateState = a0->mStatus.mState;
-    v1 = a0->mNextState;
-    if (a0->mStatus.mState != v1) {
-        a0->mStatus.mState = v1;
-        a0->mStatus.mHolderIndex = a0->mStatus.mNextHolderIndex;
-        a0->mStatus.mSecondHolderIndex = a0->mStatus.mNextSecondHolderIndex;
-        v2 = a0->mShadow;
-        if (v2) {
-            if (a0->mStatus.mState == 0) {
-                v2->mModelObject.mModelFlags |= 1;
-                v3 = a0->mShadow;
-                v3->mModelObject.mNode.mListFlags |= 1;
+    item->mStatus.mPrevUpdateState = item->mStatus.mState;
+    nextState = item->mNextState;
+    if (item->mStatus.mState != nextState) {
+        item->mStatus.mState = nextState;
+        item->mStatus.mHolderIndex = item->mStatus.mNextHolderIndex;
+        item->mStatus.mSecondHolderIndex = item->mStatus.mNextSecondHolderIndex;
+        shadow = item->mShadow;
+        if (shadow) {
+            if (item->mStatus.mState == 0) {
+                shadow->mModelObject.mModelFlags |= 1;
+                hiddenShadow = item->mShadow;
+                hiddenShadow->mModelObject.mNode.mListFlags |= 1;
             } else {
-                v2->mModelObject.mModelFlags &= ~1;
-                v4 = a0->mShadow;
-                v4->mModelObject.mNode.mListFlags &= ~1;
-                v6 = a0->mStatus.mShadowScale;
-                v7 = &a0->mShadow->mModelObject.mScale;
-                v7->x = v6;
-                v7->y = v6;
-                v7->z = v6;
+                shadow->mModelObject.mModelFlags &= ~1;
+                shownShadow = item->mShadow;
+                shownShadow->mModelObject.mNode.mListFlags &= ~1;
+                shadowScale = item->mStatus.mShadowScale;
+                scale = &item->mShadow->mModelObject.mScale;
+                scale->x = shadowScale;
+                scale->y = shadowScale;
+                scale->z = shadowScale;
             }
         }
-        v8 = a0->mStatus.mState;
-        switch (v8) {
+        newState = item->mStatus.mState;
+        switch (newState) {
             case 0:
             case 2:
             case 3:
-                a0->mStatus.mActiveFrames = 0;
+                item->mStatus.mActiveFrames = 0;
                 break;
         }
-        v9 = a0->mEnterStateCallback;
-        if (v9 != 0) {
-            v9(a0);
+        enterState = item->mEnterStateCallback;
+        if (enterState != NULL) {
+            enterState(item);
         }
     }
-    v10 = a0->mUpdateStateCallback;
-    if (v10 != 0) {
-        v10(a0);
+    updateState = item->mUpdateStateCallback;
+    if (updateState != NULL) {
+        updateState(item);
     }
-    v11 = a0->mStatus.mState;
-    if (v11 != 0 && v11 != 2 && v11 != 3) {
-        a0->mStatus.mPlacedFrames++;
-        v12 = a0->mStatus.mActiveFrames;
-        if (v12 < 0xffff) {
-            a0->mStatus.mActiveFrames = v12 + 1;
+    state = item->mStatus.mState;
+    if (state != 0 && state != 2 && state != 3) {
+        item->mStatus.mPlacedFrames++;
+        activeFrames = item->mStatus.mActiveFrames;
+        if (activeFrames < 0xffff) {
+            item->mStatus.mActiveFrames = activeFrames + 1;
         }
     }
-    v13 = a0->mStatus.mState;
-    if (v13 == 1 || v13 == 4) {
-        a0->mStatus.mFreeFrames++;
-        if (a0->mStatus.mFreeFrames > 0xea60) {
-            a0->mStatus.mFreeFrames = 0xea60;
+    freeState = item->mStatus.mState;
+    if (freeState == 1 || freeState == 4) {
+        item->mStatus.mFreeFrames++;
+        if (item->mStatus.mFreeFrames > ITEM_FREE_FRAMES_MAX) {
+            item->mStatus.mFreeFrames = ITEM_FREE_FRAMES_MAX;
         }
     } else {
-        a0->mStatus.mFreeFrames = 0;
+        item->mStatus.mFreeFrames = 0;
     }
-    v14 = a0->mStatus.mContactTimer;
-    if (v14 != 0) {
-        a0->mStatus.mContactTimer = v14 - 1;
+    contactTimer = item->mStatus.mContactTimer;
+    if (contactTimer != 0) {
+        item->mStatus.mContactTimer = contactTimer - 1;
     }
-    v15 = func_020a74b8_inline(a0->mContactFlags);
-    if (v15 != -1) {
-        a0->mStatus.mContactTimer = 0x32;
+    contactDog = GetFirstContactDog_inline(item->mContactFlags);
+    if (contactDog != -1) {
+        item->mStatus.mContactTimer = ITEM_CONTACT_FRAMES;
     }
-    v17 = a0->mPlaceCallback;
-    if (v17 != 0) {
-        v17(a0);
+    place = item->mPlaceCallback;
+    if (place != NULL) {
+        place(item);
     } else {
-        v18 = &a0->mMotion.mPos;
-        a0->mModelObject.mPos = *v18;
-        a0->mModelObject.mModelMtx = a0->mMotion.mRotation;
-        v19 = a0->mShadow;
-        if (v19) {
-            v19->mModelObject.mPos = *v18;
-            a0->mShadow->mModelObject.mPos.y = 0;
+        pos = &item->mMotion.mPos;
+        item->mModelObject.mPos = *pos;
+        item->mModelObject.mModelMtx = item->mMotion.mRotation;
+        placedShadow = item->mShadow;
+        if (placedShadow) {
+            placedShadow->mModelObject.mPos = *pos;
+            item->mShadow->mModelObject.mPos.y = 0;
         }
     }
-    v20 = a0->mSoundCallback;
-    if (v20 != 0) {
-        v20(a0);
+    playSound = item->mSoundCallback;
+    if (playSound != NULL) {
+        playSound(item);
     } else {
-        v21 = func_020a5fcc();
-        if (v21 != 0 && func_020a74b8_inline2(a0->mStatus.mKind) && a0->mItemIndex == 0) {
-            ComputeViewPos(v21, &a0->mMotion.mPos, &b4);
-            UpdateItemSound(&a0->mSound, &b4);
+        camera = func_020a5fcc();
+        if (camera != NULL && IsItemSoundPositional_inline(item->mStatus.mKind) && item->mItemIndex == 0) {
+            ComputeViewPos(camera, &item->mMotion.mPos, &viewPos);
+            UpdateItemSound(&item->mSound, &viewPos);
         } else {
-            UpdateItemSound(&a0->mSound, 0);
+            UpdateItemSound(&item->mSound, NULL);
         }
     }
-    a0->mContactFlags = 0;
-    v24 = a0->mMoveLevelCallback;
-    if (v24 != 0) {
-        v24(a0);
+    item->mContactFlags = 0;
+    moveLevel = item->mMoveLevelCallback;
+    if (moveLevel != NULL) {
+        moveLevel(item);
     } else {
-        GetFieldControl(a0->mStatus.mUnk_10);
-        VEC_Subtract(&a0->mMotion.mPos, &a0->mPrevPos, &b16);
-        v25 = data_02159e94->mUnk_34 == -2;
-        func_02112bb8(&a0->mStatus.mMoveLevel, &b16, 0, v25, 0);
+        GetFieldControl(item->mStatus.mUnk_10);
+        VEC_Subtract(&item->mMotion.mPos, &item->mPrevPos, &moved);
+        addBoost = data_02159e94->mUnk_34 == -2;
+        func_02112bb8(&item->mStatus.mMoveLevel, &moved, 0, addBoost, 0);
     }
-    if (a0->mModelObject.mModel != 0 && a0) {
-        func_020ca750(&a0->mModelObject,
+    if (item->mModelObject.mModel != NULL && item) {
+        func_020ca750(&item->mModelObject,
                       (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
     }
-    a0->mPrevPos = a0->mMotion.mPos;
-    UpdateModelAnims(a0);
+    item->mPrevPos = item->mMotion.mPos;
+    UpdateModelAnims(item);
 }
 
-void func_020a7490(struct ItemObject *a0) {
-    void (*v1)(struct ItemObject *);
+void DrawItem(struct ItemObject *item) {
+    void (*preDraw)(struct ItemObject *);
 
-    v1 = a0->mPreDrawCallback;
-    if (v1 != 0) {
-        v1(a0);
+    preDraw = item->mPreDrawCallback;
+    if (preDraw != NULL) {
+        preDraw(item);
     }
-    DrawModelObject(a0);
+    DrawModelObject(item);
 }
 
-void func_020a7470(struct ItemObject *a0) {
-    a0->mModelObject.mModelFlags &= ~1;
-    a0->mModelObject.mNode.mListFlags &= ~1;
+void ShowItem(struct ItemObject *item) {
+    item->mModelObject.mModelFlags &= ~1;
+    item->mModelObject.mNode.mListFlags &= ~1;
 }
 
-void func_020a7460(struct ItemObject *a0) {
-    a0->mModelObject.mModelFlags |= 1;
+void HideItem(struct ItemObject *item) {
+    item->mModelObject.mModelFlags |= 1;
 }
 
-s32 func_020a742c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+BOOL RequestItemState(struct ItemObject *item, s32 state, s32 holderIndex, s32 secondHolderIndex) {
+    BOOL accepted;
 
-    if (a0->mNextState == a0->mStatus.mState) {
-        a0->mNextState = a1;
-        a0->mStatus.mNextHolderIndex = a2;
-        a0->mStatus.mNextSecondHolderIndex = a3;
-        v1 = 1;
+    if (item->mNextState == item->mStatus.mState) {
+        item->mNextState = state;
+        item->mStatus.mNextHolderIndex = holderIndex;
+        item->mStatus.mNextSecondHolderIndex = secondHolderIndex;
+        accepted = TRUE;
     } else {
-        v1 = 0;
+        accepted = FALSE;
     }
-    return v1;
+    return accepted;
 }
 
-void func_020a7400(struct ItemObject *a0) {
-    if (a0->mNextState == a0->mStatus.mState) {
-        a0->mNextState = 0;
-        a0->mStatus.mNextHolderIndex = -1;
-        a0->mStatus.mNextSecondHolderIndex = -1;
+void RequestItemRemoval(struct ItemObject *item) {
+    if (item->mNextState == item->mStatus.mState) {
+        item->mNextState = 0;
+        item->mStatus.mNextHolderIndex = -1;
+        item->mStatus.mNextSecondHolderIndex = -1;
     }
-    a0->mStatus.mPlacedFrames = 0;
+    item->mStatus.mPlacedFrames = 0;
 }
 
-s32 func_020a73dc(struct ItemObject *a0) {
-    if (a0->mStatus.mState == 0 && a0->mNextState == 0) {
-        return 1;
+BOOL IsItemUnused(struct ItemObject *item) {
+    if (item->mStatus.mState == 0 && item->mNextState == 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020a72f0(struct Unk020a72f0 *a0) {
-    s32 (*v1)();
-    struct ItemObject *v2;
-    struct ItemObject *v3;
+void ReleaseItem(struct Unk020a72f0 *item) {
+    s32 (*removeItem)();
+    struct ItemObject *shadow;
+    struct ItemObject *hiddenShadow;
     struct Unk020a72f0B *v4;
 
-    if (!a0) {
+    if (!item) {
         return;
     }
-    v1 = a0->mUnk_190B.mUnk_60;
-    if (v1 != 0) {
-        v1(a0);
+    removeItem = item->mUnk_190B.mUnk_60;
+    if (removeItem != NULL) {
+        removeItem(item);
     }
-    a0->mUnk_94 = -1;
-    a0->mUnk_20 |= 1;
-    a0->mUnk_01 |= 1;
-    v2 = a0->mUnk_18c;
-    if (v2) {
-        v2->mModelObject.mModelFlags |= 1;
-        v3 = a0->mUnk_18c;
-        v3->mModelObject.mNode.mListFlags |= 1;
+    item->mUnk_94 = -1;
+    item->mUnk_20 |= 1;
+    item->mUnk_01 |= 1;
+    shadow = item->mUnk_18c;
+    if (shadow) {
+        shadow->mModelObject.mModelFlags |= 1;
+        hiddenShadow = item->mUnk_18c;
+        hiddenShadow->mModelObject.mNode.mListFlags |= 1;
     }
-    a0->mUnk_90 = 0;
-    a0->mUnk_8a = 0;
-    a0->mUnk_98 = -1;
-    a0->mUnk_8c = -1;
-    a0->mUnk_9a = -1;
-    a0->mUnk_8e = -1;
-    a0->mUnk_9c = -1;
-    a0->mUnk_9e = 0;
-    a0->mUnk_190B.mUnk_64 = 0;
-    a0->mUnk_190B.mUnk_68 = 0;
-    a0->mUnk_190B.mUnk_6c = 0;
-    a0->mUnk_190B.mUnk_60 = 0;
-    a0->mUnk_190.mUnk_74[1] = 0;
-    a0->mUnk_190.mUnk_74[2] = 0;
-    a0->mUnk_190.mUnk_84 = 0;
-    ReleaseItemSound(&a0->mUnk_190);
-    v4 = a0->mUnk_190B.mUnk_50[0];
+    item->mUnk_90 = 0;
+    item->mUnk_8a = 0;
+    item->mUnk_98 = -1;
+    item->mUnk_8c = -1;
+    item->mUnk_9a = -1;
+    item->mUnk_8e = -1;
+    item->mUnk_9c = -1;
+    item->mUnk_9e = 0;
+    item->mUnk_190B.mUnk_64 = 0;
+    item->mUnk_190B.mUnk_68 = 0;
+    item->mUnk_190B.mUnk_6c = 0;
+    item->mUnk_190B.mUnk_60 = NULL;
+    item->mUnk_190.mUnk_74[1] = 0;
+    item->mUnk_190.mUnk_74[2] = 0;
+    item->mUnk_190.mUnk_84 = 0;
+    ReleaseItemSound(&item->mUnk_190);
+    v4 = item->mUnk_190B.mUnk_50[0];
     if (!v4) {
         return;
     }
     v4->mUnk_1c = 1;
-    a0->mUnk_190B.mUnk_50[0] = 0;
+    item->mUnk_190B.mUnk_50[0] = NULL;
 }
 
-s32 func_020a72bc(void *a0, struct ItemObject *a1) {
-    return func_02028120(a0) > data_0212c05c[a1->mStatus.mKind];
+BOOL IsDogBigEnoughForItem(void *dog, struct ItemObject *item) {
+    return func_02028120(dog) > data_0212c05c[item->mStatus.mKind];
 }
 
-s32 func_020a7248(struct DogObject *a0, struct ItemObject *a1) {
-    s32 v1;
-    s32 v2;
+BOOL IsItemUpright(struct DogObject *dog, struct ItemObject *item) {
+    s32 axis;
+    s32 axisY;
 
-    v1 = a1->mUprightAxis;
-    if (v1 != 0) {
-        switch (v1) {
+    axis = item->mUprightAxis;
+    if (axis != 0) {
+        switch (axis) {
             case 1:
             case 4:
-                v2 = a1->mMotion.mRotation.mRows[0].y;
+                axisY = item->mMotion.mRotation.mRows[0].y;
                 break;
             case 2:
             case 5:
-                v2 = a1->mMotion.mRotation.mRows[1].y;
+                axisY = item->mMotion.mRotation.mRows[1].y;
                 break;
             case 3:
-                v2 = a1->mMotion.mRotation.mRows[2].y;
+                axisY = item->mMotion.mRotation.mRows[2].y;
                 break;
         }
-        if (v2 > 0xccd || v2 < (s32) 0xfffff333) {
-            return 1;
+        if (axisY > 0xccd || axisY < (s32) 0xfffff333) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020a71f0(void *a0, struct ItemObject *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 GetPassedItemScaleMask(void *dog, struct ItemObject *item) {
+    s32 mask;
+    s32 dogScale;
+    s32 i;
 
-    v1 = 0;
-    v2 = func_02028120(a0);
-    for (v3 = 0; v3 < 4; v3++) {
-        if (v2 > data_0212c170[a1->mStatus.mKind].mUnk_00[v3]) {
-            v1 += 1 << v3;
+    mask = 0;
+    dogScale = func_02028120(dog);
+    for (i = 0; i < 4; i++) {
+        if (dogScale > data_0212c170[item->mStatus.mKind].mLimits[i]) {
+            mask += 1 << i;
         }
     }
-    return v1;
+    return mask;
 }
 
-s32 func_020a7150(s32 a0) {
-    s32 v1;
+BOOL IsItemReleasedAtOnce(s32 kind) {
+    s32 offset;
 
-    v1 = a0 - 0x45;
-    switch (v1) {
+    offset = kind - 0x45;
+    switch (offset) {
         case 0:
         case 1:
         case 2:
@@ -423,57 +426,57 @@ s32 func_020a7150(s32 a0) {
         case 0x1d:
         case 0x1e:
         case 0x1f:
-            return 1;
+            return TRUE;
         case 6:
         case 7:
         case 8:
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-s32 func_020a7124(struct ItemObject *a0, s32 a1) {
-    s32 (*v1)();
+s32 CallItemDebugCallback(struct ItemObject *item, s32 row) {
+    s32 (*debugCallback)();
 
-    v1 = a0->mUnk_210;
-    if (v1 != 0) {
-        a1 = v1(a0, a1);
+    debugCallback = item->mUnk_210;
+    if (debugCallback != NULL) {
+        row = debugCallback(item, row);
     }
-    return a1;
+    return row;
 }
 
-void func_020a7108(void (*a0)(struct Unk02159e0c *), void (*a1)()) {
-    gItemManager->mUnk_30 = a0;
-    gItemManager->mUnk_34 = a1;
+void SetItemLoadCallbacks(void (*queueModels)(struct Unk02159e0c *), void (*initItems)()) {
+    gItemManager->mUnk_30 = queueModels;
+    gItemManager->mUnk_34 = initItems;
 }
 
-void func_020a6ff8(struct Unk02159e0c *a0, void (*a1)()) {
-    void (*v2)();
-    s16 v6;
-    s32 v3;
-    s16 v4;
-    struct ItemObject *v9;
+void InitShadowedItems(struct Unk02159e0c *loader, void (*init)()) {
+    void (*initItem)();
+    s16 i;
+    s32 count;
+    s16 shadowStart;
+    struct ItemObject *item;
 
-    v2 = a1;
+    initItem = init;
     switch (gItemManager->mUnk_22) {
         case 0x45:
-            v3 = 7;
+            count = 7;
             break;
         default:
-            v3 = 1;
+            count = 1;
             break;
     }
-    v4 = 0;
-    while (a0->mUnk_1a8[v4].mUnk_00 != 0x5e) {
-        v4++;
+    shadowStart = 0;
+    while (loader->mUnk_1a8[shadowStart].mUnk_00 != 0x5e) {
+        shadowStart++;
     }
-    for (v6 = 0; v6 < v3; v6++) {
-        v9 = a0->mUnk_1a8[v6].mUnk_08;
-        v2(v9, a0->mUnk_28);
-        func_020a78ac(v9, a0->mUnk_1a8[v4 + v6].mUnk_08);
-        v9->mStatus.mUnk_10 = 0;
-        v9->mItemIndex = gItemManager->mItemCount;
-        gItemManager->mItems[gItemManager->mItemCount] = v9;
+    for (i = 0; i < count; i++) {
+        item = loader->mUnk_1a8[i].mUnk_08;
+        initItem(item, loader->mUnk_28);
+        SetItemShadow(item, loader->mUnk_1a8[shadowStart + i].mUnk_08);
+        item->mStatus.mUnk_10 = 0;
+        item->mItemIndex = gItemManager->mItemCount;
+        gItemManager->mItems[gItemManager->mItemCount] = item;
         gItemManager->mItemCount++;
     }
 }

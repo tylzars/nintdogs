@@ -70,7 +70,7 @@ void InitCarItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 kind) 
     struct CarWork *work;
     s32 itemKind;
 
-    func_020a7924(item, (s16) kind);
+    InitItem(item, (s16) kind);
     item->mWork = func_020038a8(heap, 0x3c);
     item->mEnterStateCallback = EnterCarState;
     item->mUpdateStateCallback = UpdateCarState;
@@ -132,12 +132,12 @@ void InitCarCItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
 void EnterCarState(struct ItemObject *item) {
     switch (item->mStatus.mState) {
         case 0:
-            func_020a7460(item);
+            HideItem(item);
             return;
         case 1:
             return;
         case 2:
-            func_020a7470(item);
+            ShowItem(item);
             return;
     }
 }

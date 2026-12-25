@@ -60,7 +60,7 @@ void func_ov005_02164090(struct Unk02081174 *a0) {
 void func_ov005_02164024(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unkov005_02163ebc *v1;
 
-    func_020a7924(a0, 0x6e);
+    InitItem(a0, 0x6e);
     a0->mEnterStateCallback = func_ov005_02163e70;
     a0->mUpdateStateCallback = func_ov005_02163980;
     a0->mRemoveCallback = func_ov005_02163fc4;
@@ -78,7 +78,7 @@ void func_ov005_02163fc4(struct ItemObject *a0) {
     struct Unk0215a070 *v5;
 
     v1 = a0->mWork;
-    func_020a7460(a0);
+    HideItem(a0);
     v2 = v1->mUnk_04;
     if (v2 == 0) {
         return;
@@ -108,7 +108,7 @@ void func_ov005_02163ebc(struct ItemObject *a0) {
     s32 v6;
 
     v1 = a0->mWork;
-    func_020a7470(a0);
+    ShowItem(a0);
     v1->mUnk_00 = func_020c2b8c(-1);
     a0->mHitRadius =
         MUL_FIXED12_ROUNDED(data_ov005_02165f14, func_02028120(GetDogObject(func_ov005_02163ebc_inline(a0)->mUnk_00)));
@@ -169,7 +169,7 @@ void func_ov005_02163d34(struct ItemObject *a0) {
     v4 -= MUL_FIXED12_ROUNDED(data_ov005_02165f1c, v6);
     func_020b2748(a0, v4);
     b24 = data_ov005_02165f20;
-    func_020a7fdc(a0, &a0->mMotion.mRotation);
+    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
     func_020c2be8(&a0->mMotion.mRotation, &b24, 0x2aab);
     if (v1->mUnk_08 != 0) {
         b24.x = 0;
@@ -226,7 +226,7 @@ void func_ov005_021639d8(struct ItemObject *a0) {
         PlayItemSound(&a0->mSound, 5);
     }
     b36 = data_ov005_02165f2c;
-    func_020a7fdc(a0, &a0->mMotion.mRotation);
+    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
     func_020c2be8(&a0->mMotion.mRotation, &b36, 0x2aab);
     if (v1->mUnk_08 != 0) {
         b36.x = 0;

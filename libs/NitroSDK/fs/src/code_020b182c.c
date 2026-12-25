@@ -38,7 +38,7 @@ static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct ItemObject *a1) {
         s32 b0[5][3] = {{0, 1, 1}, {0, 1, 2}, {1, 2, 2}, {1, 2, 3}, {3, 3, 4}};
 
         v2 = v1 < 0x4cd ? 0 : v1 < 0x800 ? 1 : 2;
-        return b0[func_020a6990(a1->mStatus.mKind)][v2];
+        return b0[GetItemHitClass(a1->mStatus.mKind)][v2];
     }
 }
 

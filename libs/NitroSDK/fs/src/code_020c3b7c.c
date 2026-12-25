@@ -54,7 +54,7 @@ void func_020c3f1c(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 1:
             v2 = a0->mMotion.mRotation.mRows[0].z;

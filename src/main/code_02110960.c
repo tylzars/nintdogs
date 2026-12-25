@@ -21,7 +21,7 @@ const u8 gHeliPrBNodeName[16] = "Heli_pr_b";
 void InitHeliItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 kind) {
     struct Unk020aaa80C *work;
 
-    func_020a7924(item, (s16) kind);
+    InitItem(item, (s16) kind);
     item->mWork = func_020038a8(heap, 0x18);
     item->mEnterStateCallback = EnterHeliState;
     item->mUpdateStateCallback = UpdateHeliState;

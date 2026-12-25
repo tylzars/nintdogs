@@ -30,7 +30,7 @@
 void InitBiscuitItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
     struct Unk02111dac *work;
 
-    func_020a7924(item, 0x3a);
+    InitItem(item, 0x3a);
     item->mEnterStateCallback = EnterTreatState;
     item->mUpdateStateCallback = UpdateTreatState;
     item->mRemoveCallback = NopRemoveTreat;

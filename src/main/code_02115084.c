@@ -68,7 +68,7 @@ void func_02115b04(struct Unk021153a0 *a0) {
     func_020276a4(v1, 0);
 }
 
-static inline void func_0211576c_inline3(struct Unk021153a0 *a0, struct Unk027c0bbc *a1) {
+static inline void func_0211576c_inline3(struct Unk021153a0 *a0, struct ColorBytes *a1) {
     if (a0 != 0) {
         func_020ca750(&a0->mUnk_00, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
     }

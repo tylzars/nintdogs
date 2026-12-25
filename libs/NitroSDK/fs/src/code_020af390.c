@@ -116,25 +116,25 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
 }
 
 s32 func_020afc54(struct ItemObject *a0) {
-    return func_020a742c(a0, 0, -1, -1) != 0;
+    return RequestItemState(a0, 0, -1, -1) != 0;
 }
 
 s32 func_020afc24(struct ItemObject *a0) {
-    return func_020a742c(a0, 2, -1, -1) != 0;
+    return RequestItemState(a0, 2, -1, -1) != 0;
 }
 
 s32 func_020afbf4(struct ItemObject *a0) {
-    return func_020a742c(a0, 3, -1, -1) != 0;
+    return RequestItemState(a0, 3, -1, -1) != 0;
 }
 
 s32 func_020afbc4(struct ItemObject *a0) {
-    return func_020a742c(a0, 1, -1, -1) != 0;
+    return RequestItemState(a0, 1, -1, -1) != 0;
 }
 
 s32 func_020afb54(struct ItemObject *a0, s32 a1) {
     void *v1;
 
-    if (func_020a742c(a0, 4, a1, -1) != 0) {
+    if (RequestItemState(a0, 4, a1, -1) != 0) {
         v1 = GetDogObject(a1);
         switch (a0->mStatus.mState) {
             case 6:
@@ -150,7 +150,7 @@ s32 func_020afb54(struct ItemObject *a0, s32 a1) {
 }
 
 s32 func_020afb00(struct ItemObject *a0) {
-    if (func_020a742c(a0, 5, a0->mStatus.mHolderIndex, -1) != 0) {
+    if (RequestItemState(a0, 5, a0->mStatus.mHolderIndex, -1) != 0) {
         if (a0->mStatus.mState == 8) {
             RequestDogEvent(GetDogObject(a0->mStatus.mHolderIndex), 0x2d);
         }
@@ -162,7 +162,7 @@ s32 func_020afb00(struct ItemObject *a0) {
 s32 func_020afa9c(struct ItemObject *a0, s32 a1) {
     void *v1;
 
-    if (func_020a742c(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
+    if (RequestItemState(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
         return 0;
     }
     v1 = GetDogObject(a0->mStatus.mHolderIndex);
@@ -174,7 +174,7 @@ s32 func_020afa9c(struct ItemObject *a0, s32 a1) {
 s32 func_020afa38(struct ItemObject *a0, s32 a1) {
     void *v1;
 
-    if (func_020a742c(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
+    if (RequestItemState(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
         return 0;
     }
     v1 = GetDogObject(a0->mStatus.mHolderIndex);
@@ -186,7 +186,7 @@ s32 func_020afa38(struct ItemObject *a0, s32 a1) {
 s32 func_020af9d8(struct ItemObject *a0, s32 a1, s32 a2) {
     void *v1;
 
-    if (func_020a742c(a0, 6, a2, -1) == 0) {
+    if (RequestItemState(a0, 6, a2, -1) == 0) {
         return 0;
     }
     v1 = GetDogObject(a2);
@@ -199,7 +199,7 @@ s32 func_020af930(struct ItemObject *a0, s32 a1, s32 a2) {
     void *v1;
     void *v2;
 
-    if (func_020a742c(a0, 7, a0->mStatus.mHolderIndex, a2) != 0) {
+    if (RequestItemState(a0, 7, a0->mStatus.mHolderIndex, a2) != 0) {
         v1 = GetDogObject(a0->mStatus.mHolderIndex);
         v2 = GetDogObject(a2);
         RequestDogEvent(v1, 0x26);
@@ -312,7 +312,7 @@ void func_020af390(struct ItemObject *a0, s32 *a1) {
     s16 v2;
     Vec3 *v1;
 
-    func_020a7924(a0, 0x4e);
+    InitItem(a0, 0x4e);
     a0->mEnterStateCallback = func_020af22c;
     a0->mUpdateStateCallback = func_020ae4c0;
     a0->mRemoveCallback = func_020af38c;

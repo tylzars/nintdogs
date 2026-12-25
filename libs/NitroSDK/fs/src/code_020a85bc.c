@@ -13,148 +13,149 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020b0180.h"
 
-struct Unk0213e90c data_0213e90c[25] = {
+struct BreedItemReach gBreedItemReach[25] = {
     {0x199a, 0x24cd}, {0x143d, 0x1e66}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd},
     {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x143d, 0x1e66},
     {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd},
     {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd},
     {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0, 0},           {0, 0},           {0, 0}};
 
-void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
-    void *v1;
-    s32 v2;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v16;
-    struct Unk0213e90c *v3;
-    MtxFx43 b0;
-    MtxFx43 b48;
-    Vec3 b96;
-    Vec3 b108;
-    Vec3 b120;
-    MtxFx43 b132;
-    Vec3 b180;
-    MtxFx43 b192;
-    Vec3 b240;
-    Vec3 b252;
+void GetHeldItemPos(struct ItemObject *item, Vec3 *pos) {
+    void *dog;
+    s32 holdKind;
+    s32 tipDrop;
+    s32 tipAhead;
+    s32 gripLength;
+    s32 scaledReach;
+    struct BreedItemReach *reach;
+    MtxFx43 jointRot;
+    MtxFx43 tipRot;
+    Vec3 anchor;
+    Vec3 axisX;
+    Vec3 axisY;
+    MtxFx43 itemRot;
+    Vec3 dogPos;
+    MtxFx43 dogMtx;
+    Vec3 side;
+    Vec3 forward;
 
-    v1 = GetDogObject(a0->mStatus.mHolderIndex);
-    v2 = a0->mHoldKind;
-    switch (v2) {
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    holdKind = item->mHoldKind;
+    switch (holdKind) {
         default:
             return;
         case 0:
-            func_020a8ac8(a0, GetDogObject(a0->mStatus.mHolderIndex), a1);
-            GetDogJointRotation(v1, &b0, 0xc);
-            ConcatMtx43(&a0->mGripMtx, &b0, &a0->mMotion.mRotation);
+            GetItemGripPos(item, GetDogObject(item->mStatus.mHolderIndex), pos);
+            GetDogJointRotation(dog, &jointRot, 0xc);
+            ConcatMtx43(&item->mGripMtx, &jointRot, &item->mMotion.mRotation);
             return;
         case 1:
-            func_02028120(v1);
-            func_02027438(v1);
-            func_02027630(v1, &b96);
-            GetDogJointRotation(v1, &b48, 0xc);
-            b108.x = b48.mRows[0].x;
-            b108.y = b48.mRows[0].y;
-            b108.z = b48.mRows[0].z;
-            b120.x = b48.mRows[1].x;
-            b120.y = b48.mRows[1].y;
-            b120.z = b48.mRows[1].z;
-            v6 = a0->mGripLength;
-            AddScaledVec3(-MUL_FIXED12_ROUNDED(v6, 0xccd), &b120, &b96, a1);
-            v7 = a0->mGripLength;
-            AddScaledVec3(MUL_FIXED12_ROUNDED(v7, 0x333), &b108, a1, a1);
-            GetDogJointRotation(v1, &b132, 0xc);
-            ConcatMtx43(&a0->mGripMtx, &b132, &a0->mMotion.mRotation);
+            func_02028120(dog);
+            func_02027438(dog);
+            func_02027630(dog, &anchor);
+            GetDogJointRotation(dog, &tipRot, 0xc);
+            axisX.x = tipRot.mRows[0].x;
+            axisX.y = tipRot.mRows[0].y;
+            axisX.z = tipRot.mRows[0].z;
+            axisY.x = tipRot.mRows[1].x;
+            axisY.y = tipRot.mRows[1].y;
+            axisY.z = tipRot.mRows[1].z;
+            tipDrop = item->mGripLength;
+            AddScaledVec3(-MUL_FIXED12_ROUNDED(tipDrop, 0xccd), &axisY, &anchor, pos);
+            tipAhead = item->mGripLength;
+            AddScaledVec3(MUL_FIXED12_ROUNDED(tipAhead, 0x333), &axisX, pos, pos);
+            GetDogJointRotation(dog, &itemRot, 0xc);
+            ConcatMtx43(&item->mGripMtx, &itemRot, &item->mMotion.mRotation);
             return;
         case 2:
-            v8 = a0->mGripLength;
-            v3 = &data_0213e90c[func_02028108(v1)];
-            func_02027658(v1, &b180);
-            GetDogModelMtx(v1, &b192);
-            b240.x = b192.mRows[0].x;
-            b240.y = b192.mRows[0].y;
-            b240.z = b192.mRows[0].z;
-            b252.x = b192.mRows[2].x;
-            b252.y = b192.mRows[2].y;
-            b252.z = b192.mRows[2].z;
-            func_02028120(v1);
-            v16 = MulFixedRounded_inline(v3->mUnk_00, func_02028120(v1));
-            AddScaledVec3(0, &b240, &b180, a1);
-            AddScaledVec3(v8 + v16, &b252, a1, a1);
-            a1->y = a0->mGripLength;
+            gripLength = item->mGripLength;
+            reach = &gBreedItemReach[func_02028108(dog)];
+            func_02027658(dog, &dogPos);
+            GetDogModelMtx(dog, &dogMtx);
+            side.x = dogMtx.mRows[0].x;
+            side.y = dogMtx.mRows[0].y;
+            side.z = dogMtx.mRows[0].z;
+            forward.x = dogMtx.mRows[2].x;
+            forward.y = dogMtx.mRows[2].y;
+            forward.z = dogMtx.mRows[2].z;
+            func_02028120(dog);
+            scaledReach = MulFixedRounded_inline(reach->mHeldReach, func_02028120(dog));
+            AddScaledVec3(0, &side, &dogPos, pos);
+            AddScaledVec3(gripLength + scaledReach, &forward, pos, pos);
+            pos->y = item->mGripLength;
             return;
     }
 }
 
-void func_020a85bc(struct ItemObject *a0) {
-    void *v1;
-    s32 v2;
-    struct Unk0213e90c *v3;
-    s32 v4;
-    s32 v5;
+// Spring motion of an item hanging from the mouth while the dog swings it.
+void SwingHeldItem(struct ItemObject *item) {
+    void *dog;
+    s32 gripLength;
+    struct BreedItemReach *reach;
+    s32 forwardY;
+    s32 forwardZ;
     s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    Vec3 *v12;
-    s32 v13;
-    s32 v14;
-    Vec3 *v10;
-    Vec3 *v11;
-    Vec3 b8;
-    MtxFx43 b20;
-    Vec3 b68;
-    Vec3 b80;
-    u8 b92[48];
-    Vec3 b140;
-    MtxFx43 b152;
-    Vec3 b200;
+    s32 scale;
+    s32 flingX;
+    s32 flingZ;
+    Vec3 *pos;
+    s32 gapX;
+    s32 gapZ;
+    Vec3 *ballPushOut;
+    Vec3 *boxPushOut;
+    Vec3 target;
+    MtxFx43 flingMtx;
+    Vec3 ballPush;
+    Vec3 boxPush;
+    u8 floorMtx[48];
+    Vec3 dogPos;
+    MtxFx43 dogMtx;
+    Vec3 forward;
 
-    v1 = GetDogObject(a0->mStatus.mHolderIndex);
-    v2 = a0->mGripLength;
-    v3 = &data_0213e90c[func_02028108(v1)];
-    func_02027658(v1, &b140);
-    GetDogModelMtx(v1, &b152);
-    v4 = b152.mRows[2].y;
-    b200.x = b152.mRows[2].x;
-    v5 = b152.mRows[2].z;
-    b200.y = v4;
-    b200.z = v5;
-    v7 = func_02028120(v1);
-    AddScaledVec3(v2 + MUL_FIXED12_ROUNDED(v3->mUnk_04, v7), &b200, &b140, &b8);
-    if (func_02034cf8(v1) != 0) {
-        GetDogModelMtx(v1, &b20);
-        v8 = b20.mRows[2].x;
-        v9 = b20.mRows[2].z;
-        a0->mMotion.mVelocity.y = 0xcd;
-        a0->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(v8, 0xcd);
-        a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(v9, 0xcd);
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    gripLength = item->mGripLength;
+    reach = &gBreedItemReach[func_02028108(dog)];
+    func_02027658(dog, &dogPos);
+    GetDogModelMtx(dog, &dogMtx);
+    forwardY = dogMtx.mRows[2].y;
+    forward.x = dogMtx.mRows[2].x;
+    forwardZ = dogMtx.mRows[2].z;
+    forward.y = forwardY;
+    forward.z = forwardZ;
+    scale = func_02028120(dog);
+    AddScaledVec3(gripLength + MUL_FIXED12_ROUNDED(reach->mSwingReach, scale), &forward, &dogPos, &target);
+    if (func_02034cf8(dog) != 0) {
+        GetDogModelMtx(dog, &flingMtx);
+        flingX = flingMtx.mRows[2].x;
+        flingZ = flingMtx.mRows[2].z;
+        item->mMotion.mVelocity.y = 0xcd;
+        item->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(flingX, 0xcd);
+        item->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(flingZ, 0xcd);
     }
-    v12 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y -= 0x52;
-    v13 = b8.x - a0->mMotion.mPos.x;
-    a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v13, 0x333);
-    v14 = b8.z - a0->mMotion.mPos.z;
-    a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v14, 0x333);
-    VEC_Add(v12, &a0->mMotion.mVelocity, v12);
-    if (a0->mHoldKind == 1) {
-        v10 = (Vec3 *) &b68;
-        v10->x = 0;
-        v10->y = 0;
-        v10->z = 0;
-        if (func_020b1db4(&a0->mMotion.mPos, a0->mRadius, v10) == 0) {
+    pos = &item->mMotion.mPos;
+    item->mMotion.mVelocity.y -= 0x52;
+    gapX = target.x - item->mMotion.mPos.x;
+    item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(gapX, 0x333);
+    gapZ = target.z - item->mMotion.mPos.z;
+    item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(gapZ, 0x333);
+    VEC_Add(pos, &item->mMotion.mVelocity, pos);
+    if (item->mHoldKind == 1) {
+        ballPushOut = (Vec3 *) &ballPush;
+        ballPushOut->x = 0;
+        ballPushOut->y = 0;
+        ballPushOut->z = 0;
+        if (func_020b1db4(&item->mMotion.mPos, item->mRadius, ballPushOut) == 0) {
             return;
         }
-        func_020b1428(a0, &b68, 0x333, 0x99a, -1);
+        func_020b1428(item, &ballPush, 0x333, 0x99a, -1);
         return;
     }
-    v11 = (Vec3 *) &b80;
-    v11->x = 0;
-    v11->y = 0;
-    v11->z = 0;
-    if (func_020b0180(a0, &a0->mHalfExtents, &a0->mFaceWeights, v11, b92) == 0) {
+    boxPushOut = (Vec3 *) &boxPush;
+    boxPushOut->x = 0;
+    boxPushOut->y = 0;
+    boxPushOut->z = 0;
+    if (func_020b0180(item, &item->mHalfExtents, &item->mFaceWeights, boxPushOut, floorMtx) == 0) {
         return;
     }
-    func_020b114c(a0, &b80, (struct Unk020b114cB *) b92, 0x333, 0x99a, -1);
+    func_020b114c(item, &boxPush, (struct Unk020b114cB *) floorMtx, 0x333, 0x99a, -1);
 }

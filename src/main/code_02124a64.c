@@ -33,7 +33,7 @@ void InitWalkItem72(struct ItemObject *item, struct Unk0207d42cB **heap) {
     s32 *flag;
     s32 radius;
 
-    func_020a7924(item, 0x72);
+    InitItem(item, 0x72);
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
@@ -54,7 +54,7 @@ void InitWalkItem73(struct ItemObject *item, struct Unk0207d42cB **heap) {
     s32 *flag;
     s32 radius;
 
-    func_020a7924(item, 0x73);
+    InitItem(item, 0x73);
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
@@ -75,7 +75,7 @@ void InitWalkItem74(struct ItemObject *item, struct Unk0207d42cB **heap) {
     s32 *flag;
     s32 radius;
 
-    func_020a7924(item, 0x74);
+    InitItem(item, 0x74);
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
@@ -106,14 +106,14 @@ void EnterWalkItemState(struct ItemObject *item) {
         default:
             return;
         case 2:
-            func_020a7460(item);
+            HideItem(item);
             shadow = item->mShadow;
             shadow->mModelObject.mModelFlags |= 1;
             func_020afbc4(item);
             return;
         case 1:
             scale = 0x1000;
-            func_020a7470(item);
+            ShowItem(item);
             shownShadow = item->mShadow;
             shownShadow->mModelObject.mModelFlags &= ~1;
             item->mMotion.mPos.x = GetRoadEdgeX();

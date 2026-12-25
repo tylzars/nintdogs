@@ -71,7 +71,7 @@ void func_020b15c0(struct ItemObject *a0, Vec3 *a1, s32 a2) {
     }
     b0 = *a1;
     if (func_020b15c0_inline(&b0, &b12)) {
-        func_020a9624(&a0->mMotion.mVelocity, &b12, a2, &a0->mMotion.mVelocity);
+        BounceVelocity(&a0->mMotion.mVelocity, &b12, a2, &a0->mMotion.mVelocity);
     }
     if (a1->x > 0) {
         a0->mMotion.mVelocity.x += 0x52;
@@ -334,7 +334,7 @@ void func_020b103c(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3) {
     b12.z = -a0->mMotion.mPos.z;
     func_020b15c0_inline(&b12, &b12);
     b12.y = 0;
-    func_020a9624(&b0, &b12, v5, &a0->mMotion.mVelocity);
+    BounceVelocity(&b0, &b12, v5, &a0->mMotion.mVelocity);
     AddScaledVec3(0xa4, &b12, &a0->mMotion.mVelocity, &a0->mMotion.mVelocity);
     if (a0->mStatus.mActiveFrames == 0x3c) {
         a0->mStatus.mActiveFrames = 0;
@@ -355,7 +355,7 @@ static inline s32 func_020b0f74_inline2(struct ItemObject *a0, s32 a1) {
     void *v1;
 
     v1 = GetDogObject(a1);
-    if (v1 != 0 && func_020a72bc(v1, a0) != 0) {
+    if (v1 != 0 && IsDogBigEnoughForItem(v1, a0) != 0) {
         if (a0->mMotion.mPos.y < a0->mRadius << 1) {
             return 1;
         }

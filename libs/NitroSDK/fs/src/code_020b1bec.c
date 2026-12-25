@@ -62,7 +62,7 @@ void func_020b2360(struct ItemObject *a0, s32 a1) {
 
     v1 = GetDogObject(a0->mStatus.mHolderIndex);
     v2 = GetFieldControl(0);
-    func_020a83c0(a0);
+    UpdateHeldItem(a0);
     v3 = a0->mHitRadius;
     if (IsTouchPressedNear(v2, &a0->mMotion.mPos, (v3 >> 1) + (v3 >> 3)) != 0) {
         func_020afa9c(a0, a1);
@@ -81,7 +81,7 @@ void func_020b2274(struct ItemObject *a0) {
 
     v1 = GetDogObject(a0->mStatus.mHolderIndex);
     GetFieldControl(0);
-    func_020a83c0(a0);
+    UpdateHeldItem(a0);
     v2 = data_02159e94;
     if ((v2->mUnk_82.mFlags & 1) != 0) {
         b0 = v2->mUnk_9c;

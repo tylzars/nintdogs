@@ -87,11 +87,11 @@ void UpdateItemUseState(struct Unk0203b934_108 *field) {
             }
             EnterNextFieldState(field);
             gItemManager->mUnk_24 = 1;
-            if (func_020a7150(field->mUnk_7c) == 0) {
+            if (IsItemReleasedAtOnce(field->mUnk_7c) == 0) {
                 return;
             }
             field->mUnk_7c = -1;
-            func_020a6610(0);
+            ReleaseItems(0);
             field->mUnk_76 = 0;
             field->mUnk_78 = 0;
             return;
@@ -165,7 +165,7 @@ void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
         default:
             oldItemId = field->mUnk_7c;
             if (oldItemId != -1) {
-                oldCategory = func_020a6b10(oldItemId);
+                oldCategory = GetItemCategory(oldItemId);
                 switch (oldCategory) {
                     case 2:
                     case 7:
@@ -178,7 +178,7 @@ void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
                         break;
                 }
             }
-            category = func_020a6b10(itemId);
+            category = GetItemCategory(itemId);
             switch (category) {
                 case 5:
                     SetDiscId(itemId);

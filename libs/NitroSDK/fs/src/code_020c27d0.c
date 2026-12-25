@@ -163,8 +163,8 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
             func_020c2ea8(a0, a1);
             break;
         case 1:
-            v1 = func_020a7e24();
-            v2 = func_020a7e14();
+            v1 = GetCameraOrbitRadius();
+            v2 = GetCameraOrbitDefaultHeight();
             b0.x = 0;
             b0.z = v1;
             b0.y = v2;
@@ -274,7 +274,7 @@ s32 func_020c2b08(struct DogObject *a0) {
 void func_020c2a5c(struct ItemObject *a0, s32 *a1, s32 a2) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, (s16) a2);
+    InitItem(a0, (s16) a2);
     a0->mEnterStateCallback = func_020c27d0;
     a0->mUpdateStateCallback = func_020c26bc;
     a0->mRemoveCallback = func_020c2a38;
@@ -311,7 +311,7 @@ void func_020c2890(struct ItemObject *a0) {
     Vec3 b24;
     MtxFx43 b36;
 
-    func_020a7460(a0);
+    HideItem(a0);
     a0->mShadow->mModelObject.mModelFlags |= 1;
     switch (gFieldSetup->mUnk_00) {
         case 9:
@@ -363,15 +363,15 @@ void func_020c27d0(struct ItemObject *a0) {
             func_020c2890(a0);
             return;
         case 1:
-            func_020a7470(a0);
+            ShowItem(a0);
             a0->mShadow->mModelObject.mModelFlags &= ~1;
             a0->mMotion.mPos.x = GetRoadEdgeX();
             a0->mMotion.mPos.y = 0x5ec;
             return;
         case 4:
-            func_020a7470(a0);
+            ShowItem(a0);
             a0->mShadow->mModelObject.mModelFlags &= ~1;
-            func_020a8df4(a0);
+            StartItemGrip(a0);
             if (gFieldSetup->mUnk_00 == 9 && GetWalkFindKind() != 0) {
                 return;
             }

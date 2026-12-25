@@ -447,7 +447,7 @@ void func_020b450c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
             }
         }
     }
-    v10 = func_020a7e48();
+    v10 = GetCameraViewDistance();
     v11 = func_02033bf4();
     v12 = v11 / 2;
     if (v4 == 3) {
@@ -507,7 +507,7 @@ void func_020b43d0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v5 = func_020a7e48();
+    v5 = GetCameraViewDistance();
     v6 = func_02028120(GetDogObject(a3)) << 1;
     v7 = v6 / 2 << 1;
     v8 = data_0213ed14;
@@ -810,7 +810,7 @@ void func_020b3a08(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
-    v5 = func_020a7e48();
+    v5 = GetCameraViewDistance();
     v7 = (func_02028120(GetDogObject(a3)) << 1) / 2;
     v8 = data_0213ec80;
     v9 = MUL_FIXED12_ROUNDED(v7, v8);
@@ -838,7 +838,7 @@ void func_020b382c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     Vec3 b24;
     Vec3 b36;
 
-    v1 = func_020a7e48();
+    v1 = GetCameraViewDistance();
     v2 = GetDogObject(a3);
     v3 = data_0213ecf4;
     b0.x = -a1->mVelocity.x;

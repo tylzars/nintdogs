@@ -10,145 +10,148 @@
 #include "itcm/code_01ff8058.h"
 #include "code_02074848.h"
 
-s32 func_020a9a80(void) {
+s32 GetItemCameraDistance(void) {
     return 0x5000;
 }
 
-void func_020a99c0(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
-    Vec3 *v1;
-    s32 v2;
-    s32 v3;
-    Vec3 b0;
+void GetDragAxes(s32 control, Vec3 *pos, Vec3 *sideDir, Vec3 *upDir, Vec3 *forwardDir) {
+    Vec3 *cameraPtr;
+    s32 sideZ;
+    s32 sideY;
+    Vec3 cameraPos;
 
-    v1 = &b0;
-    *v1 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    VEC_Subtract(a1, v1, a4);
-    a4->y = 0;
-    func_02006a20(a4, a4);
-    a3->x = 0;
-    a3->y = 0x1000;
-    a3->z = 0;
-    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v3 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    a2->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    a2->y = v3;
-    a2->z = v2;
-    a2->x = -a2->x;
-    a2->y = -a2->y;
-    a2->z = -a2->z;
+    cameraPtr = &cameraPos;
+    *cameraPtr = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    VEC_Subtract(pos, cameraPtr, forwardDir);
+    forwardDir->y = 0;
+    func_02006a20(forwardDir, forwardDir);
+    upDir->x = 0;
+    upDir->y = 0x1000;
+    upDir->z = 0;
+    sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    sideDir->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    sideDir->y = sideY;
+    sideDir->z = sideZ;
+    sideDir->x = -sideDir->x;
+    sideDir->y = -sideDir->y;
+    sideDir->z = -sideDir->z;
 }
 
-void func_020a9968(struct Unk0203b934_108 *a0, s32 *a1, s32 *a2) {
-    struct Unk0203b934_108 *v1;
-    s32 v2;
-    s32 v3;
+void GetClampedDragDelta(struct Unk0203b934_108 *unused, s32 *dragX, s32 *dragY) {
+    struct Unk0203b934_108 *control;
+    s32 deltaX;
+    s32 deltaY;
 
-    v1 = data_02159e94;
-    v2 = v1->mUnk_94 << 0xc;
-    v3 = v1->mUnk_98 << 0xc;
-    if (v2 > 0x50000) {
-        v2 = 0x50000;
+    control = data_02159e94;
+    deltaX = control->mUnk_94 << 0xc;
+    deltaY = control->mUnk_98 << 0xc;
+    if (deltaX > 0x50000) {
+        deltaX = 0x50000;
     }
-    if (v2 < -0x50000) {
-        v2 = -0x50000;
+    if (deltaX < -0x50000) {
+        deltaX = -0x50000;
     }
-    if (v3 > 0x50000) {
-        v3 = 0x50000;
+    if (deltaY > 0x50000) {
+        deltaY = 0x50000;
     }
-    if (v3 < -0x50000) {
-        v3 = -0x50000;
+    if (deltaY < -0x50000) {
+        deltaY = -0x50000;
     }
-    *a1 = v2;
-    *a2 = v3;
+    *dragX = deltaX;
+    *dragY = deltaY;
 }
 
-void func_020a98a0(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, Vec3 *a8) {
-    long v2;
+void ComputeDragVelocity(Vec3 *sideDir, Vec3 *upDir, Vec3 *forwardDir, s32 dragX, s32 dragY, s32 sideFactor,
+                         s32 upFactor, s32 forwardFactor, Vec3 *velocity) {
+    long forwardDrag;
 
-    a8->x = 0;
-    a8->y = 0;
-    a8->z = 0;
-    AddScaledVec3(-MulFixedRounded_inline(a5, a3), a0, a8, a8);
-    AddScaledVec3(MulFixedRounded_inline(a6, v2 = a4), a1, a8, a8);
+    velocity->x = 0;
+    velocity->y = 0;
+    velocity->z = 0;
+    AddScaledVec3(-MulFixedRounded_inline(sideFactor, dragX), sideDir, velocity, velocity);
+    AddScaledVec3(MulFixedRounded_inline(upFactor, forwardDrag = dragY), upDir, velocity, velocity);
 
-    if (v2 < 0) {
-        v2 = -(v2 >> 1);
+    if (forwardDrag < 0) {
+        forwardDrag = -(forwardDrag >> 1);
     }
-    AddScaledVec3(MulFixedRounded_inline(a7, v2), a2, a8, a8);
+    AddScaledVec3(MulFixedRounded_inline(forwardFactor, forwardDrag), forwardDir, velocity, velocity);
 }
 
-static inline void func_020a9734_inline(Vec3 *a2) {
-    s32 v2;
-    s32 v3;
+static inline void GetCameraSideAxis_inline(Vec3 *side) {
+    s32 sideZ;
+    s32 sideY;
 
-    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v3 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    a2->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    a2->y = v3;
-    a2->z = v2;
-    a2->x = -a2->x;
-    a2->y = -a2->y;
-    a2->z = -a2->z;
+    sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    side->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    side->y = sideY;
+    side->z = sideZ;
+    side->x = -side->x;
+    side->y = -side->y;
+    side->z = -side->z;
 }
 
-static inline void func_020a9734_inline2(Vec3 *a3) {
-    a3->x = 0;
-    a3->y = 0x1000;
-    a3->z = 0;
+static inline void SetUpAxis_inline(Vec3 *upDir) {
+    upDir->x = 0;
+    upDir->y = 0x1000;
+    upDir->z = 0;
 }
 
-void func_020a9734(struct Unk0203b934_108 *a0, void *a1, s32 a2, s32 a3, s32 a4, struct Motion *a5) {
-    Vec3 *v1;
-    Vec3 *v2;
-    s32 v6;
-    s32 v7;
-    s32 b0;
-    s32 b4;
-    Vec3 b8;
-    Vec3 b20;
-    Vec3 b32;
-    Vec3 b44;
+void SetDragVelocity(struct Unk0203b934_108 *control, void *pos, s32 sideFactor, s32 upFactor, s32 forwardFactor,
+                     struct Motion *motion) {
+    Vec3 *cameraPtr;
+    Vec3 *forwardPtr;
+    s32 dragY;
+    s32 dragX;
+    s32 deltaX;
+    s32 deltaY;
+    Vec3 sideDir;
+    Vec3 upDir;
+    Vec3 forwardDir;
+    Vec3 cameraPos;
 
-    v1 = &b44;
-    *v1 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    VEC_Subtract(a1, v1, &b32);
-    b32.y = 0;
-    v2 = &b32;
-    func_02006a20(v2, v2);
-    func_020a9734_inline2(&b20);
-    func_020a9734_inline(&b8);
-    func_020a9968(a0, &b0, &b4);
-    v6 = b4;
-    v7 = b0;
-    a5->mVelocity.x = 0;
-    a5->mVelocity.y = 0;
-    a5->mVelocity.z = 0;
-    AddScaledVec3(-MUL_FIXED12_ROUNDED(a2, v7), &b8, &a5->mVelocity, &a5->mVelocity);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(a3, v6), &b20, &a5->mVelocity, &a5->mVelocity);
-    if (v6 < 0) {
-        v6 = -(v6 >> 1);
+    cameraPtr = &cameraPos;
+    *cameraPtr = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    VEC_Subtract(pos, cameraPtr, &forwardDir);
+    forwardDir.y = 0;
+    forwardPtr = &forwardDir;
+    func_02006a20(forwardPtr, forwardPtr);
+    SetUpAxis_inline(&upDir);
+    GetCameraSideAxis_inline(&sideDir);
+    GetClampedDragDelta(control, &deltaX, &deltaY);
+    dragY = deltaY;
+    dragX = deltaX;
+    motion->mVelocity.x = 0;
+    motion->mVelocity.y = 0;
+    motion->mVelocity.z = 0;
+    AddScaledVec3(-MUL_FIXED12_ROUNDED(sideFactor, dragX), &sideDir, &motion->mVelocity, &motion->mVelocity);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(upFactor, dragY), &upDir, &motion->mVelocity, &motion->mVelocity);
+    if (dragY < 0) {
+        dragY = -(dragY >> 1);
     }
-    AddScaledVec3(MUL_FIXED12_ROUNDED(a4, v6), &b32, &a5->mVelocity, &a5->mVelocity);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(forwardFactor, dragY), &forwardDir, &motion->mVelocity, &motion->mVelocity);
 }
 
-void func_020a9624(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
-    Vec3 b0;
-    s32 v1;
+// Reflects a velocity off a surface and scales it by the restitution.
+void BounceVelocity(Vec3 *velocity, Vec3 *normal, s32 restitution, Vec3 *out) {
+    Vec3 against;
+    s32 dot;
 
-    if (LENGTH_SQUARED(*a1) < data_02124d24) {
-        *a3 = *a0;
+    if (LENGTH_SQUARED(*normal) < data_02124d24) {
+        *out = *velocity;
     }
-    b0.x = -a1->x;
-    b0.y = -a1->y;
-    b0.z = -a1->z;
-    v1 = VEC_DotProduct(a0, &b0);
-    if (v1 < 0) {
-        v1 = 0;
+    against.x = -normal->x;
+    against.y = -normal->y;
+    against.z = -normal->z;
+    dot = VEC_DotProduct(velocity, &against);
+    if (dot < 0) {
+        dot = 0;
     }
-    AddScaledVec3(v1 << 1, a1, a0, a3);
-    if (a2 != 0x1000) {
-        a3->x = MUL_FIXED12_ROUNDED(a3->x, a2);
-        a3->y = MUL_FIXED12_ROUNDED(a3->y, a2);
-        a3->z = MUL_FIXED12_ROUNDED(a3->z, a2);
+    AddScaledVec3(dot << 1, normal, velocity, out);
+    if (restitution != 0x1000) {
+        out->x = MUL_FIXED12_ROUNDED(out->x, restitution);
+        out->y = MUL_FIXED12_ROUNDED(out->y, restitution);
+        out->z = MUL_FIXED12_ROUNDED(out->z, restitution);
     }
 }

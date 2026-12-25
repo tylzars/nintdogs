@@ -43,27 +43,27 @@
 #include "code_02074848.h"
 
 void InitMBoxBItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
-    func_020a7924(item, 0x47);
+    InitItem(item, 0x47);
     InitMBoxItem(item, heap);
 }
 
 void InitMBoxItem48(struct ItemObject *item, struct Unk0207d42cB **heap) {
-    func_020a7924(item, 0x48);
+    InitItem(item, 0x48);
     InitMBoxItem(item, heap);
 }
 
 void InitMBoxEItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
-    func_020a7924(item, 0x49);
+    InitItem(item, 0x49);
     InitMBoxItem(item, heap);
 }
 
 void InitMBoxCItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
-    func_020a7924(item, 0x4a);
+    InitItem(item, 0x4a);
     InitMBoxItem(item, heap);
 }
 
 void RemoveMBoxItem(struct ItemObject *item) {
-    func_020a7460(item);
+    HideItem(item);
 }
 
 void EnterMBoxState(struct ItemObject *item) {
@@ -78,10 +78,10 @@ void EnterMBoxState(struct ItemObject *item) {
             }
             return;
         case 0:
-            func_020a7460(item);
+            HideItem(item);
             return;
         case 2:
-            func_020a7470(item);
+            ShowItem(item);
             return;
     }
 }

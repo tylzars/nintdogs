@@ -42,7 +42,7 @@
 void InitJerkyItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
     struct Unk02111dac *work;
 
-    func_020a7924(item, 0x3b);
+    InitItem(item, 0x3b);
     item->mEnterStateCallback = EnterTreatState;
     item->mUpdateStateCallback = UpdateTreatState;
     item->mRemoveCallback = NopRemoveTreat;
@@ -72,7 +72,7 @@ void EnterTreatState(struct ItemObject *item) {
     state = item->mStatus.mState;
     switch (state) {
         case 0:
-            func_020a7460(item);
+            HideItem(item);
             return;
         case 1:
             rightZ = item->mMotion.mRotation.mRows[0].z;
@@ -102,7 +102,7 @@ void EnterTreatState(struct ItemObject *item) {
             item->mMotion.mRotation.mRows[2].z = look.z;
             return;
         case 2:
-            func_020a7470(item);
+            ShowItem(item);
             return;
         case 3:
             item->mStatus.mMoveLevel = 0;
@@ -167,7 +167,7 @@ void UpdateTreatFlight(struct ItemObject *item) {
     position = &item->mMotion.mPos;
     item->mMotion.mVelocity.y += work->mUnk_00->mUnk_00[0];
     VEC_Add(position, &item->mMotion.mVelocity, position);
-    func_020a7ea0(item, work->mUnk_00->mUnk_30[11]);
+    RollItem(item, work->mUnk_00->mUnk_30[11]);
     rightZ = item->mMotion.mRotation.mRows[0].z;
     rightY = item->mMotion.mRotation.mRows[0].y;
     right.x = item->mMotion.mRotation.mRows[0].x;

@@ -65,7 +65,7 @@ void InitBalloonItem(struct ItemObject *item, s32 *heap) {
     struct Unk02111fc4 *system;
     struct Unk0215a070 *particles;
 
-    func_020a7924(item, 0x31);
+    InitItem(item, 0x31);
     item->mEnterStateCallback = EnterBalloonState;
     item->mUpdateStateCallback = func_0210c938;
     item->mRemoveCallback = RemoveBalloon;
@@ -82,7 +82,7 @@ void InitBalloonItem(struct ItemObject *item, s32 *heap) {
 }
 
 void RemoveBalloon(struct ItemObject *item) {
-    func_020a7460(item);
+    HideItem(item);
 }
 
 void EnterBalloonInView(struct ItemObject *item) {
@@ -133,7 +133,7 @@ void EnterBalloonInView(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].y = down.y;
     item->mMotion.mRotation.mRows[2].z = down.z;
     item->mStatus.mReactionOverride = 0;
-    func_020a7470(item);
+    ShowItem(item);
     SetupItemSound(&item->mSound, item->mStatus.mKind);
 }
 
@@ -144,7 +144,7 @@ void EnterBalloonState(struct ItemObject *item) {
     state = item->mStatus.mState;
     switch (state) {
         case 0:
-            func_020a7460(item);
+            HideItem(item);
             return;
         case 2:
             EnterBalloonInView(item);
@@ -195,7 +195,7 @@ void BurstBalloon(struct ItemObject *item) {
     }
     func_02081208(work->mUnk_18, 3, PlaceBalloonBurstEmitter);
     func_02081208(work->mUnk_18, 4, PlaceBalloonBurstEmitter);
-    func_020a7400(item);
+    RequestItemRemoval(item);
     func_020dc1f4(item->mStatus.mKind);
 }
 

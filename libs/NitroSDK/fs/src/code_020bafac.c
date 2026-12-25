@@ -30,12 +30,12 @@ static inline void func_020bb8e0_inline(struct Unk020b89fc *a0) {
 }
 
 void func_020bba84(struct Unk020b89fc *a0) {
-    func_020a7de0(1);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     func_020b95d0(a0, 3, -1, 0);
 }
 
 void func_020bb9d4(struct Unk020b89fc *a0) {
-    func_020a7de0(1);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (a0->mUnk_34 == 2) {
         func_020b95d0(a0, 3, -1, 0);
     }
@@ -52,12 +52,12 @@ void func_020bb9d4(struct Unk020b89fc *a0) {
 }
 
 void func_020bb9a8(struct Unk020b89fc *a0) {
-    func_020a7de0(1);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     func_020b95d0(a0, 0x15, -1, 0);
 }
 
 void func_020bb8f8(struct Unk020b89fc *a0) {
-    func_020a7de0(1);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (a0->mUnk_34 == 2) {
         func_020b95d0(a0, 0x15, -1, 0);
     }
@@ -80,8 +80,8 @@ void func_020bb8e0(struct Unk020b89fc *a0) {
 static inline s32 func_020bb734_inline2(void) {
     s32 v1;
 
-    v1 = func_020a6b10(data_02159e94->mUnk_7c);
-    return ((v1 == 0 || v1 == 1) && func_020a6598() != 0) ? 3 : 2;
+    v1 = GetItemCategory(data_02159e94->mUnk_7c);
+    return ((v1 == 0 || v1 == 1) && IsAnyItemInUse() != 0) ? 3 : 2;
 }
 
 static inline void func_020bb734_inline(struct Unk020b89fc *a0) {
@@ -97,7 +97,7 @@ void func_020bb734(struct Unk020b89fc *a0) {
     s32 v4;
 
     v1 = &a0->mUnk_60;
-    func_020a7de0(0);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
     if ((u16) (gKeyState.mPressed & 0xc03) != 0) {
         switch (a0->mUnk_34) {
             case 2:
@@ -142,19 +142,19 @@ void func_020bb590(struct Unk020b89fc *a0) {
     s32 v8;
 
     v1 = &a0->mUnk_60;
-    func_020a7de0(2);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_FIXED);
     v1->mUnk_04--;
     if (v1->mUnk_04 <= 0) {
         v2 = rand();
-        func_020a7dac((u16) (func_020a7d98() + 0x8000));
+        SetCameraOrbitYaw((u16) (GetCameraOrbitYaw() + 0x8000));
         if (v2 < 0x2aaa) {
-            func_020a7d84(func_020a7df4());
+            SetCameraOrbitHeight(GetCameraOrbitMinHeight());
         } else if (v2 < 0x3fff) {
-            v3 = func_020a7df4();
-            v4 = v3 + func_020a7e04();
-            func_020a7d84(v4 / 2);
+            v3 = GetCameraOrbitMinHeight();
+            v4 = v3 + GetCameraOrbitMaxHeight();
+            SetCameraOrbitHeight(v4 / 2);
         } else {
-            func_020a7d84(func_020a7e04());
+            SetCameraOrbitHeight(GetCameraOrbitMaxHeight());
         }
         v6 = func_020bb734_inline2();
         func_020b95d0(a0, v6, -1, 0);
@@ -183,16 +183,16 @@ void func_020bb490(struct Unk020b89fc *a0) {
         a0->mUnk_6c = 1;
         func_020b95d0(a0, 0x14, -1, 0);
         func_020b95c4(a0);
-        func_020a7c84();
+        FaceCameraOrbitToMapToolEntry();
         return;
     }
     v2 = func_020bb734_inline2();
     func_020b95d0(a0, v2, -1, 0);
     a0->mUnk_6c = 0;
-    if (func_020a6598() == 0) {
+    if (IsAnyItemInUse() == 0) {
         return;
     }
-    v3 = func_020a6b10(data_02159e94->mUnk_7c);
+    v3 = GetItemCategory(data_02159e94->mUnk_7c);
     switch (v3) {
         default:
             return;
@@ -238,15 +238,15 @@ void func_020bb12c(struct Unk020b89fc *a0) {
         func_020b95a0(a0, 3);
         return;
     }
-    if (func_020a6b10(data_02159e94->mUnk_7c) == 0x11 || func_020a6b10(data_02159e94->mUnk_7c) == 0x12) {
+    if (GetItemCategory(data_02159e94->mUnk_7c) == 0x11 || GetItemCategory(data_02159e94->mUnk_7c) == 0x12) {
         a0->mUnk_6c = 0;
     }
     if (func_020bb12c_inline(a0->mUnk_34)) {
-        func_020a7de0(1);
+        SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         return;
     }
     if (a0->mUnk_6c == 1) {
-        func_020a7de0(1);
+        SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         if ((u16) (gKeyState.mPressed & 0x2fff) == 0) {
             return;
         }
@@ -254,7 +254,7 @@ void func_020bb12c(struct Unk020b89fc *a0) {
             return;
         }
         a0->mUnk_6c = 0;
-        func_020a7de0(0);
+        SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
         v4 = func_020bb734_inline2();
         func_020b95d0(a0, v4, -1, 0);
         return;
@@ -262,7 +262,7 @@ void func_020bb12c(struct Unk020b89fc *a0) {
     v5 = data_02159e94->mUnk_7a;
     v2 = func_020bb12c_inline2(v5);
     if (a0->mUnk_76 != data_02159e94->mUnk_7c) {
-        switch (func_020a6b10(data_02159e94->mUnk_7c)) {
+        switch (GetItemCategory(data_02159e94->mUnk_7c)) {
             case 0xb:
                 func_020bb9a8(a0);
                 break;
@@ -275,21 +275,21 @@ void func_020bb12c(struct Unk020b89fc *a0) {
                 break;
         }
     }
-    switch (func_020a6b10(data_02159e94->mUnk_7c)) {
+    switch (GetItemCategory(data_02159e94->mUnk_7c)) {
         case 0xb:
-            if (func_020a6598() != 0) {
+            if (IsAnyItemInUse() != 0) {
                 func_020bb8f8(a0);
                 return;
             }
             break;
         case 0xc:
-            if (func_020a6598() != 0) {
+            if (IsAnyItemInUse() != 0) {
                 func_020bb9d4(a0);
                 return;
             }
             break;
         case 0x11:
-            func_020a7de0(0);
+            SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
             if (v2 == 0) {
                 return;
             }

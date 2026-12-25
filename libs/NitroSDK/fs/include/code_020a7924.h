@@ -17,11 +17,11 @@ struct Unk020b8774B;
 struct Unk020b89fc;
 struct Unk020c3b7c;
 struct Unk020c93d4;
-struct Unk0213e900;
+struct UpAxis;
 struct NsbcaAnim;
 struct Unk0213eac0;
 struct Unk0214a3d0;
-struct Unk021555fcB;
+struct CameraOrbit;
 
 struct Unk020ad6fcB {
     /* 00 */ struct Unk0214a3d0 *mUnk_00;
@@ -39,8 +39,8 @@ struct Unk020c3b7c {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk0213e900 {
-    /* 0 */ Vec3 mUnk_00;
+struct UpAxis {
+    /* 0 */ Vec3 mVec;
 };
 
 struct Unk0213eac0 {
@@ -50,25 +50,25 @@ struct Unk0213eac0 {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk021555fcB {
-    /* 0 */ u16 mUnk_00;
+struct CameraOrbit {
+    /* 0 */ u16 mYaw;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s16 mUnk_08;
+    /* 4 */ s32 mHeight;
+    /* 8 */ s16 mMode;
     /* a */ u8 pad_0a[0x2];
-    /* c */ struct Unk020b8774B mUnk_0c;
+    /* c */ struct Unk020b8774B mView;
 };
 
 extern const s64 data_02124d24;
-extern s32 data_0213e8f0;
-extern s32 data_0213e8f4;
-extern s32 data_0213e8f8;
-extern s32 data_0213e8fc;
-extern struct Unk0213e900 data_0213e900;
-extern struct Unk021555fcB *data_021555fc;
+extern s32 gCameraOrbitMinHeight;
+extern s32 gCameraOrbitMaxHeight;
+extern s32 gCameraOrbitBaseRadius;
+extern s32 gCameraOrbitDefaultHeight;
+extern struct UpAxis gUpAxis;
+extern struct CameraOrbit *gCameraOrbit;
 
-void func_020a7924(struct ItemObject *a0, s32 a1);
-void func_020a7af0();
+void InitItem(struct ItemObject *item, s32 kind);
+void NopItem();
 
 static inline s32 NormalizeVecUnlessTiny_inline(Vec3 *vec) {
     if (LENGTH_SQUARED(*vec) < data_02124d24) {

@@ -110,10 +110,10 @@ void func_020b27dc(struct ItemObject *a0) {
     s32 v1;
     void *v2;
 
-    v1 = func_020a9a80();
+    v1 = GetItemCameraDistance();
     v2 = GetFieldControl(0);
-    func_020a80bc(a0, &a0->mMotion.mPos, v1);
-    func_020a7fdc(a0, &a0->mMotion.mRotation);
+    GetPosAheadOfCamera(a0, &a0->mMotion.mPos, v1);
+    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
     if (gItemManager->mUnk_24 != 0) {
         func_020afbc4(a0);
         return;
@@ -129,8 +129,8 @@ void func_020b2748(struct ItemObject *a0, s32 a1) {
     void *v1;
 
     v1 = GetFieldControl(0);
-    func_020a80bc(a0, &a0->mMotion.mPos, a1);
-    func_020a7fdc(a0, &a0->mMotion.mRotation);
+    GetPosAheadOfCamera(a0, &a0->mMotion.mPos, a1);
+    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
     if (gItemManager->mUnk_24 != 0) {
         func_020afbc4(a0);
         return;
@@ -143,7 +143,7 @@ void func_020b2748(struct ItemObject *a0, s32 a1) {
 }
 
 void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    func_020b257c(a0, a1, a2, a3, a4, a5, a6, func_020a9a80());
+    func_020b257c(a0, a1, a2, a3, a4, a5, a6, GetItemCameraDistance());
 }
 
 void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
@@ -156,13 +156,13 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     Vec3 b20;
 
     v1 = GetFieldControl(0);
-    func_020a80bc(a0, &b20, a7);
+    GetPosAheadOfCamera(a0, &b20, a7);
     GetTouchPointFacingCamera(v1, &a0->mMotion.mPos, &b20);
-    func_020a7fdc(a0, &a0->mMotion.mRotation);
+    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0) {
         return;
     }
-    func_020a9734(v1, &a0->mMotion.mPos, a1, a2, a3, &a0->mMotion);
+    SetDragVelocity(v1, &a0->mMotion.mPos, a1, a2, a3, &a0->mMotion);
     b8 = data_02159e94->mUnk_1c->mUnk_00.mForward;
     v2 = b8.x;
     a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v2, a4);
@@ -187,10 +187,10 @@ void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struc
     void *v1;
 
     v1 = GetDogObject(a0->mStatus.mHolderIndex);
-    func_020a83c0(a0);
+    UpdateHeldItem(a0);
     a1(a0);
     if ((a0->mContactFlags & 7) != 0) {
-        func_020a8190(a0, a2->mUnk_0c, a2->mUnk_10, a2->mUnk_14);
+        SetItemBumpVelocity(a0, a2->mUnk_0c, a2->mUnk_10, a2->mUnk_14);
         if (a0->mMotion.mVelocity.x > 0x99a) {
             a0->mMotion.mVelocity.x = 0x99a;
         }
@@ -218,7 +218,7 @@ void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struc
         func_020afb00(a0);
         return;
     }
-    func_020a826c(a0, a2->mUnk_00, a2->mUnk_04, a2->mUnk_08);
+    SetItemReleaseVelocity(a0, a2->mUnk_00, a2->mUnk_04, a2->mUnk_08);
     if (a0->mMotion.mVelocity.x > 0x99a) {
         a0->mMotion.mVelocity.x = 0x99a;
     }

@@ -29,412 +29,415 @@
 #include "sin_cos_table.h"
 #include "code_020b2a54.h"
 
-s32 data_0213e8fc = 0x6000;
-s32 data_0213e8f8 = 0x6000;
-s32 data_0213e8f4 = 0xa000;
-s32 data_0213e8f0 = 0x3000;
-struct Unk0213e900 data_0213e900 = {{0, 0x1000, 0}};
-struct Unk021555fcB *data_021555fc;
+s32 gCameraOrbitDefaultHeight = 0x6000;
+s32 gCameraOrbitBaseRadius = 0x6000;
+s32 gCameraOrbitMaxHeight = 0xa000;
+s32 gCameraOrbitMinHeight = 0x3000;
+struct UpAxis gUpAxis = {{0, 0x1000, 0}};
+struct CameraOrbit *gCameraOrbit;
 
-void func_020a83c0(struct ItemObject *a0) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    Vec3 b0;
-    MtxFx43 b12;
+// Keeps a held item at its dog.
+void UpdateHeldItem(struct ItemObject *item) {
+    void *dog;
+    s32 swingIndex;
+    s32 easeTimer;
+    s32 prevX;
+    s32 stepX;
+    s32 prevY;
+    s32 stepY;
+    s32 prevZ;
+    s32 stepZ;
+    Vec3 target;
+    MtxFx43 jointRot;
 
-    v1 = GetDogObject(a0->mStatus.mHolderIndex);
-    if (v1 == 0) {
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    if (dog == NULL) {
         return;
     }
-    GetDogJointRotation(v1, &b12, 0xc);
-    v2 = func_02034ca4(v1);
-    switch (v2) {
+    GetDogJointRotation(dog, &jointRot, 0xc);
+    swingIndex = func_02034ca4(dog);
+    switch (swingIndex) {
         case 3:
-            func_020a85bc(a0);
+            SwingHeldItem(item);
             return;
         case 2:
-            func_020a883c(a0, &b0);
-            if (a0->mPrevUsedGrip != 0 && func_02033ec4(v1) != 0) {
-                a0->mHoldEaseTimer = 6;
+            GetHeldItemPos(item, &target);
+            if (item->mPrevUsedGrip != 0 && func_02033ec4(dog) != 0) {
+                item->mHoldEaseTimer = ITEM_HOLD_EASE_FRAMES;
             }
-            a0->mPrevUsedGrip = 0;
+            item->mPrevUsedGrip = FALSE;
             break;
         case 0:
         case 1:
         default:
-            func_020a8ac8(a0, GetDogObject(a0->mStatus.mHolderIndex), &b0);
-            ConcatMtx43(&a0->mGripMtx, &b12, &a0->mMotion.mRotation);
-            if (a0->mPrevUsedGrip == 0 && func_02033ec4(v1) != 0) {
-                a0->mHoldEaseTimer = 6;
+            GetItemGripPos(item, GetDogObject(item->mStatus.mHolderIndex), &target);
+            ConcatMtx43(&item->mGripMtx, &jointRot, &item->mMotion.mRotation);
+            if (item->mPrevUsedGrip == 0 && func_02033ec4(dog) != 0) {
+                item->mHoldEaseTimer = ITEM_HOLD_EASE_FRAMES;
             }
-            a0->mPrevUsedGrip = 1;
+            item->mPrevUsedGrip = TRUE;
             break;
     }
-    v3 = a0->mHoldEaseTimer;
-    if (v3 > 0) {
-        a0->mHoldEaseTimer = v3 - 1;
-        v4 = a0->mPrevPos.x;
-        v5 = b0.x - v4;
-        a0->mMotion.mPos.x = v4 + MUL_FIXED12_ROUNDED(v5, 0x400);
-        v6 = a0->mPrevPos.y;
-        v7 = b0.y - v6;
-        a0->mMotion.mPos.y = v6 + MUL_FIXED12_ROUNDED(v7, 0x400);
-        v8 = a0->mPrevPos.z;
-        v9 = b0.z - v8;
-        a0->mMotion.mPos.z = v8 + MUL_FIXED12_ROUNDED(v9, 0x400);
+    easeTimer = item->mHoldEaseTimer;
+    if (easeTimer > 0) {
+        item->mHoldEaseTimer = easeTimer - 1;
+        prevX = item->mPrevPos.x;
+        stepX = target.x - prevX;
+        item->mMotion.mPos.x = prevX + MUL_FIXED12_ROUNDED(stepX, 0x400);
+        prevY = item->mPrevPos.y;
+        stepY = target.y - prevY;
+        item->mMotion.mPos.y = prevY + MUL_FIXED12_ROUNDED(stepY, 0x400);
+        prevZ = item->mPrevPos.z;
+        stepZ = target.z - prevZ;
+        item->mMotion.mPos.z = prevZ + MUL_FIXED12_ROUNDED(stepZ, 0x400);
         return;
     }
-    a0->mMotion.mPos = b0;
-    if (a0->mIsHolderNotified != 0) {
+    item->mMotion.mPos = target;
+    if (item->mIsHolderNotified != 0) {
         return;
     }
-    func_02028188(v1);
-    a0->mIsHolderNotified = 1;
+    func_02028188(dog);
+    item->mIsHolderNotified = 1;
     return;
 }
 
-void func_020a826c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
-    struct DogObject *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Motion *v5;
-    s64 v6;
-    s32 v7;
-    s32 v8;
-    MtxFx43 b0;
-    Vec3 b48;
+void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift) {
+    struct DogObject *dog;
+    s32 dirX;
+    s32 dirY;
+    s32 dirZ;
+    struct Motion *motion;
+    s64 product;
+    s32 upward;
+    s32 forward;
+    MtxFx43 jointRot;
+    Vec3 dir;
 
-    v1 = GetDogObject(a0->mStatus.mHolderIndex);
-    if (v1 == 0) {
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    if (dog == NULL) {
         return;
     }
-    GetDogJointRotation(v1, &b0, 0x11);
-    v2 = b0.mRows[0].x;
-    v3 = b0.mRows[0].y;
-    v4 = b0.mRows[0].z;
-    b48.x = v2;
-    b48.y = v3;
-    b48.z = v4;
-    if (a0->mPrevUsedGrip == 0) {
-        v6 = ((s64) v2 * 0x19a + 0x800);
-        b48.y = 0;
-        a0->mMotion.mVelocity.x = (s32) (v6 >> 12);
-        v7 = b48.y;
-        a0->mMotion.mVelocity.y = MUL_FIXED12_ROUNDED(v7, 0x19a);
-        v8 = b48.z;
-        a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(v8, 0x19a);
+    GetDogJointRotation(dog, &jointRot, 0x11);
+    dirX = jointRot.mRows[0].x;
+    dirY = jointRot.mRows[0].y;
+    dirZ = jointRot.mRows[0].z;
+    dir.x = dirX;
+    dir.y = dirY;
+    dir.z = dirZ;
+    if (item->mPrevUsedGrip == 0) {
+        product = ((s64) dirX * 0x19a + 0x800);
+        dir.y = 0;
+        item->mMotion.mVelocity.x = (s32) (product >> 12);
+        upward = dir.y;
+        item->mMotion.mVelocity.y = MUL_FIXED12_ROUNDED(upward, 0x19a);
+        forward = dir.z;
+        item->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(forward, 0x19a);
         return;
     }
-    VEC_Subtract(&a0->mMotion.mPos, &a0->mPrevPos, &a0->mMotion.mVelocity);
-    v5 = &a0->mMotion;
-    a0->mMotion.mVelocity.x <<= a1;
-    a0->mMotion.mVelocity.y = a3 + (a0->mMotion.mVelocity.y << a2);
-    a0->mMotion.mVelocity.z <<= a1;
-    b48.y = 0;
-    AddScaledVec3(0x333, &b48, &v5->mVelocity, &v5->mVelocity);
+    VEC_Subtract(&item->mMotion.mPos, &item->mPrevPos, &item->mMotion.mVelocity);
+    motion = &item->mMotion;
+    item->mMotion.mVelocity.x <<= planarShift;
+    item->mMotion.mVelocity.y = lift + (item->mMotion.mVelocity.y << upShift);
+    item->mMotion.mVelocity.z <<= planarShift;
+    dir.y = 0;
+    AddScaledVec3(0x333, &dir, &motion->mVelocity, &motion->mVelocity);
 }
 
-static inline s16 func_020a8190_inline(s32 a0) {
+static inline s16 GetFirstBumpingDog_inline(s32 contactFlags) {
     s16 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
-        if (a0 & (1 << v1)) {
+        if (contactFlags & (1 << v1)) {
             return v1;
         }
     }
     return -1;
 }
 
-void func_020a8190(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
-    s16 v2;
-    void *v3;
-    s32 v4;
-    s32 v5;
-    struct Motion *v6;
-    Vec3 b0;
-    MtxFx43 b12;
+void SetItemBumpVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift) {
+    s16 dogIndex;
+    void *dog;
+    s32 dirX;
+    s32 dirZ;
+    struct Motion *motion;
+    Vec3 dir;
+    MtxFx43 jointRot;
 
-    v2 = func_020a8190_inline(a0->mContactFlags);
-    v3 = GetDogObject(v2);
-    if (v3 == 0) {
+    dogIndex = GetFirstBumpingDog_inline(item->mContactFlags);
+    dog = GetDogObject(dogIndex);
+    if (dog == NULL) {
         return;
     }
-    GetDogVelocity(v3, &a0->mMotion.mVelocity);
-    a0->mMotion.mVelocity.x <<= a1;
-    a0->mMotion.mVelocity.y = a3 + (a0->mMotion.mVelocity.y << a2);
-    a0->mMotion.mVelocity.z <<= a1;
-    GetDogJointRotation(v3, &b12, 0x11);
-    v4 = b12.mRows[0].x;
-    v5 = b12.mRows[0].z;
-    b0.y = b12.mRows[0].y;
-    v6 = &a0->mMotion;
-    b0.x = v4;
-    b0.z = v5;
-    b0.y = 0;
-    AddScaledVec3(0x3d7, &b0, &v6->mVelocity, &v6->mVelocity);
+    GetDogVelocity(dog, &item->mMotion.mVelocity);
+    item->mMotion.mVelocity.x <<= planarShift;
+    item->mMotion.mVelocity.y = lift + (item->mMotion.mVelocity.y << upShift);
+    item->mMotion.mVelocity.z <<= planarShift;
+    GetDogJointRotation(dog, &jointRot, 0x11);
+    dirX = jointRot.mRows[0].x;
+    dirZ = jointRot.mRows[0].z;
+    dir.y = jointRot.mRows[0].y;
+    motion = &item->mMotion;
+    dir.x = dirX;
+    dir.z = dirZ;
+    dir.y = 0;
+    AddScaledVec3(0x3d7, &dir, &motion->mVelocity, &motion->mVelocity);
 }
 
-void func_020a8128(struct ItemObject *a0, void *a1) {
-    Vec3 *v1;
-    struct Unk0203b934_108 *v2;
-    Vec3 *v3;
-    Vec3 b0;
-    Vec3 b12;
+void GetItemPosAheadOfCamera(struct ItemObject *item, void *pos) {
+    Vec3 *forwardPtr;
+    struct Unk0203b934_108 *control;
+    Vec3 *cameraPtr;
+    Vec3 forward;
+    Vec3 cameraPos;
 
-    GetFieldControl(a0->mStatus.mUnk_10);
-    v1 = &b0;
-    v2 = data_02159e94;
-    v3 = &b12;
-    *v1 = v2->mUnk_1c->mUnk_00.mForward;
-    *v3 = v2->mUnk_1c->mUnk_00.mPos;
-    AddScaledVec3(0x5000, v1, v3, a1);
+    GetFieldControl(item->mStatus.mUnk_10);
+    forwardPtr = &forward;
+    control = data_02159e94;
+    cameraPtr = &cameraPos;
+    *forwardPtr = control->mUnk_1c->mUnk_00.mForward;
+    *cameraPtr = control->mUnk_1c->mUnk_00.mPos;
+    AddScaledVec3(0x5000, forwardPtr, cameraPtr, pos);
 }
 
-void func_020a80bc(struct ItemObject *a0, void *a1, s32 a2) {
-    Vec3 *v1;
-    struct Unk0203b934_108 *v2;
-    Vec3 *v3;
-    Vec3 b0;
-    Vec3 b12;
+void GetPosAheadOfCamera(struct ItemObject *item, void *pos, s32 distance) {
+    Vec3 *forwardPtr;
+    struct Unk0203b934_108 *control;
+    Vec3 *cameraPtr;
+    Vec3 forward;
+    Vec3 cameraPos;
 
-    GetFieldControl(a0->mStatus.mUnk_10);
-    v1 = &b0;
-    v2 = data_02159e94;
-    v3 = &b12;
-    *v1 = v2->mUnk_1c->mUnk_00.mForward;
-    *v3 = v2->mUnk_1c->mUnk_00.mPos;
-    AddScaledVec3(a2, v1, v3, a1);
+    GetFieldControl(item->mStatus.mUnk_10);
+    forwardPtr = &forward;
+    control = data_02159e94;
+    cameraPtr = &cameraPos;
+    *forwardPtr = control->mUnk_1c->mUnk_00.mForward;
+    *cameraPtr = control->mUnk_1c->mUnk_00.mPos;
+    AddScaledVec3(distance, forwardPtr, cameraPtr, pos);
 }
 
-void func_020a7fdc(struct ItemObject *a0, MtxFx43 *a1) {
-    Vec3 *v1;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void GetCameraFacingMtx(struct ItemObject *item, MtxFx43 *mtx) {
+    Vec3 *backPtr;
+    Vec3 sideAxis;
+    Vec3 upAxis;
+    Vec3 backAxis;
 
-    GetFieldControl(a0->mStatus.mUnk_10);
-    v1 = &b24;
-    *v1 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-    b24.x = -b24.x;
-    b24.y = -b24.y;
-    b24.z = -b24.z;
-    b12.x = 0;
-    b12.y = 0x1000;
-    b12.z = 0;
-    VEC_CrossProduct(&b12, v1, &b0);
-    VEC_CrossProduct(&b0, &b12, &b24);
-    a1->mRows[0].x = b0.x;
-    a1->mRows[0].y = b0.y;
-    a1->mRows[0].z = b0.z;
-    a1->mRows[1].x = b12.x;
-    a1->mRows[1].y = b12.y;
-    a1->mRows[1].z = b12.z;
-    a1->mRows[2].x = b24.x;
-    a1->mRows[2].y = b24.y;
-    a1->mRows[2].z = b24.z;
+    GetFieldControl(item->mStatus.mUnk_10);
+    backPtr = &backAxis;
+    *backPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    backAxis.x = -backAxis.x;
+    backAxis.y = -backAxis.y;
+    backAxis.z = -backAxis.z;
+    upAxis.x = 0;
+    upAxis.y = 0x1000;
+    upAxis.z = 0;
+    VEC_CrossProduct(&upAxis, backPtr, &sideAxis);
+    VEC_CrossProduct(&sideAxis, &upAxis, &backAxis);
+    mtx->mRows[0].x = sideAxis.x;
+    mtx->mRows[0].y = sideAxis.y;
+    mtx->mRows[0].z = sideAxis.z;
+    mtx->mRows[1].x = upAxis.x;
+    mtx->mRows[1].y = upAxis.y;
+    mtx->mRows[1].z = upAxis.z;
+    mtx->mRows[2].x = backAxis.x;
+    mtx->mRows[2].y = backAxis.y;
+    mtx->mRows[2].z = backAxis.z;
 }
 
-static inline s32 func_020a7ea0_inline(struct ItemObject *a0) {
-    s32 v2;
-    s32 v1;
+static inline s32 GetPlanarSpeed_inline(struct ItemObject *item) {
+    s32 speedX;
+    s32 speedZ;
 
-    v1 = a0->mMotion.mVelocity.z;
-    v2 = a0->mMotion.mVelocity.x;
-    if (v1 <= 0) {
-        v1 = -v1;
+    speedZ = item->mMotion.mVelocity.z;
+    speedX = item->mMotion.mVelocity.x;
+    if (speedZ <= 0) {
+        speedZ = -speedZ;
     }
-    if (v2 <= 0) {
-        v2 = -v2;
+    if (speedX <= 0) {
+        speedX = -speedX;
     }
-    return v2 + v1;
+    return speedX + speedZ;
 }
 
-void func_020a7ea0(struct ItemObject *a0, s32 a1) {
-    s32 v3;
-    s32 v4;
-    s64 v5;
-    u16 v6;
-    Vec3 *v7;
-    s32 v8;
-    s32 v9;
-    const s64 *v10;
-    s32 v11;
-    Vec3 *v12;
-    const s16 *v13;
-    MtxFx43 *v14;
-    Vec3 b0;
-    Vec3 b12;
-    MtxFx43 b24;
+// Rolls the item in proportion to its horizontal speed.
+void RollItem(struct ItemObject *item, s32 rollRate) {
+    s32 speed;
+    s32 radians;
+    s64 scaled;
+    u16 turn;
+    Vec3 *upPtr;
+    s32 crossY;
+    s32 crossX;
+    const s64 *minSquared;
+    s32 crossZ;
+    Vec3 *axisPtr;
+    const s16 *sinCos;
+    MtxFx43 *rotation;
+    Vec3 upAxis;
+    Vec3 axis;
+    MtxFx43 turnMtx;
 
-    v3 = func_020a7ea0_inline(a0);
-    v4 = MUL_FIXED12_ROUNDED(v3, a1);
-    v5 = ((s64) v4 * 0x28be60db9391LL + 0x80000000000);
-    v6 = (s32) (v5 >> 32) >> 0xc;
-    if (v6 <= 2) {
+    speed = GetPlanarSpeed_inline(item);
+    radians = MUL_FIXED12_ROUNDED(speed, rollRate);
+    scaled = ((s64) radians * 0x28be60db9391LL + 0x80000000000);
+    turn = (s32) (scaled >> 32) >> 0xc;
+    if (turn <= 2) {
         return;
     }
-    v7 = &b0;
-    *v7 = data_0213e900.mUnk_00;
-    VEC_CrossProduct(v7, &a0->mMotion.mVelocity, &b12);
-    v8 = b12.y;
-    v9 = b12.x;
-    v10 = &data_02124d24;
-    v11 = b12.z;
-    if (((SQUARE_SUM2(v9, v8) + (s64) v11 * v11)) < (*v10)) {
+    upPtr = &upAxis;
+    *upPtr = gUpAxis.mVec;
+    VEC_CrossProduct(upPtr, &item->mMotion.mVelocity, &axis);
+    crossY = axis.y;
+    crossX = axis.x;
+    minSquared = &data_02124d24;
+    crossZ = axis.z;
+    if (((SQUARE_SUM2(crossX, crossY) + (s64) crossZ * crossZ)) < (*minSquared)) {
         return;
     }
-    v12 = &b12;
-    func_02006a20(v12, v12);
-    v13 = FX_SinCosTable_;
-    MTX_RotAxis43(&b24, &b12, v13[v6 >> 4 << 1], v13[(v6 >> 4 << 1) + 1]);
-    v14 = &a0->mMotion.mRotation;
-    ConcatMtx43(v14, &b24, v14);
+    axisPtr = &axis;
+    func_02006a20(axisPtr, axisPtr);
+    sinCos = FX_SinCosTable_;
+    MTX_RotAxis43(&turnMtx, &axis, sinCos[turn >> 4 << 1], sinCos[(turn >> 4 << 1) + 1]);
+    rotation = &item->mMotion.mRotation;
+    ConcatMtx43(rotation, &turnMtx, rotation);
 }
 
-void func_020a7e78(struct Unk0207d42cB **a0) {
-    data_021555fc = func_020038a8(a0, 0x18);
+void CreateCameraOrbit(struct Unk0207d42cB **heap) {
+    gCameraOrbit = func_020038a8(heap, 0x18);
 }
 
-void func_020a7e64(void) {
-    data_021555fc = 0;
+void ClearCameraOrbitPointer(void) {
+    gCameraOrbit = NULL;
 }
 
-s32 func_020a7e48(void) {
-    return data_0213e8f8 + 0x2008;
+s32 GetCameraViewDistance(void) {
+    return gCameraOrbitBaseRadius + 0x2008;
 }
 
-s32 func_020a7e24(void) {
-    return data_0213e8f8 + gField->mUnk_0c;
+s32 GetCameraOrbitRadius(void) {
+    return gCameraOrbitBaseRadius + gField->mUnk_0c;
 }
 
-s32 func_020a7e14(void) {
-    return data_0213e8fc;
+s32 GetCameraOrbitDefaultHeight(void) {
+    return gCameraOrbitDefaultHeight;
 }
 
-s32 func_020a7e04(void) {
-    return data_0213e8f4;
+s32 GetCameraOrbitMaxHeight(void) {
+    return gCameraOrbitMaxHeight;
 }
 
-s32 func_020a7df4(void) {
-    return data_0213e8f0;
+s32 GetCameraOrbitMinHeight(void) {
+    return gCameraOrbitMinHeight;
 }
 
-void func_020a7de0(s32 a0) {
-    data_021555fc->mUnk_08 = a0;
+void SetCameraOrbitMode(s32 mode) {
+    gCameraOrbit->mMode = mode;
 }
 
-void func_020a7dc0(void *a0) {
-    *(Vec3 *) a0 = data_021555fc->mUnk_0c.mUnk_00;
+void GetCameraOrbitViewPos(void *pos) {
+    *(Vec3 *) pos = gCameraOrbit->mView.mUnk_00;
 }
 
-void func_020a7dac(s32 a0) {
-    data_021555fc->mUnk_00 = a0;
+void SetCameraOrbitYaw(s32 yaw) {
+    gCameraOrbit->mYaw = yaw;
 }
 
-s32 func_020a7d98(void) {
-    return data_021555fc->mUnk_00;
+s32 GetCameraOrbitYaw(void) {
+    return gCameraOrbit->mYaw;
 }
 
-void func_020a7d84(s32 a0) {
-    data_021555fc->mUnk_04 = a0;
+void SetCameraOrbitHeight(s32 height) {
+    gCameraOrbit->mHeight = height;
 }
 
-s32 func_020a7d20(Vec3 *a0) {
-    struct Unk021555fcB *v1;
-    struct Unk020b777cB b4;
-    Vec3 b12;
+s32 SetCameraOrbitFromPos(Vec3 *pos) {
+    struct CameraOrbit *orbit;
+    struct Unk020b777cB angles;
+    Vec3 origin;
 
-    v1 = data_021555fc;
-    b12.x = 0;
-    b12.y = 0;
-    b12.z = 0;
-    func_020b777c(a0, &b12, &b4.mUnk_04, &b4, &b4.mUnk_02);
-    v1->mUnk_00 = b4.mUnk_02;
-    v1->mUnk_04 = a0->y;
-    v1->mUnk_08 = 0;
+    orbit = gCameraOrbit;
+    origin.x = 0;
+    origin.y = 0;
+    origin.z = 0;
+    func_020b777c(pos, &origin, &angles.mUnk_04, &angles, &angles.mUnk_02);
+    orbit->mYaw = angles.mUnk_02;
+    orbit->mHeight = pos->y;
+    orbit->mMode = CAMERA_ORBIT_MODE_INPUT;
     return 0;
 }
 
-void func_020a7c84(void) {
-    struct Unkov006_0215e870 *v1;
-    struct Unk021555fcB *v2;
-    struct Unk020b777cB b4;
-    Vec3 b12;
-    Vec3 b24;
+void FaceCameraOrbitToMapToolEntry(void) {
+    struct Unkov006_0215e870 *entry;
+    struct CameraOrbit *orbit;
+    struct Unk020b777cB angles;
+    Vec3 eye;
+    Vec3 origin;
 
-    v1 = func_0200c488(0xd, 0);
-    b12.x = -v1->mUnk_08.x;
-    b12.y = -v1->mUnk_08.y;
-    b12.z = -v1->mUnk_08.z;
-    b12.y = data_0213e8fc;
-    v2 = data_021555fc;
-    b24.x = 0;
-    b24.y = 0;
-    b24.z = 0;
-    func_020b777c(&b12, &b24, &b4.mUnk_04, &b4, &b4.mUnk_02);
-    v2->mUnk_00 = b4.mUnk_02;
-    v2->mUnk_04 = b12.y;
+    entry = func_0200c488(0xd, 0);
+    eye.x = -entry->mUnk_08.x;
+    eye.y = -entry->mUnk_08.y;
+    eye.z = -entry->mUnk_08.z;
+    eye.y = gCameraOrbitDefaultHeight;
+    orbit = gCameraOrbit;
+    origin.x = 0;
+    origin.y = 0;
+    origin.z = 0;
+    func_020b777c(&eye, &origin, &angles.mUnk_04, &angles, &angles.mUnk_02);
+    orbit->mYaw = angles.mUnk_02;
+    orbit->mHeight = eye.y;
 }
 
-void func_020a7af4(void) {
-    struct Unk021555fcB *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    Vec3 b4;
+// Updates the camera orbit by the held keys or by its mode, then its position.
+void UpdateCameraOrbit(void) {
+    struct CameraOrbit *orbit;
+    s32 mode;
+    s32 lowLimit;
+    s32 highLimit;
+    s32 minHeight;
+    s32 maxHeight;
+    Vec3 origin;
 
-    v1 = data_021555fc;
-    v2 = v1->mUnk_08;
-    switch (v2) {
-        case 0:
+    orbit = gCameraOrbit;
+    mode = orbit->mMode;
+    switch (mode) {
+        case CAMERA_ORBIT_MODE_INPUT:
             if ((u16) (gKeyState.mDown & 0x20) != 0) {
-                v1->mUnk_00 -= 0x100;
+                orbit->mYaw -= 0x100;
             }
             if ((u16) (gKeyState.mDown & 0x10) != 0) {
-                v1->mUnk_00 += 0x100;
+                orbit->mYaw += 0x100;
             }
             if ((u16) (gKeyState.mDown & 0x80) != 0) {
-                v1->mUnk_04 -= 0x400;
-                v3 = data_0213e8f0;
-                if (v1->mUnk_04 < v3) {
-                    v1->mUnk_04 = v3;
+                orbit->mHeight -= 0x400;
+                lowLimit = gCameraOrbitMinHeight;
+                if (orbit->mHeight < lowLimit) {
+                    orbit->mHeight = lowLimit;
                 }
             }
             if ((u16) (gKeyState.mDown & 0x40) != 0) {
-                v1->mUnk_04 += 0x400;
-                v4 = data_0213e8f4;
-                if (v1->mUnk_04 > v4) {
-                    v1->mUnk_04 = v4;
+                orbit->mHeight += 0x400;
+                highLimit = gCameraOrbitMaxHeight;
+                if (orbit->mHeight > highLimit) {
+                    orbit->mHeight = highLimit;
                 }
             }
-            v5 = data_0213e8f0;
-            if (v1->mUnk_04 < v5) {
-                v1->mUnk_04 = v5;
+            minHeight = gCameraOrbitMinHeight;
+            if (orbit->mHeight < minHeight) {
+                orbit->mHeight = minHeight;
             }
-            v6 = data_0213e8f4;
-            if (v1->mUnk_04 > v6) {
-                v1->mUnk_04 = v6;
+            maxHeight = gCameraOrbitMaxHeight;
+            if (orbit->mHeight > maxHeight) {
+                orbit->mHeight = maxHeight;
             }
             break;
-        case 1:
-            v1->mUnk_04 = data_0213e8fc;
+        case CAMERA_ORBIT_MODE_DEFAULT_HEIGHT:
+            orbit->mHeight = gCameraOrbitDefaultHeight;
             break;
-        case 2:
+        case CAMERA_ORBIT_MODE_FIXED:
             break;
     }
-    b4.x = 0;
-    b4.y = 0;
-    b4.z = 0;
-    func_020b780c(&data_021555fc->mUnk_0c.mUnk_00, &b4, data_0213e8f8 + gField->mUnk_0c, 0, v1->mUnk_00);
-    data_021555fc->mUnk_0c.mUnk_00.y = v1->mUnk_04;
+    origin.x = 0;
+    origin.y = 0;
+    origin.z = 0;
+    func_020b780c(&gCameraOrbit->mView.mUnk_00, &origin, gCameraOrbitBaseRadius + gField->mUnk_0c, 0, orbit->mYaw);
+    gCameraOrbit->mView.mUnk_00.y = orbit->mHeight;
 }

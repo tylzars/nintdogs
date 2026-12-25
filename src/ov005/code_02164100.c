@@ -75,7 +75,7 @@ void InitShowerItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
     struct ShowerWork *work;
     char path[68];
 
-    func_020a7924(item, 0x6f);
+    InitItem(item, 0x6f);
     item->mEnterStateCallback = EnterShowerItemState;
     item->mUpdateStateCallback = func_ov005_021640a8;
     item->mRemoveCallback = RemoveShowerItem;
@@ -149,7 +149,7 @@ void EnterShowerItemState(struct ItemObject *item) {
             return;
         case 2:
             work = item->mWork;
-            func_020a7470(item);
+            ShowItem(item);
             work->mDogIndex = func_020c2b8c(-1);
             item->mHitRadius = MulFixedRounded_inline(
                 gShowerHitRadius, func_02028120(GetDogObject(((struct ShowerWork *) item->mWork)->mDogIndex)));
@@ -186,7 +186,7 @@ void UpdateShowerItemState2(struct ItemObject *item) {
     {
         Vec3 axis = {0x1000, 0, 0};
 
-        func_020a7fdc(item, &item->mMotion.mRotation);
+        GetCameraFacingMtx(item, &item->mMotion.mRotation);
         axis.x = 0x1000;
         axis.y = 0;
         axis.z = 0;
@@ -255,7 +255,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     penY = data_02159e94->mUnk_88 + 0x60 << 0xc;
     ratioX = (penX << 0xc) / 0x7f;
     ratioY = penY / 0xc0;
-    func_020a7fdc(item, &item->mMotion.mRotation);
+    GetCameraFacingMtx(item, &item->mMotion.mRotation);
     axis.y = 0;
     axis.z = 0;
     axis.x = 0x1000;

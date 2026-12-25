@@ -24,10 +24,14 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
+#define ITEM_LOAD_IDLE 0
+#define ITEM_LOAD_LOADING 1
+#define ITEM_LOAD_DONE 2
+#define ITEM_LOAD_UNLOADING 3
 struct ItemManager *gItemManager;
 
-s32 func_020a6d60(s32 a0) {
-    switch (a0) {
+s32 GetItemObjectCount(s32 kind) {
+    switch (kind) {
         case 0x45:
             return 7;
         default:
@@ -35,8 +39,8 @@ s32 func_020a6d60(s32 a0) {
     }
 }
 
-s32 func_020a6b10(s32 a0) {
-    switch (a0) {
+s32 GetItemCategory(s32 kind) {
+    switch (kind) {
         case 0:
         case 1:
         case 2:
@@ -95,21 +99,21 @@ s32 func_020a6b10(s32 a0) {
         case 0x74:
             return 0x14;
         default:
-            if (a0 >= 0x21 && a0 <= 0x2f) {
+            if (kind >= 0x21 && kind <= 0x2f) {
                 return 5;
             }
-            if (a0 >= 0x46 && a0 <= 0x4a) {
+            if (kind >= 0x46 && kind <= 0x4a) {
                 return 0x10;
             }
-            if (a0 >= 0x50 && a0 <= 0x64) {
+            if (kind >= 0x50 && kind <= 0x64) {
                 return 0x12;
             }
             return -1;
     }
 }
 
-s32 func_020a6990(s32 a0) {
-    switch (a0) {
+s32 GetItemHitClass(s32 kind) {
+    switch (kind) {
         case 0x1a:
         case 0x3a:
         case 0x3b:
@@ -146,270 +150,271 @@ s32 func_020a6990(s32 a0) {
         case 0x42:
             return 4;
     }
-    if (a0 >= 0x21 && a0 <= 0x2f) {
+    if (kind >= 0x21 && kind <= 0x2f) {
         return 2;
     }
     return 1;
 }
 
-void func_020a6920(s32 a0, s32 a1) {
-    switch (a1) {
+void ItemLoadCallback(s32 loader, s32 event) {
+    switch (event) {
         case 0:
             break;
         case 1:
-            func_020a6df8(gItemManager->mUnk_22);
-            gItemManager->mUnk_2c = 2;
+            InitLoadedItems(gItemManager->mUnk_22);
+            gItemManager->mUnk_2c = ITEM_LOAD_DONE;
             break;
         case 3:
-            gItemManager->mUnk_2c = 0;
+            gItemManager->mUnk_2c = ITEM_LOAD_IDLE;
             break;
     }
 }
 
-struct ItemManager *func_020a6854(s32 *a0) {
-    s16 v1;
+struct ItemManager *CreateItemManager(s32 *heap) {
+    s16 i;
 
-    gItemManager = func_020038a8(a0, sizeof(struct ItemManager));
+    gItemManager = func_020038a8(heap, sizeof(struct ItemManager));
     gItemManager->mUnk_00[0] = OS_GetTick();
-    for (v1 = 0; v1 < 7; v1++) {
-        gItemManager->mItems[v1] = 0;
+    for (i = 0; i < 7; i++) {
+        gItemManager->mItems[i] = 0;
     }
     gItemManager->mItemCount = 0;
     gItemManager->mUnk_22 = -1;
     gItemManager->mUnk_2c = 0;
     gItemManager->mUnk_24 = 0;
-    gItemManager->mUnk_28 = CreateModelLoader(a0);
-    gItemManager->mUnk_28->mUnk_2c = func_020a6920;
+    gItemManager->mUnk_28 = CreateModelLoader(heap);
+    gItemManager->mUnk_28->mUnk_2c = ItemLoadCallback;
     func_020c8aa0(gItemManager->mUnk_28);
     func_020066f0(8, func_020a5fdc);
     return gItemManager;
 }
 
-struct ItemManager **func_020a6818(void) {
-    func_020a6610(0);
+struct ItemManager **ReleaseItemManager(void) {
+    ReleaseItems(0);
     ReleaseModelLoader(gItemManager->mUnk_28);
-    gItemManager = 0;
+    gItemManager = NULL;
     return &gItemManager;
 }
 
-void func_020a67f8(struct DogObject *a0) {
-    func_020c8a88(gItemManager->mUnk_28, a0);
+void AddItemsToView3d(struct DogObject *view) {
+    func_020c8a88(gItemManager->mUnk_28, view);
 }
 
-void func_020a67c0(struct ItemObject *a0) {
-    struct ItemManager *v1;
-    struct ItemManager *v2;
+void AddItemToManager(struct ItemObject *item) {
+    struct ItemManager *manager;
+    struct ItemManager *countManager;
 
-    a0->mItemIndex = gItemManager->mItemCount;
-    v1 = gItemManager;
-    v1->mItems[v1->mItemCount] = a0;
-    v2 = gItemManager;
-    v2->mItemCount++;
+    item->mItemIndex = gItemManager->mItemCount;
+    manager = gItemManager;
+    manager->mItems[manager->mItemCount] = item;
+    countManager = gItemManager;
+    countManager->mItemCount++;
 }
 
-struct ItemObject *func_020a66e0(s32 a0) {
-    s16 v1;
-    struct ItemObject *v3;
-    s32 v4;
-    s32 v5;
+struct ItemObject *FindDogHeldItem(s32 dogIndex) {
+    s16 i;
+    struct ItemObject *item;
+    s32 state;
+    s32 isSkipped;
 
-    for (v1 = 0; v1 < 7; v1++) {
-        if (v1 < 0 || gItemManager->mItemCount <= v1) {
-            v3 = 0;
+    for (i = 0; i < 7; i++) {
+        if (i < 0 || gItemManager->mItemCount <= i) {
+            item = NULL;
         } else {
-            v3 = gItemManager->mItems[v1];
+            item = gItemManager->mItems[i];
         }
-        if (v3) {
-            v4 = v3->mStatus.mState;
-            v5 = v4 == 0 || v4 == 2 ? 1 : v3->mStatus.mKind == 0x35 && func_020abb3c(v3) == 0;
-            if (v5 == 0) {
-                if (a0 == v3->mStatus.mHolderIndex) {
-                    return v3;
+        if (item) {
+            state = item->mStatus.mState;
+            isSkipped = state == 0 || state == 2 ? 1 : item->mStatus.mKind == 0x35 && func_020abb3c(item) == 0;
+            if (isSkipped == 0) {
+                if (dogIndex == item->mStatus.mHolderIndex) {
+                    return item;
                 }
-                if (a0 == v3->mStatus.mSecondHolderIndex) {
-                    return v3;
+                if (dogIndex == item->mStatus.mSecondHolderIndex) {
+                    return item;
                 }
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-static inline struct Unk020a72f0 *func_020a6610_inline(s32 a0) {
-    if (a0 < 0 || gItemManager->mItemCount <= a0) {
-        return 0;
+static inline struct Unk020a72f0 *GetItemAt_inline(s32 index) {
+    if (index < 0 || gItemManager->mItemCount <= index) {
+        return NULL;
     }
-    return (struct Unk020a72f0 *) gItemManager->mItems[a0];
+    return (struct Unk020a72f0 *) gItemManager->mItems[index];
 }
 
-void func_020a6610(void) {
-    s16 v1;
+void ReleaseItems(void) {
+    s16 i;
     struct ItemManager *v2;
-    struct Unk020a72f0 *v3;
+    struct Unk020a72f0 *item;
     u8 v4;
-    s16 v5;
+    s16 j;
     struct ItemManager *v6;
     s32 v7;
     s32 v8;
 
-    for (v1 = 0; v1 < 7; v1++) {
-        v3 = func_020a6610_inline(v1);
-        if (v3 != 0) {
-            func_020a72f0(v3);
+    for (i = 0; i < 7; i++) {
+        item = GetItemAt_inline(i);
+        if (item != NULL) {
+            ReleaseItem(item);
         }
     }
     func_02036054();
     if (func_020c8380(gItemManager->mUnk_28) != 0) {
-        gItemManager->mUnk_2c = 3;
+        gItemManager->mUnk_2c = ITEM_LOAD_UNLOADING;
     } else {
-        gItemManager->mUnk_2c = 0;
+        gItemManager->mUnk_2c = ITEM_LOAD_IDLE;
     }
-    for (v5 = 0; v5 < 7; v5++) {
-        gItemManager->mItems[v5] = 0;
+    for (j = 0; j < 7; j++) {
+        gItemManager->mItems[j] = NULL;
     }
     gItemManager->mItemCount = 0;
 }
 
-s32 func_020a6598(void) {
-    s16 v1;
-    struct ItemObject *v3;
+BOOL IsAnyItemInUse(void) {
+    s16 i;
+    struct ItemObject *item;
 
-    for (v1 = 0; v1 < 7; v1++) {
-        if (v1 < 0 || gItemManager->mItemCount <= v1) {
-            v3 = 0;
+    for (i = 0; i < 7; i++) {
+        if (i < 0 || gItemManager->mItemCount <= i) {
+            item = NULL;
         } else {
-            v3 = gItemManager->mItems[v1];
+            item = gItemManager->mItems[i];
         }
-        if (v3 && func_020a73dc(v3) == 0) {
-            return 1;
+        if (item && IsItemUnused(item) == 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020a6518(void) {
-    s16 v1;
-    struct ItemManager *v2;
-    struct ItemObject *v3;
+BOOL IsAnyItemAwaitOrDrag(void) {
+    s16 i;
+    struct ItemManager *manager;
+    struct ItemObject *item;
 
-    v2 = gItemManager;
-    for (v1 = 0; v1 < 7; v1++) {
-        v3 = v1 < 0 || v2->mItemCount <= v1 ? 0 : v2->mItems[v1];
-        if (v3 && (u16) (s16) (v3->mStatus.mState - 2) <= 1) {
-            return 1;
+    manager = gItemManager;
+    for (i = 0; i < 7; i++) {
+        item = i < 0 || manager->mItemCount <= i ? NULL : manager->mItems[i];
+        if (item && (u16) (s16) (item->mStatus.mState - 2) <= 1) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020a6468(void) {
-    s16 v1;
-    struct ItemManager *v2;
-    struct ItemObject *v3;
-    s32 v4;
-    s32 v5;
+BOOL IsAnyItemTouchHeld(void) {
+    s16 i;
+    struct ItemManager *manager;
+    struct ItemObject *item;
+    s32 state;
+    BOOL isHeld;
 
-    v2 = gItemManager;
-    for (v1 = 0; v1 < 7; v1++) {
-        if (v1 < 0 || v2->mItemCount <= v1) {
-            v3 = 0;
+    manager = gItemManager;
+    for (i = 0; i < 7; i++) {
+        if (i < 0 || manager->mItemCount <= i) {
+            item = NULL;
         } else {
-            v3 = v2->mItems[v1];
+            item = manager->mItems[i];
         }
-        if (v3) {
-            v4 = v3->mStatus.mState;
-            if (v4 == 3 || v4 == 6 || v4 == 8) {
-                v5 = 1;
+        if (item) {
+            state = item->mStatus.mState;
+            if (state == 3 || state == 6 || state == 8) {
+                isHeld = TRUE;
             } else {
-                v5 = 0;
+                isHeld = FALSE;
             }
-            if (v5 != 0) {
-                return 1;
+            if (isHeld != FALSE) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020a644c(void) {
+void UpdateItemLoader(void) {
     func_020c85d0(gItemManager->mUnk_28);
 }
 
-s32 func_020a63dc(void) {
-    s32 v1;
-    s32 v2;
-    struct ItemObject *v4;
-    void (*v5)(struct ItemObject *);
+s32 RunItemDisplayCallbacks(void) {
+    s32 i;
+    s32 next;
+    struct ItemObject *item;
+    void (*display)(struct ItemObject *);
 
-    for (v1 = 0; v1 < 7; v1 = v2 >> 0x10) {
-        if (v1 < 0 || gItemManager->mItemCount <= v1) {
-            v4 = 0;
+    for (i = 0; i < 7; i = next >> 0x10) {
+        if (i < 0 || gItemManager->mItemCount <= i) {
+            item = NULL;
         } else {
-            v4 = gItemManager->mItems[v1];
+            item = gItemManager->mItems[i];
         }
-        if (v4 && (v5 = v4->mDisplayCallback) != 0) {
-            v5(v4);
+        if (item && (display = item->mDisplayCallback) != NULL) {
+            display(item);
         }
-        v2 = v1 + 1 << 0x10;
+        next = i + 1 << 0x10;
     }
-    return v2;
+    return next;
 }
 
-static inline u16 func_020a6200_inline(s32 a0) {
-    switch (a0) {
+static inline u16 GetItemObjectCount_inline(s32 kind) {
+    switch (kind) {
         case 0x45:
             return 7;
     }
     return 1;
 }
 
-s32 func_020a6200(s32 a0, s32 a1) {
-    struct ItemManager *v1;
-    struct ItemManager *v2;
-    s32 v3;
-    struct ItemManager *v4;
-    void (*v5)(struct Unk02159e0c *);
-    s16 v6;
-    u16 v7;
-    s32 v8;
-    u16 v9;
-    s32 v10;
-    struct Unk02159e0c *v11;
-    struct Unk02159e0c *v12;
+// Queues the models of one item kind; fails unless the load state is idle.
+BOOL StartItemLoad(s32 unused, s32 kind) {
+    struct ItemManager *manager;
+    struct ItemManager *kindManager;
+    s32 newKind;
+    struct ItemManager *callbackManager;
+    void (*queueModels)(struct Unk02159e0c *);
+    s16 loadKind;
+    u16 objectCount;
+    s32 shadowlessIndex;
+    u16 modelIndex;
+    s32 hasShadow;
+    struct Unk02159e0c *loader;
+    struct Unk02159e0c *plainLoader;
 
-    v1 = gItemManager;
-    if (v1->mUnk_2c != 0) {
-        return 0;
+    manager = gItemManager;
+    if (manager->mUnk_2c != ITEM_LOAD_IDLE) {
+        return FALSE;
     }
-    v1->mUnk_22 = a1;
-    v2 = gItemManager;
-    v3 = v2->mUnk_22;
-    switch (v3) {
+    manager->mUnk_22 = kind;
+    kindManager = gItemManager;
+    newKind = kindManager->mUnk_22;
+    switch (newKind) {
         case 0x35:
         case 0x36:
         case 0x37:
         case 0x38:
         case 0x39:
-            func_020abb48(v3);
+            func_020abb48(newKind);
             break;
         case 0x45:
             RegisterBubbleItemCallbacks();
             break;
         default:
-            v2->mUnk_30 = 0;
-            gItemManager->mUnk_34 = 0;
+            kindManager->mUnk_30 = NULL;
+            gItemManager->mUnk_34 = NULL;
             break;
     }
-    v4 = gItemManager;
-    v5 = v4->mUnk_30;
-    if (v5 != 0) {
-        v5(v4->mUnk_28);
+    callbackManager = gItemManager;
+    queueModels = callbackManager->mUnk_30;
+    if (queueModels != NULL) {
+        queueModels(callbackManager->mUnk_28);
     } else {
-        v6 = v4->mUnk_22;
-        v7 = func_020a6200_inline(v6);
-        v8 = v6 - 0x4f;
-        v9 = FindItem(0, v6)->mUnk_0e;
-        switch (v8) {
+        loadKind = callbackManager->mUnk_22;
+        objectCount = GetItemObjectCount_inline(loadKind);
+        shadowlessIndex = loadKind - 0x4f;
+        modelIndex = FindItem(0, loadKind)->mUnk_0e;
+        switch (shadowlessIndex) {
             case 0:
             case 1:
             case 2:
@@ -432,66 +437,67 @@ s32 func_020a6200(s32 a0, s32 a1) {
             case 0x13:
             case 0x14:
             case 0x15:
-                v10 = 0;
+                hasShadow = 0;
                 break;
             default:
-                v10 = 1;
+                hasShadow = 1;
                 break;
         }
-        if (v10 != 0) {
-            v11 = gItemManager->mUnk_28;
-            func_020c85b4(v11);
-            func_020c83b8(v11, v9, v7, 0x218);
-            func_020c83b8(v11, 0x5e, v7, 0x88);
-            func_020c83a0(v11);
+        if (hasShadow != 0) {
+            loader = gItemManager->mUnk_28;
+            func_020c85b4(loader);
+            func_020c83b8(loader, modelIndex, objectCount, 0x218);
+            func_020c83b8(loader, 0x5e, objectCount, 0x88);
+            func_020c83a0(loader);
         } else {
-            v12 = gItemManager->mUnk_28;
-            func_020c85b4(v12);
-            func_020c83b8(v12, v9, v7, 0x218);
-            func_020c83a0(v12);
+            plainLoader = gItemManager->mUnk_28;
+            func_020c85b4(plainLoader);
+            func_020c83b8(plainLoader, modelIndex, objectCount, 0x218);
+            func_020c83a0(plainLoader);
         }
     }
-    gItemManager->mUnk_2c = 1;
-    return 1;
+    gItemManager->mUnk_2c = ITEM_LOAD_LOADING;
+    return TRUE;
 }
 
-s32 func_020a61e0(void) {
-    return gItemManager->mUnk_2c == 2;
+BOOL IsItemLoaded(void) {
+    return gItemManager->mUnk_2c == ITEM_LOAD_DONE;
 }
 
-s32 func_020a61c0(void) {
-    return gItemManager->mUnk_2c == 0;
+BOOL IsItemLoadIdle(void) {
+    return gItemManager->mUnk_2c == ITEM_LOAD_IDLE;
 }
 
-s32 func_020a60fc(s32 a0) {
-    s32 v1;
-    s16 v3;
-    s32 v2;
-    struct ItemObject *v5;
-    s32 v6;
+// Picks an unused loaded item of the kind, else the one placed longest ago.
+s32 FindItemToPlace(s32 kind) {
+    s32 best;
+    s16 i;
+    s32 bestFrames;
+    struct ItemObject *item;
+    s32 frames;
 
-    v1 = -1;
-    if (gItemManager->mUnk_2c == 2) {
-        v2 = -1;
-        for (v3 = 0; v3 < 7; v3++) {
-            if (v3 < 0 || gItemManager->mItemCount <= v3) {
-                v5 = 0;
+    best = -1;
+    if (gItemManager->mUnk_2c == ITEM_LOAD_DONE) {
+        bestFrames = -1;
+        for (i = 0; i < 7; i++) {
+            if (i < 0 || gItemManager->mItemCount <= i) {
+                item = NULL;
             } else {
-                v5 = gItemManager->mItems[v3];
+                item = gItemManager->mItems[i];
             }
-            if (v5 && a0 == v5->mStatus.mKind) {
-                if (func_020a73dc(v5) != 0) {
-                    v2 = 0xffff;
-                    v1 = v3;
+            if (item && kind == item->mStatus.mKind) {
+                if (IsItemUnused(item) != 0) {
+                    bestFrames = 0xffff;
+                    best = i;
                 } else {
-                    v6 = v5->mStatus.mPlacedFrames;
-                    if (v6 > v2) {
-                        v2 = v6;
-                        v1 = v3;
+                    frames = item->mStatus.mPlacedFrames;
+                    if (frames > bestFrames) {
+                        bestFrames = frames;
+                        best = i;
                     }
                 }
             }
         }
     }
-    return v1;
+    return best;
 }

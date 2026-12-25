@@ -27,10 +27,10 @@ void func_020af294(struct ItemObject *a0) {
     Vec3 b24;
 
     v1 = a0->mWork;
-    func_020a7470(a0);
+    ShowItem(a0);
     a0->mModelObject.mModelFlags |= 0x10;
     GetFieldControl(a0->mStatus.mUnk_10);
-    func_020a80bc(a0, &b0, 0x1a000);
+    GetPosAheadOfCamera(a0, &b0, 0x1a000);
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -52,7 +52,7 @@ void func_020af22c(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 2:
             func_020af294(a0);

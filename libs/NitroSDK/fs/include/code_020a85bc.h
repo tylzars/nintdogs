@@ -7,18 +7,18 @@
 
 struct ItemObject;
 struct Unk020b114cB;
-struct Unk0213e90c;
+struct BreedItemReach;
 
 struct Unk020b114cB {
     /* 0 */ MtxFx43 mUnk_00;
 };
 
-struct Unk0213e90c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct BreedItemReach {
+    /* 0 */ s32 mHeldReach;
+    /* 4 */ s32 mSwingReach;
 };
 
-extern struct Unk0213e90c data_0213e90c[];
+extern struct BreedItemReach gBreedItemReach[];
 
-void func_020a85bc(struct ItemObject *a0);
-void func_020a883c(struct ItemObject *a0, Vec3 *a1);
+void SwingHeldItem(struct ItemObject *item);
+void GetHeldItemPos(struct ItemObject *item, Vec3 *pos);

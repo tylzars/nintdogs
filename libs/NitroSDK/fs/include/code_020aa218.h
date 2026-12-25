@@ -14,7 +14,7 @@ void func_020aa218(struct ItemObject *a0);
 
 struct Unk02027418;
 struct Unk0207d42cB;
-struct Unk020bcfb0;
+struct PointChain;
 
 extern const u8 data_0212bf6c[];
 extern const u8 data_0212bf7c[];

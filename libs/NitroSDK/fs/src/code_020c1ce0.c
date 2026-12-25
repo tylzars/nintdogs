@@ -54,7 +54,7 @@ struct Unk020b89fc *func_020c20f8(struct Unk020b89fc *a0) {
 void func_020c20c8(void *a0) {
     func_020b95d0(a0, 2, -1, 0);
     func_020b95c4(a0);
-    func_020a7de0(0);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
 }
 
 void func_020c2028(struct Unk020b89fc *a0) {
@@ -72,8 +72,8 @@ void func_020c2028(struct Unk020b89fc *a0) {
     b0.x = 0x1000;
     b0.y = 0x5000;
     b0.z = 0x1000;
-    func_020a7d20(&b0);
-    func_020a7de0(0);
+    SetCameraOrbitFromPos(&b0);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
     func_020b95c4(a0);
     func_020b95d0(a0, 4, v1, 0);
 }
@@ -81,7 +81,7 @@ void func_020c2028(struct Unk020b89fc *a0) {
 void func_020c1fe4(struct Unk020b89fc *a0) {
     func_020b95d0(a0, 4, func_020b29bc(-1), 0);
     func_020b95c4(a0);
-    func_020a7de0(1);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     a0->mUnk_6c = 1;
 }
 
@@ -92,7 +92,7 @@ struct Unk020b89fc *func_020c1fe0(struct Unk020b89fc *a0) {
 void func_020c1fa4(struct Unk020b89fc *a0) {
     func_020b95d0(a0, 2, -1, 0);
     func_020b95c4(a0);
-    func_020a7de0(1);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     a0->mUnk_6c = 0;
     a0->mUnk_60.mUnk_04 = 0;
 }
@@ -103,20 +103,20 @@ void func_020c1ed8(struct Unk020b89fc *a0) {
     s32 v3;
 
     v1 = &a0->mUnk_60;
-    func_020a7de0(2);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_FIXED);
     v1->mUnk_04--;
     if (v1->mUnk_04 > 0) {
         return;
     }
     v2 = rand();
-    func_020a7dac((u16) (func_020a7d98() + 0x8000));
+    SetCameraOrbitYaw((u16) (GetCameraOrbitYaw() + 0x8000));
     if (v2 < 0x2aaa) {
-        func_020a7d84(func_020a7df4());
+        SetCameraOrbitHeight(GetCameraOrbitMinHeight());
     } else if (v2 < 0x3fff) {
-        v3 = func_020a7df4();
-        func_020a7d84((v3 + func_020a7e04()) / 2);
+        v3 = GetCameraOrbitMinHeight();
+        SetCameraOrbitHeight((v3 + GetCameraOrbitMaxHeight()) / 2);
     } else {
-        func_020a7d84(func_020a7e04());
+        SetCameraOrbitHeight(GetCameraOrbitMaxHeight());
     }
     func_020b95d0(a0, 2, -1, 0);
     func_020b95c4(a0);
@@ -125,7 +125,7 @@ void func_020c1ed8(struct Unk020b89fc *a0) {
 
 void func_020c1ea0(struct Unk020b89fc *a0) {
     if (a0->mUnk_6c == 1) {
-        func_020a7de0(1);
+        SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         return;
     }
     func_020c1ed8(a0);
@@ -179,7 +179,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
         case 1:
             break;
         case 2:
-            v2 = func_020a7e48() + 0x2000;
+            v2 = GetCameraViewDistance() + 0x2000;
             b48.x = 0;
             b48.y = 0x3000;
             b48.z = v2;

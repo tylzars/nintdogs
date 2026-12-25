@@ -40,7 +40,7 @@ struct Unk021555f4 *data_021555f4;
 
 void func_020a5ec8(void) {
     data_021555f4 = 0;
-    func_020a7e64();
+    ClearCameraOrbitPointer();
 }
 
 void func_020a5de0(s32 a0) {
@@ -143,7 +143,7 @@ void func_020a5c2c(Vec3 *a0) {
         case 1:
         case 2:
         case 3:
-            v3 = func_020a7e24();
+            v3 = GetCameraOrbitRadius();
             a0->x = 0;
             a0->y = 0;
             a0->z = v3;
@@ -242,7 +242,7 @@ void func_020a5a1c(s32 a0, s32 a1) {
         }
         func_020b95d0(&v1->mUnk_88, v3, a1, 0);
         if (v3 == 0x13 && data_021555f4->mUnk_88.mUnk_34 != 0x14) {
-            func_020a7c84();
+            FaceCameraOrbitToMapToolEntry();
             func_020b95c4(&data_021555f4->mUnk_88);
         }
     } else if (v2 == 0xe) {

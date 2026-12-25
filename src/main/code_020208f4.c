@@ -13183,7 +13183,7 @@ BOOL IsDogItemTimeUp(struct DogObject *dog, struct ItemObject *item) {
             MUL_FIXED12_ROUNDED(radius, radius)) {
             limit >>= 3;
         }
-        if (func_020a72bc(dog, item) == 0) {
+        if (IsDogBigEnoughForItem(dog, item) == 0) {
             limit >>= 2;
         }
     }
@@ -16757,7 +16757,7 @@ void UpdateDog(void *object) {
             dog->mPendingEventKind = 0;
         }
     }
-    dog->mHeldItem = func_020a66e0(dog->mDogIndex);
+    dog->mHeldItem = FindDogHeldItem(dog->mDogIndex);
     func_0203b474(object);
     {
         struct NsbcaAnim *jointAnims = dog->mModelObject.mNsbcaAnims;

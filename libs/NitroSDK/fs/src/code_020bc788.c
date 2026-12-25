@@ -59,88 +59,88 @@ void func_020bd1d8(struct Unk020bd200 *a0, s32 a1) {
     func_020ba164(&a0->mUnk_08, v1);
 }
 
-void func_020bd108(struct Unk020bcfb0 *a0, struct Unk0207d42cB **a1, s32 a2, s32 a3) {
+void func_020bd108(struct PointChain *a0, struct Unk0207d42cB **a1, s32 a2, s32 a3) {
     s32 i;
     u32 v1;
 
     v1 = (a2 * 0xc);
-    a0->mUnk_04 = func_020038a8(a1, v1);
-    a0->mUnk_10 = func_020038a8(a1, v1);
-    a0->mUnk_08 = func_020038a8(a1, v1);
-    a0->mUnk_0c = func_020038a8(a1, (a2 << 2));
-    a0->mUnk_00 = a2;
+    a0->mPositions = func_020038a8(a1, v1);
+    a0->mPrevPositions = func_020038a8(a1, v1);
+    a0->mVelocities = func_020038a8(a1, v1);
+    a0->mPinned = func_020038a8(a1, (a2 << 2));
+    a0->mPointCount = a2;
     for (i = 0; i < a2; i++) {
-        SetVec3_inline(&a0->mUnk_04[i], 0, -i * a3, 0);
-        SetVec3_inline(&a0->mUnk_08[i], 0, 0, 0);
-        a0->mUnk_0c[i] = 0;
+        SetVec3_inline(&a0->mPositions[i], 0, -i * a3, 0);
+        SetVec3_inline(&a0->mVelocities[i], 0, 0, 0);
+        a0->mPinned[i] = 0;
     }
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = a3;
+    a0->mAnchorMode = 0;
+    a0->mSegmentLength = a3;
 }
 
-void func_020bd080(struct Unk020bcfb0 *a0, Vec3 *a1) {
+void func_020bd080(struct PointChain *a0, Vec3 *a1) {
     s32 i;
 
-    for (i = 0; i < a0->mUnk_00; i++) {
-        SetVec3_inline(&a0->mUnk_04[i], a1->x, a1->y - i * a0->mUnk_18, a1->z);
-        SetVec3_inline(&a0->mUnk_08[i], 0, 0, 0);
+    for (i = 0; i < a0->mPointCount; i++) {
+        SetVec3_inline(&a0->mPositions[i], a1->x, a1->y - i * a0->mSegmentLength, a1->z);
+        SetVec3_inline(&a0->mVelocities[i], 0, 0, 0);
     }
 }
 
 void func_020bd064(void *a0, s32 a1, void *a2) {
-    struct Unk020bcfb0 *v2 = a0;
+    struct PointChain *v2 = a0;
     Vec3 *v1 = a2;
 
-    *v1 = v2->mUnk_04[a1];
+    *v1 = v2->mPositions[a1];
 }
 
 void func_020bd04c(void *a0, s32 a1, void *a2) {
-    struct Unk020bcfb0 *v2 = a0;
+    struct PointChain *v2 = a0;
     Vec3 *v1 = a2;
 
-    v2->mUnk_04[a1] = *v1;
+    v2->mPositions[a1] = *v1;
 }
 
-void func_020bd030(struct Unk020bcfb0 *a0, s32 a1, void *a2) {
+void func_020bd030(struct PointChain *a0, s32 a1, void *a2) {
     Vec3 *v1 = a2;
 
-    *v1 = a0->mUnk_08[a1];
+    *v1 = a0->mVelocities[a1];
 }
 
-void func_020bd018(struct Unk020bcfb0 *a0, s32 a1, void *a2) {
+void func_020bd018(struct PointChain *a0, s32 a1, void *a2) {
     Vec3 *v1 = a2;
 
-    a0->mUnk_08[a1] = *v1;
+    a0->mVelocities[a1] = *v1;
 }
 
 void func_020bd010(void *a0, s32 a1) {
-    struct Unk020bcfb0 *v1 = a0;
+    struct PointChain *v1 = a0;
 
-    v1->mUnk_14 = a1;
+    v1->mAnchorMode = a1;
 }
 
 void func_020bcfc0(void *a0, s32 a1, void *a2) {
-    struct Unk020bcfb0 *v3 = a0;
+    struct PointChain *v3 = a0;
     Vec3 *v1 = a2;
     Vec3 *v2;
 
-    v3->mUnk_04[a1] = *v1;
-    v2 = &v3->mUnk_08[a1];
+    v3->mPositions[a1] = *v1;
+    v2 = &v3->mVelocities[a1];
     v2->x = 0;
     v2->y = 0;
     v2->z = 0;
-    v3->mUnk_0c[a1] = 1;
+    v3->mPinned[a1] = 1;
 }
 
-void func_020bcfb0(struct Unk020bcfb0 *a0, s32 a1) {
-    a0->mUnk_0c[a1] = 0;
+void func_020bcfb0(struct PointChain *a0, s32 a1) {
+    a0->mPinned[a1] = 0;
 }
 
-void func_020bcf5c(struct Unk020bcfb0 *a0) {
+void func_020bcf5c(struct PointChain *a0) {
     s32 i;
 
-    for (i = 0; i < a0->mUnk_00; i++) {
-        a0->mUnk_10[i] = a0->mUnk_04[i];
+    for (i = 0; i < a0->mPointCount; i++) {
+        a0->mPrevPositions[i] = a0->mPositions[i];
     }
 }
 
@@ -150,19 +150,19 @@ static inline void func_020bccdc_inline(Vec3 *a0, s64 a1) {
     a0->z = (s32) ((a0->z * a1 + 0x800) >> 12);
 }
 
-void func_020bcdf0(struct Unk020bcfb0 *a0, s32 a1) {
+void func_020bcdf0(struct PointChain *a0, s32 a1) {
     s32 i;
     Vec3 *v1;
     Vec3 v2;
 
-    for (i = 0; i < a0->mUnk_00; i++) {
-        if (a0->mUnk_0c[i] == 1) {
+    for (i = 0; i < a0->mPointCount; i++) {
+        if (a0->mPinned[i] == 1) {
             continue;
         }
-        VEC_Subtract(&a0->mUnk_04[i], &a0->mUnk_10[i], &v2);
+        VEC_Subtract(&a0->mPositions[i], &a0->mPrevPositions[i], &v2);
         func_020bccdc_inline(&v2, a1);
-        VEC_Add(&a0->mUnk_08[i], &v2, &a0->mUnk_08[i]);
-        v1 = &a0->mUnk_08[i];
+        VEC_Add(&a0->mVelocities[i], &v2, &a0->mVelocities[i]);
+        v1 = &a0->mVelocities[i];
         if ((v1->x > 0 ? v1->x : -v1->x) < 0x29) {
             v1->x = 0;
         }
@@ -175,46 +175,46 @@ void func_020bcdf0(struct Unk020bcfb0 *a0, s32 a1) {
     }
 }
 
-void func_020bccdc(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
+void func_020bccdc(struct PointChain *a0, s32 a1, s32 a2) {
     s32 i;
 
-    for (i = 0; i < a0->mUnk_00; i++) {
-        if (a0->mUnk_0c[i] == 1) {
+    for (i = 0; i < a0->mPointCount; i++) {
+        if (a0->mPinned[i] == 1) {
             continue;
         }
-        func_020bccdc_inline(&a0->mUnk_08[i], a1);
-        a0->mUnk_08[i].y -= a2;
-        VEC_Add(&a0->mUnk_04[i], &a0->mUnk_08[i], &a0->mUnk_04[i]);
+        func_020bccdc_inline(&a0->mVelocities[i], a1);
+        a0->mVelocities[i].y -= a2;
+        VEC_Add(&a0->mPositions[i], &a0->mVelocities[i], &a0->mPositions[i]);
     }
 }
 
-s32 func_020bcbb4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
+s32 func_020bcbb4(struct PointChain *a0, s32 a1, s32 a2) {
     s32 i;
     s32 v1;
     Vec3 v2;
 
     v1 = 0;
-    for (i = 0; i < a0->mUnk_00; i++) {
-        if (a0->mUnk_0c[i] == 1) {
+    for (i = 0; i < a0->mPointCount; i++) {
+        if (a0->mPinned[i] == 1) {
             continue;
         }
         v2.x = 0;
         v2.y = 0;
         v2.z = 0;
-        if (func_020b1db4(&a0->mUnk_04[i], a1, &v2) != 0) {
-            VEC_Add(&a0->mUnk_04[i], &v2, &a0->mUnk_04[i]);
-            if (a0->mUnk_08[i].y < 0) {
-                a0->mUnk_08[i].y = 0;
+        if (func_020b1db4(&a0->mPositions[i], a1, &v2) != 0) {
+            VEC_Add(&a0->mPositions[i], &v2, &a0->mPositions[i]);
+            if (a0->mVelocities[i].y < 0) {
+                a0->mVelocities[i].y = 0;
             }
-            a0->mUnk_08[i].x = MUL_FIXED12_ROUNDED_S64(a0->mUnk_08[i].x, a2);
-            a0->mUnk_08[i].z = MUL_FIXED12_ROUNDED_S64(a0->mUnk_08[i].z, a2);
+            a0->mVelocities[i].x = MUL_FIXED12_ROUNDED_S64(a0->mVelocities[i].x, a2);
+            a0->mVelocities[i].z = MUL_FIXED12_ROUNDED_S64(a0->mVelocities[i].z, a2);
             v1 = 1;
         }
     }
     return v1;
 }
 
-s32 func_020bcaf0(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
+s32 func_020bcaf0(struct PointChain *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 i;
     Vec3 *v2;
@@ -223,18 +223,18 @@ s32 func_020bcaf0(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     u8 b20[16];
 
     v1 = 0;
-    for (i = 0; i < a0->mUnk_00; i++) {
-        if (a0->mUnk_0c[i] != 1) {
+    for (i = 0; i < a0->mPointCount; i++) {
+        if (a0->mPinned[i] != 1) {
             b8.x = 0;
             b8.y = 0;
             b8.z = 0;
-            v3 = a0->mUnk_04;
+            v3 = a0->mPositions;
             v2 = (Vec3 *) b20;
             v2->x = 0;
             v2->y = 0;
             v2->z = 0;
             if (func_020b1bec(&v3[i], a1, a2, &b8, v2) != 0) {
-                VEC_Add(&a0->mUnk_04[i], &b8, &a0->mUnk_04[i]);
+                VEC_Add(&a0->mPositions[i], &b8, &a0->mPositions[i]);
                 v1 = 1;
             }
         }
@@ -242,7 +242,7 @@ s32 func_020bcaf0(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-s32 func_020bc9d4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
+s32 func_020bc9d4(struct PointChain *a0, s32 a1, s32 a2) {
     s32 v1;
     struct DogObject *v2;
     s32 i;
@@ -253,15 +253,15 @@ s32 func_020bc9d4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     if (v2 == 0) {
         return 0;
     }
-    for (i = 0; i < a0->mUnk_00; i++) {
+    for (i = 0; i < a0->mPointCount; i++) {
         v3.x = 0;
         v3.y = 0;
         v3.z = 0;
-        if (func_020b1f88(v2, &a0->mUnk_04[i], a2, &v3) != 0) {
+        if (func_020b1f88(v2, &a0->mPositions[i], a2, &v3) != 0) {
             if (LENGTH_SQUARED(v3) >= data_02124d24) {
-                VEC_Add(&a0->mUnk_04[i], &v3, &a0->mUnk_04[i]);
-                a0->mUnk_08[i].x += v3.x >> 3;
-                a0->mUnk_08[i].z += v3.z >> 3;
+                VEC_Add(&a0->mPositions[i], &v3, &a0->mPositions[i]);
+                a0->mVelocities[i].x += v3.x >> 3;
+                a0->mVelocities[i].z += v3.z >> 3;
             }
             v1 = 1;
         }
@@ -269,7 +269,7 @@ s32 func_020bc9d4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-s32 func_020bc938(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
+s32 func_020bc938(struct PointChain *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 i;
     struct DogObject *v2;
@@ -280,18 +280,18 @@ s32 func_020bc938(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     if (v2 == 0) {
         return v1;
     }
-    for (i = 0; i < a0->mUnk_00; i++) {
+    for (i = 0; i < a0->mPointCount; i++) {
         v3.x = 0;
         v3.y = 0;
         v3.z = 0;
-        if (func_020b1ddc(v2, &a0->mUnk_04[i], a2, &v3) != 0) {
+        if (func_020b1ddc(v2, &a0->mPositions[i], a2, &v3) != 0) {
             v1 = 1;
         }
     }
     return v1;
 }
 
-void func_020bc788(struct Unk020bcfb0 *a0) {
+void func_020bc788(struct PointChain *a0) {
     s32 i;
     s32 v1;
     s32 v2;
@@ -300,14 +300,14 @@ void func_020bc788(struct Unk020bcfb0 *a0) {
     Vec3 *v5;
     Vec3 v6;
 
-    for (i = 1; i <= a0->mUnk_00 - 1; i++) {
-        if (a0->mUnk_0c[i] == 1) {
+    for (i = 1; i <= a0->mPointCount - 1; i++) {
+        if (a0->mPinned[i] == 1) {
             continue;
         }
-        v1 = a0->mUnk_18;
-        v2 = a0->mUnk_18 * 99 / 100;
-        v4 = (Vec3 *) ((u8 *) a0->mUnk_04 + i * (s32) sizeof(Vec3));
-        v5 = (Vec3 *) ((u8 *) a0->mUnk_04 + (i - 1) * (s32) sizeof(Vec3));
+        v1 = a0->mSegmentLength;
+        v2 = a0->mSegmentLength * 99 / 100;
+        v4 = (Vec3 *) ((u8 *) a0->mPositions + i * (s32) sizeof(Vec3));
+        v5 = (Vec3 *) ((u8 *) a0->mPositions + (i - 1) * (s32) sizeof(Vec3));
         VEC_Subtract(v4, v5, &v6);
         v3 = VEC_Mag(&v6);
         if (v3 > v1) {

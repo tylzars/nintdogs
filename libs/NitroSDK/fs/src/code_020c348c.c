@@ -63,7 +63,7 @@ void func_020c39f8(struct ItemObject *a0) {
     v2 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y += v1->mUnk_00->mUnk_00[0];
     VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    func_020a7ea0(a0, v1->mUnk_00->mUnk_30[11]);
+    RollItem(a0, v1->mUnk_00->mUnk_30[11]);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;
     b24.x = a0->mMotion.mRotation.mRows[0].x;
@@ -142,8 +142,8 @@ static inline void func_020c36c0_inline4(struct Unk020c2d2c *a0, s32 a1) {
             func_020c2fec(a0, 1);
             return;
         case 1:
-            v1 = func_020a7e24();
-            v2 = func_020a7e14();
+            v1 = GetCameraOrbitRadius();
+            v2 = GetCameraOrbitDefaultHeight();
             b0.x = 0;
             b0.z = v1;
             b0.y = v2;

@@ -34,16 +34,16 @@
 void func_020bbd00(struct Unk020b89fc *a0) {
     s32 v1;
 
-    v1 = func_020a6b10(data_02159e94->mUnk_7c);
+    v1 = GetItemCategory(data_02159e94->mUnk_7c);
     switch (v1) {
         default:
             return;
         case 0xb:
-            func_020a7de0(1);
+            SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
             func_020b95d0(a0, 0x15, -1, 0);
             return;
         case 0xc:
-            func_020a7de0(1);
+            SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
             func_020b95d0(a0, 3, -1, 0);
             return;
     }
@@ -54,7 +54,7 @@ void func_020bbab0(struct Unk020b89fc *a0) {
     s32 v2;
     s32 v3;
 
-    v1 = func_020a6b10(data_02159e94->mUnk_7c);
+    v1 = GetItemCategory(data_02159e94->mUnk_7c);
     switch (v1) {
         case 4:
             func_020bc004(a0, 0xc8, 3, 2);
@@ -70,7 +70,7 @@ void func_020bbab0(struct Unk020b89fc *a0) {
             func_020b95d0(a0, 3, -1, 0);
             return;
         case 0xb:
-            func_020a7de0(1);
+            SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
             if (a0->mUnk_34 == 2) {
                 func_020b95d0(a0, 0x15, -1, 0);
             }
@@ -87,7 +87,7 @@ void func_020bbab0(struct Unk020b89fc *a0) {
             }
             return;
         case 0xc:
-            func_020a7de0(1);
+            SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
             if (a0->mUnk_34 == 2) {
                 func_020b95d0(a0, 3, -1, 0);
             }

@@ -27,12 +27,12 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-const struct Unk027c0bbc gEmissionColors[4] = {{15, 9, 18}, {22, 22, 21}, {15, 10, 10}, {23, 23, 21}};
+const struct ColorBytes gEmissionColors[4] = {{15, 9, 18}, {22, 22, 21}, {15, 10, 10}, {23, 23, 21}};
 const struct LightVectorSet gLightVectorSets[2] = {
     {{{-2048, -2867, -2048}, {2048, 2867, 2048}, {4096, 0, 0}}},
     {{{-2048, -2867, -2048}, {2048, 2867, 2048}, {4096, 0, 0}}},
 };
-const struct Unk027c0bbc gTimeOfDayLightColors[2][4][3] = {
+const struct ColorBytes gTimeOfDayLightColors[2][4][3] = {
     {{{25, 19, 31}, {0, 0, 0}, {31, 20, 20}},
      {{31, 31, 31}, {9, 9, 7}, {31, 31, 31}},
      {{31, 27, 17}, {0, 0, 0}, {31, 18, 6}},
@@ -128,9 +128,9 @@ s32 ComputeLightColor(s32 lightSet, s32 lightIndex) {
     u32 minute;
     s32 weight;
     s32 hour;
-    struct Unk027c0bbc fromColor;
-    struct Unk027c0bbc mixedColor;
-    struct Unk027c0bbc destColor;
+    struct ColorBytes fromColor;
+    struct ColorBytes mixedColor;
+    struct ColorBytes destColor;
 
     timeOfDay = gTimeOfDay;
     if (timeOfDay == TIME_OF_DAY_NIGHT || timeOfDay == TIME_OF_DAY_DAY) {
@@ -188,8 +188,8 @@ void UpdateEmissionColor(void) {
     u32 minute;
     s32 weight;
     s32 hour;
-    struct Unk027c0bbc fromColor;
-    struct Unk027c0bbc destColor;
+    struct ColorBytes fromColor;
+    struct ColorBytes destColor;
 
     timeOfDay = gTimeOfDay;
     if (timeOfDay == TIME_OF_DAY_NIGHT || timeOfDay == TIME_OF_DAY_DAY) {
@@ -381,7 +381,7 @@ s32 LoadEffectResources(s32 fileIndex) {
 s8 gTimeOfDay = 0;
 s8 gPrevTimeOfDay = 0;
 u8 gLightingMode = 0;
-struct Unk027c0bbc gEmissionColor = {0};
+struct ColorBytes gEmissionColor = {0};
 u32 gClockMinute = 0;
 s32 gClockHour = 0;
 

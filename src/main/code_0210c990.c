@@ -154,7 +154,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
     Vec3 eyeCopy;
 
     camera = GetFieldControl(item->mStatus.mUnk_10);
-    func_020a8128(item, &item->mMotion.mPos);
+    GetItemPosAheadOfCamera(item, &item->mMotion.mPos);
     GetFieldControl(item->mStatus.mUnk_10);
     eye = &eyeCopy;
     *eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
@@ -231,7 +231,7 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     field = data_02159e94;
     if ((field->mUnk_82.mFlags & 1) == 0 || gItemManager->mUnk_24 != 0) {
         view.mAxis = field->mUnk_1c->mUnk_00.mForward;
-        func_020a9734(camera, &item->mMotion.mPos, 0x40, 0x40, 0x80, &item->mMotion);
+        SetDragVelocity(camera, &item->mMotion.mPos, 0x40, 0x40, 0x80, &item->mMotion);
         viewX = view.mAxis.x;
         item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(viewX, 0x1ec);
         viewZ = view.mAxis.z;
@@ -347,7 +347,7 @@ void UpdateBalloonFlight(struct ItemObject *item) {
     }
     if (moving != 0) {
         if ((item->mItemIndex & 0x1f) == ((data_0214cd98->mUnk_28 + 1) & 0x1f)) {
-            func_020a7ea0(item, 0x800);
+            RollItem(item, 0x800);
             sideZ = item->mMotion.mRotation.mRows[0].z;
             sideY = item->mMotion.mRotation.mRows[0].y;
             side.x = item->mMotion.mRotation.mRows[0].x;
@@ -374,7 +374,7 @@ void UpdateBalloonFlight(struct ItemObject *item) {
             item->mMotion.mRotation.mRows[2].y = front.y;
             item->mMotion.mRotation.mRows[2].z = front.z;
         } else {
-            func_020a7ea0(item, 0x800);
+            RollItem(item, 0x800);
         }
     } else if ((item->mItemIndex & 0x1f) == ((data_0214cd98->mUnk_28 + 1) & 0x1f)) {
         item->mMotion.mVelocity.x = NextBalloonRandom(0x6000) - 0x3000 >> 7;

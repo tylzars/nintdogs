@@ -31,7 +31,7 @@ void EnterHeliState(struct ItemObject *item) {
     state = item->mStatus.mState;
     switch (state) {
         case 0:
-            func_020a7460(item);
+            HideItem(item);
             return;
         case 1:
             break;
@@ -40,7 +40,7 @@ void EnterHeliState(struct ItemObject *item) {
             item->mMotion.mPos.y = 0;
             item->mMotion.mPos.z = 0;
             MTX_Identity43_(&item->mMotion.mRotation);
-            func_020a7470(item);
+            ShowItem(item);
             break;
     }
 }

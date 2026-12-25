@@ -23,9 +23,9 @@ struct LightVectorSet {
     /* 0 */ struct LightVector mVectors[3];
 };
 
-extern const struct Unk027c0bbc gEmissionColors[];
+extern const struct ColorBytes gEmissionColors[];
 extern const struct LightVectorSet gLightVectorSets[];
-extern const struct Unk027c0bbc gTimeOfDayLightColors[][4][3];
+extern const struct ColorBytes gTimeOfDayLightColors[][4][3];
 extern char *gEffectFileNames[];
 extern s8 gPrevTimeOfDay;
 extern u8 gLightingMode;

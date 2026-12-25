@@ -63,7 +63,7 @@ void func_020c26bc(struct ItemObject *a0) {
         case 2:
             break;
         case 4:
-            func_020a83c0(a0);
+            UpdateHeldItem(a0);
             break;
     }
 }
@@ -139,7 +139,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
     v1 = func_020b28d8();
     GetFieldControl(0);
     v5 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-    func_020a7de0(1);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (!v5) {
         return;
     }

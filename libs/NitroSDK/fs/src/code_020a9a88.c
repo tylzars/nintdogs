@@ -26,241 +26,243 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020dbb00.h"
 
-void func_020aa160(struct ItemObject *a0) {
-    struct Unk020bcfb0 *v1;
-    void *v2;
-    u8 b0[16];
+void UpdateCaughtStringToy(struct ItemObject *item) {
+    struct PointChain *chain;
+    void *dog;
+    u8 gripPos[16];
 
-    v1 = a0->mWork;
-    v2 = GetDogObject(a0->mStatus.mHolderIndex);
-    func_020a8a94(a0, b0);
-    if (v1->mUnk_1c == 0) {
-        func_020aa73c(a0, 0, b0);
+    chain = item->mWork;
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    GetHolderGripPos(item, gripPos);
+    if (chain->mEndsSwapped == 0) {
+        func_020aa73c(item, NULL, gripPos);
     } else {
-        func_020aa73c(a0, b0, 0);
+        func_020aa73c(item, gripPos, NULL);
     }
-    func_020aa550(a0);
-    func_020aa380(a0);
-    if (func_02033ec4(v2) != 0) {
+    func_020aa550(item);
+    func_020aa380(item);
+    if (func_02033ec4(dog) != 0) {
         return;
     }
-    if (func_02033eb8(v2) != 0) {
-        func_020afb00(a0);
+    if (func_02033eb8(dog) != 0) {
+        func_020afb00(item);
         return;
     }
-    func_020afbc4(a0);
+    func_020afbc4(item);
 }
 
-void func_020aa02c(struct ItemObject *a0) {
-    struct Unk020bcfb0 *v1;
-    void *v2;
-    struct Unk020bcfb0 *v3;
-    void *v4;
-    s32 v5;
-    u8 b0[12];
-    Vec3 b12;
-    Vec3 b24;
+void UpdateStringToyDogHeld(struct ItemObject *item) {
+    struct PointChain *chain;
+    void *dog;
+    struct PointChain *testChain;
+    void *control;
+    s32 isTouched;
+    u8 gripPos[12];
+    Vec3 point1;
+    Vec3 point2;
 
-    v1 = a0->mWork;
-    GetFieldControl(a0->mStatus.mUnk_10);
-    v2 = GetDogObject(a0->mStatus.mHolderIndex);
-    if (v2 != 0) {
-        func_020a8ac8(a0, v2, b0);
+    chain = item->mWork;
+    GetFieldControl(item->mStatus.mUnk_10);
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    if (dog != NULL) {
+        GetItemGripPos(item, dog, gripPos);
     }
-    if (v1->mUnk_1c == 0) {
-        func_020aa73c(a0, 0, b0);
+    if (chain->mEndsSwapped == 0) {
+        func_020aa73c(item, NULL, gripPos);
     } else {
-        func_020aa73c(a0, b0, 0);
+        func_020aa73c(item, gripPos, NULL);
     }
-    func_020aa550(a0);
-    func_020aa380(a0);
-    v3 = a0->mWork;
-    v4 = GetFieldControl(a0->mStatus.mUnk_10);
-    func_020bd064(v3, 1, &b12);
-    func_020bd064(v3, 2, &b24);
-    v5 = IsTouchPressedNear(v4, &b12, 0xe66) != 0 ? 1 : IsTouchPressedNear(v4, &b24, 0xe66) != 0;
-    if (v5 != 0) {
-        func_020afa38(a0, 0x2ccc);
+    func_020aa550(item);
+    func_020aa380(item);
+    testChain = item->mWork;
+    control = GetFieldControl(item->mStatus.mUnk_10);
+    func_020bd064(testChain, 1, &point1);
+    func_020bd064(testChain, 2, &point2);
+    isTouched = IsTouchPressedNear(control, &point1, 0xe66) != 0 ? 1 : IsTouchPressedNear(control, &point2, 0xe66) != 0;
+    if (isTouched != 0) {
+        func_020afa38(item, 0x2ccc);
         return;
     }
-    if (func_02033eb8(v2) != 0) {
+    if (func_02033eb8(dog) != 0) {
         return;
     }
-    func_020afbc4(a0);
+    func_020afbc4(item);
 }
 
-s32 func_020a9f20(struct ItemObject *a0) {
-    struct Unk020bcfb0 *v1;
-    void *v2;
-    void *v3;
-    u8 b0[12];
-    u8 b12[12];
-    Vec3 b24;
+s32 UpdateStringToyPulled(struct ItemObject *item) {
+    struct PointChain *chain;
+    void *control;
+    void *dog;
+    u8 touchPos[12];
+    u8 gripPos[12];
+    Vec3 aheadPos;
 
-    v1 = a0->mWork;
-    v2 = GetFieldControl(a0->mStatus.mUnk_10);
-    v3 = GetDogObject(a0->mStatus.mHolderIndex);
-    func_020a80bc(a0, &b24, 0x8000);
-    GetTouchPointFacingCamera(v2, b0, &b24);
-    func_020a8ac8(a0, v3, b12);
-    if (v1->mUnk_1c == 0) {
-        func_020aa73c(a0, b0, b12);
+    chain = item->mWork;
+    control = GetFieldControl(item->mStatus.mUnk_10);
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    GetPosAheadOfCamera(item, &aheadPos, 0x8000);
+    GetTouchPointFacingCamera(control, touchPos, &aheadPos);
+    GetItemGripPos(item, dog, gripPos);
+    if (chain->mEndsSwapped == 0) {
+        func_020aa73c(item, touchPos, gripPos);
     } else {
-        func_020aa73c(a0, b12, b0);
+        func_020aa73c(item, gripPos, touchPos);
     }
-    func_020aa380(a0);
+    func_020aa380(item);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0 || gItemManager->mUnk_24 != 0) {
         return 1;
     }
-    if (func_02033eac(v3) == 0 && func_02033e94(v3) == 0) {
+    if (func_02033eac(dog) == 0 && func_02033e94(dog) == 0) {
         return 2;
     }
     return 0;
 }
 
-void func_020a9d9c(struct ItemObject *a0) {
-    struct Unk020bcfb0 *v1;
-    void *v2;
-    void *v3;
-    u8 b0[12];
-    u8 b12[16];
+void UpdateStringToyShared(struct ItemObject *item) {
+    struct PointChain *chain;
+    void *dog;
+    void *otherDog;
+    u8 otherGripPos[12];
+    u8 gripPos[16];
 
-    v1 = a0->mWork;
-    GetFieldControl(a0->mStatus.mUnk_10);
-    v2 = GetDogObject(a0->mStatus.mHolderIndex);
-    if (v2 == 0) {
+    chain = item->mWork;
+    GetFieldControl(item->mStatus.mUnk_10);
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    if (dog == NULL) {
         return;
     }
-    v3 = GetDogObject(a0->mStatus.mSecondHolderIndex);
-    if (v3 == 0) {
+    otherDog = GetDogObject(item->mStatus.mSecondHolderIndex);
+    if (otherDog == NULL) {
         return;
     }
-    func_020a8ac8(a0, v3, b0);
-    func_020a8ac8(a0, v2, b12);
-    if (v1->mUnk_1c == 0) {
-        func_020aa73c(a0, b0, b12);
+    GetItemGripPos(item, otherDog, otherGripPos);
+    GetItemGripPos(item, dog, gripPos);
+    if (chain->mEndsSwapped == 0) {
+        func_020aa73c(item, otherGripPos, gripPos);
     } else {
-        func_020aa73c(a0, b12, b0);
+        func_020aa73c(item, gripPos, otherGripPos);
     }
-    func_020aa380(a0);
-    if (func_02033ea0(v2) != 0) {
+    func_020aa380(item);
+    if (func_02033ea0(dog) != 0) {
         return;
     }
-    if (func_02033ec4(v2) != 0) {
-        if (func_020afb54(a0, a0->mStatus.mHolderIndex) == 0) {
+    if (func_02033ec4(dog) != 0) {
+        if (func_020afb54(item, item->mStatus.mHolderIndex) == 0) {
             return;
         }
-        RequestDogEvent(v2, 0x27);
-        RequestDogEvent(v3, 0x28);
+        RequestDogEvent(dog, 0x27);
+        RequestDogEvent(otherDog, 0x28);
         return;
     }
-    if (func_02033ec4(v3) != 0) {
-        if (func_020afb54(a0, a0->mStatus.mSecondHolderIndex) == 0) {
+    if (func_02033ec4(otherDog) != 0) {
+        if (func_020afb54(item, item->mStatus.mSecondHolderIndex) == 0) {
             return;
         }
-        RequestDogEvent(v2, 0x28);
-        RequestDogEvent(v3, 0x27);
-        if (v1->mUnk_1c == 0) {
-            v1->mUnk_1c = 1;
+        RequestDogEvent(dog, 0x28);
+        RequestDogEvent(otherDog, 0x27);
+        if (chain->mEndsSwapped == 0) {
+            chain->mEndsSwapped = 1;
         } else {
-            v1->mUnk_1c = 0;
+            chain->mEndsSwapped = 0;
         }
         return;
     }
-    func_020afbc4(a0);
+    func_020afbc4(item);
 }
 
-void func_020a9ae4(struct ItemObject *a0) {
-    s32 v1;
-    struct Unk020bcfb0 *v2;
-    struct Unk020bcfb0 *v3;
-    void *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    u8 b0[12];
-    Vec3 b12;
-    u8 b24[16];
+// Per frame update of the string item, by item state.
+void UpdateStringToyItem(struct ItemObject *item) {
+    s32 state;
+    struct PointChain *chain;
+    struct PointChain *testChain;
+    void *control;
+    s32 isTouched;
+    s32 dragGrabResult;
+    s32 holdGrabResult;
+    u8 aheadPos[12];
+    Vec3 point1;
+    u8 point2[16];
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 1:
-            func_020aa73c(a0, 0, 0);
-            func_020aa550(a0);
-            func_020aa380(a0);
+            func_020aa73c(item, NULL, NULL);
+            func_020aa550(item);
+            func_020aa380(item);
             return;
         case 2:
-            GetFieldControl(a0->mStatus.mUnk_10);
-            v2 = a0->mWork;
-            func_020a80bc(a0, b0, 0x8000);
-            if (v2->mUnk_1c == 0) {
-                func_020aa73c(a0, b0, 0);
+            GetFieldControl(item->mStatus.mUnk_10);
+            chain = item->mWork;
+            GetPosAheadOfCamera(item, aheadPos, 0x8000);
+            if (chain->mEndsSwapped == 0) {
+                func_020aa73c(item, aheadPos, NULL);
             } else {
-                func_020aa73c(a0, 0, b0);
+                func_020aa73c(item, NULL, aheadPos);
             }
-            func_020aa380(a0);
+            func_020aa380(item);
             if (gItemManager->mUnk_24 != 0) {
-                func_020afbc4(a0);
+                func_020afbc4(item);
                 return;
             }
-            v3 = a0->mWork;
-            v4 = GetFieldControl(a0->mStatus.mUnk_10);
-            func_020bd064(v3, 1, &b12);
-            func_020bd064(v3, 2, b24);
-            v5 = IsTouchPressedNear(v4, &b12, 0xe66) != 0 ? 1 : IsTouchPressedNear(v4, b24, 0xe66) != 0;
-            if (v5 == 0) {
+            testChain = item->mWork;
+            control = GetFieldControl(item->mStatus.mUnk_10);
+            func_020bd064(testChain, 1, &point1);
+            func_020bd064(testChain, 2, point2);
+            isTouched =
+                IsTouchPressedNear(control, &point1, 0xe66) != 0 ? 1 : IsTouchPressedNear(control, point2, 0xe66) != 0;
+            if (isTouched == 0) {
                 return;
             }
-            func_020afbf4(a0);
-            PlayItemSound(&a0->mSound, 5);
+            func_020afbf4(item);
+            PlayItemSound(&item->mSound, 5);
             return;
         case 3:
-            func_020aa218(a0);
+            func_020aa218(item);
             return;
         case 4:
-            func_020aa160(a0);
+            UpdateCaughtStringToy(item);
             return;
         case 5:
-            func_020aa02c(a0);
+            UpdateStringToyDogHeld(item);
             return;
         case 6:
-            GetFieldControl(a0->mStatus.mUnk_10);
-            GetDogObject(a0->mStatus.mHolderIndex);
-            v6 = func_020a9f20(a0);
-            if (v6 == 0) {
+            GetFieldControl(item->mStatus.mUnk_10);
+            GetDogObject(item->mStatus.mHolderIndex);
+            dragGrabResult = UpdateStringToyPulled(item);
+            if (dragGrabResult == 0) {
                 return;
             }
-            switch (v6) {
+            switch (dragGrabResult) {
                 default:
                     return;
                 case 1:
-                    func_020afb54(a0, a0->mStatus.mHolderIndex);
+                    func_020afb54(item, item->mStatus.mHolderIndex);
                     return;
                 case 2:
-                    func_020afbf4(a0);
-                    PlayItemSound(&a0->mSound, 6);
+                    func_020afbf4(item);
+                    PlayItemSound(&item->mSound, 6);
                     return;
             }
             break;
         case 7:
-            func_020a9d9c(a0);
+            UpdateStringToyShared(item);
             return;
         case 8:
-            GetFieldControl(a0->mStatus.mUnk_10);
-            GetDogObject(a0->mStatus.mHolderIndex);
-            v7 = func_020a9f20(a0);
-            if (v7 == 0) {
+            GetFieldControl(item->mStatus.mUnk_10);
+            GetDogObject(item->mStatus.mHolderIndex);
+            holdGrabResult = UpdateStringToyPulled(item);
+            if (holdGrabResult == 0) {
                 return;
             }
-            switch (v7) {
+            switch (holdGrabResult) {
                 default:
                     return;
                 case 1:
-                    func_020afb00(a0);
+                    func_020afb00(item);
                     return;
                 case 2:
-                    func_020afbf4(a0);
-                    PlayItemSound(&a0->mSound, 6);
+                    func_020afbf4(item);
+                    PlayItemSound(&item->mSound, 6);
                     return;
             }
             break;
@@ -270,21 +272,21 @@ void func_020a9ae4(struct ItemObject *a0) {
     }
 }
 
-void func_020a9a88(struct ItemObject *a0) {
-    struct ItemObject *v1;
-    struct ItemObject *v2;
+void PlaceStringToyItem(struct ItemObject *item) {
+    struct ItemObject *shadow;
+    struct ItemObject *hiddenShadow;
 
-    if (a0) {
-        a0->mModelObject.mPos.x = 0;
-        a0->mModelObject.mPos.y = 0;
-        a0->mModelObject.mPos.z = 0;
-        MTX_Identity43_(&a0->mModelObject.mModelMtx);
+    if (item) {
+        item->mModelObject.mPos.x = 0;
+        item->mModelObject.mPos.y = 0;
+        item->mModelObject.mPos.z = 0;
+        MTX_Identity43_(&item->mModelObject.mModelMtx);
     }
-    v1 = a0->mShadow;
-    if (!v1) {
+    shadow = item->mShadow;
+    if (!shadow) {
         return;
     }
-    v1->mModelObject.mModelFlags |= 1;
-    v2 = a0->mShadow;
-    v2->mModelObject.mNode.mListFlags |= 1;
+    shadow->mModelObject.mModelFlags |= 1;
+    hiddenShadow = item->mShadow;
+    hiddenShadow->mModelObject.mNode.mListFlags |= 1;
 }

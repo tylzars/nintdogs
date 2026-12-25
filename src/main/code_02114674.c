@@ -145,7 +145,7 @@ void func_02114d28(struct DogObject *a0) {
     func_020ca670(a0, &gDogAcce->mNode);
 }
 
-static inline void func_0211493c_inline3(struct ItemObject *a0, struct Unk027c0bbc *a1) {
+static inline void func_0211493c_inline3(struct ItemObject *a0, struct ColorBytes *a1) {
     if (a0 != 0) {
         func_020ca750(&a0->mModelObject, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
     }

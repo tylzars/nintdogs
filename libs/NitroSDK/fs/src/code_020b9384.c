@@ -18,7 +18,7 @@
 s32 data_0213eedc = -2;
 
 void func_020b96fc(struct Unk020b89fc *a0, Vec3 *a1) {
-    func_020a7dc0(a1);
+    GetCameraOrbitViewPos(a1);
 }
 
 s32 func_020b96d8(struct Unk020b89fc *a0) {

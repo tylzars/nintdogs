@@ -259,7 +259,7 @@ struct Unk0203b934_108 *RemoveFrontDog(struct Unk0203b934_108 *control, s32 dog)
 void func_020dc1f4(s32 itemId) {
     s32 v1;
 
-    v1 = func_020a6b10(itemId);
+    v1 = GetItemCategory(itemId);
     if ((v1 == 2 || v1 == 7 || v1 == 0xf) && GetItemCount(0, itemId) > 0) {
         data_02159e94->mUnk_7e = itemId;
     }
@@ -279,10 +279,10 @@ void CreateFieldItems(struct Unk0203b934_108 *control) {
     if (control->mUnk_78 == 0) {
         return;
     }
-    if (func_020a61e0() == 0) {
+    if (IsItemLoaded() == 0) {
         return;
     }
-    v2 = func_020a6d78(control->mUnk_7c);
+    v2 = GetItemSpawnType(control->mUnk_7c);
     switch (v2) {
         case 0:
             control->mUnk_7a = func_020a6080(0, itemId, 2);
@@ -292,7 +292,7 @@ void CreateFieldItems(struct Unk0203b934_108 *control) {
             break;
         case 2:
             control->mUnk_7a = 0;
-            for (v3 = 0; v3 < func_020a6d60(itemId); v3++) {
+            for (v3 = 0; v3 < GetItemObjectCount(itemId); v3++) {
                 func_020a6080(0, itemId, 2);
             }
             break;
@@ -312,11 +312,11 @@ void UpdateFieldItemLoad(struct Unk0203b934_108 *control) {
         default:
             return;
         case 1:
-            if (func_020a61c0() == 0) {
+            if (IsItemLoadIdle() == 0) {
                 return;
             }
-            func_020a6200(0, control->mUnk_7c);
-            v2 = func_020a6d78(control->mUnk_7c);
+            StartItemLoad(0, control->mUnk_7c);
+            v2 = GetItemSpawnType(control->mUnk_7c);
             switch (v2) {
                 case 0:
                 case 1:

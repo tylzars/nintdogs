@@ -49,7 +49,7 @@
 
 void func_020c4c88(void *a0) {
     func_020b95d0(a0, 2, -1, 0);
-    func_020a7de0(1);
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
 }
 
 void func_020c4be4(void *a0) {

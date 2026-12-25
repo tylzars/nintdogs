@@ -5,7 +5,7 @@
 struct Unk021555f4;
 struct Unk020b3b60;
 struct Unk020b89fc;
-struct Unk020bcfb0;
+struct PointChain;
 struct Unk02155638;
 
 extern s32 data_0213ef14;

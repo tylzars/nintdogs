@@ -43,14 +43,14 @@ s32 func_020a6080(s32 a0, s32 a1, s32 a2) {
     s32 v1;
     struct ItemObject *v3;
 
-    v1 = func_020a60fc(a1);
+    v1 = FindItemToPlace(a1);
     v3 = GetItemOrNull_inline2(v1);
     if (!v3) {
         return -1;
     }
     v3->mStatus.mUnk_10 = a0;
     v3->mStatus.mPlacedFrames = 0;
-    func_020a742c(v3, a2, -1, -1);
+    RequestItemState(v3, a2, -1, -1);
     return v1;
 }
 
@@ -69,7 +69,7 @@ void func_020a5fdc(void) {
     }
     v2 = GetItemOrNull_inline2(0);
     if (v2) {
-        func_020a7124(v2, (u8) (v4 + 1));
+        CallItemDebugCallback(v2, (u8) (v4 + 1));
     }
 }
 
@@ -81,7 +81,7 @@ struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0) {
     struct Unk021555f4 *v1;
 
     data_021555f4 = func_020038a8(a0, 0x340);
-    func_020a7e78(a0);
+    CreateCameraOrbit(a0);
     InitCamera(&data_021555f4->mUnk_00);
     func_020ca4b0(&data_021555f4->mUnk_00.mNode, func_020a561c);
     v1 = data_021555f4;
@@ -95,7 +95,7 @@ struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0) {
     data_021555f4->mUnk_84 = 0;
     data_021555f4->mUnk_86 = 0;
     data_021555f4->mUnk_80 = 0;
-    func_020a7e78(a0);
+    CreateCameraOrbit(a0);
     func_020066f0(data_0213e718, func_020a54c0);
     return data_021555f4;
 }

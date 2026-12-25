@@ -477,7 +477,7 @@ struct Unk0214a3d0 data_0214adf0[12] = {
 };
 
 void func_0211a134(struct ItemObject *a0) {
-    func_020a7460(a0);
+    HideItem(a0);
 }
 
 void func_02119ff4(struct ItemObject *a0) {
@@ -497,10 +497,10 @@ void func_02119ff4(struct ItemObject *a0) {
     v1 = v9->mStatus.mState;
     switch (v1) {
         case 0:
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 2:
-            func_020a7470(a0);
+            ShowItem(a0);
             return;
         case 3:
             v9->mStatus.mMoveLevel = 0;
@@ -533,7 +533,7 @@ void func_02119ff4(struct ItemObject *a0) {
             v9->mMotion.mRotation.mRows[2].z = b24.z;
             return;
         case 4:
-            func_020a8df4(a0);
+            StartItemGrip(a0);
             return;
         case 5:
         case 6:
@@ -633,7 +633,7 @@ void func_02119c90(struct ItemObject *a0) {
     v2 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y += v1->mUnk_00->mUnk_00[0];
     VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    func_020a7ea0(a0, v1->mUnk_00->mUnk_30[11]);
+    RollItem(a0, v1->mUnk_00->mUnk_30[11]);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;
     b24.x = a0->mMotion.mRotation.mRows[0].x;
@@ -710,7 +710,7 @@ static inline struct Unk02111dac *func_02118ff4_inline(struct ItemObject *a0) {
 }
 
 void func_02119ad4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 9);
+    InitItem(a0, 9);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -720,7 +720,7 @@ void func_02119ad4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119a60(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0xa);
+    InitItem(a0, 0xa);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -730,7 +730,7 @@ void func_02119a60(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_021199ec(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0xb);
+    InitItem(a0, 0xb);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -740,7 +740,7 @@ void func_021199ec(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119978(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0xc);
+    InitItem(a0, 0xc);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -750,7 +750,7 @@ void func_02119978(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119904(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 4);
+    InitItem(a0, 4);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -760,7 +760,7 @@ void func_02119904(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119890(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 5);
+    InitItem(a0, 5);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -770,7 +770,7 @@ void func_02119890(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_0211981c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 6);
+    InitItem(a0, 6);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -780,7 +780,7 @@ void func_0211981c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_021197a8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 7);
+    InitItem(a0, 7);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -790,7 +790,7 @@ void func_021197a8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119734(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 8);
+    InitItem(a0, 8);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -800,7 +800,7 @@ void func_02119734(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_021196c0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0xd);
+    InitItem(a0, 0xd);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -810,7 +810,7 @@ void func_021196c0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_0211964c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0xe);
+    InitItem(a0, 0xe);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -820,7 +820,7 @@ void func_0211964c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_021195d8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0xf);
+    InitItem(a0, 0xf);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -830,7 +830,7 @@ void func_021195d8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119564(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x10);
+    InitItem(a0, 0x10);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -840,7 +840,7 @@ void func_02119564(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_021194f0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x11);
+    InitItem(a0, 0x11);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -850,7 +850,7 @@ void func_021194f0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_0211947c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x12);
+    InitItem(a0, 0x12);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -860,7 +860,7 @@ void func_0211947c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119408(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x13);
+    InitItem(a0, 0x13);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -870,7 +870,7 @@ void func_02119408(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119394(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x14);
+    InitItem(a0, 0x14);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -880,7 +880,7 @@ void func_02119394(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x15);
+    InitItem(a0, 0x15);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -890,7 +890,7 @@ void func_02119320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_021192ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x16);
+    InitItem(a0, 0x16);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -900,7 +900,7 @@ void func_021192ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119238(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x17);
+    InitItem(a0, 0x17);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -910,7 +910,7 @@ void func_02119238(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_021191c4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x18);
+    InitItem(a0, 0x18);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -920,7 +920,7 @@ void func_021191c4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119150(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x19);
+    InitItem(a0, 0x19);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -930,7 +930,7 @@ void func_02119150(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_021190dc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x1a);
+    InitItem(a0, 0x1a);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -940,7 +940,7 @@ void func_021190dc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02119068(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x1b);
+    InitItem(a0, 0x1b);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -950,7 +950,7 @@ void func_02119068(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02118ff4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x1c);
+    InitItem(a0, 0x1c);
     a0->mEnterStateCallback = func_02119ff4;
     a0->mUpdateStateCallback = func_02119b48;
     a0->mRemoveCallback = func_0211a134;
@@ -968,7 +968,7 @@ void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
     u32 b4[4];
     struct ItemObject *v9;
 
-    func_020a7924(a0, (s16) a2);
+    InitItem(a0, (s16) a2);
     v9 = a0;
     v9->mEnterStateCallback = func_02118dd0;
     v9->mUpdateStateCallback = func_02118a30;
@@ -1004,7 +1004,7 @@ void func_02118e7c(void *a0, s32 *a1) {
 }
 
 void func_02118e70(struct ItemObject *a0) {
-    func_020a7460(a0);
+    HideItem(a0);
 }
 
 void func_02118dd0(struct ItemObject *a0) {
@@ -1016,7 +1016,7 @@ void func_02118dd0(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 2:
             v10 = a0;
@@ -1024,13 +1024,13 @@ void func_02118dd0(struct ItemObject *a0) {
             for (v3 = 0; v3 < 6; v3++) {
                 v2->mUnk_1c[v3] = 0;
             }
-            func_020a7470(a0);
+            ShowItem(a0);
             return;
         case 3:
             a0->mStatus.mMoveLevel = 0;
             return;
         case 4:
-            func_020a8df4(a0);
+            StartItemGrip(a0);
             return;
         case 1:
         case 5:
@@ -1080,7 +1080,7 @@ void func_02118c00(struct ItemObject *a0) {
     v2 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y += v1->mUnk_00->mUnk_00[0];
     VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    func_020a7ea0(a0, v1->mUnk_00->mUnk_30[11]);
+    RollItem(a0, v1->mUnk_00->mUnk_30[11]);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;
     b24.x = a0->mMotion.mRotation.mRows[0].x;

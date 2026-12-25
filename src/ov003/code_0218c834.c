@@ -77,7 +77,7 @@ s32 func_ov003_021985b0(struct DogObject *a0, struct ItemObject *a1, s32 a2) {
     if (v1 == 0xe) {
         return 0;
     }
-    if (func_020a72bc(a0, a1) == 0) {
+    if (IsDogBigEnoughForItem(a0, a1) == 0) {
         return 0;
     }
     v2 = func_02027eb8(a0, 0);
@@ -334,7 +334,7 @@ s32 func_ov003_02196f4c(struct DogObject *a0, s32 a1, s32 a2, struct ItemObject 
                         v8 = func_02028114(a0);
                         v8 = MUL_FIXED12_ROUNDED(a2 + 0x168f, v8);
                         if (a1 < MUL_FIXED12_ROUNDED(v8, v8)) {
-                            switch (func_020a7248(a0, a3)) {
+                            switch (IsItemUpright(a0, a3)) {
                                 case 0:
                                     func_0203e5e8(a0, 0x3eb);
                                     return 1;
@@ -481,7 +481,7 @@ s32 func_ov003_02196f4c(struct DogObject *a0, s32 a1, s32 a2, struct ItemObject 
                                         v8 = func_02028114(a0);
                                         v8 = MUL_FIXED12_ROUNDED(a2 + 0x168f, v8);
                                         if (a1 < MUL_FIXED12_ROUNDED(v8, v8)) {
-                                            switch (func_020a7248(a0, a3)) {
+                                            switch (IsItemUpright(a0, a3)) {
                                                 case 0:
                                                     func_0203e5e8(a0, 0x3eb);
                                                     return 1;
@@ -653,23 +653,23 @@ s32 func_ov003_0219687c(struct DogObject *a0, struct ItemObject *a1) {
         v3 = PickRandomBelow_inline(2);
         switch (v3) {
             case 0:
-                if ((func_020a71f0(a0, a1) & 1) != 0) {
+                if ((GetPassedItemScaleMask(a0, a1) & 1) != 0) {
                     func_0203e5e8(a0, 0x3d6);
                     return 1;
                 }
                 break;
             case 1:
-                if ((func_020a71f0(a0, a1) & 2) != 0) {
+                if ((GetPassedItemScaleMask(a0, a1) & 2) != 0) {
                     func_0203e5e8(a0, 0x3d7);
                     return 1;
                 }
                 break;
         }
-        if ((func_020a71f0(a0, a1) & 1) != 0) {
+        if ((GetPassedItemScaleMask(a0, a1) & 1) != 0) {
             func_0203e5e8(a0, 0x3d6);
             return 1;
         }
-        if ((func_020a71f0(a0, a1) & 2) != 0) {
+        if ((GetPassedItemScaleMask(a0, a1) & 2) != 0) {
             func_0203e5e8(a0, 0x3d7);
             return 1;
         }
@@ -677,40 +677,40 @@ s32 func_ov003_0219687c(struct DogObject *a0, struct ItemObject *a1) {
         v6 = PickRandomBelow_inline(2);
         switch (v6) {
             case 0:
-                if ((func_020a71f0(a0, a1) & 4) != 0) {
+                if ((GetPassedItemScaleMask(a0, a1) & 4) != 0) {
                     func_0203e5e8(a0, 0x3d8);
                     return 1;
                 }
                 break;
             case 1:
-                if ((func_020a71f0(a0, a1) & 8) != 0) {
+                if ((GetPassedItemScaleMask(a0, a1) & 8) != 0) {
                     func_0203e5e8(a0, 0x3d9);
                     return 1;
                 }
                 break;
         }
-        if ((func_020a71f0(a0, a1) & 4) != 0) {
+        if ((GetPassedItemScaleMask(a0, a1) & 4) != 0) {
             func_0203e5e8(a0, 0x3d8);
             return 1;
         }
-        if ((func_020a71f0(a0, a1) & 8) != 0) {
+        if ((GetPassedItemScaleMask(a0, a1) & 8) != 0) {
             func_0203e5e8(a0, 0x3d9);
             return 1;
         }
     }
-    if ((func_020a71f0(a0, a1) & 1) != 0) {
+    if ((GetPassedItemScaleMask(a0, a1) & 1) != 0) {
         func_0203e5e8(a0, 0x3d6);
         return 1;
     }
-    if ((func_020a71f0(a0, a1) & 2) != 0) {
+    if ((GetPassedItemScaleMask(a0, a1) & 2) != 0) {
         func_0203e5e8(a0, 0x3d7);
         return 1;
     }
-    if ((func_020a71f0(a0, a1) & 4) != 0) {
+    if ((GetPassedItemScaleMask(a0, a1) & 4) != 0) {
         func_0203e5e8(a0, 0x3d8);
         return 1;
     }
-    if ((func_020a71f0(a0, a1) & 8) != 0) {
+    if ((GetPassedItemScaleMask(a0, a1) & 8) != 0) {
         func_0203e5e8(a0, 0x3d9);
         return 1;
     }
@@ -791,37 +791,37 @@ s32 func_ov003_02196680(struct DogObject *a0, struct ItemObject *a1) {
     if (func_02027c58(a0, 1) != 0) {
         switch (PickRandomBelow_inline(2)) {
             case 0:
-                if ((func_020a71f0(a0, a1) & 1) != 0) {
+                if ((GetPassedItemScaleMask(a0, a1) & 1) != 0) {
                     func_0203e5e8(a0, 0x3d6);
                     return 1;
                 }
                 break;
             case 1:
-                if ((func_020a71f0(a0, a1) & 2) != 0) {
+                if ((GetPassedItemScaleMask(a0, a1) & 2) != 0) {
                     func_0203e5e8(a0, 0x3d7);
                     return 1;
                 }
                 break;
         }
-    } else if ((func_020a71f0(a0, a1) & 4) != 0) {
+    } else if ((GetPassedItemScaleMask(a0, a1) & 4) != 0) {
         func_0203e5e8(a0, 0x3d8);
         return 1;
     }
     switch (PickRandomBelow_inline(3)) {
         case 0:
-            if ((func_020a71f0(a0, a1) & 1) != 0) {
+            if ((GetPassedItemScaleMask(a0, a1) & 1) != 0) {
                 func_0203e5e8(a0, 0x3d6);
                 return 1;
             }
             break;
         case 1:
-            if ((func_020a71f0(a0, a1) & 2) != 0) {
+            if ((GetPassedItemScaleMask(a0, a1) & 2) != 0) {
                 func_0203e5e8(a0, 0x3d7);
                 return 1;
             }
             break;
         case 2:
-            if ((func_020a71f0(a0, a1) & 4) != 0) {
+            if ((GetPassedItemScaleMask(a0, a1) & 4) != 0) {
                 func_0203e5e8(a0, 0x3d8);
                 return 1;
             }
@@ -837,7 +837,7 @@ s32 func_ov003_021964c0(struct DogObject *a0, struct ItemObject *a1, s32 a2) {
         case 1:
         case 2:
         case 3:
-            if (func_02027c58(a0, 1) != 0 && (func_020a71f0(a0, a1) & 1) != 0) {
+            if (func_02027c58(a0, 1) != 0 && (GetPassedItemScaleMask(a0, a1) & 1) != 0) {
                 func_0203e5e8(a0, 0x3d6);
                 return 1;
             }
@@ -852,15 +852,15 @@ s32 func_ov003_021964c0(struct DogObject *a0, struct ItemObject *a1, s32 a2) {
         case 0xa:
         case 0xd:
         case 0xe:
-            if (func_02027c58(a0, 1) != 0 && (func_020a71f0(a0, a1) & 2) != 0) {
+            if (func_02027c58(a0, 1) != 0 && (GetPassedItemScaleMask(a0, a1) & 2) != 0) {
                 func_0203e5e8(a0, 0x3d7);
                 return 1;
             }
-            if ((func_020a71f0(a0, a1) & 4) != 0) {
+            if ((GetPassedItemScaleMask(a0, a1) & 4) != 0) {
                 func_0203e5e8(a0, 0x3d8);
                 return 1;
             }
-            if ((func_020a71f0(a0, a1) & 8) != 0) {
+            if ((GetPassedItemScaleMask(a0, a1) & 8) != 0) {
                 func_0203e5e8(a0, 0x3d9);
                 return 1;
             }

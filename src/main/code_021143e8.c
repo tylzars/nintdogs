@@ -44,7 +44,7 @@
 #include "sound_archive_open_and_lookup.h"
 
 void InitBallAItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
-    func_020a7924(item, 0);
+    InitItem(item, 0);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallState;
     item->mRemoveCallback = RemoveBallItem;
@@ -61,7 +61,7 @@ void InitBallAItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
 }
 
 void InitBallDItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
-    func_020a7924(item, 2);
+    InitItem(item, 2);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallState;
     item->mRemoveCallback = RemoveBallItem;
@@ -78,7 +78,7 @@ void InitBallDItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
 }
 
 void RemoveBallItem(struct ItemObject *item) {
-    func_020a7460(item);
+    HideItem(item);
 }
 
 void EnterBallState(struct ItemObject *itemArg) {
@@ -96,10 +96,10 @@ void EnterBallState(struct ItemObject *itemArg) {
     state = itemArg->mStatus.mState;
     switch (state) {
         case 0:
-            func_020a7460(itemArg);
+            HideItem(itemArg);
             return;
         case 2:
-            func_020a7470(itemArg);
+            ShowItem(itemArg);
             return;
         case 3:
             itemArg->mStatus.mMoveLevel = 0;
@@ -132,7 +132,7 @@ void EnterBallState(struct ItemObject *itemArg) {
             itemArg->mMotion.mRotation.mRows[2].z = look.z;
             return;
         case 4:
-            func_020a8df4(itemArg);
+            StartItemGrip(itemArg);
             return;
         case 5:
         case 6:

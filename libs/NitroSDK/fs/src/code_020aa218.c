@@ -129,7 +129,7 @@ void func_020ae5b4(struct ItemObject *a0) {
     v2 = GetFieldControl(a0->mStatus.mUnk_10);
     v3 = GetDogObject(a0->mStatus.mHolderIndex);
     if (v2 != 0) {
-        func_020a80bc(a0, &b0, 0xb000);
+        GetPosAheadOfCamera(a0, &b0, 0xb000);
         if (a0->mStatus.mState == 2) {
             v1->mUnk_00[0] = b0;
             if (IsTouchPressedNear(v2, v1->mUnk_00, 0x4000) != 0) {
@@ -155,7 +155,7 @@ void func_020ae5b4(struct ItemObject *a0) {
         v1->mUnk_84[10].y = 0;
         v1->mUnk_84[10].z = 0;
     } else {
-        func_020a80bc(a0, &b12, 0x1a000);
+        GetPosAheadOfCamera(a0, &b12, 0x1a000);
         v4 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
         b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         b24.y = v4;
@@ -203,7 +203,7 @@ void func_020ae4c0(struct ItemObject *a0) {
             for (v2 = 0; v2 < 3; v2++) {
                 v6 = GetDogObject(v2);
                 if (v6 != 0 && func_020344e8(v6) != 0 && func_020b1ddc(v6, &v3->mUnk_00[10], 0x4000, &b0) != 0) {
-                    func_020a742c(a0, 6, v2, -1);
+                    RequestItemState(a0, 6, v2, -1);
                     return;
                 }
             }
@@ -459,7 +459,7 @@ void func_020adef0(struct ItemObject *a0, struct Motion *a1, Vec3 *a2, s32 a3, s
 void func_020ade6c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x21);
+    InitItem(a0, 0x21);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -474,7 +474,7 @@ void func_020ade6c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020adde4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x22);
+    InitItem(a0, 0x22);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -489,7 +489,7 @@ void func_020adde4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020add5c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x23);
+    InitItem(a0, 0x23);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -504,7 +504,7 @@ void func_020add5c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020adcd4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x24);
+    InitItem(a0, 0x24);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -519,7 +519,7 @@ void func_020adcd4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020adc4c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x25);
+    InitItem(a0, 0x25);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -534,7 +534,7 @@ void func_020adc4c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020adbc4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x26);
+    InitItem(a0, 0x26);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -549,7 +549,7 @@ void func_020adbc4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020adb3c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x27);
+    InitItem(a0, 0x27);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -564,7 +564,7 @@ void func_020adb3c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020adab4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x28);
+    InitItem(a0, 0x28);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -579,7 +579,7 @@ void func_020adab4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020ada2c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x29);
+    InitItem(a0, 0x29);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -594,7 +594,7 @@ void func_020ada2c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020ad9a4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x2a);
+    InitItem(a0, 0x2a);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -609,7 +609,7 @@ void func_020ad9a4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020ad91c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x2b);
+    InitItem(a0, 0x2b);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -624,7 +624,7 @@ void func_020ad91c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020ad894(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x2c);
+    InitItem(a0, 0x2c);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -639,7 +639,7 @@ void func_020ad894(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020ad80c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x2d);
+    InitItem(a0, 0x2d);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -654,7 +654,7 @@ void func_020ad80c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020ad784(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x2e);
+    InitItem(a0, 0x2e);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -669,7 +669,7 @@ void func_020ad784(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020ad6fc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
-    func_020a7924(a0, 0x2f);
+    InitItem(a0, 0x2f);
     a0->mEnterStateCallback = func_020ad4c8;
     a0->mUpdateStateCallback = func_020abcfc;
     a0->mRemoveCallback = func_020ad6f8;
@@ -725,7 +725,7 @@ void func_020ad578(struct ItemObject *a0) {
     b132.z = b36.mRows[2].z;
     MTX_RotAxis43(&b84, &b132, -FX_SinCosTable_[0x140], FX_SinCosTable_[0x141]);
     ConcatMtx43(&a0->mMotion.mRotation, &b84, &a0->mMotion.mRotation);
-    func_020a8df4(a0);
+    StartItemGrip(a0);
     v2->mUnk_08 = 2;
     PlayDogSound(GetDogSoundEmitter(v1), 0x21);
     PlayItemSound(&a0->mSound, 3);
@@ -739,16 +739,16 @@ void func_020ad4c8(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 2:
             v2 = a0->mWork;
-            func_020a7470(a0);
+            ShowItem(a0);
             v2->mUnk_0c = data_0213eaa0;
             return;
         case 3:
             v3 = a0->mWork;
-            func_020a7fdc(a0, &a0->mMotion.mRotation);
+            GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
             a0->mStatus.mMoveLevel = 0;
             v3->mUnk_0c = data_0213eaa0;
             return;
@@ -1231,14 +1231,14 @@ static inline void func_020ac014_inline7(struct ItemObject *a0, void *a1, s32 *a
     v13 = data_0213ea50;
     v10 = data_0213ea54;
     v11 = data_0213ea58;
-    func_020a99c0((s32) a1, &a0->mMotion.mPos, &b7, &b8, &b9);
+    GetDragAxes((s32) a1, &a0->mMotion.mPos, &b7, &b8, &b9);
     v14 = data_02159e94;
     v15 = v14->mUnk_94;
     v16 = v14->mUnk_98;
     v6 = func_020ae108(v15 << 12);
     v7 = func_020ae108(v16 << 12);
-    func_020a98a0(&b7, &b8, &b9, v6, v7, func_020ac014_inline2(v11, v9, v6), func_020ac014_inline2(v10, v12, v7),
-                  func_020ac014_inline2(v13, v8, v7), &a0->mMotion.mVelocity);
+    ComputeDragVelocity(&b7, &b8, &b9, v6, v7, func_020ac014_inline2(v11, v9, v6), func_020ac014_inline2(v10, v12, v7),
+                        func_020ac014_inline2(v13, v8, v7), &a0->mMotion.mVelocity);
     *a2 = v6;
     *a3 = v7;
 }
@@ -1262,7 +1262,7 @@ static inline void func_020ac014_inline8(struct ItemObject *a0, void *a1, s32 *a
     v14 = data_0213ea48;
     v15 = data_0215560c;
     v16 = data_0213ea4c;
-    func_020a99c0((s32) a1, &a0->mMotion.mPos, &b10, &b11, &b12);
+    GetDragAxes((s32) a1, &a0->mMotion.mPos, &b10, &b11, &b12);
     v17 = data_02159e94;
     v18 = v17->mUnk_94;
     v19 = v17->mUnk_98;
@@ -1271,8 +1271,9 @@ static inline void func_020ac014_inline8(struct ItemObject *a0, void *a1, s32 *a
     v20 = func_020ac014_enum_0;
     v21 = func_020ac014_enum_0;
     v22 = func_020ac014_enum_0;
-    func_020a98a0(&b10, &b11, &b12, v6, v7, func_020ac014_inline6(v16, v20, v6), func_020ac014_inline6(v15, v21, v7),
-                  func_020ac014_inline6(v14, v22, v7), &a0->mMotion.mVelocity);
+    ComputeDragVelocity(&b10, &b11, &b12, v6, v7, func_020ac014_inline6(v16, v20, v6),
+                        func_020ac014_inline6(v15, v21, v7), func_020ac014_inline6(v14, v22, v7),
+                        &a0->mMotion.mVelocity);
     *a2 = v6;
     *a3 = v7;
 }
@@ -1300,8 +1301,8 @@ s32 func_020ac014(struct ItemObject *a0) {
         Vec3 b5;
         Vec3 b6;
 
-        func_020a99c0((s32) v1, &a0->mMotion.mPos, &b0, &b1, &b2);
-        func_020a80bc(a0, &b3, 0x7000);
+        GetDragAxes((s32) v1, &a0->mMotion.mPos, &b0, &b1, &b2);
+        GetPosAheadOfCamera(a0, &b3, 0x7000);
         GetTouchPointFacingCamera(v1, &a0->mMotion.mPos, &b3);
         v4 = FX_Div((data_02159e94->mUnk_86 << 12) / 127, data_0213ea14);
         if (v4 > 0x1000) {
@@ -1529,13 +1530,13 @@ void func_020abb70(struct Unk02159e0c *a0) {
     v2->mUnk_00 = &a0->mUnk_1a8[1].mUnk_08->mModelObject;
     v3 = v2->mUnk_00;
     v3->mModelFlags |= 1;
-    func_020a7460(v1);
-    func_020a67c0(v1);
+    HideItem(v1);
+    AddItemToManager(v1);
 }
 
 void func_020abb48(s32 a0) {
     data_02155600 = a0;
-    func_020a7108(func_020abbcc, func_020abb70);
+    SetItemLoadCallbacks(func_020abbcc, func_020abb70);
 }
 
 s32 func_020abb3c(struct ItemObject *a0) {
@@ -1574,7 +1575,7 @@ void func_020ab968(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     s32 v7;
     s32 v8;
 
-    func_020a7924(a0, data_02155600);
+    InitItem(a0, data_02155600);
     a0->mEnterStateCallback = func_020ab7a8;
     a0->mUpdateStateCallback = func_020ab418;
     a0->mRemoveCallback = func_020ab948;
@@ -1606,7 +1607,7 @@ void func_020ab948(struct ItemObject *a0) {
 
     v1 = *(struct ModelObject **) a0->mWork;
     v1->mModelFlags |= 1;
-    func_020a7460(a0);
+    HideItem(a0);
 }
 
 void func_020ab804(struct ItemObject *a0) {
@@ -1621,8 +1622,8 @@ void func_020ab804(struct ItemObject *a0) {
     v1 = a0->mWork;
     b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     SetVec3_inline(&a0->mMotion.mPos, b0.x / 2, 0xfffffe66, b0.z / 2);
-    func_020a7470(a0);
-    func_020a7fdc(a0, &a0->mMotion.mRotation);
+    ShowItem(a0);
+    GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
     v4 = v1->mUnk_00;
     v4->mModelFlags &= ~1;
     SetVec3_inline(&v1->mUnk_00->mScale, v1->mUnk_0c, v1->mUnk_0c, v1->mUnk_0c);
@@ -1657,7 +1658,7 @@ void func_020ab7a8(struct ItemObject *a0) {
         case 0:
             v2 = func_020ab7a8_inline(a0)->mUnk_00;
             v2->mModelFlags |= 1;
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 1:
             func_020ab804(a0);
@@ -1775,10 +1776,10 @@ void func_020ab418(struct ItemObject *a0) {
 }
 
 void func_020ab3d4(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk020bcfb0 *v1;
+    struct PointChain *v1;
 
     v1 = a0->mWork;
-    if (v1->mUnk_1c == 0) {
+    if (v1->mEndsSwapped == 0) {
         func_020bd064(v1, 0, a1);
         return;
     }
@@ -1797,7 +1798,7 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
     MtxFx43 b180;
     struct ItemObject *v1;
     struct DogObject *v2;
-    struct Unk020bcfb0 *v3;
+    struct PointChain *v3;
     struct DogObject *v4;
     s32 v5;
     s32 v6;
@@ -1809,9 +1810,9 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
     v3 = v1->mWork;
     v2 = GetDogObject(v1->mStatus.mHolderIndex);
     v4 = 0;
-    if (v3->mUnk_1c == 1 && v2) {
+    if (v3->mEndsSwapped == 1 && v2) {
         v4 = v2;
-    } else if (v3->mUnk_1c == 0 && v1->mStatus.mState == 7 && v2) {
+    } else if (v3->mEndsSwapped == 0 && v1->mStatus.mState == 7 && v2) {
         v4 = GetDogObject(v1->mStatus.mSecondHolderIndex);
     }
     if (v4) {
@@ -1829,7 +1830,7 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
         v8 = b180.mRows[1].z;
         v7 = b180.mRows[1].y;
         v6 = b180.mRows[1].x;
-        func_020a8ac8(v1, v4, &b0);
+        GetItemGripPos(v1, v4, &b0);
         AddScaledVec3(-0x99a, &b12[0], &b0, &b0);
         a1->mRows[0].x = b12[1].x;
         a1->mRows[0].y = b12[1].y;
@@ -1856,7 +1857,7 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
             func_02006a20(&b108, &b108);
         }
         AddScaledVec3(-0x666, &b108, &b84, &b120);
-        MI_Copy48B(&v3->mUnk_20, a1);
+        MI_Copy48B(&v3->mSegmentMtx, a1);
         MTX_Scale43_(&b132, v5, v5, v5);
         ConcatMtx43(&b132, a1, a1);
         v8 = b120.z;
@@ -1878,7 +1879,7 @@ void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     MtxFx43 b168;
     struct ItemObject *v1;
     struct DogObject *v2;
-    struct Unk020bcfb0 *v3;
+    struct PointChain *v3;
     struct DogObject *v4;
     s32 v5;
     s32 v6;
@@ -1890,9 +1891,9 @@ void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     v3 = v1->mWork;
     v2 = GetDogObject(v1->mStatus.mHolderIndex);
     v4 = 0;
-    if (v3->mUnk_1c == 0 && v2) {
+    if (v3->mEndsSwapped == 0 && v2) {
         v4 = v2;
-    } else if (v3->mUnk_1c == 1 && v1->mStatus.mState == 7 && v2) {
+    } else if (v3->mEndsSwapped == 1 && v1->mStatus.mState == 7 && v2) {
         v4 = GetDogObject(v1->mStatus.mSecondHolderIndex);
     }
     if (v4) {
@@ -1910,7 +1911,7 @@ void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1) {
         v8 = b168.mRows[1].z;
         v7 = b168.mRows[1].y;
         v6 = b168.mRows[1].x;
-        func_020a8ac8(v1, v4, &b0);
+        GetItemGripPos(v1, v4, &b0);
         AddScaledVec3(-0x99a, &b12[0], &b0, &b0);
         b36 = b12[0];
         b36.x = -b36.x;
@@ -2032,20 +2033,20 @@ void func_020aac10(struct NNSG3dRS *a0, MtxFx43 *a1) {
 }
 
 void func_020aaa80(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk020bcfb0 *v1;
+    struct PointChain *v1;
 
-    func_020a7924(a0, 0x30);
+    InitItem(a0, 0x30);
     a0->mEnterStateCallback = func_020aa940;
-    a0->mUpdateStateCallback = func_020a9ae4;
+    a0->mUpdateStateCallback = UpdateStringToyItem;
     a0->mRemoveCallback = func_020aaa7c;
-    a0->mPlaceCallback = func_020a9a88;
+    a0->mPlaceCallback = PlaceStringToyItem;
     a0->mGripThickness = 0x333;
     a0->mGripLength = 0x800;
     a0->mGripOffsetKind = 3;
     a0->mWork = func_020038a8(a1, 0xb0);
     v1 = a0->mWork;
     func_020bd108(v1, a1, 4, 0xb33);
-    v1->mUnk_1c = 0;
+    v1->mEndsSwapped = 0;
     func_020ca7d8(&a0->mModelObject,
                   (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212bf7c),
                   func_020ab154);
@@ -2065,31 +2066,31 @@ void func_020aaa80(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 
 void func_020aaa7c(struct ItemObject *a0) {}
 
-static inline struct Unk020bcfb0 *func_020aa940_inline(struct ItemObject *a0) {
+static inline struct PointChain *func_020aa940_inline(struct ItemObject *a0) {
     return a0->mWork;
 }
 
 void func_020aa940(struct ItemObject *a0) {
     s32 v1;
-    struct Unk020bcfb0 *v2;
+    struct PointChain *v2;
     struct DogObject *v3;
     Vec3 b0;
 
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 2:
             v2 = a0->mWork;
-            func_020a7470(a0);
+            ShowItem(a0);
             a0->mModelObject.mModelFlags |= 0x10;
-            func_020a80bc(a0, &b0, 0x8000);
+            GetPosAheadOfCamera(a0, &b0, 0x8000);
             func_020bd080(v2, &b0);
-            v2->mUnk_1c = 0;
+            v2->mEndsSwapped = 0;
             return;
         case 3:
-            func_020aa940_inline(a0)->mUnk_1c = 0;
+            func_020aa940_inline(a0)->mEndsSwapped = 0;
             a0->mStatus.mMoveLevel = 0;
             return;
         case 4:
@@ -2119,10 +2120,10 @@ void func_020aa940(struct ItemObject *a0) {
 }
 
 void func_020aa73c(struct ItemObject *a0, u8 *a1, u8 *a2) {
-    struct Unk020bcfb0 *v1;
+    struct PointChain *v1;
     s16 v2;
-    struct Unk020bcfb0 *v3;
-    struct Unk020bcfb0 *v4;
+    struct PointChain *v3;
+    struct PointChain *v4;
     Vec3 b0;
     Vec3 b12;
 
@@ -2166,12 +2167,12 @@ void func_020aa73c(struct ItemObject *a0, u8 *a1, u8 *a2) {
 }
 
 void func_020aa550(struct ItemObject *a0) {
-    struct Unk020bcfb0 *v1;
+    struct PointChain *v1;
     s16 v2;
     s32 v3;
     struct DogObject *v4;
     s32 v5;
-    struct Unk020bcfb0 *v6;
+    struct PointChain *v6;
     Vec3 b0;
 
     v1 = a0->mWork;
@@ -2221,7 +2222,7 @@ void func_020aa550(struct ItemObject *a0) {
 }
 
 void func_020aa380(struct ItemObject *a0) {
-    struct Unk020bcfb0 *v1;
+    struct PointChain *v1;
     s32 v3;
     s32 v5;
     s32 v6;
@@ -2256,7 +2257,7 @@ void func_020aa380(struct ItemObject *a0) {
         MTX_RotX43_(b36, FX_SinCosTable_[(v11 >> 4) << 1], FX_SinCosTable_[((v11 >> 4) << 1) + 1]);
         MTX_RotY43_(&b84, FX_SinCosTable_[(v14 >> 4) << 1], FX_SinCosTable_[((v14 >> 4) << 1) + 1]);
         MTX_RotZ43_(b132, FX_SinCosTable_[((u16) v13 >> 4) << 1], FX_SinCosTable_[(((u16) v13 >> 4) << 1) + 1]);
-        v2 = &(&v1->mUnk_20)[v3];
+        v2 = &(&v1->mSegmentMtx)[v3];
         ConcatMtx43(b36, &b84, v2);
         ConcatMtx43(b132, v2, v2);
     }
@@ -2264,16 +2265,16 @@ void func_020aa380(struct ItemObject *a0) {
 
 void func_020aa218(struct ItemObject *a0) {
     void *v1;
-    struct Unk020bcfb0 *v2;
+    struct PointChain *v2;
     u8 b8[12];
     Vec3 b20;
     u8 b32[16];
 
     v1 = GetFieldControl(a0->mStatus.mUnk_10);
     v2 = a0->mWork;
-    func_020a80bc(a0, &b20, 0x8000);
+    GetPosAheadOfCamera(a0, &b20, 0x8000);
     GetTouchPointFacingCamera(v1, b8, &b20);
-    if (v2->mUnk_1c == 0) {
+    if (v2->mEndsSwapped == 0) {
         func_020aa73c(a0, b8, 0);
     } else {
         func_020aa73c(a0, 0, b8);
@@ -2283,8 +2284,8 @@ void func_020aa218(struct ItemObject *a0) {
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0) {
         return;
     }
-    func_020a9734(v1, b8, data_0213e9ec, data_0213e9e8, data_0213e9e4, (struct Motion *) b32);
-    if (v2->mUnk_1c == 0) {
+    SetDragVelocity(v1, b8, data_0213e9ec, data_0213e9e8, data_0213e9e4, (struct Motion *) b32);
+    if (v2->mEndsSwapped == 0) {
         func_020bd018(v2, 0, b32);
         func_020bd010(v2, 0);
     } else {

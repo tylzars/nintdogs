@@ -32,7 +32,7 @@
 #include "main/code_020c78f4.h"
 #include "registers.h"
 
-void func_020bc5e8(struct Unk020bcfb0 *a0) {
+void func_020bc5e8(struct PointChain *a0) {
     s32 i;
     s32 v1;
     s32 v2;
@@ -41,14 +41,14 @@ void func_020bc5e8(struct Unk020bcfb0 *a0) {
     Vec3 *v5;
     Vec3 v6;
 
-    for (i = a0->mUnk_00 - 2; i >= 0; i--) {
-        if (a0->mUnk_0c[i] == 1) {
+    for (i = a0->mPointCount - 2; i >= 0; i--) {
+        if (a0->mPinned[i] == 1) {
             continue;
         }
-        v1 = a0->mUnk_18;
-        v2 = a0->mUnk_18 * 99 / 100;
-        v4 = (Vec3 *) ((u8 *) a0->mUnk_04 + i * (s32) sizeof(Vec3));
-        v5 = (Vec3 *) ((u8 *) a0->mUnk_04 + (i + 1) * (s32) sizeof(Vec3));
+        v1 = a0->mSegmentLength;
+        v2 = a0->mSegmentLength * 99 / 100;
+        v4 = (Vec3 *) ((u8 *) a0->mPositions + i * (s32) sizeof(Vec3));
+        v5 = (Vec3 *) ((u8 *) a0->mPositions + (i + 1) * (s32) sizeof(Vec3));
         VEC_Subtract(v4, v5, &v6);
         v3 = VEC_Mag(&v6);
         if (v3 > v1) {
@@ -67,10 +67,10 @@ void func_020bc5e8(struct Unk020bcfb0 *a0) {
     }
 }
 
-void func_020bc580(struct Unk020bcfb0 *a0) {
+void func_020bc580(struct PointChain *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_14;
+    v1 = a0->mAnchorMode;
     switch (v1) {
         case 0:
             func_020bc788(a0);

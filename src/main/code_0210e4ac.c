@@ -72,7 +72,7 @@ void CreateBubbleItems(struct Unk02159e0c *list) {
     struct ItemObject *item;
     struct ItemObject *shadow;
 
-    count = func_020a6d60(0x45);
+    count = GetItemObjectCount(0x45);
     i = 0;
     if (count <= 0) {
         return;
@@ -88,11 +88,11 @@ void CreateBubbleItems(struct Unk02159e0c *list) {
             item->mStatus.mReactionOverride = 0;
         } else {
             shadow = (&list->mUnk_1a8[count] - 1)[(u32) i].mUnk_08;
-            func_020a78ac(item, shadow);
+            SetItemShadow(item, shadow);
             NNS_G3dMdlSetMdlAlpha(shadow->mModelObject.mModel->mUnk_04.mResMdl, 0, 8);
             func_020ca7ac(&shadow->mModelObject, 8);
         }
-        func_020a67c0(item);
+        AddItemToManager(item);
         i++;
     } while (i < count);
 }
@@ -101,7 +101,7 @@ void LoadBubbleModels(struct Unk02159e0c *list) {
     s32 count;
     s32 bubbleCount;
 
-    count = func_020a6d60(0x45);
+    count = GetItemObjectCount(0x45);
     func_020c85b4(list);
     func_020c83b8(list, 0x1d, 1, 0x218);
     bubbleCount = count - 1;
@@ -111,13 +111,13 @@ void LoadBubbleModels(struct Unk02159e0c *list) {
 }
 
 void RegisterBubbleItemCallbacks(void) {
-    func_020a7108(LoadBubbleModels, CreateBubbleItems);
+    SetItemLoadCallbacks(LoadBubbleModels, CreateBubbleItems);
 }
 
 void InitBubbleItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
     struct BubbleWork *work;
 
-    func_020a7924(item, 0x45);
+    InitItem(item, 0x45);
     item->mEnterStateCallback = EnterBubbleState;
     item->mUpdateStateCallback = UpdateBubbleState;
     item->mRemoveCallback = RemoveBubble;
@@ -143,7 +143,7 @@ void RemoveBubble(struct ItemObject *item) {
     struct Unk0215a070 *manager;
 
     if (item->mItemIndex == 0) {
-        func_020a7460(item);
+        HideItem(item);
         return;
     }
     work = item->mWork;
@@ -183,10 +183,10 @@ void EnterBubbleState(struct ItemObject *item) {
             restWork = item->mWork;
             restWork->mUnk_14 = 0;
             if (item->mItemIndex == 0) {
-                func_020a7470(item);
+                ShowItem(item);
                 return;
             }
-            func_020a7460(item);
+            HideItem(item);
             hiddenShadow = item->mShadow;
             hiddenShadow->mModelObject.mModelFlags |= 1;
             FillVec3_inline2(&item->mShadow->mModelObject.mScale, item->mStatus.mShadowScale);
@@ -297,7 +297,7 @@ void BlowBubble(struct ItemObject *item) {
     if (!(data_02159e94->mUnk_c4 & 2)) {
         return;
     }
-    count = func_020a6d60(0x45);
+    count = GetItemObjectCount(0x45);
     found = -1;
     leastLife = 0x12c0;
     for (i = 1; i < count; i = (s16) (i + 1)) {
@@ -328,12 +328,12 @@ void UpdateBubbleState2(struct ItemObject *item) {
 
     camera = GetFieldControl(item->mStatus.mUnk_10);
     work = item->mWork;
-    func_020a7fdc(item, &item->mMotion.mRotation);
+    GetCameraFacingMtx(item, &item->mMotion.mRotation);
     if (camera == NULL) {
         return;
     }
     if (item->mItemIndex == 0) {
-        func_020a80bc(item, &item->mMotion.mPos, 0x4010);
+        GetPosAheadOfCamera(item, &item->mMotion.mPos, 0x4010);
         if (IsTouchHeldNear(camera, &item->mMotion.mPos, 0x333) != 0) {
             PlayItemSound(&item->mSound, 5);
             func_020afbf4(item);
@@ -374,7 +374,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
         return;
     }
     if (item->mItemIndex == 0) {
-        func_020a80bc(item, &target, 0x4010);
+        GetPosAheadOfCamera(item, &target, 0x4010);
         GetTouchPointFacingCamera(camera, &item->mMotion.mPos, &target);
         if (data_02159e94->mUnk_82.mFlags & 2) {
             PlayItemSound(&item->mSound, 5);

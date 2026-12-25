@@ -53,166 +53,166 @@
 
 enum func_020a7400_inline_enum { func_020a7400_inline_enum_0, func_020a7400_inline_enum_1 };
 
-void func_020a6df8(s16 a0) {
-    s32 v1;
-    s16 v2;
-    struct Unk02159e0c *v3;
-    struct ItemObject *v4;
-    s32 v5;
-    struct ItemManager *v6;
-    s32 v8;
-    struct Unk02159e0c *v9;
-    s32 v12;
-    void (*v13)();
-    s32 v14;
-    s16 v16;
-    s32 v15;
-    struct ItemObject *v19;
+void InitLoadedItems(s16 unused) {
+    s32 count;
+    s16 i;
+    struct Unk02159e0c *loader;
+    struct ItemObject *item;
+    s32 arcName;
+    struct ItemManager *manager;
+    s32 kind;
+    struct Unk02159e0c *initLoader;
+    s32 shadowlessIndex;
+    void (*init)();
+    s32 hasShadow;
+    s16 j;
+    s32 objectCount;
+    struct ItemObject *newItem;
 
     switch (gItemManager->mUnk_22) {
         case 0x45:
-            v1 = 7;
+            count = 7;
             break;
         default:
-            v1 = 1;
+            count = 1;
             break;
     }
-    for (v2 = 0; v2 < v1; v2++) {
-        v3 = gItemManager->mUnk_28;
-        v4 = v3->mUnk_1a8[v2].mUnk_08;
-        v5 = func_020c8354(v3, v2);
-        v4->mArcName = v5;
+    for (i = 0; i < count; i++) {
+        loader = gItemManager->mUnk_28;
+        item = loader->mUnk_1a8[i].mUnk_08;
+        arcName = func_020c8354(loader, i);
+        item->mArcName = arcName;
     }
-    v6 = gItemManager;
-    if (v6->mUnk_34 != 0) {
-        v6->mUnk_34(v6->mUnk_28);
+    manager = gItemManager;
+    if (manager->mUnk_34 != NULL) {
+        manager->mUnk_34(manager->mUnk_28);
         return;
     }
-    v8 = v6->mUnk_22;
-    v9 = v6->mUnk_28;
+    kind = manager->mUnk_22;
+    initLoader = manager->mUnk_28;
     {
-        void (*b0[117])() = {InitBallAItem,
-                             func_021136a0,
-                             InitBallDItem,
-                             InitBallBItem,
-                             func_02119904,
-                             func_02119890,
-                             func_0211981c,
-                             func_021197a8,
-                             func_02119734,
-                             func_02119ad4,
-                             func_02119a60,
-                             func_021199ec,
-                             func_02119978,
-                             func_021196c0,
-                             func_0211964c,
-                             func_021195d8,
-                             func_02119564,
-                             func_021194f0,
-                             func_0211947c,
-                             func_02119408,
-                             func_02119394,
-                             func_02119320,
-                             func_021192ac,
-                             func_02119238,
-                             func_021191c4,
-                             func_02119150,
-                             func_021190dc,
-                             func_02119068,
-                             func_02118ff4,
-                             func_020c4394,
-                             func_020c4320,
-                             func_020c42ac,
-                             func_020c4238,
-                             func_020ade6c,
-                             func_020adde4,
-                             func_020add5c,
-                             func_020adcd4,
-                             func_020adc4c,
-                             func_020adbc4,
-                             func_020adb3c,
-                             func_020adab4,
-                             func_020ada2c,
-                             func_020ad9a4,
-                             func_020ad91c,
-                             func_020ad894,
-                             func_020ad80c,
-                             func_020ad784,
-                             func_020ad6fc,
-                             func_020aaa80,
-                             InitBalloonItem,
-                             func_02111844,
-                             func_02118ea4,
-                             func_02118e7c,
-                             0,
-                             0,
-                             0,
-                             0,
-                             0,
-                             InitBiscuitItem,
-                             InitJerkyItem,
-                             0,
-                             0,
-                             InitBrushBItem,
-                             InitBrushAItem,
-                             InitCarAItem,
-                             InitCarBItem,
-                             InitCarCItem,
-                             InitHeliAItem,
-                             InitHeliBItem,
-                             0,
-                             InitMBoxAItem,
-                             InitMBoxBItem,
-                             InitMBoxItem48,
-                             InitMBoxEItem,
-                             InitMBoxCItem,
-                             func_0210c79c,
-                             0,
-                             func_020c4abc,
-                             func_020af390,
-                             func_02113e44,
-                             InitRecordItem50,
-                             InitRecordItem51,
-                             InitRecordItem52,
-                             InitRecordItem53,
-                             InitRecordItem54,
-                             InitRecordItem55,
-                             InitRecordItem56,
-                             InitRecordItem57,
-                             InitRecordItem58,
-                             InitRecordItem59,
-                             InitRecordItem5a,
-                             InitRecordItem5b,
-                             InitRecordItem5c,
-                             InitRecordItem5d,
-                             InitRecordItem5e,
-                             InitRecordItem5f,
-                             InitRecordItem60,
-                             InitRecordItem61,
-                             InitRecordItem62,
-                             InitRecordItem63,
-                             InitRecordItem64,
-                             0,
-                             0,
-                             0,
-                             0,
-                             0,
-                             0,
-                             func_021131a4,
-                             func_02113194,
-                             func_02113184,
-                             func_ov005_02164024,
-                             InitShowerItem,
-                             func_020c2a4c,
-                             func_020c2a3c,
-                             InitWalkItem72,
-                             InitWalkItem73,
-                             InitWalkItem74};
+        void (*initTable[117])() = {InitBallAItem,
+                                    func_021136a0,
+                                    InitBallDItem,
+                                    InitBallBItem,
+                                    func_02119904,
+                                    func_02119890,
+                                    func_0211981c,
+                                    func_021197a8,
+                                    func_02119734,
+                                    func_02119ad4,
+                                    func_02119a60,
+                                    func_021199ec,
+                                    func_02119978,
+                                    func_021196c0,
+                                    func_0211964c,
+                                    func_021195d8,
+                                    func_02119564,
+                                    func_021194f0,
+                                    func_0211947c,
+                                    func_02119408,
+                                    func_02119394,
+                                    func_02119320,
+                                    func_021192ac,
+                                    func_02119238,
+                                    func_021191c4,
+                                    func_02119150,
+                                    func_021190dc,
+                                    func_02119068,
+                                    func_02118ff4,
+                                    func_020c4394,
+                                    func_020c4320,
+                                    func_020c42ac,
+                                    func_020c4238,
+                                    func_020ade6c,
+                                    func_020adde4,
+                                    func_020add5c,
+                                    func_020adcd4,
+                                    func_020adc4c,
+                                    func_020adbc4,
+                                    func_020adb3c,
+                                    func_020adab4,
+                                    func_020ada2c,
+                                    func_020ad9a4,
+                                    func_020ad91c,
+                                    func_020ad894,
+                                    func_020ad80c,
+                                    func_020ad784,
+                                    func_020ad6fc,
+                                    func_020aaa80,
+                                    InitBalloonItem,
+                                    func_02111844,
+                                    func_02118ea4,
+                                    func_02118e7c,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    InitBiscuitItem,
+                                    InitJerkyItem,
+                                    0,
+                                    0,
+                                    InitBrushBItem,
+                                    InitBrushAItem,
+                                    InitCarAItem,
+                                    InitCarBItem,
+                                    InitCarCItem,
+                                    InitHeliAItem,
+                                    InitHeliBItem,
+                                    0,
+                                    InitMBoxAItem,
+                                    InitMBoxBItem,
+                                    InitMBoxItem48,
+                                    InitMBoxEItem,
+                                    InitMBoxCItem,
+                                    func_0210c79c,
+                                    0,
+                                    func_020c4abc,
+                                    func_020af390,
+                                    func_02113e44,
+                                    InitRecordItem50,
+                                    InitRecordItem51,
+                                    InitRecordItem52,
+                                    InitRecordItem53,
+                                    InitRecordItem54,
+                                    InitRecordItem55,
+                                    InitRecordItem56,
+                                    InitRecordItem57,
+                                    InitRecordItem58,
+                                    InitRecordItem59,
+                                    InitRecordItem5a,
+                                    InitRecordItem5b,
+                                    InitRecordItem5c,
+                                    InitRecordItem5d,
+                                    InitRecordItem5e,
+                                    InitRecordItem5f,
+                                    InitRecordItem60,
+                                    InitRecordItem61,
+                                    InitRecordItem62,
+                                    InitRecordItem63,
+                                    InitRecordItem64,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    func_021131a4,
+                                    func_02113194,
+                                    func_02113184,
+                                    func_ov005_02164024,
+                                    InitShowerItem,
+                                    func_020c2a4c,
+                                    func_020c2a3c,
+                                    InitWalkItem72,
+                                    InitWalkItem73,
+                                    InitWalkItem74};
 
-        v12 = v8 - 0x4f;
-        v13 = b0[v8];
+        shadowlessIndex = kind - 0x4f;
+        init = initTable[kind];
     }
-    switch (v12) {
+    switch (shadowlessIndex) {
         case 0:
         case 1:
         case 2:
@@ -235,41 +235,42 @@ void func_020a6df8(s16 a0) {
         case 0x13:
         case 0x14:
         case 0x15:
-            v14 = 0;
+            hasShadow = 0;
             break;
         default:
-            v14 = 1;
+            hasShadow = 1;
             break;
     }
-    if (v14 != 0) {
-        func_020a6ff8(v9, v13);
+    if (hasShadow != 0) {
+        InitShadowedItems(initLoader, init);
         return;
     }
-    switch (v8) {
+    switch (kind) {
         case 0x45:
-            v15 = 7;
+            objectCount = 7;
             break;
         default:
-            v15 = 1;
+            objectCount = 1;
             break;
     }
-    v16 = 0;
-    if (v15 <= 0) {
+    j = 0;
+    if (objectCount <= 0) {
         return;
     }
     do {
-        v19 = v9->mUnk_1a8[v16].mUnk_08;
-        v13(v19, v9->mUnk_28);
-        v19->mStatus.mUnk_10 = 0;
-        v19->mItemIndex = gItemManager->mItemCount;
-        v16++;
-        gItemManager->mItems[gItemManager->mItemCount] = v19;
+        newItem = initLoader->mUnk_1a8[j].mUnk_08;
+        init(newItem, initLoader->mUnk_28);
+        newItem->mStatus.mUnk_10 = 0;
+        newItem->mItemIndex = gItemManager->mItemCount;
+        j++;
+        gItemManager->mItems[gItemManager->mItemCount] = newItem;
         gItemManager->mItemCount++;
-    } while (v16 < v15);
+    } while (j < objectCount);
 }
 
-s32 func_020a6d78(s32 a0) {
-    switch (a0) {
+// How the loaded objects of a kind start out.
+s32 GetItemSpawnType(s32 kind) {
+    switch (kind) {
         case 0x6b:
         case 0x6c:
         case 0x6d:

@@ -31,7 +31,7 @@ char data_0213eed0[12] = "/title2.dgc";
 
 void func_020b89d8(struct Unk020b89fc *a0, s32 a1) {
     GetFieldControl(0);
-    func_020a7af0((a1 + 6) & 0xff);
+    NopItem((a1 + 6) & 0xff);
 }
 
 void func_020b89c4(struct Unk020b8774 *a0, Vec3 *a1) {

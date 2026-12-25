@@ -14,9 +14,9 @@ struct Unk020a72f0;
 struct Unk0214a3d0;
 struct Unk0210d178B;
 struct Unk0210dbb4;
-struct Unk0212c170;
+struct ItemScaleLimits;
 struct Unk0215a070;
-struct Unk027c0bbc;
+struct ColorBytes;
 
 struct Unk0210d178B {
     /* 00 */ struct Unk0214a3d0 *mUnk_00;
@@ -40,17 +40,17 @@ struct Unk0210dbb4 {
     /* 14 */ s32 mUnk_14;
 };
 
-struct Unk0212c170 {
-    /* 0 */ s16 mUnk_00[4];
+struct ItemScaleLimits {
+    /* 0 */ s16 mLimits[4];
 };
 
-struct Unk027c0bbc {
+struct ColorBytes {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
 };
 
-extern struct Unk027c0bbc gEmissionColor;
+extern struct ColorBytes gEmissionColor;
 
-s32 func_020a6d78(s32 a0);
-void func_020a6df8(s16 a0);
+s32 GetItemSpawnType(s32 kind);
+void InitLoadedItems(s16 unused);

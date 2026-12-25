@@ -130,7 +130,7 @@ void InitBrushItem(struct ItemObject *item, s32 *heap, s32 kind) {
     s16 i;
     struct Unkov005_021650cc *work;
 
-    func_020a7924(item, (s16) kind);
+    InitItem(item, (s16) kind);
     item->mEnterStateCallback = EnterBrushItemState;
     item->mUpdateStateCallback = UpdateBrushItemState;
     item->mPlaceCallback = UpdateBrushItemModel;
@@ -159,7 +159,7 @@ void RemoveBrushItem(struct ItemObject *item) {
     s16 i;
 
     work = item->mWork;
-    func_020a7460(item);
+    HideItem(item);
     splMgr = gEffects ? gEffects->mUnk_00 : NULL;
     if (!splMgr) {
         return;
@@ -244,7 +244,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     zeroRef->x = 0;
     zeroRef->y = 0;
     zeroRef->z = 0;
-    func_020a7470(item);
+    ShowItem(item);
     work->mUnk_00 = func_020c2b8c(-1);
     dog = GetDogObject(work->mUnk_00);
     work->mUnk_04 = func_020c2b08(dog);
@@ -327,7 +327,7 @@ void SetBrushItemRot(struct ItemObject *item) {
         axis.x = 0x1000;
         axis.y = 0;
         axis.z = 0;
-        func_020a7fdc(item, &item->mMotion.mRotation);
+        GetCameraFacingMtx(item, &item->mMotion.mRotation);
         func_020c2be8(&item->mMotion.mRotation, &axis, 0x2aab);
         if (work->mUnk_04 != 0) {
             axis.x = 0;
@@ -344,7 +344,7 @@ void SetBrushItemRot(struct ItemObject *item) {
         axis.x = 0x1000;
         axis.y = 0;
         axis.z = 0;
-        func_020a7fdc(item, &item->mMotion.mRotation);
+        GetCameraFacingMtx(item, &item->mMotion.mRotation);
         func_020c2be8(&item->mMotion.mRotation, &axis, 0x2aab);
         if (work->mUnk_04 != 0) {
             axis.x = 0;

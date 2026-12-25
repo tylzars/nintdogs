@@ -40,7 +40,7 @@
 struct BallBHeldParams gBallBHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
 
 void InitBallBItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
-    func_020a7924(item, 3);
+    InitItem(item, 3);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallBState;
     item->mRemoveCallback = RemoveBallItem;
@@ -135,7 +135,7 @@ void UpdateBallBFlight(struct ItemObject *item) {
     position = &item->mMotion.mPos;
     item->mMotion.mVelocity.y -= 0x52;
     VEC_Add(position, &item->mMotion.mVelocity, position);
-    func_020a7ea0(item, 0x1ff8);
+    RollItem(item, 0x1ff8);
     rowXz = item->mMotion.mRotation.mRows[0].z;
     rowXy = item->mMotion.mRotation.mRows[0].y;
     rowX.x = item->mMotion.mRotation.mRows[0].x;

@@ -51,13 +51,13 @@ s32 func_02113740(struct ItemObject *a0) {
 }
 
 void func_021136a0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 1);
+    InitItem(a0, 1);
     a0->mEnterStateCallback = EnterBallState;
     a0->mUpdateStateCallback = func_02113334;
     a0->mRemoveCallback = RemoveBallItem;
     a0->mWork = func_020038a8(a1, 2);
     a0->mStatus.mShadowScale = 0x6a4;
-    func_020a7470(a0);
+    ShowItem(a0);
     MTX_Identity43_(&a0->mMotion.mRotation);
     a0->mRadius = 0xe6a;
     a0->mHitRadius = 0xe6a;
@@ -124,7 +124,7 @@ void func_02113420(struct ItemObject *a0) {
     v1 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y -= 0x52;
     VEC_Add(v1, &a0->mMotion.mVelocity, v1);
-    func_020a7ea0(a0, 0x11c2);
+    RollItem(a0, 0x11c2);
     v2 = a0->mMotion.mRotation.mRows[0].z;
     v3 = a0->mMotion.mRotation.mRows[0].y;
     b24.x = a0->mMotion.mRotation.mRows[0].x;
@@ -191,7 +191,7 @@ void func_021131b4(struct ItemObject *a0, s32 *a1, s32 a2) {
     Vec3 *v8;
     struct Unk02111fc4 *v9;
 
-    func_020a7924(a0, (s16) a2);
+    InitItem(a0, (s16) a2);
     a0->mEnterStateCallback = func_021130b0;
     a0->mUpdateStateCallback = func_02112cac;
     a0->mRemoveCallback = func_02113124;
@@ -265,7 +265,7 @@ void func_02113124(struct ItemObject *a0) {
     struct Unk0215a070 *v5;
 
     v1 = a0->mWork;
-    func_020a7460(a0);
+    HideItem(a0);
     v2 = v1->mUnk_04;
     if (v2 == 0) {
         return;
@@ -286,15 +286,15 @@ void func_021130b0(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 1:
-            func_020a7470(a0);
+            ShowItem(a0);
             a0->mMotion.mPos.y = 0x1806;
             a0->mStatus.mReactionOverride = 1;
             return;
         case 4:
-            func_020a8df4(a0);
+            StartItemGrip(a0);
             return;
         case 2:
         case 3:
@@ -361,7 +361,7 @@ void func_02112e44(struct ItemObject *a0) {
     v2 = a0->mWork;
     a0->mMotion.mVelocity.y -= 0x52;
     VEC_Add(v1, &a0->mMotion.mVelocity, v1);
-    func_020a7ea0(a0, 0x470);
+    RollItem(a0, 0x470);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;
     b24.x = a0->mMotion.mRotation.mRows[0].x;

@@ -160,8 +160,8 @@ struct Unkov004_0216d678 *CreateLead(struct Unk0207d42cB **heap, void *model) {
     lead->mUnk_a8.x = 0;
     lead->mUnk_a8.y = 0x6000;
     lead->mUnk_a8.z = 0;
-    func_020bd108((struct Unk020bcfb0 *) lead->mUnk_88, heap, 9, 0x99a);
-    func_020bd080((struct Unk020bcfb0 *) lead->mUnk_88, &lead->mUnk_a8);
+    func_020bd108((struct PointChain *) lead->mUnk_88, heap, 9, 0x99a);
+    func_020bd080((struct PointChain *) lead->mUnk_88, &lead->mUnk_a8);
     func_020bcfc0(lead->mUnk_88, 0, &lead->mUnk_a8);
     dogEndPos.x = 0;
     dogEndPos.z = 0;

@@ -224,7 +224,7 @@ static inline void SetItemLoadState(struct Unk0203b934_108 *field, s32 loadStep,
 
 static inline void ResetFieldItemData(struct Unk0203b934_108 *field) {
     field->mUnk_7c = -1;
-    func_020a6610(0);
+    ReleaseItems(0);
     SetItemLoadState(field, 0, 0);
 }
 
@@ -269,7 +269,7 @@ void ReturnFieldItem(struct Unk0203b934_108 *field) {
 
     itemId = field->mUnk_7c;
     if (itemId != -1) {
-        category = func_020a6b10(itemId);
+        category = GetItemCategory(itemId);
         field->mUnk_7e = -1;
         switch (category) {
             case 2:
@@ -406,7 +406,7 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
             field->mUnk_74 = 0x1e;
             storedItemId = field->mUnk_7e;
             if (storedItemId == -1) {
-                heldCategory = func_020a6b10(field->mUnk_7c);
+                heldCategory = GetItemCategory(field->mUnk_7c);
                 field->mUnk_7e = field->mUnk_7c;
                 switch (heldCategory) {
                     case 2:
@@ -429,7 +429,7 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
                 ResetFieldItemData(field);
                 return;
             }
-            storedCategory = func_020a6b10(storedItemId);
+            storedCategory = GetItemCategory(storedItemId);
             switch (storedCategory) {
                 case 2:
                 case 7:

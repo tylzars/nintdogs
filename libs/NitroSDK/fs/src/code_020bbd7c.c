@@ -87,13 +87,13 @@ void func_020bc1c8(struct Unk020b89fc *a0) {
 
     v1 = (struct Unk020bc2ecB *) &a0->mUnk_60;
     GetFieldControl(0);
-    func_020a7de0(1);
-    if (func_020a6518() != 0) {
+    SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
+    if (IsAnyItemAwaitOrDrag() != 0) {
         v1->mUnk_00 = 1;
         a0->mUnk_6c = 0;
     } else if (a0->mUnk_6c == 1) {
         v1->mUnk_00 = 0;
-    } else if (func_020a6598() != 0) {
+    } else if (IsAnyItemInUse() != 0) {
         v1->mUnk_00 = 1;
     } else {
         v1->mUnk_00 = 2;

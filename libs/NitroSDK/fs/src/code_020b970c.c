@@ -319,44 +319,44 @@ void func_020b970c(struct Unk020b89fc *a0) {
             b0.y = 0;
             b0.z = 0x1000;
             a0->mUnk_2c = 1;
-            func_020a7d20(&b0);
+            SetCameraOrbitFromPos(&b0);
             v2 = rand();
-            func_020a7dac((u16) (v2 % 8 * 0x1fff));
+            SetCameraOrbitYaw((u16) (v2 % 8 * 0x1fff));
             return;
         case 1:
             b12.x = 0;
             b12.y = 0;
             b12.z = 0x1000;
             a0->mUnk_2c = 4;
-            func_020a7d20(&b12);
+            SetCameraOrbitFromPos(&b12);
             return;
         case 2:
             b24.x = 0x1000;
             b24.y = 0;
             b24.z = 0x1000;
             a0->mUnk_2c = 5;
-            func_020a7d20(&b24);
+            SetCameraOrbitFromPos(&b24);
             return;
         case 3:
             b36.x = 0;
             b36.y = 0;
             b36.z = 0x1000;
             a0->mUnk_2c = 6;
-            func_020a7d20(&b36);
+            SetCameraOrbitFromPos(&b36);
             return;
         case 4:
             b48.x = 0;
             b48.y = 0;
             b48.z = 0x1000;
             a0->mUnk_2c = 7;
-            func_020a7d20(&b48);
+            SetCameraOrbitFromPos(&b48);
             return;
         case 7:
             b60.x = 0;
             b60.y = 0;
             b60.z = 0x1000;
             a0->mUnk_2c = 8;
-            func_020a7d20(&b60);
+            SetCameraOrbitFromPos(&b60);
             return;
         case 5:
         case 6:

@@ -27,76 +27,76 @@
 #include "main/code_020ca670.h"
 #include "matrix_4x3_basic_2.h"
 
-void func_020a7af0(void) {}
+void NopItem(void) {}
 
-void func_020a7924(struct ItemObject *a0, s32 a1) {
-    a0->mNextState = 0;
-    a0->mStatus.mState = 0;
-    a0->mStatus.mPrevUpdateState = 0;
-    a0->mStatus.mKind = a1;
-    a0->mStatus.mCategory = func_020a6b10(a1);
-    a0->mStatus.mHolderIndex = -1;
-    a0->mStatus.mNextHolderIndex = -1;
-    a0->mStatus.mSecondHolderIndex = -1;
-    a0->mStatus.mNextSecondHolderIndex = -1;
-    a0->mStatus.mUnk_10 = -1;
-    a0->mStatus.mPlacedFrames = 0;
-    a0->mStatus.mActiveFrames = 0;
-    a0->mStatus.mContactTimer = 0;
-    a0->mStatus.mFreeFrames = 0;
-    a0->mContactFlags = 0;
-    a0->mStatus.mReactionOverride = 0xff;
-    a0->mStatus.mMoveLevel = 0;
-    a0->mStatus.mShadowScale = 0x3e8;
-    a0->mMotion.mPos.x = 0;
-    a0->mMotion.mPos.y = 0;
-    a0->mMotion.mPos.z = 0;
-    a0->mMotion.mVelocity.x = 0;
-    a0->mMotion.mVelocity.y = 0;
-    a0->mMotion.mVelocity.z = 0;
-    MTX_Identity43_(&a0->mMotion.mRotation);
-    a0->mRadius = 0x800;
-    a0->mHalfExtents.x = 0;
-    a0->mHalfExtents.y = 0;
-    a0->mHalfExtents.z = 0;
-    a0->mHitRadius = 0x800;
-    a0->mGripThickness = 0x19a;
-    a0->mGripLength = 0x19a;
-    a0->mGripOffsetKind = 0;
-    a0->mHoldKind = 1;
-    a0->mUprightAxis = 0;
-    a0->mPrevPos.x = 0;
-    a0->mPrevPos.y = 0;
-    a0->mPrevPos.z = 0;
-    a0->mUnk_17c.x = 0;
-    a0->mUnk_17c.y = 0;
-    a0->mUnk_17c.z = 0;
-    a0->mIsHolderNotified = 0;
-    SetupItemSound(&a0->mSound, a0->mStatus.mKind);
-    a0->mUnk_1dc = 0;
-    a0->mUnk_1e0 = 0;
-    a0->mEnterStateCallback = 0;
-    a0->mUpdateStateCallback = 0;
-    a0->mPlaceCallback = 0;
-    a0->mRemoveCallback = 0;
-    a0->mMoveLevelCallback = 0;
-    a0->mSoundCallback = 0;
-    a0->mDisplayCallback = 0;
-    a0->mPreDrawCallback = 0;
-    a0->mUnk_210 = 0;
-    func_020ca4b0(&a0->mModelObject.mNode, func_020a74b8);
-    func_020ca4a8(&a0->mModelObject.mNode, func_020a7490);
-    if (a0->mModelObject.mModel == 0) {
+void InitItem(struct ItemObject *item, s32 kind) {
+    item->mNextState = 0;
+    item->mStatus.mState = 0;
+    item->mStatus.mPrevUpdateState = 0;
+    item->mStatus.mKind = kind;
+    item->mStatus.mCategory = GetItemCategory(kind);
+    item->mStatus.mHolderIndex = -1;
+    item->mStatus.mNextHolderIndex = -1;
+    item->mStatus.mSecondHolderIndex = -1;
+    item->mStatus.mNextSecondHolderIndex = -1;
+    item->mStatus.mUnk_10 = -1;
+    item->mStatus.mPlacedFrames = 0;
+    item->mStatus.mActiveFrames = 0;
+    item->mStatus.mContactTimer = 0;
+    item->mStatus.mFreeFrames = 0;
+    item->mContactFlags = 0;
+    item->mStatus.mReactionOverride = 0xff;
+    item->mStatus.mMoveLevel = 0;
+    item->mStatus.mShadowScale = 0x3e8;
+    item->mMotion.mPos.x = 0;
+    item->mMotion.mPos.y = 0;
+    item->mMotion.mPos.z = 0;
+    item->mMotion.mVelocity.x = 0;
+    item->mMotion.mVelocity.y = 0;
+    item->mMotion.mVelocity.z = 0;
+    MTX_Identity43_(&item->mMotion.mRotation);
+    item->mRadius = 0x800;
+    item->mHalfExtents.x = 0;
+    item->mHalfExtents.y = 0;
+    item->mHalfExtents.z = 0;
+    item->mHitRadius = 0x800;
+    item->mGripThickness = 0x19a;
+    item->mGripLength = 0x19a;
+    item->mGripOffsetKind = 0;
+    item->mHoldKind = 1;
+    item->mUprightAxis = 0;
+    item->mPrevPos.x = 0;
+    item->mPrevPos.y = 0;
+    item->mPrevPos.z = 0;
+    item->mUnk_17c.x = 0;
+    item->mUnk_17c.y = 0;
+    item->mUnk_17c.z = 0;
+    item->mIsHolderNotified = 0;
+    SetupItemSound(&item->mSound, item->mStatus.mKind);
+    item->mUnk_1dc = 0;
+    item->mUnk_1e0 = 0;
+    item->mEnterStateCallback = NULL;
+    item->mUpdateStateCallback = NULL;
+    item->mPlaceCallback = NULL;
+    item->mRemoveCallback = NULL;
+    item->mMoveLevelCallback = NULL;
+    item->mSoundCallback = NULL;
+    item->mDisplayCallback = NULL;
+    item->mPreDrawCallback = NULL;
+    item->mUnk_210 = NULL;
+    func_020ca4b0(&item->mModelObject.mNode, UpdateItem);
+    func_020ca4a8(&item->mModelObject.mNode, DrawItem);
+    if (item->mModelObject.mModel == NULL) {
         return;
     }
-    if (a0) {
-        func_020ca750(&a0->mModelObject,
+    if (item) {
+        func_020ca750(&item->mModelObject,
                       (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
     }
-    func_020ca78c(&a0->mModelObject, 0x7fff);
-    func_020ca73c(&a0->mModelObject, 3);
-    a0->mModelObject.mScale.x = 0x1000;
-    a0->mModelObject.mScale.y = 0x1000;
-    a0->mModelObject.mScale.z = 0x1000;
-    a0->mModelObject.mModelFlags |= 1;
+    func_020ca78c(&item->mModelObject, 0x7fff);
+    func_020ca73c(&item->mModelObject, 3);
+    item->mModelObject.mScale.x = 0x1000;
+    item->mModelObject.mScale.y = 0x1000;
+    item->mModelObject.mScale.z = 0x1000;
+    item->mModelObject.mModelFlags |= 1;
 }

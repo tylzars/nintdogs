@@ -5,5 +5,5 @@
 #include "code_02007de4.h"
 
 struct ItemObject;
-void func_020a8ac8(struct ItemObject *a0, void *a1, void *a2);
-void func_020a8a94(struct ItemObject *a0, u8 *a1);
+void GetItemGripPos(struct ItemObject *item, void *dog, void *pos);
+void GetHolderGripPos(struct ItemObject *item, u8 *pos);

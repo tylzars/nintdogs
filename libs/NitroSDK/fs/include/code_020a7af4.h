@@ -9,27 +9,31 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
+#define CAMERA_ORBIT_MODE_INPUT 0
+#define CAMERA_ORBIT_MODE_DEFAULT_HEIGHT 1
+#define CAMERA_ORBIT_MODE_FIXED 2
+#define ITEM_HOLD_EASE_FRAMES 6
 struct ItemObject;
 struct Unk0207d42cB;
-void func_020a83c0(struct ItemObject *a0);
-void func_020a826c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3);
-void func_020a8190(struct ItemObject *a0, s32 a1, s32 a2, s32 a3);
-void func_020a8128(struct ItemObject *a0, void *a1);
-void func_020a80bc(struct ItemObject *a0, void *a1, s32 a2);
-void func_020a7fdc(struct ItemObject *a0, MtxFx43 *a1);
-void func_020a7ea0(struct ItemObject *a0, s32 a1);
-void func_020a7e78(struct Unk0207d42cB **a0);
-void func_020a7e64(void);
-s32 func_020a7e48(void);
-s32 func_020a7e24(void);
-s32 func_020a7e14(void);
-s32 func_020a7e04(void);
-s32 func_020a7df4(void);
-void func_020a7de0(s32 a0);
-void func_020a7dc0(void *a0);
-void func_020a7dac(s32 a0);
-s32 func_020a7d98(void);
-void func_020a7d84(s32 a0);
-s32 func_020a7d20(Vec3 *a0);
-void func_020a7c84(void);
-void func_020a7af4(void);
+void UpdateHeldItem(struct ItemObject *item);
+void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift);
+void SetItemBumpVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift);
+void GetItemPosAheadOfCamera(struct ItemObject *item, void *pos);
+void GetPosAheadOfCamera(struct ItemObject *item, void *pos, s32 distance);
+void GetCameraFacingMtx(struct ItemObject *item, MtxFx43 *mtx);
+void RollItem(struct ItemObject *item, s32 rollRate);
+void CreateCameraOrbit(struct Unk0207d42cB **heap);
+void ClearCameraOrbitPointer(void);
+s32 GetCameraViewDistance(void);
+s32 GetCameraOrbitRadius(void);
+s32 GetCameraOrbitDefaultHeight(void);
+s32 GetCameraOrbitMaxHeight(void);
+s32 GetCameraOrbitMinHeight(void);
+void SetCameraOrbitMode(s32 mode);
+void GetCameraOrbitViewPos(void *pos);
+void SetCameraOrbitYaw(s32 yaw);
+s32 GetCameraOrbitYaw(void);
+void SetCameraOrbitHeight(s32 height);
+s32 SetCameraOrbitFromPos(Vec3 *pos);
+void FaceCameraOrbitToMapToolEntry(void);
+void UpdateCameraOrbit(void);

@@ -58,7 +58,7 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
     u8 *v6;
     struct Unk02111844W b0;
 
-    func_020a7924(a0, 0x32);
+    InitItem(a0, 0x32);
     a0->mEnterStateCallback = func_02111798;
     a0->mUpdateStateCallback = func_021112e8;
     a0->mRemoveCallback = func_02111838;
@@ -83,7 +83,7 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
 }
 
 void func_02111838(struct ItemObject *a0) {
-    func_020a7460(a0);
+    HideItem(a0);
 }
 
 void func_02111798(struct ItemObject *a0) {
@@ -94,20 +94,20 @@ void func_02111798(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 2:
             v2 = a0->mWork;
             for (v3 = 0; v3 < 7; v3++) {
                 v2->mStarted[v3] = 0;
             }
-            func_020a7470(a0);
+            ShowItem(a0);
             return;
         case 3:
             a0->mStatus.mMoveLevel = 0;
             return;
         case 4:
-            func_020a8df4(a0);
+            StartItemGrip(a0);
             return;
         case 1:
         case 5:
@@ -208,7 +208,7 @@ void func_02111430(struct ItemObject *a0) {
     v2 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y += v1->mPhysicsParams->mUnk_00[0];
     VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    func_020a7ea0(a0, v1->mPhysicsParams->mUnk_30[11]);
+    RollItem(a0, v1->mPhysicsParams->mUnk_30[11]);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;
     b24.x = a0->mMotion.mRotation.mRows[0].x;

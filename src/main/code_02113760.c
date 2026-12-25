@@ -59,7 +59,7 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     s32 v2;
     char b0[68];
 
-    func_020a7924(a0, 0x4f);
+    InitItem(a0, 0x4f);
     a0->mEnterStateCallback = func_02113e04;
     a0->mUpdateStateCallback = func_02113840;
     a0->mRemoveCallback = func_02113e40;

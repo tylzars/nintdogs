@@ -325,7 +325,7 @@ s32 RefreshDiscId(void) {
         count = slot->mUnk_03;
         itemId = slot->mUnk_00;
         kind = slot->mUnk_02;
-        if (count > 0 && kind == 0 && func_020a6b10(itemId) == 5) {
+        if (count > 0 && kind == 0 && GetItemCategory(itemId) == 5) {
             if (lowestId > itemId) {
                 lowestId = itemId;
             }
@@ -390,7 +390,7 @@ BOOL HasDisc(void) {
         count = slot->mUnk_03;
         itemId = slot->mUnk_00;
         kind = slot->mUnk_02;
-        if (count > 0 && kind == 0 && func_020a6b10(itemId) == 5) {
+        if (count > 0 && kind == 0 && GetItemCategory(itemId) == 5) {
             found = TRUE;
             break;
         }

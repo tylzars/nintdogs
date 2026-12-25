@@ -22,6 +22,6 @@
 #include "main/code_0211789c.h"
 
 void InitMBoxAItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
-    func_020a7924(item, 0x46);
+    InitItem(item, 0x46);
     InitMBoxItem(item, heap);
 }

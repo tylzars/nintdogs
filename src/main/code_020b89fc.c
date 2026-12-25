@@ -134,7 +134,7 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
             func_020c2124(a0);
             break;
     }
-    func_020a7af4();
+    UpdateCameraOrbit();
     v4 = a0->mUnk_34;
     if (v4 != a0->mUnk_30) {
         a0->mUnk_38 = v4;
@@ -194,87 +194,87 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
     v8 = a0->mUnk_34;
     switch (v8) {
         case 2:
-            func_020a7dc0(&b88);
+            GetCameraOrbitViewPos(&b88);
             func_020b70e0(&b48, &b88, func_020a5fcc()->mUnk_00.mAspect);
             break;
         case 3:
             v11 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            func_020a7dc0(&b100);
+            GetCameraOrbitViewPos(&b100);
             func_020b6a24(&b48, &b100, func_020a5fcc()->mUnk_00.mAspect, v11);
             break;
         case 4:
-            func_020a7dc0(&b112);
+            GetCameraOrbitViewPos(&b112);
             func_020b6964(&b48, &b112, func_020a5d54());
             break;
         case 5:
-            func_020a7dc0(&b124);
+            GetCameraOrbitViewPos(&b124);
             func_020b6740(&b48, &b124, func_020a5d54());
             break;
         case 6:
-            func_020a7dc0(&b136);
+            GetCameraOrbitViewPos(&b136);
             func_020b651c(&b48, &b136, func_020a5d54());
             break;
         case 7:
-            func_020a7dc0(&b148);
+            GetCameraOrbitViewPos(&b148);
             func_020b62f8(&b48, &b148, func_020a5d54());
             break;
         case 8:
-            func_020a7dc0(&b160);
+            GetCameraOrbitViewPos(&b160);
             func_020b60d4(&b48, &b160, func_020a5d54());
             break;
         case 9:
-            func_020a7dc0(&b172);
+            GetCameraOrbitViewPos(&b172);
             func_020b5eb0(&b48, &b172, func_020a5d54());
             break;
         case 0xa:
-            func_020a7dc0(&b184);
+            GetCameraOrbitViewPos(&b184);
             func_020b5c8c(&b48, &b184, func_020a5d54());
             break;
         case 0xb:
-            func_020a7dc0(&b196);
+            GetCameraOrbitViewPos(&b196);
             func_020b5a68(&b48, &b196, func_020a5d54());
             break;
         case 0xc:
-            func_020a7dc0(&b208);
+            GetCameraOrbitViewPos(&b208);
             func_020b5844(&b48, &b208, func_020a5d54());
             break;
         case 0xd:
-            func_020a7dc0(&b220);
+            GetCameraOrbitViewPos(&b220);
             func_020b5620(&b48, &b220, func_020a5d54());
             break;
         case 0xe:
-            func_020a7dc0(&b232);
+            GetCameraOrbitViewPos(&b232);
             func_020b53fc(&b48, &b232, func_020a5d54());
             break;
         case 0xf:
-            func_020a7dc0(&b244);
+            GetCameraOrbitViewPos(&b244);
             func_020b52f4(&b48, &b244, func_020a5d54());
             break;
         case 0x10:
-            func_020a7dc0(&b256);
+            GetCameraOrbitViewPos(&b256);
             func_020b4754(&b48, (struct Motion *) &b256);
             break;
         case 0x11:
-            func_020a7dc0(&b268);
+            GetCameraOrbitViewPos(&b268);
             func_020b450c(&b48, &b268, func_020a5fcc()->mUnk_00.mAspect);
             break;
         case 0x12:
-            func_020a7dc0(&b280);
+            GetCameraOrbitViewPos(&b280);
             v12 = func_020a5fcc()->mUnk_00.mAspect;
             func_020b43d0(&b48, &b280, v12, func_020a5d54());
             break;
         case 0x13:
-            func_020a7dc0(&b292);
+            GetCameraOrbitViewPos(&b292);
             func_020b4310(&b48, &b292, func_020a5d54());
             break;
         case 0x14:
-            func_020a7dc0(&b304);
+            GetCameraOrbitViewPos(&b304);
             func_020b4754(&b48, (struct Motion *) &b304);
             break;
         case 0x15:
             GetFieldControl(0);
             v15 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            func_020a7dc0(&b316);
+            GetCameraOrbitViewPos(&b316);
             func_020b47fc(&b48, &b316, v15);
             break;
         case 0x16:
@@ -291,12 +291,12 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
             func_020b2e1c(&b48, a0->mUnk_74);
             break;
         case 0x19:
-            func_020a7dc0(&b328);
+            GetCameraOrbitViewPos(&b328);
             v20 = func_020a5fcc()->mUnk_00.mAspect;
             func_020b3a08(&b48, (struct Motion *) &b328, v20, func_020a5d54());
             break;
         case 0x1a:
-            func_020a7dc0(&b340);
+            GetCameraOrbitViewPos(&b340);
             v21 = func_020a5fcc()->mUnk_00.mAspect;
             func_020b382c(&b48, (struct Motion *) &b340, v21, func_020a5d54());
             break;

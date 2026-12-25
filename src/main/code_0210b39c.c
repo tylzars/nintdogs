@@ -85,7 +85,7 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     struct WindUpToyWork *v1;
     char b0[64];
 
-    func_020a7924(a0, 0x4b);
+    InitItem(a0, 0x4b);
     a0->mEnterStateCallback = func_0210c568;
     a0->mUpdateStateCallback = func_0210b9e8;
     a0->mRemoveCallback = func_0210c790;
@@ -109,7 +109,7 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
 }
 
 void func_0210c790(struct ItemObject *a0) {
-    func_020a7460(a0);
+    HideItem(a0);
 }
 
 void func_0210c6fc(struct ItemObject *a0) {
@@ -187,7 +187,7 @@ void func_0210c568(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
-            func_020a7460(a0);
+            HideItem(a0);
             return;
         case 2:
             v2 = a0->mWork;
@@ -195,7 +195,7 @@ void func_0210c568(struct ItemObject *a0) {
             v2->mNejiAnim->mUnk_08 = 0;
             v2->mWalkAnim->mFrameIndex = 0;
             v2->mWalkAnim->mUnk_08 = 0;
-            func_020a7470(a0);
+            ShowItem(a0);
             v2->mEaseFromStartPos = FALSE;
             return;
         case 3:
@@ -205,7 +205,7 @@ void func_0210c568(struct ItemObject *a0) {
             func_0210c620(a0);
             return;
         case 4:
-            func_020a8df4(a0);
+            StartItemGrip(a0);
             return;
         case 8:
             v2 = a0->mWork;
@@ -350,9 +350,9 @@ void func_0210c014(struct ItemObject *a0) {
     if (v26 == 0) {
         return;
     }
-    func_020a8128(a0, &b0);
+    GetItemPosAheadOfCamera(a0, &b0);
     b0.y += 0xfffffccd;
-    func_020a7fdc(a0, &v1->mTargetMtx);
+    GetCameraFacingMtx(a0, &v1->mTargetMtx);
     MTX_RotY43_(&b12, 0, -v2);
     v3 = &v1->mTargetMtx;
     ConcatMtx43(v3, &b12, v3);
@@ -494,7 +494,7 @@ static inline void func_0210bd2c_inline(struct ItemObject *a0) {
 
 static inline void func_0210bd2c_inline2(struct ItemObject *a0, struct WindUpToyWork *a1) {
     if (a1->mIsNearFloor == 0) {
-        func_020a7ea0(a0, a1->mUnk_00->mUnk_30[11]);
+        RollItem(a0, a1->mUnk_00->mUnk_30[11]);
         func_0210bd2c_inline(a0);
     }
 }
@@ -569,9 +569,9 @@ void func_0210b9e8(struct ItemObject *a0) {
         case 2:
             v3 = GetFieldControl(a0->mStatus.mUnk_10);
             v2 = a0->mWork;
-            func_020a8128(a0, &a0->mMotion.mPos);
+            GetItemPosAheadOfCamera(a0, &a0->mMotion.mPos);
             a0->mMotion.mPos.y += 0xfffffccd;
-            func_020a7fdc(a0, &a0->mMotion.mRotation);
+            GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
             v2->mEaseStartMtx = a0->mMotion.mRotation;
             if (v3 != 0) {
                 func_020afbf4(a0);

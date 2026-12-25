@@ -79,7 +79,7 @@ s32 UpdateField(void) {
         UpdateRoad();
     }
     UpdateDogManager();
-    func_020a644c();
+    UpdateItemLoader();
     func_02115554();
     if (data_02159e74->mUnk_14 != 0) {
         func_ov006_021627e4();

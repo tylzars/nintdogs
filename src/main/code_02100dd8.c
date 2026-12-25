@@ -166,7 +166,7 @@ void UpdateTouchCursor(s32 visible) {
     if (gDogManager) {
         dogSlot = GetReservedFocusDogIndex();
         if (dogSlot < 0) {
-            if (func_020a6468() != 0) {
+            if (IsAnyItemTouchHeld() != 0) {
                 sourceCell = 0x20;
             }
         } else {
