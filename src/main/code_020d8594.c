@@ -1653,7 +1653,7 @@ void DrawFieldModel(struct Unk020d8674 *model, s32 unused) {
         renderObj = model->mUnk_00.mModel;
         renderObj->mUnk_04.mFlag |= 1;
     }
-    func_01ffdfe4(model);
+    DrawModelObject(model);
     renderObj2 = model->mUnk_00.mModel;
     renderObj2->mUnk_04.mFlag &= ~1;
     model->mUnk_88 = 0;

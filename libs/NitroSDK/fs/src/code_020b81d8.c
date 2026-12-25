@@ -171,27 +171,27 @@ void func_020b83ec(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
         b28.z = 0;
         if (v4 >> 0x10 != 0) {
             v5 = &a1->mUnk_00.mTarget;
-            func_01ff832c(0x400, &b4, v5, v5);
+            AddScaledVec3(0x400, &b4, v5, v5);
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
             v6 = &a1->mUnk_00.mTarget;
-            func_01ff832c(-0x400, &b4, v6, v6);
+            AddScaledVec3(-0x400, &b4, v6, v6);
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
             v7 = &a1->mUnk_00.mTarget;
-            func_01ff832c(0x400, &b16, v7, v7);
+            AddScaledVec3(0x400, &b16, v7, v7);
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
             v8 = &a1->mUnk_00.mTarget;
-            func_01ff832c(-0x400, &b16, v8, v8);
+            AddScaledVec3(-0x400, &b16, v8, v8);
         }
         if ((u16) (gKeyState.mDown & 0x400) != 0) {
             v9 = &a1->mUnk_00.mTarget;
-            func_01ff832c(0x400, &b28, v9, v9);
+            AddScaledVec3(0x400, &b28, v9, v9);
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
             v10 = &a1->mUnk_00.mTarget;
-            func_01ff832c(-0x400, &b28, v10, v10);
+            AddScaledVec3(-0x400, &b28, v10, v10);
         }
     } else {
         if ((u16) (v1 & 0x20) != 0) {

@@ -183,7 +183,7 @@ void func_ov005_0216231c(void) {
     v24 = NNS_G3dGlb.mCameraMtx.mRows[2].y;
     v25 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
     v26 = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-    func_01ff832c(-0x2000, &b12, v18, &data_ov005_02165fa4->mUnk_84->mPos);
+    AddScaledVec3(-0x2000, &b12, v18, &data_ov005_02165fa4->mUnk_84->mPos);
     v27 = data_ov005_02165fa4->mUnk_84;
     v27->mModelMtx.mRows[0].x = v23;
     v28 = &v27->mModelMtx;
@@ -242,7 +242,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b48.x = b0.mRows[0].x;
             b48.y = b0.mRows[0].y;
             b48.z = b0.mRows[0].z;
-            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165eb4, v1), &b48, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165eb4, v1), &b48, a2, a2);
             return;
         case 1:
             v1 = func_02028120(a0);
@@ -251,7 +251,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b108.x = b60.mRows[0].x;
             b108.y = b60.mRows[0].y;
             b108.z = b60.mRows[0].z;
-            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165eb0, v1), &b108, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165eb0, v1), &b108, a2, a2);
             return;
         case 2:
             v1 = func_02028120(a0);
@@ -266,9 +266,9 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b372.y = b300.mRows[2].y;
             b372.z = b300.mRows[2].z;
             func_020275cc(a0, a2);
-            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea8, v1), &b348, a2, a2);
-            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea4, v1), &b360, a2, a2);
-            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea0, v1), &b372, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea8, v1), &b348, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea4, v1), &b360, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea0, v1), &b372, a2, a2);
             return;
         case 3:
             v1 = func_02028120(a0);
@@ -283,9 +283,9 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b456.y = b384.mRows[2].y;
             b456.z = b384.mRows[2].z;
             func_020275cc(a0, a2);
-            func_01ff832c(MUL_FIXED12_ROUNDED(-data_ov005_02165ea8, v1), &b432, a2, a2);
-            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea4, v1), &b444, a2, a2);
-            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165ea0, v1), &b456, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(-data_ov005_02165ea8, v1), &b432, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea4, v1), &b444, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea0, v1), &b456, a2, a2);
             return;
         case 4:
             v1 = func_02028120(a0);
@@ -294,7 +294,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b168.y = b120.mRows[1].y;
             b168.z = b120.mRows[1].z;
             func_020275a4(a0, a2);
-            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165eac, v1), &b168, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165eac, v1), &b168, a2, a2);
             return;
         case 5:
             v1 = func_02028120(a0);
@@ -303,7 +303,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b228.y = b180.mRows[1].y;
             b228.z = b180.mRows[1].z;
             func_02027590(a0, a2);
-            func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165eac, v1), &b228, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165eac, v1), &b228, a2, a2);
             return;
         case 6:
             v1 = func_02028120(a0);
@@ -316,7 +316,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             b288.x = MUL_FIXED12_ROUNDED(b288.x, v1);
             b288.y = MUL_FIXED12_ROUNDED(b288.y, v1);
             b288.z = MUL_FIXED12_ROUNDED(b288.z, v1);
-            func_01ff8058(&b288, &b240, a2);
+            TransformPoint(&b288, &b240, a2);
             return;
         default:
             return;
@@ -371,16 +371,16 @@ void func_ov005_02161c68(void *a0, Vec3 *a1, s32 *a2) {
     func_020275cc(a0, &b12);
     v10 = data_ov005_02165ea8;
     v11 = &b12;
-    func_01ff832c(MUL_FIXED12_ROUNDED(v10, v1), &b84, v11, v11);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v10, v1), &b84, v11, v11);
     v12 = data_ov005_02165ea4;
     v13 = &b12;
-    func_01ff832c(MUL_FIXED12_ROUNDED(v12, v1), &b96, v13, v13);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v12, v1), &b96, v13, v13);
     v14 = data_ov005_02165ea0;
     v15 = &b12;
-    func_01ff832c(MUL_FIXED12_ROUNDED(v14, v1), &b108, v15, v15);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v14, v1), &b108, v15, v15);
     func_020275a4(a0, &b0);
     VEC_Subtract(&b0, &b12, &b24);
-    func_01ff832c(0x800, &b24, &b12, a1);
+    AddScaledVec3(0x800, &b24, &b12, a1);
     v17 = func_02028120(a0);
     v16 = data_ov005_02165e8c;
     *a2 = MUL_FIXED12_ROUNDED(v16, v17);
@@ -434,16 +434,16 @@ void func_ov005_02161ae0(void *a0, Vec3 *a1, s32 *a2) {
     func_020275cc(a0, &b12);
     v10 = -data_ov005_02165ea8;
     v11 = &b12;
-    func_01ff832c(MUL_FIXED12_ROUNDED(v10, v1), &b84, v11, v11);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v10, v1), &b84, v11, v11);
     v12 = data_ov005_02165ea4;
     v13 = &b12;
-    func_01ff832c(MUL_FIXED12_ROUNDED(v12, v1), &b96, v13, v13);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v12, v1), &b96, v13, v13);
     v14 = data_ov005_02165ea0;
     v15 = &b12;
-    func_01ff832c(MUL_FIXED12_ROUNDED(v14, v1), &b108, v15, v15);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v14, v1), &b108, v15, v15);
     func_02027590(a0, &b0);
     VEC_Subtract(&b0, &b12, &b24);
-    func_01ff832c(0x800, &b24, &b12, a1);
+    AddScaledVec3(0x800, &b24, &b12, a1);
     v17 = func_02028120(a0);
     v16 = data_ov005_02165e8c;
     *a2 = MUL_FIXED12_ROUNDED(v16, v17);
@@ -499,7 +499,7 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             b48.z = v7;
             func_020275cc(a0, a2);
             v8 = data_ov005_02165e84;
-            func_01ff832c(MUL_FIXED12_ROUNDED(v8, v5), &b48, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(v8, v5), &b48, a2, a2);
             *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e94, func_02028120(a0));
             return;
         case 3:
@@ -516,7 +516,7 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             b72.y = v13;
             b72.z = v14;
             VEC_Subtract(&b72, &b60, &b84);
-            func_01ff832c(0x800, &b84, &b60, a2);
+            AddScaledVec3(0x800, &b84, &b60, a2);
             *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e90, func_02028120(a0));
             return;
         case 4:
@@ -533,7 +533,7 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             b204.y = v19;
             b204.z = v20;
             VEC_Subtract(&b204, &b192, &b216);
-            func_01ff832c(0x800, &b216, &b192, a2);
+            AddScaledVec3(0x800, &b216, &b192, a2);
             *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e90, func_02028120(a0));
             return;
         case 5:
@@ -713,7 +713,7 @@ void func_ov005_02161220(struct Unk02081174 *a0) {
     b84.y = v2;
     b84.z = v3;
     v4 = func_02028120(v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0x800), &b84, &b0, &b12);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0x800), &b84, &b0, &b12);
     func_02027608(v1, &b24);
     v5 = func_02028120(v1);
     b12.z += MUL_FIXED12_ROUNDED(v5, 0x800);
@@ -752,10 +752,10 @@ void func_ov005_0216107c(struct Unk02081174 *a0) {
     b84.y = v2;
     b84.z = v3;
     v4 = func_02028120(v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0x800), &b84, &b0, &b12);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0x800), &b84, &b0, &b12);
     v5 = func_02028120(v1);
     v6 = (1 - (s64) v5);
-    func_01ff832c((s32) ((v6 << 11) >> 12), &b84, &b0, &b24);
+    AddScaledVec3((s32) ((v6 << 11) >> 12), &b84, &b0, &b24);
     v7 = func_02028120(v1);
     b12.z += MUL_FIXED12_ROUNDED(v7, 0x800);
     v8 = func_02028120(v1);
@@ -794,9 +794,9 @@ void func_ov005_02160ecc(struct Unk02081174 *a0) {
     b84.mUnk_00.z = v3;
     v4 = func_02028120(v1);
     v5 = (1 - (s64) v4);
-    func_01ff832c((s32) ((v5 << 11) >> 12), &b84.mUnk_00, &b0, &b12);
+    AddScaledVec3((s32) ((v5 << 11) >> 12), &b84.mUnk_00, &b0, &b12);
     v6 = func_02028120(v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v6, -0x1800), &b84.mUnk_00, &b0, &b24);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v6, -0x1800), &b84.mUnk_00, &b0, &b24);
     v7 = func_02028120(v1);
     b12.z += MUL_FIXED12_ROUNDED(v7, 0x800);
     v8 = func_02028120(v1);

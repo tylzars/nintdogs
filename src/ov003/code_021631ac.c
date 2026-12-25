@@ -107,9 +107,9 @@ void func_ov003_02163564(struct DogObject *a0) {
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    func_01ff832c(v5 * 0x29, &b0, &a0->mPos, &a0->mFaceTargetPos);
+    AddScaledVec3(v5 * 0x29, &b0, &a0->mPos, &a0->mFaceTargetPos);
     v12 = &a0->mFaceTargetPos;
-    func_01ff832c(0xffff0fc4, &b12, v12, v12);
+    AddScaledVec3(0xffff0fc4, &b12, v12, v12);
 }
 
 void func_ov003_02163424(struct DogObject *a0) {
@@ -135,9 +135,9 @@ void func_ov003_02163424(struct DogObject *a0) {
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     func_02039128(a0);
-    func_01ff832c(v5 * 0xfffffe66, &b0, &a0->mPos, &a0->mFaceTargetPos);
+    AddScaledVec3(v5 * 0xfffffe66, &b0, &a0->mPos, &a0->mFaceTargetPos);
     v12 = &a0->mFaceTargetPos;
-    func_01ff832c(0xffff0fc4, &b12, v12, v12);
+    AddScaledVec3(0xffff0fc4, &b12, v12, v12);
     func_02023644(a0, 0x24, 2);
 }
 
@@ -200,8 +200,8 @@ void func_ov003_021631ac(struct DogObject *a0) {
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     func_02039128(a0);
-    func_01ff832c(v5 * 0x19a, &b0, &a0->mPos, &a0->mFaceTargetPos);
+    AddScaledVec3(v5 * 0x19a, &b0, &a0->mPos, &a0->mFaceTargetPos);
     v12 = &a0->mFaceTargetPos;
-    func_01ff832c(0xf03c, &b12, v12, v12);
+    AddScaledVec3(0xf03c, &b12, v12, v12);
     func_02023644(a0, 0x24, 1);
 }

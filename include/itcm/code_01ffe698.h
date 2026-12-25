@@ -6,15 +6,16 @@
 #include "code_020742bc.h"
 
 void MTX_Copy44To43_(const MtxFx44 *a0, MtxFx43 *a1);
-extern const u8 data_02130dbc[][4];
-struct Unk027c0b68 {
-    /* 00 */ u32 mUnk_00;
+extern const u8 gPivotElementIndices[][4];
+// Geometry commands sent after a joint callback, with the joint's matrix.
+struct JointMtxPacket {
+    /* 00 */ u32 mCommands;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
-    /* 0c */ MtxFx43 mUnk_0c;
-    /* 3c */ Vec3 mUnk_3c;
+    /* 0c */ MtxFx43 mMtx;
+    /* 3c */ Vec3 mScale;
 };
 
-extern struct Unk027c0b68 data_027c0b68[];
+extern struct JointMtxPacket gJointMtxPacket[];
 
-void func_01ffe698(NNSG3dRS *a0, u32 a1);
+void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option);

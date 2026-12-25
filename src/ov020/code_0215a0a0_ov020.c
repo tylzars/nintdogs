@@ -69,7 +69,7 @@ struct OrbitCamera *func_ov020_0215a468(s32 *a0) {
 }
 
 void func_ov020_0215a45c(void *a0) {
-    func_01ffe160(a0);
+    UpdateModelAnims(a0);
 }
 
 struct View3d *func_ov020_0215a2bc(struct Unk0207d42cB **a0) {

@@ -354,7 +354,7 @@ void func_020a8df4(struct ItemObject *a0) {
     a0->mGripMtx.mRows[1].x = v71;
     a0->mGripMtx.mRows[2].x = v72;
     a0->mGripMtx.mRows[2].y = v73;
-    func_01ff810c(&a0->mMotion.mRotation.mRows[0].x, &a0->mGripMtx, &a0->mGripMtx);
+    ConcatMtx43(&a0->mMotion.mRotation.mRows[0].x, &a0->mGripMtx, &a0->mGripMtx);
     a0->mHoldEaseTimer = 6;
     a0->mPrevUsedGrip = 1;
     a0->mUnk_17c = a0->mMotion.mPos;

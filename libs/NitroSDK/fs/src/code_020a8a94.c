@@ -59,30 +59,30 @@ void func_020a8ac8(struct ItemObject *a0, void *a1, void *a2) {
         case 0:
             v11 = a0->mGripThickness;
             v12 = (1 - (s64) v11);
-            func_01ff832c((s32) ((v12 << 11) >> 12), &b72, &b48, a2);
-            func_01ff832c(MUL_FIXED12_ROUNDED(v9, -0x400), &b60, a2, a2);
+            AddScaledVec3((s32) ((v12 << 11) >> 12), &b72, &b48, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(v9, -0x400), &b60, a2, a2);
             return;
         case 1:
             v13 = a0->mGripLength;
             v14 = a0->mGripThickness;
-            func_01ff832c(-(MUL_FIXED12_ROUNDED(v14, 0x800) + MUL_FIXED12_ROUNDED(v13, 0x333)), &b72, &b48, a2);
+            AddScaledVec3(-(MUL_FIXED12_ROUNDED(v14, 0x800) + MUL_FIXED12_ROUNDED(v13, 0x333)), &b72, &b48, a2);
             v15 = a0->mGripLength;
-            func_01ff832c(MUL_FIXED12_ROUNDED(v15, 0xccd), &b60, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(v15, 0xccd), &b60, a2, a2);
             return;
         case 2:
             v16 = a0->mGripThickness;
-            func_01ff832c(-MUL_FIXED12_ROUNDED(v16, 0x800), &b72, &b48, a2);
-            func_01ff832c(a0->mGripLength - v9, &b60, a2, a2);
+            AddScaledVec3(-MUL_FIXED12_ROUNDED(v16, 0x800), &b72, &b48, a2);
+            AddScaledVec3(a0->mGripLength - v9, &b60, a2, a2);
             return;
         case 3:
             v17 = a0->mGripThickness;
-            func_01ff832c(-MUL_FIXED12_ROUNDED(v17, 0xb33), &b72, &b48, a2);
-            func_01ff832c(a0->mGripLength, &b60, a2, a2);
+            AddScaledVec3(-MUL_FIXED12_ROUNDED(v17, 0xb33), &b72, &b48, a2);
+            AddScaledVec3(a0->mGripLength, &b60, a2, a2);
             return;
         case 4:
             v18 = a0->mGripLength;
-            func_01ff832c(MUL_FIXED12_ROUNDED(v18, -0x333), &b72, &b48, a2);
-            func_01ff832c(a0->mGripLength - v9, &b60, a2, a2);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(v18, -0x333), &b72, &b48, a2);
+            AddScaledVec3(a0->mGripLength - v9, &b60, a2, a2);
             return;
         default:
             return;

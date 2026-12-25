@@ -109,10 +109,10 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
 
     v1 = (s16) a2;
     b0 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-    func_01ff832c(-0x400, &b0, &a0->mTouchPoints[2] + v1, &b12);
+    AddScaledVec3(-0x400, &b0, &a0->mTouchPoints[2] + v1, &b12);
     GetTouchPointFacingCamera(data_0214da80, &a0->mUnk_3f0[v1], &b12);
     v4 = func_02028120(a0);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v4, -0x300c), &b0, &a0->mPos, &b12);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, -0x300c), &b0, &a0->mPos, &b12);
     GetTouchPointFacingCamera(data_0214da80, &a0->mFaceTargetPos, &b12);
     func_02039128(a0);
     if (a1 <= 4) {

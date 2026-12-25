@@ -6,46 +6,46 @@
 #include "ov003/code_021734f8.h"
 #include "code_020142a4.h"
 
-void func_ov003_02172e74(struct DogObject *a0) {
-    s32 v1;
-    u16 v4;
-    struct Unk0200c360 *v7;
+void UpdateDogState15(struct DogObject *dog) {
+    s32 lookMode;
+    u16 roll;
+    struct Unk0200c360 *source;
 
-    a0->mStep++;
-    if (a0->mStep > 0x12c) {
-        v1 = a0->mLookMode;
-        switch (v1) {
+    dog->mStep++;
+    if (dog->mStep > 0x12c) {
+        lookMode = dog->mLookMode;
+        switch (lookMode) {
             case 0:
-                v4 = PickRandomBelow_inline(0x3c);
-                if (v4 != 0) {
-                    if (v4 == 1) {
-                        a0->mLookMode = 5;
+                roll = PickRandomBelow_inline(0x3c);
+                if (roll != 0) {
+                    if (roll == 1) {
+                        dog->mLookMode = 5;
                     }
                 } else {
-                    a0->mLookMode = 3;
+                    dog->mLookMode = 3;
                 }
                 break;
             case 3:
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    a0->mLookMode = 0;
+                    dog->mLookMode = 0;
                 }
                 break;
             case 5:
-                v7 = func_02044824();
-                if (v7 != 0) {
-                    func_0200c0d8(v7, &a0->mLookTargetPos);
+                source = func_02044824();
+                if (source != NULL) {
+                    func_0200c0d8(source, &dog->mLookTargetPos);
                 }
                 if (PickRandomBelow_inline(0x64) == 0) {
-                    a0->mLookMode = 0;
+                    dog->mLookMode = 0;
                 }
                 break;
         }
     }
-    if (func_02022e04(a0, 0x4b) != 0) {
+    if (func_02022e04(dog, 0x4b) != 0) {
         return;
     }
-    if (func_0202c9f0(a0, 0) == 0) {
+    if (func_0202c9f0(dog, 0) == 0) {
         return;
     }
-    func_02029248(a0);
+    func_02029248(dog);
 }

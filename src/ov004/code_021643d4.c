@@ -674,7 +674,7 @@ void func_ov004_021698e0(struct DogObject *a0) {
         func_02027644(v3, &a0->mLookTargetPos);
         VEC_Subtract(&a0->mLookTargetPos, &a0->mPos, &a0->mMoveTargetPos);
         v4 = &a0->mMoveTargetPos;
-        func_01ff832c(0x64000, v4, &a0->mPos, v4);
+        AddScaledVec3(0x64000, v4, &a0->mPos, v4);
         func_0203910c(a0);
         func_02037130(a0, 0x300);
     }
@@ -703,7 +703,7 @@ void func_ov004_02169804(struct DogObject *a0) {
         func_02027644(v4, &a0->mLookTargetPos);
         VEC_Subtract(&a0->mLookTargetPos, &a0->mPos, &a0->mMoveTargetPos);
         v5 = &a0->mMoveTargetPos;
-        func_01ff832c(0x64000, v5, &a0->mPos, v5);
+        AddScaledVec3(0x64000, v5, &a0->mPos, v5);
         func_0203910c(a0);
         func_02037130(a0, 0x300);
     }

@@ -13,253 +13,258 @@
 #include "itcm/code_01ff8aa0.h"
 #include "sin_cos_table.h"
 
-void func_01ff8a30(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    struct DogObject *v1;
-    s32 v4;
-    s32 v3;
-    s32 v2;
+void func_01ff8a30(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
+    struct DogObject *dog;
+    s32 x;
+    s32 y;
+    s32 z;
 
-    v1 = (struct DogObject *) data_027c0b64;
-    if (v1->mUnk_99 == 0) {
-        v2 = a1->mRows[3].z;
-        v3 = a1->mRows[3].y;
-        v4 = a1->mRows[3].x;
-        func_01ff9184(v1, a1, 2);
-        a1->mRows[3].x = v4;
-        a1->mRows[3].y = v3;
-        a1->mRows[3].z = v2;
+    dog = (struct DogObject *) data_027c0b64;
+    if (dog->mUnk_99 == 0) {
+        z = jointMtx->mRows[3].z;
+        y = jointMtx->mRows[3].y;
+        x = jointMtx->mRows[3].x;
+        func_01ff9184(dog, jointMtx, 2);
+        jointMtx->mRows[3].x = x;
+        jointMtx->mRows[3].y = y;
+        jointMtx->mRows[3].z = z;
     }
-    if (func_02027418(v1) != 2) {
+    if (func_02027418(dog) != 2) {
         return;
     }
-    func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_360);
+    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mUnk_360);
 }
 
-s32 func_01ff89d0(Vec3 *a0) {
-    return func_01ff89d0_inline(a0) != 0;
+BOOL TryNormalizeVec3(Vec3 *vec) {
+    return TryNormalizeVec3_inline(vec) != 0;
 }
 
-void func_01ff8980(Vec3 *a0) {
-    s32 v1;
-    const s16 *v2;
+// Turns a direction into the unit x z direction of the same heading.
+void FlattenDirection(Vec3 *vec) {
+    s32 tableIndex;
+    const s16 *sinCosTable;
 
-    v1 = FX_Atan2Idx(a0->x, a0->z) >> 4 << 1;
-    v2 = FX_SinCosTable_;
-    a0->x = v2[v1];
-    a0->y = 0;
-    a0->z = v2[v1 + 1];
+    tableIndex = FX_Atan2Idx(vec->x, vec->z) >> 4 << 1;
+    sinCosTable = FX_SinCosTable_;
+    vec->x = sinCosTable[tableIndex];
+    vec->y = 0;
+    vec->z = sinCosTable[tableIndex + 1];
 }
 
-s32 func_01ff8958(s32 a0, s32 a1) {
-    if (a1 == 0) {
-        return a0;
+s32 DivideUnlessZero(s32 dividend, s32 divisor) {
+    if (divisor == 0) {
+        return dividend;
     }
-    return FX_Div(a0, a1);
+    return FX_Div(dividend, divisor);
 }
 
-s32 func_01ff8930(s32 a0) {
-    if (a0 == 0) {
-        return a0;
+s32 InvertUnlessZero(s32 value) {
+    if (value == 0) {
+        return value;
     }
-    return FX_Inv(a0);
+    return FX_Inv(value);
 }
 
-void func_01ff8894(MtxFx43 *a0, MtxFx43 *a1, Vec3 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void TransformMtxTranslation(MtxFx43 *mtx, MtxFx43 *byMtx, Vec3 *outPos) {
+    s32 z;
+    s32 y;
+    s32 x;
 
-    v3 = a0->mRows[3].x;
-    v2 = a0->mRows[3].y;
-    v1 = a0->mRows[3].z;
-    a2->x = a1->mRows[3].x + DOT3_FIXED12(v3, a1->mRows[0].x, v2, a1->mRows[1].x, v1, a1->mRows[2].x);
-    a2->y = a1->mRows[3].y + DOT3_FIXED12(v3, a1->mRows[0].y, v2, a1->mRows[1].y, v1, a1->mRows[2].y);
-    a2->z = a1->mRows[3].z + DOT3_FIXED12(v3, a1->mRows[0].z, v2, a1->mRows[1].z, v1, a1->mRows[2].z);
+    x = mtx->mRows[3].x;
+    y = mtx->mRows[3].y;
+    z = mtx->mRows[3].z;
+    outPos->x = byMtx->mRows[3].x + DOT3_FIXED12(x, byMtx->mRows[0].x, y, byMtx->mRows[1].x, z, byMtx->mRows[2].x);
+    outPos->y = byMtx->mRows[3].y + DOT3_FIXED12(x, byMtx->mRows[0].y, y, byMtx->mRows[1].y, z, byMtx->mRows[2].y);
+    outPos->z = byMtx->mRows[3].z + DOT3_FIXED12(x, byMtx->mRows[0].z, y, byMtx->mRows[1].z, z, byMtx->mRows[2].z);
 }
 
-static inline void func_01ff86bc_inline(const Vec3 *a0, const Vec3 *a1, Vec3 *a2, s32 a3) {
-    a2->x = a0->x + MulFixedRoundedWide_inline(a1->x - a0->x, a3);
-    a2->y = a0->y + MulFixedRoundedWide_inline(a1->y - a0->y, a3);
-    a2->z = a0->z + MulFixedRoundedWide_inline(a1->z - a0->z, a3);
+static inline void BlendVec3_inline(const Vec3 *start, const Vec3 *target, Vec3 *out, s32 fraction) {
+    out->x = start->x + MulFixedRoundedWide_inline(target->x - start->x, fraction);
+    out->y = start->y + MulFixedRoundedWide_inline(target->y - start->y, fraction);
+    out->z = start->z + MulFixedRoundedWide_inline(target->z - start->z, fraction);
 }
 
-static inline void func_01ff86bc_inline3(MtxFx33 *a0) {
-    s64 v2;
+static inline void OrthonormalizeRows_inline(MtxFx33 *mtx) {
+    s64 minLengthSquared;
 
-    v2 = data_02124d24;
-    if (LENGTH_SQUARED(a0->mRows[0]) >= v2) {
-        func_02006a20(&a0->mRows[0], &a0->mRows[0]);
+    minLengthSquared = data_02124d24;
+    if (LENGTH_SQUARED(mtx->mRows[0]) >= minLengthSquared) {
+        func_02006a20(&mtx->mRows[0], &mtx->mRows[0]);
     }
-    VEC_CrossProduct(&a0->mRows[0], &a0->mRows[1], &a0->mRows[2]);
-    if (LENGTH_SQUARED(a0->mRows[2]) >= v2) {
-        func_02006a20(&a0->mRows[2], &a0->mRows[2]);
+    VEC_CrossProduct(&mtx->mRows[0], &mtx->mRows[1], &mtx->mRows[2]);
+    if (LENGTH_SQUARED(mtx->mRows[2]) >= minLengthSquared) {
+        func_02006a20(&mtx->mRows[2], &mtx->mRows[2]);
     }
-    VEC_CrossProduct(&a0->mRows[2], &a0->mRows[0], &a0->mRows[1]);
+    VEC_CrossProduct(&mtx->mRows[2], &mtx->mRows[0], &mtx->mRows[1]);
 }
 
-void func_01ff86bc(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3) {
-    MtxFx33 v1;
+void BlendRotation(MtxFx43 *fromMtx, MtxFx43 *toMtx, MtxFx43 *outMtx, s32 fraction) {
+    MtxFx33 rotation;
 
-    func_01ff86bc_inline(&a0->mRows[0], &a1->mRows[0], &v1.mRows[0], a3);
-    func_01ff86bc_inline(&a0->mRows[1], &a1->mRows[1], &v1.mRows[1], a3);
-    func_01ff86bc_inline3(&v1);
-    a2->mRows[0].x = v1.mRows[0].x;
-    a2->mRows[0].y = v1.mRows[0].y;
-    a2->mRows[0].z = v1.mRows[0].z;
-    a2->mRows[1].x = v1.mRows[1].x;
-    a2->mRows[1].y = v1.mRows[1].y;
-    a2->mRows[1].z = v1.mRows[1].z;
-    a2->mRows[2].x = v1.mRows[2].x;
-    a2->mRows[2].y = v1.mRows[2].y;
-    a2->mRows[2].z = v1.mRows[2].z;
+    BlendVec3_inline(&fromMtx->mRows[0], &toMtx->mRows[0], &rotation.mRows[0], fraction);
+    BlendVec3_inline(&fromMtx->mRows[1], &toMtx->mRows[1], &rotation.mRows[1], fraction);
+    OrthonormalizeRows_inline(&rotation);
+    outMtx->mRows[0].x = rotation.mRows[0].x;
+    outMtx->mRows[0].y = rotation.mRows[0].y;
+    outMtx->mRows[0].z = rotation.mRows[0].z;
+    outMtx->mRows[1].x = rotation.mRows[1].x;
+    outMtx->mRows[1].y = rotation.mRows[1].y;
+    outMtx->mRows[1].z = rotation.mRows[1].z;
+    outMtx->mRows[2].x = rotation.mRows[2].x;
+    outMtx->mRows[2].y = rotation.mRows[2].y;
+    outMtx->mRows[2].z = rotation.mRows[2].z;
 }
 
-static inline void func_01ff838c_inline(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2, Vec3 *a3, s32 a4, s32 a5,
-                                        s32 a6) {
-    a3->x =
-        MUL_FIXED12_ROUNDED_S64(a0->x, a4) + MUL_FIXED12_ROUNDED_S64(a1->x, a5) + MUL_FIXED12_ROUNDED_S64(a2->x, a6);
-    a3->y =
-        MUL_FIXED12_ROUNDED_S64(a0->y, a4) + MUL_FIXED12_ROUNDED_S64(a1->y, a5) + MUL_FIXED12_ROUNDED_S64(a2->y, a6);
-    a3->z =
-        MUL_FIXED12_ROUNDED_S64(a0->z, a4) + MUL_FIXED12_ROUNDED_S64(a1->z, a5) + MUL_FIXED12_ROUNDED_S64(a2->z, a6);
+static inline void SumWeightedVec3_inline(const Vec3 *first, const Vec3 *second, const Vec3 *third, Vec3 *out,
+                                          s32 firstWeight, s32 secondWeight, s32 thirdWeight) {
+    out->x = MUL_FIXED12_ROUNDED_S64(first->x, firstWeight) + MUL_FIXED12_ROUNDED_S64(second->x, secondWeight) +
+             MUL_FIXED12_ROUNDED_S64(third->x, thirdWeight);
+    out->y = MUL_FIXED12_ROUNDED_S64(first->y, firstWeight) + MUL_FIXED12_ROUNDED_S64(second->y, secondWeight) +
+             MUL_FIXED12_ROUNDED_S64(third->y, thirdWeight);
+    out->z = MUL_FIXED12_ROUNDED_S64(first->z, firstWeight) + MUL_FIXED12_ROUNDED_S64(second->z, secondWeight) +
+             MUL_FIXED12_ROUNDED_S64(third->z, thirdWeight);
 }
 
-void func_01ff838c(const void *a0, const void *a1, const void *a2, void *a3, s32 a4, s32 a5) {
-    const Vec3 *v3;
-    const Vec3 *v4;
-    const Vec3 *v5;
-    MtxFx33 *v6;
-    MtxFx33 v1;
+// Mixes the rotations of three matrices with weights 1 - secondWeight - thirdWeight, secondWeight and thirdWeight.
+void BlendThreeRotations(const void *firstSource, const void *secondSource, const void *thirdSource, void *dest,
+                         s32 secondWeight, s32 thirdWeight) {
+    const Vec3 *firstRows;
+    const Vec3 *secondRows;
+    const Vec3 *thirdRows;
+    MtxFx33 *outMtx;
+    MtxFx33 rotation;
 
-    v3 = a0;
-    v4 = a1;
-    v5 = a2;
-    v6 = a3;
-    func_01ff838c_inline(&v3[0], &v4[0], &v5[0], &v1.mRows[0], 0x1000 - a4 - a5, a4, a5);
-    func_01ff838c_inline(&v3[1], &v4[1], &v5[1], &v1.mRows[1], 0x1000 - a4 - a5, a4, a5);
-    func_01ff86bc_inline3(&v1);
-    v6->mRows[0].x = v1.mRows[0].x;
-    v6->mRows[0].y = v1.mRows[0].y;
-    v6->mRows[0].z = v1.mRows[0].z;
-    v6->mRows[1].x = v1.mRows[1].x;
-    v6->mRows[1].y = v1.mRows[1].y;
-    v6->mRows[1].z = v1.mRows[1].z;
-    v6->mRows[2].x = v1.mRows[2].x;
-    v6->mRows[2].y = v1.mRows[2].y;
-    v6->mRows[2].z = v1.mRows[2].z;
+    firstRows = firstSource;
+    secondRows = secondSource;
+    thirdRows = thirdSource;
+    outMtx = dest;
+    SumWeightedVec3_inline(&firstRows[0], &secondRows[0], &thirdRows[0], &rotation.mRows[0],
+                           0x1000 - secondWeight - thirdWeight, secondWeight, thirdWeight);
+    SumWeightedVec3_inline(&firstRows[1], &secondRows[1], &thirdRows[1], &rotation.mRows[1],
+                           0x1000 - secondWeight - thirdWeight, secondWeight, thirdWeight);
+    OrthonormalizeRows_inline(&rotation);
+    outMtx->mRows[0].x = rotation.mRows[0].x;
+    outMtx->mRows[0].y = rotation.mRows[0].y;
+    outMtx->mRows[0].z = rotation.mRows[0].z;
+    outMtx->mRows[1].x = rotation.mRows[1].x;
+    outMtx->mRows[1].y = rotation.mRows[1].y;
+    outMtx->mRows[1].z = rotation.mRows[1].z;
+    outMtx->mRows[2].x = rotation.mRows[2].x;
+    outMtx->mRows[2].y = rotation.mRows[2].y;
+    outMtx->mRows[2].z = rotation.mRows[2].z;
 }
 
-void func_01ff832c(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3) {
-    a3->x = a2->x + MUL_FIXED12_NO_ROUND(a0, a1->x);
-    a3->y = a2->y + MUL_FIXED12_NO_ROUND(a0, a1->y);
-    a3->z = a2->z + MUL_FIXED12_NO_ROUND(a0, a1->z);
+void AddScaledVec3(s32 scale, Vec3 *vec, Vec3 *base, Vec3 *out) {
+    out->x = base->x + MUL_FIXED12_NO_ROUND(scale, vec->x);
+    out->y = base->y + MUL_FIXED12_NO_ROUND(scale, vec->y);
+    out->z = base->z + MUL_FIXED12_NO_ROUND(scale, vec->z);
 }
 
-void func_01ff810c(const void *a0, const void *a1, void *a2) {
-    const MtxFx43 *v1;
-    const MtxFx43 *v2;
-    MtxFx43 *v3;
-    MtxFx43 v4;
-    s32 v48;
-    s32 v49;
-    s32 v50;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    s32 v31;
-    s32 v32;
-    s32 v36;
-    s32 v37;
-    s32 v38;
-    s32 v42;
-    s32 v43;
-    s32 v44;
-    s32 v45;
-    s32 v46;
-    s32 v47;
+void ConcatMtx43(const void *leftPtr, const void *rightPtr, void *outPtr) {
+    const MtxFx43 *left;
+    const MtxFx43 *right;
+    MtxFx43 *dest;
+    MtxFx43 temp;
+    s32 rowZ;
+    s32 rowY;
+    s32 rowX;
+    s32 colX0;
+    s32 colX1;
+    s32 colX2;
+    s32 colY0;
+    s32 colY1;
+    s32 colY2;
+    s32 col0;
+    s32 col1;
+    s32 col2;
+    s32 midY0;
+    s32 midY1;
+    s32 midY2;
+    s32 lastY0;
+    s32 lastY1;
+    s32 lastY2;
+    s32 transY0;
+    s32 transY1;
+    s32 transY2;
+    s32 transX0;
+    s32 transX1;
+    s32 transX2;
 
-    v1 = a0;
-    v2 = a1;
-    if (a2 == a1) {
-        v3 = &v4;
+    left = leftPtr;
+    right = rightPtr;
+    if (outPtr == rightPtr) {
+        dest = &temp;
     } else {
-        v3 = a2;
+        dest = outPtr;
     }
-    v50 = v1->mRows[0].x;
-    v49 = v1->mRows[0].y;
-    v48 = v1->mRows[0].z;
-    v21 = v2->mRows[0].x;
-    v22 = v2->mRows[1].x;
-    v23 = v2->mRows[2].x;
-    v3->mRows[0].x = DOT3_FIXED12(v50, v21, v49, v22, v48, v23);
-    v24 = v2->mRows[0].y;
-    v25 = v2->mRows[1].y;
-    v26 = v2->mRows[2].y;
-    v3->mRows[0].y = DOT3_FIXED12(v50, v24, v49, v25, v48, v26);
-    v27 = v2->mRows[0].z;
-    v28 = v2->mRows[1].z;
-    v29 = v2->mRows[2].z;
-    v3->mRows[0].z = DOT3_FIXED12(v50, v27, v49, v28, v48, v29);
-    v50 = v1->mRows[1].x;
-    v49 = v1->mRows[1].y;
-    v48 = v1->mRows[1].z;
-    v3->mRows[1].z = DOT3_FIXED12(v50, v27, v49, v28, v48, v29);
-    v30 = v2->mRows[0].y;
-    v31 = v2->mRows[1].y;
-    v32 = v2->mRows[2].y;
-    v3->mRows[1].y = DOT3_FIXED12(v50, v30, v49, v31, v48, v32);
-    v27 = v2->mRows[0].x;
-    v28 = v2->mRows[1].x;
-    v29 = v2->mRows[2].x;
-    v3->mRows[1].x = DOT3_FIXED12(v50, v27, v49, v28, v48, v29);
-    v50 = v1->mRows[2].x;
-    v49 = v1->mRows[2].y;
-    v48 = v1->mRows[2].z;
-    v3->mRows[2].x = DOT3_FIXED12(v50, v27, v49, v28, v48, v29);
-    v36 = v2->mRows[0].y;
-    v37 = v2->mRows[1].y;
-    v38 = v2->mRows[2].y;
-    v3->mRows[2].y = DOT3_FIXED12(v50, v36, v49, v37, v48, v38);
-    v27 = v2->mRows[0].z;
-    v28 = v2->mRows[1].z;
-    v29 = v2->mRows[2].z;
-    v3->mRows[2].z = DOT3_FIXED12(v50, v27, v49, v28, v48, v29);
-    v50 = v1->mRows[3].x;
-    v49 = v1->mRows[3].y;
-    v48 = v1->mRows[3].z;
-    v3->mRows[3].z = v2->mRows[3].z + DOT3_FIXED12(v50, v27, v49, v28, v48, v29);
-    v42 = v2->mRows[0].y;
-    v43 = v2->mRows[1].y;
-    v44 = v2->mRows[2].y;
-    v3->mRows[3].y = v2->mRows[3].y + DOT3_FIXED12(v50, v42, v49, v43, v48, v44);
-    v45 = v2->mRows[0].x;
-    v46 = v2->mRows[1].x;
-    v47 = v2->mRows[2].x;
-    v3->mRows[3].x = v2->mRows[3].x + DOT3_FIXED12(v50, v45, v49, v46, v48, v47);
-    if (v3 == &v4) {
-        *(MtxFx43 *) a2 = v4;
+    rowX = left->mRows[0].x;
+    rowY = left->mRows[0].y;
+    rowZ = left->mRows[0].z;
+    colX0 = right->mRows[0].x;
+    colX1 = right->mRows[1].x;
+    colX2 = right->mRows[2].x;
+    dest->mRows[0].x = DOT3_FIXED12(rowX, colX0, rowY, colX1, rowZ, colX2);
+    colY0 = right->mRows[0].y;
+    colY1 = right->mRows[1].y;
+    colY2 = right->mRows[2].y;
+    dest->mRows[0].y = DOT3_FIXED12(rowX, colY0, rowY, colY1, rowZ, colY2);
+    col0 = right->mRows[0].z;
+    col1 = right->mRows[1].z;
+    col2 = right->mRows[2].z;
+    dest->mRows[0].z = DOT3_FIXED12(rowX, col0, rowY, col1, rowZ, col2);
+    rowX = left->mRows[1].x;
+    rowY = left->mRows[1].y;
+    rowZ = left->mRows[1].z;
+    dest->mRows[1].z = DOT3_FIXED12(rowX, col0, rowY, col1, rowZ, col2);
+    midY0 = right->mRows[0].y;
+    midY1 = right->mRows[1].y;
+    midY2 = right->mRows[2].y;
+    dest->mRows[1].y = DOT3_FIXED12(rowX, midY0, rowY, midY1, rowZ, midY2);
+    col0 = right->mRows[0].x;
+    col1 = right->mRows[1].x;
+    col2 = right->mRows[2].x;
+    dest->mRows[1].x = DOT3_FIXED12(rowX, col0, rowY, col1, rowZ, col2);
+    rowX = left->mRows[2].x;
+    rowY = left->mRows[2].y;
+    rowZ = left->mRows[2].z;
+    dest->mRows[2].x = DOT3_FIXED12(rowX, col0, rowY, col1, rowZ, col2);
+    lastY0 = right->mRows[0].y;
+    lastY1 = right->mRows[1].y;
+    lastY2 = right->mRows[2].y;
+    dest->mRows[2].y = DOT3_FIXED12(rowX, lastY0, rowY, lastY1, rowZ, lastY2);
+    col0 = right->mRows[0].z;
+    col1 = right->mRows[1].z;
+    col2 = right->mRows[2].z;
+    dest->mRows[2].z = DOT3_FIXED12(rowX, col0, rowY, col1, rowZ, col2);
+    rowX = left->mRows[3].x;
+    rowY = left->mRows[3].y;
+    rowZ = left->mRows[3].z;
+    dest->mRows[3].z = right->mRows[3].z + DOT3_FIXED12(rowX, col0, rowY, col1, rowZ, col2);
+    transY0 = right->mRows[0].y;
+    transY1 = right->mRows[1].y;
+    transY2 = right->mRows[2].y;
+    dest->mRows[3].y = right->mRows[3].y + DOT3_FIXED12(rowX, transY0, rowY, transY1, rowZ, transY2);
+    transX0 = right->mRows[0].x;
+    transX1 = right->mRows[1].x;
+    transX2 = right->mRows[2].x;
+    dest->mRows[3].x = right->mRows[3].x + DOT3_FIXED12(rowX, transX0, rowY, transX1, rowZ, transX2);
+    if (dest == &temp) {
+        *(MtxFx43 *) outPtr = temp;
     }
 }
 
-void func_01ff8058(Vec3 *a0, MtxFx43 *a1, Vec3 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void TransformPoint(Vec3 *point, MtxFx43 *mtx, Vec3 *out) {
+    s32 x;
+    s32 y;
+    s32 z;
 
-    v1 = a0->x;
-    v2 = a0->y;
-    v3 = a0->z;
-    a2->x = DOT3_FIXED12(v1, a1->mRows[0].x, v2, a1->mRows[1].x, v3, a1->mRows[2].x);
-    a2->x += a1->mRows[3].x;
-    a2->y = DOT3_FIXED12(v1, a1->mRows[0].y, v2, a1->mRows[1].y, v3, a1->mRows[2].y);
-    a2->y += a1->mRows[3].y;
-    a2->z = DOT3_FIXED12(v1, a1->mRows[0].z, v2, a1->mRows[1].z, v3, a1->mRows[2].z);
-    a2->z += a1->mRows[3].z;
+    x = point->x;
+    y = point->y;
+    z = point->z;
+    out->x = DOT3_FIXED12(x, mtx->mRows[0].x, y, mtx->mRows[1].x, z, mtx->mRows[2].x);
+    out->x += mtx->mRows[3].x;
+    out->y = DOT3_FIXED12(x, mtx->mRows[0].y, y, mtx->mRows[1].y, z, mtx->mRows[2].y);
+    out->y += mtx->mRows[3].y;
+    out->z = DOT3_FIXED12(x, mtx->mRows[0].z, y, mtx->mRows[1].z, z, mtx->mRows[2].z);
+    out->z += mtx->mRows[3].z;
 }

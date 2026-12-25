@@ -110,7 +110,7 @@ s32 func_ov005_0215b870(struct DogObject *a0) {
         }
     } else {
         a0->mLookMode = 5;
-        func_01ff832c(func_02028120(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
+        AddScaledVec3(func_02028120(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
     }
     if (func_ov005_0215bc8c(a0, 1) != 0) {
         v14 = 1;

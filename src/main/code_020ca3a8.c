@@ -49,7 +49,7 @@ void func_020ca618(struct View3d *a0) {
     data_02159e2c = a0;
     data_02159e24 = 0;
     a0->mUnk_20 = 0;
-    func_01ffdf78(&a0->mNode);
+    RunChildNodeCallbacks(&a0->mNode);
     NNS_G3dGeFlushBuffer();
     data_02159e24 = 0;
     a0->mUnk_1c = func_020ca618_inline(a0) + 1;
@@ -90,7 +90,7 @@ struct ObjectNode *func_020ca574(struct Unk0207d42cB **a0) {
     v1->mNext = v1;
     v1->mFirstChild = 0;
     v1->mUpdateCallback = 0;
-    v1->mDrawCallback = func_01ffdf78;
+    v1->mDrawCallback = RunChildNodeCallbacks;
     return v1;
 }
 
@@ -104,7 +104,7 @@ void func_020ca530(struct ObjectNode *a0, s32 a1) {
     a0->mNext = a0;
     a0->mFirstChild = 0;
     a0->mUpdateCallback = 0;
-    a0->mDrawCallback = func_01ffdf78;
+    a0->mDrawCallback = RunChildNodeCallbacks;
 }
 
 void func_020ca4f4(struct GroupNode *a0, struct ObjectNode *a1) {

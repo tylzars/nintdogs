@@ -44,7 +44,7 @@ static inline void func_ov006_0215f7d8_inline3(s32 a0, s32 a1, s32 a2) {
     s32 v1 = func_ov006_0215f7d8_inline2(a1, a2);
 
     if (v1 > MulFixedRounded_inline(a0, a0)) {
-        s32 v2 = func_01ff8958(a0, FX_Sqrt(v1));
+        s32 v2 = DivideUnlessZero(a0, FX_Sqrt(v1));
         (&gDogManager->mUnk_74)->x = MulFixedRounded_inline((&gDogManager->mUnk_74)->x, v2);
         (&gDogManager->mUnk_74)->z = MulFixedRounded_inline((&gDogManager->mUnk_74)->z, v2);
     }
@@ -204,8 +204,8 @@ void func_ov006_0215f7d8(void) {
             Vec3 b52 = data_02159e94->mUnk_1c->mUnk_00.mPos;
             VEC_Subtract(&b52, &gDogManager->mUnk_74, &b52);
             b52.y -= 0x4000;
-            func_01ff89d0(&b52);
-            func_01ff832c(0x8000, &b52, &gDogManager->mUnk_74, &gDogManager->mUnk_80);
+            TryNormalizeVec3(&b52);
+            AddScaledVec3(0x8000, &b52, &gDogManager->mUnk_74, &gDogManager->mUnk_80);
             gDogManager->mUnk_8c = gDogManager->mUnk_74;
             gDogManager->mUnk_8c.y = 0;
         } else if (v2->mState == 0x4ee) {

@@ -121,8 +121,8 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
             b60 = data_02159e94->mUnk_1c->mUnk_00.mPos;
             b72 = data_02159e94->mUnk_1c->mUnk_00.mForward;
             func_ov004_0216caec_inline7(&b84);
-            func_01ff832c(0x1000, &b72, &b60, &b96);
-            func_01ff832c(FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos), &b84, &b96, &b96);
+            AddScaledVec3(0x1000, &b72, &b60, &b96);
+            AddScaledVec3(FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos), &b84, &b96, &b96);
             SetVec3_inline(&b108, 0, 0, a0->mUnk_a8.z);
             SetVec3_inline(&b120, 0, 0, 0x1000);
             func_0200b634(&b96, &b60, &b96, &b108, &b120);
@@ -136,9 +136,9 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
             b144 = data_02159e94->mUnk_1c->mUnk_00.mForward;
             func_ov004_0216caec_inline6(&b156);
             func_ov004_0216caec_inline4(&b156);
-            func_01ff832c(0x1000, &b144, &b132, &b180);
-            func_01ff832c(v5, &b156, &b180, &b168);
-            func_01ff832c(-v5, &b156, &b180, &b180);
+            AddScaledVec3(0x1000, &b144, &b132, &b180);
+            AddScaledVec3(v5, &b156, &b180, &b168);
+            AddScaledVec3(-v5, &b156, &b180, &b180);
             SetVec3_inline(&b192, 0, 0, a0->mUnk_a8.z);
             SetVec3_inline(&b204, 0, 0, 0x1000);
             func_0200b634(&b168, &b132, &b168, &b192, &b204);
@@ -183,7 +183,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     {
         Vec3 b228;
 
-        func_01ff832c(0x1000, &a0->mUnk_cc, &a0->mUnk_a8, &b228);
+        AddScaledVec3(0x1000, &a0->mUnk_cc, &a0->mUnk_a8, &b228);
         func_020bd04c(a0->mUnk_88, 0, &b228);
     }
     if (v1 != 0) {
@@ -238,7 +238,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
                 v3 = MulFixedRounded_inline(b368.x, b368.x) + MulFixedRounded_inline(b368.y, b368.y) +
                      MulFixedRounded_inline(b368.z, b368.z);
                 if (v3 < b328[j]) {
-                    func_01ff832c(FX_Div(b312[j], FX_Sqrt(v3)), &b368, &b356, &b356);
+                    AddScaledVec3(FX_Div(b312[j], FX_Sqrt(v3)), &b368, &b356, &b356);
                 }
             }
             func_ov019_0215cf7c_inline2(&b356, 0x200);
@@ -253,5 +253,5 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     func_020bcbb4((struct Unk020bcfb0 *) a0->mUnk_88, 0x19a, 0xccd);
     func_020bc580((struct Unk020bcfb0 *) a0->mUnk_88);
     func_020bcdf0((struct Unk020bcfb0 *) a0->mUnk_88, 0xcd);
-    func_01ffe160(a0);
+    UpdateModelAnims(a0);
 }

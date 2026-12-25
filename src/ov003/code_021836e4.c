@@ -170,7 +170,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
     v5 = func_02028120(a0);
     v6 = MUL_FIXED12_ROUNDED(v5, 0x19a0);
     if (v4 < MUL_FIXED12_ROUNDED(v6, v6)) {
-        func_01ff832c(FX_Div(v6, FX_Sqrt(v4)), &b0.mUnk_00, a0->mUnk_348, &a0->mUnk_420);
+        AddScaledVec3(FX_Div(v6, FX_Sqrt(v4)), &b0.mUnk_00, a0->mUnk_348, &a0->mUnk_420);
     }
     a0->mLookTargetPos = a0->mUnk_420;
     func_ov003_0218414c(a0);

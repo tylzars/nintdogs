@@ -4,128 +4,128 @@
 #include "code_020142a4.h"
 #include "main/code_020208f4.h"
 
-void func_ov003_0217ed0c(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState587(struct DogObject *dog) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217eba8(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState588(struct DogObject *dog) {
+    s32 scale;
+    s32 lateScale;
 
-    v1 = func_02028114(a0);
-    if (func_0202517c(a0, 0x17, -MUL_FIXED12_ROUNDED(v1, -0xf9)) == 0) {
-        v2 = func_02028114(a0);
-        func_0202507c(a0, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(v2, 0x4a));
+    scale = func_02028114(dog);
+    if (func_0202517c(dog, 0x17, -MUL_FIXED12_ROUNDED(scale, -0xf9)) == 0) {
+        lateScale = func_02028114(dog);
+        func_0202507c(dog, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(lateScale, 0x4a));
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217ead8(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState589(struct DogObject *dog) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217ea08(struct DogObject *a0) {
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState590(struct DogObject *dog) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217e8ec(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState591(struct DogObject *dog) {
+    s32 scale;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(v1, 0x102));
-    if (func_0203535c(a0) == 0) {
+    scale = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(scale, 0x102));
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217e7d4(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState592(struct DogObject *dog) {
+    s32 scale;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, MUL_FIXED12_ROUNDED(v1, 0x102));
-    if (func_0203535c(a0) == 0) {
+    scale = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(scale, 0x102));
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217e650(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateDogState593(struct DogObject *dog) {
+    s32 scale;
+    s32 laterSpeed;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = MUL_FIXED12_ROUNDED(v1, 0x5e);
-    v3 = func_02028114(a0);
-    if (func_02024d30(a0, 0xb, 0x24, MUL_FIXED12_ROUNDED(v3, 0xa3)) == 0) {
-        func_02024d30(a0, 0x2e, 0x50, v2);
+    scale = func_02028114(dog);
+    laterSpeed = MUL_FIXED12_ROUNDED(scale, 0x5e);
+    earlyScale = func_02028114(dog);
+    if (func_02024d30(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED(earlyScale, 0xa3)) == 0) {
+        func_02024d30(dog, 0x2e, 0x50, laterSpeed);
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217e4c4(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateDogState594(struct DogObject *dog) {
+    s32 scale;
+    s32 laterSpeed;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = -MUL_FIXED12_ROUNDED(v1, 0x5e);
-    v3 = func_02028114(a0);
-    if (func_02024d30(a0, 0xb, 0x24, -MUL_FIXED12_ROUNDED(v3, 0xa3)) == 0) {
-        func_02024d30(a0, 0x2e, 0x50, v2);
+    scale = func_02028114(dog);
+    laterSpeed = -MUL_FIXED12_ROUNDED(scale, 0x5e);
+    earlyScale = func_02028114(dog);
+    if (func_02024d30(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED(earlyScale, 0xa3)) == 0) {
+        func_02024d30(dog, 0x2e, 0x50, laterSpeed);
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217e340(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateDogState595(struct DogObject *dog) {
+    s32 scale;
+    s32 laterSpeed;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = MUL_FIXED12_ROUNDED(v1, -0xa8);
-    v3 = func_02028114(a0);
-    if (func_02024d30(a0, 0xb, 0x22, MUL_FIXED12_ROUNDED(v3, -0xd9)) == 0) {
-        func_02024d30(a0, 0x23, 0x3e, v2);
+    scale = func_02028114(dog);
+    laterSpeed = MUL_FIXED12_ROUNDED(scale, -0xa8);
+    earlyScale = func_02028114(dog);
+    if (func_02024d30(dog, 0xb, 0x22, MUL_FIXED12_ROUNDED(earlyScale, -0xd9)) == 0) {
+        func_02024d30(dog, 0x23, 0x3e, laterSpeed);
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217e1b4(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateDogState596(struct DogObject *dog) {
+    s32 scale;
+    s32 laterSpeed;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = -MUL_FIXED12_ROUNDED(v1, -0xa8);
-    v3 = func_02028114(a0);
-    if (func_02024d30(a0, 0xb, 0x22, -MUL_FIXED12_ROUNDED(v3, -0xd9)) == 0) {
-        func_02024d30(a0, 0x23, 0x3e, v2);
+    scale = func_02028114(dog);
+    laterSpeed = -MUL_FIXED12_ROUNDED(scale, -0xa8);
+    earlyScale = func_02028114(dog);
+    if (func_02024d30(dog, 0xb, 0x22, -MUL_FIXED12_ROUNDED(earlyScale, -0xd9)) == 0) {
+        func_02024d30(dog, 0x23, 0x3e, laterSpeed);
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }

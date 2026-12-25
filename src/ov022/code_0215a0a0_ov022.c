@@ -68,12 +68,12 @@ struct OrbitCamera *func_ov022_0215a608(s32 *a0) {
 }
 
 void func_ov022_0215a5fc(void *a0) {
-    func_01ffe160(a0);
+    UpdateModelAnims(a0);
 }
 
 void func_ov022_0215a5dc(struct ModelObject *a0) {
     a0->mNsbtaAnims->mUnk_08 = *(&data_ov022_0215a740);
-    func_01ffe160(a0);
+    UpdateModelAnims(a0);
 }
 
 void func_ov022_0215a598(struct ModelObject *a0) {
@@ -84,7 +84,7 @@ void func_ov022_0215a598(struct ModelObject *a0) {
     if (a0->mPos.z < -0xc8000) {
         *v1 += 0x190000;
     }
-    func_01ffe160(a0);
+    UpdateModelAnims(a0);
 }
 
 struct Unk0200562c *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {

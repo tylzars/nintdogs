@@ -178,26 +178,26 @@ void func_0204d5d4(struct DogObject *a0, struct DogObject *a1) {
         case 0:
             func_02027644(a1, &a0->mLookTargetPos);
             v2 = &a0->mLookTargetPos;
-            func_01ff832c(0x6000, &a0->mSideAxis, v2, v2);
+            AddScaledVec3(0x6000, &a0->mSideAxis, v2, v2);
             break;
         case 1:
             func_02027644(a1, &a0->mLookTargetPos);
             v3 = &a0->mLookTargetPos;
-            func_01ff832c(-0x6000, &a0->mSideAxis, v3, v3);
+            AddScaledVec3(-0x6000, &a0->mSideAxis, v3, v3);
             break;
         case 2:
             func_02027644(a1, &a0->mLookTargetPos);
             v4 = &a0->mLookTargetPos;
-            func_01ff832c(-0x3000, &a0->mUpAxis, v4, v4);
+            AddScaledVec3(-0x3000, &a0->mUpAxis, v4, v4);
             v5 = &a0->mLookTargetPos;
-            func_01ff832c(0x6000, &a0->mSideAxis, v5, v5);
+            AddScaledVec3(0x6000, &a0->mSideAxis, v5, v5);
             break;
         case 3:
             func_02027644(a1, &a0->mLookTargetPos);
             v6 = &a0->mLookTargetPos;
-            func_01ff832c(-0x3000, &a0->mUpAxis, v6, v6);
+            AddScaledVec3(-0x3000, &a0->mUpAxis, v6, v6);
             v7 = &a0->mLookTargetPos;
-            func_01ff832c(-0x6000, &a0->mSideAxis, v7, v7);
+            AddScaledVec3(-0x6000, &a0->mSideAxis, v7, v7);
             break;
     }
     if (PickRandomBelow_inline(0x3c) != 0) {

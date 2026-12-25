@@ -50,7 +50,7 @@ void func_ov004_0216dd10(struct NNSG3dRS *a0, MtxFx43 *a1) {
     a1->mRows[2].y = v1->mUnk_d0;
     a1->mRows[2].z = v1->mUnk_d4;
     MTX_Scale43_(b0, 0x666, 0x666, 0x666);
-    func_01ff810c(b0, a1, a1);
+    ConcatMtx43(b0, a1, a1);
     v2 = v1->mUnk_b0;
     v3 = v1->mUnk_ac;
     a1->mRows[3].x = v1->mUnk_a8;
@@ -107,11 +107,11 @@ void func_ov004_0216da84(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     MTX_RotX43_(&b132, FX_SinCosTable_[v7 >> 4 << 1], FX_SinCosTable_[(v7 >> 4 << 1) + 1]);
     MTX_RotY43_(&b180, FX_SinCosTable_[v6 >> 4 << 1], FX_SinCosTable_[(v6 >> 4 << 1) + 1]);
     MTX_RotZ43_(&b228, FX_SinCosTable_[(u16) v8 >> 4 << 1], FX_SinCosTable_[((u16) v8 >> 4 << 1) + 1]);
-    func_01ff810c(&b132, &b180, &b12);
-    func_01ff810c(&b228, &b12, &b12);
+    ConcatMtx43(&b132, &b180, &b12);
+    ConcatMtx43(&b228, &b12, &b12);
     MTX_Scale43_(&b60, v4, v4, MUL_FIXED12_ROUNDED_S64(v3, 0x800));
     MI_Copy48B(&b12, a1);
-    func_01ff810c(&b60, a1, a1);
+    ConcatMtx43(&b60, a1, a1);
     SetVec3_inline(&a1->mRows[3], b108.x, b108.y, b108.z);
 }
 

@@ -3,16 +3,16 @@
 #include "types.h"
 
 struct DogObject;
-void func_ov003_0216ef84(struct DogObject *a0);
-void func_ov003_0216eef0(struct DogObject *a0);
-void func_ov003_0216ee54(struct DogObject *a0);
-void func_ov003_0216edc0(struct DogObject *a0);
-void func_ov003_0216ed14(struct DogObject *a0);
-void func_ov003_0216ec78(struct DogObject *a0);
-void func_ov003_0216ebdc(struct DogObject *a0);
-void func_ov003_0216eb38(struct DogObject *a0);
-void func_ov003_0216ea9c(struct DogObject *a0);
-void func_ov003_0216e9f0(struct DogObject *a0);
-void func_ov003_0216e94c(struct DogObject *a0);
-void func_ov003_0216e8a0(struct DogObject *a0);
-void func_ov003_0216e7fc(struct DogObject *a0);
+void UpdateDogState304(struct DogObject *dog);
+void UpdateDogState305(struct DogObject *dog);
+void UpdateDogState306(struct DogObject *dog);
+void UpdateDogState307(struct DogObject *dog);
+void UpdateDogState308(struct DogObject *dog);
+void UpdateDogState309(struct DogObject *dog);
+void UpdateDogState310(struct DogObject *dog);
+void UpdateDogState311(struct DogObject *dog);
+void UpdateDogState312(struct DogObject *dog);
+void UpdateDogState313(struct DogObject *dog);
+void UpdateDogState314(struct DogObject *dog);
+void UpdateDogState315(struct DogObject *dog);
+void UpdateDogState316(struct DogObject *dog);

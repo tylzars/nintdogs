@@ -86,10 +86,10 @@ void func_ov005_0215d77c(struct DogObject *a0) {
                    NNS_G3dGlb.mCameraMtx.mRows[2].z);
     v1 = data_02159e94->mUnk_86;
     v2 = func_02028120(a0);
-    func_01ff832c(v2 * ((v1 - 0x3c) >> 3), &b16, &a0->mPos, &a0->mLookTargetPos);
+    AddScaledVec3(v2 * ((v1 - 0x3c) >> 3), &b16, &a0->mPos, &a0->mLookTargetPos);
     v3 = data_02159e94->mUnk_88;
     v4 = func_02028120(a0);
-    func_01ff832c(v4 * ((0xa - v3) >> 3), &b4, &a0->mLookTargetPos, &a0->mLookTargetPos);
+    AddScaledVec3(v4 * ((0xa - v3) >> 3), &b4, &a0->mLookTargetPos, &a0->mLookTargetPos);
     v10 = data_02159e94;
     if ((v10->mUnk_82.mFlags & 1) != 0) {
         v11 = v10->mUnk_98;
@@ -131,7 +131,7 @@ void func_ov005_0215d444(struct DogObject *a0) {
     s32 v2;
     s32 v1;
 
-    func_01ff832c(func_02028120(a0) << 1, &a0->mFrontAxis, &a0->mUnk_2dc, &a0->mLookTargetPos);
+    AddScaledVec3(func_02028120(a0) << 1, &a0->mFrontAxis, &a0->mUnk_2dc, &a0->mLookTargetPos);
     v1 = func_02028120(a0);
     a0->mLookTargetPos.y = (a0->mCounters.mUnk_1e - 0xa) * MUL_FIXED12_ROUNDED(v1, 0x40) + a0->mLookTargetPos.y;
     v2 = a0->mNextAnimIds[0];
@@ -298,8 +298,8 @@ void func_ov005_0215ce94(struct DogObject *a0) {
                     if (b28.x > v22) {
                         b28.x = v22;
                     }
-                    func_01ff89d0(&b28);
-                    func_01ff832c(func_02028120(a0) << 1, &b28, &b160, a0->mUnk_3f0);
+                    TryNormalizeVec3(&b28);
+                    AddScaledVec3(func_02028120(a0) << 1, &b28, &b160, a0->mUnk_3f0);
                     v24 = data_02159e94->mUnk_88;
                     if (v24 > 0x1e) {
                         a0->mStep = 2;

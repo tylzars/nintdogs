@@ -168,7 +168,7 @@ struct G3dManager *InitG3dManager(struct Unk0207d42cB **heap) {
 
     gG3dManager = func_020038a8(heap, 0x44);
     gSavedNodeDescFunc = data_0213cc90.mUnk_18;
-    data_0213cc90.mUnk_18 = func_01ffe698;
+    data_0213cc90.mUnk_18 = ProcessNodeDescCommand;
     NNS_G3dGeSetBuffer((s32 *) gGeBuffer);
     gG3dManager->mModelResList = func_020ca484(heap);
     gG3dManager->mPolygonIdRanges = NULL;

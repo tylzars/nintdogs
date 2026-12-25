@@ -1414,18 +1414,18 @@ void func_ov003_02194c60(struct DogObject *a0) {
         b24.x = v6;
         b24.y = v8;
         b24.z = v9;
-        func_01ff832c(0x3000, &b12, &b24, &b60);
-        func_01ff832c(-0x3000, &b12, &b24, &b72);
+        AddScaledVec3(0x3000, &b12, &b24, &b60);
+        AddScaledVec3(-0x3000, &b12, &b24, &b72);
         VEC_Subtract(&b36, &b0, &b48);
         v10 = VEC_DotProduct(&b48, &b60);
         v11 = VEC_DotProduct(&b48, &b72);
         if (v10 > 0) {
             v12 = &b36;
-            func_01ff832c(-v10, &b60, v12, v12);
+            AddScaledVec3(-v10, &b60, v12, v12);
         }
         if (v11 > 0) {
             v13 = &b36;
-            func_01ff832c(-v11, &b72, v13, v13);
+            AddScaledVec3(-v11, &b72, v13, v13);
         }
         v14 = b36.x - b0.x;
         v2 = b36.z - b0.z;
@@ -1849,7 +1849,7 @@ void func_ov003_021937f4(struct DogObject *a0) {
             v9 = a0->mUnk_484;
             if (v8 > MUL_FIXED12_ROUNDED(v9, v9)) {
                 v10 = FX_Sqrt(v8);
-                v11 = func_01ff8958(v10 - v9, v10) >> 4;
+                v11 = DivideUnlessZero(v10 - v9, v10) >> 4;
                 v12 = b0.x;
                 a0->mVelocity.x += MUL_FIXED12_ROUNDED(v12, v11);
                 v13 = b0.z;
@@ -2487,14 +2487,14 @@ void func_ov003_02191cf4(struct DogObject *a0) {
                 v7 = b60.z;
                 v8 = b60.x;
                 v9 = FX_Sqrt(MUL_FIXED12_ROUNDED(v8, v8) + MUL_FIXED12_ROUNDED(v7, v7));
-                v10 = func_01ff8958(b60.x, v9);
-                v11 = func_01ff8958(b60.z, v9);
+                v10 = DivideUnlessZero(b60.x, v9);
+                v11 = DivideUnlessZero(b60.z, v9);
                 v12 = b48.x;
                 v13 = b48.z;
                 v14 = FX_Sqrt(MUL_FIXED12_ROUNDED(v12, v10) + MUL_FIXED12_ROUNDED(v13, v11));
                 v15 = MUL_FIXED12_ROUNDED(v10, v14);
                 v16 = MUL_FIXED12_ROUNDED(v11, v14);
-                v17 = func_01ff8958(v9, FX_Sqrt(MUL_FIXED12_ROUNDED(v15, v15) + MUL_FIXED12_ROUNDED(v16, v16)));
+                v17 = DivideUnlessZero(v9, FX_Sqrt(MUL_FIXED12_ROUNDED(v15, v15) + MUL_FIXED12_ROUNDED(v16, v16)));
                 v19 = MUL_FIXED12_ROUNDED(v17, -0x3e);
                 v19 = MulFixedRoundedWide_inline(v17, -0x3e);
                 v20 = b12.y + MulFixedRoundedWide_inline(v19, v17) + MulFixedRoundedWide_inline(b48.y, v17);
@@ -3278,7 +3278,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
             GetTouchPointFacingCamera(v6, &b28, &a0->mUnk_2dc);
             v7 = &b28;
             VEC_Subtract(v7, &a0->mUnk_2dc, v7);
-            func_01ff832c(0x3000, &b28, &b4, &a0->mLookTargetPos);
+            AddScaledVec3(0x3000, &b28, &b4, &a0->mLookTargetPos);
             a0->mLookTargetPos.y += ((b28.y >> 5) - 0x1400);
             if (VEC_DotProduct(&b28, &b16) > 0) {
                 a0->mUnk_12e = 0xf400;
@@ -3401,9 +3401,9 @@ void func_ov003_0218f30c(struct DogObject *a0, s32 a1) {
     func_ov003_0218f30c_inline3(&b48, VEC_DotProduct(&b48, &b0), &b12);
     func_ov003_0218f30c_inline3(&b60, VEC_DotProduct(&b60, &b0), &b24);
     func_ov003_0218f30c_inline3(&b72, VEC_DotProduct(&b72, &b0), &b36);
-    func_01ff832c(0x2008, &b12, &a0->mUnk_2c4, &a0->mLookTargetPos);
+    AddScaledVec3(0x2008, &b12, &a0->mUnk_2c4, &a0->mLookTargetPos);
     v36 = &a0->mLookTargetPos;
-    func_01ff832c(0x300c, &b24, v36, v36);
+    AddScaledVec3(0x300c, &b24, v36, v36);
     v37 = &a0->mLookTargetPos;
     VEC_Add(&b36, v37, v37);
     if (a1 != 0) {
@@ -3557,9 +3557,9 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     b36.x = MUL_FIXED12_ROUNDED(b72.x, v20);
     b36.y = MUL_FIXED12_ROUNDED(b72.y, v20);
     b36.z = MUL_FIXED12_ROUNDED(b72.z, v20);
-    func_01ff832c(0x2008, &b12, &a0->mUnk_2c4, &a0->mLookTargetPos);
+    AddScaledVec3(0x2008, &b12, &a0->mUnk_2c4, &a0->mLookTargetPos);
     v24 = &a0->mLookTargetPos;
-    func_01ff832c(0x300c, &b24, v24, v24);
+    AddScaledVec3(0x300c, &b24, v24, v24);
     v25 = &a0->mLookTargetPos;
     VEC_Add(&b36, v25, v25);
     VEC_Subtract(&b84, &a0->mUnk_2e8, &b0);
@@ -3581,20 +3581,20 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         if (v26 > 0) {
             v32 = func_02028120(a0);
             v33 = &b96;
-            func_01ff832c(MUL_FIXED12_ROUNDED(v32, -0x300c), &b48, v33, v33);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(v32, -0x300c), &b48, v33, v33);
         } else {
             v34 = func_02028120(a0);
             v35 = &b96;
-            func_01ff832c(MUL_FIXED12_ROUNDED(v34, 0x300c), &b48, v35, v35);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(v34, 0x300c), &b48, v35, v35);
         }
         a0->mVelocity.x = b96.x - a0->mPos.x >> 4;
         a0->mVelocity.z = b96.z - a0->mPos.z >> 4;
         if (v26 > v2) {
             v37 = &b0;
-            func_01ff832c(v26 - v2, &b48, v37, v37);
+            AddScaledVec3(v26 - v2, &b48, v37, v37);
         } else if (v26 < -v2) {
             v36 = &b0;
-            func_01ff832c(v26 - v2, &b48, v36, v36);
+            AddScaledVec3(v26 - v2, &b48, v36, v36);
         }
         a0->mVelocity.x += (b0.x >> 6);
         a0->mVelocity.z += (b0.z >> 6);
@@ -3914,7 +3914,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     v6 = &b24;
     v7 = &a0->mLookTargetPos;
     *v6 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    func_01ff832c(0x3000, &b12, v6, v7);
+    AddScaledVec3(0x3000, &b12, v6, v7);
     a0->mLookTargetPos.y += (b12.y * 3 - 0x5000);
     if (func_02009ea8((Vec3 *) &b12, (Vec3 *) &b0) != 0) {
         a0->mUnk_12e = 0xf400;
@@ -4079,7 +4079,7 @@ void func_ov003_0218d95c(struct DogObject *a0) {
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b0.y = v3;
         b0.z = v4;
-        func_01ff832c(-0x1e000, &b0, v2, v2);
+        AddScaledVec3(-0x1e000, &b0, v2, v2);
         func_0203910c(a0);
         func_02037130(a0, 0x312);
     }
@@ -4152,7 +4152,7 @@ void func_ov003_0218d548(struct DogObject *a0, s32 a1, s32 a2) {
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b0.y = v2;
         b0.z = v3;
-        func_01ff832c(-0xe - (s16) GetFrontDogOrder(data_0214da80, a0->mDogIndex) * 6 << 0xc, &b0, &a0->mFaceTargetPos,
+        AddScaledVec3(-0xe - (s16) GetFrontDogOrder(data_0214da80, a0->mDogIndex) * 6 << 0xc, &b0, &a0->mFaceTargetPos,
                       &a0->mMoveTargetPos);
         func_02037130(a0, 0x392);
         if (a2 != -1 && a0->mMoveState == 0) {
@@ -4353,13 +4353,13 @@ void func_ov003_0218d07c(struct DogObject *a0) {
         b0.x = v6;
         b0.y = v7;
         b0.z = v8;
-        func_01ff832c(-0x23000, &b12, v3, v3);
+        AddScaledVec3(-0x23000, &b12, v3, v3);
         if (func_02009f28(&a0->mPos, &b0) != 0) {
             v9 = &a0->mMoveTargetPos;
-            func_01ff832c(0xf000, &b0, v9, v9);
+            AddScaledVec3(0xf000, &b0, v9, v9);
         } else {
             v10 = &a0->mMoveTargetPos;
-            func_01ff832c(-0xf000, &b0, v10, v10);
+            AddScaledVec3(-0xf000, &b0, v10, v10);
         }
         func_0203910c(a0);
         v2 = func_02037130(a0, 0x392);
@@ -4573,7 +4573,7 @@ void func_ov003_0218c834(struct DogObject *a0) {
     if (v1) {
         func_020275cc(v1, &a0->mMoveTargetPos);
         func_02027680(v1, &b0);
-        func_01ff832c(-(func_02028120(v1) << 2), &b0, &a0->mMoveTargetPos, &a0->mMoveTargetPos);
+        AddScaledVec3(-(func_02028120(v1) << 2), &b0, &a0->mMoveTargetPos, &a0->mMoveTargetPos);
         func_0203910c(a0);
         func_02037130(a0, 0x102);
     }

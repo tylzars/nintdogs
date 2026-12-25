@@ -160,5 +160,5 @@ void func_020b9384(struct Unk020b8774B *a0, void *a1) {
         func_02006a20(&b0, &b0);
     }
     v1 = data_0213eedc;
-    func_01ff832c(v1 > 5 ? -((10 - v1) << 11) : -(v1 << 11), &b0, &a0->mUnk_00, a1);
+    AddScaledVec3(v1 > 5 ? -((10 - v1) << 11) : -(v1 << 11), &b0, &a0->mUnk_00, a1);
 }

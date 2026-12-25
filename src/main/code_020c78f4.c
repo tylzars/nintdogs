@@ -163,7 +163,7 @@ BOOL StartDogArcLoad(struct Unk020c7c48W *loader, s32 breed, s32 variant) {
         loader->mUnk_7a = breed;
         loader->mUnk_7c = variant;
         loader->mUnk_00 = 1;
-        func_01ffde40(loader, 0, 0);
+        RequestDogAnim(loader, 0, 0);
         started = TRUE;
     }
     return started;

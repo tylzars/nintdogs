@@ -397,7 +397,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
         Vec3 flatView;
 
         view = data_02159e94->mUnk_1c->mUnk_00.mForward;
-        func_01ff832c(0x4cd, &view, wandPos, &item->mMotion.mPos);
+        AddScaledVec3(0x4cd, &view, wandPos, &item->mMotion.mPos);
         item->mMotion.mPos.y += 0xee2;
         work->mEmitter =
             SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, 0xe, &item->mMotion.mPos);
@@ -422,7 +422,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
         right.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         right.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
         right.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-        func_01ff832c(sideSpeed, &right, &item->mMotion.mVelocity, &item->mMotion.mVelocity);
+        AddScaledVec3(sideSpeed, &right, &item->mMotion.mVelocity, &item->mMotion.mVelocity);
         random = MUL_FIXED12_ROUNDED_S64((s16) NextBubbleRandom(), 0xcd);
         item->mMotion.mVelocity.y = random + MUL_FIXED12_ROUNDED_S64(item->mMotion.mPos.y - 0x6000, 0x19a);
         func_020afbc4(item);

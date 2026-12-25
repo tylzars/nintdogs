@@ -20,7 +20,7 @@ static inline void func_ov005_0215ab98_inline2(struct DogObject *a0, s32 a1, Vec
     s32 v1;
 
     v1 = func_02028120(a0);
-    func_01ff832c(v1 * a1, a2, a3, &a0->mLookTargetPos);
+    AddScaledVec3(v1 * a1, a2, a3, &a0->mLookTargetPos);
 }
 
 void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2) {
@@ -199,7 +199,7 @@ void func_ov005_0215a408(struct DogObject *a0, s16 a1) {
     v2 = func_02028120(a0);
     v3 = MUL_FIXED12_ROUNDED(v2, 0x19a0);
     if (v1 < MUL_FIXED12_ROUNDED(v3, v3)) {
-        func_01ff832c(FX_Div(v3, FX_Sqrt(v1)), &b0, &a0->mUnk_2dc, &a0->mUnk_3c0[a1]);
+        AddScaledVec3(FX_Div(v3, FX_Sqrt(v1)), &b0, &a0->mUnk_2dc, &a0->mUnk_3c0[a1]);
     }
     func_02027ed0(a0, 5, 0xa);
     if (!(data_02159e94->mUnk_82.mFlags & 1)) {

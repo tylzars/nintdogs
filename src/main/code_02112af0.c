@@ -444,7 +444,7 @@ void func_02112cac(struct ItemObject *a0) {
     b12.x = a0->mMotion.mRotation.mRows[1].x;
     b12.y = v6;
     b12.z = v5;
-    func_01ff832c(0xc03, &b12, &a0->mMotion.mPos, &b0);
+    AddScaledVec3(0xc03, &b12, &a0->mMotion.mPos, &b0);
     v7 = v2->mUnk_04;
     v7->mUnk_20.x = b0.x + v7->mUnk_18->mHeader->mPositionOffset.x;
     v7->mUnk_20.y = b0.y + v7->mUnk_18->mHeader->mPositionOffset.y;

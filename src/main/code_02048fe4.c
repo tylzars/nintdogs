@@ -86,12 +86,12 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
         func_02027680(v11, &v5);
         func_0202766c(v11, &v6);
         func_02027658(v11, &v7);
-        func_01ff832c(0x5000, &v5, &a0->mPos, &a0->mFaceTargetPos);
+        AddScaledVec3(0x5000, &v5, &a0->mPos, &a0->mFaceTargetPos);
         if (v6.x * (v7.x - a0->mPos.x) + v6.z * (v7.z - a0->mPos.z) > 0) {
-            func_01ff832c(0x4000, &v6, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
+            AddScaledVec3(0x4000, &v6, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
             v9 = 1;
         } else {
-            func_01ff832c(-0x4000, &v6, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
+            AddScaledVec3(-0x4000, &v6, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
             v9 = 0;
         }
         v4 = func_02051220(v11, a0);

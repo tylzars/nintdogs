@@ -3,11 +3,11 @@
 #include "types.h"
 
 struct DogObject;
-void func_ov003_021734bc(struct DogObject *a0);
-void func_ov003_021733f4(struct DogObject *a0);
-void func_ov003_021733b8(struct DogObject *a0);
-void func_ov003_021732b4(struct DogObject *a0);
-void func_ov003_021731b0(struct DogObject *a0);
-void func_ov003_02173170(struct DogObject *a0);
-void func_ov003_021730b8(struct DogObject *a0);
-void func_ov003_02172ffc(struct DogObject *a0);
+void UpdateDogState944(struct DogObject *dog);
+void UpdateDogState945(struct DogObject *dog);
+void UpdateDogState946(struct DogObject *dog);
+void UpdateDogState947(struct DogObject *dog);
+void UpdateDogState948(struct DogObject *dog);
+void UpdateDogState949(struct DogObject *dog);
+void UpdateDogState950(struct DogObject *dog);
+void UpdateDogState951(struct DogObject *dog);

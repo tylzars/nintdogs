@@ -86,7 +86,7 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         b288.x = (&a0->mUnk_00)->x;
         b288.y = 0;
         b288.z = (&a0->mUnk_00)->z;
-        func_01ff832c(v35, &b276, &b288, &a0->mUnk_0c);
+        AddScaledVec3(v35, &b276, &b288, &a0->mUnk_0c);
         a0->mUnk_18.x = 0;
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
@@ -102,10 +102,10 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     v4 = func_01ffdb08(b6);
     func_02027540(v3, &b144);
     func_02027540(v4, &b156);
-    func_01ff832c(-(func_020b2af4(b4) + 0x2000), &b48, &b72, &b72);
-    func_01ff832c(func_020b2af4(b6) + 0x2000, &b48, &b84, &b84);
-    func_01ff832c(VEC_DotProduct(&b144, &b48) * 0x1e, &b48, &b72, &b72);
-    func_01ff832c(VEC_DotProduct(&b156, &b48) * 0x1e, &b48, &b84, &b84);
+    AddScaledVec3(-(func_020b2af4(b4) + 0x2000), &b48, &b72, &b72);
+    AddScaledVec3(func_020b2af4(b6) + 0x2000, &b48, &b84, &b84);
+    AddScaledVec3(VEC_DotProduct(&b144, &b48) * 0x1e, &b48, &b72, &b72);
+    AddScaledVec3(VEC_DotProduct(&b156, &b48) * 0x1e, &b48, &b84, &b84);
     VEC_Subtract(&b72, &b60, &b96);
     VEC_Subtract(&b84, &b60, &b108);
     b120 = b96;
@@ -126,8 +126,8 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     func_020b2b3c(&b8, &b10, &b60, &b24, &b36);
     func_020b2a54(func_01ffdb08(b8), &b180);
     func_020b2a54(func_01ffdb08(b10), &b192);
-    func_01ff832c(-func_020b2af4(b8), &b36, &b180, &b180);
-    func_01ff832c(func_020b2af4(b10), &b36, &b192, &b192);
+    AddScaledVec3(-func_020b2af4(b8), &b36, &b180, &b180);
+    AddScaledVec3(func_020b2af4(b10), &b36, &b192, &b192);
     VEC_Subtract(&b180, &b60, &b204);
     VEC_Subtract(&b192, &b60, &b216);
     b228 = b204;
@@ -146,7 +146,7 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     }
     v27 = FX_Div(v26, v25);
     VEC_Subtract(&b12, &b60, &b264);
-    func_01ff832c(VEC_Mag(&b264), &b24, &b60, &b12);
+    AddScaledVec3(VEC_Mag(&b264), &b24, &b60, &b12);
     v28 = FX_Div(v17, a2);
     if (v28 < v27) {
         v28 = v27;
@@ -193,14 +193,14 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Item
 
     if (a5) {
         v1 = a5->mRadius + 0x1000;
-        func_01ff832c(-v1, a4, &a5->mMotion.mPos, a0);
-        func_01ff832c(v1, a4, &a5->mMotion.mPos, a1);
+        AddScaledVec3(-v1, a4, &a5->mMotion.mPos, a0);
+        AddScaledVec3(v1, a4, &a5->mMotion.mPos, a1);
         v2 = VEC_DotProduct(&a5->mMotion.mVelocity, a4);
         v3 = MUL_FIXED12_ROUNDED(v2, 0x3c000);
         if (v3 > 0) {
-            func_01ff832c(v3, a4, a1, a1);
+            AddScaledVec3(v3, a4, a1, a1);
         } else {
-            func_01ff832c(v3, a4, a0, a0);
+            AddScaledVec3(v3, a4, a0, a0);
         }
         VEC_Subtract(a0, a2, &b52);
         v4 = VEC_DotProduct(&b52, a4);
@@ -218,16 +218,16 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Item
             func_020b2a54(v9, &b4);
             func_02027540(v9, &b16);
             v10 = func_020b2af4(v8) + 0x1000;
-            func_01ff832c(-v10, a4, &b4, &b28);
-            func_01ff832c(v10, a4, &b4, &b40);
+            AddScaledVec3(-v10, a4, &b4, &b28);
+            AddScaledVec3(v10, a4, &b4, &b40);
             v11 = VEC_DotProduct(&b16, a4);
             v12 = MUL_FIXED12_ROUNDED(v11, 0x1e000);
             if (v12 > 0) {
                 v13 = &b40;
-                func_01ff832c(v12, a4, v13, v13);
+                AddScaledVec3(v12, a4, v13, v13);
             } else {
                 v14 = &b28;
-                func_01ff832c(v12, a4, v14, v14);
+                AddScaledVec3(v12, a4, v14, v14);
             }
             VEC_Subtract(&b28, a2, &b76);
             v15 = VEC_DotProduct(&b76, a4);
@@ -329,7 +329,7 @@ void func_020b6a24(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, struct ItemObject 
     v22 = VEC_DotProduct(&b176, &b32) > 0 ? VEC_DotProduct(&b176, &b32) : -VEC_DotProduct(&b176, &b32);
     v23 = FX_Div(v22, v21);
     VEC_Subtract(&b8, &b56, &b236);
-    func_01ff832c(VEC_Mag(&b236), &b20, &b56, &b8);
+    AddScaledVec3(VEC_Mag(&b236), &b20, &b56, &b8);
     v24 = FX_Div(v15, a2);
     if (v24 < v23) {
         v24 = v23;

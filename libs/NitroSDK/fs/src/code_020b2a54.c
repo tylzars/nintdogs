@@ -383,7 +383,7 @@ void func_020b4754(struct Unk020b8774B *a0, struct Motion *a1) {
     b12.x = a0->mUnk_00.x;
     b12.y = 0;
     b12.z = a0->mUnk_00.z;
-    func_01ff832c(v3, &b0, &b12, &a0->mUnk_0c);
+    AddScaledVec3(v3, &b0, &b12, &a0->mUnk_0c);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
@@ -427,7 +427,7 @@ void func_020b450c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     b12.x = a0->mUnk_00.x;
     b12.y = 0;
     b12.z = a0->mUnk_00.z;
-    func_01ff832c(v3, &b0, &b12, &a0->mUnk_0c);
+    AddScaledVec3(v3, &b0, &b12, &a0->mUnk_0c);
     v4 = 0;
     a0->mUnk_18.x = v4;
     a0->mUnk_18.y = 0x1000;
@@ -503,7 +503,7 @@ void func_020b43d0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
     b12.y = 0;
     b12.x = v4;
     b12.z = a0->mUnk_00.z;
-    func_01ff832c(v3, &b0, &b12, &a0->mUnk_0c);
+    AddScaledVec3(v3, &b0, &b12, &a0->mUnk_0c);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
@@ -760,11 +760,11 @@ void func_020b3b60(struct Unk020b8774B *a0, s32 a1, s32 a2) {
     v6 = FX_SinCosTable_;
     MTX_RotY43_(&b48, v6[v4 >> 4 << 1], v6[(v4 >> 4 << 1) + 1]);
     v7 = &b0;
-    func_01ff810c(v7, &b48, v7);
+    ConcatMtx43(v7, &b48, v7);
     v8 = FX_SinCosTable_;
     MTX_RotZ43_(&b48, v8[v5 >> 4 << 1], v8[(v5 >> 4 << 1) + 1]);
     v9 = &b0;
-    func_01ff810c(v9, &b48, v9);
+    ConcatMtx43(v9, &b48, v9);
     v10 = b0.mRows[2].x;
     a0->mUnk_0c.x = v1->mUnk_08.x + MUL_FIXED12_ROUNDED(a2, v10);
     v11 = b0.mRows[2].y;
@@ -806,7 +806,7 @@ void func_020b3a08(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     b12.y = 0;
     b12.x = v4;
     b12.z = a0->mUnk_00.z;
-    func_01ff832c(v3, &b0, &b12, &a0->mUnk_0c);
+    AddScaledVec3(v3, &b0, &b12, &a0->mUnk_0c);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
@@ -850,7 +850,7 @@ void func_020b382c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     b12.y = 0;
     b12.x = v5;
     b12.z = a1->mVelocity.z;
-    func_01ff832c(v3, &b0, &b12, &a0->mUnk_00);
+    AddScaledVec3(v3, &b0, &b12, &a0->mUnk_00);
     v7 = func_02028120(v2);
     a0->mUnk_00.y = data_0213ecec + MUL_FIXED12_ROUNDED(data_0213ecf0, v7);
     v8 = data_0213ece8;
@@ -863,7 +863,7 @@ void func_020b382c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     b36.y = 0;
     b36.x = v10;
     b36.z = a1->mVelocity.z;
-    func_01ff832c(v8, &b24, &b36, &a0->mUnk_0c);
+    AddScaledVec3(v8, &b24, &b36, &a0->mUnk_0c);
     a0->mUnk_0c.y = data_0213ece4;
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
@@ -897,9 +897,9 @@ void func_020b3708(struct Unk020b8774B *a0, struct ItemObject *a1) {
         b0.y /= 2;
         NormalizeVecUnlessTiny_inline2(&b0);
     }
-    func_01ff832c(data_0213ecdc, &b0, &b24, &a0->mUnk_00);
-    func_01ff832c(data_0213ecd8, &b12, &a0->mUnk_00, &a0->mUnk_00);
-    func_01ff832c(data_0213ecd4, &b0, &b24, &a0->mUnk_0c);
+    AddScaledVec3(data_0213ecdc, &b0, &b24, &a0->mUnk_00);
+    AddScaledVec3(data_0213ecd8, &b12, &a0->mUnk_00, &a0->mUnk_00);
+    AddScaledVec3(data_0213ecd4, &b0, &b24, &a0->mUnk_0c);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
@@ -941,9 +941,9 @@ void func_020b35b4(struct Unk020b8774B *a0, struct ItemObject *a1) {
         b12.x = 0;
         b12.y = 0x1000;
         b12.z = 0;
-        func_01ff832c(v6, &b0, v3, &a0->mUnk_00);
-        func_01ff832c(data_0213ecc8, &b12, &a0->mUnk_00, &a0->mUnk_00);
-        func_01ff832c(data_0213ecc4, &b0, &b24, &a0->mUnk_0c);
+        AddScaledVec3(v6, &b0, v3, &a0->mUnk_00);
+        AddScaledVec3(data_0213ecc8, &b12, &a0->mUnk_00, &a0->mUnk_00);
+        AddScaledVec3(data_0213ecc4, &b0, &b24, &a0->mUnk_0c);
     }
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
@@ -963,7 +963,7 @@ void func_020b34c8(struct Unk020b8774B *a0, s32 a1) {
         func_020b2a54(v1, &b12);
         VEC_Subtract(&b0, &b12, &b24);
         func_020c2c3c(&b24, 0x1e000);
-        func_01ff832c(0x800, &b24, &b12, &a0->mUnk_0c);
+        AddScaledVec3(0x800, &b24, &b12, &a0->mUnk_0c);
     } else {
         a0->mUnk_0c = ((struct Unk020b3b60Z *) func_0200c488(0, 0))->mUnk_08;
     }
@@ -1138,7 +1138,7 @@ void func_020b2ea8(struct Unk020b8774B *a0, s32 a1) {
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v5, v4);
     v6 = data_0213ec4c;
     v7 = func_02028120(v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v7, v6), &b0, &a0->mUnk_0c, &a0->mUnk_0c);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v7, v6), &b0, &a0->mUnk_0c, &a0->mUnk_0c);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
@@ -1292,5 +1292,5 @@ void func_020b2a54(struct DogObject *a0, Vec3 *a1) {
     a1->y += MUL_FIXED12_ROUNDED(v2, v1);
     v3 = data_0213ec3c;
     v4 = func_02028120(a0);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v4, v3), &b0, a1, a1);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, v3), &b0, a1, a1);
 }

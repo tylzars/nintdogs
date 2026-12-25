@@ -230,7 +230,7 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
     } else {
         a0->mUnk_00.mModelFlags |= 1;
     }
-    func_01ffe160(a0);
+    UpdateModelAnims(a0);
 }
 
 void func_ov004_0216c204(struct DogObject *a0) {

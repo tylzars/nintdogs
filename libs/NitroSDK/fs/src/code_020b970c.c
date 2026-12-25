@@ -77,22 +77,22 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk021555f4 *a1) {
     v7 = gKeyState.mDown;
     if ((u16) (v7 & 0x100) != 0) {
         if ((u16) (v7 & 0x40) != 0) {
-            func_01ff832c(0x400, &b0, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(0x400, &b0, &v2->mUnk_00, &v2->mUnk_00);
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            func_01ff832c(-0x400, &b0, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(-0x400, &b0, &v2->mUnk_00, &v2->mUnk_00);
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            func_01ff832c(0x400, &b12, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(0x400, &b12, &v2->mUnk_00, &v2->mUnk_00);
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            func_01ff832c(-0x400, &b12, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(-0x400, &b12, &v2->mUnk_00, &v2->mUnk_00);
         }
         if ((u16) (gKeyState.mDown & 0x400) != 0) {
-            func_01ff832c(0x400, &b24, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(0x400, &b24, &v2->mUnk_00, &v2->mUnk_00);
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
-            func_01ff832c(-0x400, &b24, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(-0x400, &b24, &v2->mUnk_00, &v2->mUnk_00);
         }
     } else {
         if ((u16) (v7 & 0x20) != 0) {

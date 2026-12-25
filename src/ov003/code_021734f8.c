@@ -102,7 +102,7 @@ void func_ov003_0217c568(struct DogObject *a0) {
             b20.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
             b20.y = v13;
             b20.z = v14;
-            func_01ff832c(-0x5000, &b20, v12, v12);
+            AddScaledVec3(-0x5000, &b20, v12, v12);
         }
         func_0203910c(a0);
         v15 = func_02037130(a0, 0x313);
@@ -138,7 +138,7 @@ void func_ov003_0217c568(struct DogObject *a0) {
         func_0202d3cc(a0);
     }
     if (v2 != 0 || v3 != 0) {
-        func_ov003_0217cd3c(a0);
+        UpdateDogFaceByCondition(a0);
     } else {
         func_020394f8(a0);
     }
@@ -2066,7 +2066,7 @@ s32 func_ov003_02177a60(struct DogObject *a0) {
         b12.z = v3;
         v4 = func_02028120(a0);
         v5 = &b12;
-        func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0x19a), v5, &a0->mUnk_2e8, v5);
+        AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0x19a), v5, &a0->mUnk_2e8, v5);
         GetTouchPointFacingCamera(data_0214da80, &a0->mLookTargetPos, &b12);
         v6 = func_02028120(a0);
         a0->mLookTargetPos.y += MUL_FIXED12_ROUNDED(v6, 0x802);
@@ -2162,7 +2162,7 @@ void func_ov003_0217758c(struct DogObject *a0) {
                 }
             } else {
                 if (v2 == 0) {
-                    func_01ff832c(func_02028120(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
+                    AddScaledVec3(func_02028120(a0) << 2, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
                 }
                 func_0203e5ac(a0, 0, 0x8d);
                 if (PickRandomBelow_inline(0x96) == 0) {
@@ -2213,7 +2213,7 @@ void func_ov003_02177408(struct DogObject *a0) {
     b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b32.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b32.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    func_01ff832c(0x5000, &b32, &a0->mPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0x5000, &b32, &a0->mPos, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
     func_ov003_02177c58(a0, 0, 0x1ff, 1, 1, 1, 1, a0->mStateFrames > 0xb4, 0x30, 0, 5, 5);
 }
@@ -2226,7 +2226,7 @@ void func_ov003_02177348(struct DogObject *a0) {
     b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b32.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b32.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    func_01ff832c(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
     func_ov003_02177c58(a0, 0, 0x1ff, 1, 1, 1, 1, a0->mStateFrames > 0x96, 0x30, 0, 5, 5);
 }
@@ -2321,7 +2321,7 @@ void func_ov003_02176e10(struct DogObject *a0, s32 a1) {
                     if (a1 != 0) {
                         func_ov003_0216bda8(a0);
                     } else {
-                        func_ov003_0216bcb0(a0);
+                        SetDogRandomFarFaceTarget(a0);
                     }
                     a0->mUnk_46c = 2;
                 }
@@ -2387,7 +2387,7 @@ void func_ov003_02176bdc(struct DogObject *a0) {
     b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b32.y = v1;
     b32.z = v2;
-    func_01ff832c(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
     func_02022b6c(a0);
     v3 = 0;
@@ -2441,7 +2441,7 @@ void func_ov003_021766e8(struct DogObject *a0) {
         b32.z = v3;
         v4 = func_02028120(a0);
         v5 = &b32;
-        func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0x19a), v5, &a0->mUnk_2e8, v5);
+        AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0x19a), v5, &a0->mUnk_2e8, v5);
         GetTouchPointFacingCamera(data_0214da80, &a0->mLookTargetPos, &b32);
         v6 = func_02028120(a0);
         a0->mLookTargetPos.y += MUL_FIXED12_ROUNDED(v6, 0x802);
@@ -2532,7 +2532,7 @@ void func_ov003_02176358(struct DogObject *a0) {
     v4 = 0x3c;
     v5 = func_02028120(a0);
     v6 = &b44;
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(v5, 0x1338), v6, &a0->mUnk_2dc, v6);
+    AddScaledVec3(MUL_FIXED12_ROUNDED_S64(v5, 0x1338), v6, &a0->mUnk_2dc, v6);
     GetTouchPointFacingCamera(data_0214da80, &b32, &b44);
     v7 = func_02028120(a0);
     b32.y += MUL_FIXED12_ROUNDED_S64(v7, 0x802);
@@ -2629,7 +2629,7 @@ void func_ov003_02175ff8(struct DogObject *a0) {
     b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b32.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b32.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    func_01ff832c(0x5000, &b32, &a0->mPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0x5000, &b32, &a0->mPos, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
     v4 = a0->mNextAnimIds[0];
     if (v4 != 0x1e3 && v4 != 0x1e4) {
@@ -2760,7 +2760,7 @@ void func_ov003_02175aa4(struct DogObject *a0) {
     b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b32.y = v1;
     b32.z = v2;
-    func_01ff832c(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
     v3 = 0;
     if (a0->mStateFrames > 0xc8) {
         if (PickRandomBelow_inline(0x64) == 0) {
@@ -2778,7 +2778,7 @@ void func_ov003_021759e8(struct DogObject *a0) {
     b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b32.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b32.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    func_01ff832c(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
     func_ov003_02177c58(a0, 0, 0x1ff, 1, 1, 1, 1, a0->mStateFrames > 0x96, 0x30, 0, 1, 1);
 }
@@ -2796,7 +2796,7 @@ void func_ov003_021758dc(struct DogObject *a0) {
     b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b32.y = v1;
     b32.z = v2;
-    func_01ff832c(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0x1000, &b32, &a0->mLookTargetPos, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
     func_02022b6c(a0);
     v3 = 0;
@@ -3117,19 +3117,19 @@ s32 func_ov003_021747b4(struct DogObject *a0) {
     v4.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     v4.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v5 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_00.mTarget;
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0x5000), &v4, &v5, &v6);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x2000), &v4, &v5, &v7);
+    AddScaledVec3(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0x5000), &v4, &v5, &v6);
+    AddScaledVec3(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x2000), &v4, &v5, &v7);
     v8.x = 0;
     v8.y = 0x10000;
     v8.z = 0;
-    func_01ff832c(-0x1000, &v2, &v8, &v8);
+    AddScaledVec3(-0x1000, &v2, &v8, &v8);
     GetTouchPointOnPlane(data_0214da80, &v1, &v6, &v8);
     GetTouchPointOnPlane(data_0214da80, &a0->mLookTargetPos, &v7, &v8);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x3800), &v4, &v1, &v1);
-    func_01ff832c((s32) (((1 - (s64) func_02028120(a0)) * 0x800) >> 12), &v2, &v1, &v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0xf000), &v4, &a0->mLookTargetPos, &a0->mLookTargetPos);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0x1000), &v3, &a0->mLookTargetPos, &a0->mLookTargetPos);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x1800), &v2, &v1, &a0->mMoveTargetPos);
+    AddScaledVec3(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x3800), &v4, &v1, &v1);
+    AddScaledVec3((s32) (((1 - (s64) func_02028120(a0)) * 0x800) >> 12), &v2, &v1, &v1);
+    AddScaledVec3(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0xf000), &v4, &a0->mLookTargetPos, &a0->mLookTargetPos);
+    AddScaledVec3(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0x1000), &v3, &a0->mLookTargetPos, &a0->mLookTargetPos);
+    AddScaledVec3(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x1800), &v2, &v1, &a0->mMoveTargetPos);
     func_0203910c(a0);
     func_02037130(a0, 0x200);
     a0->mUnk_390 = v1;
@@ -3148,7 +3148,7 @@ s32 func_ov003_021747b4(struct DogObject *a0) {
             v19 = -MUL_FIXED12_ROUNDED_S64(v19, v14);
             v18 = &v2;
         } else {
-            v19 = func_01ff8958(v17 - v16, v17);
+            v19 = DivideUnlessZero(v17 - v16, v17);
             v19 = MUL_FIXED12_ROUNDED_S64(v19, v14);
             v18 = &v9;
         }
@@ -3443,7 +3443,7 @@ s32 func_ov003_021734f8(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s3
         } else {
             b40 = data_02159e94->mUnk_9c;
         }
-        func_01ff832c(func_02028120(a0) * -3, &b52, &b40, &a0->mMoveTargetPos);
+        AddScaledVec3(func_02028120(a0) * -3, &b52, &b40, &a0->mMoveTargetPos);
         a0->mLookTargetPos.x = b40.x;
         a0->mLookTargetPos.y =
             MUL_FIXED12_ROUNDED_S64(a0->mMoveTargetPos.y, 0x3000) + MUL_FIXED12_ROUNDED_S64(v6, -0x8000);
@@ -3518,7 +3518,7 @@ s32 func_ov003_021734f8(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s3
             v9 = SquareFixed_inline(b112.x) + SquareFixed_inline(b112.z);
             if (v9 > SquareFixed_inline(v10)) {
                 v9 = FX_Sqrt(v9);
-                v9 = func_01ff8958(v9 - v10, v9);
+                v9 = DivideUnlessZero(v9 - v10, v9);
                 if (a7 == 0) {
                     a0->mVelocity.x += MUL_FIXED12_ROUNDED_S64(b112.x, (v9 >> 5));
                     a0->mVelocity.z += MUL_FIXED12_ROUNDED_S64(b112.z, (v9 >> 5));

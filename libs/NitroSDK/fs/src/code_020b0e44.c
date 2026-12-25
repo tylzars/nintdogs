@@ -335,7 +335,7 @@ void func_020b103c(struct ItemObject *a0, Vec3 *a1, s32 a2, s32 a3) {
     func_020b15c0_inline(&b12, &b12);
     b12.y = 0;
     func_020a9624(&b0, &b12, v5, &a0->mMotion.mVelocity);
-    func_01ff832c(0xa4, &b12, &a0->mMotion.mVelocity, &a0->mMotion.mVelocity);
+    AddScaledVec3(0xa4, &b12, &a0->mMotion.mVelocity, &a0->mMotion.mVelocity);
     if (a0->mStatus.mActiveFrames == 0x3c) {
         a0->mStatus.mActiveFrames = 0;
     }

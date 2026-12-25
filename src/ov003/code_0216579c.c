@@ -73,7 +73,7 @@ void func_ov003_02165a78(struct DogObject *a0) {
     v2 = a0->mMoveTargetPos.z;
     v1 = a0->mMoveTargetPos.x;
     v3 = data_02159e78->mUnk_0c;
-    v4 = func_01ff8958(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
+    v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
     v5 = a0->mMoveTargetPos.x;
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
     v6 = a0->mMoveTargetPos.z;
@@ -98,7 +98,7 @@ void func_ov003_02165984(struct DogObject *a0) {
     v2 = a0->mMoveTargetPos.z;
     v1 = a0->mMoveTargetPos.x;
     v3 = data_02159e78->mUnk_0c;
-    v4 = func_01ff8958(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
+    v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
     v5 = a0->mMoveTargetPos.x;
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
     v6 = a0->mMoveTargetPos.z;
@@ -123,7 +123,7 @@ void func_ov003_02165890(struct DogObject *a0) {
     v2 = a0->mMoveTargetPos.z;
     v1 = a0->mMoveTargetPos.x;
     v3 = data_02159e78->mUnk_0c;
-    v4 = func_01ff8958(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
+    v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
     v5 = a0->mMoveTargetPos.x;
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
     v6 = a0->mMoveTargetPos.z;
@@ -148,7 +148,7 @@ void func_ov003_0216579c(struct DogObject *a0) {
     v2 = a0->mMoveTargetPos.z;
     v1 = a0->mMoveTargetPos.x;
     v3 = data_02159e78->mUnk_0c;
-    v4 = func_01ff8958(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
+    v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
     v5 = a0->mMoveTargetPos.x;
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
     v6 = a0->mMoveTargetPos.z;

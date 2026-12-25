@@ -240,7 +240,7 @@ void func_020c2be8(MtxFx43 *a0, const void *a1, s32 a2) {
 
     v1 = FX_SinCosTable_;
     MTX_RotAxis43(&b0, a1, v1[a2 >> 4 << 1], v1[(a2 >> 4 << 1) + 1]);
-    func_01ff810c(&b0, a0, a0);
+    ConcatMtx43(&b0, a0, a0);
 }
 
 s32 func_020c2b8c(s16 a0) {

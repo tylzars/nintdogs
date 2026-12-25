@@ -81,7 +81,7 @@ void func_0204dd00(struct DogObject *a0, void *a1, s32 a2, s32 a3, s32 a4) {
                 a0->mVelocity.z += MulFixedRounded_inline(v2, 0x29);
             }
             func_02039128(a0);
-            func_01ff832c(-0x4000, &b2, &a0->mPos, &a0->mFaceTargetPos);
+            AddScaledVec3(-0x4000, &b2, &a0->mPos, &a0->mFaceTargetPos);
             func_02037130(a0, 0x300);
             if (v3 > func_02028114(a0) * 25) {
                 func_0203e5ac(a0, 0, 0x12);

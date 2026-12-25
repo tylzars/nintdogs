@@ -66,9 +66,9 @@ void func_ov005_0215ffbc(struct Unk02081174 *a0) {
     b84.y = v2;
     b84.z = v3;
     v4 = func_02028120(v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0xe66), &b84, &b0, &b12);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0xe66), &b84, &b0, &b12);
     v5 = func_02028120(v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v5, -0xe66), &b84, &b0, &b24);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v5, -0xe66), &b84, &b0, &b24);
     SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     v6 = func_02028120(v1);
     a0->mUnk_44 = MUL_FIXED12_ROUNDED(v6, 0xe66);
@@ -96,9 +96,9 @@ void func_ov005_0215fe98(struct Unk02081174 *a0) {
     b84.y = v2;
     b84.z = v3;
     v4 = func_02028120(v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v4, 0xc00), &b84, &b0, &b12);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0xc00), &b84, &b0, &b12);
     v5 = func_02028120(v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v5, -0xc00), &b84, &b0, &b24);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v5, -0xc00), &b84, &b0, &b24);
     SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     a0->mUnk_44 = (s16) func_02028120(v1);
     a0->mUnk_54 = (s16) func_02028120(v1);

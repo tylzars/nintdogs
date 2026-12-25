@@ -246,7 +246,7 @@ void func_020a74b8(struct ItemObject *a0) {
                       (u16) (data_027c0bbc.mUnk_00 | (data_027c0bbc.mUnk_01 << 5) | (data_027c0bbc.mUnk_02 << 0xa)));
     }
     a0->mPrevPos = a0->mMotion.mPos;
-    func_01ffe160(a0);
+    UpdateModelAnims(a0);
 }
 
 void func_020a7490(struct ItemObject *a0) {
@@ -256,7 +256,7 @@ void func_020a7490(struct ItemObject *a0) {
     if (v1 != 0) {
         v1(a0);
     }
-    func_01ffdfe4(a0);
+    DrawModelObject(a0);
 }
 
 void func_020a7470(struct ItemObject *a0) {

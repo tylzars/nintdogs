@@ -8,7 +8,7 @@
 #include "ov003/code_02189794.h"
 
 static inline void func_ov003_0217fa7c_inline3(struct DogObject *a0, s32 a1) {
-    func_ov003_0217f694_inline2(a0);
+    UpdateDogTouch569(a0);
     func_0202f694(a0);
     if (func_0203535c(a0) == 0) {
         return;

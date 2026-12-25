@@ -34,11 +34,11 @@ void func_020af294(struct ItemObject *a0) {
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    func_01ff832c(0x3000, &b12, &b0, &b12);
+    AddScaledVec3(0x3000, &b12, &b0, &b12);
     b12.y = 0;
     for (v2 = 0; v2 < 11; v2++) {
         VEC_Subtract(&b12, &b0, &b24);
-        func_01ff832c((s32) ((u32) v2 << 0xc) / 11, &b24, &b0, &v1->mUnk_00[v2]);
+        AddScaledVec3((s32) ((u32) v2 << 0xc) / 11, &b24, &b0, &v1->mUnk_00[v2]);
         v1->mUnk_84[v2].x = 0;
         v1->mUnk_84[v2].y = 0;
         v1->mUnk_84[v2].z = 0;

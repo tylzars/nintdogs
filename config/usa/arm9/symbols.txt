@@ -6440,7 +6440,7 @@ data_0212c9dc kind:data(any) addr:0x0212c9dc
 data_02130384 kind:data(any) addr:0x02130384
 data_021304b0 kind:data(any) addr:0x021304b0
 data_02130da4 kind:data(any) addr:0x02130da4
-data_02130dbc kind:data(any) addr:0x02130dbc
+gPivotElementIndices kind:data(any) addr:0x02130dbc
 gDaysInMonth kind:data(any) addr:0x02130de0
 gTrainerRankMaxPoints kind:data(any) addr:0x02130e14
 gSaveBlockInfos kind:data(any) addr:0x02130e50

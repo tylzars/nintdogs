@@ -31,7 +31,7 @@ void func_020ba16c(struct Unk020b8774B *a0, struct Unk020b8774B *a1, struct Unk0
     a0->mUnk_18.x = a1->mUnk_18.x + MUL_FIXED12_ROUNDED(a4, a2->mUnk_18.x - a1->mUnk_18.x);
     a0->mUnk_18.y = a1->mUnk_18.y + MUL_FIXED12_ROUNDED(a4, a2->mUnk_18.y - a1->mUnk_18.y);
     a0->mUnk_18.z = a1->mUnk_18.z + MUL_FIXED12_ROUNDED(a4, a2->mUnk_18.z - a1->mUnk_18.z);
-    if (func_01ff89d0_inline(&a0->mUnk_18) == 0) {
+    if (TryNormalizeVec3_inline(&a0->mUnk_18) == 0) {
         a0->mUnk_18 = a2->mUnk_18;
     }
     a0->mUnk_24 = func_020b8384(a1->mUnk_24, a2->mUnk_24, a5, 23);

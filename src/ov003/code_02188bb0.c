@@ -72,9 +72,9 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
             SetVec3_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                            NNS_G3dGlb.mCameraMtx.mRows[2].y);
             a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-            func_01ff832c(v7 != 0 ? -0x5000 : 0x5000, &b0, &a0->mLookTargetPos, &a0->mLookTargetPos);
+            AddScaledVec3(v7 != 0 ? -0x5000 : 0x5000, &b0, &a0->mLookTargetPos, &a0->mLookTargetPos);
             v11 = &a0->mLookTargetPos;
-            func_01ff832c(0x1000, &b12, v11, v11);
+            AddScaledVec3(0x1000, &b12, v11, v11);
             if (a0->mLookMode != 0) {
                 v12 = v7 != 0 ? 0x6000 : -0x6000;
                 a0->mUnk_12e = v12;

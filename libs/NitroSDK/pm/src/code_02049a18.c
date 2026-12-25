@@ -297,14 +297,14 @@ void func_02049a18(struct DogObject *a0) {
         func_02027658(v1, &b24);
         func_02027608(v1, &a0->mMoveTargetPos);
         func_02027644(v1, &a0->mLookTargetPos);
-        func_01ff832c(0x5000, &b0, &a0->mPos, &a0->mFaceTargetPos);
+        AddScaledVec3(0x5000, &b0, &a0->mPos, &a0->mFaceTargetPos);
         if (b12.x * (b24.x - a0->mPos.x) + b12.z * (b24.z - a0->mPos.z) > 0) {
             v2 = &a0->mFaceTargetPos;
-            func_01ff832c(0x4000, &b12, v2, v2);
+            AddScaledVec3(0x4000, &b12, v2, v2);
             v3 = 1;
         } else {
             v4 = &a0->mFaceTargetPos;
-            func_01ff832c(-0x4000, &b12, v4, v4);
+            AddScaledVec3(-0x4000, &b12, v4, v4);
             v3 = 0;
         }
         v5 = MUL_FIXED12_ROUNDED(func_02028120(v1), -0xc00);

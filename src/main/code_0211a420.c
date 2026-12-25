@@ -189,9 +189,9 @@ void RotateItemView3dModel(void) {
     MTX_RotX43_(&pitchMtx, pitchTable[(u16) pitch >> 4 << 1], pitchTable[((u16) pitch >> 4 << 1) + 1]);
     yawTable = FX_SinCosTable_;
     MTX_RotY43_(&yawMtx, yawTable[(u16) yaw >> 4 << 1], yawTable[((u16) yaw >> 4 << 1) + 1]);
-    func_01ff810c(&yawMtx, matrix, matrix);
+    ConcatMtx43(&yawMtx, matrix, matrix);
     matrixCopy = *matrix;
-    func_01ff810c(matrix, &pitchMtx, matrix);
+    ConcatMtx43(matrix, &pitchMtx, matrix);
     if (matrix->mRows[1].y < 0xc00) {
         *matrix = matrixCopy;
     }

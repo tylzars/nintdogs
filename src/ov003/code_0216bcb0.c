@@ -7,24 +7,25 @@
 #include "code_02074848.h"
 #include "code_020142a4.h"
 
-void func_ov003_0216bcb0(struct DogObject *a0) {
-    s32 v5;
-    void *v12;
-    Vec3 b0;
-    Vec3 b12;
+// Picks a face target to one side of the dog, away from the camera.
+void SetDogRandomFarFaceTarget(struct DogObject *dog) {
+    s32 sideSteps;
+    void *target;
+    Vec3 right;
+    Vec3 look;
 
-    v5 = PickRandomBelow_inline(0x78) + 0x1e;
+    sideSteps = PickRandomBelow_inline(0x78) + 0x1e;
     if (PickRandomBelow_inline(2) != 0) {
-        v5 = -v5;
+        sideSteps = -sideSteps;
     }
-    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    func_02039128(a0);
-    func_01ff832c(v5 * 0xfffffe66, &b0, &a0->mPos, &a0->mFaceTargetPos);
-    v12 = &a0->mFaceTargetPos;
-    func_01ff832c(0xffff0fc4, &b12, v12, v12);
+    right.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    right.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    right.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    look.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    look.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    look.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    func_02039128(dog);
+    AddScaledVec3(sideSteps * 0xfffffe66, &right, &dog->mPos, &dog->mFaceTargetPos);
+    target = &dog->mFaceTargetPos;
+    AddScaledVec3(0xffff0fc4, &look, target, target);
 }

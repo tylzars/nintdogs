@@ -111,7 +111,7 @@ void UpdateHeliFlight(struct ItemObject *item) {
     keys = gKeyState.mDown;
     if ((u16) (keys & 0x40) != 0) {
         lowerVec = &front;
-        func_01ff832c(-steer, &upAxis, lowerVec, lowerVec);
+        AddScaledVec3(-steer, &upAxis, lowerVec, lowerVec);
     } else {
         lowY = front.y;
         if (lowY < -0x14) {
@@ -120,7 +120,7 @@ void UpdateHeliFlight(struct ItemObject *item) {
     }
     if ((u16) (gKeyState.mDown & 0x80) != 0) {
         raiseVec = &front;
-        func_01ff832c(steer, &upAxis, raiseVec, raiseVec);
+        AddScaledVec3(steer, &upAxis, raiseVec, raiseVec);
     } else {
         highY = front.y;
         if (highY > 0x14) {
@@ -137,11 +137,11 @@ void UpdateHeliFlight(struct ItemObject *item) {
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
         minusVec = &front;
-        func_01ff832c(-steer << 1, &side, minusVec, minusVec);
+        AddScaledVec3(-steer << 1, &side, minusVec, minusVec);
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
         plusVec = &front;
-        func_01ff832c(steer << 1, &side, plusVec, plusVec);
+        AddScaledVec3(steer << 1, &side, plusVec, plusVec);
     }
     drop = 0x1000 - lift;
     rise = MUL_FIXED12_ROUNDED_S64(lift, 6);

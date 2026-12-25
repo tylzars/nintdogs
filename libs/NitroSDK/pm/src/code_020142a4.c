@@ -1554,7 +1554,7 @@ void func_0201db2c(struct DogObject *a0) {
     a0->mWinkKind = 4;
     func_02026bc0(a0);
     func_02025ba0(a0);
-    v1 = func_01ff8930(func_02028120(a0));
+    v1 = InvertUnlessZero(func_02028120(a0));
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xc0);
     func_0202bdcc(a0);
     func_02023644(a0, 0x26, 1);
@@ -1576,7 +1576,7 @@ void func_0201da3c(struct DogObject *a0) {
     a0->mWinkKind = 4;
     func_02026bc0(a0);
     func_02025ba0(a0);
-    v1 = func_01ff8930(func_02028120(a0));
+    v1 = InvertUnlessZero(func_02028120(a0));
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xc0);
     func_0202bdcc(a0);
     func_02023644(a0, 0x26, 2);
@@ -4715,7 +4715,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
         case 0x18:
             break;
         default:
-            func_01ff810c(a1, &v1->mWorldMtx, a1);
+            ConcatMtx43(a1, &v1->mWorldMtx, a1);
             v3 = a1->mRows[3].z;
             v4 = a1->mRows[3].y;
             v1->mUnk_2c4.x = a1->mRows[3].x;
@@ -4733,7 +4733,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
             b68.z = v7;
             VEC_Subtract(&v1->mUnk_39c, &v1->mUnk_2c4, &b92);
             v9 = &b56;
-            func_01ff832c(0x400, &b92, v9, v9);
+            AddScaledVec3(0x400, &b92, v9, v9);
             v10 = v1->mUnk_95;
             switch (v10) {
                 case 0:
@@ -4741,7 +4741,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v12 = func_02028120(v1);
                     if (v11 < v12) {
                         v13 = &b56;
-                        func_01ff832c(v12 - v11, &v1->mFrontAxis, v13, v13);
+                        AddScaledVec3(v12 - v11, &v1->mFrontAxis, v13, v13);
                     }
                     break;
                 case 4:
@@ -4749,7 +4749,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v15 = func_02028120(v1) << 2;
                     if (v14 < v15) {
                         v16 = &b56;
-                        func_01ff832c(v15 - v14, &v1->mFrontAxis, v16, v16);
+                        AddScaledVec3(v15 - v14, &v1->mFrontAxis, v16, v16);
                     }
                     break;
                 case 5:
@@ -4757,13 +4757,13 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v18 = func_02028120(v1);
                     if (v17 < v18) {
                         v19 = &b56;
-                        func_01ff832c(v18 - v17, &v1->mSideAxis, v19, v19);
+                        AddScaledVec3(v18 - v17, &v1->mSideAxis, v19, v19);
                     }
                     v20 = VEC_DotProduct(&v1->mFrontAxis, &b56);
                     v21 = func_02028120(v1) << 2;
                     if (v20 < v21) {
                         v22 = &b56;
-                        func_01ff832c(v21 - v20, &v1->mFrontAxis, v22, v22);
+                        AddScaledVec3(v21 - v20, &v1->mFrontAxis, v22, v22);
                     }
                     break;
                 case 6:
@@ -4771,31 +4771,31 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v24 = func_02028120(v1);
                     if (v23 > -v24) {
                         v25 = &b56;
-                        func_01ff832c(-(v23 + v24), &v1->mSideAxis, v25, v25);
+                        AddScaledVec3(-(v23 + v24), &v1->mSideAxis, v25, v25);
                     }
                     v26 = VEC_DotProduct(&v1->mFrontAxis, &b56);
                     v27 = func_02028120(v1) << 2;
                     if (v26 < v27) {
                         v28 = &b56;
-                        func_01ff832c(v27 - v26, &v1->mFrontAxis, v28, v28);
+                        AddScaledVec3(v27 - v26, &v1->mFrontAxis, v28, v28);
                     }
                     break;
                 case 1:
                     if (func_02009ea8(&v1->mSideAxis, &b56) != 0) {
                         v29 = &b56;
-                        func_01ff832c(func_02028120(v1) << 3, &v1->mSideAxis, v29, v29);
+                        AddScaledVec3(func_02028120(v1) << 3, &v1->mSideAxis, v29, v29);
                     }
                     break;
                 case 2:
                     if (func_02009ea8(&v1->mSideAxis, &b56) == 0) {
                         v30 = &b56;
-                        func_01ff832c(-(func_02028120(v1) << 3), &v1->mSideAxis, v30, v30);
+                        AddScaledVec3(-(func_02028120(v1) << 3), &v1->mSideAxis, v30, v30);
                     }
                     break;
             }
-            func_01ff89d0(&b56);
+            TryNormalizeVec3(&b56);
             VEC_CrossProduct(&b56, &b68, &b80);
-            func_01ff89d0(&b80);
+            TryNormalizeVec3(&b80);
             VEC_CrossProduct(&b80, &b56, &b68);
             a1->mRows[0].x = b56.x;
             a1->mRows[0].y = b56.y;
@@ -4806,11 +4806,11 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
             a1->mRows[2].x = b80.x;
             a1->mRows[2].y = b80.y;
             a1->mRows[2].z = b80.z;
-            func_01ff810c(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mUnk_210, a1);
             break;
     }
     v31 = v1->mUnk_450;
-    func_01ff838c(&v1->mUnk_49c, a1, &b8, a1, MUL_FIXED12_ROUNDED(v31, 0x334), MUL_FIXED12_ROUNDED(v31, 0xccc));
+    BlendThreeRotations(&v1->mUnk_49c, a1, &b8, a1, MUL_FIXED12_ROUNDED(v31, 0x334), MUL_FIXED12_ROUNDED(v31, 0xccc));
     v32 = b8.mRows[3].z;
     v33 = b8.mRows[3].y;
     a1->mRows[3].x = b8.mRows[3].x;
@@ -4827,7 +4827,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
         Vec3 b212;
         Vec3 b224;
 
-        func_01ff810c(a1, &v1->mWorldMtx, &b116);
+        ConcatMtx43(a1, &v1->mWorldMtx, &b116);
         v34 = -b116.mRows[1].z;
         v35 = -b116.mRows[1].y;
         v1->mUnk_7f0.x = -b116.mRows[1].x;
@@ -4843,7 +4843,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
         v1->mUnk_2c4.x = b116.mRows[3].x;
         v1->mUnk_2c4.y = v39;
         v1->mUnk_2c4.z = v38;
-        func_01ff8058(&b104, &b116, &v1->mUnk_384);
+        TransformPoint(&b104, &b116, &v1->mUnk_384);
         v40 = v1->mUnk_95;
         switch (v40) {
             case 0:
@@ -4861,7 +4861,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                 b176.x = v53;
                 b176.y = v54;
                 b176.z = v55;
-                func_01ff832c(0xfffff7fe, &b176, &b164, &v1->mUnk_7cc);
+                AddScaledVec3(0xfffff7fe, &b176, &b164, &v1->mUnk_7cc);
                 break;
             case 1:
                 v41 = b116.mRows[0].y;
@@ -4875,7 +4875,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                 b200.x = v43;
                 b200.y = v44;
                 b200.z = v45;
-                func_01ff832c(0xffffdff8, &b200, &b188, &v1->mUnk_7e4);
+                AddScaledVec3(0xffffdff8, &b200, &b188, &v1->mUnk_7e4);
                 return;
             case 2:
                 v46 = b116.mRows[0].y;
@@ -4889,7 +4889,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                 b224.x = v48;
                 b224.y = v49;
                 b224.z = v50;
-                func_01ff832c(0x2008, &b224, &b212, &v1->mUnk_7e4);
+                AddScaledVec3(0x2008, &b224, &b212, &v1->mUnk_7e4);
                 return;
             case 3:
             default:
@@ -4955,7 +4955,7 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
         case 0x18:
             break;
         default:
-            func_01ff810c(a1, &v1->mWorldMtx, a1);
+            ConcatMtx43(a1, &v1->mWorldMtx, a1);
             v3 = a1->mRows[3].z;
             v4 = a1->mRows[3].y;
             v1->mUnk_2d0.x = a1->mRows[3].x;
@@ -4974,7 +4974,7 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v9 = func_02028120(v1);
                     if (v8 < v9) {
                         v10 = &b56;
-                        func_01ff832c(v9 - v8, &v1->mFrontAxis, v10, v10);
+                        AddScaledVec3(v9 - v8, &v1->mFrontAxis, v10, v10);
                     }
                     break;
                 case 4:
@@ -4982,7 +4982,7 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v12 = func_02028120(v1) << 2;
                     if (v11 < v12) {
                         v13 = &b56;
-                        func_01ff832c(v12 - v11, &v1->mFrontAxis, v13, v13);
+                        AddScaledVec3(v12 - v11, &v1->mFrontAxis, v13, v13);
                     }
                     break;
                 case 5:
@@ -4990,13 +4990,13 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v15 = func_02028120(v1);
                     if (v14 < v15) {
                         v16 = &b56;
-                        func_01ff832c(v15 - v14, &v1->mSideAxis, v16, v16);
+                        AddScaledVec3(v15 - v14, &v1->mSideAxis, v16, v16);
                     }
                     v17 = VEC_DotProduct(&v1->mFrontAxis, &b56);
                     v18 = func_02028120(v1) << 2;
                     if (v17 < v18) {
                         v19 = &b56;
-                        func_01ff832c(v18 - v17, &v1->mFrontAxis, v19, v19);
+                        AddScaledVec3(v18 - v17, &v1->mFrontAxis, v19, v19);
                     }
                     break;
                 case 6:
@@ -5004,31 +5004,31 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v21 = func_02028120(v1);
                     if (v20 > -v21) {
                         v22 = &b56;
-                        func_01ff832c(-(v20 + v21), &v1->mSideAxis, v22, v22);
+                        AddScaledVec3(-(v20 + v21), &v1->mSideAxis, v22, v22);
                     }
                     v23 = VEC_DotProduct(&v1->mFrontAxis, &b56);
                     v24 = func_02028120(v1) << 2;
                     if (v23 < v24) {
                         v25 = &b56;
-                        func_01ff832c(v24 - v23, &v1->mFrontAxis, v25, v25);
+                        AddScaledVec3(v24 - v23, &v1->mFrontAxis, v25, v25);
                     }
                     break;
                 case 1:
                     if (func_02009ea8(&v1->mSideAxis, &b56) != 0) {
                         v26 = &b56;
-                        func_01ff832c(func_02028120(v1) << 3, &v1->mSideAxis, v26, v26);
+                        AddScaledVec3(func_02028120(v1) << 3, &v1->mSideAxis, v26, v26);
                     }
                     break;
                 case 2:
                     if (func_02009ea8(&v1->mSideAxis, &b56) == 0) {
                         v27 = &b56;
-                        func_01ff832c(-(func_02028120(v1) << 3), &v1->mSideAxis, v27, v27);
+                        AddScaledVec3(-(func_02028120(v1) << 3), &v1->mSideAxis, v27, v27);
                     }
                     break;
             }
-            func_01ff89d0(&b56);
+            TryNormalizeVec3(&b56);
             VEC_CrossProduct(&b56, &b68, &b80);
-            func_01ff89d0(&b80);
+            TryNormalizeVec3(&b80);
             VEC_CrossProduct(&b80, &b56, &b68);
             a1->mRows[0].x = b56.x;
             a1->mRows[0].y = b56.y;
@@ -5039,11 +5039,11 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
             a1->mRows[2].x = b80.x;
             a1->mRows[2].y = b80.y;
             a1->mRows[2].z = b80.z;
-            func_01ff810c(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mUnk_210, a1);
             break;
     }
     v28 = v1->mUnk_450;
-    func_01ff838c(&v1->mUnk_4cc, a1, &b8, a1, MUL_FIXED12_ROUNDED(v28, 0x802), MUL_FIXED12_ROUNDED(v28, 0x7fe));
+    BlendThreeRotations(&v1->mUnk_4cc, a1, &b8, a1, MUL_FIXED12_ROUNDED(v28, 0x802), MUL_FIXED12_ROUNDED(v28, 0x7fe));
     v29 = b8.mRows[3].z;
     v30 = b8.mRows[3].y;
     a1->mRows[3].x = b8.mRows[3].x;
@@ -5051,7 +5051,7 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
     a1->mRows[3].z = v29;
     MI_Copy48B(a1, &v1->mUnk_4cc);
     if (v1->mUnk_95 == 0) {
-        func_01ff810c(a1, &v1->mWorldMtx, &b92);
+        ConcatMtx43(a1, &v1->mWorldMtx, &b92);
         v31 = b92.mRows[3].z;
         v32 = b92.mRows[3].y;
         v1->mUnk_2d0.x = b92.mRows[3].x;
@@ -5063,7 +5063,7 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
         v1->mUnk_7d8.y = v34;
         v1->mUnk_7d8.z = v33;
     } else {
-        func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_2d0);
+        TransformMtxTranslation(a1, &v1->mWorldMtx, &v1->mUnk_2d0);
     }
 }
 
@@ -5130,7 +5130,7 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
         case 0x18:
             break;
         default:
-            func_01ff810c(a1, &v1->mWorldMtx, a1);
+            ConcatMtx43(a1, &v1->mWorldMtx, a1);
             v6 = a1->mRows[3].z;
             v7 = a1->mRows[3].y;
             v1->mUnk_2dc.x = a1->mRows[3].x;
@@ -5143,63 +5143,63 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v9 = VEC_DotProduct(&v1->mFrontAxis, &b0);
                     v10 = func_02028120(v1);
                     if (v9 < v10) {
-                        func_01ff832c(v10 - v9, &v1->mFrontAxis, &b0, &b0);
+                        AddScaledVec3(v10 - v9, &v1->mFrontAxis, &b0, &b0);
                     }
                     v12 = VEC_DotProduct(&v1->mUnk_7d8, &b0);
                     v13 = func_02028120(v1) >> 4;
                     if (v12 < v13) {
-                        func_01ff832c(v13 - v12, &v1->mUnk_7d8, &b0, &b0);
+                        AddScaledVec3(v13 - v12, &v1->mUnk_7d8, &b0, &b0);
                     }
                     v15 = VEC_DotProduct(&v1->mUnk_7cc, &b0);
                     v16 = func_02028120(v1);
                     if (v15 < v16) {
-                        func_01ff832c(v16 - v15, &v1->mUnk_7cc, &b0, &b0);
+                        AddScaledVec3(v16 - v15, &v1->mUnk_7cc, &b0, &b0);
                     }
                     break;
                 case 4:
                     v18 = VEC_DotProduct(&v1->mFrontAxis, &b0);
                     v19 = func_02028120(v1) << 2;
                     if (v18 < v19) {
-                        func_01ff832c(v19 - v18, &v1->mFrontAxis, &b0, &b0);
+                        AddScaledVec3(v19 - v18, &v1->mFrontAxis, &b0, &b0);
                     }
                     v21 = VEC_DotProduct(&v1->mUnk_7cc, &b0);
                     v22 = func_02028120(v1) << 2;
                     if (v21 < v22) {
-                        func_01ff832c(v22 - v21, &v1->mUnk_7cc, &b0, &b0);
+                        AddScaledVec3(v22 - v21, &v1->mUnk_7cc, &b0, &b0);
                     }
                     break;
                 case 5:
                     v24 = VEC_DotProduct(&v1->mSideAxis, &b0);
                     v25 = func_02028120(v1);
                     if (v24 < v25) {
-                        func_01ff832c(v25 - v24, &v1->mSideAxis, &b0, &b0);
+                        AddScaledVec3(v25 - v24, &v1->mSideAxis, &b0, &b0);
                     }
                     v27 = VEC_DotProduct(&v1->mFrontAxis, &b0);
                     v28 = func_02028120(v1) << 2;
                     if (v27 < v28) {
-                        func_01ff832c(v28 - v27, &v1->mFrontAxis, &b0, &b0);
+                        AddScaledVec3(v28 - v27, &v1->mFrontAxis, &b0, &b0);
                     }
                     v30 = VEC_DotProduct(&v1->mUnk_7cc, &b0);
                     v31 = func_02028120(v1) << 2;
                     if (v30 < v31) {
-                        func_01ff832c(v31 - v30, &v1->mUnk_7cc, &b0, &b0);
+                        AddScaledVec3(v31 - v30, &v1->mUnk_7cc, &b0, &b0);
                     }
                     break;
                 case 6:
                     v33 = VEC_DotProduct(&v1->mSideAxis, &b0);
                     v34 = func_02028120(v1);
                     if (v33 > -v34) {
-                        func_01ff832c(-(v33 + v34), &v1->mSideAxis, &b0, &b0);
+                        AddScaledVec3(-(v33 + v34), &v1->mSideAxis, &b0, &b0);
                     }
                     v36 = VEC_DotProduct(&v1->mFrontAxis, &b0);
                     v37 = func_02028120(v1) << 2;
                     if (v36 < v37) {
-                        func_01ff832c(v37 - v36, &v1->mFrontAxis, &b0, &b0);
+                        AddScaledVec3(v37 - v36, &v1->mFrontAxis, &b0, &b0);
                     }
                     v39 = VEC_DotProduct(&v1->mUnk_7cc, &b0);
                     v40 = func_02028120(v1) << 2;
                     if (v39 < v40) {
-                        func_01ff832c(v40 - v39, &v1->mUnk_7cc, &b0, &b0);
+                        AddScaledVec3(v40 - v39, &v1->mUnk_7cc, &b0, &b0);
                     }
                     break;
                 case 1:
@@ -5207,14 +5207,14 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     v42 = VEC_DotProduct(&v1->mUnk_7e4, &b0);
                     v43 = v1->mLookMode == 6 ? func_02028120(v1) : func_02028120(v1) * 0x14;
                     if (v42 < v43) {
-                        func_01ff832c(v43 - v42, &v1->mUnk_7e4, &b0, &b0);
+                        AddScaledVec3(v43 - v42, &v1->mUnk_7e4, &b0, &b0);
                     }
                     break;
             }
-            func_01ff89d0(&b0);
+            TryNormalizeVec3(&b0);
             VEC_Add(&v1->mUpAxis, &b0, &b12);
             VEC_CrossProduct(&b0, &b12, &b24);
-            func_01ff89d0(&b24);
+            TryNormalizeVec3(&b24);
             VEC_CrossProduct(&b24, &b0, &b12);
             a1->mAxes.mRows[0].x = b0.x;
             a1->mAxes.mRows[0].y = b0.y;
@@ -5225,7 +5225,7 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
             a1->mAxes.mRows[2].x = b24.x;
             a1->mAxes.mRows[2].y = b24.y;
             a1->mAxes.mRows[2].z = b24.z;
-            func_01ff810c(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mUnk_210, a1);
             break;
     }
     if (v1->mUnk_12e != 0) {
@@ -5240,7 +5240,7 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
     }
     v48 = v1->mUnk_454;
     if (v48 < 0x1000) {
-        func_01ff86bc(&v1->mUnk_4fc, a1, a1, v48);
+        BlendRotation(&v1->mUnk_4fc, a1, a1, v48);
     }
     a1->mRows[3].x = v5;
     a1->mRows[3].y = v4;
@@ -5251,15 +5251,15 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
         Vec3 b156 = {0, 1000, 0};
 
         b132 = data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_48;
-        func_01ff810c(a1, &v1->mWorldMtx, &b84);
+        ConcatMtx43(a1, &v1->mWorldMtx, &b84);
         v49 = b84.mRows[3].z;
         v50 = b84.mRows[3].y;
         v1->mUnk_2dc.x = b84.mRows[3].x;
         v1->mUnk_2dc.y = v50;
         v1->mUnk_2dc.z = v49;
-        func_01ff8058(&b132, &b84, &v1->mUnk_2e8);
-        func_01ff8058(&b144, &b84, &v1->mUnk_36c);
-        func_01ff8058(&b156, &b84, &v1->mUnk_378);
+        TransformPoint(&b132, &b84, &v1->mUnk_2e8);
+        TransformPoint(&b144, &b84, &v1->mUnk_36c);
+        TransformPoint(&b156, &b84, &v1->mUnk_378);
     }
 }
 
@@ -5312,7 +5312,7 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     v5 = a1->mRows[3].x;
     switch (v2) {
         case 1:
-            func_01ff810c(a1, &v1->mWorldMtx, a1);
+            ConcatMtx43(a1, &v1->mWorldMtx, a1);
             v6 = a1->mRows[3].z;
             v7 = a1->mRows[3].y;
             b68.x = a1->mRows[3].x;
@@ -5324,9 +5324,9 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             b56.x = a1->mRows[2].x;
             b56.y = v9;
             b56.z = v8;
-            func_01ff89d0(&b32);
+            TryNormalizeVec3(&b32);
             VEC_CrossProduct(&b56, &b32, &b44);
-            func_01ff89d0(&b44);
+            TryNormalizeVec3(&b44);
             VEC_CrossProduct(&b32, &b44, &b56);
             a1->mRows[0].x = b32.x;
             a1->mRows[0].y = b32.y;
@@ -5337,10 +5337,10 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             a1->mRows[2].x = b56.x;
             a1->mRows[2].y = b56.y;
             a1->mRows[2].z = b56.z;
-            func_01ff810c(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mUnk_210, a1);
             break;
         case 2:
-            func_01ff810c(a1, &v1->mWorldMtx, a1);
+            ConcatMtx43(a1, &v1->mWorldMtx, a1);
             v10 = a1->mRows[3].z;
             v11 = a1->mRows[3].y;
             b116.x = a1->mRows[3].x;
@@ -5352,9 +5352,9 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             b104.x = a1->mRows[2].x;
             b104.y = v13;
             b104.z = v12;
-            func_01ff89d0(&b80);
+            TryNormalizeVec3(&b80);
             VEC_CrossProduct(&b104, &b80, &b92);
-            func_01ff89d0(&b92);
+            TryNormalizeVec3(&b92);
             VEC_CrossProduct(&b80, &b92, &b104);
             a1->mRows[0].x = b80.x;
             a1->mRows[0].y = b80.y;
@@ -5365,10 +5365,10 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             a1->mRows[2].x = b104.x;
             a1->mRows[2].y = b104.y;
             a1->mRows[2].z = b104.z;
-            func_01ff810c(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mUnk_210, a1);
             break;
         case 3:
-            func_01ff810c(a1, &v1->mWorldMtx, a1);
+            ConcatMtx43(a1, &v1->mWorldMtx, a1);
             v14 = a1->mRows[3].z;
             v15 = a1->mRows[3].y;
             b164.x = a1->mRows[3].x;
@@ -5390,9 +5390,9 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
                           MulFixedRounded_inline(data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_08, func_02028120(v1)), v20,
                           b140.x, b140.y, b140.z);
             VEC_Subtract(&v1->mUnk_3d8[a2], &b164, &b128);
-            func_01ff89d0(&b128);
+            TryNormalizeVec3(&b128);
             VEC_CrossProduct(&b152, &b128, &b140);
-            func_01ff89d0(&b140);
+            TryNormalizeVec3(&b140);
             VEC_CrossProduct(&b128, &b140, &b152);
             a1->mRows[0].x = b128.x;
             a1->mRows[0].y = b128.y;
@@ -5403,12 +5403,12 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             a1->mRows[2].x = b152.x;
             a1->mRows[2].y = b152.y;
             a1->mRows[2].z = b152.z;
-            func_01ff810c(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mUnk_210, a1);
             break;
     }
     v27 = v1->mUnk_438[a2];
     if (v27 < 0x1000) {
-        func_01ff86bc(&v1->mUnk_58c[a2], a1, a1, v27);
+        BlendRotation(&v1->mUnk_58c[a2], a1, a1, v27);
     }
     a1->mRows[3].x = v5;
     a1->mRows[3].y = v4;
@@ -5426,16 +5426,16 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             b176.x = data_0213aa1c[v28].mUnk_08;
             b176.y = 0;
             b176.z = 0;
-            func_01ff810c(a1, &v1->mWorldMtx, &b188);
-            func_01ff8058(&b176, &b188, &v1->mTouchPoints[a2]);
+            ConcatMtx43(a1, &v1->mWorldMtx, &b188);
+            TransformPoint(&b176, &b188, &v1->mTouchPoints[a2]);
             return;
     }
     b236.x = -data_0213aa1c[v28].mUnk_08;
     v30 = data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_08;
     b236.z = 0;
     b236.y = v30;
-    func_01ff810c(a1, &v1->mWorldMtx, &b248);
-    func_01ff8058(&b236, &b248, &v1->mTouchPoints[a2]);
+    ConcatMtx43(a1, &v1->mWorldMtx, &b248);
+    TransformPoint(&b236, &b248, &v1->mTouchPoints[a2]);
 }
 
 void func_01ff9428(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
@@ -5457,16 +5457,16 @@ void func_01ff9428(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     v3 = a1->mRows[3].y;
     v4 = a1->mRows[3].x;
     if (v1->mUnk_8f[a2] == 3) {
-        func_01ff810c(a1, &v1->mWorldMtx, a1);
+        ConcatMtx43(a1, &v1->mWorldMtx, a1);
         VEC_Subtract(&v1->mUnk_3c0[a2], &v1->mUnk_3d8[a2], &b0);
         v5 = a1->mRows[2].z;
         v6 = a1->mRows[2].y;
         b24.x = a1->mRows[2].x;
         b24.y = v6;
         b24.z = v5;
-        func_01ff89d0(&b0);
+        TryNormalizeVec3(&b0);
         VEC_CrossProduct(&b24, &b0, &b12);
-        func_01ff89d0(&b12);
+        TryNormalizeVec3(&b12);
         VEC_CrossProduct(&b0, &b12, &b24);
         a1->mRows[0].x = b0.x;
         a1->mRows[0].y = b0.y;
@@ -5477,11 +5477,11 @@ void func_01ff9428(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
         a1->mRows[2].x = b24.x;
         a1->mRows[2].y = b24.y;
         a1->mRows[2].z = b24.z;
-        func_01ff810c(a1, &v1->mUnk_210, a1);
+        ConcatMtx43(a1, &v1->mUnk_210, a1);
     }
     v7 = v1->mUnk_438[a2];
     if (v7 < 0x1000) {
-        func_01ff86bc(&v1->mUnk_5ec[a2], a1, a1, v7);
+        BlendRotation(&v1->mUnk_5ec[a2], a1, a1, v7);
     }
     a1->mRows[3].x = v4;
     a1->mRows[3].y = v3;
@@ -5493,8 +5493,8 @@ void func_01ff9428(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     b36.x = data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_08;
     b36.y = 0;
     b36.z = 0;
-    func_01ff810c(a1, &v1->mWorldMtx, &b48);
-    func_01ff8058(&b36, &b48, &v1->mTouchPoints[a2]);
+    ConcatMtx43(a1, &v1->mWorldMtx, &b48);
+    TransformPoint(&b36, &b48, &v1->mTouchPoints[a2]);
 }
 
 void func_01ff9418(struct NNSG3dRS *a0, MtxFx43 *a1) {
@@ -5552,13 +5552,13 @@ void func_01ff92c0(struct NNSG3dRS *a0, MtxFx43 *a1) {
         Vec3 b48 = {0x3e8, -0x3e8, 0};
         MtxFx43 b60;
 
-        func_01ff810c(a1, &v1->mWorldMtx, &b60);
+        ConcatMtx43(a1, &v1->mWorldMtx, &b60);
         v9 = b60.mRows[3].z;
         v10 = b60.mRows[3].y;
         v1->mUnk_33c.x = b60.mRows[3].x;
         v1->mUnk_33c.y = v10;
         v1->mUnk_33c.z = v9;
-        func_01ff8058(&b48, &b60, &v1->mUnk_348[0]);
+        TransformPoint(&b48, &b60, &v1->mUnk_348[0]);
     }
 }
 
@@ -5566,7 +5566,7 @@ void func_01ff929c(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
 
     v1 = (struct DogObject *) data_027c0b64;
-    func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_324[0]);
+    TransformMtxTranslation(a1, &v1->mWorldMtx, &v1->mUnk_324[0]);
 }
 
 void func_01ff9274(struct NNSG3dRS *a0, MtxFx43 *a1) {
@@ -5575,7 +5575,7 @@ void func_01ff9274(struct NNSG3dRS *a0, MtxFx43 *a1) {
 
     v1 = (struct DogObject *) data_027c0b64;
     v2 = 1;
-    func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_324[v2]);
+    TransformMtxTranslation(a1, &v1->mWorldMtx, &v1->mUnk_324[v2]);
 }
 
 void func_01ff9184(struct DogObject *a0, MtxFx43 *a1, s32 a2) {
@@ -5644,7 +5644,7 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
         func_01ff9184(v1, a1, 0);
     } else {
         v9 = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_0c, func_02028120(v1));
-        func_01ff810c(a1, &v1->mWorldMtx, a1);
+        ConcatMtx43(a1, &v1->mWorldMtx, a1);
         v10 = a1->mRows[3].z;
         v11 = a1->mRows[3].y;
         b88.x = a1->mRows[3].x;
@@ -5663,9 +5663,9 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
         func_0200baac(&v1->mUnk_42c, b88.x, b88.y, b88.z, v1->mUnk_420.x, v1->mUnk_420.y, v1->mUnk_420.z, v9, v9, b64.x,
                       b64.y, b64.z);
         VEC_Subtract(&v1->mUnk_42c, &b88, &b52);
-        func_01ff89d0(&b52);
+        TryNormalizeVec3(&b52);
         VEC_CrossProduct(&b76, &b52, &b64);
-        func_01ff89d0(&b64);
+        TryNormalizeVec3(&b64);
         VEC_CrossProduct(&b52, &b64, &b76);
         b52.x = MUL_FIXED12_ROUNDED_S64(b52.x, 0xcd0);
         b52.y = MUL_FIXED12_ROUNDED_S64(b52.y, 0xcd0);
@@ -5679,11 +5679,11 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
         a1->mRows[2].x = b76.x;
         a1->mRows[2].y = b76.y;
         a1->mRows[2].z = b76.z;
-        func_01ff810c(a1, &v1->mUnk_210, a1);
+        ConcatMtx43(a1, &v1->mUnk_210, a1);
     }
     v29 = v1->mUnk_45c;
     if (v29 < 0x1000) {
-        func_01ff86bc(&v1->mUnk_76c, a1, a1, v29);
+        BlendRotation(&v1->mUnk_76c, a1, a1, v29);
     }
     a1->mRows[3].x = v5;
     a1->mRows[3].y = v4;
@@ -5693,11 +5693,11 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
         Vec3 b100 = {0x258, -0x320, 0};
         MtxFx43 b112;
 
-        func_01ff810c(a1, &v1->mWorldMtx, &b112);
-        func_01ff8058(&b100, &b112, &v1->mUnk_348[1]);
+        ConcatMtx43(a1, &v1->mWorldMtx, &b112);
+        TransformPoint(&b100, &b112, &v1->mUnk_348[1]);
     }
     if (func_02027418(v1) == 0) {
-        func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_360);
+        TransformMtxTranslation(a1, &v1->mWorldMtx, &v1->mUnk_360);
     }
     v1->mUnk_284 =
         v1->mModelObject.mModelMtx.mRows[3].y + DOT3_FIXED12(a1->mRows[3].x, v1->mModelObject.mModelMtx.mRows[0].y,
@@ -5727,16 +5727,16 @@ void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     if (v2 == 0) {
         func_01ff9184(v1, a1, 1);
     } else {
-        func_01ff810c(a1, &v1->mWorldMtx, a1);
+        ConcatMtx43(a1, &v1->mWorldMtx, a1);
         VEC_Subtract(&v1->mUnk_420, &v1->mUnk_42c, &b72);
         v6 = a1->mRows[2].z;
         v7 = a1->mRows[2].y;
         b96.x = a1->mRows[2].x;
         b96.y = v7;
         b96.z = v6;
-        func_01ff89d0(&b72);
+        TryNormalizeVec3(&b72);
         VEC_CrossProduct(&b96, &b72, &b84);
-        func_01ff89d0(&b84);
+        TryNormalizeVec3(&b84);
         VEC_CrossProduct(&b72, &b84, &b96);
         b72.x = MUL_FIXED12_ROUNDED_S64(b72.x, 0x1338);
         b72.y = MUL_FIXED12_ROUNDED_S64(b72.y, 0x1338);
@@ -5756,11 +5756,11 @@ void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1) {
         a1->mRows[2].x = b96.x;
         a1->mRows[2].y = b96.y;
         a1->mRows[2].z = b96.z;
-        func_01ff810c(a1, &v1->mUnk_210, a1);
+        ConcatMtx43(a1, &v1->mUnk_210, a1);
     }
     v57 = v1->mUnk_45c;
     if (v57 < 0x1000) {
-        func_01ff86bc(&v1->mUnk_79c, a1, a1, v57);
+        BlendRotation(&v1->mUnk_79c, a1, a1, v57);
     }
     a1->mRows[3].x = v5;
     a1->mRows[3].y = v4;
@@ -5769,7 +5769,7 @@ void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     if (func_02027418(v1) != 1) {
         return;
     }
-    func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_360);
+    TransformMtxTranslation(a1, &v1->mWorldMtx, &v1->mUnk_360);
 }
 
 #pragma section ITCM end

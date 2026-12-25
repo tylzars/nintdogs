@@ -70,7 +70,7 @@ void func_020a83c0(struct ItemObject *a0) {
         case 1:
         default:
             func_020a8ac8(a0, func_01ffdb08(a0->mStatus.mHolderIndex), &b0);
-            func_01ff810c(&a0->mGripMtx, &b12, &a0->mMotion.mRotation);
+            ConcatMtx43(&a0->mGripMtx, &b12, &a0->mMotion.mRotation);
             if (a0->mPrevUsedGrip == 0 && func_02033ec4(v1) != 0) {
                 a0->mHoldEaseTimer = 6;
             }
@@ -139,7 +139,7 @@ void func_020a826c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
     a0->mMotion.mVelocity.y = a3 + (a0->mMotion.mVelocity.y << a2);
     a0->mMotion.mVelocity.z <<= a1;
     b48.y = 0;
-    func_01ff832c(0x333, &b48, &v5->mVelocity, &v5->mVelocity);
+    AddScaledVec3(0x333, &b48, &v5->mVelocity, &v5->mVelocity);
 }
 
 static inline s16 func_020a8190_inline(s32 a0) {
@@ -179,7 +179,7 @@ void func_020a8190(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
     b0.x = v4;
     b0.z = v5;
     b0.y = 0;
-    func_01ff832c(0x3d7, &b0, &v6->mVelocity, &v6->mVelocity);
+    AddScaledVec3(0x3d7, &b0, &v6->mVelocity, &v6->mVelocity);
 }
 
 void func_020a8128(struct ItemObject *a0, void *a1) {
@@ -195,7 +195,7 @@ void func_020a8128(struct ItemObject *a0, void *a1) {
     v3 = &b12;
     *v1 = v2->mUnk_1c->mUnk_00.mForward;
     *v3 = v2->mUnk_1c->mUnk_00.mPos;
-    func_01ff832c(0x5000, v1, v3, a1);
+    AddScaledVec3(0x5000, v1, v3, a1);
 }
 
 void func_020a80bc(struct ItemObject *a0, void *a1, s32 a2) {
@@ -211,7 +211,7 @@ void func_020a80bc(struct ItemObject *a0, void *a1, s32 a2) {
     v3 = &b12;
     *v1 = v2->mUnk_1c->mUnk_00.mForward;
     *v3 = v2->mUnk_1c->mUnk_00.mPos;
-    func_01ff832c(a2, v1, v3, a1);
+    AddScaledVec3(a2, v1, v3, a1);
 }
 
 void func_020a7fdc(struct ItemObject *a0, MtxFx43 *a1) {
@@ -296,7 +296,7 @@ void func_020a7ea0(struct ItemObject *a0, s32 a1) {
     v13 = FX_SinCosTable_;
     MTX_RotAxis43(&b24, &b12, v13[v6 >> 4 << 1], v13[(v6 >> 4 << 1) + 1]);
     v14 = &a0->mMotion.mRotation;
-    func_01ff810c(v14, &b24, v14);
+    ConcatMtx43(v14, &b24, v14);
 }
 
 void func_020a7e78(struct Unk0207d42cB **a0) {

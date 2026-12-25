@@ -6,14 +6,15 @@
 
 struct NNSG3dRS;
 
-void func_01ff8058(Vec3 *a0, MtxFx43 *a1, Vec3 *a2);
-void func_01ff810c(const void *a0, const void *a1, void *a2);
-void func_01ff832c(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3);
-void func_01ff838c(const void *a0, const void *a1, const void *a2, void *a3, s32 a4, s32 a5);
-void func_01ff86bc(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3);
-void func_01ff8894(MtxFx43 *a0, MtxFx43 *a1, Vec3 *a2);
-s32 func_01ff8930(s32 a0);
-s32 func_01ff8958(s32 a0, s32 a1);
-void func_01ff8980(Vec3 *a0);
-s32 func_01ff89d0(Vec3 *a0);
-void func_01ff8a30(struct NNSG3dRS *a0, MtxFx43 *a1);
+void TransformPoint(Vec3 *point, MtxFx43 *mtx, Vec3 *out);
+void ConcatMtx43(const void *leftPtr, const void *rightPtr, void *outPtr);
+void AddScaledVec3(s32 scale, Vec3 *vec, Vec3 *base, Vec3 *out);
+void BlendThreeRotations(const void *firstSource, const void *secondSource, const void *thirdSource, void *dest,
+                         s32 secondWeight, s32 thirdWeight);
+void BlendRotation(MtxFx43 *fromMtx, MtxFx43 *toMtx, MtxFx43 *outMtx, s32 fraction);
+void TransformMtxTranslation(MtxFx43 *mtx, MtxFx43 *byMtx, Vec3 *outPos);
+s32 InvertUnlessZero(s32 value);
+s32 DivideUnlessZero(s32 dividend, s32 divisor);
+void FlattenDirection(Vec3 *vec);
+BOOL TryNormalizeVec3(Vec3 *vec);
+void func_01ff8a30(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);

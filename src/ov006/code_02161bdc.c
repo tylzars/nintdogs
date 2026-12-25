@@ -176,7 +176,7 @@ void func_ov006_02161f1c(struct Unkov006_02160774_109 *a0) {
             VEC_Add(&v2->mUnk_c4->mPos, &v2->mUnk_04[v6], &b68);
             VEC_Subtract(&b44, &b68, &b80);
             v9 = VEC_DotProduct(&b80, &b104);
-            func_01ff832c(v9, &b104, &b68, &b56);
+            AddScaledVec3(v9, &b104, &b68, &b56);
             VEC_Subtract(&b44, &b56, &b92);
             v10 = VEC_Mag(&b92);
             if (v10 < v8 && v9 > 0 && v9 < 0x8000) {
@@ -185,7 +185,7 @@ void func_ov006_02161f1c(struct Unkov006_02160774_109 *a0) {
                 v2->mUnk_64[v6].z = 0;
                 if (v10 > 0x29) {
                     VEC_Normalize(&b92, &b116);
-                    func_01ff832c(-v8, &b116, &b44, &b128);
+                    AddScaledVec3(-v8, &b116, &b44, &b128);
                     VEC_Subtract(&b128, &b56, &b140);
                     if (b140.x < -0x19a) {
                         b140.x = -0x19a;
@@ -199,7 +199,7 @@ void func_ov006_02161f1c(struct Unkov006_02160774_109 *a0) {
                     if (b140.z > 0x19a) {
                         b140.z = 0x19a;
                     }
-                    func_01ff8058(&b140, &v2->mUnk_c8, &b140);
+                    TransformPoint(&b140, &v2->mUnk_c8, &b140);
                     v11 = v12->mRows[1].x - b140.x;
                     v9 = v12->mRows[1].z - b140.z;
                     if (v11 > 0x52) {

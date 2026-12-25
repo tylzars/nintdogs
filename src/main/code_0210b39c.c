@@ -304,7 +304,7 @@ void func_0210c360(struct ItemObject *a0) {
     b0.x = a0->mMotion.mRotation.mRows[2].x;
     b0.y = v11;
     b0.z = v10;
-    func_01ff832c(v5 >> 8, &b24, v4, v4);
+    AddScaledVec3(v5 >> 8, &b24, v4, v4);
     v12 = &b0;
     VEC_Normalize(v12, v12);
     VEC_CrossProduct(&b12, &b0, &b24);
@@ -356,7 +356,7 @@ void func_0210c014(struct ItemObject *a0) {
     func_020a7fdc(a0, &v1->mTargetMtx);
     MTX_RotY43_(&b12, 0, -v2);
     v3 = &v1->mTargetMtx;
-    func_01ff810c(v3, &b12, v3);
+    ConcatMtx43(v3, &b12, v3);
     v4 = v1->mEaseFrames;
     if (v4 < v1->mEaseFrameCount) {
         v1->mEaseFrames = v4 + 0x1000;

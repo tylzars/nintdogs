@@ -160,14 +160,14 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     }
     VEC_Subtract(&v1->mTarget, &v1->mPos, &b40);
     v16 = VEC_Mag(&b40);
-    v17 = func_01ff8958(v2, v3);
+    v17 = DivideUnlessZero(v2, v3);
     v18 = MUL_FIXED12_ROUNDED(v16, v17);
     v19 = MUL_FIXED12_ROUNDED(v18, 0x2b);
-    func_01ff832c(v19 * a0->mUnk_3c, &b4, &a0->mUnk_68, &a0->mUnk_5c);
+    AddScaledVec3(v19 * a0->mUnk_3c, &b4, &a0->mUnk_68, &a0->mUnk_5c);
     v20 = &a0->mUnk_5c;
-    func_01ff832c(v19 * a0->mUnk_40, &b16, v20, v20);
+    AddScaledVec3(v19 * a0->mUnk_40, &b16, v20, v20);
     v21 = &a0->mUnk_5c;
-    func_01ff832c(-v16, &b28, v21, v21);
+    AddScaledVec3(-v16, &b28, v21, v21);
     v22 = 0;
     if ((u16) (gKeyState.mPressed & 1) != 0) {
         v23 = a0->mUnk_26;
@@ -224,7 +224,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             b76.x = 0;
             b76.y = 0x1000;
             b76.z = 0;
-            func_01ff832c(v29 << 4, &b52, v30, v30);
+            AddScaledVec3(v29 << 4, &b52, v30, v30);
             v31 = &b52;
             if (v1->mPos.z < -0x15ff8) {
                 v1->mPos.z = -0x15ff8;
@@ -238,9 +238,9 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             if (v1->mPos.x > 0x15ff8) {
                 v1->mPos.x = 0x15ff8;
             }
-            func_01ff832c(-(a0->mUnk_3c << 4 >> 4), &b64, v31, v31);
-            func_01ff89d0(&b52);
-            func_01ff832c(0x8000, &b52, &v1->mPos, &v1->mTarget);
+            AddScaledVec3(-(a0->mUnk_3c << 4 >> 4), &b64, v31, v31);
+            TryNormalizeVec3(&b52);
+            AddScaledVec3(0x8000, &b52, &v1->mPos, &v1->mTarget);
             v1->mTarget.y = 0x4010;
             VEC_Subtract(&v1->mTarget, &v1->mPos, &v1->mForward);
             VEC_CrossProduct(&b76, &v1->mForward, &v1->mSide);
@@ -334,11 +334,11 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             v53 = &b88;
             func_020676f4(v53, v53, v1->mTarget.x, v1->mTarget.y, v1->mTarget.z);
             v54 = &b88;
-            func_01ff810c(&b184, v54, v54);
+            ConcatMtx43(&b184, v54, v54);
             v55 = &b88;
-            func_01ff810c(&b136, v55, v55);
+            ConcatMtx43(&b136, v55, v55);
             v56 = &b88;
-            func_01ff810c(&b232, v56, v56);
+            ConcatMtx43(&b232, v56, v56);
             v57 = &b88;
             func_020676f4(v57, v57, 0, 0, 0x8000);
             v58 = b88.mRows[3].z;

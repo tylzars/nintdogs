@@ -160,7 +160,7 @@ void func_020ae5b4(struct ItemObject *a0) {
         b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         b24.y = v4;
         b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-        func_01ff832c(0x3000, &b24, &b12, &v1->mUnk_00[10]);
+        AddScaledVec3(0x3000, &b24, &b12, &v1->mUnk_00[10]);
         v1->mUnk_00[10].y = 0;
         v1->mUnk_84[10].x = 0;
         v1->mUnk_84[10].y = 0;
@@ -724,7 +724,7 @@ void func_020ad578(struct ItemObject *a0) {
     b132.y = b36.mRows[2].y;
     b132.z = b36.mRows[2].z;
     MTX_RotAxis43(&b84, &b132, -FX_SinCosTable_[0x140], FX_SinCosTable_[0x141]);
-    func_01ff810c(&a0->mMotion.mRotation, &b84, &a0->mMotion.mRotation);
+    ConcatMtx43(&a0->mMotion.mRotation, &b84, &a0->mMotion.mRotation);
     func_020a8df4(a0);
     v2->mUnk_08 = 2;
     func_0208a56c(func_02027530(v1), 0x21);
@@ -848,7 +848,7 @@ void func_020acf4c(struct ItemObject *a0) {
     b12.x = a0->mMotion.mRotation.mRows[1].x;
     b12.y = v4;
     b12.z = v3;
-    func_01ff832c(-data_0213ea68, &a0->mMotion.mVelocity, &b12, &b12);
+    AddScaledVec3(-data_0213ea68, &a0->mMotion.mVelocity, &b12, &b12);
     func_02006a20(&b12, &b12);
     v3 = FX_Sqrt(MUL_FIXED12_ROUNDED(b12.x, b12.x) + MUL_FIXED12_ROUNDED(b12.z, b12.z));
     v4 = b12.y;
@@ -886,7 +886,7 @@ void func_020acf4c(struct ItemObject *a0) {
     v11 = ((s64) v1->mUnk_00 * 0x28be60db9391LL + 0x80000000000);
     MTX_RotAxis43(&b48, &b12, v10[(u16) ((s32) (v11 >> 32) >> 0xc) >> 4 << 1],
                   v10[((u16) ((s32) (v11 >> 32) >> 0xc) >> 4 << 1) + 1]);
-    func_01ff810c(&a0->mMotion.mRotation, &b48, &a0->mMotion.mRotation);
+    ConcatMtx43(&a0->mMotion.mRotation, &b48, &a0->mMotion.mRotation);
 }
 
 void func_020acc6c(struct ItemObject *a0) {
@@ -947,7 +947,7 @@ void func_020acc6c(struct ItemObject *a0) {
     b0.x = a0->mMotion.mRotation.mRows[1].x;
     b0.y = v12;
     b0.z = v11;
-    func_01ff832c(v13, &a0->mMotion.mVelocity, v10, v10);
+    AddScaledVec3(v13, &a0->mMotion.mVelocity, v10, v10);
     v14 = &b0;
     func_02006a20(v14, v14);
     v15 = b0.z;
@@ -993,7 +993,7 @@ void func_020acc6c(struct ItemObject *a0) {
     MTX_RotAxis43(&b36, &b0, v27[(u16) ((s32) (v29 >> 32) >> 0xc) >> 4 << 1],
                   v27[((u16) ((s32) (v29 >> 32) >> 0xc) >> 4 << 1) + 1]);
     v30 = &a0->mMotion.mRotation;
-    func_01ff810c(v30, &b36, v30);
+    ConcatMtx43(v30, &b36, v30);
 }
 
 void func_020ac97c(struct ItemObject *a0) {
@@ -1064,7 +1064,7 @@ void func_020ac97c(struct ItemObject *a0) {
     b0.z = v14;
     MTX_RotY43_(&b12, v15, v16);
     v18 = &b0;
-    func_01ff8058(v18, &b12, v18);
+    TransformPoint(v18, &b12, v18);
     v19 = MUL_FIXED12_ROUNDED(b0.x, 0xf33);
     v20 = MUL_FIXED12_ROUNDED(b0.z, 0xf33);
     b0.z = v20;
@@ -1102,7 +1102,7 @@ void func_020ac97c(struct ItemObject *a0) {
     MTX_RotAxis43(&b84, &b0, v28[(u16) ((s32) (v30 >> 32) >> 0xc) >> 4 << 1],
                   v28[((u16) ((s32) (v30 >> 32) >> 0xc) >> 4 << 1) + 1]);
     v31 = &a0->mMotion.mRotation;
-    func_01ff810c(v31, &b84, v31);
+    ConcatMtx43(v31, &b84, v31);
 }
 
 void func_020ac96c(struct ItemObject *a0, Vec3 *a1) {
@@ -1311,8 +1311,8 @@ s32 func_020ac014(struct ItemObject *a0) {
             v4 = -0x1000;
         }
         SetVec3_inline(&b4, 0, 0x1000, 0);
-        func_01ff832c(MulFixedRounded_inline(data_0213ea38, v4), &b0, &b4, &b4);
-        func_01ff832c(0x1000, &b1, &b4, &b4);
+        AddScaledVec3(MulFixedRounded_inline(data_0213ea38, v4), &b0, &b4, &b4);
+        AddScaledVec3(0x1000, &b1, &b4, &b4);
         func_02006a20(&b4, &b4);
         SetVec3_inline(&b5, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
                        a0->mMotion.mRotation.mRows[0].z);
@@ -1830,7 +1830,7 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
         v7 = b180.mRows[1].y;
         v6 = b180.mRows[1].x;
         func_020a8ac8(v1, v4, &b0);
-        func_01ff832c(-0x99a, &b12[0], &b0, &b0);
+        AddScaledVec3(-0x99a, &b12[0], &b0, &b0);
         a1->mRows[0].x = b12[1].x;
         a1->mRows[0].y = b12[1].y;
         a1->mRows[0].z = b12[1].z;
@@ -1841,7 +1841,7 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
         a1->mRows[2].y = b12[0].y;
         a1->mRows[2].z = b12[0].z;
         MTX_Scale43_(&b36, v5, v5, v5);
-        func_01ff810c(&b36, a1, a1);
+        ConcatMtx43(&b36, a1, a1);
         v8 = b0.z;
         v9 = b0.y;
         a1->mRows[3].x = b0.x;
@@ -1855,10 +1855,10 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
         if (LENGTH_SQUARED(b108) >= data_02124d24) {
             func_02006a20(&b108, &b108);
         }
-        func_01ff832c(-0x666, &b108, &b84, &b120);
+        AddScaledVec3(-0x666, &b108, &b84, &b120);
         MI_Copy48B(&v3->mUnk_20, a1);
         MTX_Scale43_(&b132, v5, v5, v5);
-        func_01ff810c(&b132, a1, a1);
+        ConcatMtx43(&b132, a1, a1);
         v8 = b120.z;
         v9 = b120.y;
         a1->mRows[3].x = b120.x;
@@ -1911,7 +1911,7 @@ void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1) {
         v7 = b168.mRows[1].y;
         v6 = b168.mRows[1].x;
         func_020a8ac8(v1, v4, &b0);
-        func_01ff832c(-0x99a, &b12[0], &b0, &b0);
+        AddScaledVec3(-0x99a, &b12[0], &b0, &b0);
         b36 = b12[0];
         b36.x = -b36.x;
         b36.y = -b36.y;
@@ -1930,7 +1930,7 @@ void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1) {
         a1->mRows[2].y = b36.y;
         a1->mRows[2].z = b36.z;
         MTX_Scale43_(&b60, v5, v5, v5);
-        func_01ff810c(&b60, a1, a1);
+        ConcatMtx43(&b60, a1, a1);
         v8 = b0.z;
         v9 = b0.y;
         a1->mRows[3].x = b0.x;
@@ -1941,7 +1941,7 @@ void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1) {
         func_020bd064(v3, 3, &b108);
         MI_Copy48B(&v3->mUnk_80, a1);
         MTX_Scale43_(&b120, v5, v5, v5);
-        func_01ff810c(&b120, a1, a1);
+        ConcatMtx43(&b120, a1, a1);
         v8 = b108.z;
         v9 = b108.y;
         a1->mRows[3].x = b108.x;
@@ -1969,7 +1969,7 @@ void func_020aadf8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     v4 = VEC_Distance(&b60, &b48);
     MTX_Scale43_(b0, v3, v3, MUL_FIXED12_ROUNDED_S64(v4, v2));
     MI_Copy48B(v1 + 0x20, a1);
-    func_01ff810c(b0, a1, a1);
+    ConcatMtx43(b0, a1, a1);
     v5 = b48.z;
     v6 = b48.y;
     a1->mRows[3].x = b48.x;
@@ -1996,7 +1996,7 @@ void func_020aad04(struct NNSG3dRS *a0, MtxFx43 *a1) {
     v4 = VEC_Distance(&b60, &b48);
     MTX_Scale43_(b0, v3, v3, MUL_FIXED12_ROUNDED_S64(v4, v2));
     MI_Copy48B(&((MtxFx43 *) (v1 + 0x20))[1], a1);
-    func_01ff810c(b0, a1, a1);
+    ConcatMtx43(b0, a1, a1);
     v5 = b48.z;
     v6 = b48.y;
     a1->mRows[3].x = b48.x;
@@ -2023,7 +2023,7 @@ void func_020aac10(struct NNSG3dRS *a0, MtxFx43 *a1) {
     v4 = VEC_Distance(&b60, &b48);
     MTX_Scale43_(b0, v3, v3, MUL_FIXED12_ROUNDED_S64(v4, v2));
     MI_Copy48B(&((MtxFx43 *) (v1 + 0x20))[2], a1);
-    func_01ff810c(b0, a1, a1);
+    ConcatMtx43(b0, a1, a1);
     v5 = b48.z;
     v6 = b48.y;
     a1->mRows[3].x = b48.x;
@@ -2257,8 +2257,8 @@ void func_020aa380(struct ItemObject *a0) {
         MTX_RotY43_(&b84, FX_SinCosTable_[(v14 >> 4) << 1], FX_SinCosTable_[((v14 >> 4) << 1) + 1]);
         MTX_RotZ43_(b132, FX_SinCosTable_[((u16) v13 >> 4) << 1], FX_SinCosTable_[(((u16) v13 >> 4) << 1) + 1]);
         v2 = &(&v1->mUnk_20)[v3];
-        func_01ff810c(b36, &b84, v2);
-        func_01ff810c(b132, v2, v2);
+        ConcatMtx43(b36, &b84, v2);
+        ConcatMtx43(b132, v2, v2);
     }
 }
 

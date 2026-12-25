@@ -198,7 +198,7 @@ s32 func_ov005_02165308(struct ItemObject *a0, Vec3 *a1) {
             b0.z = v3;
             v6 = func_02028120(v1);
             v8 = MulFixedRoundedWide_inline(v6, v5);
-            func_01ff832c(MulFixedRoundedWide_inline(v8, -0xccd), &b0, &a0->mMotion.mPos, a1);
+            AddScaledVec3(MulFixedRoundedWide_inline(v8, -0xccd), &b0, &a0->mMotion.mPos, a1);
             return 1;
         }
         if (v2 == 0x3e) {
@@ -384,7 +384,7 @@ void func_ov005_02164d60(struct ItemObject *a0) {
     b12.x = 0;
     b12.y = 0;
     func_02027658(v2, &b24);
-    func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165f7c, func_02028120(v2)), &b12, &b24, &b0);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165f7c, func_02028120(v2)), &b12, &b24, &b0);
     GetTouchPointOnPlane(func_02044980(0), &a0->mMotion.mPos, &b0, &b12);
     v5 = func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00);
     v6 = a0->mStatus.mKind;
@@ -478,7 +478,7 @@ void func_ov005_02164b18(struct ItemObject *a0) {
         return;
     }
     b0 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-    func_01ff832c(data_ov005_02165f7c - data_ov005_02165f78, &b0, &a0->mMotion.mPos, &a0->mShadow->mModelObject.mPos);
+    AddScaledVec3(data_ov005_02165f7c - data_ov005_02165f78, &b0, &a0->mMotion.mPos, &a0->mShadow->mModelObject.mPos);
     a0->mShadow->mModelObject.mPos.y = 0;
     v8 = ScaleByDogSize(data_ov005_02165f70, v2);
     v9 = &a0->mShadow->mModelObject.mScale;

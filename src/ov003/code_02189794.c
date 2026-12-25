@@ -263,7 +263,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     v5 = &b24;
     v6 = &a0->mLookTargetPos;
     (*v5) = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    func_01ff832c(0x3000, &b12, v5, v6);
+    AddScaledVec3(0x3000, &b12, v5, v6);
     a0->mLookTargetPos.y += (b12.y * 3 - 0x5000);
     if (VEC_DotProduct(&b12, &b0) > 0) {
         a0->mUnk_12e = 0xf400;

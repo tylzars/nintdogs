@@ -47,7 +47,7 @@ void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
         case 0:
             func_020a8ac8(a0, func_01ffdb08(a0->mStatus.mHolderIndex), a1);
             func_02027168(v1, &b0, 0xc);
-            func_01ff810c(&a0->mGripMtx, &b0, &a0->mMotion.mRotation);
+            ConcatMtx43(&a0->mGripMtx, &b0, &a0->mMotion.mRotation);
             return;
         case 1:
             func_02028120(v1);
@@ -61,11 +61,11 @@ void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
             b120.y = b48.mRows[1].y;
             b120.z = b48.mRows[1].z;
             v6 = a0->mGripLength;
-            func_01ff832c(-MUL_FIXED12_ROUNDED(v6, 0xccd), &b120, &b96, a1);
+            AddScaledVec3(-MUL_FIXED12_ROUNDED(v6, 0xccd), &b120, &b96, a1);
             v7 = a0->mGripLength;
-            func_01ff832c(MUL_FIXED12_ROUNDED(v7, 0x333), &b108, a1, a1);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(v7, 0x333), &b108, a1, a1);
             func_02027168(v1, &b132, 0xc);
-            func_01ff810c(&a0->mGripMtx, &b132, &a0->mMotion.mRotation);
+            ConcatMtx43(&a0->mGripMtx, &b132, &a0->mMotion.mRotation);
             return;
         case 2:
             v8 = a0->mGripLength;
@@ -80,8 +80,8 @@ void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
             b252.z = b192.mRows[2].z;
             func_02028120(v1);
             v16 = MulFixedRounded_inline(v3->mUnk_00, func_02028120(v1));
-            func_01ff832c(0, &b240, &b180, a1);
-            func_01ff832c(v8 + v16, &b252, a1, a1);
+            AddScaledVec3(0, &b240, &b180, a1);
+            AddScaledVec3(v8 + v16, &b252, a1, a1);
             a1->y = a0->mGripLength;
             return;
     }
@@ -122,7 +122,7 @@ void func_020a85bc(struct ItemObject *a0) {
     b200.y = v4;
     b200.z = v5;
     v7 = func_02028120(v1);
-    func_01ff832c(v2 + MUL_FIXED12_ROUNDED(v3->mUnk_04, v7), &b200, &b140, &b8);
+    AddScaledVec3(v2 + MUL_FIXED12_ROUNDED(v3->mUnk_04, v7), &b200, &b140, &b8);
     if (func_02034cf8(v1) != 0) {
         func_0202755c(v1, &b20);
         v8 = b20.mRows[2].x;

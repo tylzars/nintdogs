@@ -240,7 +240,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
     b32.y = 0;
     b32.z = 0x1000;
     func_02027658(v2, &b44);
-    func_01ff832c(MulFixedRounded_inline(data_ov005_02165f38, func_02028120(v2)), &b32, &b44, &b20);
+    AddScaledVec3(MulFixedRounded_inline(data_ov005_02165f38, func_02028120(v2)), &b32, &b44, &b20);
     GetTouchPointOnPlane(func_02044980(0), &a0->mMotion.mPos, &b20, &b32);
     if (a0->mMotion.mPos.y <
         MulFixedRounded_inline(data_ov005_02165f3c,
@@ -278,7 +278,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
         v29 = &v1->mUnk_04;
         v30 = &v1->mUnk_10;
         v32 = ScaleByDogSize(data_ov005_02165f48, v2);
-        func_01ff832c(MUL_FIXED12_ROUNDED(v32, 0x1000), &b68, &a0->mMotion.mPos, v29);
+        AddScaledVec3(MUL_FIXED12_ROUNDED(v32, 0x1000), &b68, &a0->mMotion.mPos, v29);
         v34 = a0->mMotion.mRotation.mRows[1].z;
         v33 = a0->mMotion.mRotation.mRows[1].y;
         v35 = a0->mMotion.mRotation.mRows[1].x;
@@ -288,7 +288,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
         b80.x = -v35;
         b80.z = v34;
         b80.z = -v34;
-        func_01ff832c(0x1000, &b80, v29, v30);
+        AddScaledVec3(0x1000, &b80, v29, v30);
         v36 = func_ov005_02162878(v29, v30);
         func_ov005_021626fc(v36);
         v1->mUnk_1c += 2;

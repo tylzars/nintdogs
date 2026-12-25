@@ -227,7 +227,7 @@ void func_ov005_0215b14c(struct DogObject *a0) {
     b24.y = v1;
     b24.z = v2;
     VEC_Subtract(&b12, &a0->mUnk_2dc, &b36);
-    func_01ff832c(0x3000, &b36, &b0, &a0->mLookTargetPos);
+    AddScaledVec3(0x3000, &b36, &b0, &a0->mLookTargetPos);
     a0->mLookTargetPos.y += (b36.y * 3 - 0x6000);
     if (VEC_DotProduct(&b36, &b24) > 0) {
         a0->mUnk_12e = 0xf400;
@@ -261,7 +261,7 @@ void func_ov005_0215af78(struct DogObject *a0) {
     GetTouchPointFacingCamera(v3, &b36, &a0->mUnk_384);
     v4 = &b36;
     VEC_Subtract(v4, &a0->mUnk_384, v4);
-    func_01ff832c(0x7000, &b36, &b0, &a0->mLookTargetPos);
+    AddScaledVec3(0x7000, &b36, &b0, &a0->mLookTargetPos);
     a0->mLookTargetPos.y += 0x8000;
     if (VEC_DotProduct(&b36, &b12) > 0) {
         a0->mUnk_12e = 0x1000;
@@ -323,7 +323,7 @@ void func_ov005_0215ad5c(struct DogObject *a0) {
     v5 = &b36;
     v6 = &a0->mLookTargetPos;
     *v5 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    func_01ff832c(0x3000, &b24, v5, v6);
+    AddScaledVec3(0x3000, &b24, v5, v6);
     a0->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&b24, &b0) > 0) {
         a0->mUnk_12e = 0x1000;

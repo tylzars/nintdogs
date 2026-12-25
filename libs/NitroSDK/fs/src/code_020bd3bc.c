@@ -309,11 +309,11 @@ void func_020bd3bc(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     v6 = FX_SinCosTable_;
     MTX_RotY43_(&b72, v6[v4 >> 4 << 1], v6[(v4 >> 4 << 1) + 1]);
     v7 = &b24;
-    func_01ff810c(v7, &b72, v7);
+    ConcatMtx43(v7, &b72, v7);
     v8 = FX_SinCosTable_;
     MTX_RotZ43_(&b72, v8[v5 >> 4 << 1], v8[(v5 >> 4 << 1) + 1]);
     v9 = &b24;
-    func_01ff810c(v9, &b72, v9);
+    ConcatMtx43(v9, &b72, v9);
     v10 = b24.mRows[2].y;
     b12.x = b24.mRows[2].x;
     v11 = b24.mRows[2].z;

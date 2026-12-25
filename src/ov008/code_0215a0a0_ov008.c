@@ -148,7 +148,7 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
     a0->mUnk_00.mModelMtx.mRows[2].x = b0.x;
     a0->mUnk_00.mModelMtx.mRows[2].y = b0.y;
     a0->mUnk_00.mModelMtx.mRows[2].z = b0.z;
-    func_01ffe160(a0);
+    UpdateModelAnims(a0);
 }
 
 struct View3d *func_ov008_0215a2bc(struct Unk0207d42cB **a0) {

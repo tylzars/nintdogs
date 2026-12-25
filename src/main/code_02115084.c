@@ -331,6 +331,6 @@ void func_02115084(Vec3 *a0, void *a1, s32 a2) {
     b56.y = b0[0].y + MUL_FIXED12_ROUNDED(v3, b0[1].y + b0[2].y + b0[3].y);
     b56.z = b0[0].z + MUL_FIXED12_ROUNDED(v3, b0[1].z + b0[2].z + b0[3].z);
     SetVec3_inline(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v15, 0x800), &b0[2], &b56, &b68);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(v15, 0x800), &b0[2], &b56, &b68);
     *a0 = b68;
 }

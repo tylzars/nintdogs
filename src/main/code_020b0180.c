@@ -45,9 +45,9 @@ s32 func_020b0180(struct ItemObject *a0, void *a1, void *a2, void *a3, void *a4)
     SetVec3_inline(&b124[2], 0, 0, v2->z);
     v6 = -1;
     v7 = 0x3e8000;
-    func_01ff8058(&b124[0], &b76, &b256[0]);
-    func_01ff8058(&b124[1], &b76, &b256[2]);
-    func_01ff8058(&b124[2], &b76, &b256[4]);
+    TransformPoint(&b124[0], &b76, &b256[0]);
+    TransformPoint(&b124[1], &b76, &b256[2]);
+    TransformPoint(&b124[2], &b76, &b256[4]);
     b256[1].x = -b256[0].x;
     b256[1].y = -b256[0].y;
     b256[1].z = -b256[0].z;

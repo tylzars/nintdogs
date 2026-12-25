@@ -8,7 +8,7 @@ data_027c05e0 kind:data(any) addr:0x027c05e0
 data_027c07e0 kind:data(any) addr:0x027c07e0
 gGeBuffer kind:data(any) addr:0x027c0860
 data_027c0b64 kind:data(any) addr:0x027c0b64
-data_027c0b68 kind:data(any) addr:0x027c0b68
+gJointMtxPacket kind:data(any) addr:0x027c0b68
 data_027c0bb0 kind:data(any) addr:0x027c0bb0
 data_027c0bb4 kind:data(any) addr:0x027c0bb4
 data_027c0bb8 kind:data(any) addr:0x027c0bb8

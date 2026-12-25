@@ -676,12 +676,12 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
         GetCameraAxes(&rightAxis, &upAxis, &backAxis);
         control->mUnk_a8 = control->mUnk_9c;
         pixelScale = MUL_FIXED12_ROUNDED_S64(
-            MUL_FIXED12_ROUNDED_S64(func_01ff8958(camera->mUnk_00.mFovSin, camera->mUnk_00.mFovCos), 0x6018), 0x2b);
-        func_01ff832c(-0x6018, &backAxis, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c);
+            MUL_FIXED12_ROUNDED_S64(DivideUnlessZero(camera->mUnk_00.mFovSin, camera->mUnk_00.mFovCos), 0x6018), 0x2b);
+        AddScaledVec3(-0x6018, &backAxis, &control->mUnk_1c->mUnk_00.mPos, &control->mUnk_9c);
         rightEdge = control->mUnk_9c;
         leftEdge = rightEdge;
-        func_01ff832c(pixelScale * touchOffset->mUnk_00, &rightAxis, &control->mUnk_9c, &control->mUnk_9c);
-        func_01ff832c(pixelScale * touchOffset->mUnk_02, &upAxis, &control->mUnk_9c, &control->mUnk_9c);
+        AddScaledVec3(pixelScale * touchOffset->mUnk_00, &rightAxis, &control->mUnk_9c, &control->mUnk_9c);
+        AddScaledVec3(pixelScale * touchOffset->mUnk_02, &upAxis, &control->mUnk_9c, &control->mUnk_9c);
         func_020a5c2c(&viewDir);
         if (control->mUnk_cc != -1) {
             u16 yaw;
@@ -699,8 +699,8 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             planeOffset.y = MUL_FIXED12_ROUNDED_S64(forward.y, planeDistance);
             planeOffset.z = MUL_FIXED12_ROUNDED_S64(forward.z, planeDistance);
             GetTouchPointFacingCamera(control, &frontPoint, &planeOffset);
-            func_01ff832c(pixelScale * -0x7f, &side, &leftEdge, &leftEdge);
-            func_01ff832c(pixelScale * 0x80, &side, &rightEdge, &rightEdge);
+            AddScaledVec3(pixelScale * -0x7f, &side, &leftEdge, &leftEdge);
+            AddScaledVec3(pixelScale * 0x80, &side, &rightEdge, &rightEdge);
             func_0200b634(&leftLimit, &viewDir, &leftEdge, &planeOffset, &forward);
             func_0200b634(&rightLimit, &viewDir, &rightEdge, &planeOffset, &forward);
             for (i = 0; i < 3; i++) {
@@ -713,21 +713,21 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             }
             switch (control->mUnk_cc) {
                 case 1:
-                    func_01ff832c(-func_02027528(frontDogs[0]), &side, &frontPoint, &control->mUnk_d0[0]);
-                    func_01ff832c(func_02027528(frontDogs[1]), &side, &frontPoint, &control->mUnk_d0[1]);
+                    AddScaledVec3(-func_02027528(frontDogs[0]), &side, &frontPoint, &control->mUnk_d0[0]);
+                    AddScaledVec3(func_02027528(frontDogs[1]), &side, &frontPoint, &control->mUnk_d0[1]);
                     break;
                 case 2: {
                     struct DogObject *middleDog = frontDogs[1];
 
-                    func_01ff832c(-(func_02027528(frontDogs[0]) + func_02027528(middleDog)), &side, &frontPoint,
+                    AddScaledVec3(-(func_02027528(frontDogs[0]) + func_02027528(middleDog)), &side, &frontPoint,
                                   &control->mUnk_d0[0]);
-                    func_01ff832c(func_02027528(frontDogs[2]) + func_02027528(middleDog), &side, &frontPoint,
+                    AddScaledVec3(func_02027528(frontDogs[2]) + func_02027528(middleDog), &side, &frontPoint,
                                   &control->mUnk_d0[2]);
                     break;
                 }
             }
-            func_01ff832c(-func_02027528(frontDogs[0]), &side, &control->mUnk_d0[0], &leftOver);
-            func_01ff832c(func_02027528(frontDogs[control->mUnk_cc]), &side, &control->mUnk_d0[control->mUnk_cc],
+            AddScaledVec3(-func_02027528(frontDogs[0]), &side, &control->mUnk_d0[0], &leftOver);
+            AddScaledVec3(func_02027528(frontDogs[control->mUnk_cc]), &side, &control->mUnk_d0[control->mUnk_cc],
                           &rightOver);
             leftOver.x -= leftLimit.x;
             leftOver.z -= leftLimit.z;

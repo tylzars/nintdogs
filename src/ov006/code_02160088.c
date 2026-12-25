@@ -187,14 +187,14 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
         b56 = v2->mUnk_2c->mUnk_30;
         VEC_Subtract(&b20, &b56, &b68);
         v22 = VEC_DotProduct(&b68, &b92);
-        func_01ff832c(v22, &b92, &b56, &b44);
+        AddScaledVec3(v22, &b92, &b56, &b44);
         VEC_Subtract(&b20, &b44, &b80);
         v23 = VEC_Mag(&b80);
         if (v23 < v14 && v22 > -0x4000 && v22 < 0x4000) {
             v5 = 1;
             if (v23 > 0x29) {
                 VEC_Normalize(&b80, &b104);
-                func_01ff832c(-v14, &b104, &b80, &b116);
+                AddScaledVec3(-v14, &b104, &b80, &b116);
                 VEC_Add(&b32, &b116, &b32);
             }
         }
@@ -207,7 +207,7 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
     v2->mUnk_10.x = b128.x >> 1;
     v2->mUnk_10.y = b128.y >> 1;
     v2->mUnk_10.z = b128.z >> 1;
-    func_01ff832c(0x800, &b32, &v2->mUnk_10, &v2->mUnk_10);
+    AddScaledVec3(0x800, &b32, &v2->mUnk_10, &v2->mUnk_10);
     v2->mUnk_1c = 1;
     v2->mUnk_00 = 1;
     v2->mUnk_24 = 0x12c;

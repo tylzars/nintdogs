@@ -116,15 +116,15 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
         *v4 = *a1;
         v2->mUnk_1c[v3] = 1;
         SetVec3_inline(&b1, v4->mRows[3].x, v4->mRows[3].y, v4->mRows[3].z);
-        func_01ff8058(&b1, &v1->mMotion.mRotation, &b1);
+        TransformPoint(&b1, &v1->mMotion.mRotation, &b1);
         VEC_Add(&b1, &v1->mMotion.mPos, &v2->mUnk_154[v3]);
         SetVec3_inline(&b2, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
-        func_01ff8058(&b2, &v1->mMotion.mRotation, &b2);
+        TransformPoint(&b2, &v1->mMotion.mRotation, &b2);
         func_021181ac_inline5(&v2->mUnk_19c[v3], &b2, v2->mUnk_1e4[v3]);
         return;
     }
     SetVec3_inline(&b1, a1->mRows[3].x, a1->mRows[3].y, a1->mRows[3].z);
-    func_01ff8058(&b1, &v1->mMotion.mRotation, &b1);
+    TransformPoint(&b1, &v1->mMotion.mRotation, &b1);
     VEC_Add(&b1, &v1->mMotion.mPos, &b1);
     func_021181ac_inline10(&b0, &v1->mMotion.mRotation);
     SetVec3_inline(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
@@ -156,7 +156,7 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
             }
         }
     }
-    func_01ff8058(&b8, &b0, &b3);
+    TransformPoint(&b8, &b0, &b3);
     if (v3 >= 1 && v3 <= 4) {
         s32 v7 = v2->mUnk_1e4[v3];
         s32 v6 = v7 >> 1;
@@ -221,6 +221,6 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
     a1->mRows[2].z = b5.z;
     *v4 = *a1;
     SetVec3_inline(&b3, v4->mRows[0].x, v4->mRows[0].y, v4->mRows[0].z);
-    func_01ff8058(&b3, &v1->mMotion.mRotation, &b8);
+    TransformPoint(&b3, &v1->mMotion.mRotation, &b8);
     func_021181ac_inline5(&v2->mUnk_19c[v3], &b8, v2->mUnk_1e4[v3]);
 }

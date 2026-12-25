@@ -335,7 +335,7 @@ void func_ov011_0215a184(void) {
     if (v1->mUnk_94 != 0 && v2 != data_ov011_0215b3c4->mUnk_864) {
         v5 = &data_0212c9dc[data_ov011_0215b3c4->mUnk_864];
         if (v5->mUnk_06 == 0) {
-            func_01ffde40(data_ov011_0215b3c4->mUnk_04, 0, data_ov011_0215b3c4->mUnk_864);
+            RequestDogAnim(data_ov011_0215b3c4->mUnk_04, 0, data_ov011_0215b3c4->mUnk_864);
         } else {
             v6 = data_ov011_0215b3c4->mUnk_04->mUnk_94;
             v7 = v6->mUnk_00.mNsbcaAnims;

@@ -184,7 +184,7 @@ void func_020c48c4(struct ItemObject *a0, s32 a1) {
 }
 
 static inline void func_020c471c_inline2(s32 a0, Vec3 *a1, Vec3 *a2) {
-    func_01ff832c(-a0, a1, a2, a2);
+    AddScaledVec3(-a0, a1, a2, a2);
 }
 
 void func_020c471c(struct ItemObject *a0) {
@@ -309,9 +309,9 @@ void func_020c4408(struct ItemObject *a0) {
             b36.x = a0->mMotion.mRotation.mRows[2].x;
             b36.y = v7;
             b36.z = v6;
-            func_01ff832c(-v4, &b24, v2, v2);
+            AddScaledVec3(-v4, &b24, v2, v2);
             v8 = &a0->mMotion.mPos;
-            func_01ff832c(-data_02140c14, &b36, v8, v8);
+            AddScaledVec3(-data_02140c14, &b36, v8, v8);
             return;
         case 3:
             func_020c471c(a0);

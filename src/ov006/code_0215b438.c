@@ -155,7 +155,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
         if (v8 >= 0x3e8) {
             v39 = func_02038514(a0, v8);
         } else {
-            func_01ff832c(func_02028120(a0) << 1, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
+            AddScaledVec3(func_02028120(a0) << 1, &a0->mFrontAxis, &a0->mPos, &a0->mLookTargetPos);
             v1 = a0->mStep > 1 && a0->mUnk_468 + v8 <= 0x3e8;
             v39 = v8 < 0x12c ? 0 : v8 < 0x2bc ? 1 : 2;
         }
@@ -271,7 +271,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                     case 0x155:
                         if (v7 != 0) {
                             SetVec3_inline(&b144, v7->mRows[0].x, v7->mRows[0].y, v7->mRows[0].z);
-                            func_01ff832c(0x2000, &b144, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
+                            AddScaledVec3(0x2000, &b144, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
                             a0->mLookTargetPos = a0->mFaceTargetPos;
                             a0->mLookTargetPos.y -= 0x3000;
                         }

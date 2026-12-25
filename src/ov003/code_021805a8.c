@@ -7,7 +7,7 @@
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
 static inline void func_ov003_021805a8_inline3(struct DogObject *a0, s32 a1) {
-    func_ov003_0217f694_inline2(a0);
+    UpdateDogTouch569(a0);
     func_0202f694(a0);
     if (func_0203535c(a0) == 0) {
         return;
@@ -37,7 +37,7 @@ void func_ov003_02180f84(struct DogObject *a0) {
 
 void func_ov003_02180d84(struct DogObject *a0) {
     func_0201bc54(a0, -1);
-    func_ov003_0217f694_inline2(a0);
+    UpdateDogTouch569(a0);
     func_0202f3cc(a0);
     if (func_0203535c(a0) == 0) {
         return;
@@ -47,7 +47,7 @@ void func_ov003_02180d84(struct DogObject *a0) {
 
 void func_ov003_02180b84(struct DogObject *a0) {
     func_0201bc54(a0, 1);
-    func_ov003_0217f694_inline2(a0);
+    UpdateDogTouch569(a0);
     func_0202f2dc(a0);
     if (func_0203535c(a0) == 0) {
         return;

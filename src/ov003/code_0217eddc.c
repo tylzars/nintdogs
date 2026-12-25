@@ -9,178 +9,178 @@
 #include "ov003/code_02181da0.h"
 #include "ov003/code_0218227c.h"
 
-static inline void func_ov003_0217f694_inline3(struct DogObject *a0, s32 a1) {
-    func_ov003_0217f694_inline2(a0);
-    func_0202f694(a0);
-    if (func_0203535c(a0) == 0) {
+static inline void UpdateDogUntilAnimEnd569(struct DogObject *dog, s32 nextState) {
+    UpdateDogTouch569(dog);
+    func_0202f694(dog);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, a1);
+    func_0203e5e8(dog, nextState);
 }
 
-void func_ov003_0217f888(struct DogObject *a0) {
-    func_ov003_0217f694_inline3(a0, 0xec);
+void UpdateDogState569(struct DogObject *dog) {
+    UpdateDogUntilAnimEnd569(dog, 0xec);
 }
 
-void func_ov003_0217f694(struct DogObject *a0) {
-    func_ov003_0217f694_inline3(a0, 0xef);
+void UpdateDogState570(struct DogObject *dog) {
+    UpdateDogUntilAnimEnd569(dog, 0xef);
 }
 
-void func_ov003_0217f5e8(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState571(struct DogObject *dog) {
+    s32 scale;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = func_02028114(a0);
-    func_ov003_021818bc(a0, 2, 0xf1, 0x17, 0x27, MUL_FIXED12_ROUNDED(v2, 0x73), 0x2d, 0x45,
-                        MUL_FIXED12_ROUNDED(v1, 0x7a));
+    scale = func_02028114(dog);
+    earlyScale = func_02028114(dog);
+    func_ov003_021818bc(dog, 2, 0xf1, 0x17, 0x27, MUL_FIXED12_ROUNDED(earlyScale, 0x73), 0x2d, 0x45,
+                        MUL_FIXED12_ROUNDED(scale, 0x7a));
 }
 
-void func_ov003_0217f534(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState572(struct DogObject *dog) {
+    s32 scale;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = func_02028114(a0);
-    func_ov003_021818bc(a0, 3, 0xf2, 0x17, 0x27, -MUL_FIXED12_ROUNDED(v2, 0x73), 0x2d, 0x45,
-                        -MUL_FIXED12_ROUNDED(v1, 0x7a));
+    scale = func_02028114(dog);
+    earlyScale = func_02028114(dog);
+    func_ov003_021818bc(dog, 3, 0xf2, 0x17, 0x27, -MUL_FIXED12_ROUNDED(earlyScale, 0x73), 0x2d, 0x45,
+                        -MUL_FIXED12_ROUNDED(scale, 0x7a));
 }
 
-void func_ov003_0217f4c4(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState573(struct DogObject *dog) {
+    s32 scale;
 
-    v1 = func_02028114(a0);
-    func_ov003_02181b3c(a0, 2, 0xec, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(v1, 0x102));
+    scale = func_02028114(dog);
+    func_ov003_02181b3c(dog, 2, 0xec, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(scale, 0x102));
 }
 
-void func_ov003_0217f458(struct DogObject *a0) {
-    s32 v1;
-    s64 v2;
+void UpdateDogState574(struct DogObject *dog) {
+    s32 scale;
+    s64 product;
 
-    v1 = func_02028114(a0);
-    v2 = ((s64) v1 * 0x102 + 0x800);
-    func_ov003_02181b3c(a0, 3, 0xec, 0x1e, 0x31, v2 >> 12);
+    scale = func_02028114(dog);
+    product = ((s64) scale * 0x102 + 0x800);
+    func_ov003_02181b3c(dog, 3, 0xec, 0x1e, 0x31, product >> 12);
 }
 
-void func_ov003_0217f3ec(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState575(struct DogObject *dog) {
+    s32 scale;
 
-    v1 = func_02028114(a0);
-    func_ov003_02181b3c(a0, 1, 0xef, 0x14, 0x32, -MUL_FIXED12_ROUNDED(v1, 0xa3));
+    scale = func_02028114(dog);
+    func_ov003_02181b3c(dog, 1, 0xef, 0x14, 0x32, -MUL_FIXED12_ROUNDED(scale, 0xa3));
 }
 
-void func_ov003_0217f384(struct DogObject *a0) {
-    s32 v1;
-    s64 v2;
+void UpdateDogState576(struct DogObject *dog) {
+    s32 scale;
+    s64 product;
 
-    v1 = func_02028114(a0);
-    v2 = ((s64) v1 * 0xa3 + 0x800);
-    func_ov003_02181b3c(a0, 1, 0xef, 0x14, 0x32, v2 >> 12);
+    scale = func_02028114(dog);
+    product = ((s64) scale * 0xa3 + 0x800);
+    func_ov003_02181b3c(dog, 1, 0xef, 0x14, 0x32, product >> 12);
 }
 
-void func_ov003_0217f2d0(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState577(struct DogObject *dog) {
+    s32 scale;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = func_02028114(a0);
-    func_ov003_021818bc(a0, 1, 0xf0, 0x17, 0x27, -MUL_FIXED12_ROUNDED(v2, 0x73), 0x2d, 0x45,
-                        -MUL_FIXED12_ROUNDED(v1, 0x7a));
+    scale = func_02028114(dog);
+    earlyScale = func_02028114(dog);
+    func_ov003_021818bc(dog, 1, 0xf0, 0x17, 0x27, -MUL_FIXED12_ROUNDED(earlyScale, 0x73), 0x2d, 0x45,
+                        -MUL_FIXED12_ROUNDED(scale, 0x7a));
 }
 
-void func_ov003_0217f224(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState578(struct DogObject *dog) {
+    s32 scale;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = func_02028114(a0);
-    func_ov003_021818bc(a0, 1, 0xf0, 0x17, 0x27, MUL_FIXED12_ROUNDED(v2, 0x73), 0x2d, 0x45,
-                        MUL_FIXED12_ROUNDED(v1, 0x7a));
+    scale = func_02028114(dog);
+    earlyScale = func_02028114(dog);
+    func_ov003_021818bc(dog, 1, 0xf0, 0x17, 0x27, MUL_FIXED12_ROUNDED(earlyScale, 0x73), 0x2d, 0x45,
+                        MUL_FIXED12_ROUNDED(scale, 0x7a));
 }
 
-void func_ov003_0217f1d4(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState579(struct DogObject *dog) {
+    s32 scale;
 
-    v1 = func_02028114(a0);
-    func_ov003_02181da0(a0, 4, 0xf3, MUL_FIXED12_ROUNDED(v1, 0x1a));
+    scale = func_02028114(dog);
+    func_ov003_02181da0(dog, 4, 0xf3, MUL_FIXED12_ROUNDED(scale, 0x1a));
 }
 
-void func_ov003_0217f180(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState580(struct DogObject *dog) {
+    s32 scale;
 
-    v1 = func_02028114(a0);
-    func_ov003_02181da0(a0, 5, 0xf4, -MUL_FIXED12_ROUNDED(v1, 0x1a));
+    scale = func_02028114(dog);
+    func_ov003_02181da0(dog, 5, 0xf4, -MUL_FIXED12_ROUNDED(scale, 0x1a));
 }
 
-void func_ov003_0217f0d4(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState581(struct DogObject *dog) {
+    s32 scale;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = func_02028114(a0);
-    func_ov003_021818bc(a0, 1, 0xec, 0xb, 0x22, MUL_FIXED12_ROUNDED(v2, -0xd9), 0x23, 0x3e,
-                        MUL_FIXED12_ROUNDED(v1, -0xa8));
+    scale = func_02028114(dog);
+    earlyScale = func_02028114(dog);
+    func_ov003_021818bc(dog, 1, 0xec, 0xb, 0x22, MUL_FIXED12_ROUNDED(earlyScale, -0xd9), 0x23, 0x3e,
+                        MUL_FIXED12_ROUNDED(scale, -0xa8));
 }
 
-void func_ov003_0217f020(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState582(struct DogObject *dog) {
+    s32 scale;
+    s32 earlyScale;
 
-    v1 = func_02028114(a0);
-    v2 = func_02028114(a0);
-    func_ov003_021818bc(a0, 1, 0xec, 0xb, 0x22, -MUL_FIXED12_ROUNDED(v2, -0xd9), 0x23, 0x3e,
-                        -MUL_FIXED12_ROUNDED(v1, -0xa8));
+    scale = func_02028114(dog);
+    earlyScale = func_02028114(dog);
+    func_ov003_021818bc(dog, 1, 0xec, 0xb, 0x22, -MUL_FIXED12_ROUNDED(earlyScale, -0xd9), 0x23, 0x3e,
+                        -MUL_FIXED12_ROUNDED(scale, -0xa8));
 }
 
-void func_ov003_0217efcc(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState583(struct DogObject *dog) {
+    s32 scale;
 
-    v1 = func_02028114(a0);
-    func_ov003_02181da0(a0, 2, 0xf1, -MUL_FIXED12_ROUNDED(v1, 0x1a));
+    scale = func_02028114(dog);
+    func_ov003_02181da0(dog, 2, 0xf1, -MUL_FIXED12_ROUNDED(scale, 0x1a));
 }
 
-void func_ov003_0217ef7c(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState584(struct DogObject *dog) {
+    s32 scale;
 
-    v1 = func_02028114(a0);
-    func_ov003_02181da0(a0, 3, 0xf2, MUL_FIXED12_ROUNDED(v1, 0x1a));
+    scale = func_02028114(dog);
+    func_ov003_02181da0(dog, 3, 0xf2, MUL_FIXED12_ROUNDED(scale, 0x1a));
 }
 
-static inline void func_ov003_0217eddc_inline(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+static inline void UpdateDogState585And586(struct DogObject *dog) {
+    s32 mode;
+    s32 roll;
 
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    v1 = data_02159e7c->mUnk_00;
-    if (v1 == 1 || v1 == 4) {
-        func_0203e5e8(a0, 0x3ab);
+    mode = data_02159e7c->mUnk_00;
+    if (mode == 1 || mode == 4) {
+        func_0203e5e8(dog, 0x3ab);
         return;
     }
-    v2 = func_020382c4(a0);
-    switch (v2) {
+    roll = func_020382c4(dog);
+    switch (roll) {
         case 0:
-            func_0203e5e8(a0, 0x3ab);
+            func_0203e5e8(dog, 0x3ab);
             return;
         case 1:
-            func_0203e5e8(a0, 0x3ad);
+            func_0203e5e8(dog, 0x3ad);
             return;
         case 2:
-            func_0203e5e8(a0, 0x3ae);
+            func_0203e5e8(dog, 0x3ae);
             return;
         case 3:
-            func_0203e5e8(a0, 0x3af);
+            func_0203e5e8(dog, 0x3af);
             return;
         default:
             return;
     }
 }
 
-void func_ov003_0217eeac(struct DogObject *a0) {
-    func_ov003_0217eddc_inline(a0);
+void UpdateDogState585(struct DogObject *dog) {
+    UpdateDogState585And586(dog);
 }
 
-void func_ov003_0217eddc(struct DogObject *a0) {
-    func_ov003_0217eddc_inline(a0);
+void UpdateDogState586(struct DogObject *dog) {
+    UpdateDogState585And586(dog);
 }

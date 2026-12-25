@@ -11,10 +11,10 @@ void func_ov003_0216bc10(struct DogObject *a0) {
     a0->mLookMode = 5;
     func_020266e8(a0);
     func_02025594(a0);
-    func_01ff832c(0xfffff4ca, &a0->mSideAxis, &a0->mPos, &a0->mMoveTargetPos);
-    func_01ff832c(0x701c, &a0->mSideAxis, &a0->mPos, &a0->mFaceTargetPos);
-    func_01ff832c(0xffffe7fa, &a0->mFrontAxis, &a0->mMoveTargetPos, &a0->mMoveTargetPos);
-    func_01ff832c(0xffff0fc4, &a0->mFrontAxis, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0xfffff4ca, &a0->mSideAxis, &a0->mPos, &a0->mMoveTargetPos);
+    AddScaledVec3(0x701c, &a0->mSideAxis, &a0->mPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0xffffe7fa, &a0->mFrontAxis, &a0->mMoveTargetPos, &a0->mMoveTargetPos);
+    AddScaledVec3(0xffff0fc4, &a0->mFrontAxis, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
     func_0202d804(a0, 0);
 }
 
@@ -23,10 +23,10 @@ void func_ov003_0216bb70(struct DogObject *a0) {
     a0->mLookMode = 5;
     func_020266e8(a0);
     func_02025594(a0);
-    func_01ff832c(0xb36, &a0->mSideAxis, &a0->mPos, &a0->mMoveTargetPos);
-    func_01ff832c(0xffff8fe4, &a0->mSideAxis, &a0->mPos, &a0->mFaceTargetPos);
-    func_01ff832c(0xffffe7fa, &a0->mFrontAxis, &a0->mMoveTargetPos, &a0->mMoveTargetPos);
-    func_01ff832c(0xffff0fc4, &a0->mFrontAxis, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0xb36, &a0->mSideAxis, &a0->mPos, &a0->mMoveTargetPos);
+    AddScaledVec3(0xffff8fe4, &a0->mSideAxis, &a0->mPos, &a0->mFaceTargetPos);
+    AddScaledVec3(0xffffe7fa, &a0->mFrontAxis, &a0->mMoveTargetPos, &a0->mMoveTargetPos);
+    AddScaledVec3(0xffff0fc4, &a0->mFrontAxis, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
     func_0202d804(a0, 0);
 }
 

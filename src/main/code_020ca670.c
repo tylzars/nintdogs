@@ -91,8 +91,8 @@ s32 func_020cab80(u16 *a0) {
 
 s32 func_020caae0(struct ModelObject *a0) {
     func_020ca530(&a0->mNode, 5);
-    a0->mNode.mUpdateCallback = (void (*)()) func_01ffe160;
-    a0->mNode.mDrawCallback = (void (*)()) func_01ffdfe4;
+    a0->mNode.mUpdateCallback = (void (*)()) UpdateModelAnims;
+    a0->mNode.mDrawCallback = (void (*)()) DrawModelObject;
     a0->mModel = 0;
     a0->mModelFlags = 0;
     a0->mPolygonId = 0;
@@ -136,7 +136,7 @@ void *func_020caa6c(void *a0, u32 a1, void *a2) {
 
 void func_020caa40(struct ModelObject *a0, struct Unk0207d42cB **a1) {
     a0->mModelFlags = a0->mModelFlags | 2;
-    a0->mModel->mUnk_04.mFuncBlendJnt = func_01ffe32c;
+    a0->mModel->mUnk_04.mFuncBlendJnt = BlendJointAnim;
     InitBlendMtxs(a0->mModel, a1);
 }
 

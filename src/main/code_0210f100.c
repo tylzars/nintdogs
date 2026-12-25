@@ -201,7 +201,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
         }
         if (work->mUnk_34 == 0) {
             pos = &item->mMotion.mPos;
-            func_01ff832c(work->mSpeed, &front, pos, pos);
+            AddScaledVec3(work->mSpeed, &front, pos, pos);
         }
         turnSpeed = work->mSpeed;
         if (turnSpeed < 0) {

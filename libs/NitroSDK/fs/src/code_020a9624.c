@@ -68,13 +68,13 @@ void func_020a98a0(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6,
     a8->x = 0;
     a8->y = 0;
     a8->z = 0;
-    func_01ff832c(-MulFixedRounded_inline(a5, a3), a0, a8, a8);
-    func_01ff832c(MulFixedRounded_inline(a6, v2 = a4), a1, a8, a8);
+    AddScaledVec3(-MulFixedRounded_inline(a5, a3), a0, a8, a8);
+    AddScaledVec3(MulFixedRounded_inline(a6, v2 = a4), a1, a8, a8);
 
     if (v2 < 0) {
         v2 = -(v2 >> 1);
     }
-    func_01ff832c(MulFixedRounded_inline(a7, v2), a2, a8, a8);
+    AddScaledVec3(MulFixedRounded_inline(a7, v2), a2, a8, a8);
 }
 
 static inline void func_020a9734_inline(Vec3 *a2) {
@@ -123,12 +123,12 @@ void func_020a9734(struct Unk0203b934_108 *a0, void *a1, s32 a2, s32 a3, s32 a4,
     a5->mVelocity.x = 0;
     a5->mVelocity.y = 0;
     a5->mVelocity.z = 0;
-    func_01ff832c(-MUL_FIXED12_ROUNDED(a2, v7), &b8, &a5->mVelocity, &a5->mVelocity);
-    func_01ff832c(MUL_FIXED12_ROUNDED(a3, v6), &b20, &a5->mVelocity, &a5->mVelocity);
+    AddScaledVec3(-MUL_FIXED12_ROUNDED(a2, v7), &b8, &a5->mVelocity, &a5->mVelocity);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(a3, v6), &b20, &a5->mVelocity, &a5->mVelocity);
     if (v6 < 0) {
         v6 = -(v6 >> 1);
     }
-    func_01ff832c(MUL_FIXED12_ROUNDED(a4, v6), &b32, &a5->mVelocity, &a5->mVelocity);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(a4, v6), &b32, &a5->mVelocity, &a5->mVelocity);
 }
 
 void func_020a9624(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
@@ -145,7 +145,7 @@ void func_020a9624(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
     if (v1 < 0) {
         v1 = 0;
     }
-    func_01ff832c(v1 << 1, a1, a0, a3);
+    AddScaledVec3(v1 << 1, a1, a0, a3);
     if (a2 != 0x1000) {
         a3->x = MUL_FIXED12_ROUNDED(a3->x, a2);
         a3->y = MUL_FIXED12_ROUNDED(a3->y, a2);

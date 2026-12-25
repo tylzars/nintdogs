@@ -218,10 +218,10 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
             } else {
                 func_02027658(v2, &b36);
                 v12 = func_02028120(v2);
-                func_01ff832c(0x1000, &b12, &v1->mUnk_08, &b60);
+                AddScaledVec3(0x1000, &b12, &v1->mUnk_08, &b60);
                 VEC_Subtract(&b36, &b60, &b72);
                 v13 = VEC_DotProduct(&b72, &b24);
-                func_01ff832c(v13, &b24, &b60, &b48);
+                AddScaledVec3(v13, &b24, &b60, &b48);
                 v14 = MUL_FIXED12_ROUNDED(v12, v12);
                 v15 = MUL_FIXED12_ROUNDED(v13, 0xc);
                 v16 = -FX_Div(MUL_FIXED12_ROUNDED(v14, v15), 0xf000);

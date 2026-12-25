@@ -52,7 +52,7 @@ void RotateHeliPrA(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     table = FX_SinCosTable_;
     angle = data_027c0b64->mUnk_214->mUnk_0c >> 4 << 1;
     MTX_RotY43_(&rotation, table[angle], table[angle + 1]);
-    func_01ff810c(&rotation, mtx, mtx);
+    ConcatMtx43(&rotation, mtx, mtx);
 }
 
 void RotateHeliPrB(struct NNSG3dRS *unused, MtxFx43 *mtx) {
@@ -63,7 +63,7 @@ void RotateHeliPrB(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     table = FX_SinCosTable_;
     angle = data_027c0b64->mUnk_214->mUnk_0c >> 4 << 1;
     MTX_RotX43_(&rotation, table[angle], table[angle + 1]);
-    func_01ff810c(&rotation, mtx, mtx);
+    ConcatMtx43(&rotation, mtx, mtx);
 }
 
 void InitCarItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 kind) {
@@ -175,7 +175,7 @@ s32 TurnCar(struct ItemObject *item, s32 turn) {
     upAxis.x = item->mMotion.mRotation.mRows[1].x;
     upAxis.y = upY;
     upAxis.z = upZ;
-    func_01ff832c(turn, &side, frontVec, frontVec);
+    AddScaledVec3(turn, &side, frontVec, frontVec);
     unit = &front;
     func_02006a20(unit, unit);
     VEC_CrossProduct(&upAxis, &front, &side);
@@ -336,9 +336,9 @@ void BounceCarOffWall(struct ItemObject *item, Vec3 *push) {
         func_02006a20(&motion, &motion);
     }
     if (work->mSpeed > 0) {
-        func_01ff832c(0xfffffe66, &motion, &front, &front);
+        AddScaledVec3(0xfffffe66, &motion, &front, &front);
     } else {
-        func_01ff832c(0x19a, &motion, &front, &front);
+        AddScaledVec3(0x19a, &motion, &front, &front);
     }
     func_02006a20(&front, &front);
     VEC_CrossProduct(&upAxis, &front, &side);

@@ -87,9 +87,9 @@ static inline void NormalizeVecUnlessTiny_inline2(Vec3 *vec) {
     }
 }
 
-static inline s32 func_01ff89d0_inline(Vec3 *a0) {
-    if (LENGTH_SQUARED(*a0) >= data_02124d24) {
-        return func_02006a20(a0, a0);
+static inline s32 TryNormalizeVec3_inline(Vec3 *vec) {
+    if (LENGTH_SQUARED(*vec) >= data_02124d24) {
+        return func_02006a20(vec, vec);
     }
     return 0;
 }

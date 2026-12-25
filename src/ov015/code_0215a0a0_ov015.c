@@ -90,7 +90,7 @@ void func_ov015_0215a8b8(struct Unkov008_0215a444 *a0) {
         VEC_Add(&a0->mUnk_00.mPos, v1, v1);
         VEC_Subtract(&data_ov015_0215ab84->mUnk_00.mPos, &b12, &b0);
         v2 = &a0->mUnk_00.mPos;
-        func_01ff832c(0x40, &b0, v2, v2);
+        AddScaledVec3(0x40, &b0, v2, v2);
     }
     v3 = data_ov015_0215ab84;
     if (v3 != 0) {
@@ -126,7 +126,7 @@ void func_ov015_0215a8b8(struct Unkov008_0215a444 *a0) {
         a0->mUnk_00.mModelMtx.mRows[2].y = b24.y;
         a0->mUnk_00.mModelMtx.mRows[2].z = b24.z;
     }
-    func_01ffe160(a0);
+    UpdateModelAnims(a0);
 }
 
 void *func_ov015_0215a678(struct Unk0207d42cB **a0) {
@@ -291,14 +291,14 @@ void func_ov015_0215a144(void) {
         MTX_RotAxis43(&b3, &v1->mSide, FX_SinCosTable_[(u16) v3 >> 4 << 1], FX_SinCosTable_[((u16) v3 >> 4 << 1) + 1]);
         MTX_RotAxis43(&b4, &b1, FX_SinCosTable_[(u16) v2 >> 4 << 1], FX_SinCosTable_[((u16) v2 >> 4 << 1) + 1]);
     }
-    func_01ff8058(&v1->mSide, &b4, &v1->mSide);
-    func_01ff8058(&v1->mUp, &b3, &v1->mUp);
+    TransformPoint(&v1->mSide, &b4, &v1->mSide);
+    TransformPoint(&v1->mUp, &b3, &v1->mUp);
     VEC_Normalize(&v1->mSide, &v1->mSide);
     VEC_Normalize(&v1->mUp, &v1->mUp);
     VEC_CrossProduct(&v1->mSide, &v1->mUp, &v1->mForward);
     VEC_CrossProduct(&v1->mForward, &v1->mSide, &v1->mUp);
     VEC_Subtract(&v1->mPos, &v1->mTarget, &b0);
-    func_01ff832c(-VEC_Mag(&b0), &v1->mForward, &v1->mTarget, &v1->mPos);
+    AddScaledVec3(-VEC_Mag(&b0), &v1->mForward, &v1->mTarget, &v1->mPos);
     v9 = func_020ca604(data_ov015_0215ab88);
     v4 = 0;
     if ((u16) (gKeyState.mDown & 2) != 0) {
