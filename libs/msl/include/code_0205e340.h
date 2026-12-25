@@ -11,11 +11,11 @@ union WordPair {
 
 struct FloatTrapTable {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ union WordPair (*mUnk_04)(union WordPair, union WordPair, s32);
-    /* 08 */ union WordPair (*mUnk_08)(union WordPair, union WordPair, s32);
-    /* 0c */ union WordPair (*mUnk_0c)(union WordPair, union WordPair, s32);
-    /* 10 */ union WordPair (*mUnk_10)(union WordPair, union WordPair, s32);
-    /* 14 */ union WordPair (*mUnk_14)(union WordPair, union WordPair, s32);
+    /* 04 */ union WordPair (*mInvalidTrapCallback)(union WordPair, union WordPair, s32);
+    /* 08 */ union WordPair (*mDivideByZeroTrapCallback)(union WordPair, union WordPair, s32);
+    /* 0c */ union WordPair (*mOverflowTrapCallback)(union WordPair, union WordPair, s32);
+    /* 10 */ union WordPair (*mUnderflowTrapCallback)(union WordPair, union WordPair, s32);
+    /* 14 */ union WordPair (*mInexactTrapCallback)(union WordPair, union WordPair, s32);
 };
 
 void _fp_init(void);

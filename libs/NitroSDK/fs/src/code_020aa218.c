@@ -471,7 +471,7 @@ void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -486,7 +486,7 @@ void InitFrisbeeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -501,7 +501,7 @@ void InitFrisbeeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -516,7 +516,7 @@ void InitFrisbeeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -531,7 +531,7 @@ void InitFrisbeeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -546,7 +546,7 @@ void InitFrisbeeFItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -561,7 +561,7 @@ void InitFrisbeeHItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -576,7 +576,7 @@ void InitFrisbeeIItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -591,7 +591,7 @@ void InitFrisbeeJItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -606,7 +606,7 @@ void InitFrisbeeKItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -621,7 +621,7 @@ void InitFrisbeeLItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -636,7 +636,7 @@ void InitFrisbeeMItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -651,7 +651,7 @@ void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -666,7 +666,7 @@ void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;
@@ -681,7 +681,7 @@ void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mEnterStateCallback = EnterDiscState;
     item->mUpdateStateCallback = UpdateDiscState;
     item->mRemoveCallback = NopRemoveFrisbeeItem;
-    item->mUnk_210 = SkipFrisbeeDebugRows;
+    item->mDebugCallback = SkipFrisbeeDebugRows;
     item->mWork = HeapAlloc(heap, 0x18);
     disc = item->mWork;
     disc->mSpinPerFrame = NULL;

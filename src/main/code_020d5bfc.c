@@ -76,7 +76,7 @@ void UploadFieldFrame(void) {
     subOam = gFieldWork->mSubOam;
     GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
     UpdateConsoleBeforeTransfer();
-    callback = gSubCircleWipe.mUnk_14;
+    callback = gSubCircleWipe.mBeforeTransferCallback;
     if (callback != NULL) {
         callback(&gSubCircleWipe);
     }
@@ -113,7 +113,7 @@ s32 RunField(void *args) {
         subOam = gFieldWork->mSubOam;
         GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
         UpdateConsoleBeforeTransfer();
-        callback = gSubCircleWipe.mUnk_14;
+        callback = gSubCircleWipe.mBeforeTransferCallback;
         if (callback != NULL) {
             callback(&gSubCircleWipe);
         }

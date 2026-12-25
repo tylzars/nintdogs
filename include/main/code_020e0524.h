@@ -13,8 +13,8 @@ struct KennelIntroTask {
     /* 06 */ s16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mDone;
-    /* 10 */ void (*mUnk_10)();
-    /* 14 */ void (*mUnk_14)();
+    /* 10 */ void (*mUpdate)();
+    /* 14 */ void (*mCallback)();
     /* 18 */ s32 mNextActivity;
     /* 1c */ s16 mNoTapFrames;
     /* 1e */ s16 mTapCount;

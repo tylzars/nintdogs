@@ -78,8 +78,8 @@ void InitScriptWindowState(struct ScriptWindow *window) {
     window->mPageWaitEnabled = 1;
     window->mVolumePercent = 0x64;
     window->mStartNodeIndex = -1;
-    window->mUnk_24 = NULL;
-    window->mUnk_28 = NULL;
+    window->mBranchCallback = NULL;
+    window->mTagTextCallback = NULL;
     window->mMessages = NULL;
     window->mNode = NULL;
     window->mTextDepth = 0;

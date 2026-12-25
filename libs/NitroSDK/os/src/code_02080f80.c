@@ -45,7 +45,7 @@ struct SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 m
     v1->mPolygonIDFix = fixPolyId;
     v1->mUnk_2f_0 = 0;
     v3 = maxEmitters * 0x78;
-    v1->mAllocAndEmitters.mUnk_00 = alloc;
+    v1->mAllocAndEmitters.mAlloc = alloc;
     v1->mAllocAndEmitters.mActiveEmitters.mCount = 0;
     v1->mFreeEmitters.mCount = 0;
     v1->mFreeParticles.mCount = 0;
@@ -99,7 +99,7 @@ void SPLManager_LoadResources(struct SPLManager *mgr, void *data) {
     v3 = 0x20;
     mgr->mResCount = v1->mResCount;
     mgr->mTexCount = v1->mTexCount;
-    mgr->mResources = mgr->mAllocAndEmitters.mUnk_00(mgr->mResCount << 5);
+    mgr->mResources = mgr->mAllocAndEmitters.mAlloc(mgr->mResCount << 5);
     MI_CpuFill8(mgr->mResources, 0, mgr->mResCount << 5);
     for (v4 = 0; v4 < mgr->mResCount; v4++) {
         v5 = &mgr->mResources[v4];
@@ -139,7 +139,7 @@ void SPLManager_LoadResources(struct SPLManager *mgr, void *data) {
         v5->mBehaviorCount =
             b0.mHasGravity + b0.mHasRandom + b0.mHasMagnet + b0.mHasSpin + b0.mHasCollisionPlane + b0.mHasConvergence;
         if (v5->mBehaviorCount != 0) {
-            v5->mBehaviors = mgr->mAllocAndEmitters.mUnk_00(v5->mBehaviorCount << 3);
+            v5->mBehaviors = mgr->mAllocAndEmitters.mAlloc(v5->mBehaviorCount << 3);
             v6 = v5->mBehaviors;
             if (b0.mHasGravity) {
                 v6->mData = data + v3;
@@ -180,7 +180,7 @@ void SPLManager_LoadResources(struct SPLManager *mgr, void *data) {
             v5->mBehaviors = NULL;
         }
     }
-    mgr->mTextures = mgr->mAllocAndEmitters.mUnk_00(mgr->mTexCount * 0x14);
+    mgr->mTextures = mgr->mAllocAndEmitters.mAlloc(mgr->mTexCount * 0x14);
     MI_CpuFill8(mgr->mTextures, 0, mgr->mTexCount * 0x14);
     for (v4 = 0; v4 < mgr->mTexCount; v4++) {
         v13 = &mgr->mTextures[v4];

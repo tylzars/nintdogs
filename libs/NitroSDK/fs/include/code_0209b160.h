@@ -126,9 +126,9 @@ struct MessageWindow {
     /* 7a */ u16 mFileIndex;
     /* 7c */ s32 mMessageId;
     /* 80 */ s32 mMessageVariant;
-    /* 84 */ u16 *(*mUnk_84)(s32, s32);
+    /* 84 */ u16 *(*mInsertCallback)(s32, s32);
     /* 88 */ struct MessageFile *mMessages;
-    /* 8c */ void (*mUnk_8c)(struct MessageWindow *);
+    /* 8c */ void (*mDisplayCallback)(struct MessageWindow *);
     /* 90 */ s16 mBrightness;
     /* 92 */ s16 mScrollY;
     /* 94 */ s16 mPromptKind;

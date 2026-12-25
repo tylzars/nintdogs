@@ -152,13 +152,13 @@ void UpdateModelLoader(struct ModelLoader *loader) {
                 object = &loader->mObjects[i];
                 object->mObject = CreateModelObject(loader->mHeap, object->mObjectSize,
                                                     loader->mModels[object->mModelIndex].mModelRes);
-                if (loader->mUnk_2c != NULL) {
-                    loader->mUnk_2c(loader, 0, i);
+                if (loader->mModelCallback != NULL) {
+                    loader->mModelCallback(loader, 0, i);
                 }
                 AddChildNode(&loader->mNode, &object->mObject->mModelObject.mNode);
             }
-            if (loader->mUnk_2c != NULL) {
-                loader->mUnk_2c(loader, 1, -1);
+            if (loader->mModelCallback != NULL) {
+                loader->mModelCallback(loader, 1, -1);
             }
             break;
         case 3:
@@ -167,15 +167,15 @@ void UpdateModelLoader(struct ModelLoader *loader) {
             loader->mState = 0;
             for (index = 0; index < loader->mObjectCount; index++) {
                 object = &loader->mObjects[index];
-                if (loader->mUnk_2c != NULL) {
-                    loader->mUnk_2c(loader, 2, index);
+                if (loader->mModelCallback != NULL) {
+                    loader->mModelCallback(loader, 2, index);
                 }
                 RemoveChildNode(&loader->mNode, &object->mObject->mModelObject.mNode);
                 object->mObject = NULL;
             }
             loader->mObjectCount = 0;
-            if (loader->mUnk_2c != NULL) {
-                loader->mUnk_2c(loader, 3, -1);
+            if (loader->mModelCallback != NULL) {
+                loader->mModelCallback(loader, 3, -1);
             }
             for (index = 0; index < loader->mModelCount; index++) {
                 modelSlot = &loader->mModels[index];

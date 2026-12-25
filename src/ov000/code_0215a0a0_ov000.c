@@ -167,7 +167,7 @@ void DrawShopWhileFading(void) {
     subOam = gShopOamBuffers->mSubOam;
     GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
     UpdateConsoleBeforeTransfer();
-    callback = gSubCircleWipe.mUnk_14;
+    callback = gSubCircleWipe.mBeforeTransferCallback;
     if (callback != NULL) {
         callback(&gSubCircleWipe);
     }
@@ -202,7 +202,7 @@ s32 RunShopScreen(s32 shopKind) {
         subOam = gShopOamBuffers->mSubOam;
         GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
         UpdateConsoleBeforeTransfer();
-        callback = gSubCircleWipe.mUnk_14;
+        callback = gSubCircleWipe.mBeforeTransferCallback;
         if (callback != NULL) {
             callback(&gSubCircleWipe);
         }

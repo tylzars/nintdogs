@@ -113,12 +113,12 @@ void RunMessageWindowDisplayCallback(void) {
         return;
     }
     window = gMessageWindow;
-    callback = window->mUnk_8c;
+    callback = window->mDisplayCallback;
     if (callback == NULL) {
         return;
     }
     callback(window);
-    gMessageWindow->mUnk_8c = NULL;
+    gMessageWindow->mDisplayCallback = NULL;
 }
 
 enum func_020d2c64_enum { func_020d2c64_enum_0 };
@@ -139,7 +139,7 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 ins
     gMessageWindow->mFileIndex = fileIndex;
     gMessageWindow->mMessageId = messageIndex;
     gMessageWindow->mMessageVariant = insertArg;
-    gMessageWindow->mUnk_84 = insertCallback;
+    gMessageWindow->mInsertCallback = insertCallback;
     gMessageWindow->mMessages = NULL;
     gMessageWindow->mPromptKind = -1;
     gMessageWindow->mBlendColorIndex = -1;
@@ -184,7 +184,7 @@ s32 RunOverlayEntry(s32 entryIndex, void *argument) {
     entry = &gOverlayEntries[entryIndex];
     overlayId = entry->mOverlayId;
     gLoadedOverlayIndex = overlayId;
-    InitOverlayHeapCall(&task, entry->mUnk_04, overlayId);
+    InitOverlayHeapCall(&task, entry->mRunCallback, overlayId);
     result = RunHeapCall(&task, argument);
     gLoadedOverlayIndex = -1;
     return result;

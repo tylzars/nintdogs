@@ -13,19 +13,19 @@ union WordPair FloatTrapDispatch(union WordPair firstPair, union WordPair second
     }
     switch ((u32) (statusFlags & 0x7c000000)) {
         case 0x40000000:
-            v2 = v1->mUnk_14;
+            v2 = v1->mInexactTrapCallback;
             break;
         case 0x4000000:
-            v2 = v1->mUnk_04;
+            v2 = v1->mInvalidTrapCallback;
             break;
         case 0x10000000:
-            v2 = v1->mUnk_0c;
+            v2 = v1->mOverflowTrapCallback;
             break;
         case 0x20000000:
-            v2 = v1->mUnk_10;
+            v2 = v1->mUnderflowTrapCallback;
             break;
         case 0x8000000:
-            v2 = v1->mUnk_08;
+            v2 = v1->mDivideByZeroTrapCallback;
             break;
         default:
             v2 = 0;

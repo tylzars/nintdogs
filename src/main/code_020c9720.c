@@ -135,7 +135,7 @@ struct Model *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unused) {
         for (i = 0; i < nodeCount; i++) {
             nodeAnims[i].mAssignedAnim = NULL;
             nodeAnims[i].mAnim = NULL;
-            nodeAnims[i].mUnk_08 = NULL;
+            nodeAnims[i].mNodeCallback = NULL;
         }
     }
     model->mNodes = nodeAnims;

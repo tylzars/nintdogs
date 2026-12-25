@@ -213,9 +213,9 @@ void InitMessageWindow(void *heap) {
     window->mFileIndex = 0xffff;
     window->mMessageId = -1;
     window->mMessageVariant = -1;
-    window->mUnk_84 = NULL;
+    window->mInsertCallback = NULL;
     window->mMessages = NULL;
-    window->mUnk_8c = NULL;
+    window->mDisplayCallback = NULL;
     window->mBrightness = 0;
     window->mScrollY = 0;
     window->mPromptKind = -1;

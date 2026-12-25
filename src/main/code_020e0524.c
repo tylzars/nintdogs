@@ -145,8 +145,8 @@ struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap) {
     task = HeapAlloc(heap, 0x28);
     InitFieldModeWork(task);
     task->mKind = 1;
-    task->mUnk_10 = UpdateKennelIntroTask;
-    task->mUnk_14 = NopKennelIntroTaskCallback;
+    task->mUpdate = UpdateKennelIntroTask;
+    task->mCallback = NopKennelIntroTaskCallback;
     task->mNoTapFrames = 0;
     task->mTapCount = 0;
     task->mTapTimer = 0;

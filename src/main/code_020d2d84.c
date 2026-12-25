@@ -90,9 +90,9 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
 
         textPosY = zeroPosY;
     }
-    textPosY.mPosition = (0x50 - GetTaggedTextHeight(gFont, text, 5, window->mUnk_84)) / 2;
+    textPosY.mPosition = (0x50 - GetTaggedTextHeight(gFont, text, 5, window->mInsertCallback)) / 2;
     window->mNextPageText = DrawTaggedTextProportional(&tagResult, gFont, window->mTextCanvas, textPosX, textPosY, 1, 5,
-                                                       text, 9, window->mUnk_84);
+                                                       text, 9, window->mInsertCallback);
     window->mScreenFlags = 0;
     window->mIsMainScreen = window->mNextIsMainScreen;
     if (window->mIsMainScreen != 0) {
@@ -448,7 +448,7 @@ void UpdateMessageWindow(void) {
             }
             gMessageWindow->mState = 1;
             gMessageWindow->mStateFrames = 0;
-            gMessageWindow->mUnk_8c = SetupMessageWindowSlideIn;
+            gMessageWindow->mDisplayCallback = SetupMessageWindowSlideIn;
             gMessageWindow->mBrightness = 0;
             gMessageWindow->mScrollY = -0xc0;
             LowerMusicForMessage();
@@ -458,12 +458,12 @@ void UpdateMessageWindow(void) {
             if (gMessageWindow->mStateFrames >= 0xf) {
                 gMessageWindow->mState = 2;
                 gMessageWindow->mStateFrames = 0;
-                gMessageWindow->mUnk_8c = FinishMessageWindowSlideIn;
+                gMessageWindow->mDisplayCallback = FinishMessageWindowSlideIn;
                 gMessageWindow->mBrightness = -8;
                 gMessageWindow->mScrollY = 0;
                 return;
             }
-            gMessageWindow->mUnk_8c = UpdateMessageWindowSlideIn;
+            gMessageWindow->mDisplayCallback = UpdateMessageWindowSlideIn;
             gMessageWindow->mBrightness = -(gMessageWindow->mStateFrames * 8) / 15;
             ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mStateFrames << 12, 0xf000));
             gMessageWindow->mScrollY = (MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12) - 0xc0;
@@ -592,7 +592,7 @@ void UpdateMessageWindow(void) {
             if (gMessageWindow->mNextPageText == 0) {
                 gMessageWindow->mState = 8;
                 gMessageWindow->mStateFrames = 0;
-                gMessageWindow->mUnk_8c = SetupMessageWindowSlideOut;
+                gMessageWindow->mDisplayCallback = SetupMessageWindowSlideOut;
                 RestoreMusicForMessage();
                 return;
             }
@@ -623,9 +623,9 @@ void UpdateMessageWindow(void) {
             nextText = window->mNextPageText;
             textPosX.mValue = gNextPagePosX;
             textPosY = GetZeroTextAnchor();
-            textPosY.mPosition = (0x50 - GetTaggedTextHeight(gFont, nextText, 5, window->mUnk_84)) / 2;
+            textPosY.mPosition = (0x50 - GetTaggedTextHeight(gFont, nextText, 5, window->mInsertCallback)) / 2;
             window->mNextPageText = DrawTaggedTextProportional(tagResult, gFont, window->mTextCanvas, textPosX,
-                                                               textPosY, 1, 5, nextText, 9, window->mUnk_84);
+                                                               textPosY, 1, 5, nextText, 9, window->mInsertCallback);
         }
             canvas = gMessageWindow->mTextCanvas;
             if (gMessageWindow->mIsMainScreen != 0) {
@@ -660,7 +660,7 @@ void UpdateMessageWindow(void) {
             if (gMessageWindow->mStateFrames >= 0xf) {
                 gMessageWindow->mState = 0;
                 gMessageWindow->mStateFrames = 0;
-                gMessageWindow->mUnk_8c = FinishMessageWindowSlideOut;
+                gMessageWindow->mDisplayCallback = FinishMessageWindowSlideOut;
                 gMessageWindow->mBrightness = 0;
                 gMessageWindow->mScrollY = 0xc0;
                 if (gMessageWindow->mFileIndex == 0xffff) {
@@ -668,7 +668,7 @@ void UpdateMessageWindow(void) {
                 }
                 return;
             }
-            gMessageWindow->mUnk_8c = UpdateMessageWindowSlideOut;
+            gMessageWindow->mDisplayCallback = UpdateMessageWindowSlideOut;
             gMessageWindow->mBrightness = -8 - -(gMessageWindow->mStateFrames * 8) / 15;
             ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mStateFrames << 12, 0xf000));
             gMessageWindow->mScrollY = MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12;

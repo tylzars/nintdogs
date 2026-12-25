@@ -122,8 +122,8 @@ void ProcessScriptWindowBranch(struct ScriptWindow *window) {
             branch = PickRandomBranch(window, linkCount);
             break;
         default:
-            if (window->mUnk_24 != NULL) {
-                branch = window->mUnk_24(window, condition, branchCount);
+            if (window->mBranchCallback != NULL) {
+                branch = window->mBranchCallback(window, condition, branchCount);
             }
             break;
     }

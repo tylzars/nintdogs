@@ -84,8 +84,8 @@ void InitLoadedItems(s16 unused) {
         item->mArcName = arcName;
     }
     manager = gItemManager;
-    if (manager->mUnk_34 != NULL) {
-        manager->mUnk_34(manager->mLoader);
+    if (manager->mInitItemsCallback != NULL) {
+        manager->mInitItemsCallback(manager->mLoader);
         return;
     }
     kind = manager->mLoadKind;

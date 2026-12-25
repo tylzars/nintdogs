@@ -294,7 +294,7 @@ struct ModelLoader *CreateModelLoader(void *heap) {
     InitGroupNode(&loader->mNode);
     loader->mHeap = CreateFrmHeapFromFront(heap, 0xc800);
     NNS_FndRecordStateForFrmHeap(loader->mHeap, 0x49464348);
-    loader->mUnk_2c = NULL;
+    loader->mModelCallback = NULL;
     loader->mArchiveCount = 0;
     loader->mModelCount = 0;
     loader->mObjectCount = 0;

@@ -88,7 +88,7 @@ struct ItemView3d *CreateItemView3d(NNSFndHeapHandle heap, struct View3d *view) 
 
     gItemView3d = HeapAlloc(heap, 0x28);
     gItemView3d->mLoader = CreateModelLoader(heap);
-    gItemView3d->mLoader->mUnk_2c = SetItemView3dModel;
+    gItemView3d->mLoader->mModelCallback = SetItemView3dModel;
     gItemView3d->mModel = NULL;
     gItemView3d->mVisible = 1;
     gItemView3d->mModelId = ITEM_VIEW_ITEM_NONE;

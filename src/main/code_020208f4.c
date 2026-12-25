@@ -940,7 +940,7 @@ struct DogManager *CreateDogManager(NNSFndHeapHandle heap) {
                 }
             }
             gDogManager->mDogLoaders[i] = CreateDogLoader(loaderHeap, NULL, 0x9ec, i);
-            gDogManager->mDogLoaders[i]->mUnk_74 = (s32(*)()) InitOrReleaseDog;
+            gDogManager->mDogLoaders[i]->mModelCallback = (s32(*)()) InitOrReleaseDog;
         }
     }
     LoadDogKeepArchive(heap);

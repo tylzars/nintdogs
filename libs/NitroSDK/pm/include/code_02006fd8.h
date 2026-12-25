@@ -936,7 +936,7 @@ struct FieldDogSlot {
 struct ModelNode {
     /* 0 */ struct NsbcaAnim *mAssignedAnim;
     /* 4 */ struct NsbcaAnim *mAnim;
-    /* 8 */ void (*mUnk_08)(struct NNSG3dRS *, MtxFx43 *);
+    /* 8 */ void (*mNodeCallback)(struct NNSG3dRS *, MtxFx43 *);
 };
 
 struct Model {
@@ -986,7 +986,7 @@ struct ItemObject {
     /* 204 */ void (*mSoundCallback)(struct ItemObject *);
     /* 208 */ void (*mDisplayCallback)(struct ItemObject *);
     /* 20c */ void (*mPreDrawCallback)(struct ItemObject *);
-    /* 210 */ s32 (*mUnk_210)();
+    /* 210 */ s32 (*mDebugCallback)();
     /* 214 */ void *mWork;
 };
 
@@ -1263,7 +1263,7 @@ struct ParticleEmitter {
 };
 
 struct Unk021444acB {
-    /* 0 */ void *(*mUnk_00)(u32);
+    /* 0 */ void *(*mAlloc)(u32);
     /* 4 */ struct ParticleList mActiveEmitters;
 };
 

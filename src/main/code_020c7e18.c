@@ -117,7 +117,7 @@ struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s3
     } else {
         loader->mModelHeap = CreateFrmHeapFromFront(modelHeap, 0xa28);
     }
-    loader->mUnk_74 = NULL;
+    loader->mModelCallback = NULL;
     loader->mDogIndex = dogIndex;
     loader->mBreed = 0xffff;
     loader->mObjectSize = objectSize;

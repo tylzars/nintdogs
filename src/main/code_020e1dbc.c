@@ -118,8 +118,8 @@ struct CompeLogoTask *CreateCompeLogoTask(NNSFndHeapHandle heap) {
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
     task->mKind = 3;
-    task->mUnk_10 = UpdateCompeLogoTask;
-    task->mUnk_14 = NopCompeLogoTaskCallback;
+    task->mUpdate = UpdateCompeLogoTask;
+    task->mCallback = NopCompeLogoTaskCallback;
     task->mEffectTimer = -1;
     return task;
 }

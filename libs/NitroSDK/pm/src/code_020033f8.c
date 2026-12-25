@@ -1151,7 +1151,7 @@ s32 FinishDisplayFrame(void) {
     for (waitIndex = 0; waitIndex < gDisplaySettings->mDesc.mWaitIrqCount; waitIndex++) {
         OS_WaitIrq(1, 1);
     }
-    effectCallback = gSubCircleWipe.mUnk_0c;
+    effectCallback = gSubCircleWipe.mUpdateCallback;
     if (effectCallback != NULL) {
         effectCallback(&gSubCircleWipe);
     }
@@ -1656,8 +1656,8 @@ void HBlankIrqHandler(void) {
     if (gSubBrightnessFade.mHBlankCallback != NULL) {
         gSubBrightnessFade.mHBlankCallback(&gSubBrightnessFade, v1);
     }
-    if (gSubCircleWipe.mUnk_10 != NULL) {
-        gSubCircleWipe.mUnk_10(&gSubCircleWipe, v1);
+    if (gSubCircleWipe.mHBlankCallback != NULL) {
+        gSubCircleWipe.mHBlankCallback(&gSubCircleWipe, v1);
     }
     IRQ_CHECK_FLAGS |= 2;
 }

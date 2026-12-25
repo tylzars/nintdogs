@@ -59,7 +59,7 @@ void NNSi_G3dFuncSbc_MAT(NNSG3dRS *renderState, u32 option);
 #include "code_02073dc4.h"
 
 struct SbcFuncTable {
-    /* 00 */ void (*mUnk_00[32])(NNSG3dRS *, u32);
+    /* 00 */ void (*mCommandCallbacks[32])(NNSG3dRS *, u32);
 };
 
 extern const u32 matColorMask_[];

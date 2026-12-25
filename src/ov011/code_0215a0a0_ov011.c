@@ -84,7 +84,7 @@ struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap) {
     viewer = HeapAlloc(heap, 0x908);
     viewer->mView3d = NULL;
     viewer->mDogLoader = CreateDogLoader(heap, NULL, 0xa4, 0);
-    viewer->mDogLoader->mUnk_74 = (s32(*)()) SetupDogViewerModel;
+    viewer->mDogLoader->mModelCallback = (s32(*)()) SetupDogViewerModel;
     zero = 0;
     MIi_CpuClear16(*(u16 *) &zero, &viewer->mDog, 0x85c);
     viewer->mDog.mBreed = 0;

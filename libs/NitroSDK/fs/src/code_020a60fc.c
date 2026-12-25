@@ -183,7 +183,7 @@ struct ItemManager *CreateItemManager(s32 *heap) {
     gItemManager->mLoadStatus = 0;
     gItemManager->mFreeItemsRequested = 0;
     gItemManager->mLoader = CreateModelLoader(heap);
-    gItemManager->mLoader->mUnk_2c = ItemLoadCallback;
+    gItemManager->mLoader->mModelCallback = ItemLoadCallback;
     AllocModelLoaderVram(gItemManager->mLoader);
     SetDebugMonitorCallback(8, PrintItemDebug);
     return gItemManager;
@@ -396,12 +396,12 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
             RegisterBubbleItemCallbacks();
             break;
         default:
-            kindManager->mUnk_30 = NULL;
-            gItemManager->mUnk_34 = NULL;
+            kindManager->mLoadModelsCallback = NULL;
+            gItemManager->mInitItemsCallback = NULL;
             break;
     }
     callbackManager = gItemManager;
-    queueModels = callbackManager->mUnk_30;
+    queueModels = callbackManager->mLoadModelsCallback;
     if (queueModels != NULL) {
         queueModels(callbackManager->mLoader);
     } else {

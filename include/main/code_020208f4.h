@@ -1711,7 +1711,7 @@ struct DogLoader {
     /* 48 */ struct GroupNode mNode;
     /* 6c */ NNSFndHeapHandle mHeap;
     /* 70 */ NNSFndHeapHandle mModelHeap;
-    /* 74 */ s32 (*mUnk_74)();
+    /* 74 */ s32 (*mModelCallback)();
     /* 78 */ s16 mDogIndex;
     /* 7a */ u16 mBreed;
     /* 7c */ u16 mVariant;

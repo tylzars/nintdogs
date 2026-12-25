@@ -197,7 +197,7 @@ void ProcessScriptWindowTag(struct ScriptWindow *window) {
         case 0x30013:
         case 0x30014:
         case 0x30015:
-            insert = window->mUnk_28(code, firstByte);
+            insert = window->mTagTextCallback(code, firstByte);
             advance = 0;
             window->mTexts[window->mTextDepth] = (u16 *) (tagLength + (u32) window->mTexts[window->mTextDepth]);
             window->mTextDepth++;

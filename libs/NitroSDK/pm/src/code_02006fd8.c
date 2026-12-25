@@ -161,9 +161,9 @@ void InitCircleWipe(struct CircleWipeState *wipe, s32 useWindows) {
     wipe->mWipeFrames = 0;
     wipe->mWipeFrameCount = 0;
     wipe->mUseWindows = useWindows;
-    wipe->mUnk_0c = NULL;
-    wipe->mUnk_10 = NULL;
-    wipe->mUnk_14 = NULL;
+    wipe->mUpdateCallback = NULL;
+    wipe->mHBlankCallback = NULL;
+    wipe->mBeforeTransferCallback = NULL;
     wipe->mMaxRadius = 0;
     wipe->mCenterX = 0;
     wipe->mCenterY = 0;
@@ -220,8 +220,8 @@ void UpdateGrowingCircleWipe(struct CircleWipeState *wipe) {
         }
     } else {
         wipe->mState = 2;
-        wipe->mUnk_10 = NULL;
-        wipe->mUnk_14 = NULL;
+        wipe->mHBlankCallback = NULL;
+        wipe->mBeforeTransferCallback = NULL;
         reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BLDCNT = 0;
         reg_GXS_DB_DISPCNT &= ~0x800;
@@ -269,8 +269,8 @@ void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe) {
         }
     } else {
         wipe->mState = 2;
-        wipe->mUnk_10 = NULL;
-        wipe->mUnk_14 = NULL;
+        wipe->mHBlankCallback = NULL;
+        wipe->mBeforeTransferCallback = NULL;
         reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BLDCNT = 0;
         reg_GXS_DB_DISPCNT &= ~0x800;
@@ -305,13 +305,13 @@ void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 cente
     wipe->mState = 1;
     wipe->mWipeFrames = 0;
     wipe->mWipeFrameCount = frameCount;
-    wipe->mUnk_0c = UpdateGrowingCircleWipe;
+    wipe->mUpdateCallback = UpdateGrowingCircleWipe;
     if (wipe->mUseWindows == 0) {
-        wipe->mUnk_10 = NULL;
-        wipe->mUnk_14 = NULL;
+        wipe->mHBlankCallback = NULL;
+        wipe->mBeforeTransferCallback = NULL;
     } else {
-        wipe->mUnk_10 = SetCircleWipeWindowLine;
-        wipe->mUnk_14 = SetGrowingWipeBrightness;
+        wipe->mHBlankCallback = SetCircleWipeWindowLine;
+        wipe->mBeforeTransferCallback = SetGrowingWipeBrightness;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
         SetSubWin0Planes_inline(0x17, TRUE);
         SetSubWin1Planes_inline(0x1700, TRUE);
@@ -340,10 +340,10 @@ void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 cen
     index = 0;
     wipe->mWipeFrames = index;
     wipe->mWipeFrameCount = frameCount;
-    wipe->mUnk_0c = UpdateShrinkingCircleWipe;
+    wipe->mUpdateCallback = UpdateShrinkingCircleWipe;
     if (wipe->mUseWindows == 0) {
-        wipe->mUnk_10 = NULL;
-        wipe->mUnk_14 = NULL;
+        wipe->mHBlankCallback = NULL;
+        wipe->mBeforeTransferCallback = NULL;
     } else {
         for (index = 0; index < CIRCLE_WIPE_LINE_COUNT; index++) {
             wipe->mLeftEdges[index] = 0;
@@ -358,8 +358,8 @@ void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 cen
         reg_G2S_DB_WIN0H = 0xff;
         reg_G2S_DB_WIN0V = CIRCLE_WIPE_LINE_COUNT;
         G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(), 0);
-        wipe->mUnk_10 = SetCircleWipeWindowLine;
-        wipe->mUnk_14 = SetShrinkingWipeBrightness;
+        wipe->mHBlankCallback = SetCircleWipeWindowLine;
+        wipe->mBeforeTransferCallback = SetShrinkingWipeBrightness;
     }
     wipe->mMaxRadius = CIRCLE_WIPE_MAX_RADIUS;
     wipe->mCenterX = centerX;

@@ -62,7 +62,7 @@ struct SaveEntry {
 
 struct OverlayEntry {
     /* 0 */ s32 mOverlayId;
-    /* 4 */ s32 (*mUnk_04)();
+    /* 4 */ s32 (*mRunCallback)();
 };
 
 extern const struct OverlayEntry gOverlayEntries[30];

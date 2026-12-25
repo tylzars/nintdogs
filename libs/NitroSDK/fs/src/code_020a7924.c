@@ -83,7 +83,7 @@ void InitItem(struct ItemObject *item, s32 kind) {
     item->mSoundCallback = NULL;
     item->mDisplayCallback = NULL;
     item->mPreDrawCallback = NULL;
-    item->mUnk_210 = NULL;
+    item->mDebugCallback = NULL;
     SetNodeUpdateCallback(&item->mModelObject.mNode, UpdateItem);
     SetNodeDrawCallback(&item->mModelObject.mNode, DrawItem);
     if (item->mModelObject.mModel == NULL) {

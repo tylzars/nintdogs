@@ -438,7 +438,7 @@ BOOL IsItemReleasedAtOnce(s32 kind) {
 s32 CallItemDebugCallback(struct ItemObject *item, s32 row) {
     s32 (*debugCallback)();
 
-    debugCallback = item->mUnk_210;
+    debugCallback = item->mDebugCallback;
     if (debugCallback != NULL) {
         row = debugCallback(item, row);
     }
@@ -446,8 +446,8 @@ s32 CallItemDebugCallback(struct ItemObject *item, s32 row) {
 }
 
 void SetItemLoadCallbacks(void (*queueModels)(struct ModelLoader *), void (*initItems)()) {
-    gItemManager->mUnk_30 = queueModels;
-    gItemManager->mUnk_34 = initItems;
+    gItemManager->mLoadModelsCallback = queueModels;
+    gItemManager->mInitItemsCallback = initItems;
 }
 
 void InitShadowedItems(struct ModelLoader *loader, void (*init)()) {

@@ -80,7 +80,7 @@ void UpdateDogLoader(struct DogLoader *loader) {
             loader->mState = 4;
             loader->mModelObject = CreateModelObject(loader->mModelHeap, loader->mObjectSize, &loader->mModelRes);
             AddChildNode(&loader->mNode, loader->mModelObject);
-            loadCallback = loader->mUnk_74;
+            loadCallback = loader->mModelCallback;
             if (loadCallback == NULL) {
                 return;
             }
@@ -88,7 +88,7 @@ void UpdateDogLoader(struct DogLoader *loader) {
             return;
         case 5:
             loader->mState = 0;
-            releaseCallback = loader->mUnk_74;
+            releaseCallback = loader->mModelCallback;
             if (releaseCallback != NULL) {
                 releaseCallback(loader, 1);
             }

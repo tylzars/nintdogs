@@ -315,8 +315,8 @@ struct ScriptWindow {
     /* 01c */ u16 mVolumePercent;
     /* 01e */ u8 pad_1e[0x2];
     /* 020 */ s32 mStartNodeIndex;
-    /* 024 */ s32 (*mUnk_24)();
-    /* 028 */ u16 *(*mUnk_28)(u32, u32);
+    /* 024 */ s32 (*mBranchCallback)();
+    /* 028 */ u16 *(*mTagTextCallback)(u32, u32);
     /* 02c */ struct MessageFile *mMessages;
     /* 030 */ struct FlowNode *mNode;
     /* 034 */ u16 mTextDepth;
@@ -594,9 +594,9 @@ struct CircleWipeState {
     /* 006 */ s16 mWipeFrames;
     /* 008 */ s16 mWipeFrameCount;
     /* 00a */ u16 mUseWindows;
-    /* 00c */ void (*mUnk_0c)(struct CircleWipeState *);
-    /* 010 */ void (*mUnk_10)(struct CircleWipeState *, s32);
-    /* 014 */ void (*mUnk_14)(struct CircleWipeState *);
+    /* 00c */ void (*mUpdateCallback)(struct CircleWipeState *);
+    /* 010 */ void (*mHBlankCallback)(struct CircleWipeState *, s32);
+    /* 014 */ void (*mBeforeTransferCallback)(struct CircleWipeState *);
     /* 018 */ s32 mMaxRadius;
     /* 01c */ s16 mCenterX;
     /* 01e */ s16 mCenterY;

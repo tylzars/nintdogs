@@ -171,7 +171,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
     }
     renderState->mJntAnmResult = NULL;
     joint = GetJointEntry_inline(gCurrentModelObject->mModel->mNodes, renderState->mC[1]);
-    if (joint->mUnk_08 != NULL) {
+    if (joint->mNodeCallback != NULL) {
         clipMtx = &gJointMtxPacket[0].mMtx;
         NNS_G3dGeFlushBuffer();
         reg_G3X_GXFIFO = 0x151110;
@@ -179,7 +179,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         while (G3X_GetClipMtx(&clipMtx44) != 0) {
         }
         MTX_Copy44To43_(&clipMtx44, clipMtx);
-        joint->mUnk_08(renderState, clipMtx);
+        joint->mNodeCallback(renderState, clipMtx);
         MIi_CpuSend32(gJointMtxPacket, &reg_G3X_GXFIFO, sizeof(gJointMtxPacket[0]));
     }
     if (option == 0x20 || option == 0x60) {

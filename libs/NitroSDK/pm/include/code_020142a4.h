@@ -6,12 +6,12 @@ struct DogObject;
 struct DogCameraTurnFuncs;
 
 struct DogCameraTurnFuncs {
-    /* 00 */ void (*mUnk_00)();
-    /* 04 */ s32 (*mUnk_04)(void *);
-    /* 08 */ void (*mUnk_08)();
-    /* 0c */ void (*mUnk_0c)();
-    /* 10 */ void (*mUnk_10)();
-    /* 14 */ void (*mUnk_14)();
+    /* 00 */ void (*mNopCallback)();
+    /* 04 */ s32 (*mTurnToCameraCallback)(void *);
+    /* 08 */ void (*mTurnRightOfCameraCallback)();
+    /* 0c */ void (*mTurnLeftOfCameraCallback)();
+    /* 10 */ void (*mTurnWideRightOfCameraCallback)();
+    /* 14 */ void (*mTurnWideLeftOfCameraCallback)();
 };
 
 void UpdateDogSubPoseCondition3(struct DogObject *dog, s32 subPose);
@@ -285,8 +285,8 @@ struct ItemManager {
     /* 28 */ struct ModelLoader *mLoader;
     /* 2c */ s16 mLoadStatus;
     /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ void (*mUnk_30)(struct ModelLoader *);
-    /* 34 */ void (*mUnk_34)(struct ModelLoader *);
+    /* 30 */ void (*mLoadModelsCallback)(struct ModelLoader *);
+    /* 34 */ void (*mInitItemsCallback)(struct ModelLoader *);
 };
 
 struct ModelLoader {
@@ -294,7 +294,7 @@ struct ModelLoader {
     /* 002 */ u16 mFlags;
     /* 004 */ struct GroupNode mNode;
     /* 028 */ void *mHeap;
-    /* 02c */ void (*mUnk_2c)();
+    /* 02c */ void (*mModelCallback)();
     /* 030 */ u8 pad_30[0x2];
     /* 032 */ s16 mArchiveCount;
     /* 034 */ s16 mModelCount;

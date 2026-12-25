@@ -386,6 +386,6 @@ void *GetScriptTagText(s32 tag, s32 entry) {
 
 void InitScriptWindow(void) {
     InitScriptWindowState(&gConsole->mMessageWindow);
-    gConsole->mMessageWindow.mUnk_24 = GetScriptBranchIndex;
-    gConsole->mMessageWindow.mUnk_28 = (u16 * (*) (u32, u32)) GetScriptTagText;
+    gConsole->mMessageWindow.mBranchCallback = GetScriptBranchIndex;
+    gConsole->mMessageWindow.mTagTextCallback = (u16 * (*) (u32, u32)) GetScriptTagText;
 }

@@ -213,7 +213,7 @@ void SetModelNodeAnim(struct ModelObject *object, s32 animIndex, s32 nodeId) {
 }
 
 void SetModelNodeCallback(struct ModelObject *object, s32 nodeId, void (*callback)(struct NNSG3dRS *, MtxFx43 *)) {
-    object->mModel->mNodes[(s16) nodeId].mUnk_08 = callback;
+    object->mModel->mNodes[(s16) nodeId].mNodeCallback = callback;
 }
 
 void SetModelNsbcaAnim(struct ModelObject *object, void *resAnm) {
