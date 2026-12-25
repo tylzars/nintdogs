@@ -193,7 +193,7 @@ s32 RunShopScreen(s32 shopKind) {
         ResetOamBuffer_inline(gShopOamBuffers->mSubOam);
         UpdateConsole();
         func_020ca618(gShopScene);
-        if (gConsole->mExitRequested != 0) {
+        if (gConsole->mShopParams.mExitRequested != 0) {
             running = FALSE;
         }
         func_02003fa4();

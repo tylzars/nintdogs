@@ -7,8 +7,8 @@
 #include "matrix_4x3_basic_2.h"
 
 struct AgilityObstacle;
-struct Unkov006_02160774W;
-void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement, s32 index);
+struct Unkov006_0215e870;
+void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement, s32 index);
 void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle);
 void UpdateAgilitySeesawWrapper(struct AgilityObstacle *obstacle);
 MtxFx43 *GetAgilitySeesawMtx(s32 index);

@@ -41,7 +41,7 @@
 
 char *gAgilitySeesawPrefix = "NAG";
 
-void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement, s32 index) {
+void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement, s32 index) {
     struct AgilitySeesaw *seesaw;
     struct Unk020ca3a8 *baseRes;
     struct Unk020ca3a8 *boardRes;
@@ -321,7 +321,7 @@ void UpdateAgilitySeesawWrapper(struct AgilityObstacle *obstacle) {
 }
 
 MtxFx43 *GetAgilitySeesawMtx(s32 index) {
-    struct Unkov006_02160774W *placement;
+    struct Unkov006_0215e870 *placement;
     struct AgilitySeesaw *seesaw;
     MtxFx43 *mtx;
     s32 pivotZ;

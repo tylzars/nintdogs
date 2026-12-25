@@ -273,7 +273,7 @@ void func_ov003_0216c1a8(struct DogObject *a0) {
 }
 
 void func_ov003_0216c0e8(struct DogObject *a0) {
-    struct Unk020b3b60Z *v1;
+    struct Unkov006_0215e870 *v1;
 
     a0->mNextAnimIds[0] = 0x12;
     a0->mNextAnimIds[2] = 1;

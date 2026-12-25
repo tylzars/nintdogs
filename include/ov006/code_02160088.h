@@ -20,28 +20,8 @@
 #define AGILITY_RESULT_WRONG_ORDER 9
 struct Unk02081174;
 struct ModelObject;
-struct Unkov006_021600ecZ;
-struct Unkov006_0216029c;
 struct AgilityHurdleA;
-struct Unkov006_021603b4;
-struct Unkov006_021603b4C;
-struct Unkov006_02160774U;
-struct Unkov006_02160774V;
-struct Unkov006_02160774W;
-struct Unkov006_02160774_108;
 struct AgilityObstacle;
-
-struct Unkov006_021600ecZ {
-    /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mTimeLimit0;
-    /* 24 */ s32 mTimeLimit1;
-    /* 28 */ s32 mTimeLimit2;
-};
-
-struct Unkov006_0216029c {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ struct AgilityHurdleA *mUnk_2c;
-};
 
 struct AgilityHurdleA {
     /* 00 */ s32 mFalling;
@@ -50,57 +30,14 @@ struct AgilityHurdleA {
     /* 1c */ s32 mKnockedDown;
     /* 20 */ s32 mSoundPlayed;
     /* 24 */ s32 mResetTimer;
-    /* 28 */ s32 mHurdle;
-    /* 2c */ struct Unkov006_021603b4 *mBar;
-};
-
-struct Unkov006_021603b4C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov006_021603b4 {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ Vec3 mUnk_30;
-    /* 3c */ struct Unkov006_021603b4C mUnk_3c;
-};
-
-struct Unkov006_02160774U {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov006_02160774V {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov006_02160774W {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ Vec3 mUnk_14;
-};
-
-struct Unkov006_02160774_108 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov006_02160774V mUnk_04;
-    /* 10 */ struct Unkov006_02160774U mUnk_10;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ struct ModelObject *mUnk_28;
-    /* 2c */ struct ModelObject *mUnk_2c;
+    /* 28 */ struct ModelObject *mHurdle;
+    /* 2c */ struct ModelObject *mBar;
 };
 
 struct AgilityObstacle {
     /* 00 */ struct ObjectNode mUnk_00;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unkov006_02160774W *mPlacement;
+    /* 20 */ struct Unkov006_0215e870 *mPlacement;
     /* 24 */ s32 pad_24[1];
     /* 28 */ s32 (*mUpdateCallback)();
     /* 2c */ void *mWork;
@@ -125,9 +62,9 @@ s32 GetAgilityObstacleCount(void);
 s32 GetAgilityObstacleResult(void);
 s32 GetAgilityObstacleRadius(s32 kind, s32 isWide);
 s32 IsAgilityHurdleAKnockedDown(s32 index);
-void UpdateAgilityHurdleA(struct Unkov006_0216029c *obstacle);
-void CollideAgilityHurdleA(struct Unkov006_0216029c *obstacle);
-void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement);
+void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle);
+void CollideAgilityHurdleA(struct AgilityObstacle *obstacle);
+void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement);
 
 #include "matrix_4x3_basic_2.h"
 

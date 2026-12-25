@@ -464,27 +464,27 @@ void HideMoneyCounter(void) {
 
 void RequestShopScene(s32 shopKind) {
     RequestConsoleScene(0x17);
-    gConsole->mShopParams.mUnk_00 = shopKind;
-    gConsole->mExitRequested = 0;
+    gConsole->mShopParams.mShopKind = shopKind;
+    gConsole->mShopParams.mExitRequested = 0;
 }
 
 void RequestRecycleShopScene(s32 group) {
     RequestConsoleScene(0x17);
-    gConsole->mShopParams.mUnk_00 = 2;
-    gConsole->mExitRequested = 0;
-    gConsole->mShopParams.mUnk_04 = group;
+    gConsole->mShopParams.mShopKind = 2;
+    gConsole->mShopParams.mExitRequested = 0;
+    gConsole->mShopParams.mItemGroup = group;
 }
 
 void RequestShopKind1Scene(void) {
     RequestConsoleScene(0x17);
-    gConsole->mShopParams.mUnk_00 = 1;
-    gConsole->mExitRequested = 0;
-    gConsole->mPriceRollRequested = 1;
+    gConsole->mShopParams.mShopKind = 1;
+    gConsole->mShopParams.mExitRequested = 0;
+    gConsole->mShopParams.mPriceRollRequested = 1;
 }
 
 void RequestRecycleGroupScene(void) {
     RequestConsoleScene(0x18);
-    gConsole->mExitRequested = 0;
+    gConsole->mShopParams.mExitRequested = 0;
 }
 
 void RequestShopDetailScene(s32 a0) {

@@ -76,7 +76,7 @@ static inline void ShowDogColorSelectDogs(void) {
 s16 gDogColorSelectPressCellX[3] = {0, 0x58, 0xb0};
 
 void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
-    struct Unk0209f304Z *params;
+    struct ShopParams *params;
     struct ItemEntry *item;
     NNSG2dBinaryFileHeader *rects;
     s32 boxIndex;
@@ -313,7 +313,7 @@ static inline struct ShopScene *GetShopScene(struct Console *console) {
 struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
     struct Console *console = gConsole;
     struct ShopScene *sceneData = GetShopScene(console);
-    struct Unk0209d824 *params = &console->mShopParams;
+    struct ShopParams *params = &console->mShopParams;
     u16 iconCell = slot + 0x1b;
     u16 nameCell = slot + 0xa;
     u16 priceCell = slot + 0xf;
@@ -332,24 +332,24 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
     s32 rowKind;
     s32 group;
     s32 iconSet;
-    struct Unk0209ea14Y ownedText;
+    u16 ownedText[4];
     u16 priceText[12] = {0};
 
     if (itemIndex < 0 || itemIndex >= 0x46) {
         index = 0;
     }
     item = &sceneData->mItems[index];
-    shopKind = params->mUnk_00;
+    shopKind = params->mShopKind;
     nameText = shopKind == 3 || shopKind == 4 ? CopyConsoleMessage(2, 1, item->mMessageId, 0)
                                               : CopyConsoleMessage(2, 0, item->mMessageId, 0);
     ClearTextBoxByKey(0, nameCell);
     PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, nameCell, nameLabel, nameText);
-    func_0209ac14(priceText, 0xc, func_0209b034(item, params->mUnk_00));
+    func_0209ac14(priceText, 0xc, func_0209b034(item, params->mShopKind));
     ClearTextBoxByKey(0, priceCell);
     PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, priceCell, priceLabel, priceText, 7);
-    if (params->mUnk_00 == 2) {
+    if (params->mShopKind == 2) {
         ownedCount = item->mCount;
-        if (params->mUnk_04 == 4) {
+        if (params->mItemGroup == 4) {
             for (dogNumber = 0; dogNumber < CountDogs(); dogNumber++) {
                 dog = func_0209a238(dogNumber);
                 if (dog && item->mId == dog->mWornItemId) {
@@ -357,14 +357,14 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
                 }
             }
         }
-        ownedText.mUnk_00 = 0x78;
+        ownedText[0] = 0x78;
         tens = ownedCount / 0xa;
-        ownedText.mUnk_06 = 0;
-        ownedText.mUnk_02 = tens % 0xa + 0x30;
-        ownedText.mUnk_04 = ownedCount % 0xa + 0x30;
-        PrintTextBoxFixedPitch(0, GetLayerLabelLayout(2), nameCell, ownedLabel, &ownedText, 7);
+        ownedText[3] = 0;
+        ownedText[1] = tens % 0xa + 0x30;
+        ownedText[2] = ownedCount % 0xa + 0x30;
+        PrintTextBoxFixedPitch(0, GetLayerLabelLayout(2), nameCell, ownedLabel, ownedText, 7);
     }
-    rowKind = params->mUnk_00;
+    rowKind = params->mShopKind;
     if (rowKind == 3) {
         return (struct ObjRecord *) rowKind;
     }

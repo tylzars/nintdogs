@@ -124,7 +124,7 @@ struct Unk02073accY;
 struct Unk02006cb4;
 struct Unk0207e314;
 struct Unk02085ce8;
-struct Unk0209d824;
+struct ShopParams;
 struct Unk020cbf5c;
 struct BgImage;
 struct Unk020edfdc;
@@ -269,11 +269,15 @@ struct Unk0207e314 {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk0209d824 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
+struct ShopParams {
+    /* 00 */ s32 mShopKind;
+    /* 04 */ s32 mItemGroup;
+    /* 08 */ s16 mItemKind;
+    /* 0a */ s16 mItemId;
+    /* 0c */ s32 mScroll;
+    /* 10 */ s32 mPriceRollRequested;
+    /* 14 */ s32 mGreetingShown;
+    /* 18 */ s32 mExitRequested;
 };
 
 struct Unk020cc510 {
@@ -756,11 +760,7 @@ struct Console {
     /* 01d70 */ s32 mCompeChoice;
     /* 01d74 */ u8 pad_1d74[0xc];
     /* 01d80 */ s32 mHomeChoice;
-    /* 01d84 */ struct Unk0209d824 mShopParams;
-    /* 01d90 */ u8 pad_1d90[0x4];
-    /* 01d94 */ s32 mPriceRollRequested;
-    /* 01d98 */ u8 pad_1d98[0x4];
-    /* 01d9c */ s32 mExitRequested;
+    /* 01d84 */ struct ShopParams mShopParams;
     /* 01da0 */ u8 pad_1da0[0x4];
     /* 01da4 */ s32 mSingleItem;
     /* 01da8 */ u8 pad_1da8[0x4];

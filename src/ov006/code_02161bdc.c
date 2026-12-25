@@ -44,7 +44,7 @@ char *gAgilityBarBJointNames[8] = {"Bar_b1", "Bar_b2", "Bar_b3", "Bar_b4", "Bar_
 
 void NopUpdateAgilityTunnel(void) {}
 
-void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement) {
+void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement) {
     struct AgilityBarB *barB;
     s32 jointIndex;
     s32 sinIndex;

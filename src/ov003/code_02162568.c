@@ -329,7 +329,7 @@ void func_ov003_021628cc(struct DogObject *a0) {
 }
 
 void func_ov003_021625f8(struct DogObject *a0) {
-    struct Unk020b3b60Z *v1;
+    struct Unkov006_0215e870 *v1;
     struct DogManager *v2;
     s32 v3;
     s32 v4;

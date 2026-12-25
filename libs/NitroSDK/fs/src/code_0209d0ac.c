@@ -467,7 +467,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             SetKeepTouchEnabled(0);
-            *(struct Unk0209dc90P *) &params->mItemKind = *(struct Unk0209dc90P *) &scene->mItems[itemIndex];
+            *(struct Unk0209ba74Z *) &params->mItemKind = *(struct Unk0209ba74Z *) &scene->mItems[itemIndex];
             params->mScroll = scene->mList.mScroll;
             scene->mState = 2;
             return;
@@ -679,14 +679,14 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
     s32 shopKind;
     struct ItemEntry *item;
     u16 *text;
-    struct Unk0209d824 *params;
+    struct ShopParams *params;
 
     params = &gConsole->mShopParams;
     text = 0;
-    item = FindItem(params->mUnk_08, params->mUnk_0a);
+    item = FindItem(params->mItemKind, params->mItemId);
     if (insertCode != 0x30005) {
         if (insertCode == 0x30006) {
-            shopKind = params->mUnk_00;
+            shopKind = params->mShopKind;
             switch (shopKind) {
                 case 0:
                 case 1:
@@ -805,9 +805,9 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     s32 sellQuantity;
     s32 canAddMore;
     s32 moreBuyQuantity;
-    struct Unk0209d0acV ownedText;
-    struct Unk0209d0acU noneText;
-    struct Unk0209d0acT quantityText;
+    u16 ownedText[4];
+    u16 noneText[4];
+    u16 quantityText[6];
 
     scene->mTextBoxes[0].mCell = 0xe;
     scene->mTextBoxes[0].mLabel = 0;
@@ -852,24 +852,24 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
             }
             ownedCount = scene->mOwnedCount;
             ownedTens = ownedCount / 0xa;
-            ownedText.mUnk_00 = 0x78;
-            ownedText.mUnk_02 = ownedTens % 0xa + 0x30;
-            ownedText.mUnk_06 = 0;
-            ownedText.mUnk_04 = ownedCount % 0xa + 0x30;
+            ownedText[0] = 0x78;
+            ownedText[1] = ownedTens % 0xa + 0x30;
+            ownedText[3] = 0;
+            ownedText[2] = ownedCount % 0xa + 0x30;
             ClearTextBoxByKey(0, scene->mTextBoxes[5].mCell);
             PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[5].mCell,
-                                   scene->mTextBoxes[5].mLabel, &ownedText, 7);
+                                   scene->mTextBoxes[5].mLabel, ownedText, 7);
             break;
         }
     }
     if (found == 0) {
-        noneText.mUnk_00 = 0x78;
-        noneText.mUnk_06 = 0;
-        noneText.mUnk_02 = 0x30;
-        noneText.mUnk_04 = 0x30;
+        noneText[0] = 0x78;
+        noneText[3] = 0;
+        noneText[1] = 0x30;
+        noneText[2] = 0x30;
         ClearTextBoxByKey(0, scene->mTextBoxes[5].mCell);
         PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[5].mCell,
-                               scene->mTextBoxes[5].mLabel, &noneText, 7);
+                               scene->mTextBoxes[5].mLabel, noneText, 7);
     }
     scene->mQuantity = 0;
     priceParams = &scene->mShopParams;
@@ -892,13 +892,13 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     }
     startQuantity = scene->mQuantity;
     tens = startQuantity / 0xa;
-    quantityText.mUnk_00 = 0x78;
-    quantityText.mUnk_02 = tens % 0xa + 0x30;
-    quantityText.mUnk_06 = 0;
-    quantityText.mUnk_04 = startQuantity % 0xa + 0x30;
+    quantityText[0] = 0x78;
+    quantityText[1] = tens % 0xa + 0x30;
+    quantityText[3] = 0;
+    quantityText[2] = startQuantity % 0xa + 0x30;
     ClearTextBoxByKey(0, scene->mTextBoxes[3].mCell);
     PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[3].mCell,
-                           scene->mTextBoxes[3].mLabel, &quantityText, 7);
+                           scene->mTextBoxes[3].mLabel, quantityText, 7);
     scene->mConfirmRect = 2;
     scene->mCancelRect = 3;
     SetCellVisible(2, 4, 0);

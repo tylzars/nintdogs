@@ -9,9 +9,6 @@ struct Unk02081174;
 struct ItemObject;
 struct Unk0215a070;
 struct ShowerWork;
-struct Unkov005_0216483cB;
-struct Unkov005_021649e0B;
-
 struct ShowerWork {
     /* 00 */ s16 mDogIndex;
     /* 02 */ u8 pad_02[0x2];
@@ -20,19 +17,6 @@ struct ShowerWork {
     /* 1c */ s16 mWaterAlpha;
     /* 1e */ u8 pad_1e[0x2];
     /* 20 */ struct Unk02081174 *mSplashEmitter;
-};
-
-struct Unkov005_0216483cB {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u8 pad_02[0x1a];
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u8 pad_1e[0x2];
-    /* 20 */ struct Unk02081174 *mUnk_20;
-};
-
-struct Unkov005_021649e0B {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ struct Unk02081174 *mUnk_20;
 };
 
 extern const u8 gShowerWaterInName[];

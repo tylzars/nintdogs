@@ -35,8 +35,6 @@ void func_ov006_0215d0fc(struct DogObject *a0);
 struct Unkov006_0215d188U;
 struct Unkov006_0215d188W;
 struct Unkov006_0215d188X;
-struct Unkov006_0215d188Y;
-
 struct Unkov006_0215d188U {
     /* 0 */ Vec3 mUnk_00;
 };
@@ -47,16 +45,6 @@ struct Unkov006_0215d188W {
 
 struct Unkov006_0215d188X {
     /* 0 */ Vec3 mUnk_00;
-};
-
-struct Unkov006_0215d188Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ s32 pad_14[3];
-    /* 20 */ s32 mUnk_20;
 };
 
 void func_ov006_0215d188(struct DogObject *a0);

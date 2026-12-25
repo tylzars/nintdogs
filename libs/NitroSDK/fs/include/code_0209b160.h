@@ -20,7 +20,6 @@ struct DogSaveData;
 struct Unk02006cb4;
 struct KennelTopScene;
 struct ShopDetailScene;
-struct ShopParams;
 struct Unk0209ba74Z;
 struct ShopTextBox;
 struct MessageWindow;
@@ -74,15 +73,6 @@ struct KennelTopScene {
 struct ShopTextBox {
     /* 0 */ u16 mCell;
     /* 2 */ u16 mLabel;
-};
-
-struct ShopParams {
-    /* 00 */ s32 mShopKind;
-    /* 04 */ s32 mItemGroup;
-    /* 08 */ s16 mItemKind;
-    /* 0a */ s16 mItemId;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mExitRequested;
 };
 
 struct ShopDetailScene {

@@ -7,6 +7,7 @@
 
 struct FriendProfile;
 struct Unk020ce154B;
+struct Unk020ce174;
 struct Unk020c8d14;
 struct FriendDog;
 struct Unk020ce118;
@@ -29,6 +30,11 @@ struct Unk020ce154B {
     /* 4 */ s32 mUnk_04;
 };
 
+struct Unk020ce174 {
+    /* 0 */ s8 mUnk_00[4];
+    /* 4 */ struct Unk020ce154B mUnk_04[8];
+};
+
 struct Unk02131554 {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
@@ -43,7 +49,7 @@ void func_020ce03c(struct DogSaveData *a0, s32 a1);
 struct DogSaveData *func_020ce084(s32 a0);
 void func_020ce0a8(struct Unk02154228 *a0);
 void func_020ce0e8(struct Unk02154228 *a0);
-void func_020ce118(void *a0);
+void func_020ce118(struct Unk020ce174 *a0);
 struct Unk020ce154B *func_020ce154(s32 a0);
-void func_020ce174(void *a0);
+void func_020ce174(struct Unk020ce174 *a0);
 void func_020ce1a0();

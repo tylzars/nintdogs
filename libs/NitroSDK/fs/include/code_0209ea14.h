@@ -6,19 +6,11 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk0209ea14Y;
 struct DogColorSelectScene;
 struct Unk020fd6e4;
 struct Unk020fd6e4B;
 struct Unk020fdfd4;
 struct ObjRecord;
-
-struct Unk0209ea14Y {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
 
 struct Unk020fd6e4B {
     /* 0 */ u16 mUnk_00[32];
@@ -47,17 +39,9 @@ void NopDogColorSelectSceneBeforeTransfer(void);
 
 struct Unk0209f304T;
 struct Unk0209f304V;
-struct Unk0209f304Z;
 struct RecycleGroupScene;
-struct Unk0209f75cB;
 struct Unk0214cf5cB;
 struct SceneHandlers;
-
-struct Unk0209f304Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s16 mItemKind;
-    /* a */ s16 mItemId;
-};
 
 struct DogColorSelectScene {
     /* 0000 */ s32 mStateFrames;
@@ -66,8 +50,8 @@ struct DogColorSelectScene {
     /* 1c18 */ s16 mTouchX;
     /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xa4];
-    /* 1cc0 */ struct Unk0209f304Z mShopParams;
-    /* 1ccc */ u8 pad_1ccc[0x1c];
+    /* 1cc0 */ struct ShopParams mShopParams;
+    /* 1cdc */ u8 pad_1cdc[0xc];
     /* 1ce8 */ s16 mDogIndex;
 };
 
@@ -82,11 +66,6 @@ struct Unk0209f304V {
     /* 90 */ NNSG2dPaletteData *mUnk_90;
 };
 
-struct Unk0209f75cB {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 mExitRequested;
-};
-
 struct RecycleGroupScene {
     /* 0000 */ s32 mStateFrames;
     /* 0004 */ s32 mState;
@@ -96,7 +75,7 @@ struct RecycleGroupScene {
     /* 1c18 */ s16 mTouchX;
     /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xa4];
-    /* 1cc0 */ struct Unk0209f75cB mShopParams;
+    /* 1cc0 */ struct ShopParams mShopParams;
     /* 1cdc */ s32 mGreetingShown;
 };
 

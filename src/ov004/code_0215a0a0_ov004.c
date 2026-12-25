@@ -120,7 +120,7 @@ void func_ov004_02161a8c(void *a0) {
              {data_ov004_0216ded8, data_ov004_0216dec8, data_ov004_0216df18, data_ov004_0216df10}}};
         u8 b136[22];
         u8 b158[32];
-        struct Unkov004_02161a8cY b192;
+        struct Unk020ce174 b192;
 
         data_ov004_0216e3c0->mUnk_33d0 =
             LoadFileToHeap(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.bnbl");

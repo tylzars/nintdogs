@@ -118,7 +118,7 @@ void func_ov006_02163a28(struct DogObject *a0) {
 
 void func_ov006_02163980(struct DogObject *a0) {
     struct Unkov006_0215e870 *v1;
-    struct Unkov006_02163980Z *v2;
+    struct Unkov006_0215e870 *v2;
     s32 v3;
     s32 v4;
 
@@ -138,7 +138,7 @@ void func_ov006_02163980(struct DogObject *a0) {
 
 void func_ov006_021638d8(struct DogObject *a0) {
     struct Unkov006_0215e870 *v1;
-    struct Unkov006_021638d8Z *v2;
+    struct Unkov006_0215e870 *v2;
     s32 v3;
     s32 v4;
 
@@ -158,7 +158,7 @@ void func_ov006_021638d8(struct DogObject *a0) {
 
 void func_ov006_02163830(struct DogObject *a0) {
     struct Unkov006_0215e870 *v1;
-    struct Unkov006_02163830Z *v2;
+    struct Unkov006_0215e870 *v2;
     s32 v3;
     s32 v4;
 

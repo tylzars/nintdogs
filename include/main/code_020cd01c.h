@@ -83,8 +83,7 @@ struct Unk020ce118 {
     /* 002 */ u8 pad_02[0x2];
     /* 004 */ struct OwnerProfile mUnk_04;
     /* 060 */ struct OptionSettings mUnk_60;
-    /* 0b4 */ s8 mWalkData[0x4];
-    /* 0b8 */ struct Unk020ce154B mUnk_b8[8];
+    /* 0b4 */ struct Unk020ce174 mWalkData;
     /* 0f8 */ struct ContestRecord mContestRecords[3][4];
     /* 248 */ struct Unk020ceb98 mUnk_248[0xc8];
     /* 568 */ struct Unk020ce1d4 mUnk_568[0x14];

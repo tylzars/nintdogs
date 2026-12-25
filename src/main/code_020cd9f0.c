@@ -27,19 +27,19 @@ void func_020ce1a0(struct Unk020cd6bc *a0, s32 a1, s32 a2, u8 *a3) {
     }
 }
 
-void func_020ce174(void *a0) {
-    MIi_CpuCopy16(gSaveData->mMainData->mWalkData, a0, 0x44);
+void func_020ce174(struct Unk020ce174 *a0) {
+    MIi_CpuCopy16(&gSaveData->mMainData->mWalkData, a0, 0x44);
 }
 
 struct Unk020ce154B *func_020ce154(s32 a0) {
-    return &gSaveData->mMainData->mUnk_b8[a0];
+    return &gSaveData->mMainData->mWalkData.mUnk_04[a0];
 }
 
-void func_020ce118(void *a0) {
+void func_020ce118(struct Unk020ce174 *a0) {
     struct Unk020ce118 *v1;
 
     v1 = gSaveData->mMainData;
-    MIi_CpuCopy16(a0, v1->mWalkData, 0x44);
+    MIi_CpuCopy16(a0, &v1->mWalkData, 0x44);
     v1->mDirtyFlags |= 1;
 }
 

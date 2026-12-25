@@ -66,7 +66,7 @@ void func_ov006_02162718(struct AgilityObstacle *a0) {
     v1(a0);
 }
 
-void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct Unkov006_02160774W *a2) {
+void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct Unkov006_0215e870 *a2) {
     struct ModelObject **v1;
     s32 v4;
     char b0[64];

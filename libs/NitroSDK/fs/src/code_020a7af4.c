@@ -364,7 +364,7 @@ s32 func_020a7d20(Vec3 *a0) {
 }
 
 void func_020a7c84(void) {
-    struct Unk020b3b60Z *v1;
+    struct Unkov006_0215e870 *v1;
     struct Unk021555fcB *v2;
     struct Unk020b777cB b4;
     Vec3 b12;

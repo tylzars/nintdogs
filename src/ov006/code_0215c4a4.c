@@ -227,7 +227,8 @@ void func_ov006_0215f7d8(void) {
                         b76 = b64;
                         b76.y = 0xa000;
                         b64.y = 0;
-                        if (func_02009f80(&b64, &b76, 0x2000, &b100, v6, v14->mUnk_18, v14->mUnk_14, v14->mUnk_1c, 1)) {
+                        if (func_02009f80(&b64, &b76, 0x2000, &b100, v6, v14->mUnk_14.y, v14->mUnk_14.x, v14->mUnk_14.z,
+                                          1)) {
                             b100.y -= 0x1c00;
                         }
                         VEC_Add(&b64, &b100, &gDogManager->mTouchNearPos);
@@ -1129,8 +1130,8 @@ void func_ov006_0215d798(struct DogObject *a0) {
 void func_ov006_0215d188(struct DogObject *a0) {
     s32 v1;
     struct Unkov006_0215e870 *v2;
-    struct Unkov006_0215d188Y *v4;
-    struct Unkov006_0215d188Y *v5;
+    struct Unkov006_0215e870 *v4;
+    struct Unkov006_0215e870 *v5;
     s32 v6;
     s32 v7;
     s32 v8;

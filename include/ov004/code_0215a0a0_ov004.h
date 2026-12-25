@@ -192,16 +192,10 @@ void func_ov004_02161208(void);
 void func_ov004_02161380(void);
 void func_ov004_021615b0(void);
 
-struct Unkov004_02161a8cY;
 struct Unkov004_02161a8cZ;
 
 struct Unkov004_02161a8cZ {
     /* 0 */ char *mUnk_00[4][4];
-};
-
-struct Unkov004_02161a8cY {
-    /* 0 */ s8 mUnk_00[4];
-    /* 4 */ struct Unk020ce154B mUnk_04[8];
 };
 
 void func_ov004_02161a8c(void *a0);

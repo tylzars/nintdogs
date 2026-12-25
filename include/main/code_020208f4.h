@@ -798,16 +798,14 @@ struct Unkov006_0215e870;
 
 struct Unkov006_0215e870 {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
+    /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
+    /* 06 */ u16 mUnk_06;
     /* 08 */ Vec3 mUnk_08;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 14 */ Vec3 mUnk_14;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x4];
+    /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;

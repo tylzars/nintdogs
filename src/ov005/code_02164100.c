@@ -72,7 +72,7 @@ static inline void InitShowerNsbtaAnim(struct Unk020c93d4 *anim, struct NNSG3dRe
 }
 
 void InitShowerItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
-    struct Unkov005_0216483cB *work;
+    struct ShowerWork *work;
     char path[68];
 
     func_020a7924(item, 0x6f);
@@ -81,9 +81,9 @@ void InitShowerItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
     item->mRemoveCallback = RemoveShowerItem;
     item->mWork = func_020038a8(heap, 0x24);
     work = item->mWork;
-    work->mUnk_00 = -1;
-    work->mUnk_20 = NULL;
-    work->mUnk_1c = 0;
+    work->mDogIndex = -1;
+    work->mSplashEmitter = NULL;
+    work->mWaterAlpha = 0;
     func_020782bc(item->mModelObject.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
     func_020ca944(&item->mModelObject, heap, 1);
     snprintf(path, 0x40, gShowerNsbtaPath, item->mArcName);
@@ -91,14 +91,14 @@ void InitShowerItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
 }
 
 void RemoveShowerItem(struct ItemObject *item) {
-    struct Unkov005_021649e0B *work;
+    struct ShowerWork *work;
     struct Unk02081174 *emitter;
     struct Unk02111fc4 *particleSys;
     struct Unk0215a070 *splMgr;
     struct Unk0215a070 *splManager;
 
     work = item->mWork;
-    emitter = work->mUnk_20;
+    emitter = work->mSplashEmitter;
     if (emitter == NULL) {
         return;
     }
@@ -109,7 +109,7 @@ void RemoveShowerItem(struct ItemObject *item) {
     }
     splManager = particleSys ? particleSys->mUnk_00 : NULL;
     SPLManager_DeleteEmitter(splManager, emitter);
-    work->mUnk_20 = NULL;
+    work->mSplashEmitter = NULL;
 }
 
 BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
@@ -136,7 +136,7 @@ static inline s32 ScaleByDogSize2(s32 value, struct DogObject *dog) {
 }
 
 void EnterShowerItemState(struct ItemObject *item) {
-    struct Unkov005_0216483cB *work;
+    struct ShowerWork *work;
     s32 scale;
     Vec3 splashPos;
     Vec3 *zeroPos;
@@ -150,10 +150,10 @@ void EnterShowerItemState(struct ItemObject *item) {
         case 2:
             work = item->mWork;
             func_020a7470(item);
-            work->mUnk_00 = func_020c2b8c(-1);
+            work->mDogIndex = func_020c2b8c(-1);
             item->mHitRadius = MulFixedRounded_inline(
-                gShowerHitRadius, func_02028120(func_01ffdb08(((struct Unkov005_0216483cB *) item->mWork)->mUnk_00)));
-            scale = ScaleByDogSize2(gShowerScale, func_01ffdb08(work->mUnk_00));
+                gShowerHitRadius, func_02028120(func_01ffdb08(((struct ShowerWork *) item->mWork)->mDogIndex)));
+            scale = ScaleByDogSize2(gShowerScale, func_01ffdb08(work->mDogIndex));
             item->mModelObject.mScale.x = scale;
             item->mModelObject.mScale.y = scale;
             item->mModelObject.mScale.z = scale;
@@ -161,9 +161,10 @@ void EnterShowerItemState(struct ItemObject *item) {
             zeroPos->x = 0;
             zeroPos->y = 0;
             zeroPos->z = 0;
-            work->mUnk_20 = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, 0x29, &splashPos);
-            work->mUnk_20->mUnk_1c |= 2;
-            work->mUnk_1c = 0;
+            work->mSplashEmitter =
+                SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, 0x29, &splashPos);
+            work->mSplashEmitter->mUnk_1c |= 2;
+            work->mWaterAlpha = 0;
             return;
     }
 }

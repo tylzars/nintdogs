@@ -78,7 +78,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
     struct Console *console;
     s32 windowState;
     s32 isSliding;
-    struct Unk0209f75cB *params;
+    struct ShopParams *params;
     s32 state;
 
     state = scene->mState;

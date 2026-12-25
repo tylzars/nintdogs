@@ -53,7 +53,7 @@ static inline void ResetAgilityHurdleABar(struct AgilityHurdleA *hurdle) {
     barOffset->x = 0;
     barOffset->y = barHeight >> 12;
     barOffset->z = 0;
-    VEC_Add((Vec3 *) (hurdle->mHurdle + 0x30), barOffset, &hurdle->mBar->mUnk_30);
+    VEC_Add(&hurdle->mHurdle->mPos, barOffset, &hurdle->mBar->mPos);
     barVelocity = &hurdle->mBarVelocity;
     barVelocity->x = 0;
     barVelocity->y = 0;
@@ -64,8 +64,8 @@ static inline void ResetAgilityHurdleABar(struct AgilityHurdleA *hurdle) {
     hurdle->mResetTimer = 0;
 }
 
-void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement) {
-    struct Unkov006_02160774_108 *hurdle;
+void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_0215e870 *placement) {
+    struct AgilityHurdleA *hurdle;
     struct Unk020ca3a8 *hurdleRes;
     struct Unk020ca3a8 *barRes;
     Vec3 *scale;
@@ -85,28 +85,28 @@ void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unko
     hurdleRes = func_020ca3a8(heap, ArchiveFileGetAddress(path));
     snprintf(path, 0x40, "%s:Ag_Bar_a.nsbmd", gAgilityHurdleAPrefix);
     barRes = func_020ca3a8(heap, ArchiveFileGetAddress(path));
-    hurdle->mUnk_28 = func_020caa6c(heap, 0x88, hurdleRes);
-    hurdle->mUnk_2c = func_020caa6c(heap, 0x88, barRes);
-    func_020ca750(hurdle->mUnk_28, 0x39ce);
-    func_020ca78c(hurdle->mUnk_28, 0x7fff);
-    func_020ca73c(hurdle->mUnk_28, 3);
-    func_020ca750(hurdle->mUnk_2c, 0x39ce);
-    func_020ca78c(hurdle->mUnk_2c, 0x7fff);
-    func_020ca73c(hurdle->mUnk_2c, 3);
-    func_020ca4f4(&data_ov006_02164260->mRootNode, &hurdle->mUnk_28->mNode);
-    func_020ca4f4(&data_ov006_02164260->mRootNode, &hurdle->mUnk_2c->mNode);
-    hurdle->mUnk_28->mPos = placement->mUnk_08;
+    hurdle->mHurdle = func_020caa6c(heap, 0x88, hurdleRes);
+    hurdle->mBar = func_020caa6c(heap, 0x88, barRes);
+    func_020ca750(hurdle->mHurdle, 0x39ce);
+    func_020ca78c(hurdle->mHurdle, 0x7fff);
+    func_020ca73c(hurdle->mHurdle, 3);
+    func_020ca750(hurdle->mBar, 0x39ce);
+    func_020ca78c(hurdle->mBar, 0x7fff);
+    func_020ca73c(hurdle->mBar, 3);
+    func_020ca4f4(&data_ov006_02164260->mRootNode, &hurdle->mHurdle->mNode);
+    func_020ca4f4(&data_ov006_02164260->mRootNode, &hurdle->mBar->mNode);
+    hurdle->mHurdle->mPos = placement->mUnk_08;
     scale = &placement->mUnk_14;
-    hurdle->mUnk_28->mScale = *scale;
-    hurdle->mUnk_2c->mScale = *scale;
+    hurdle->mHurdle->mScale = *scale;
+    hurdle->mBar->mScale = *scale;
     sinIndex = placement->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&hurdle->mUnk_28->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
-    hurdle->mUnk_2c->mModelMtx = hurdle->mUnk_28->mModelMtx;
+    MTX_RotY43_(&hurdle->mHurdle->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
+    hurdle->mBar->mModelMtx = hurdle->mHurdle->mModelMtx;
     ResetAgilityHurdleABar(obstacle->mWork);
 }
 
 // Pushes the bar off the hurdle when a paw or the body passes through it.
-void CollideAgilityHurdleA(struct Unkov006_0216029c *obstacle) {
+void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
     struct AgilityHurdleA *hurdle;
     void *dog;
     s16 dogSlot;
@@ -116,7 +116,7 @@ void CollideAgilityHurdleA(struct Unkov006_0216029c *obstacle) {
     s32 distZ;
     s16 pointIndex;
     s32 pointRadius;
-    struct Unkov006_021603b4C *barMtx;
+    Vec3 *barMtx;
     s32 barAxisZ;
     s32 barAxisX;
     s32 along;
@@ -134,7 +134,7 @@ void CollideAgilityHurdleA(struct Unkov006_0216029c *obstacle) {
     Vec3 dogVelocity;
 
     dog = NULL;
-    hurdle = obstacle->mUnk_2c;
+    hurdle = obstacle->mWork;
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         if (func_01ffdb08(dogSlot) != NULL) {
             dog = func_01ffdb08(dogSlot);
@@ -149,14 +149,14 @@ void CollideAgilityHurdleA(struct Unkov006_0216029c *obstacle) {
     pushStart->y = 0;
     pushStart->z = isHit;
     func_02027658(dog, &dogPos);
-    distX = dogPos.x - hurdle->mBar->mUnk_30.x;
+    distX = dogPos.x - hurdle->mBar->mPos.x;
     if (distX <= 0) {
         distX = -distX;
     }
     if (distX > 0xa000) {
         return;
     }
-    distZ = dogPos.z - hurdle->mBar->mUnk_30.z;
+    distZ = dogPos.z - hurdle->mBar->mPos.z;
     if (distZ <= 0) {
         distZ = -distZ;
     }
@@ -178,14 +178,14 @@ void CollideAgilityHurdleA(struct Unkov006_0216029c *obstacle) {
                 func_020275cc(dog, &point);
                 break;
         }
-        barMtx = &hurdle->mBar->mUnk_3c;
-        barAxisX = hurdle->mBar->mUnk_3c.mUnk_00;
-        barAxisZ = barMtx->mUnk_08;
-        distance = barMtx->mUnk_04;
+        barMtx = &hurdle->mBar->mModelMtx.mRows[0];
+        barAxisX = hurdle->mBar->mModelMtx.mRows[0].x;
+        barAxisZ = barMtx->z;
+        distance = barMtx->y;
         barAxis.x = barAxisX;
         barAxis.y = distance;
         barAxis.z = barAxisZ;
-        barPos = hurdle->mBar->mUnk_30;
+        barPos = hurdle->mBar->mPos;
         VEC_Subtract(&point, &barPos, &fromBar);
         along = VEC_DotProduct(&fromBar, &barAxis);
         AddScaledVec3(along, &barAxis, &barPos, &nearest);
@@ -221,12 +221,12 @@ void CollideAgilityHurdleA(struct Unkov006_0216029c *obstacle) {
     hurdle->mSoundPlayed = 1;
 }
 
-void UpdateAgilityHurdleA(struct Unkov006_0216029c *obstacle) {
+void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle) {
     struct AgilityHurdleA *hurdle;
     Vec3 *barOffset;
     s32 resetTimer;
 
-    hurdle = obstacle->mUnk_2c;
+    hurdle = obstacle->mWork;
     CollideAgilityHurdleA(obstacle);
     if (hurdle->mFalling == 1) {
         hurdle->mBarVelocity.y -= 0x52;
@@ -238,10 +238,10 @@ void UpdateAgilityHurdleA(struct Unkov006_0216029c *obstacle) {
         }
         resetTimer = hurdle->mResetTimer;
         if (resetTimer > 0 && (hurdle->mResetTimer = resetTimer - 1) == 0) {
-            ResetAgilityHurdleABar(obstacle->mUnk_2c);
+            ResetAgilityHurdleABar(obstacle->mWork);
         }
     }
-    VEC_Add((Vec3 *) (hurdle->mHurdle + 0x30), &hurdle->mBarOffset, &hurdle->mBar->mUnk_30);
+    VEC_Add(&hurdle->mHurdle->mPos, &hurdle->mBarOffset, &hurdle->mBar->mPos);
 }
 
 s32 IsAgilityHurdleAKnockedDown(s32 index) {
@@ -300,7 +300,7 @@ void GetAgilityTouchPos(Vec3 *outPos) {
 }
 
 s32 GetAgilityTimeLimit(void) {
-    struct Unkov006_021600ecZ *limits;
+    struct Unkov006_0215e870 *limits;
     void *dog;
     s32 dogClass;
 
@@ -310,11 +310,11 @@ s32 GetAgilityTimeLimit(void) {
         dogClass = func_02038060(dog);
         switch (dogClass) {
             case 0:
-                return (s16) limits->mTimeLimit0;
+                return (s16) limits->mUnk_20;
             case 1:
-                return (s16) limits->mTimeLimit1;
+                return (s16) limits->mUnk_24;
             case 2:
-                return (s16) limits->mTimeLimit2;
+                return (s16) limits->mUnk_28;
         }
     }
     return 0;

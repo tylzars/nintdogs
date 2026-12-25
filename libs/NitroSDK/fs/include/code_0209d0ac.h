@@ -7,36 +7,11 @@
 
 struct Unk02085ce8;
 struct ShopDetailScene;
-struct Unk0209d0acT;
-struct Unk0209d0acU;
-struct Unk0209d0acV;
 struct Unk0209d0acW;
 struct ShopScene;
 struct Unk0209dc90X;
 struct CellLayout;
 struct Unk020ff1b4Y;
-
-struct Unk0209d0acT {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 pad_08[1];
-};
-
-struct Unk0209d0acU {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
-
-struct Unk0209d0acV {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
 
 struct Unk0209d0acW {
     /* 0 */ s16 mUnk_00;
@@ -86,11 +61,6 @@ struct ScrollList {
     /* 5c */ s32 mShiftY;
     /* 60 */ s32 mRepeatCount;
     /* 64 */ s32 mIsButtonHeld;
-};
-
-struct Unk0209dc90P {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
 };
 
 struct Unk0209dc90X {

@@ -13,9 +13,9 @@
 #include "sin_cos_table.h"
 #include "ov006/code_02160088.h"
 
-static inline BOOL GetAgilityBarBPath(struct Unkov006_0215e870 *obstacle, struct Unkov006_0215a8e8T **outPlacement,
+static inline BOOL GetAgilityBarBPath(struct Unkov006_0215e870 *obstacle, struct Unkov006_0215e870 **outPlacement,
                                       struct Unk0200cfc8Z **outPath) {
-    struct Unkov006_0215a8e8T *placement;
+    struct Unkov006_0215e870 *placement;
 
     if (obstacle != NULL) {
         placement = func_0200c488(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
@@ -58,7 +58,7 @@ void UpdateDogState1262(struct DogObject *dog) {
     s32 isOutside;
     s32 stamina;
     struct Unkov006_0215e870 *obstacle;
-    struct Unkov006_0215a8e8T *placement;
+    struct Unkov006_0215e870 *placement;
     struct Unk0200cfc8Z *path;
     struct Unk0200cfc8X *point;
     struct Unk0200cfc8X *nextPoint;
@@ -104,7 +104,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                 if (dog->mStep >= 3 && dog->mStep < path->mUnk_02 - 3) {
                     touchPos = gDogManager->mTouchPos;
                     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 &&
-                        func_0200b270(&touchPos, placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
+                        func_0200b270(&touchPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
                                       COS_OF_ANGLE(placement->mUnk_04), 0xa000, 0x32000) == 0) {
                         dog->mStateValue2 = 1;
                     } else if (PickRandomBelow_inline(100) == 0) {
@@ -139,7 +139,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                     func_02037e08(dog, 1);
                 }
                 if (dog->mStateFrames > 100 &&
-                    func_0200b270(&dog->mPos, placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
+                    func_0200b270(&dog->mPos, &placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
                                   COS_OF_ANGLE(placement->mUnk_04), 0xf000, 0x32000) == 0) {
                     isOutside = 1;
                 }

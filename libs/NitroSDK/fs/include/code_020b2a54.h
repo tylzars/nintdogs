@@ -21,18 +21,8 @@ void func_020b2a54(struct DogObject *a0, Vec3 *a1);
 
 struct Motion;
 struct Unk020b3b60;
-struct Unk020b3b60Z;
 struct Unk020b89fc;
 struct Unk0210f094;
-struct Unk020b3b60Z {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ s32 pad_14[5];
-    /* 28 */ s32 mUnk_28;
-};
 
 struct Unk0210f094 {
     /* 0 */ u8 pad_00[0x4];

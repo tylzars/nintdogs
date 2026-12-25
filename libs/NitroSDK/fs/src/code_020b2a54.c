@@ -732,7 +732,7 @@ u16 data_0215561c;
 u16 data_02155620;
 
 void func_020b3b60(struct Unk020b8774B *a0, s32 a1, s32 a2) {
-    struct Unk020b3b60Z *v1;
+    struct Unkov006_0215e870 *v1;
     const s16 *v2;
     s32 v3;
     s32 v4;
@@ -965,7 +965,7 @@ void func_020b34c8(struct Unk020b8774B *a0, s32 a1) {
         func_020c2c3c(&b24, 0x1e000);
         AddScaledVec3(0x800, &b24, &b12, &a0->mUnk_0c);
     } else {
-        a0->mUnk_0c = ((struct Unk020b3b60Z *) func_0200c488(0, 0))->mUnk_08;
+        a0->mUnk_0c = ((struct Unkov006_0215e870 *) func_0200c488(0, 0))->mUnk_08;
     }
     a0->mUnk_00 = a0->mUnk_0c;
     a0->mUnk_00.y += data_0213ecbc;

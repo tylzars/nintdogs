@@ -3,24 +3,6 @@
 #include "types.h"
 
 struct DogObject;
-struct Unkov006_02163830Z;
-struct Unkov006_021638d8Z;
-struct Unkov006_02163980Z;
-
-struct Unkov006_02163830Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ Vec3 mUnk_08;
-};
-
-struct Unkov006_021638d8Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ Vec3 mUnk_08;
-};
-
-struct Unkov006_02163980Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ Vec3 mUnk_08;
-};
 
 void func_ov006_02163830(struct DogObject *a0);
 void func_ov006_021638d8(struct DogObject *a0);

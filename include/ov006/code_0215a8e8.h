@@ -5,14 +5,5 @@
 #include "code_02007de4.h"
 
 struct DogObject;
-struct Unkov006_0215a8e8T;
-
-struct Unkov006_0215a8e8T {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u8 mUnk_08[0x18];
-    /* 20 */ s32 mUnk_20;
-};
 
 void UpdateDogState1262(struct DogObject *dog);

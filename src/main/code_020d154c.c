@@ -193,7 +193,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             ownerStatus->mUnk_28 = 0;
             ownerStatus->mUnk_29 = 0;
             ownerStatus->pad_2b[0] = 0;
-            walkData = registry->mWalkData;
+            walkData = registry->mWalkData.mUnk_00;
             for (fillIndex = 0; fillIndex < 4; fillIndex++) {
                 walkData[fillIndex] = -1;
             }

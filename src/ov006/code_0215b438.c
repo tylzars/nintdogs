@@ -129,8 +129,8 @@ void UpdateDogState1260(struct DogObject *dog) {
                         }
                         raised = *pointPos;
                         raised.y += 0xa000;
-                        func_02009f80(pointPos, &raised, 0x2000, offset, boardMtx, seesawRow->mUnk_18,
-                                      seesawRow->mUnk_14, seesawRow->mUnk_1c, 1);
+                        func_02009f80(pointPos, &raised, 0x2000, offset, boardMtx, seesawRow->mUnk_14.y,
+                                      seesawRow->mUnk_14.x, seesawRow->mUnk_14.z, 1);
                         VEC_Add(pointPos, offset, &target);
                         if (pointIndex == dog->mStep) {
                             dog->mMoveTargetPos = target;
