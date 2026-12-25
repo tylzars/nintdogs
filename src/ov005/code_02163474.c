@@ -163,7 +163,7 @@ void UpdateSpongeItemState2(struct ItemObject *item) {
     GetFieldControl(item->mStatus.mUnk_10);
     dog = GetDogObject(work->mDogIndex);
     GetDogPos(dog, &dogPos);
-    cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    cameraPos = data_02159e94->mCamera->mCamera.mPos;
     distance = VEC_Distance(&cameraPos, &dogPos);
     scale = GetDogScale(dog);
     distance -= MUL_FIXED12_ROUNDED(gSpongePlaneOffset, scale);
@@ -189,13 +189,13 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
     void *dog;
     s32 scale;
     s32 scale2;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 minMove;
     s32 partMask;
     s32 scale3;
     struct Unk02081174 *emitter;
     struct Unk02081174 *emitter2;
-    struct Unk0203b934_108 *control2;
+    struct FieldControl *control2;
     s32 moveY;
     s32 moveX;
     struct Unk02081174 *emitter3;
@@ -222,7 +222,7 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
         scale2 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
         item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale2);
     }
-    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
+    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
         PlayItemSound(&item->mSound, 5);
     }
     axis = gSpongeState3TiltAxis;
@@ -240,15 +240,15 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x1555);
     }
     control = data_02159e94;
-    if ((control->mUnk_82.mFlags & 1) != 0) {
+    if ((control->mTouch.mFlags & 1) != 0) {
         minMove = gSpongeMinStylusMove;
-        if (control->mUnk_94 > minMove || control->mUnk_98 > minMove) {
-            cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
-            touchPoint = data_02159e94->mUnk_9c;
+        if (control->mTouchMoveX > minMove || control->mTouchMoveY > minMove) {
+            cameraPos = data_02159e94->mCamera->mCamera.mPos;
+            touchPoint = data_02159e94->mTouchPos;
             partMask = GetBathPartsOnLine(&cameraPos, &touchPoint);
             WashBathParts(partMask);
             if (partMask != 0) {
-                emitterPos = data_02159e94->mUnk_1c->mCamera.mForward;
+                emitterPos = data_02159e94->mCamera->mCamera.mForward;
                 scale3 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
                 AddScaledVec3(MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale3), &emitterPos, &item->mMotion.mPos,
                               &emitterPos);
@@ -259,8 +259,8 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
                 emitter2->mUnk_20.y = emitterPos.y + emitter2->mUnk_18->mHeader->mPositionOffset.y;
                 emitter2->mUnk_20.z = emitterPos.z + emitter2->mUnk_18->mHeader->mPositionOffset.z;
                 control2 = data_02159e94;
-                moveY = control2->mUnk_98;
-                moveX = control2->mUnk_94;
+                moveY = control2->mTouchMoveY;
+                moveX = control2->mTouchMoveX;
                 PlayItemSoundLoopValue(&item->mSound, 6, moveX * moveX + moveY * moveY);
                 return;
             }

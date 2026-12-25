@@ -48,7 +48,7 @@ void UpdateDogState334(struct DogObject *dog) {
 }
 
 void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) {
-    struct Unk0203b934_108 *view;
+    struct FieldControl *view;
     s32 moveY;
     s32 moveX;
     s32 moveTimer;
@@ -67,8 +67,8 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
     UpdateDogTapCameraReset(dog, 1);
     dog->mCounters.mUnk_1c = 0;
     view = data_02159e94;
-    moveY = view->mUnk_98;
-    moveX = view->mUnk_94;
+    moveY = view->mTouchMoveY;
+    moveX = view->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }
@@ -86,7 +86,7 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
     UpdateDogFaceAndLook(dog);
     dog->mUnk_b9 = 1;
     index = (s16) pointIndex;
-    cameraDir = data_02159e94->mUnk_1c->mCamera.mForward;
+    cameraDir = data_02159e94->mCamera->mCamera.mForward;
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mEarDragPoints[index], &dog->mTouchPoints[index]);
     VEC_Subtract(&dog->mEarDragPoints[index], &dog->mHeadPos, &offset);
     offsetY = offset.y;

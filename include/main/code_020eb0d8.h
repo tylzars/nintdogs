@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 
-void UpdateTutorialStep(struct Unk0203b934_108 *control);
+void UpdateTutorialStep(struct FieldControl *control);

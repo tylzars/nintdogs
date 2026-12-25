@@ -352,7 +352,7 @@ void MuteSound(s32 fadeFrames) {
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             if (dog != NULL) {
-                data_02154350.mUnk_20 = GetDogSoundEmitter(dog)->mUnk_0c[0];
+                data_02154350.mUnk_20 = GetDogSoundEmitter(dog)->mSeqArcNos[0];
                 gSoundWork.mScreenOffDogIndex = i;
                 break;
             }

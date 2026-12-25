@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 
-void RequestFieldItemLoad(struct Unk0203b934_108 *field);
+void RequestFieldItemLoad(struct FieldControl *field);
 u16 *GetFieldDogNameInsert(s32 tag, s32 a1);

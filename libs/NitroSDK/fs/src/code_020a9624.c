@@ -21,7 +21,7 @@ void GetDragAxes(s32 control, Vec3 *pos, Vec3 *sideDir, Vec3 *upDir, Vec3 *forwa
     Vec3 cameraPos;
 
     cameraPtr = &cameraPos;
-    *cameraPtr = data_02159e94->mUnk_1c->mCamera.mPos;
+    *cameraPtr = data_02159e94->mCamera->mCamera.mPos;
     VEC_Subtract(pos, cameraPtr, forwardDir);
     forwardDir->y = 0;
     NormalizeAndGetLength(forwardDir, forwardDir);
@@ -38,14 +38,14 @@ void GetDragAxes(s32 control, Vec3 *pos, Vec3 *sideDir, Vec3 *upDir, Vec3 *forwa
     sideDir->z = -sideDir->z;
 }
 
-void GetClampedDragDelta(struct Unk0203b934_108 *unused, s32 *dragX, s32 *dragY) {
-    struct Unk0203b934_108 *control;
+void GetClampedDragDelta(struct FieldControl *unused, s32 *dragX, s32 *dragY) {
+    struct FieldControl *control;
     s32 deltaX;
     s32 deltaY;
 
     control = data_02159e94;
-    deltaX = control->mUnk_94 << 0xc;
-    deltaY = control->mUnk_98 << 0xc;
+    deltaX = control->mTouchMoveX << 0xc;
+    deltaY = control->mTouchMoveY << 0xc;
     if (deltaX > 0x50000) {
         deltaX = 0x50000;
     }
@@ -98,7 +98,7 @@ static inline void SetUpAxis_inline(Vec3 *upDir) {
     upDir->z = 0;
 }
 
-void SetDragVelocity(struct Unk0203b934_108 *control, void *pos, s32 sideFactor, s32 upFactor, s32 forwardFactor,
+void SetDragVelocity(struct FieldControl *control, void *pos, s32 sideFactor, s32 upFactor, s32 forwardFactor,
                      struct Motion *motion) {
     Vec3 *cameraPtr;
     Vec3 *forwardPtr;
@@ -112,7 +112,7 @@ void SetDragVelocity(struct Unk0203b934_108 *control, void *pos, s32 sideFactor,
     Vec3 cameraPos;
 
     cameraPtr = &cameraPos;
-    *cameraPtr = data_02159e94->mUnk_1c->mCamera.mPos;
+    *cameraPtr = data_02159e94->mCamera->mCamera.mPos;
     VEC_Subtract(pos, cameraPtr, &forwardDir);
     forwardDir.y = 0;
     forwardPtr = &forwardDir;

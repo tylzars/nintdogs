@@ -77,14 +77,14 @@
 
 s16 gItemListPrevState;
 
-void RequestFieldStateEx(struct Unk0203b934_108 *control, s32 state, s32 arg) {
-    control->mUnk_28 = state;
-    control->mUnk_80 = control->mUnk_26;
-    control->mUnk_2e = 4;
-    control->mUnk_30 = 0;
+void RequestFieldStateEx(struct FieldControl *control, s32 state, s32 arg) {
+    control->mNextState = state;
+    control->mPrevState = control->mState;
+    control->mStep = 4;
+    control->mStateFrames = 0;
     switch (state) {
         case 5:
-            gItemListPrevState = control->mUnk_26;
+            gItemListPrevState = control->mState;
             return;
         case 0xc:
             RequestOptionTopScene();
@@ -109,28 +109,28 @@ void RequestFieldStateEx(struct Unk0203b934_108 *control, s32 state, s32 arg) {
     }
 }
 
-void RequestFieldState(struct Unk0203b934_108 *control, s32 state) {
+void RequestFieldState(struct FieldControl *control, s32 state) {
     RequestFieldStateEx(control, state, -1);
 }
 
-void RequestFieldDogInfo(struct Unk0203b934_108 *control, s32 dog) {
+void RequestFieldDogInfo(struct FieldControl *control, s32 dog) {
     RequestFieldStateEx(control, 0xb, dog);
 }
 
-BOOL TryFinishFieldEnter(struct Unk0203b934_108 *control) {
+BOOL TryFinishFieldEnter(struct FieldControl *control) {
     s32 ready;
 
     ready = 0;
     if (AreBrightnessFadesClear() != 0) {
         ready = 1;
-        control->mUnk_2e = ready;
-        control->mUnk_30 = 0;
+        control->mStep = ready;
+        control->mStateFrames = 0;
     }
     return ready;
 }
 
-void StartFieldLeave(struct Unk0203b934_108 *control, s32 screens) {
-    control->mUnk_2c = screens;
+void StartFieldLeave(struct FieldControl *control, s32 screens) {
+    control->mLeaveScreens = screens;
     if (screens & 1) {
         StartWipeToFaded();
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
@@ -143,13 +143,13 @@ void StartFieldLeave(struct Unk0203b934_108 *control, s32 screens) {
     }
 }
 
-BOOL IsFieldLeaveDone(struct Unk0203b934_108 *control) {
+BOOL IsFieldLeaveDone(struct FieldControl *control) {
     s32 fadeFlags;
     s32 done;
     struct Console *console;
     enum { func_020deb98_enum } v4;
 
-    fadeFlags = control->mUnk_2c;
+    fadeFlags = control->mLeaveScreens;
     done = 1;
     if ((fadeFlags & 1) != 0) {
         if (AreBrightnessFadesFaded() == 0) {
@@ -192,7 +192,7 @@ s32 GetFieldTapInput(void) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
         return result;
     }
-    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
+    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
         result = 0;
     }
     return result;
@@ -202,7 +202,7 @@ static inline s32 GetRecognizedIndex(struct Unk02158ac4 *recognizer) {
     return recognizer ? recognizer->mResult : -1;
 }
 // Stores what was heard or tapped this frame; in a lesson, starts it or shows why not
-void UpdateHeardInput(struct Unk0203b934_108 *control) {
+void UpdateHeardInput(struct FieldControl *control) {
     s32 keepTimer;
     struct Console *console;
     struct Unk02158ac4 *voice;
@@ -214,13 +214,13 @@ void UpdateHeardInput(struct Unk0203b934_108 *control) {
     s32 callValue;
     struct DogSaveData *record;
 
-    control->mUnk_38 = 0;
-    control->mUnk_3a = 0;
-    keepTimer = control->mUnk_46;
+    control->mHeardDogMask = 0;
+    control->mHeardReaction = 0;
+    keepTimer = control->mRecentHeardTimer;
     if (keepTimer > 0) {
-        control->mUnk_46 = keepTimer - 1;
-        if (control->mUnk_46 <= 0) {
-            control->mUnk_44 = 0;
+        control->mRecentHeardTimer = keepTimer - 1;
+        if (control->mRecentHeardTimer <= 0) {
+            control->mRecentHeardDogMask = 0;
         }
     }
     console = gConsole;
@@ -234,8 +234,8 @@ void UpdateHeardInput(struct Unk0203b934_108 *control) {
             SetDogSavePending(dogData);
             if (refusal == TRICK_REFUSAL_NONE) {
                 if (StartDogTrickLesson(dogData) != 0) {
-                    control->mUnk_34 = -4;
-                    control->mUnk_38 |= (1 << dogIndex);
+                    control->mHeardIndex = -4;
+                    control->mHeardDogMask |= (1 << dogIndex);
                 }
             } else {
                 switch (refusal) {
@@ -256,41 +256,41 @@ void UpdateHeardInput(struct Unk0203b934_108 *control) {
                 }
             }
         }
-    } else if (control->mUnk_4c(control) != 0) {
+    } else if (control->mCanHearCallback(control) != 0) {
         voice = gMicRecognizer;
         if (GetRecognizedIndex(voice) != -1) {
-            control->mUnk_34 = GetRecognizedIndex(voice);
+            control->mHeardIndex = GetRecognizedIndex(voice);
             dog = gMicRecognizer->mResultSlot;
             if (dog >= 0) {
-                control->mUnk_38 |= (1 << dog);
+                control->mHeardDogMask |= (1 << dog);
             }
         } else if (voice->mUnk_10 != 0) {
-            control->mUnk_34 = -5;
-            control->mUnk_38 = 0xffff;
-            control->mUnk_3a = 1;
-            control->mUnk_44 = control->mUnk_38;
-            control->mUnk_46 = 0x3c;
+            control->mHeardIndex = -5;
+            control->mHeardDogMask = 0xffff;
+            control->mHeardReaction = 1;
+            control->mRecentHeardDogMask = control->mHeardDogMask;
+            control->mRecentHeardTimer = 0x3c;
         }
     }
-    if (control->mUnk_34 != -1) {
+    if (control->mHeardIndex != -1) {
         return;
     }
-    callValue = control->mUnk_48(control);
+    callValue = control->mInputCallback(control);
     if (callValue < 0) {
         return;
     }
-    control->mUnk_34 = -2;
-    control->mUnk_38 = 0xffff;
-    if (control->mUnk_44 != 0) {
-        control->mUnk_3a = 1;
+    control->mHeardIndex = -2;
+    control->mHeardDogMask = 0xffff;
+    if (control->mRecentHeardDogMask != 0) {
+        control->mHeardReaction = 1;
     } else {
-        control->mUnk_3a = callValue;
+        control->mHeardReaction = callValue;
     }
-    control->mUnk_44 = control->mUnk_38;
-    control->mUnk_46 = 0x3c;
+    control->mRecentHeardDogMask = control->mHeardDogMask;
+    control->mRecentHeardTimer = 0x3c;
 }
 
-void UpdateDogItemInUse(struct Unk0203b934_108 *control) {
+void UpdateDogItemInUse(struct FieldControl *control) {
     s16 i;
     s16 j;
     void *dog;
@@ -298,21 +298,21 @@ void UpdateDogItemInUse(struct Unk0203b934_108 *control) {
     struct ItemObject *item;
     s32 itemState;
 
-    control->mUnk_24 = 0;
+    control->mDogItemUse = 0;
     for (i = 0; i < 3; i++) {
         if (GetDogObject(i) != NULL && func_02026fc8() != 0) {
-            control->mUnk_24 = 1;
+            control->mDogItemUse = 1;
             return;
         }
     }
     for (j = 0; j < 3; j++) {
         dog = GetDogObject(j);
         if (dog != NULL && DoesDogTargetOrHoldItem(dog) != 0) {
-            control->mUnk_24 = 2;
+            control->mDogItemUse = 2;
             return;
         }
     }
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -321,7 +321,7 @@ void UpdateDogItemInUse(struct Unk0203b934_108 *control) {
     if (itemState != 2 && itemState != 3) {
         return;
     }
-    control->mUnk_24 = 2;
+    control->mDogItemUse = 2;
 }
 
 s32 CanNeverHear(void) {
@@ -329,7 +329,7 @@ s32 CanNeverHear(void) {
 }
 
 // FALSE while a dog is brought away (display swap set); pauses or resumes voice sampling by item
-s32 CanHearAndSetSampling(struct Unk0203b934_108 *control) {
+s32 CanHearAndSetSampling(struct FieldControl *control) {
     s32 allowed;
     s32 itemId;
     s32 micOn;
@@ -338,7 +338,7 @@ s32 CanHearAndSetSampling(struct Unk0203b934_108 *control) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1 && IsBringingDogAway() != 0) {
         allowed = 0;
     }
-    itemId = control->mUnk_7c;
+    itemId = control->mItemId;
     micOn = 1;
     switch (itemId) {
         case 0x30:
@@ -368,8 +368,8 @@ s32 CanAlwaysHear(void) {
     return 1;
 }
 
-s32 CanHearInDiscDogRound(struct Unk0203b934_108 *control) {
-    return (control->mUnk_20 & 1) != 0;
+s32 CanHearInDiscDogRound(struct FieldControl *control) {
+    return (control->mFlags & 1) != 0;
 }
 
 s32 CanHearInDogShowRound(void) {
@@ -408,7 +408,7 @@ static inline void SetTouchCenterOffset(struct Unk020e85f4B *offset, u32 touchX,
     offset->mUnk_02 = 0x5f - pixelY;
 }
 
-void UpdateFieldControl(struct Unk0203b934_108 *control) {
+void UpdateFieldControl(struct FieldControl *control) {
     struct FieldCamera *camera;
     struct Unk020e85f4B *touchOffset;
     struct MicBlowResult *micInput;
@@ -416,111 +416,113 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
     s32 pixelScale;
     s16 i;
 
-    camera = control->mUnk_1c;
-    touchOffset = control->mUnk_86B;
+    camera = control->mCamera;
+    touchOffset = control->mTouchHistory;
     UpdateFieldItemLoad(control);
-    control->mUnk_70 = 1;
-    if ((control->mUnk_20 & 1) != 0) {
-        control->mUnk_82 = gTouchState;
+    control->mTouchPosEnabled = 1;
+    if ((control->mFlags & 1) != 0) {
+        control->mTouch = gTouchState;
     } else {
-        ResetTouchState(&control->mUnk_82);
+        ResetTouchState(&control->mTouch);
     }
     control->mUnk_b4 &= ~2;
     if (control->mUnk_b6 != -1) {
         control->mUnk_b4 &= ~1;
     }
     control->mUnk_b6 = -1;
-    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        SetTouchCenterOffset(touchOffset, control->mUnk_82.mX, control->mUnk_82.mY);
-        control->mUnk_86B[1] = *touchOffset;
-        control->mUnk_86B[2] = *touchOffset;
-        control->mUnk_94 = 0;
-        control->mUnk_98 = 0;
+    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
+        SetTouchCenterOffset(touchOffset, control->mTouch.mX, control->mTouch.mY);
+        control->mTouchHistory[1] = *touchOffset;
+        control->mTouchHistory[2] = *touchOffset;
+        control->mTouchMoveX = 0;
+        control->mTouchMoveY = 0;
         control->mUnk_b4 |= 1;
-        control->mUnk_b8 = 0x78;
-        control->mUnk_bc = 0;
-        control->mUnk_c0 = 0;
-    } else if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-        control->mUnk_86B[2] = control->mUnk_86B[1];
-        control->mUnk_86B[1] = control->mUnk_86B[0];
-        SetTouchCenterOffset(touchOffset, control->mUnk_82.mX, control->mUnk_82.mY);
-        control->mUnk_b8 = 0x78;
-        control->mUnk_bc = 0;
-        control->mUnk_c0 = 0;
-        control->mUnk_94 = MUL_FIXED12_ROUNDED_S64(control->mUnk_86B[0].mUnk_00 - control->mUnk_86B[2].mUnk_00, 0xb36);
-        control->mUnk_98 = MUL_FIXED12_ROUNDED_S64(control->mUnk_86B[0].mUnk_02 - control->mUnk_86B[2].mUnk_02, 0xb36);
+        control->mTouchTimer = 0x78;
+        control->mNoInputFrames = 0;
+        control->mNoKeyTouchFrames = 0;
+    } else if ((data_02159e94->mTouch.mFlags & 1) != 0) {
+        control->mTouchHistory[2] = control->mTouchHistory[1];
+        control->mTouchHistory[1] = control->mTouchHistory[0];
+        SetTouchCenterOffset(touchOffset, control->mTouch.mX, control->mTouch.mY);
+        control->mTouchTimer = 0x78;
+        control->mNoInputFrames = 0;
+        control->mNoKeyTouchFrames = 0;
+        control->mTouchMoveX =
+            MUL_FIXED12_ROUNDED_S64(control->mTouchHistory[0].mUnk_00 - control->mTouchHistory[2].mUnk_00, 0xb36);
+        control->mTouchMoveY =
+            MUL_FIXED12_ROUNDED_S64(control->mTouchHistory[0].mUnk_02 - control->mTouchHistory[2].mUnk_02, 0xb36);
     } else {
-        if (control->mUnk_b8 != 0) {
-            control->mUnk_b8--;
+        if (control->mTouchTimer != 0) {
+            control->mTouchTimer--;
         }
-        if ((u16) (gKeyState.mDown & 0xcf3) == 0 && control->mUnk_34 < 0 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-            if (control->mUnk_bc < 0xe10) {
-                control->mUnk_bc++;
+        if ((u16) (gKeyState.mDown & 0xcf3) == 0 && control->mHeardIndex < 0 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
+            if (control->mNoInputFrames < 0xe10) {
+                control->mNoInputFrames++;
             }
         } else {
-            control->mUnk_bc = 0;
+            control->mNoInputFrames = 0;
         }
         if (gFieldSetup->mUnk_00 == 0) {
             if ((u16) (gKeyState.mDown & 0xcf3) == 0) {
-                if (control->mUnk_c0 < 0x2a30) {
-                    control->mUnk_c0++;
+                if (control->mNoKeyTouchFrames < 0x2a30) {
+                    control->mNoKeyTouchFrames++;
                 }
             } else {
-                control->mUnk_c0 = 0;
+                control->mNoKeyTouchFrames = 0;
             }
         }
     }
     micInput = gMicRecognizer->mUnk_0c;
-    control->mUnk_c4 = 0;
+    control->mMicFlags = 0;
     if (IsShortLoudSoundEnded(micInput) != 0) {
-        control->mUnk_c4 |= 1;
+        control->mMicFlags |= 1;
     }
     if (IsLoudSoundSustained(micInput) != 0) {
-        control->mUnk_c4 |= 2;
+        control->mMicFlags |= 2;
     }
-    if ((control->mUnk_20 & 2) != 0 && control->mUnk_2e == 1) {
-        control->mUnk_34 = -1;
-        if (control->mUnk_3c != -1) {
+    if ((control->mFlags & 2) != 0 && control->mStep == 1) {
+        control->mHeardIndex = -1;
+        if (control->mNextHeardIndex != -1) {
             replayed = 0;
-            if (control->mUnk_3c == -4) {
+            if (control->mNextHeardIndex == -4) {
                 if (StartDogTrickLesson(GetDogObject(GetSelectedDogIndex())) != 0) {
-                    control->mUnk_34 = control->mUnk_3c;
-                    control->mUnk_3a = control->mUnk_42;
-                    control->mUnk_38 = control->mUnk_40;
+                    control->mHeardIndex = control->mNextHeardIndex;
+                    control->mHeardReaction = control->mNextHeardReaction;
+                    control->mHeardDogMask = control->mNextHeardDogMask;
                     replayed = 1;
                 }
             } else {
-                control->mUnk_34 = control->mUnk_3c;
-                control->mUnk_3a = control->mUnk_42;
-                control->mUnk_38 = control->mUnk_40;
+                control->mHeardIndex = control->mNextHeardIndex;
+                control->mHeardReaction = control->mNextHeardReaction;
+                control->mHeardDogMask = control->mNextHeardDogMask;
                 replayed = 1;
             }
             if (replayed != 0) {
-                control->mUnk_3c = -1;
-                control->mUnk_42 = 0;
-                control->mUnk_40 = 0;
+                control->mNextHeardIndex = -1;
+                control->mNextHeardReaction = 0;
+                control->mNextHeardDogMask = 0;
             }
         } else {
             UpdateHeardInput(control);
         }
     }
-    if (control->mUnk_130 >= 0) {
-        control->mUnk_130--;
-        if (control->mUnk_130 == 0) {
-            control->mUnk_130 = -3;
-            control->mUnk_138 = 2;
+    if (control->mGuestStayTimer >= 0) {
+        control->mGuestStayTimer--;
+        if (control->mGuestStayTimer == 0) {
+            control->mGuestStayTimer = -3;
+            control->mPendingRequest = 2;
         }
     }
-    if (control->mUnk_134 >= 0) {
-        control->mUnk_134--;
-        if (control->mUnk_134 == 0) {
-            control->mUnk_134 = -3;
+    if (control->mLeaveTimer >= 0) {
+        control->mLeaveTimer--;
+        if (control->mLeaveTimer == 0) {
+            control->mLeaveTimer = -3;
         }
     }
-    if (control->mUnk_74 > 0) {
-        control->mUnk_74--;
+    if (control->mItemButtonTimer > 0) {
+        control->mItemButtonTimer--;
     }
-    switch (control->mUnk_26) {
+    switch (control->mState) {
         case 1:
             UpdateTitleFieldState(control);
             break;
@@ -655,10 +657,10 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
         case 0x2d:
             break;
     }
-    if ((control->mUnk_20 & 8) != 0) {
+    if ((control->mFlags & 8) != 0) {
         UpdateDogItemInUse(control);
     }
-    if (control->mUnk_70 != 0) {
+    if (control->mTouchPosEnabled != 0) {
         Vec3 rightAxis;
         Vec3 upAxis;
         Vec3 backAxis;
@@ -676,16 +678,16 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
         struct DogObject *frontDogs[3];
 
         GetCameraAxes(&rightAxis, &upAxis, &backAxis);
-        control->mUnk_a8 = control->mUnk_9c;
+        control->mPrevTouchPos = control->mTouchPos;
         pixelScale = MUL_FIXED12_ROUNDED_S64(
             MUL_FIXED12_ROUNDED_S64(DivideUnlessZero(camera->mCamera.mFovSin, camera->mCamera.mFovCos), 0x6018), 0x2b);
-        AddScaledVec3(-0x6018, &backAxis, &control->mUnk_1c->mCamera.mPos, &control->mUnk_9c);
-        rightEdge = control->mUnk_9c;
+        AddScaledVec3(-0x6018, &backAxis, &control->mCamera->mCamera.mPos, &control->mTouchPos);
+        rightEdge = control->mTouchPos;
         leftEdge = rightEdge;
-        AddScaledVec3(pixelScale * touchOffset->mUnk_00, &rightAxis, &control->mUnk_9c, &control->mUnk_9c);
-        AddScaledVec3(pixelScale * touchOffset->mUnk_02, &upAxis, &control->mUnk_9c, &control->mUnk_9c);
+        AddScaledVec3(pixelScale * touchOffset->mUnk_00, &rightAxis, &control->mTouchPos, &control->mTouchPos);
+        AddScaledVec3(pixelScale * touchOffset->mUnk_02, &upAxis, &control->mTouchPos, &control->mTouchPos);
         GetFieldCameraPos(&viewDir);
-        if (control->mUnk_cc != -1) {
+        if (control->mLastFrontOrder != -1) {
             u16 yaw;
             s32 planeDistance;
 
@@ -706,66 +708,66 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             ComputeLinePlanePoint(&leftLimit, &viewDir, &leftEdge, &planeOffset, &forward);
             ComputeLinePlanePoint(&rightLimit, &viewDir, &rightEdge, &planeOffset, &forward);
             for (i = 0; i < 3; i++) {
-                control->mUnk_d0[i] = frontPoint;
+                control->mFrontPos[i] = frontPoint;
             }
             for (i = 0; i < 3; i++) {
-                if (control->mUnk_c6[i] != -1) {
-                    frontDogs[control->mUnk_c6[i]] = GetDogObject(i);
+                if (control->mFrontOrder[i] != -1) {
+                    frontDogs[control->mFrontOrder[i]] = GetDogObject(i);
                 }
             }
-            switch (control->mUnk_cc) {
+            switch (control->mLastFrontOrder) {
                 case 1:
-                    AddScaledVec3(-GetDogCollisionRadius(frontDogs[0]), &side, &frontPoint, &control->mUnk_d0[0]);
-                    AddScaledVec3(GetDogCollisionRadius(frontDogs[1]), &side, &frontPoint, &control->mUnk_d0[1]);
+                    AddScaledVec3(-GetDogCollisionRadius(frontDogs[0]), &side, &frontPoint, &control->mFrontPos[0]);
+                    AddScaledVec3(GetDogCollisionRadius(frontDogs[1]), &side, &frontPoint, &control->mFrontPos[1]);
                     break;
                 case 2: {
                     struct DogObject *middleDog = frontDogs[1];
 
                     AddScaledVec3(-(GetDogCollisionRadius(frontDogs[0]) + GetDogCollisionRadius(middleDog)), &side,
-                                  &frontPoint, &control->mUnk_d0[0]);
+                                  &frontPoint, &control->mFrontPos[0]);
                     AddScaledVec3(GetDogCollisionRadius(frontDogs[2]) + GetDogCollisionRadius(middleDog), &side,
-                                  &frontPoint, &control->mUnk_d0[2]);
+                                  &frontPoint, &control->mFrontPos[2]);
                     break;
                 }
             }
-            AddScaledVec3(-GetDogCollisionRadius(frontDogs[0]), &side, &control->mUnk_d0[0], &leftOver);
-            AddScaledVec3(GetDogCollisionRadius(frontDogs[control->mUnk_cc]), &side,
-                          &control->mUnk_d0[control->mUnk_cc], &rightOver);
+            AddScaledVec3(-GetDogCollisionRadius(frontDogs[0]), &side, &control->mFrontPos[0], &leftOver);
+            AddScaledVec3(GetDogCollisionRadius(frontDogs[control->mLastFrontOrder]), &side,
+                          &control->mFrontPos[control->mLastFrontOrder], &rightOver);
             leftOver.x -= leftLimit.x;
             leftOver.z -= leftLimit.z;
             rightOver.x -= rightLimit.x;
             rightOver.z -= rightLimit.z;
             if (MUL_FIXED12_ROUNDED_S64(leftOver.x, side.x) + MUL_FIXED12_ROUNDED_S64(leftOver.z, side.z) < 0) {
-                for (i = 0; i <= control->mUnk_cc; i++) {
-                    control->mUnk_d0[i].x -= leftOver.x;
-                    control->mUnk_d0[i].z -= leftOver.z;
+                for (i = 0; i <= control->mLastFrontOrder; i++) {
+                    control->mFrontPos[i].x -= leftOver.x;
+                    control->mFrontPos[i].z -= leftOver.z;
                 }
             }
             if (MUL_FIXED12_ROUNDED_S64(rightOver.x, side.x) + MUL_FIXED12_ROUNDED_S64(rightOver.z, side.z) > 0) {
-                for (i = 0; i <= control->mUnk_cc; i++) {
-                    control->mUnk_d0[i].x -= rightOver.x;
-                    control->mUnk_d0[i].z -= rightOver.z;
+                for (i = 0; i <= control->mLastFrontOrder; i++) {
+                    control->mFrontPos[i].x -= rightOver.x;
+                    control->mFrontPos[i].z -= rightOver.z;
                 }
             }
         }
-        if (control->mUnk_b8 != 0) {
-            control->mUnk_f4 = frontPoint;
+        if (control->mTouchTimer != 0) {
+            control->mFrontViewPos = frontPoint;
         } else {
-            control->mUnk_f4 = control->mUnk_1c->mCamera.mPos;
+            control->mFrontViewPos = control->mCamera->mCamera.mPos;
         }
     }
     {
         Vec3 movement;
 
-        VEC_Subtract(&control->mUnk_9c, &control->mUnk_a8, &movement);
-        UpdateMoveLevel(&control->mUnk_50, &movement, 0, control->mUnk_34 != -1, 0);
+        VEC_Subtract(&control->mTouchPos, &control->mPrevTouchPos, &movement);
+        UpdateMoveLevel(&control->mMoveLevel, &movement, 0, control->mHeardIndex != -1, 0);
     }
-    control->mUnk_10e = -1;
-    control->mUnk_110 = -1;
+    control->mLearnedDogIndex = -1;
+    control->mLearnedTrickIndex = -1;
 }
 
-struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
-    struct Unk0203b934_108 *control;
+struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
+    struct FieldControl *control;
     s16 i;
     s16 j;
     struct ItemEntry *item;
@@ -774,139 +776,139 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
     u32 dogState;
 
     control = HeapAlloc(heap, 0x144);
-    InitObjectNode(&control->mUnk_00, 0xff);
-    SetNodeUpdateCallback(&control->mUnk_00, UpdateFieldControl);
-    control->mUnk_1c = GetFieldCamera();
-    control->mUnk_20 = 0;
-    control->mUnk_24 = 0;
-    control->mUnk_26 = 2;
-    control->mUnk_28 = 0;
-    control->mUnk_2a = 0;
-    control->mUnk_2c = 0;
-    control->mUnk_2e = 0;
-    control->mUnk_30 = 0;
-    control->mUnk_34 = -1;
-    control->mUnk_3a = 0;
-    control->mUnk_38 = 0;
-    control->mUnk_3c = -1;
-    control->mUnk_42 = 0;
-    control->mUnk_40 = 0;
-    control->mUnk_44 = 0;
-    control->mUnk_46 = 0;
-    control->mUnk_48 = GetButtonInput;
-    control->mUnk_4c = CanNeverHear;
-    control->mUnk_50 = 0;
+    InitObjectNode(&control->mNode, 0xff);
+    SetNodeUpdateCallback(&control->mNode, UpdateFieldControl);
+    control->mCamera = GetFieldCamera();
+    control->mFlags = 0;
+    control->mDogItemUse = 0;
+    control->mState = 2;
+    control->mNextState = 0;
+    control->mRunStep = 0;
+    control->mLeaveScreens = 0;
+    control->mStep = 0;
+    control->mStateFrames = 0;
+    control->mHeardIndex = -1;
+    control->mHeardReaction = 0;
+    control->mHeardDogMask = 0;
+    control->mNextHeardIndex = -1;
+    control->mNextHeardReaction = 0;
+    control->mNextHeardDogMask = 0;
+    control->mRecentHeardDogMask = 0;
+    control->mRecentHeardTimer = 0;
+    control->mInputCallback = GetButtonInput;
+    control->mCanHearCallback = CanNeverHear;
+    control->mMoveLevel = 0;
     control->mUnk_54 = 0;
-    control->mUnk_56 = 0;
-    control->mUnk_58 = -2;
-    control->mUnk_5a = 0;
-    control->mUnk_5c = 0;
-    control->mUnk_5e = 0;
-    control->mUnk_60 = 0;
-    control->mUnk_64 = 0;
-    control->mUnk_66 = 0;
-    control->mUnk_68 = -1;
-    control->mUnk_6a = 0;
-    control->mUnk_70 = 1;
-    control->mUnk_6c = -1;
-    control->mUnk_74 = 0;
-    control->mUnk_76 = 0;
-    control->mUnk_78 = 0;
-    control->mUnk_7a = 0;
-    control->mUnk_7c = -1;
-    control->mUnk_7e = -1;
-    control->mUnk_80 = 0;
-    ResetTouchState(&control->mUnk_82);
+    control->mTotalPoints = 0;
+    control->mCatchKind = -2;
+    control->mThrowCount = 0;
+    control->mCatchPoints = 0;
+    control->mIsDiscThrown = 0;
+    control->mThrowDistance = 0;
+    control->mFaultPoints = 0;
+    control->mNextObstacleOrder = 0;
+    control->mCourseFrames = -1;
+    control->mCourseResult = 0;
+    control->mTouchPosEnabled = 1;
+    control->mPickedDogIndex = -1;
+    control->mItemButtonTimer = 0;
+    control->mItemLoadState = 0;
+    control->mItemCreateRequested = 0;
+    control->mItemIndex = 0;
+    control->mItemId = -1;
+    control->mSavedItemId = -1;
+    control->mPrevState = 0;
+    ResetTouchState(&control->mTouch);
     control->mUnk_b4 = 0;
     control->mUnk_b6 = -1;
-    control->mUnk_b8 = 0;
-    control->mUnk_bc = 0;
+    control->mTouchTimer = 0;
+    control->mNoInputFrames = 0;
     for (i = 0; i < 3; i++) {
-        control->mUnk_86B[i].mUnk_00 = 0;
-        control->mUnk_86B[i].mUnk_02 = 0;
+        control->mTouchHistory[i].mUnk_00 = 0;
+        control->mTouchHistory[i].mUnk_02 = 0;
     }
-    control->mUnk_94 = 0;
-    control->mUnk_98 = 0;
-    control->mUnk_c4 = 0;
-    control->mUnk_9c.x = 0;
-    control->mUnk_9c.y = 0;
-    control->mUnk_9c.z = 0;
-    control->mUnk_a8.x = 0;
-    control->mUnk_a8.y = 0;
-    control->mUnk_a8.z = 0;
+    control->mTouchMoveX = 0;
+    control->mTouchMoveY = 0;
+    control->mMicFlags = 0;
+    control->mTouchPos.x = 0;
+    control->mTouchPos.y = 0;
+    control->mTouchPos.z = 0;
+    control->mPrevTouchPos.x = 0;
+    control->mPrevTouchPos.y = 0;
+    control->mPrevTouchPos.z = 0;
     for (j = 0; j < 3; j++) {
-        control->mUnk_c6[j] = -1;
-        control->mUnk_d0[j].x = 0;
-        control->mUnk_d0[j].y = 0;
-        control->mUnk_d0[j].z = 0;
+        control->mFrontOrder[j] = -1;
+        control->mFrontPos[j].x = 0;
+        control->mFrontPos[j].y = 0;
+        control->mFrontPos[j].z = 0;
     }
-    control->mUnk_cc = -1;
-    control->mUnk_f4.x = 0;
-    control->mUnk_f4.y = 0;
-    control->mUnk_f4.z = 0;
-    control->mUnk_100 = 0;
-    control->mUnk_102 = 0;
-    control->mUnk_104.mKind = -1;
-    control->mUnk_104.mItemId = -1;
-    control->mUnk_108 = 0;
-    control->mUnk_10a = 3;
-    control->mUnk_10c = 0;
-    control->mUnk_10e = -1;
-    control->mUnk_110 = -1;
-    control->mUnk_112 = -1;
-    control->mUnk_114 = -1;
-    control->mUnk_116 = 0;
-    control->mUnk_118 = -1;
-    control->mUnk_11a = 0;
-    control->mUnk_11c = -1;
-    control->mUnk_11e = -1;
+    control->mLastFrontOrder = -1;
+    control->mFrontViewPos.x = 0;
+    control->mFrontViewPos.y = 0;
+    control->mFrontViewPos.z = 0;
+    control->mExitCode = 0;
+    control->mNewItemStep = 0;
+    control->mNewItem.mKind = -1;
+    control->mNewItem.mItemId = -1;
+    control->mWalkMeetStep = 0;
+    control->mMeetResult = 3;
+    control->mServings = 0;
+    control->mLearnedDogIndex = -1;
+    control->mLearnedTrickIndex = -1;
+    control->mNamedDogIndex = -1;
+    control->mNamedTrickIndex = -1;
+    control->mLessonResult = 0;
+    control->mTutorialStep = -1;
+    control->mTutorialEventKind = 0;
+    control->mTutorialDogIndex = -1;
+    control->mTutorialTrickIndex = -1;
     dogState = GetDog(0)->mUnk_72;
     if (GetTutorialStage() < 1 && dogState >= 3 && dogState <= 4) {
-        control->mUnk_120 = 0x708;
-        control->mUnk_122 = 0x2a30;
+        control->mMessageTimer = 0x708;
+        control->mTutorialTimer = 0x2a30;
     } else {
-        control->mUnk_120 = -1;
-        control->mUnk_122 = -1;
+        control->mMessageTimer = -1;
+        control->mTutorialTimer = -1;
     }
-    control->mUnk_124 = 0;
-    control->mUnk_128.mUnk_00 = 0xffff;
-    control->mUnk_128.mUnk_02 = 0;
-    control->mUnk_128.mUnk_04 = -1;
-    control->mUnk_130 = -1;
-    control->mUnk_134 = -1;
-    control->mUnk_138 = NULL;
-    control->mUnk_13c = NULL;
-    control->mUnk_140 = NULL;
+    control->mTutorialDogAction = 0;
+    control->mPendingMessage.mFileIndex = 0xffff;
+    control->mPendingMessage.mIsMainScreen = 0;
+    control->mPendingMessage.mMessageId = -1;
+    control->mGuestStayTimer = -1;
+    control->mLeaveTimer = -1;
+    control->mPendingRequest = NULL;
+    control->mUnlockItem = NULL;
+    control->mUnlock = NULL;
     switch (gFieldSetup->mUnk_00) {
         case 0:
-            control->mUnk_20 |= 1;
-            control->mUnk_20 |= 8;
-            control->mUnk_20 |= 2;
-            control->mUnk_4c = CanHearAndSetSampling;
+            control->mFlags |= 1;
+            control->mFlags |= 8;
+            control->mFlags |= 2;
+            control->mCanHearCallback = CanHearAndSetSampling;
             if (gIsTitlePending != 0) {
-                control->mUnk_26 = 1;
+                control->mState = 1;
                 RequestTitleScene();
             } else {
                 switch (gFieldSetup->mUnk_0c) {
                     case 12:
                         item = FindItem(0, gFieldSetup->mUnk_18);
-                        control->mUnk_26 = 5;
+                        control->mState = 5;
                         RequestItemListScene(item->mCategory, gFieldSetup->mUnk_18);
                         break;
                     case 4:
                     case 5:
                         if (GetLastActivityDogSlot() >= 0) {
-                            control->mUnk_26 = 2;
+                            control->mState = 2;
                             RequestHomeScene();
                         } else {
                             item = FindItem(0, gFieldSetup->mUnk_18);
-                            control->mUnk_26 = 5;
+                            control->mState = 5;
                             RequestItemListScene(item->mCategory, gFieldSetup->mUnk_18);
                         }
                         break;
                     case 8:
                     case 9:
-                        control->mUnk_26 = 7;
+                        control->mState = 7;
                         reg_GX_POWCNT |= 0x8000;
                         RequestMapScene();
                         ResetKeepButtons();
@@ -914,10 +916,10 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                     case 10:
                     case 11:
                         if (gFieldSetup->mUnk_12 != 0) {
-                            control->mUnk_26 = 2;
+                            control->mState = 2;
                             RequestHomeScene();
                         } else {
-                            control->mUnk_26 = 7;
+                            control->mState = 7;
                             reg_GX_POWCNT |= 0x8000;
                             RequestMapScene();
                             ResetKeepButtons();
@@ -925,10 +927,10 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                         break;
                     case 7:
                         if (IsInteriorOrderPending() != 0) {
-                            control->mUnk_26 = 2;
+                            control->mState = 2;
                             RequestHomeScene();
                         } else {
-                            control->mUnk_26 = 7;
+                            control->mState = 7;
                             reg_GX_POWCNT |= 0x8000;
                             RequestMapScene();
                             ResetKeepButtons();
@@ -938,10 +940,10 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                     case 1:
                     case 2:
                         if (GetLastActivityDogSlot() >= 0) {
-                            control->mUnk_26 = 2;
+                            control->mState = 2;
                             RequestHomeScene();
                         } else {
-                            control->mUnk_26 = 8;
+                            control->mState = 8;
                             reg_GX_POWCNT |= 0x8000;
                             RequestCompeSelectScene();
                             ResetKeepButtons();
@@ -950,17 +952,17 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                     case 3:
                     case 6:
                         if (GetLastActivityDogSlot() >= 0) {
-                            control->mUnk_26 = 2;
+                            control->mState = 2;
                             RequestHomeScene();
                         } else {
-                            control->mUnk_26 = 4;
+                            control->mState = 4;
                             reg_GX_POWCNT |= 0x8000;
                             RequestMainMenuScene();
                             ResetKeepButtons();
                         }
                         break;
                     default:
-                        control->mUnk_26 = 2;
+                        control->mState = 2;
                         RequestHomeScene();
                         break;
                 }
@@ -968,169 +970,169 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             switch (gFieldSetup->mUnk_0c) {
                 case 3:
                     if (GetLastActivityDogSlot() >= 0) {
-                        control->mUnk_128.mUnk_00 = 2;
-                        control->mUnk_128.mUnk_02 = 0;
-                        control->mUnk_128.mUnk_04 = 0xd51;
+                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mIsMainScreen = 0;
+                        control->mPendingMessage.mMessageId = 0xd51;
                     }
                     break;
                 case 0:
                 case 1:
                 case 2:
                     if (GetLastActivityDogSlot() >= 0) {
-                        control->mUnk_128.mUnk_00 = 2;
-                        control->mUnk_128.mUnk_02 = 0;
-                        control->mUnk_128.mUnk_04 = 0xc82;
+                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mIsMainScreen = 0;
+                        control->mPendingMessage.mMessageId = 0xc82;
                     }
                     break;
                 case 4:
                 case 5:
                     if (GetLastActivityDogSlot() >= 0) {
                         if (gFieldSetup->mUnk_14 >= 0x2329) {
-                            control->mUnk_128.mUnk_00 = 2;
-                            control->mUnk_128.mUnk_02 = 0;
-                            control->mUnk_128.mUnk_04 = 0xdb6;
+                            control->mPendingMessage.mFileIndex = 2;
+                            control->mPendingMessage.mIsMainScreen = 0;
+                            control->mPendingMessage.mMessageId = 0xdb6;
                         } else if (gFieldSetup->mUnk_14 >= 0x1771) {
-                            control->mUnk_128.mUnk_00 = 2;
-                            control->mUnk_128.mUnk_02 = 0;
-                            control->mUnk_128.mUnk_04 = 0xdb7;
+                            control->mPendingMessage.mFileIndex = 2;
+                            control->mPendingMessage.mIsMainScreen = 0;
+                            control->mPendingMessage.mMessageId = 0xdb7;
                         } else if (gFieldSetup->mUnk_14 >= 0xbb9) {
-                            control->mUnk_128.mUnk_00 = 2;
-                            control->mUnk_128.mUnk_02 = 0;
-                            control->mUnk_128.mUnk_04 = 0xdb8;
+                            control->mPendingMessage.mFileIndex = 2;
+                            control->mPendingMessage.mIsMainScreen = 0;
+                            control->mPendingMessage.mMessageId = 0xdb8;
                         } else if (gFieldSetup->mUnk_14 >= 1) {
-                            control->mUnk_128.mUnk_00 = 2;
-                            control->mUnk_128.mUnk_02 = 0;
-                            control->mUnk_128.mUnk_04 = 0xdb9;
+                            control->mPendingMessage.mFileIndex = 2;
+                            control->mPendingMessage.mIsMainScreen = 0;
+                            control->mPendingMessage.mMessageId = 0xdb9;
                         }
                     }
                     break;
                 case 6:
                     if (GetLastActivityDogSlot() >= 0 && gFieldSetup->mUnk_16 == 1) {
-                        control->mUnk_128.mUnk_00 = 2;
-                        control->mUnk_128.mUnk_02 = 0;
-                        control->mUnk_128.mUnk_04 = 0xd21;
+                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mIsMainScreen = 0;
+                        control->mPendingMessage.mMessageId = 0xd21;
                     }
                     break;
                 case -1:
                     if (gInteriorNoticePending != 0) {
-                        control->mUnk_128.mUnk_00 = 2;
-                        control->mUnk_128.mUnk_02 = 0;
-                        control->mUnk_128.mUnk_04 = 0xc84;
+                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mIsMainScreen = 0;
+                        control->mPendingMessage.mMessageId = 0xc84;
                         gInteriorNoticePending = 0;
                     }
                     break;
             }
             break;
         case 11:
-            control->mUnk_20 |= 1;
-            control->mUnk_20 |= 8;
-            control->mUnk_20 |= 2;
-            control->mUnk_4c = CanHearAndSetSampling;
-            control->mUnk_26 = 2;
-            control->mUnk_130 = -2;
+            control->mFlags |= 1;
+            control->mFlags |= 8;
+            control->mFlags |= 2;
+            control->mCanHearCallback = CanHearAndSetSampling;
+            control->mState = 2;
+            control->mGuestStayTimer = -2;
             if (HasNetPartnerItem() == 0) {
-                control->mUnk_128.mUnk_00 = 2;
-                control->mUnk_128.mUnk_02 = 0;
-                control->mUnk_128.mUnk_04 = 0xcf8;
+                control->mPendingMessage.mFileIndex = 2;
+                control->mPendingMessage.mIsMainScreen = 0;
+                control->mPendingMessage.mMessageId = 0xcf8;
             } else {
                 SetBringingDogReadyIfNone((s8) gFieldSetup->mUnk_1c);
             }
             netFlag = data_02159e74->mUnk_38 ? data_02159e74->mUnk_38->mUnk_04 : 0;
             if (netFlag != 0) {
-                control->mUnk_138 = 1;
+                control->mPendingRequest = 1;
             }
             break;
         case 10:
-            control->mUnk_20 |= 1;
-            control->mUnk_20 |= 8;
-            control->mUnk_20 |= 2;
-            control->mUnk_4c = CanHearAndSetSampling;
-            control->mUnk_134 = -2;
-            control->mUnk_26 = 2;
-            control->mUnk_128.mUnk_00 = 2;
-            control->mUnk_128.mUnk_02 = 0;
-            control->mUnk_128.mUnk_04 = 0xd4f;
+            control->mFlags |= 1;
+            control->mFlags |= 8;
+            control->mFlags |= 2;
+            control->mCanHearCallback = CanHearAndSetSampling;
+            control->mLeaveTimer = -2;
+            control->mState = 2;
+            control->mPendingMessage.mFileIndex = 2;
+            control->mPendingMessage.mIsMainScreen = 0;
+            control->mPendingMessage.mMessageId = 0xd4f;
             break;
         case 18:
-            control->mUnk_20 |= 1;
-            control->mUnk_20 |= 8;
-            control->mUnk_20 |= 2;
-            control->mUnk_4c = CanHearAndSetSampling;
-            control->mUnk_26 = 2;
-            control->mUnk_128.mUnk_00 = 2;
-            control->mUnk_128.mUnk_02 = 0;
-            control->mUnk_128.mUnk_04 = 0xc8a;
+            control->mFlags |= 1;
+            control->mFlags |= 8;
+            control->mFlags |= 2;
+            control->mCanHearCallback = CanHearAndSetSampling;
+            control->mState = 2;
+            control->mPendingMessage.mFileIndex = 2;
+            control->mPendingMessage.mIsMainScreen = 0;
+            control->mPendingMessage.mMessageId = 0xc8a;
             break;
         case 17:
-            control->mUnk_20 |= 1;
-            control->mUnk_20 |= 8;
-            control->mUnk_20 |= 2;
-            control->mUnk_4c = CanAlwaysHear;
-            control->mUnk_26 = 18;
+            control->mFlags |= 1;
+            control->mFlags |= 8;
+            control->mFlags |= 2;
+            control->mCanHearCallback = CanAlwaysHear;
+            control->mState = 18;
             switch (gFieldSetup->mUnk_1a) {
                 case 2:
-                    control->mUnk_118 = 3;
-                    control->mUnk_11c = gFieldSetup->mUnk_0e;
-                    if (GetDog(control->mUnk_11c)->mName[0] != 0) {
-                        control->mUnk_128.mUnk_00 = 2;
-                        control->mUnk_128.mUnk_02 = 0;
-                        control->mUnk_128.mUnk_04 = 0xc45;
+                    control->mTutorialStep = 3;
+                    control->mTutorialDogIndex = gFieldSetup->mUnk_0e;
+                    if (GetDog(control->mTutorialDogIndex)->mName[0] != 0) {
+                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mIsMainScreen = 0;
+                        control->mPendingMessage.mMessageId = 0xc45;
                     } else {
-                        control->mUnk_128.mUnk_00 = 2;
-                        control->mUnk_128.mUnk_02 = 0;
-                        control->mUnk_128.mUnk_04 = 0xc30;
+                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mIsMainScreen = 0;
+                        control->mPendingMessage.mMessageId = 0xc30;
                     }
                     break;
                 case 3:
-                    control->mUnk_118 = 16;
-                    control->mUnk_11c = gFieldSetup->mUnk_0e;
-                    control->mUnk_128.mUnk_00 = 2;
-                    control->mUnk_128.mUnk_02 = 0;
-                    control->mUnk_128.mUnk_04 = 0xc4e;
+                    control->mTutorialStep = 16;
+                    control->mTutorialDogIndex = gFieldSetup->mUnk_0e;
+                    control->mPendingMessage.mFileIndex = 2;
+                    control->mPendingMessage.mIsMainScreen = 0;
+                    control->mPendingMessage.mMessageId = 0xc4e;
                     break;
             }
             break;
         case 12:
-            control->mUnk_4c = CanAlwaysHear;
-            control->mUnk_26 = 44;
+            control->mCanHearCallback = CanAlwaysHear;
+            control->mState = 44;
             reg_GX_POWCNT &= ~0x8000;
             break;
         case 15:
-            control->mUnk_20 |= 1;
-            control->mUnk_26 = 2;
+            control->mFlags |= 1;
+            control->mState = 2;
             break;
         case 2:
-            control->mUnk_24 = 0;
-            control->mUnk_26 = 33;
+            control->mDogItemUse = 0;
+            control->mState = 33;
             break;
         case 1:
-            control->mUnk_20 |= 0x10;
-            control->mUnk_24 = 2;
+            control->mFlags |= 0x10;
+            control->mDogItemUse = 2;
             InitDiscDogCompeState(control);
-            control->mUnk_48 = GetFieldTapInput;
-            control->mUnk_4c = CanHearInDiscDogRound;
+            control->mInputCallback = GetFieldTapInput;
+            control->mCanHearCallback = CanHearInDiscDogRound;
             break;
         case 3:
-            control->mUnk_24 = 0;
-            control->mUnk_48 = GetFieldTapInput;
+            control->mDogItemUse = 0;
+            control->mInputCallback = GetFieldTapInput;
             reg_GX_POWCNT &= ~0x8000;
             if (data_02159e74->mUnk_00 != 0) {
-                control->mUnk_26 = 27;
+                control->mState = 27;
             } else {
-                control->mUnk_26 = 28;
-                control->mUnk_134 = -2;
+                control->mState = 28;
+                control->mLeaveTimer = -2;
                 SetAgiMapVisible(1);
-                control->mUnk_128.mUnk_00 = 6;
-                control->mUnk_128.mUnk_02 = 1;
-                control->mUnk_128.mUnk_04 = 0x1edc;
+                control->mPendingMessage.mFileIndex = 6;
+                control->mPendingMessage.mIsMainScreen = 1;
+                control->mPendingMessage.mMessageId = 0x1edc;
             }
             break;
         case 4:
-            control->mUnk_20 |= 2;
-            control->mUnk_24 = 0;
-            control->mUnk_26 = 30;
-            control->mUnk_48 = GetFieldTapInput;
-            control->mUnk_4c = CanHearInDogShowRound;
+            control->mFlags |= 2;
+            control->mDogItemUse = 0;
+            control->mState = 30;
+            control->mInputCallback = GetFieldTapInput;
+            control->mCanHearCallback = CanHearInDogShowRound;
             reg_GX_POWCNT &= ~0x8000;
             break;
         l1:
@@ -1139,22 +1141,22 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             }
             break;
         case 0x8003:
-            control->mUnk_24 = 2;
-            control->mUnk_26 = 45;
+            control->mDogItemUse = 2;
+            control->mState = 45;
             reg_GX_POWCNT &= ~0x8000;
             goto l1;
         case 7:
-            control->mUnk_24 = 0;
-            control->mUnk_26 = 34;
+            control->mDogItemUse = 0;
+            control->mState = 34;
             hasNetItem = 0;
             if (data_02159e74->mUnk_38 != NULL && data_02159e74->mUnk_38->mItem.mKind != -1) {
                 hasNetItem = 1;
             }
             if (hasNetItem != 0) {
-                control->mUnk_7c = 113;
-                if (control->mUnk_7c != -1) {
-                    if (control->mUnk_76 == 0) {
-                        control->mUnk_76 = 1;
+                control->mItemId = 113;
+                if (control->mItemId != -1) {
+                    if (control->mItemLoadState == 0) {
+                        control->mItemLoadState = 1;
                     } else {
                         RequestFieldItemCreate(control);
                     }
@@ -1162,17 +1164,17 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             }
             break;
         case 6:
-            control->mUnk_24 = 0;
-            control->mUnk_26 = 35;
+            control->mDogItemUse = 0;
+            control->mState = 35;
             break;
         case 8:
-            control->mUnk_20 |= 1;
-            control->mUnk_24 = 0;
-            control->mUnk_26 = 38;
-            control->mUnk_7c = 110;
-            if (control->mUnk_7c != -1) {
-                if (control->mUnk_76 == 0) {
-                    control->mUnk_76 = 1;
+            control->mFlags |= 1;
+            control->mDogItemUse = 0;
+            control->mState = 38;
+            control->mItemId = 110;
+            if (control->mItemId != -1) {
+                if (control->mItemLoadState == 0) {
+                    control->mItemLoadState = 1;
                 } else {
                     RequestFieldItemCreate(control);
                 }
@@ -1180,13 +1182,13 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             reg_GX_POWCNT &= ~0x8000;
             break;
         case 16:
-            control->mUnk_20 |= 1;
-            control->mUnk_24 = 2;
-            control->mUnk_26 = 39;
-            control->mUnk_7c = gFieldSetup->mUnk_10;
-            if (control->mUnk_7c != -1) {
-                if (control->mUnk_76 == 0) {
-                    control->mUnk_76 = 1;
+            control->mFlags |= 1;
+            control->mDogItemUse = 2;
+            control->mState = 39;
+            control->mItemId = gFieldSetup->mUnk_10;
+            if (control->mItemId != -1) {
+                if (control->mItemLoadState == 0) {
+                    control->mItemLoadState = 1;
                 } else {
                     RequestFieldItemCreate(control);
                 }
@@ -1194,34 +1196,34 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             reg_GX_POWCNT &= ~0x8000;
             break;
         case 9:
-            control->mUnk_20 |= 8;
-            control->mUnk_4c = CanAlwaysHear;
-            control->mUnk_24 = 0;
+            control->mFlags |= 8;
+            control->mCanHearCallback = CanAlwaysHear;
+            control->mDogItemUse = 0;
             if (gWalkRun->mIsFirstPass != 0) {
-                control->mUnk_26 = 40;
+                control->mState = 40;
                 OpenMessageWindow(7, 0x1f41, NULL, NULL, 1);
             } else {
-                control->mUnk_26 = 42;
+                control->mState = 42;
                 reg_GX_POWCNT &= ~0x8000;
             }
             break;
         case 13:
-            control->mUnk_24 = 0;
-            control->mUnk_26 = 45;
+            control->mDogItemUse = 0;
+            control->mState = 45;
             break;
         case 14:
-            control->mUnk_24 = 0;
-            control->mUnk_26 = 45;
+            control->mDogItemUse = 0;
+            control->mState = 45;
             break;
         case 0x8005:
-            control->mUnk_24 = 0;
-            control->mUnk_26 = 45;
+            control->mDogItemUse = 0;
+            control->mState = 45;
             break;
         case 0xc000:
-            control->mUnk_26 = 45;
+            control->mState = 45;
             break;
         case 0xc002:
-            control->mUnk_26 = 45;
+            control->mState = 45;
             break;
     }
     data_02159e94 = control;
@@ -1231,7 +1233,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
 
 s32 gInteriorNoticePending;
 
-struct Unk0203b934_108 **ClearFieldControlPointer(void) {
+struct FieldControl **ClearFieldControlPointer(void) {
     data_02159e94 = NULL;
     return &data_02159e94;
 }
@@ -1240,25 +1242,25 @@ struct OwnedItem *GetItemSlotWrapper(s32 index) {
     return GetItemSlot(index);
 }
 
-struct Unk0203b934_108 *data_02159e94;
+struct FieldControl *data_02159e94;
 
-void OpenPendingFieldMessage(struct Unk0203b934_108 *control) {
-    struct Unk020dcb40 *message;
+void OpenPendingFieldMessage(struct FieldControl *control) {
+    struct PendingMessage *message;
     s32 file;
 
-    message = &control->mUnk_128;
-    file = control->mUnk_128.mUnk_00;
+    message = &control->mPendingMessage;
+    file = control->mPendingMessage.mFileIndex;
     if (file == 0xffff) {
         return;
     }
-    if (message->mUnk_02 != 0) {
-        OpenMessageWindow(file, message->mUnk_04, NULL, GetFieldMessageInsert, 1);
+    if (message->mIsMainScreen != 0) {
+        OpenMessageWindow(file, message->mMessageId, NULL, GetFieldMessageInsert, 1);
     } else {
-        OpenMessageWindow(file, message->mUnk_04, NULL, GetFieldMessageInsert, NULL);
+        OpenMessageWindow(file, message->mMessageId, NULL, GetFieldMessageInsert, NULL);
     }
-    message->mUnk_00 = 0xffff;
-    message->mUnk_02 = 0;
-    message->mUnk_04 = -1;
+    message->mFileIndex = 0xffff;
+    message->mIsMainScreen = 0;
+    message->mMessageId = -1;
 }
 
 BOOL IsAnyDogPresent(void) {
@@ -1277,10 +1279,10 @@ BOOL IsAnyDogPresent(void) {
     return found;
 }
 
-void UpdateFieldMessageTimer(struct Unk0203b934_108 *control) {
+void UpdateFieldMessageTimer(struct FieldControl *control) {
     s32 timer;
 
-    timer = control->mUnk_120;
+    timer = control->mMessageTimer;
     if (timer < 0) {
         return;
     }
@@ -1288,9 +1290,9 @@ void UpdateFieldMessageTimer(struct Unk0203b934_108 *control) {
         return;
     }
     if (timer > 0) {
-        control->mUnk_120 = timer - 1;
+        control->mMessageTimer = timer - 1;
     }
-    if (control->mUnk_120 != 0) {
+    if (control->mMessageTimer != 0) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
@@ -1298,24 +1300,24 @@ void UpdateFieldMessageTimer(struct Unk0203b934_108 *control) {
     } else {
         OpenMessageWindow(2, 0xc44, 0, GetFirstDogMessageInsert, 1);
     }
-    control->mUnk_120 = 0x708;
+    control->mMessageTimer = 0x708;
 }
 
-BOOL TryLeaveIdleField(struct Unk0203b934_108 *control) {
+BOOL TryLeaveIdleField(struct FieldControl *control) {
     s32 leaving;
 
     leaving = 0;
-    if (control->mUnk_c0 >= 0x2a30) {
-        control->mUnk_2e = 2;
-        control->mUnk_30 = leaving;
-        control->mUnk_100 = 7;
+    if (control->mNoKeyTouchFrames >= 0x2a30) {
+        control->mStep = 2;
+        control->mStateFrames = leaving;
+        control->mExitCode = 7;
         leaving = 1;
     }
     return leaving;
 }
 
 s32 GetDiscThrowDistance(void) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 itemIndex;
     struct Unk02159e78B *field;
     s32 v4;
@@ -1325,8 +1327,8 @@ s32 GetDiscThrowDistance(void) {
     enum { func_020dc900_enum } v8;
 
     control = data_02159e94;
-    if (control->mUnk_58 == -2) {
-        itemIndex = control->mUnk_7a;
+    if (control->mCatchKind == -2) {
+        itemIndex = control->mItemIndex;
         field = gField;
         v4 = field->mUnk_0c;
         v8 = func_020dc900_enum;
@@ -1344,7 +1346,7 @@ s32 GetDiscThrowDistance(void) {
         }
         return distance;
     }
-    return control->mUnk_60;
+    return control->mThrowDistance;
 }
 
 s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
@@ -1359,7 +1361,7 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
     Vec3 b0;
 
     field = gField;
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     points = 0;
     distance = 0;
     v5 = field->mUnk_0c;

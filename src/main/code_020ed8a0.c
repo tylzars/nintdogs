@@ -168,7 +168,7 @@ void UpdateConsoleTouchEnabled(void) {
     s32 gate3;
     s32 notBlocked;
     s32 allowed;
-    struct Unk0203b934_108 *record;
+    struct FieldControl *record;
     s32 sceneId;
     s32 covered;
     struct MessageWindow *box;
@@ -200,7 +200,7 @@ void UpdateConsoleTouchEnabled(void) {
     allowed = 1;
     if (data_02159e74 != 0) {
         record = data_02159e94;
-        if (record->mUnk_2e != 1 && record->mUnk_26 != 0x2d) {
+        if (record->mStep != 1 && record->mState != 0x2d) {
             allowed = 0;
         }
     }

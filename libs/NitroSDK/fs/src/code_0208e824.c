@@ -627,7 +627,7 @@ s32 PlayLevelSound(s32 seqArcNo, s32 index, s32 level) {
                     for (i = 0; i < 3; i++) {
                         dog = GetDogObject(i);
                         if (dog) {
-                            dogPos = &GetDogSoundEmitter(dog)->mUnk_44;
+                            dogPos = &GetDogSoundEmitter(dog)->mPos;
                             break;
                         }
                     }

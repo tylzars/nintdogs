@@ -75,7 +75,7 @@ void SetDogMouthAForHeldItem(struct DogObject *dog) {
     s32 itemIndex;
     struct ItemObject *item;
 
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1360,7 +1360,7 @@ void EnterDogState608(struct DogObject *dog) {
     dog->mWinkKind = 4;
     SetDogTurnMotion(dog);
     func_02025538(dog);
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1486,7 +1486,7 @@ void EnterDogState1036(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xc3;
     SetDogTurnMotion(dog);
     func_02025538(dog);
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1503,7 +1503,7 @@ void EnterDogState1037(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xc4;
     SetDogTurnMotion(dog);
     func_02025538(dog);
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1520,7 +1520,7 @@ void EnterDogState1038(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xcd;
     SetDogTurnMotion(dog);
     func_02025a74(dog);
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -1537,7 +1537,7 @@ void EnterDogState1039(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xce;
     SetDogTurnMotion(dog);
     func_02025a74(dog);
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;
@@ -4635,7 +4635,7 @@ void RewardDogCommandedTrick(struct DogObject *dog, s32 petKind) {
     dog->mCounters.mUnk_18 = 0;
 }
 
-struct Unk0203b934_108 *gDogFieldControl = NULL;
+struct FieldControl *gDogFieldControl = NULL;
 struct DogManager *gDogManager = NULL;
 struct DogCameraTurnFuncs gDogCameraTurnFuncs = {NopDogCameraTurn,         TurnDogToCamera,
                                                  TurnDogRightOfCamera,     TurnDogLeftOfCamera,

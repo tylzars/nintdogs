@@ -132,7 +132,7 @@ void UpdatePianoControls(struct ItemObject *item) {
     s32 dogChoice;
     s32 instrument;
     s32 delay;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 rect;
     s32 instrumentRect;
     s32 key;
@@ -143,7 +143,7 @@ void UpdatePianoControls(struct ItemObject *item) {
 
     GetFieldControl(item->mStatus.mUnk_10);
     work = item->mWork;
-    item->mMotion.mPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    item->mMotion.mPos = data_02159e94->mCamera->mCamera.mPos;
     for (cell = 0; cell < PIANO_CELL_COUNT; cell++) {
         work->mCellStates[cell].mVisible = 1;
     }
@@ -190,14 +190,14 @@ void UpdatePianoControls(struct ItemObject *item) {
         return;
     }
     control = data_02159e94;
-    if ((control->mUnk_82.mFlags & 1) == 0) {
+    if ((control->mTouch.mFlags & 1) == 0) {
         return;
     }
-    rect = RectTableFindContaining(work->mRects, control->mUnk_86 + 0x80, 0x60 - control->mUnk_88);
+    rect = RectTableFindContaining(work->mRects, control->mTouchOffsetX + 0x80, 0x60 - control->mTouchOffsetY);
     if (rect == -1) {
         return;
     }
-    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
+    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
         instrumentRect = rect - 0x15;
         switch (instrumentRect) {
             case 0:

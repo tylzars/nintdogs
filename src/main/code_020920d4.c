@@ -37,7 +37,7 @@ static inline void RequestAllDogsCameraEvent_inline(void) {
     void *dog;
     Vec3 cameraPos;
 
-    cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    cameraPos = data_02159e94->mCamera->mCamera.mPos;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {
@@ -78,7 +78,7 @@ static inline void AddAllDogsDriftStat_inline(s32 statIndex) {
 
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
+        if (dog != NULL && GetDogSoundEmitter(dog)->mVolumeIndex < 5) {
             AddDogDriftStat(dog, statIndex, 1);
         }
     }

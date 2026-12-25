@@ -192,7 +192,7 @@ void RequestAllDogsSoundAction(s32 actionOffset, s32 variant, s32 setNow) {
     }
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
+        if (dog != NULL && GetDogSoundEmitter(dog)->mVolumeIndex < 5) {
             action = actionOffset + 0xcu;
             if (setNow != 0) {
                 SetDogActionIfFree(dog, action, variant);

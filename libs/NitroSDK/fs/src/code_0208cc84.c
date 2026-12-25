@@ -1157,7 +1157,7 @@ void StartRecordSoundAt(s32 kind, s32 position) {
         for (dogNo = 0; dogNo < 3; dogNo++) {
             otherDog = GetDogObject(dogNo);
             if (otherDog != NULL) {
-                if (DoesRecordMatchDog_inline(seqNo - 0xb, GetDogSoundEmitter(otherDog)->mUnk_26) != 0) {
+                if (DoesRecordMatchDog_inline(seqNo - 0xb, GetDogSoundEmitter(otherDog)->mVolumeIndex) != 0) {
                     RequestDogSoundReaction(otherDog);
                 }
             }

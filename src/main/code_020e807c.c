@@ -88,12 +88,12 @@ u16 *GetNetItemMessageInsert(s32 tag, s32 a1) {
     return text;
 }
 
-void UpdateNetItemAskFieldState(struct Unk0203b934_108 *control) {
+void UpdateNetItemAskFieldState(struct FieldControl *control) {
     s32 phase;
     struct MessageWindow *window;
     s32 choice;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (TryFinishFieldEnter(control) == 0) {
@@ -116,9 +116,9 @@ void UpdateNetItemAskFieldState(struct Unk0203b934_108 *control) {
                     OpenMessageWindow(9, 0x2712, NULL, NULL, 1);
                     return;
                 case 1:
-                    control->mUnk_2e = 2;
-                    control->mUnk_30 = 0;
-                    control->mUnk_100 = 2;
+                    control->mStep = 2;
+                    control->mStateFrames = 0;
+                    control->mExitCode = 2;
                     return;
             }
             break;
@@ -135,7 +135,7 @@ void UpdateNetItemAskFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateNetItemPickFieldState(struct Unk0203b934_108 *control) {
+void UpdateNetItemPickFieldState(struct FieldControl *control) {
     s32 phase;
     s32 step;
     s16 listPick;
@@ -143,15 +143,15 @@ void UpdateNetItemPickFieldState(struct Unk0203b934_108 *control) {
     s32 choice;
     struct ItemKey *item;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (TryFinishFieldEnter(control) != 0) {
-                control->mUnk_2a = 0;
+                control->mRunStep = 0;
             }
             return;
         case 1:
-            step = control->mUnk_2a;
+            step = control->mRunStep;
             switch (step) {
                 default:
                     return;
@@ -171,7 +171,7 @@ void UpdateNetItemPickFieldState(struct Unk0203b934_108 *control) {
                             return;
                         case 2:
                             OpenMessageWindow(9, 0x2713, NULL, GetNetItemMessageInsert, NULL);
-                            control->mUnk_2a = 1;
+                            control->mRunStep = 1;
                             return;
                     }
                     break;
@@ -185,16 +185,16 @@ void UpdateNetItemPickFieldState(struct Unk0203b934_108 *control) {
                         default:
                             return;
                         case 0:
-                            item = &data_02159e94->mUnk_104;
+                            item = &data_02159e94->mNewItem;
                             item->mKind = gConsole->mItemKind;
                             item->mItemId = gConsole->mItemId;
-                            control->mUnk_2e = 2;
-                            control->mUnk_30 = 0;
-                            control->mUnk_100 = 2;
+                            control->mStep = 2;
+                            control->mStateFrames = 0;
+                            control->mExitCode = 2;
                             return;
                         case 1:
                             OpenMessageWindow(9, 0x2712, NULL, NULL, 1);
-                            control->mUnk_2a = 0;
+                            control->mRunStep = 0;
                             gConsole->mActionRequested = 0;
                             ResetItemListSelection();
                             return;
@@ -206,7 +206,7 @@ void UpdateNetItemPickFieldState(struct Unk0203b934_108 *control) {
             if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            control->mUnk_2a = 0;
+            control->mRunStep = 0;
             EnterNextFieldState(control);
             return;
         case 2:
@@ -222,7 +222,7 @@ void NopNetItemModeWork(void) {}
 void UpdateNetItemModeWork(struct NetItemModeWork *work) {
     s32 state;
     struct NetFieldArgs *args;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     struct ItemKey *item;
 
     state = work->mState;
@@ -236,7 +236,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
             }
             return;
         case NET_ITEM_WORK_RUNNING:
-            if (data_02159e94->mUnk_100 != 2) {
+            if (data_02159e94->mExitCode != 2) {
                 return;
             }
             work->mState = 1;
@@ -246,9 +246,9 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
                 return;
             }
             control = data_02159e94;
-            item = &control->mUnk_104;
+            item = &control->mNewItem;
             args->mItem = *item;
-            if (control->mUnk_104.mKind == -1) {
+            if (control->mNewItem.mKind == -1) {
                 return;
             }
             AddItem(item, -1);
@@ -283,7 +283,7 @@ void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work) {
             work->mStateFrames = 0;
             return;
         case WALK_MEET_WORK_RUNNING:
-            if (data_02159e94->mUnk_100 == 2) {
+            if (data_02159e94->mExitCode == 2) {
                 work->mState = 1;
                 work->mDone = 1;
             }
@@ -302,11 +302,11 @@ struct FieldModeWork *CreateWalkMeetModeWork(NNSFndHeapHandle heap) {
     return work;
 }
 
-void UpdateOptionTopFieldState(struct Unk0203b934_108 *control) {
+void UpdateOptionTopFieldState(struct FieldControl *control) {
     s32 phase;
     s32 choice;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -345,11 +345,11 @@ void UpdateOptionTopFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateOwnerInfoFieldState(struct Unk0203b934_108 *control) {
+void UpdateOwnerInfoFieldState(struct FieldControl *control) {
     s32 phase;
     s32 choice;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -395,14 +395,14 @@ u16 *GetEmptyMessageInsert(s32 a0, s32 a1) {
     return gEmptyInsertText;
 }
 
-void UpdateNameEntryFieldState(struct Unk0203b934_108 *control) {
+void UpdateNameEntryFieldState(struct FieldControl *control) {
     s32 phase;
     s32 keyResult;
     s32 accepted;
     u16 *text;
     s32 unusable;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -449,12 +449,12 @@ void UpdateNameEntryFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateCommentEntryFieldState(struct Unk0203b934_108 *control) {
+void UpdateCommentEntryFieldState(struct FieldControl *control) {
     s32 phase;
     s32 keyResult;
     s32 accepted;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);

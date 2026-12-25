@@ -5,7 +5,7 @@
 
 struct DogSaveData;
 struct DogSelectArgs;
-struct Unk0203b934_108;
+struct FieldControl;
 struct FriendProfile;
 struct FieldModeWork;
 struct WalkModeWork;
@@ -24,8 +24,8 @@ struct NetPlayModeWork {
 
 void UpdateWalkModeWorkRunning(struct WalkModeWork *work);
 void NopWalkModeWork(void);
-void UpdateBrushingFieldState(struct Unk0203b934_108 *control);
-void UpdateBathFieldState(struct Unk0203b934_108 *control);
+void UpdateBrushingFieldState(struct FieldControl *control);
+void UpdateBathFieldState(struct FieldControl *control);
 u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1);
 struct FieldModeWork *CreateNetPlayModeWork(NNSFndHeapHandle heap);
 void UpdateNetPlayModeWork(struct NetPlayModeWork *work);
@@ -40,4 +40,4 @@ void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item);
 void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex);
 void ResetNetData(struct Unk020e565c *data);
 s32 RunWalk(struct DogSelectArgs *args);
-void UpdateWalkReturnFieldState(struct Unk0203b934_108 *control);
+void UpdateWalkReturnFieldState(struct FieldControl *control);

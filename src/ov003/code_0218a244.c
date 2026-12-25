@@ -54,7 +54,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
                 case 2:
                 case 3:
                 case 4:
-                    touchPosKind2 = data_02159e94->mUnk_9c;
+                    touchPosKind2 = data_02159e94->mTouchPos;
                     offsetXKind2 = touchPosKind2.x - dog->mPos.x;
                     sideXKind2 = dog->mSideAxis.x;
                     offsetZKind2 = touchPosKind2.z - dog->mPos.z;
@@ -68,7 +68,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
                     return TRUE;
                 case 0:
                 case 1:
-                    touchPosKind0 = data_02159e94->mUnk_9c;
+                    touchPosKind0 = data_02159e94->mTouchPos;
                     offsetXKind0 = touchPosKind0.x - dog->mPos.x;
                     sideXKind0 = dog->mSideAxis.x;
                     offsetZKind0 = touchPosKind0.z - dog->mPos.z;
@@ -84,7 +84,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
                     return FALSE;
             }
         case 1:
-            touchPosCondition1 = data_02159e94->mUnk_9c;
+            touchPosCondition1 = data_02159e94->mTouchPos;
             offsetXCondition1 = touchPosCondition1.x - dog->mPos.x;
             sideXCondition1 = dog->mSideAxis.x;
             offsetZCondition1 = touchPosCondition1.z - dog->mPos.z;
@@ -98,7 +98,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             SetDogState(dog, 0x379);
             return TRUE;
         case 2:
-            touchPosCondition2 = data_02159e94->mUnk_9c;
+            touchPosCondition2 = data_02159e94->mTouchPos;
             offsetXCondition2 = touchPosCondition2.x - dog->mPos.x;
             sideXCondition2 = dog->mSideAxis.x;
             offsetZCondition2 = touchPosCondition2.z - dog->mPos.z;
@@ -112,7 +112,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             SetDogState(dog, 0x37b);
             return TRUE;
         case 3:
-            touchPosCondition3 = data_02159e94->mUnk_9c;
+            touchPosCondition3 = data_02159e94->mTouchPos;
             offsetXCondition3 = touchPosCondition3.x - dog->mPos.x;
             sideXCondition3 = dog->mSideAxis.x;
             offsetZCondition3 = touchPosCondition3.z - dog->mPos.z;
@@ -126,7 +126,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             SetDogState(dog, 0x37b);
             return TRUE;
         case 4:
-            touchPosCondition4 = data_02159e94->mUnk_9c;
+            touchPosCondition4 = data_02159e94->mTouchPos;
             offsetXCondition4 = touchPosCondition4.x - dog->mPos.x;
             sideXCondition4 = dog->mSideAxis.x;
             offsetZCondition4 = touchPosCondition4.z - dog->mPos.z;
@@ -143,7 +143,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
             if (dog->mWinkKind == 4) {
                 return FALSE;
             }
-            touchPosCondition5 = data_02159e94->mUnk_9c;
+            touchPosCondition5 = data_02159e94->mTouchPos;
             offsetXCondition5 = touchPosCondition5.x - dog->mPos.x;
             sideXCondition5 = dog->mSideAxis.x;
             offsetZCondition5 = touchPosCondition5.z - dog->mPos.z;
@@ -167,7 +167,7 @@ BOOL SetDogStateByFacing(struct DogObject *dog, s32 pose) {
     struct FacingOffsetVec offsetStorage;
 
     cameraOffset = &offsetStorage;
-    cameraOffset->mOffset = data_02159e94->mUnk_1c->mCamera.mPos;
+    cameraOffset->mOffset = data_02159e94->mCamera->mCamera.mPos;
     VEC_Subtract(&cameraOffset->mOffset, &dog->mPos, &cameraOffset->mOffset);
     facing = GetFrontOrSideSector(&offsetStorage.mOffset, &dog->mFrontAxis, &dog->mSideAxis);
     dog->mReturnState = pose;
@@ -231,7 +231,7 @@ BOOL SetDogReturnState(struct DogObject *dog, s32 useFallback, s32 fallbackState
 }
 
 void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
-    struct Unk0203b934_108 *view;
+    struct FieldControl *view;
     s32 moveX;
     s32 moveY;
     BOOL chanceHit;
@@ -240,11 +240,11 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
         return;
     }
     view = data_02159e94;
-    if ((view->mUnk_82.mFlags & 1) == 0) {
+    if ((view->mTouch.mFlags & 1) == 0) {
         return;
     }
-    moveY = view->mUnk_98;
-    moveX = view->mUnk_94;
+    moveY = view->mTouchMoveY;
+    moveX = view->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }

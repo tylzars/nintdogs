@@ -48,7 +48,7 @@ void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
 void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
     struct ItemObject *brush;
     void *dog;
-    struct Unk0203b934_108 *touch;
+    struct FieldControl *touch;
     s32 moveX;
     Vec3s16 *axisRef;
     s32 moveY;
@@ -66,12 +66,12 @@ void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
         emitter->mUnk_20.z = tipPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
         emitter->mUnk_54 = (s16) GetDogScale(dog);
         touch = data_02159e94;
-        moveX = touch->mUnk_94;
-        if (moveX == 0 && touch->mUnk_98 == 0) {
+        moveX = touch->mTouchMoveX;
+        if (moveX == 0 && touch->mTouchMoveY == 0) {
             return;
         }
         axisRef = &axis;
-        moveY = touch->mUnk_98;
+        moveY = touch->mTouchMoveY;
         axis.x = moveX;
         axis.y = moveY;
         axis.z = 0;

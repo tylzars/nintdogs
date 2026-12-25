@@ -13,7 +13,7 @@
 BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
     s32 state;
     BOOL nearItem;
-    struct Unk0203b934_108 *touchInput;
+    struct FieldControl *touchInput;
     s32 moveY;
     s32 moveX;
     Vec3 itemPos;
@@ -39,8 +39,8 @@ BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
     }
     if (nearItem != 0) {
         touchInput = data_02159e94;
-        moveY = touchInput->mUnk_98;
-        moveX = touchInput->mUnk_94;
+        moveY = touchInput->mTouchMoveY;
+        moveX = touchInput->mTouchMoveX;
         if (moveY <= 0) {
             moveY = -moveY;
         }

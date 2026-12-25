@@ -96,7 +96,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mUnk_10);
-    if ((data_02159e94->mUnk_c4 & 2) != 0) {
+    if ((data_02159e94->mMicFlags & 2) != 0) {
         if (work->mUnk_04 != 0) {
             item->mModelObject.mScale.x -= 0x29;
             if (item->mModelObject.mScale.x < 0x17b4) {
@@ -157,7 +157,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
     GetItemPosAheadOfCamera(item, &item->mMotion.mPos);
     GetFieldControl(item->mStatus.mUnk_10);
     eye = &eyeCopy;
-    *eye = data_02159e94->mUnk_1c->mCamera.mPos;
+    *eye = data_02159e94->mCamera->mCamera.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     toward.y = 0;
     flat = &toward;
@@ -191,10 +191,10 @@ void UpdateBalloonInView(struct ItemObject *item) {
 }
 
 void UpdateHeldBalloon(struct ItemObject *item) {
-    struct Unk0203b934_108 *camera;
+    struct FieldControl *camera;
     Vec3 *eye;
     Vec3 *flat;
-    struct Unk0203b934_108 *field;
+    struct FieldControl *field;
     s32 viewX;
     s32 viewZ;
     struct BalloonViewAxis view;
@@ -207,10 +207,10 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     if (camera == NULL) {
         return;
     }
-    item->mMotion.mPos = data_02159e94->mUnk_9c;
+    item->mMotion.mPos = data_02159e94->mTouchPos;
     GetFieldControl(item->mStatus.mUnk_10);
     eye = &eyeCopy;
-    *eye = data_02159e94->mUnk_1c->mCamera.mPos;
+    *eye = data_02159e94->mCamera->mCamera.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     toward.y = 0;
     flat = &toward;
@@ -229,8 +229,8 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].y = down.y;
     item->mMotion.mRotation.mRows[2].z = down.z;
     field = data_02159e94;
-    if ((field->mUnk_82.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested != 0) {
-        view.mAxis = field->mUnk_1c->mCamera.mForward;
+    if ((field->mTouch.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested != 0) {
+        view.mAxis = field->mCamera->mCamera.mForward;
         SetDragVelocity(camera, &item->mMotion.mPos, 0x40, 0x40, 0x80, &item->mMotion);
         viewX = view.mAxis.x;
         item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(viewX, 0x1ec);

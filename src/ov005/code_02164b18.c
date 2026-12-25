@@ -188,7 +188,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
     if (item->mStatus.mState != 3) {
         return FALSE;
     }
-    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) != 0) {
         kind = item->mStatus.mKind;
         if (kind == 0x3f) {
             axisZ = item->mMotion.mRotation.mRows[2].z;
@@ -371,7 +371,7 @@ void UpdateBrushItemState3(struct ItemObject *item) {
     s32 clampKind;
     s32 clampHeight;
     s32 clampDogSize;
-    struct Unk0203b934_108 *touch;
+    struct FieldControl *touch;
     s32 moveY;
     s32 moveX;
     Vec3 planePos;
@@ -406,13 +406,13 @@ void UpdateBrushItemState3(struct ItemObject *item) {
         clampDogSize = GetDogScale(clampDog);
         item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(clampHeight, clampDogSize);
     }
-    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
+    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
         PlayItemSound(&item->mSound, 5);
     }
     if (IsHeldItemRubbingDog(dog) != 0) {
         touch = data_02159e94;
-        moveY = touch->mUnk_98;
-        moveX = touch->mUnk_94;
+        moveY = touch->mTouchMoveY;
+        moveX = touch->mTouchMoveX;
         PlayItemSoundLoopValue(&item->mSound, 6, moveX * moveX + moveY * moveY);
         AddBrushedDogStat7(item, dog);
     }
@@ -454,7 +454,7 @@ void UpdateBrushItemState(struct ItemObject *item) {
             dogSize = GetDogScale(sizedDog);
             item->mHitRadius = MUL_FIXED12_ROUNDED(minHeight, dogSize);
             GetDogPos(dog, &dogPos);
-            targetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+            targetPos = data_02159e94->mCamera->mCamera.mPos;
             distance = VEC_Distance(&targetPos, &dogPos);
             distance -= MulFixedRounded_inline(gBrushPlaneOffset, GetDogScale(dog));
             HoldItemAheadAtDistance(item, distance);
@@ -478,7 +478,7 @@ void UpdateBrushItemModel(struct ItemObject *item) {
     if (item->mShadow == NULL) {
         return;
     }
-    viewDir = data_02159e94->mUnk_1c->mCamera.mForward;
+    viewDir = data_02159e94->mCamera->mCamera.mForward;
     AddScaledVec3(gBrushPlaneOffset - gBrushShadowOffset, &viewDir, &item->mMotion.mPos,
                   &item->mShadow->mModelObject.mPos);
     item->mShadow->mModelObject.mPos.y = 0;

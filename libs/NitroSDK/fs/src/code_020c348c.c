@@ -98,7 +98,7 @@ void UpdatePotState(struct ItemObject *item) {
     s32 state;
     struct PotWork *work;
     struct Unk0214a3d0 *physics;
-    struct Unk0203b934_108 *field;
+    struct FieldControl *field;
     s32 penMoveY;
     s32 penMoveX;
 
@@ -119,8 +119,8 @@ void UpdatePotState(struct ItemObject *item) {
                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePotOffDog, NULL,
                         CollidePotOnFloor, (s32(*)()) BouncePotOffWall, CatchOrFreePot);
             field = data_02159e94;
-            penMoveY = field->mUnk_98;
-            penMoveX = field->mUnk_94;
+            penMoveY = field->mTouchMoveY;
+            penMoveX = field->mTouchMoveX;
             PlayItemSoundLoopVariable(&item->mSound, work->mPrizeTier, penMoveX * penMoveX + penMoveY * penMoveY);
             break;
         case 0:

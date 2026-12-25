@@ -14,7 +14,7 @@ void UpdateDogState412And421(struct DogObject *dog, s32 side) {
     s32 animOffset;
 
     if (UpdateDogSideHold(dog, 3, side) != 0) {
-        if (data_02159e94->mUnk_88 < 0xa) {
+        if (data_02159e94->mTouchOffsetY < 0xa) {
             SetDogNextAnim(dog, 0, (s16) (side + 0x1b8));
             if (dog->mStateFrames <= 0x1e) {
                 return;

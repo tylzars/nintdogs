@@ -93,7 +93,7 @@ void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work) {
     if (work->mStartStat7 < 0) {
         work->mStartStat7 = GetDogStat(GetDogObject(gFieldSetup->mUnk_0e), 7);
     }
-    if (data_02159e94->mUnk_100 != 7) {
+    if (data_02159e94->mExitCode != 7) {
         return;
     }
     dog = GetDogObject(gFieldSetup->mUnk_0e);
@@ -140,10 +140,10 @@ struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle hea
     return work;
 }
 
-void UpdateNetConnectFieldState(struct Unk0203b934_108 *control) {
+void UpdateNetConnectFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -413,12 +413,12 @@ struct FieldModeWork *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args
     return work;
 }
 
-void UpdateMapFieldState(struct Unk0203b934_108 *control) {
+void UpdateMapFieldState(struct FieldControl *control) {
     s32 phase;
     struct Console *console;
     s32 choice;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -427,15 +427,15 @@ void UpdateMapFieldState(struct Unk0203b934_108 *control) {
             if (TryLeaveIdleField(control) != 0) {
                 return;
             }
-            if (control->mUnk_2a == 1) {
+            if (control->mRunStep == 1) {
                 if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
-                control->mUnk_2a = 0;
+                control->mRunStep = 0;
                 ResetMapSelection();
                 return;
             }
-            if (control->mUnk_100 != 0) {
+            if (control->mExitCode != 0) {
                 return;
             }
             console = gConsole;
@@ -449,23 +449,23 @@ void UpdateMapFieldState(struct Unk0203b934_108 *control) {
             switch (choice) {
                 case 1:
                     if (IsInteriorOrderPending() == 0) {
-                        control->mUnk_100 = 0xc;
+                        control->mExitCode = 0xc;
                         return;
                     }
                     OpenMessageWindow(2, 0xc83, NULL, NULL, NULL);
-                    control->mUnk_2a = 1;
+                    control->mRunStep = 1;
                     return;
                 case 2:
-                    control->mUnk_100 = 0xd;
+                    control->mExitCode = 0xd;
                     return;
                 case 3:
-                    control->mUnk_100 = 0xe;
+                    control->mExitCode = 0xe;
                     return;
                 case 5:
-                    control->mUnk_100 = 0x10;
+                    control->mExitCode = 0x10;
                     return;
                 case 4:
-                    control->mUnk_100 = 0x11;
+                    control->mExitCode = 0x11;
                     return;
                 case 0:
                 default:

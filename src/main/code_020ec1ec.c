@@ -204,10 +204,10 @@ s32 RunScanStopScreen(void) {
     return 0;
 }
 
-void UpdateDogInfoFieldState(struct Unk0203b934_108 *field) {
+void UpdateDogInfoFieldState(struct FieldControl *field) {
     s32 phase;
 
-    phase = field->mUnk_2e;
+    phase = field->mStep;
     switch (phase) {
         case 0:
             if (gConsole->mScene != 0x1e) {
@@ -238,10 +238,10 @@ void UpdateDogInfoFieldState(struct Unk0203b934_108 *field) {
     }
 }
 
-void UpdateFieldState30(struct Unk0203b934_108 *field) {
+void UpdateFieldState30(struct FieldControl *field) {
     s32 phase;
 
-    phase = field->mUnk_2e;
+    phase = field->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(field);
@@ -258,10 +258,10 @@ void UpdateFieldState30(struct Unk0203b934_108 *field) {
     }
 }
 
-void UpdateFieldState32(struct Unk0203b934_108 *field) {
+void UpdateFieldState32(struct FieldControl *field) {
     s32 phase;
 
-    phase = field->mUnk_2e;
+    phase = field->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(field);
@@ -280,10 +280,10 @@ void UpdateFieldState32(struct Unk0203b934_108 *field) {
     }
 }
 
-void UpdateFieldState31(struct Unk0203b934_108 *field) {
+void UpdateFieldState31(struct FieldControl *field) {
     s32 phase;
 
-    phase = field->mUnk_2e;
+    phase = field->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(field);
@@ -318,7 +318,7 @@ void UpdateFieldMode11Work(struct FieldModeWork *work) {
             }
             return;
         case 0x1100:
-            if (data_02159e94->mUnk_100 == 2) {
+            if (data_02159e94->mExitCode == 2) {
                 work->mState = 1;
                 work->mDone = 1;
             }
@@ -351,14 +351,16 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
             text = GetOwnerName();
             break;
         case 0x30002:
-            text = which != 0 ? GetKeyboardText() : GetDogSaveData(GetDogObject(data_02159e94->mUnk_11c))->mName;
+            text =
+                which != 0 ? GetKeyboardText() : GetDogSaveData(GetDogObject(data_02159e94->mTutorialDogIndex))->mName;
             break;
         case 0x3000d:
-            entry = &(GetDogSaveData(GetDogObject(data_02159e94->mUnk_11c)))->mTricks[data_02159e94->mUnk_11e];
+            entry = &(GetDogSaveData(GetDogObject(data_02159e94->mTutorialDogIndex)))
+                         ->mTricks[data_02159e94->mTutorialTrickIndex];
             text = entry->mUnk_12;
             break;
         case 0x30005:
-            dog = GetDogObject(data_02159e94->mUnk_11c);
+            dog = GetDogObject(data_02159e94->mTutorialDogIndex);
             if (dog != NULL) {
                 text = GetDogSexWord(GetDogSex(dog), which);
             }
@@ -368,7 +370,7 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
 }
 
 // Picks the next tutorial step and dog by stage and dog states; TRUE when one starts
-BOOL TryStartTutorial(struct Unk0203b934_108 *control) {
+BOOL TryStartTutorial(struct FieldControl *control) {
     s32 started;
     s32 stage;
     void *firstDog;
@@ -390,43 +392,43 @@ BOOL TryStartTutorial(struct Unk0203b934_108 *control) {
         firstDog = GetDogObject(started);
         dogState = func_02027dcc(firstDog);
         if (dogState == 0) {
-            control->mUnk_118 = 0;
-            control->mUnk_11a = 0;
-            control->mUnk_11c = 0;
+            control->mTutorialStep = 0;
+            control->mTutorialEventKind = 0;
+            control->mTutorialDogIndex = 0;
             RequestFieldState(control, 0x12);
             StartFieldLeave(control, started);
             started = 1;
         } else if (dogState == 2) {
-            control->mUnk_118 = 3;
-            control->mUnk_11a = 2;
-            control->mUnk_11c = 0;
-            control->mUnk_2e = 2;
-            control->mUnk_30 = 0;
-            control->mUnk_100 = 0x13;
+            control->mTutorialStep = 3;
+            control->mTutorialEventKind = 2;
+            control->mTutorialDogIndex = 0;
+            control->mStep = 2;
+            control->mStateFrames = 0;
+            control->mExitCode = 0x13;
             started = 1;
         } else if (dogState >= 3 && dogState <= 4) {
-            timer = control->mUnk_122;
+            timer = control->mTutorialTimer;
             if (timer > 0) {
-                control->mUnk_122 = timer - 1;
+                control->mTutorialTimer = timer - 1;
             }
-            if (control->mUnk_122 <= 0) {
-                control->mUnk_118 = 3;
-                control->mUnk_11a = 2;
-                control->mUnk_11c = 0;
-                control->mUnk_2e = 2;
-                control->mUnk_30 = 0;
-                control->mUnk_100 = 0x13;
+            if (control->mTutorialTimer <= 0) {
+                control->mTutorialStep = 3;
+                control->mTutorialEventKind = 2;
+                control->mTutorialDogIndex = 0;
+                control->mStep = 2;
+                control->mStateFrames = 0;
+                control->mExitCode = 0x13;
                 started = 1;
                 func_02027cbc(firstDog, 2);
                 ClearDogTrickSlot(firstDog, 0);
                 SetDogSavePending(firstDog);
             } else if (dogState == 4) {
-                control->mUnk_118 = 0x10;
-                control->mUnk_11a = 3;
-                control->mUnk_11c = 0;
-                control->mUnk_2e = 2;
-                control->mUnk_30 = 0;
-                control->mUnk_100 = 0x13;
+                control->mTutorialStep = 0x10;
+                control->mTutorialEventKind = 3;
+                control->mTutorialDogIndex = 0;
+                control->mStep = 2;
+                control->mStateFrames = 0;
+                control->mExitCode = 0x13;
                 started = 1;
             }
         }
@@ -443,9 +445,9 @@ BOOL TryStartTutorial(struct Unk0203b934_108 *control) {
             }
         }
         if (newDog >= 0) {
-            control->mUnk_118 = 0;
-            control->mUnk_11a = 0;
-            control->mUnk_11c = newDog;
+            control->mTutorialStep = 0;
+            control->mTutorialEventKind = 0;
+            control->mTutorialDogIndex = newDog;
             started = 1;
             RequestFieldState(control, 0x12);
             StartFieldLeave(control, 0);
@@ -462,12 +464,12 @@ BOOL TryStartTutorial(struct Unk0203b934_108 *control) {
                 }
             }
             if (stateTwoDog >= 0) {
-                control->mUnk_118 = 3;
-                control->mUnk_11a = 2;
-                control->mUnk_11c = stateTwoDog;
-                control->mUnk_2e = 2;
-                control->mUnk_30 = 0;
-                control->mUnk_100 = 0x13;
+                control->mTutorialStep = 3;
+                control->mTutorialEventKind = 2;
+                control->mTutorialDogIndex = stateTwoDog;
+                control->mStep = 2;
+                control->mStateFrames = 0;
+                control->mExitCode = 0x13;
                 started = 1;
             }
         }
@@ -479,7 +481,7 @@ void AddStarterItems(void) {
     struct DogSaveData *record;
     struct ItemKey entry;
 
-    record = GetDogSaveData(GetDogObject(data_02159e94->mUnk_11c));
+    record = GetDogSaveData(GetDogObject(data_02159e94->mTutorialDogIndex));
     entry.mKind = 0;
     entry.mItemId = 0x64;
     AddItem(&entry, 1);

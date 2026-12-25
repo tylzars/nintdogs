@@ -1172,9 +1172,9 @@ void SetPianoInstrument(s32 instrument) {
 }
 
 void SetDogSoundAnim(struct DogSoundEmitter *emitter, s32 track, s32 animId, s32 isReversed) {
-    emitter->mUnk_50[track] = animId;
-    emitter->mUnk_68[track] = -0x80000001;
-    emitter->mUnk_74[track] = isReversed;
+    emitter->mAnimDataIds[track] = animId;
+    emitter->mPrevAnimFrames[track] = -0x80000001;
+    emitter->mIsReversed[track] = isReversed;
 }
 
 // Plays the sound events of one animation track, a different track each frame
@@ -1186,16 +1186,16 @@ void UpdateDogAnimSound(struct DogSoundEmitter *emitter, Vec3 *pos, s32 *animFra
     s32 lastIndex;
 
     track = gSoundWork.mAnimTrackIndex;
-    emitter->mUnk_26 = volumeIndex;
+    emitter->mVolumeIndex = volumeIndex;
     {
-        const struct DogAnimData *animData = &data_0212c9dc[(u16) emitter->mUnk_50[track]];
+        const struct DogAnimData *animData = &data_0212c9dc[(u16) emitter->mAnimDataIds[track]];
 
         soundTrack = animData->mSoundTracks[track];
     }
     if (soundTrack) {
-        prevFrame = emitter->mUnk_68[track];
+        prevFrame = emitter->mPrevAnimFrames[track];
         if (prevFrame == -0x80000001) {
-            if (emitter->mUnk_74[track] == 0) {
+            if (emitter->mIsReversed[track] == 0) {
                 eventIndex = 0;
                 if (animFrames[track] > soundTrack->mEvents[0].mEventFrameIndex) {
                     lastIndex = soundTrack->mCount - 1;
@@ -1213,8 +1213,8 @@ void UpdateDogAnimSound(struct DogSoundEmitter *emitter, Vec3 *pos, s32 *animFra
                 }
             }
         } else {
-            eventIndex = emitter->mUnk_5c[track];
-            if (emitter->mUnk_74[track] == 0) {
+            eventIndex = emitter->mSoundEventIndices[track];
+            if (emitter->mIsReversed[track] == 0) {
                 if (animFrames[track] < prevFrame && eventIndex != 0) {
                     while (eventIndex < soundTrack->mCount) {
                         PlayDogSound(emitter, soundTrack->mEvents[eventIndex].mSoundIndex);
@@ -1250,8 +1250,8 @@ void UpdateDogAnimSound(struct DogSoundEmitter *emitter, Vec3 *pos, s32 *animFra
                 }
             }
         }
-        emitter->mUnk_5c[track] = eventIndex;
-        emitter->mUnk_68[track] = animFrames[track];
+        emitter->mSoundEventIndices[track] = eventIndex;
+        emitter->mPrevAnimFrames[track] = animFrames[track];
     }
     UpdateDogTrickPattern(emitter);
     UpdateDogSound(emitter, pos);
@@ -1274,40 +1274,40 @@ void InitDogSound(void *emitterData, s32 dogIndex, struct DogSaveData *saveData)
     s16 i;
 
     emitter = emitterData;
-    emitter->mUnk_24 = dogIndex;
-    emitter->mUnk_80 = -1;
-    emitter->mUnk_84 = 0;
-    emitter->mUnk_88 = 0;
-    emitter->mUnk_8a = 0x10;
-    emitter->mUnk_2a = 0;
+    emitter->mDogIndex = dogIndex;
+    emitter->mPatternTrick = -1;
+    emitter->mPatternFrames = 0;
+    emitter->mPatternIndex = 0;
+    emitter->mPatternLimit = 0x10;
+    emitter->mRequestValueFlags = 0;
     soundSet = &gDogSoundSets[saveData->mUnk_66 << 1];
     for (i = 0; i < 3; i++) {
-        emitter->mUnk_50[i] = 0;
-        emitter->mUnk_68[i] = -0x80000001;
-        emitter->mUnk_5c[i] = 0;
-        emitter->mUnk_74[i] = 0;
+        emitter->mAnimDataIds[i] = 0;
+        emitter->mPrevAnimFrames[i] = -0x80000001;
+        emitter->mSoundEventIndices[i] = 0;
+        emitter->mIsReversed[i] = 0;
     }
     for (i = 0; i < 3; i++) {
-        emitter->mUnk_38[i] = 0;
-        emitter->mUnk_2c[i] = 0;
+        emitter->mPitches[i] = 0;
+        emitter->mRequestValues[i] = 0;
     }
     func_0207306c(soundSet[0], gSoundWork.mHeap);
     SaveSoundHeapLevel(2);
     func_02070b98(dogIndex, saveData->mDriftStats[10]);
     func_02070b98(dogIndex + 4, 0x1000 - saveData->mScale << 0xb >> 0x10);
-    emitter->mUnk_00 = 3;
-    for (i = 0; i < emitter->mUnk_00; i++) {
-        func_02070efc(&emitter->mUnk_18[i]);
-        emitter->mUnk_12[i] = 0;
-        emitter->mUnk_0c[i] = soundSet[1];
+    emitter->mPlayerCount = 3;
+    for (i = 0; i < emitter->mPlayerCount; i++) {
+        func_02070efc(&emitter->mPlayers[i]);
+        emitter->mSoundIndices[i] = 0;
+        emitter->mSeqArcNos[i] = soundSet[1];
     }
-    emitter->mUnk_04 = 0;
-    emitter->mUnk_06 = 0;
-    emitter->mUnk_08 = 0;
-    emitter->mUnk_0a = 0;
-    emitter->mUnk_44.x = 0;
-    emitter->mUnk_44.y = 0;
-    emitter->mUnk_44.z = 0;
+    emitter->mLoopFlags = 0;
+    emitter->mRefreshFlags = 0;
+    emitter->mStartFlags = 0;
+    emitter->mBusyFlags = 0;
+    emitter->mPos.x = 0;
+    emitter->mPos.y = 0;
+    emitter->mPos.z = 0;
 }
 
 const s16 gDogAnimVolumes[10] = {0x78, 0x7f, 0x6e, 0x64, 0x5f, 0x64, 0x69, 0x5a, 0x5f, 0};
@@ -1320,10 +1320,10 @@ s32 PlayDogSound(struct DogSoundEmitter *emitter, s32 soundIndex) {
 
     if (GetVoiceStatus() != -0xb) {
         slot = 0xff;
-        for (i = 0; i < emitter->mUnk_00; i++) {
-            if (emitter->mUnk_18[i] != NULL && soundIndex == emitter->mUnk_12[i]) {
+        for (i = 0; i < emitter->mPlayerCount; i++) {
+            if (emitter->mPlayers[i] != NULL && soundIndex == emitter->mSoundIndices[i]) {
                 slot = i;
-                func_02070f88(&emitter->mUnk_18[i], 0);
+                func_02070f88(&emitter->mPlayers[i], 0);
                 break;
             }
         }
@@ -1331,12 +1331,12 @@ s32 PlayDogSound(struct DogSoundEmitter *emitter, s32 soundIndex) {
             slot = AllocEmitterPlayer(emitter);
         }
         if (slot != -1) {
-            emitter->mUnk_12[slot] = soundIndex;
+            emitter->mSoundIndices[slot] = soundIndex;
             slotBit = 1 << slot;
-            emitter->mUnk_08 |= slotBit;
-            emitter->mUnk_2c[slot] = 0;
-            emitter->mUnk_38[slot] = 0;
-            emitter->mUnk_2a &= ~slotBit;
+            emitter->mStartFlags |= slotBit;
+            emitter->mRequestValues[slot] = 0;
+            emitter->mPitches[slot] = 0;
+            emitter->mRequestValueFlags &= ~slotBit;
         }
         return slot;
     }
@@ -1348,7 +1348,7 @@ s32 PlayDogSoundPitch(struct DogSoundEmitter *emitter, s32 soundIndex, s32 pitch
 
     slot = PlayDogSound(emitter, soundIndex);
     if (slot != -1) {
-        emitter->mUnk_38[slot] = pitch;
+        emitter->mPitches[slot] = pitch;
     }
     return slot;
 }
@@ -1359,10 +1359,11 @@ s32 PlayDogSoundLoop(struct DogSoundEmitter *emitter, s32 soundIndex) {
     s32 slot;
 
     if (GetVoiceStatus() != -0xb) {
-        for (i = 0; i < emitter->mUnk_00; i++) {
+        for (i = 0; i < emitter->mPlayerCount; i++) {
             slotBit = 1 << i;
-            if ((emitter->mUnk_04 & slotBit) != 0 && soundIndex == emitter->mUnk_12[i] && emitter->mUnk_18[i] != NULL) {
-                emitter->mUnk_06 |= slotBit;
+            if ((emitter->mLoopFlags & slotBit) != 0 && soundIndex == emitter->mSoundIndices[i] &&
+                emitter->mPlayers[i] != NULL) {
+                emitter->mRefreshFlags |= slotBit;
                 return i;
             }
         }
@@ -1370,14 +1371,14 @@ s32 PlayDogSoundLoop(struct DogSoundEmitter *emitter, s32 soundIndex) {
         if (slot == -1) {
             return slot;
         }
-        emitter->mUnk_12[slot] = soundIndex;
+        emitter->mSoundIndices[slot] = soundIndex;
         slotBit = 1 << slot;
-        emitter->mUnk_04 |= slotBit;
-        emitter->mUnk_06 |= slotBit;
-        emitter->mUnk_08 |= slotBit;
-        emitter->mUnk_2c[slot] = 0;
-        emitter->mUnk_38[slot] = 0;
-        emitter->mUnk_2a &= ~slotBit;
+        emitter->mLoopFlags |= slotBit;
+        emitter->mRefreshFlags |= slotBit;
+        emitter->mStartFlags |= slotBit;
+        emitter->mRequestValues[slot] = 0;
+        emitter->mPitches[slot] = 0;
+        emitter->mRequestValueFlags &= ~slotBit;
         return slot;
     }
     return -1;
@@ -1390,8 +1391,8 @@ s32 PlayDogSoundLoopValue(struct DogSoundEmitter *emitter, s32 soundIndex, s32 v
     if (slot == -1) {
         return slot;
     }
-    emitter->mUnk_2c[slot] = value;
-    emitter->mUnk_2a |= (1 << slot);
+    emitter->mRequestValues[slot] = value;
+    emitter->mRequestValueFlags |= (1 << slot);
     return slot;
 }
 
@@ -1400,7 +1401,7 @@ s32 PlayDogEventSound(struct DogSoundEmitter *emitter, s32 eventValue, s32 value
     s32 soundIndex;
     s32 slot;
 
-    emitter->mUnk_28 = eventValue;
+    emitter->mEventValue = eventValue;
     hasValue = 0;
     switch (eventValue) {
         case -2:
@@ -1437,8 +1438,8 @@ s32 PlayDogEventSound(struct DogSoundEmitter *emitter, s32 eventValue, s32 value
         if (slot == -1) {
             return slot;
         }
-        emitter->mUnk_2c[slot] = value;
-        emitter->mUnk_2a |= (1 << slot);
+        emitter->mRequestValues[slot] = value;
+        emitter->mRequestValueFlags |= (1 << slot);
         return slot;
     }
     return PlayDogSound(emitter, soundIndex);
@@ -1463,40 +1464,40 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
     hasDistance = 0;
     state = GetVoiceStatus();
     if (pos) {
-        emitter->mUnk_44 = *pos;
+        emitter->mPos = *pos;
     }
-    for (i = 0; i < emitter->mUnk_00; i++) {
-        handle = &emitter->mUnk_18[i];
-        soundIndex = emitter->mUnk_12[i];
+    for (i = 0; i < emitter->mPlayerCount; i++) {
+        handle = &emitter->mPlayers[i];
+        soundIndex = emitter->mSoundIndices[i];
         slotBit = 1 << i;
         if (state == -0xb) {
             func_02070f88(handle, 0xa);
-            emitter->mUnk_04 &= ~slotBit;
-            emitter->mUnk_2a &= ~slotBit;
+            emitter->mLoopFlags &= ~slotBit;
+            emitter->mRequestValueFlags &= ~slotBit;
         } else {
-            if (emitter->mUnk_04 != 0 && (emitter->mUnk_04 & slotBit) && !(emitter->mUnk_06 & slotBit)) {
+            if (emitter->mLoopFlags != 0 && (emitter->mLoopFlags & slotBit) && !(emitter->mRefreshFlags & slotBit)) {
                 func_02070f88(handle, 0);
-                emitter->mUnk_04 &= ~slotBit;
-                emitter->mUnk_2a &= ~slotBit;
+                emitter->mLoopFlags &= ~slotBit;
+                emitter->mRequestValueFlags &= ~slotBit;
             }
-            if (emitter->mUnk_08 & slotBit) {
-                s16 dogIndex = emitter->mUnk_24;
+            if (emitter->mStartFlags & slotBit) {
+                s16 dogIndex = emitter->mDogIndex;
                 if (hasDistance == 0) {
                     distance = ComputeSoundDistance(pos);
                     hasDistance = 1;
                 }
                 if (distance < (u32) farDistance) {
-                    if (emitter->mUnk_12[i] >= 0x44) {
-                        NNS_SndArcPlayerStartSeqArc(handle, emitter->mUnk_0c[i], soundIndex);
+                    if (emitter->mSoundIndices[i] >= 0x44) {
+                        NNS_SndArcPlayerStartSeqArc(handle, emitter->mSeqArcNos[i], soundIndex);
                     } else {
-                        NNS_SndArcPlayerStartSeqArcEx(handle, dogIndex, -1, -1, emitter->mUnk_0c[i], soundIndex);
-                        if (emitter->mUnk_38[i] != 0) {
-                            func_02070dac(handle, gDogTrackMask, emitter->mUnk_38[i]);
+                        NNS_SndArcPlayerStartSeqArcEx(handle, dogIndex, -1, -1, emitter->mSeqArcNos[i], soundIndex);
+                        if (emitter->mPitches[i] != 0) {
+                            func_02070dac(handle, gDogTrackMask, emitter->mPitches[i]);
                         }
                     }
                     NNS_SndPlayerWriteVariable(handle, 8, dogIndex);
                 }
-                emitter->mUnk_08 ^= slotBit;
+                emitter->mStartFlags ^= slotBit;
             }
         }
         if (*handle != NULL) {
@@ -1505,11 +1506,11 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
                 focusDog = GetFocusDogIndex();
             }
             if ((1 << soundIndex) & 0x0e460007) {
-                volume = gDogAnimVolumes[emitter->mUnk_26];
+                volume = gDogAnimVolumes[emitter->mVolumeIndex];
             } else {
                 volume = 0x7f;
             }
-            if (focusDog != -1 && emitter->mUnk_24 != focusDog) {
+            if (focusDog != -1 && emitter->mDogIndex != focusDog) {
                 volume >>= 1;
             }
             if (hasDistance == 0) {
@@ -1522,15 +1523,15 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
                 } else {
                     volume = 0;
                     func_02070f88(handle, volume);
-                    if (emitter->mUnk_04 & slotBit) {
-                        emitter->mUnk_04 ^= slotBit;
+                    if (emitter->mLoopFlags & slotBit) {
+                        emitter->mLoopFlags ^= slotBit;
                     }
                 }
             }
-            if (emitter->mUnk_2a & slotBit) {
+            if (emitter->mRequestValueFlags & slotBit) {
                 switch (soundIndex) {
                     case 0x25:
-                        if (emitter->mUnk_2c[i] == 0) {
+                        if (emitter->mRequestValues[i] == 0) {
                             NNS_SndPlayerWriteVariable(handle, 7, 0x5a);
                         } else {
                             NNS_SndPlayerWriteVariable(handle, 7, 0x7f);
@@ -1539,7 +1540,7 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
                     case 0x31:
                     case 0x32:
                     case 0x35:
-                        variable = (emitter->mUnk_2c[i] >> 5) + 0x40;
+                        variable = (emitter->mRequestValues[i] >> 5) + 0x40;
                         if (variable > 0x7f) {
                             variable = 0x7f;
                         }
@@ -1554,16 +1555,16 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
                 func_02070d7c(handle, gDogTrackMask, ComputeSoundPan(pos));
             }
         }
-        if ((emitter->mUnk_0a & slotBit) && *handle == NULL) {
-            emitter->mUnk_0a &= ~slotBit;
-            emitter->mUnk_2a &= ~slotBit;
+        if ((emitter->mBusyFlags & slotBit) && *handle == NULL) {
+            emitter->mBusyFlags &= ~slotBit;
+            emitter->mRequestValueFlags &= ~slotBit;
         }
     }
-    emitter->mUnk_06 = 0;
+    emitter->mRefreshFlags = 0;
     if (data_02154350.mUnk_100 == 0) {
         return;
     }
-    SetMusicTrackMix(GetDogStat(GetDogObject(emitter->mUnk_24), 7));
+    SetMusicTrackMix(GetDogStat(GetDogObject(emitter->mDogIndex), 7));
 }
 
 void ReleaseDogSound(struct DogSoundEmitter *emitter) {
@@ -1583,10 +1584,10 @@ s32 AllocEmitterPlayer(void *emitterData) {
     u16 slotBit;
 
     emitter = emitterData;
-    for (i = 0; i < emitter->mUnk_00; i++) {
+    for (i = 0; i < emitter->mPlayerCount; i++) {
         slotBit = 1 << i;
-        if (emitter->mUnk_18[i] == NULL && (emitter->mUnk_0a & slotBit) == 0) {
-            emitter->mUnk_0a |= slotBit;
+        if (emitter->mPlayers[i] == NULL && (emitter->mBusyFlags & slotBit) == 0) {
+            emitter->mBusyFlags |= slotBit;
             return i;
         }
     }
@@ -1601,13 +1602,13 @@ s32 StopItemSound(struct SoundEmitter *emitter, s32 seqArcNo, s32 index) {
 void ReleaseEmitterPlayers(struct DogSoundEmitter *emitter) {
     s16 i;
     NNSSndSeqPlayer **handle;
-    for (i = 0; i < emitter->mUnk_00; i++) {
-        handle = &emitter->mUnk_18[i];
+    for (i = 0; i < emitter->mPlayerCount; i++) {
+        handle = &emitter->mPlayers[i];
         if (*handle != NULL) {
             func_02070f88(handle, 0);
         }
     }
-    emitter->mUnk_00 = 0;
+    emitter->mPlayerCount = 0;
 }
 
 static inline s32 DropFractionBits_inline(s32 value) {

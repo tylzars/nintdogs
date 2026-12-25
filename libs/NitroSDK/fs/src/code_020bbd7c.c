@@ -154,7 +154,7 @@ void UpdateItemStateCamera(struct Unk020b89fc *camera, s32 holdFrames, s32 blend
     struct ItemObject *item;
     s32 upDogIndex;
 
-    item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+    item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
     if (item->mStatus.mState == 2 || item->mStatus.mState == 3 || item->mStatus.mState == 6) {
         RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
@@ -184,7 +184,7 @@ void UpdateItemCategory6Camera(struct Unk020b89fc *camera, s32 holdFrames, s32 b
     s32 upDogIndex;
     s32 holderIndex;
 
-    item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+    item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
     if ((u16) (s16) (item->mStatus.mState - 2) <= 1) {
         gItemCategory6CameraHold[1] = 0;
@@ -201,10 +201,10 @@ void UpdateItemCategory6Camera(struct Unk020b89fc *camera, s32 holdFrames, s32 b
         if (holderIndex != -1) {
             RequestDogCameraState(camera, 0x19, holderIndex, CAMERA_BLEND_DEFAULT);
         }
-        if (data_02159e94->mUnk_98 <= 8) {
+        if (data_02159e94->mTouchMoveY <= 8) {
             return;
         }
-        if (data_02159e94->mUnk_88 > 0x50) {
+        if (data_02159e94->mTouchOffsetY > 0x50) {
             gItemCategory6CameraHold[1] = 1;
         }
         return;

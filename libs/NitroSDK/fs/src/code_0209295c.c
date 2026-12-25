@@ -224,7 +224,7 @@ void RequestAllDogsRandomTempoAction(void) {
     seed = clock->mSecond + (clock->mHour + clock->mMinute);
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
+        if (dog != NULL && GetDogSoundEmitter(dog)->mVolumeIndex < 5) {
             if (RandomBelow_inline(&seed, 2) != 0) {
                 variant++;
             }

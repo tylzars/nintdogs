@@ -96,8 +96,8 @@ void InitAgPoint(struct AgPointScreen *screen) {
     NNSG2dBinaryFileHeader *palette;
 
     screen->mStateFrames = 0;
-    screen->mUnk_b8 = data_02159e94->mUnk_64;
-    screen->mTimeHundredths = data_02159e94->mUnk_68;
+    screen->mUnk_b8 = data_02159e94->mFaultPoints;
+    screen->mTimeHundredths = data_02159e94->mCourseFrames;
     screen->mUnk_c0 = (s16) GetAgilityTimeLimit() * 0x64;
     screen->mNextBg = 0;
     screen->mBgTimer = 0;
@@ -151,8 +151,8 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
                 UpdateSlide(&screen->mUnk_124, 0);
                 break;
         }
-        screen->mUnk_b8 = (s16) -data_02159e94->mUnk_64;
-        scaledFrames = data_02159e94->mUnk_68 * 0x64;
+        screen->mUnk_b8 = (s16) -data_02159e94->mFaultPoints;
+        scaledFrames = data_02159e94->mCourseFrames * 0x64;
         screen->mTimeHundredths = scaledFrames / 0x3c;
         SetNumberDisplayValue(&screen->mUnk_18, screen->mUnk_b8);
         SetNumberDisplayValue(&screen->mTimeDigits, screen->mTimeHundredths);

@@ -55,10 +55,10 @@
 struct WalkRun *gWalkRun;
 
 #define NET_PLAY_WORK_RUNNING 0xe00
-void UpdateWalkReturnFieldState(struct Unk0203b934_108 *control) {
+void UpdateWalkReturnFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -67,9 +67,9 @@ void UpdateWalkReturnFieldState(struct Unk0203b934_108 *control) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            control->mUnk_2e = 2;
-            control->mUnk_30 = 0;
-            control->mUnk_100 = 2;
+            control->mStep = 2;
+            control->mStateFrames = 0;
+            control->mExitCode = 2;
             return;
         case 4:
             if (IsFieldLeaveDone(control) == 0) {
@@ -283,7 +283,7 @@ void UpdateNetPlayModeWork(struct NetPlayModeWork *work) {
             work->mStateFrames = 0;
             return;
         case NET_PLAY_WORK_RUNNING:
-            if (data_02159e94->mUnk_100 == 2) {
+            if (data_02159e94->mExitCode == 2) {
                 work->mState = 1;
                 work->mDone = 1;
             }
@@ -312,41 +312,41 @@ u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1) {
     return text;
 }
 
-void UpdateBathFieldState(struct Unk0203b934_108 *control) {
+void UpdateBathFieldState(struct FieldControl *control) {
     s32 phase;
     s32 step;
     s32 modeChoice;
     s32 itemId;
-    struct Unk0203b934_108 *fieldControl;
+    struct FieldControl *fieldControl;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         default:
         case 2:
             return;
         case 0:
             if (TryFinishFieldEnter(control) != 0) {
-                control->mUnk_2a = 0;
+                control->mRunStep = 0;
             }
             return;
         case 1:
-            step = control->mUnk_2a;
+            step = control->mRunStep;
             switch (step) {
                 default:
                     return;
                 case 0:
                     if (gConsole->mKeepPressDone == 1) {
-                        control->mUnk_2e = 2;
-                        control->mUnk_30 = 0;
-                        control->mUnk_100 = 7;
+                        control->mStep = 2;
+                        control->mStateFrames = 0;
+                        control->mExitCode = 7;
                         return;
                     }
                     if (IsBathCompleteTimerDone() != 0) {
-                        control->mUnk_2a = 1;
-                        control->mUnk_30 = 0;
+                        control->mRunStep = 1;
+                        control->mStateFrames = 0;
                         OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, 1);
                         fieldControl = data_02159e94;
-                        fieldControl->mUnk_20 &= ~1;
+                        fieldControl->mFlags &= ~1;
                         return;
                     }
                     modeChoice = GetShowerModeChoice();
@@ -361,45 +361,45 @@ void UpdateBathFieldState(struct Unk0203b934_108 *control) {
                     if (itemId == -1) {
                         return;
                     }
-                    if (control->mUnk_7c == itemId) {
+                    if (control->mItemId == itemId) {
                         return;
                     }
                     ResetFieldItem(control);
-                    control->mUnk_7c = itemId;
+                    control->mItemId = itemId;
                     RequestFieldItemLoad(control);
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    control->mUnk_2e = 2;
-                    control->mUnk_30 = 0;
-                    control->mUnk_100 = 7;
+                    control->mStep = 2;
+                    control->mStateFrames = 0;
+                    control->mExitCode = 7;
                     return;
             }
             break;
     }
 }
 
-void UpdateBrushingFieldState(struct Unk0203b934_108 *control) {
+void UpdateBrushingFieldState(struct FieldControl *control) {
     s32 phase;
     s32 step;
     struct ItemManager *itemManager;
     struct ItemObject *brush;
-    struct Unk0203b934_108 *fieldControl;
+    struct FieldControl *fieldControl;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         default:
         case 2:
             return;
         case 0:
             if (TryFinishFieldEnter(control) != 0) {
-                control->mUnk_2a = 0;
+                control->mRunStep = 0;
             }
             return;
         case 1:
-            step = control->mUnk_2a;
+            step = control->mRunStep;
             switch (step) {
                 default:
                     return;
@@ -407,27 +407,27 @@ void UpdateBrushingFieldState(struct Unk0203b934_108 *control) {
                     itemManager = gItemManager;
                     brush = itemManager->mItemCount <= 0 ? NULL : itemManager->mItems[0];
                     if (gConsole->mKeepPressDone == 1) {
-                        control->mUnk_2e = 2;
-                        control->mUnk_30 = 0;
-                        control->mUnk_100 = 7;
+                        control->mStep = 2;
+                        control->mStateFrames = 0;
+                        control->mExitCode = 7;
                         return;
                     }
                     if (IsBrushedDogClean(brush) == 0) {
                         return;
                     }
-                    control->mUnk_2a = 1;
-                    control->mUnk_30 = 0;
+                    control->mRunStep = 1;
+                    control->mStateFrames = 0;
                     OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, 1);
                     fieldControl = data_02159e94;
-                    fieldControl->mUnk_20 &= ~1;
+                    fieldControl->mFlags &= ~1;
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    control->mUnk_2e = 2;
-                    control->mUnk_30 = 0;
-                    control->mUnk_100 = 7;
+                    control->mStep = 2;
+                    control->mStateFrames = 0;
+                    control->mExitCode = 7;
                     return;
             }
             break;
@@ -455,7 +455,7 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
     s32 value;
     s32 recordValue;
 
-    exitCode = data_02159e94->mUnk_100;
+    exitCode = data_02159e94->mExitCode;
     switch (exitCode) {
         case 7:
             work->mState = 1;

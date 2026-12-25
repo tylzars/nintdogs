@@ -102,7 +102,7 @@ static inline s32 IsTouchOnRecordSlider(struct ItemObject *item, s32 x, s32 y, s
 
 // touch handling of the arm, the disc, the speed slider and the buttons
 void UpdateRecordPlayer(struct ItemObject *item) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     struct RecordPlayer *player;
     s32 x;
     s32 y;
@@ -137,10 +137,10 @@ void UpdateRecordPlayer(struct ItemObject *item) {
     }
     x = 0;
     y = 0;
-    item->mMotion.mPos = data_02159e94->mUnk_1c->mCamera.mPos;
-    if (data_02159e94->mUnk_82.mFlags & 1) {
-        x = (data_02159e94->mUnk_86 + 0x7f) << 12;
-        y = (0x60 - data_02159e94->mUnk_88) << 12;
+    item->mMotion.mPos = data_02159e94->mCamera->mCamera.mPos;
+    if (data_02159e94->mTouch.mFlags & 1) {
+        x = (data_02159e94->mTouchOffsetX + 0x7f) << 12;
+        y = (0x60 - data_02159e94->mTouchOffsetY) << 12;
     }
     if (player->mState != RECORD_STATE_DRAG_DISC) {
         if (player->mArmAngle > 0xb6) {
@@ -200,7 +200,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
     PlayRecordArmNoise(item);
     switch (player->mState) {
         case RECORD_STATE_IDLE:
-            if ((data_02159e94->mUnk_82.mFlags & 1) && IsTouchOnRecordArm(item, x, y, 0x240000, &centerX, &centerY)) {
+            if ((data_02159e94->mTouch.mFlags & 1) && IsTouchOnRecordArm(item, x, y, 0x240000, &centerX, &centerY)) {
                 player->mGrabArmAngle = player->mArmAngle;
                 player->mGrabArmTouchAngle = FX_Atan2Idx(y - centerY, x - centerX);
                 player->mPrevState = player->mState;
@@ -211,7 +211,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 } else {
                     StopVoiceRecording();
                 }
-            } else if ((data_02159e94->mUnk_82.mFlags & 1) && IsTouchOnRecordDisc(x, y, &centerX, &centerY)) {
+            } else if ((data_02159e94->mTouch.mFlags & 1) && IsTouchOnRecordDisc(x, y, &centerX, &centerY)) {
                 player->mGrabArmAngle = player->mArmAngle;
                 player->mGrabDiscAngle = player->mDiscAngle;
                 player->mGrabDiscTouchAngle = FX_Atan2Idx(y - centerY, x - centerX);
@@ -224,7 +224,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 } else {
                     StopVoiceRecording();
                 }
-            } else if ((data_02159e94->mUnk_82.mFlags & 1) && IsTouchOnRecordSlider(item, x >> 12, y >> 12, 1)) {
+            } else if ((data_02159e94->mTouch.mFlags & 1) && IsTouchOnRecordSlider(item, x >> 12, y >> 12, 1)) {
                 player->mGrabSpeedSliderOffset = player->mSpeedSliderOffset;
                 player->mGrabTouchX = x >> 12;
                 player->mGrabTouchY = y >> 12;
@@ -233,7 +233,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             if (item->mStatus.mKind != 0x64) {
                 return;
             }
-            if (!(data_02159e94->mUnk_82.mFlags & 2)) {
+            if (!(data_02159e94->mTouch.mFlags & 2)) {
                 return;
             }
             if (player->mIsButtonLocked != 0) {
@@ -242,8 +242,8 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             if (player->mArmAngle != 0) {
                 return;
             }
-            button = RectTableFindContaining(player->mButtonRects, data_02159e94->mUnk_86 + 0x80,
-                                             0x60 - data_02159e94->mUnk_88);
+            button = RectTableFindContaining(player->mButtonRects, data_02159e94->mTouchOffsetX + 0x80,
+                                             0x60 - data_02159e94->mTouchOffsetY);
             if (gMessageWindow->mState != 2 || !IsRecordMessageReady()) {
                 button = -1;
             }
@@ -273,7 +273,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             PlayItemSound(&item->mSound, 0xe);
             return;
         case RECORD_STATE_DRAG_ARM:
-            if (!(data_02159e94->mUnk_82.mFlags & 1)) {
+            if (!(data_02159e94->mTouch.mFlags & 1)) {
                 player->mPrevState = player->mState;
                 player->mState = RECORD_STATE_IDLE;
             } else if (IsTouchOnRecordArm(item, x, y, 0xe10000, &centerX, &centerY)) {
@@ -299,7 +299,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             PlayRecordFromArm(item);
             return;
         case RECORD_STATE_DRAG_DISC:
-            if (!(data_02159e94->mUnk_82.mFlags & 1)) {
+            if (!(data_02159e94->mTouch.mFlags & 1)) {
                 player->mPrevState = player->mState;
                 player->mState = RECORD_STATE_IDLE;
                 PlayRecordFromArm(item);
@@ -347,7 +347,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             PlayRecordFromArm(item);
             return;
         case RECORD_STATE_DRAG_SLIDER:
-            if (!(data_02159e94->mUnk_82.mFlags & 1)) {
+            if (!(data_02159e94->mTouch.mFlags & 1)) {
                 player->mPrevState = player->mState;
                 player->mState = RECORD_STATE_IDLE;
                 SetRecordModulation(0);

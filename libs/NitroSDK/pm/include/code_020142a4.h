@@ -536,7 +536,7 @@ s32 PickDogFungOrUpSubAnim(struct DogObject *dog);
 s32 PickDogIyaiyaOrWaitSubAnim(struct DogObject *dog);
 
 extern struct Unk0214da7c *gMapToolData;
-extern struct Unk0203b934_108 *gDogFieldControl;
+extern struct FieldControl *gDogFieldControl;
 extern struct DogManager *gDogManager;
 
 static inline u16 PickRandomBelow_inline(u16 limit) {

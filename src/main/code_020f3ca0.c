@@ -50,7 +50,7 @@ BOOL LoadKeepItemIcon(void) {
     isDone = 1;
     layers = console->mLayers;
     mainLayout = &layers[1];
-    if (console->mKeep.mOtherButtonsHidden == 0 && (itemId = data_02159e94->mUnk_7e) >= 0) {
+    if (console->mKeep.mOtherButtonsHidden == 0 && (itemId = data_02159e94->mSavedItemId) >= 0) {
         if (mainLayout->mTransferPending != 0) {
             isDone = 0;
         } else {

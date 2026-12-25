@@ -18,11 +18,11 @@
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     struct Unk020b89fc *camera;
 
-    if ((data_02159e94->mUnk_82.mFlags & 2) != 0 && func_02044878() == 0 && GetTrickLessonResult() == 0 &&
+    if ((data_02159e94->mTouch.mFlags & 2) != 0 && func_02044878() == 0 && GetTrickLessonResult() == 0 &&
         skipTaps == 0) {
         dog->mTapCount++;
     }
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
         if (dog->mCounters.mUnk_1a > 0x3c) {
             dog->mTapCount = 0;
@@ -202,7 +202,7 @@ void UpdateDogFaceAndLook(struct DogObject *dog) {
             SetDogFaceForCondition3(dog);
             return;
         case 2:
-            dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+            dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
             SetDogNextAnim(dog, 2, 0x10);
             dog->mSwingKind = 9;
             dog->mWinkKind = 1;
@@ -216,7 +216,7 @@ void UpdateDogFaceAndLook(struct DogObject *dog) {
                 SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 2));
             } else {
                 dog->mWinkKind = 0;
-                dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+                dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
                 SetDogNextAnim(dog, 2, 0);
                 SetDogNextAnim(dog, 3, 0);
             }
@@ -236,14 +236,14 @@ void StartDogFocus(struct DogObject *dog) {
 void UpdateDogFocusTouch(struct DogObject *dog) {
     s32 rightY;
     s32 rightZ;
-    struct Unk0203b934_108 *dogControl;
+    struct FieldControl *dogControl;
     Vec3 *offsetPtr;
     Vec3 *cameraPosPtr;
     Vec3 *lookTarget;
     s32 scale;
     s32 scale2;
     s32 scaleSquared;
-    struct Unk0203b934_108 *fieldControl;
+    struct FieldControl *fieldControl;
     s32 moveY;
     s32 moveX;
     s32 oldMoveFrames;
@@ -263,7 +263,7 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
     VEC_Subtract(offsetPtr, &dog->mHeadPos, offsetPtr);
     cameraPosPtr = &cameraPos;
     lookTarget = &dog->mLookTargetPos;
-    (*cameraPosPtr) = data_02159e94->mUnk_1c->mCamera.mPos;
+    (*cameraPosPtr) = data_02159e94->mCamera->mCamera.mPos;
     AddScaledVec3(0x3000, &touchOffset, cameraPosPtr, lookTarget);
     dog->mLookTargetPos.y += touchOffset.y * 3 - 0x5000;
     if (VEC_DotProduct(&touchOffset, &cameraRight) > 0) {
@@ -281,8 +281,8 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
         dog->mCounters.mUnk_1c = 0;
     }
     fieldControl = data_02159e94;
-    moveY = fieldControl->mUnk_98;
-    moveX = fieldControl->mUnk_94;
+    moveY = fieldControl->mTouchMoveY;
+    moveX = fieldControl->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }

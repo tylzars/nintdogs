@@ -14,10 +14,10 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
     s32 moves;
     s32 delta1;
     s32 delta2;
-    struct Unk0203b934_108 *touchNow;
+    struct FieldControl *touchNow;
     s32 heldDelta1;
     s32 heldDelta2;
-    struct Unk0203b934_108 *touch;
+    struct FieldControl *touch;
 
     if (dog->mLookMode != 0) {
         switch (pose) {
@@ -38,13 +38,13 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
                 }
                 break;
         }
-        dog->mLookTargetPos = data_02159e94->mUnk_9c;
+        dog->mLookTargetPos = data_02159e94->mTouchPos;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         touch = data_02159e94;
-        if ((touch->mUnk_82.mFlags & 1) != 0) {
-            heldDelta2 = touch->mUnk_98;
-            heldDelta1 = touch->mUnk_94;
+        if ((touch->mTouch.mFlags & 1) != 0) {
+            heldDelta2 = touch->mTouchMoveY;
+            heldDelta1 = touch->mTouchMoveX;
             if (heldDelta2 <= 0) {
                 heldDelta2 = -heldDelta2;
             }
@@ -64,8 +64,8 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
         dog->mCounters.mUnk_1c++;
     }
     touchNow = data_02159e94;
-    delta2 = touchNow->mUnk_98;
-    delta1 = touchNow->mUnk_94;
+    delta2 = touchNow->mTouchMoveY;
+    delta1 = touchNow->mTouchMoveX;
     if (delta2 <= 0) {
         delta2 = -delta2;
     }

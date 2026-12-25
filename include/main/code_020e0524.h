@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02071e20.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 struct KennelIntroTask;
 
 struct KennelIntroTask {
@@ -23,15 +23,15 @@ struct KennelIntroTask {
     /* 24 */ s32 mUnk_24;
 };
 
-void UpdateItemUseButtons(struct Unk0203b934_108 *field);
+void UpdateItemUseButtons(struct FieldControl *field);
 void ResetAllDogReactions(void);
-void ReturnFieldItem(struct Unk0203b934_108 *field);
-s32 ReturnItemServings(struct Unk0203b934_108 *field);
-s32 ResetFieldItem(struct Unk0203b934_108 *field);
+void ReturnFieldItem(struct FieldControl *field);
+s32 ReturnItemServings(struct FieldControl *field);
+s32 ResetFieldItem(struct FieldControl *field);
 void AddItemById(s32 itemId, s32 count);
-void UpdateDiscDogCompeState(struct Unk0203b934_108 *field);
+void UpdateDiscDogCompeState(struct FieldControl *field);
 void RequestCurrentItemLoad(void);
-void InitDiscDogCompeState(struct Unk0203b934_108 *field);
+void InitDiscDogCompeState(struct FieldControl *field);
 struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap);
 void UpdateKennelIntroTask(struct KennelIntroTask *task);
 void UpdateKennelIntroTaps(struct KennelIntroTask *task);

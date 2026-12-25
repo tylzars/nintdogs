@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02071e20.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 struct FieldModeWork;
 struct CompeLogoTask;
 struct Unk020e2924Z;
@@ -43,8 +43,8 @@ s32 GetDogSelectMessageVariant(struct FieldModeWork *task);
 void UpdateDogSelectTask(struct FieldModeWork *task);
 void SetDogSelectTaskResult(struct FieldModeWork *task);
 void NopDogSelectTaskCallback(void);
-void UpdateDogSelectState(struct Unk0203b934_108 *field);
-void UpdateDogSelectPrompt(struct Unk0203b934_108 *field);
+void UpdateDogSelectState(struct FieldControl *field);
+void UpdateDogSelectPrompt(struct FieldControl *field);
 s32 GetDogSelectRefusal(s32 dogSlot);
 u16 *GetPickedDogNameInsert(s32 tag, s32 a1);
 struct CompeLogoTask *CreateCompeLogoTask(NNSFndHeapHandle heap);

@@ -114,7 +114,7 @@ void EnterBalloonInView(struct ItemObject *item) {
     work->mUnk_14 = 0;
     GetFieldControl(item->mStatus.mUnk_10);
     eye = &eyeCopy;
-    *eye = data_02159e94->mUnk_1c->mCamera.mPos;
+    *eye = data_02159e94->mCamera->mCamera.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
     flat = &toward;
     toward.y = 0;

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02071e20.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 struct FieldModeWork;
 struct NetConnectModeWork;
 struct BathOrBrushingModeWork;
@@ -37,14 +37,14 @@ struct WalkModeWork {
 
 extern u16 gEmptyNetConnectText[];
 
-void UpdateMapFieldState(struct Unk0203b934_108 *control);
+void UpdateMapFieldState(struct FieldControl *control);
 struct FieldModeWork *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args);
 void UpdateNetConnectModeWork(struct NetConnectModeWork *work);
 void UpdateNetConnectSearch(struct NetConnectModeWork *work);
 void ApplyNetPartnerData(struct NetConnectModeWork *work);
 u16 *GetNetConnectMessageInsert(s32 tag, s32 variant);
 void NopNetConnectModeWork(void);
-void UpdateNetConnectFieldState(struct Unk0203b934_108 *control);
+void UpdateNetConnectFieldState(struct FieldControl *control);
 struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle heap, void *args);
 void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work);
 void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work);

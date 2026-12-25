@@ -34,8 +34,8 @@
 #include "ov006/code_021612f0.h"
 #include "ov006/code_021609f4.h"
 
-void UpdateCompeSelectState(struct Unk0203b934_108 *field) {
-    switch (field->mUnk_2e) {
+void UpdateCompeSelectState(struct FieldControl *field) {
+    switch (field->mStep) {
         case 0:
             TryFinishFieldEnter(field);
             break;
@@ -43,11 +43,11 @@ void UpdateCompeSelectState(struct Unk0203b934_108 *field) {
             if (TryLeaveIdleField(field) != 0) {
                 return;
             }
-            if (field->mUnk_2a == 1) {
+            if (field->mRunStep == 1) {
                 if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
-                field->mUnk_2a = 0;
+                field->mRunStep = 0;
                 ResetCompeSelection();
                 return;
             }
@@ -59,24 +59,24 @@ void UpdateCompeSelectState(struct Unk0203b934_108 *field) {
             }
             switch (gConsole->mCompeChoice) {
                 case 1:
-                    field->mUnk_2e = 2;
-                    field->mUnk_30 = 0;
-                    field->mUnk_100 = 4;
+                    field->mStep = 2;
+                    field->mStateFrames = 0;
+                    field->mExitCode = 4;
                     break;
                 case 0:
                     if (HasDisc() != 0) {
-                        field->mUnk_2e = 2;
-                        field->mUnk_30 = 0;
-                        field->mUnk_100 = 3;
+                        field->mStep = 2;
+                        field->mStateFrames = 0;
+                        field->mExitCode = 3;
                     } else {
-                        field->mUnk_2a = 1;
+                        field->mRunStep = 1;
                         OpenMessageWindow(0, 0x452, 0, NULL, 0);
                     }
                     break;
                 case 2:
-                    field->mUnk_2e = 2;
-                    field->mUnk_30 = 0;
-                    field->mUnk_100 = 5;
+                    field->mStep = 2;
+                    field->mStateFrames = 0;
+                    field->mExitCode = 5;
                     break;
             }
             break;

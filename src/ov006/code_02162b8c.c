@@ -200,8 +200,8 @@ struct Unkov006_02164264 **func_ov006_02163408(void) {
     return &gAgiMap;
 }
 
-static inline s32 func_ov006_02163050_inline(const struct Unk0203b934_108 *a0) {
-    return a0->mUnk_66;
+static inline s32 func_ov006_02163050_inline(const struct FieldControl *a0) {
+    return a0->mNextObstacleOrder;
 }
 
 void func_ov006_02163050(void) {
@@ -211,7 +211,7 @@ void func_ov006_02163050(void) {
     s32 v4;
     s32 v8;
     s32 v7;
-    struct Unk0203b934_108 *v9;
+    struct FieldControl *v9;
     void *v15;
     struct Unk02159e78B *v16;
     struct Unkov006_02164264 *v17;
@@ -237,7 +237,7 @@ void func_ov006_02163050(void) {
             v7 = 1;
             for (v8 = 0; v8 < 2; v8++) {
                 v9 = data_02159e94;
-                if (v9->mUnk_6a != 1) {
+                if (v9->mCourseResult != 1) {
                     if (gAgiMap->mUnk_66[v4][v8] == func_ov006_02163050_inline(v9)) {
                         v2 = v4;
                         v3 = v8;

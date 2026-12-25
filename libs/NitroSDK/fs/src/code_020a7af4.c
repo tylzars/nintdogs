@@ -185,7 +185,7 @@ void SetItemBumpVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, 
 
 void GetItemPosAheadOfCamera(struct ItemObject *item, void *pos) {
     Vec3 *forwardPtr;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     Vec3 *cameraPtr;
     Vec3 forward;
     Vec3 cameraPos;
@@ -194,14 +194,14 @@ void GetItemPosAheadOfCamera(struct ItemObject *item, void *pos) {
     forwardPtr = &forward;
     control = data_02159e94;
     cameraPtr = &cameraPos;
-    *forwardPtr = control->mUnk_1c->mCamera.mForward;
-    *cameraPtr = control->mUnk_1c->mCamera.mPos;
+    *forwardPtr = control->mCamera->mCamera.mForward;
+    *cameraPtr = control->mCamera->mCamera.mPos;
     AddScaledVec3(0x5000, forwardPtr, cameraPtr, pos);
 }
 
 void GetPosAheadOfCamera(struct ItemObject *item, void *pos, s32 distance) {
     Vec3 *forwardPtr;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     Vec3 *cameraPtr;
     Vec3 forward;
     Vec3 cameraPos;
@@ -210,8 +210,8 @@ void GetPosAheadOfCamera(struct ItemObject *item, void *pos, s32 distance) {
     forwardPtr = &forward;
     control = data_02159e94;
     cameraPtr = &cameraPos;
-    *forwardPtr = control->mUnk_1c->mCamera.mForward;
-    *cameraPtr = control->mUnk_1c->mCamera.mPos;
+    *forwardPtr = control->mCamera->mCamera.mForward;
+    *cameraPtr = control->mCamera->mCamera.mPos;
     AddScaledVec3(distance, forwardPtr, cameraPtr, pos);
 }
 
@@ -223,7 +223,7 @@ void GetCameraFacingMtx(struct ItemObject *item, MtxFx43 *mtx) {
 
     GetFieldControl(item->mStatus.mUnk_10);
     backPtr = &backAxis;
-    *backPtr = data_02159e94->mUnk_1c->mCamera.mForward;
+    *backPtr = data_02159e94->mCamera->mCamera.mForward;
     backAxis.x = -backAxis.x;
     backAxis.y = -backAxis.y;
     backAxis.z = -backAxis.z;

@@ -344,7 +344,7 @@ void SetDogScatteredViewSpot(struct DogObject *dog) {
         if (point != NULL) {
             dog->mMoveTargetPos = point->mUnk_08;
         }
-        dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
         manager = gDogManager;
         seed = manager->mRandomSeed * 0x10dcd + 1;
         manager->mRandomSeed = seed;

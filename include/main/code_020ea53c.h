@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02071e20.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 struct DogHotelModeWork;
 
 struct DogHotelModeWork {
@@ -22,12 +22,12 @@ struct DogHotelModeWork {
 
 extern u16 gEmptyTrickText[];
 
-void UpdateTrickNamedFieldState(struct Unk0203b934_108 *control);
-void UpdateTrickNameConfirmFieldState(struct Unk0203b934_108 *control);
-void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control);
-void UpdateTrickNameRetryFieldState(struct Unk0203b934_108 *control);
-void UpdateTrickNameEntryFieldState(struct Unk0203b934_108 *control);
-void UpdateTrickLearnedFieldState(struct Unk0203b934_108 *control);
+void UpdateTrickNamedFieldState(struct FieldControl *control);
+void UpdateTrickNameConfirmFieldState(struct FieldControl *control);
+void UpdateTrickNameConfirmStep(struct FieldControl *control);
+void UpdateTrickNameRetryFieldState(struct FieldControl *control);
+void UpdateTrickNameEntryFieldState(struct FieldControl *control);
+void UpdateTrickLearnedFieldState(struct FieldControl *control);
 s16 *SetLearnedTrick(s32 dogIndex, s32 trickIndex);
 u16 *GetTrickMessageInsert(s32 tag, s32 variant);
 s32 RunKennel(s32 withIntro);
@@ -35,9 +35,9 @@ struct DogHotelModeWork *CreateDogHotelModeWork(NNSFndHeapHandle heap);
 void UpdateDogHotelModeWork(struct DogHotelModeWork *work);
 void NopDogHotelModeWork(void);
 void SetTutorialDogAction(s32 action);
-void UpdateTutorialPracticeFieldState(struct Unk0203b934_108 *control);
-void UpdateTutorialKeyboardFieldState(struct Unk0203b934_108 *control);
-void UpdateTutorialFieldState(struct Unk0203b934_108 *control);
+void UpdateTutorialPracticeFieldState(struct FieldControl *control);
+void UpdateTutorialKeyboardFieldState(struct FieldControl *control);
+void UpdateTutorialFieldState(struct FieldControl *control);
 
 #include "main/code_020208f4.h"
 

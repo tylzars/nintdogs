@@ -176,13 +176,13 @@ void StartAgilityRun(void) {
         PlayMusicEx(soundId, 0x7f, 0);
     }
     OpenAgPoint();
-    data_02159e94->mUnk_68 = 0;
+    data_02159e94->mCourseFrames = 0;
 }
 
-void UpdateAgilityWaitFieldState(struct Unk0203b934_108 *control) {
+void UpdateAgilityWaitFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -198,10 +198,10 @@ void UpdateAgilityWaitFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateAgilityEndFieldState(struct Unk0203b934_108 *control) {
+void UpdateAgilityEndFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -221,21 +221,21 @@ void UpdateAgilityEndFieldState(struct Unk0203b934_108 *control) {
 }
 
 // Takes points for faults and checks the obstacle order and the time limit.
-void UpdateAgilityRunCourse(struct Unk0203b934_108 *control) {
+void UpdateAgilityRunCourse(struct FieldControl *control) {
     s32 courseEvent;
     s32 obstacleCount;
     s32 obstacleIndex;
     s32 frames;
-    struct Unk0203b934_108 *fieldControl;
-    struct Unk0203b934_108 *inputControl;
+    struct FieldControl *fieldControl;
+    struct FieldControl *inputControl;
 
     if (gConsole->mKeepPressDone == 1) {
         RequestFieldState(control, 0xa);
         StartFieldLeave(control, 0);
         fieldControl = data_02159e94;
-        fieldControl->mUnk_20 &= ~1;
+        fieldControl->mFlags &= ~1;
         inputControl = data_02159e94;
-        inputControl->mUnk_20 &= ~2;
+        inputControl->mFlags &= ~2;
         return;
     }
     courseEvent = GetAgilityObstacleResult();
@@ -246,35 +246,35 @@ void UpdateAgilityRunCourse(struct Unk0203b934_108 *control) {
         case AGILITY_RESULT_SEESAW_FAILED:
         case AGILITY_RESULT_BAR_B_FAILED:
         case AGILITY_RESULT_WRONG_ORDER:
-            control->mUnk_64 -= 5;
-            if (control->mUnk_64 < -0x63) {
-                control->mUnk_64 = -0x63;
+            control->mFaultPoints -= 5;
+            if (control->mFaultPoints < -0x63) {
+                control->mFaultPoints = -0x63;
             }
             break;
     }
     if (data_02159e74->mUnk_00 != 0) {
         if (courseEvent != 0) {
             obstacleIndex = GetAgilityStartedOrder();
-            if (obstacleIndex == control->mUnk_66) {
-                control->mUnk_66++;
-                if (control->mUnk_66 >= obstacleCount) {
-                    control->mUnk_6a = 1;
+            if (obstacleIndex == control->mNextObstacleOrder) {
+                control->mNextObstacleOrder++;
+                if (control->mNextObstacleOrder >= obstacleCount) {
+                    control->mCourseResult = 1;
                     PlayAreaSound(0xc);
                 }
             }
         }
-        if (control->mUnk_6a == 0) {
-            frames = control->mUnk_68;
+        if (control->mCourseResult == 0) {
+            frames = control->mCourseFrames;
             if (frames >= 0) {
-                control->mUnk_68 = frames + 1;
-                if (control->mUnk_68 >= 0x1770) {
-                    control->mUnk_6a = 2;
+                control->mCourseFrames = frames + 1;
+                if (control->mCourseFrames >= 0x1770) {
+                    control->mCourseResult = 2;
                     PlayAreaSound(7);
                 }
             }
         }
     }
-    if (control->mUnk_6a == 0) {
+    if (control->mCourseResult == 0) {
         return;
     }
     RequestFieldState(data_02159e94, 0x1d);
@@ -282,15 +282,15 @@ void UpdateAgilityRunCourse(struct Unk0203b934_108 *control) {
     SetAgiMapVisible(0);
 }
 
-void UpdateAgilityRunFieldState(struct Unk0203b934_108 *control) {
+void UpdateAgilityRunFieldState(struct FieldControl *control) {
     s32 phase;
     s32 step;
-    struct Unk0203b934_108 *fieldControl;
-    struct Unk0203b934_108 *inputControl;
-    struct Unk0203b934_108 *startControl;
-    struct Unk0203b934_108 *endControl;
+    struct FieldControl *fieldControl;
+    struct FieldControl *inputControl;
+    struct FieldControl *startControl;
+    struct FieldControl *endControl;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (TryFinishFieldEnter(control) == 0) {
@@ -298,24 +298,24 @@ void UpdateAgilityRunFieldState(struct Unk0203b934_108 *control) {
             }
             OpenPendingFieldMessage(control);
             if (data_02159e74->mUnk_00 == 0) {
-                control->mUnk_2a = 1;
+                control->mRunStep = 1;
             } else {
-                control->mUnk_2a = 0;
+                control->mRunStep = 0;
             }
             return;
         case 1:
-            step = control->mUnk_2a;
+            step = control->mRunStep;
             switch (step) {
                 default:
                     return;
                 case 0:
-                    if (control->mUnk_134 == -3) {
+                    if (control->mLeaveTimer == -3) {
                         RequestFieldState(control, 0xa);
                         StartFieldLeave(control, 0);
                         fieldControl = data_02159e94;
-                        fieldControl->mUnk_20 &= ~1;
+                        fieldControl->mFlags &= ~1;
                         inputControl = data_02159e94;
-                        inputControl->mUnk_20 &= ~2;
+                        inputControl->mFlags &= ~2;
                         return;
                     }
                     UpdateAgilityRunCourse(control);
@@ -324,14 +324,14 @@ void UpdateAgilityRunFieldState(struct Unk0203b934_108 *control) {
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    control->mUnk_2a = 0;
-                    if (control->mUnk_134 == -2) {
-                        control->mUnk_134 = 0x8ca0;
+                    control->mRunStep = 0;
+                    if (control->mLeaveTimer == -2) {
+                        control->mLeaveTimer = 0x8ca0;
                     }
                     startControl = data_02159e94;
-                    startControl->mUnk_20 |= 1;
+                    startControl->mFlags |= 1;
                     endControl = data_02159e94;
-                    endControl->mUnk_20 |= 2;
+                    endControl->mFlags |= 2;
                     return;
             }
             break;
@@ -370,8 +370,8 @@ u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant) {
     return text;
 }
 
-void UpdateWalkRouteFieldState(struct Unk0203b934_108 *control) {
-    switch (control->mUnk_2e) {
+void UpdateWalkRouteFieldState(struct FieldControl *control) {
+    switch (control->mStep) {
         case 0:
             TryFinishFieldEnter(control);
             return;
@@ -384,9 +384,9 @@ void UpdateWalkRouteFieldState(struct Unk0203b934_108 *control) {
             if (GetWalkReadyEvent() != 0) {
                 return;
             }
-            control->mUnk_2e = 2;
-            control->mUnk_30 = 0;
-            control->mUnk_100 = 7;
+            control->mStep = 2;
+            control->mStateFrames = 0;
+            control->mExitCode = 7;
             return;
         case 4:
             if (IsFieldLeaveDone(control) == 0) {
@@ -401,12 +401,12 @@ void UpdateWalkRouteFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateWalkRouteConfirmFieldState(struct Unk0203b934_108 *control) {
+void UpdateWalkRouteConfirmFieldState(struct FieldControl *control) {
     s32 phase;
     struct MessageWindow *window;
     s32 choice;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -443,7 +443,7 @@ void UpdateWalkRouteConfirmFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-BOOL TryLeaveWalkMap(struct Unk0203b934_108 *control) {
+BOOL TryLeaveWalkMap(struct FieldControl *control) {
     s32 walkEvent;
     s32 leaving;
 
@@ -455,41 +455,41 @@ BOOL TryLeaveWalkMap(struct Unk0203b934_108 *control) {
             leaving = 1;
             break;
         case 3:
-            control->mUnk_2e = 2;
-            control->mUnk_30 = 0;
-            control->mUnk_100 = 0xb;
+            control->mStep = 2;
+            control->mStateFrames = 0;
+            control->mExitCode = 0xb;
             leaving = 1;
             break;
         case 4:
-            control->mUnk_2e = 2;
-            control->mUnk_30 = 0;
-            control->mUnk_100 = 4;
+            control->mStep = 2;
+            control->mStateFrames = 0;
+            control->mExitCode = 4;
             leaving = 1;
             break;
         case 5:
-            control->mUnk_2e = 2;
-            control->mUnk_30 = 0;
-            control->mUnk_100 = 0xf;
+            control->mStep = 2;
+            control->mStateFrames = 0;
+            control->mExitCode = 0xf;
             leaving = 1;
             break;
         case 6:
-            control->mUnk_2e = 2;
-            control->mUnk_30 = 0;
-            control->mUnk_100 = 0x12;
+            control->mStep = 2;
+            control->mStateFrames = 0;
+            control->mExitCode = 0x12;
             leaving = 1;
             break;
     }
     return leaving;
 }
 
-void UpdateWalkMapFieldState(struct Unk0203b934_108 *control) {
+void UpdateWalkMapFieldState(struct FieldControl *control) {
     s32 phase;
-    struct Unk0203b934_108 *fieldControl;
-    struct Unk0203b934_108 *inputControl;
+    struct FieldControl *fieldControl;
+    struct FieldControl *inputControl;
     s32 step;
     s16 roadItemId;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (TryFinishFieldEnter(control) == 0) {
@@ -497,9 +497,9 @@ void UpdateWalkMapFieldState(struct Unk0203b934_108 *control) {
             }
             SetWalkDogAction82();
             fieldControl = data_02159e94;
-            fieldControl->mUnk_20 |= 1;
+            fieldControl->mFlags |= 1;
             inputControl = data_02159e94;
-            inputControl->mUnk_20 |= 2;
+            inputControl->mFlags |= 2;
             return;
         case 1:
             if (TryStartNewItem(control) != 0) {
@@ -508,7 +508,7 @@ void UpdateWalkMapFieldState(struct Unk0203b934_108 *control) {
             if (TryLeaveWalkMap(control) != 0) {
                 return;
             }
-            step = control->mUnk_2a;
+            step = control->mRunStep;
             switch (step) {
                 default:
                     return;
@@ -517,13 +517,13 @@ void UpdateWalkMapFieldState(struct Unk0203b934_108 *control) {
                     if (roadItemId == -1) {
                         return;
                     }
-                    control->mUnk_2a = 1;
-                    control->mUnk_7c = roadItemId;
+                    control->mRunStep = 1;
+                    control->mItemId = roadItemId;
                     RequestFieldItemLoad(control);
                     return;
                 case 1:
-                    if (control->mUnk_7c == -1) {
-                        control->mUnk_2a = 0;
+                    if (control->mItemId == -1) {
+                        control->mRunStep = 0;
                     }
                     return;
             }

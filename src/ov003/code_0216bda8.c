@@ -239,7 +239,7 @@ void EnterDogState1079(struct DogObject *dog) {
     dog->mSwingKind = 1;
     SetDogTurnMotion(dog);
     func_02025a74(dog);
-    SetDogTarget(dog, (s16) (data_02159e94->mUnk_7a + 3));
+    SetDogTarget(dog, (s16) (data_02159e94->mItemIndex + 3));
 }
 
 void EnterDogState1080(struct DogObject *dog) {

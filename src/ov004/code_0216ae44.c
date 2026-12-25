@@ -43,7 +43,7 @@ void EnterDogState1220(struct DogObject *dog) {
     dog->mSwingKind = 1;
     StopDogMotionQuick(dog);
     func_02025ad0(dog);
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
     if (!item) {
         return;

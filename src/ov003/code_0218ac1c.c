@@ -163,7 +163,7 @@ BOOL PickDogNextState(struct DogObject *dog) {
         SetDogState(dog, 0x35e);
         return TRUE;
     }
-    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) != 0) {
         switch (dog->mConditionKind) {
             case 0:
                 return SetDogStateByLookHeight(dog);

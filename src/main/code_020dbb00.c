@@ -41,42 +41,42 @@
 struct FieldModeWork *gFieldModeWork;
 
 void ScoreDiscCatch(s32 catchKind) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 oldPoints;
-    struct Unk0203b934_108 *v3;
-    struct Unk0203b934_108 *v4;
-    struct Unk0203b934_108 *v5;
-    struct Unk0203b934_108 *v6;
+    struct FieldControl *v3;
+    struct FieldControl *v4;
+    struct FieldControl *v5;
+    struct FieldControl *v6;
     s32 v7;
     s32 v8;
     s32 rank;
 
     control = data_02159e94;
-    oldPoints = control->mUnk_56;
+    oldPoints = control->mTotalPoints;
     rank = 0;
-    if (control->mUnk_58 != -2) {
+    if (control->mCatchKind != -2) {
         return;
     }
-    control->mUnk_58 = catchKind;
-    data_02159e94->mUnk_5e = 0;
+    control->mCatchKind = catchKind;
+    data_02159e94->mIsDiscThrown = 0;
     v3 = data_02159e94;
-    if (v3->mUnk_58 > 0) {
-        data_02159e94->mUnk_5c = ComputeDiscCatchPoints(catchKind, &rank, &v3->mUnk_60);
+    if (v3->mCatchKind > 0) {
+        data_02159e94->mCatchPoints = ComputeDiscCatchPoints(catchKind, &rank, &v3->mThrowDistance);
         v4 = data_02159e94;
-        v4->mUnk_56 += v4->mUnk_5c;
+        v4->mTotalPoints += v4->mCatchPoints;
         v5 = data_02159e94;
-        if (v5->mUnk_56 > 0x270f) {
-            v5->mUnk_56 = 0x270f;
+        if (v5->mTotalPoints > 0x270f) {
+            v5->mTotalPoints = 0x270f;
         }
     } else {
-        ComputeDiscCatchPoints(catchKind, &rank, &v3->mUnk_60);
+        ComputeDiscCatchPoints(catchKind, &rank, &v3->mThrowDistance);
     }
     v6 = data_02159e94;
-    if ((v6->mUnk_20 & 0x10) == 0) {
+    if ((v6->mFlags & 0x10) == 0) {
         return;
     }
-    v7 = v6->mUnk_58 + 1;
-    v8 = v6->mUnk_56 - oldPoints;
+    v7 = v6->mCatchKind + 1;
+    v8 = v6->mTotalPoints - oldPoints;
     switch (v7) {
         case 0:
         case 1:
@@ -96,15 +96,15 @@ void ScoreDiscCatch(s32 catchKind) {
 }
 
 s32 GetFieldItemState(void) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 state;
 
     control = data_02159e94;
     state = 0;
-    if (control->mUnk_7c != -1) {
+    if (control->mItemId != -1) {
         return 1;
     }
-    if (control->mUnk_7e != -1) {
+    if (control->mSavedItemId != -1) {
         state = 2;
     }
     return state;
@@ -112,148 +112,148 @@ s32 GetFieldItemState(void) {
 
 // Requests the item of the given competition place
 void RequestPlaceItemLoad(s32 number) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
 
     switch (number) {
         default:
             if (number == 3) {
-                data_02159e94->mUnk_7c = 0x6d;
+                data_02159e94->mItemId = 0x6d;
             }
             break;
         case 1:
-            data_02159e94->mUnk_7c = 0x6b;
+            data_02159e94->mItemId = 0x6b;
             break;
         case 2:
-            data_02159e94->mUnk_7c = 0x6c;
+            data_02159e94->mItemId = 0x6c;
             break;
     }
     control = data_02159e94;
-    if (control->mUnk_7c == -1) {
+    if (control->mItemId == -1) {
         return;
     }
     RequestFieldItemLoad(control);
 }
 
-BOOL GetTouchTargetPos(struct Unk0203b934_108 *control, Vec3 *out) {
+BOOL GetTouchTargetPos(struct FieldControl *control, Vec3 *out) {
     s32 touchTimer;
 
-    touchTimer = control->mUnk_b8;
+    touchTimer = control->mTouchTimer;
     if (touchTimer == 0) {
-        *out = control->mUnk_1c->mCamera.mPos;
+        *out = control->mCamera->mCamera.mPos;
         return 0;
     }
     if (touchTimer < 0x3c) {
-        *out = control->mUnk_1c->mCamera.mPos;
+        *out = control->mCamera->mCamera.mPos;
         return 1;
     }
-    *out = control->mUnk_9c;
+    *out = control->mTouchPos;
     return 1;
 }
 
-void GetTouchPointFacingCamera(struct Unk0203b934_108 *control, void *out, void *planePoint) {
+void GetTouchPointFacingCamera(struct FieldControl *control, void *out, void *planePoint) {
     struct FieldCamera *camera;
 
-    camera = control->mUnk_1c;
-    ComputeLinePlanePoint(out, &camera->mCamera.mPos, &control->mUnk_9c, planePoint, &camera->mCamera.mForward);
+    camera = control->mCamera;
+    ComputeLinePlanePoint(out, &camera->mCamera.mPos, &control->mTouchPos, planePoint, &camera->mCamera.mForward);
 }
 
-void GetTouchPointAtHeight(struct Unk0203b934_108 *control, void *out, void *planePoint) {
+void GetTouchPointAtHeight(struct FieldControl *control, void *out, void *planePoint) {
     Vec3 normal;
 
     normal.x = 0;
     normal.y = 0x1000;
     normal.z = 0;
-    ComputeLinePlanePoint(out, &control->mUnk_1c->mCamera.mPos, &control->mUnk_9c, planePoint, &normal);
+    ComputeLinePlanePoint(out, &control->mCamera->mCamera.mPos, &control->mTouchPos, planePoint, &normal);
 }
 
-void GetTouchPointOnPlane(struct Unk0203b934_108 *control, void *out, void *planePoint, void *normal) {
-    ComputeLinePlanePoint(out, &control->mUnk_1c->mCamera.mPos, &control->mUnk_9c, planePoint, normal);
+void GetTouchPointOnPlane(struct FieldControl *control, void *out, void *planePoint, void *normal) {
+    ComputeLinePlanePoint(out, &control->mCamera->mCamera.mPos, &control->mTouchPos, planePoint, normal);
 }
 
-BOOL IsTouchHeldNear(struct Unk0203b934_108 *control, void *point, s32 radiusSquared) {
-    struct Unk0203b934_108 *fieldControl;
+BOOL IsTouchHeldNear(struct FieldControl *control, void *point, s32 radiusSquared) {
+    struct FieldControl *fieldControl;
     Vec3 touchPos;
 
     fieldControl = data_02159e94;
-    if ((fieldControl->mUnk_82.mFlags & 1) != 0) {
-        touchPos = fieldControl->mUnk_9c;
-        if (MeasureSquaredDistanceToLine(point, &control->mUnk_1c->mCamera.mPos, &touchPos) < radiusSquared) {
+    if ((fieldControl->mTouch.mFlags & 1) != 0) {
+        touchPos = fieldControl->mTouchPos;
+        if (MeasureSquaredDistanceToLine(point, &control->mCamera->mCamera.mPos, &touchPos) < radiusSquared) {
             return 1;
         }
     }
     return 0;
 }
 
-BOOL IsTouchPressedNear(struct Unk0203b934_108 *control, void *point, s32 radiusSquared) {
-    struct Unk0203b934_108 *fieldControl;
+BOOL IsTouchPressedNear(struct FieldControl *control, void *point, s32 radiusSquared) {
+    struct FieldControl *fieldControl;
     Vec3 touchPos;
 
     fieldControl = data_02159e94;
-    if ((fieldControl->mUnk_82.mFlags & 2) != 0) {
-        touchPos = fieldControl->mUnk_9c;
-        if (MeasureSquaredDistanceToLine(point, &control->mUnk_1c->mCamera.mPos, &touchPos) < radiusSquared) {
+    if ((fieldControl->mTouch.mFlags & 2) != 0) {
+        touchPos = fieldControl->mTouchPos;
+        if (MeasureSquaredDistanceToLine(point, &control->mCamera->mCamera.mPos, &touchPos) < radiusSquared) {
             return 1;
         }
     }
     return 0;
 }
 
-s32 GetFrontDogOrder(struct Unk0203b934_108 *control, s32 dog) {
-    return control->mUnk_c6[dog];
+s32 GetFrontDogOrder(struct FieldControl *control, s32 dog) {
+    return control->mFrontOrder[dog];
 }
 
-void GetFrontDogPos(struct Unk0203b934_108 *control, Vec3 *pos, s32 dog) {
+void GetFrontDogPos(struct FieldControl *control, Vec3 *pos, s32 dog) {
     s32 order;
 
-    order = control->mUnk_c6[dog];
+    order = control->mFrontOrder[dog];
     if (order == -1) {
-        *pos = control->mUnk_d0[2];
+        *pos = control->mFrontPos[2];
         return;
     }
-    *pos = control->mUnk_d0[(s16) order];
+    *pos = control->mFrontPos[(s16) order];
 }
 
-void GetFrontPos(struct Unk0203b934_108 *control, Vec3 *pos) {
-    *pos = control->mUnk_f4;
+void GetFrontPos(struct FieldControl *control, Vec3 *pos) {
+    *pos = control->mFrontViewPos;
 }
 
-void AddFrontDog(struct Unk0203b934_108 *control, s32 dog) {
+void AddFrontDog(struct FieldControl *control, s32 dog) {
     s16 i;
     s32 order;
 
-    if (data_02159e94->mUnk_86 > 0) {
-        if (control->mUnk_c6[dog] != -1) {
+    if (data_02159e94->mTouchOffsetX > 0) {
+        if (control->mFrontOrder[dog] != -1) {
             return;
         }
         for (i = 0; i < 3; i++) {
-            order = control->mUnk_c6[i];
+            order = control->mFrontOrder[i];
             if (order != -1) {
-                control->mUnk_c6[i] = order + 1;
+                control->mFrontOrder[i] = order + 1;
             }
         }
-        control->mUnk_cc++;
-        control->mUnk_c6[dog] = 0;
-    } else if (control->mUnk_c6[dog] == -1) {
-        control->mUnk_cc++;
-        control->mUnk_c6[dog] = control->mUnk_cc;
+        control->mLastFrontOrder++;
+        control->mFrontOrder[dog] = 0;
+    } else if (control->mFrontOrder[dog] == -1) {
+        control->mLastFrontOrder++;
+        control->mFrontOrder[dog] = control->mLastFrontOrder;
     }
 }
 
-struct Unk0203b934_108 *RemoveFrontDog(struct Unk0203b934_108 *control, s32 dog) {
+struct FieldControl *RemoveFrontDog(struct FieldControl *control, s32 dog) {
     s16 i;
     s32 order;
 
-    if (control->mUnk_c6[dog] == -1) {
+    if (control->mFrontOrder[dog] == -1) {
         return control;
     }
     for (i = 0; i < 3; i++) {
-        order = control->mUnk_c6[i];
-        if (order > control->mUnk_c6[dog]) {
-            control->mUnk_c6[i] = order - 1;
+        order = control->mFrontOrder[i];
+        if (order > control->mFrontOrder[dog]) {
+            control->mFrontOrder[i] = order - 1;
         }
     }
-    control->mUnk_cc--;
-    control->mUnk_c6[dog] = -1;
+    control->mLastFrontOrder--;
+    control->mFrontOrder[dog] = -1;
     return control;
 }
 
@@ -263,53 +263,53 @@ void RemoveFieldItem(s32 itemId) {
 
     category = GetItemCategory(itemId);
     if ((category == 2 || category == 7 || category == 0xf) && GetItemCount(0, itemId) > 0) {
-        data_02159e94->mUnk_7e = itemId;
+        data_02159e94->mSavedItemId = itemId;
     }
-    data_02159e94->mUnk_7c = -1;
+    data_02159e94->mItemId = -1;
 }
 
-void RequestFieldItemCreate(struct Unk0203b934_108 *control) {
-    control->mUnk_78 = 1;
+void RequestFieldItemCreate(struct FieldControl *control) {
+    control->mItemCreateRequested = 1;
 }
 
-void CreateFieldItems(struct Unk0203b934_108 *control) {
+void CreateFieldItems(struct FieldControl *control) {
     s32 itemId;
     s32 v2;
     s32 v3;
 
-    itemId = control->mUnk_7c;
-    if (control->mUnk_78 == 0) {
+    itemId = control->mItemId;
+    if (control->mItemCreateRequested == 0) {
         return;
     }
     if (IsItemLoaded() == 0) {
         return;
     }
-    v2 = GetItemSpawnType(control->mUnk_7c);
+    v2 = GetItemSpawnType(control->mItemId);
     switch (v2) {
         case 0:
-            control->mUnk_7a = PlaceFieldItem(0, itemId, 2);
+            control->mItemIndex = PlaceFieldItem(0, itemId, 2);
             break;
         case 1:
-            control->mUnk_7a = PlaceFieldItem(0, itemId, 1);
+            control->mItemIndex = PlaceFieldItem(0, itemId, 1);
             break;
         case 2:
-            control->mUnk_7a = 0;
+            control->mItemIndex = 0;
             for (v3 = 0; v3 < GetItemObjectCount(itemId); v3++) {
                 PlaceFieldItem(0, itemId, 2);
             }
             break;
         case 3:
-            control->mUnk_7a = PlaceFieldItem(0, itemId, 1);
+            control->mItemIndex = PlaceFieldItem(0, itemId, 1);
             break;
     }
-    control->mUnk_78 = 0;
+    control->mItemCreateRequested = 0;
 }
 
-void UpdateFieldItemLoad(struct Unk0203b934_108 *control) {
+void UpdateFieldItemLoad(struct FieldControl *control) {
     s32 loadState;
     s32 v2;
 
-    loadState = control->mUnk_76;
+    loadState = control->mItemLoadState;
     switch (loadState) {
         default:
             return;
@@ -317,17 +317,17 @@ void UpdateFieldItemLoad(struct Unk0203b934_108 *control) {
             if (IsItemLoadIdle() == 0) {
                 return;
             }
-            StartItemLoad(0, control->mUnk_7c);
-            v2 = GetItemSpawnType(control->mUnk_7c);
+            StartItemLoad(0, control->mItemId);
+            v2 = GetItemSpawnType(control->mItemId);
             switch (v2) {
                 case 0:
                 case 1:
                 case 2:
                 case 3:
-                    control->mUnk_78 = 1;
+                    control->mItemCreateRequested = 1;
                     break;
             }
-            control->mUnk_76 = 2;
+            control->mItemLoadState = 2;
             return;
         case 2:
             CreateFieldItems(control);

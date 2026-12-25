@@ -118,9 +118,9 @@ BOOL StartDogTrickPattern(void *dog, s32 trick) {
 
     emitter = GetDogSoundEmitter(dog);
     gDogTrickPattern = GetDogTrickPatternEntry(GetDogIndex(dog), trick);
-    emitter->mUnk_80 = trick;
-    emitter->mUnk_84 = 0;
-    emitter->mUnk_8a = TUNE_NOTE_COUNT;
+    emitter->mPatternTrick = trick;
+    emitter->mPatternFrames = 0;
+    emitter->mPatternLimit = TUNE_NOTE_COUNT;
     return TRUE;
 }
 
@@ -129,47 +129,47 @@ BOOL StartDogTrickPatternPart(void *dog, s32 trick, s32 progress) {
 
     emitter = GetDogSoundEmitter(dog);
     gDogTrickPattern = GetDogTrickPatternEntry(GetDogIndex(dog), trick);
-    emitter->mUnk_80 = trick;
-    emitter->mUnk_84 = 0;
-    emitter->mUnk_8a = 3;
+    emitter->mPatternTrick = trick;
+    emitter->mPatternFrames = 0;
+    emitter->mPatternLimit = 3;
     if (progress > 0x8fc) {
-        emitter->mUnk_8a = TUNE_NOTE_COUNT;
+        emitter->mPatternLimit = TUNE_NOTE_COUNT;
     } else if (progress > 0x898) {
-        emitter->mUnk_8a = 0xf;
+        emitter->mPatternLimit = 0xf;
     } else if (progress > 0x834) {
-        emitter->mUnk_8a = 0xe;
+        emitter->mPatternLimit = 0xe;
     } else if (progress > 0x7d0) {
-        emitter->mUnk_8a = 0xd;
+        emitter->mPatternLimit = 0xd;
     } else if (progress > 0x76c) {
-        emitter->mUnk_8a = 0xc;
+        emitter->mPatternLimit = 0xc;
     } else if (progress > 0x708) {
-        emitter->mUnk_8a = 0xb;
+        emitter->mPatternLimit = 0xb;
     } else if (progress > 0x6a4) {
-        emitter->mUnk_8a = 0xa;
+        emitter->mPatternLimit = 0xa;
     } else if (progress > 0x640) {
-        emitter->mUnk_8a = 9;
+        emitter->mPatternLimit = 9;
     } else if (progress > 0x5dc) {
-        emitter->mUnk_8a = 8;
+        emitter->mPatternLimit = 8;
     } else if (progress > 0x578) {
-        emitter->mUnk_8a = 7;
+        emitter->mPatternLimit = 7;
     } else if (progress > 0x514) {
-        emitter->mUnk_8a = 6;
+        emitter->mPatternLimit = 6;
     } else if (progress > 0x4b0) {
-        emitter->mUnk_8a = 5;
+        emitter->mPatternLimit = 5;
     } else if (progress > 0x44c) {
-        emitter->mUnk_8a = 4;
+        emitter->mPatternLimit = 4;
     }
     return TRUE;
 }
 
 static inline void StopDogTrickPattern_inline(struct DogSoundEmitter *emitter) {
-    if (emitter->mUnk_80 == -1) {
+    if (emitter->mPatternTrick == -1) {
         return;
     }
-    emitter->mUnk_80 = -1;
-    emitter->mUnk_84 = 0;
-    emitter->mUnk_88 = 0;
-    emitter->mUnk_8a = TUNE_NOTE_COUNT;
+    emitter->mPatternTrick = -1;
+    emitter->mPatternFrames = 0;
+    emitter->mPatternIndex = 0;
+    emitter->mPatternLimit = TUNE_NOTE_COUNT;
 }
 
 static inline void RequestDogNoteEvent_inline(struct DogObject *dog, s32 note) {
@@ -191,26 +191,26 @@ void UpdateDogTrickPattern(struct DogSoundEmitter *emitter) {
     struct Unk0204474c *pattern;
     struct DogObject *dog;
 
-    if (emitter->mUnk_80 == -1) {
+    if (emitter->mPatternTrick == -1) {
         return;
     }
-    index = emitter->mUnk_88;
+    index = emitter->mPatternIndex;
     pattern = gDogTrickPattern;
-    if (index >= emitter->mUnk_8a || pattern[index].mUnk_00 == 0xffff) {
+    if (index >= emitter->mPatternLimit || pattern[index].mUnk_00 == 0xffff) {
         StopDogTrickPattern_inline(emitter);
         return;
     }
-    if (emitter->mUnk_84 == pattern[index].mUnk_00) {
+    if (emitter->mPatternFrames == pattern[index].mUnk_00) {
         if (pattern[index].mUnk_02 == -1) {
             StopDogTrickPattern_inline(emitter);
         } else {
-            dog = GetDogObject(emitter->mUnk_24);
-            RequestDogNoteEvent_inline(dog, pattern[emitter->mUnk_88].mUnk_02);
-            emitter->mUnk_88++;
-            emitter->mUnk_84 = 0;
+            dog = GetDogObject(emitter->mDogIndex);
+            RequestDogNoteEvent_inline(dog, pattern[emitter->mPatternIndex].mUnk_02);
+            emitter->mPatternIndex++;
+            emitter->mPatternFrames = 0;
         }
     } else {
-        emitter->mUnk_84++;
+        emitter->mPatternFrames++;
     }
 }
 

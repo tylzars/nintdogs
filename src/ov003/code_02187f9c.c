@@ -45,7 +45,7 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
     Vec3 depthColumn;
     Vec3 thirdOffset;
 
-    cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    cameraPos = data_02159e94->mCamera->mCamera.mPos;
     GetTouchPointFacingCamera(gDogFieldControl, &touchPos, &dog->mHeadPos);
     switch (pose) {
         case 0:
@@ -190,7 +190,7 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
         case 3:
         case 4:
         default:
-            cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+            cameraPos = data_02159e94->mCamera->mCamera.mPos;
             SetVec3_inline(&rightAxis, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
             GetTouchPointFacingCamera(gDogFieldControl, &touchOffset, &dog->mChestOffsetPos);
@@ -210,7 +210,7 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
             } else {
                 mirrored = FALSE;
             }
-            secondCameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+            secondCameraPos = data_02159e94->mCamera->mCamera.mPos;
             SetVec3_inline(&secondRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
             SetVec3_inline(&secondUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
@@ -334,7 +334,7 @@ void UpdateDogState262(struct DogObject *dog) {
 void UpdateDogState263(struct DogObject *dog) {
     s32 rightY;
     s32 rightZ;
-    struct Unk0203b934_108 *view;
+    struct FieldControl *view;
     void *offsetPtr;
     Vec3 *basePtr;
     Vec3 *lookPos;
@@ -357,7 +357,7 @@ void UpdateDogState263(struct DogObject *dog) {
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     basePtr = &cameraPos;
     lookPos = &dog->mLookTargetPos;
-    (*basePtr) = data_02159e94->mUnk_1c->mCamera.mPos;
+    (*basePtr) = data_02159e94->mCamera->mCamera.mPos;
     AddScaledVec3(0x3000, &offset, basePtr, lookPos);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&offset, &rightAxis) > 0) {
@@ -394,7 +394,7 @@ void UpdateDogState263(struct DogObject *dog) {
 void UpdateDogState264(struct DogObject *dog) {
     s32 rightY;
     s32 rightZ;
-    struct Unk0203b934_108 *view;
+    struct FieldControl *view;
     void *offsetPtr;
     struct LookBaseVec *base;
     Vec3 *lookPos;
@@ -413,7 +413,7 @@ void UpdateDogState264(struct DogObject *dog) {
     VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
     base = &baseStorage;
     lookPos = &dog->mLookTargetPos;
-    base->mBase = data_02159e94->mUnk_1c->mCamera.mPos;
+    base->mBase = data_02159e94->mCamera->mCamera.mPos;
     AddScaledVec3(0x3000, &offset, &base->mBase, lookPos);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&offset, &rightAxis) > 0) {

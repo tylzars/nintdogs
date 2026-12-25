@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0203b934_108;
-void UpdateCompeSelectState(struct Unk0203b934_108 *field);
+struct FieldControl;
+void UpdateCompeSelectState(struct FieldControl *field);
 void NopDayColorsCallback(void);

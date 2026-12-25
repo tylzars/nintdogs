@@ -66,15 +66,15 @@ static inline s32 IsNearState1130Line(struct DogObject *dog, void *point, Vec3 *
 }
 
 static inline s32 GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
-    struct Unk0203b934_108 *touchInput;
+    struct FieldControl *touchInput;
     struct ItemObject *item;
     Vec3 cameraFront;
     s32 itemIndex;
     s32 unused;
 
     touchInput = data_02159e94;
-    itemIndex = touchInput->mUnk_7a;
-    if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mUnk_82.mFlags & 1) != 0) {
+    itemIndex = touchInput->mItemIndex;
+    if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mTouch.mFlags & 1) != 0) {
         item = GetItemOrNull_inline2(itemIndex);
         if (item != 0 && GetBrushTipPos(item, itemPos) != 0) {
             cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;

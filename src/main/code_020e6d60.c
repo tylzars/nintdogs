@@ -157,10 +157,10 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     void *dog;
     s32 action;
     s32 sub;
-    struct Unk02023674B *trick;
+    struct ActionTrick *trick;
     s32 textVariant;
     struct Trick *tricks;
-    struct Unk02023674B *lastTrick;
+    struct ActionTrick *lastTrick;
     s32 roundType;
     s32 goalRoundType;
     s32 finished;
@@ -185,7 +185,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
                     ClearDsRequests();
                     break;
                 case 1:
-                    if (lastTrick->mUnk_00 == work->mHoldTrick) {
+                    if (lastTrick->mShowTrickCode == work->mHoldTrick) {
                         FinishDsHoldRound();
                     }
                     break;
@@ -193,7 +193,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
         }
         work->mUnk_24 = action;
         work->mUnk_26 = sub;
-    } else if (trick->mUnk_00 != work->mHoldTrick) {
+    } else if (trick->mShowTrickCode != work->mHoldTrick) {
         work->mHoldFrames = 0;
     } else {
         work->mHoldFrames = func_02027478(dog);

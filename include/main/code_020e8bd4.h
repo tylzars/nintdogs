@@ -11,7 +11,7 @@
 struct DogSaveData;
 struct CellState;
 struct CellLayout;
-struct Unk0203b934_108;
+struct FieldControl;
 struct FieldModeWork;
 struct ItemKey;
 struct NpcMessageId;
@@ -173,12 +173,12 @@ struct Unkov004_0216e3c0B {
 
 BOOL HasNetPartnerItem(void);
 void StoreNetPartnerData(struct DogSaveData *dogData, struct ItemKey *item);
-void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control);
+void UpdateWalkMeetFieldState(struct FieldControl *control);
 u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant);
 struct FieldModeWork *CreateKennelModeWork(NNSFndHeapHandle heap);
 void UpdateKennelModeWork(struct FieldModeWork *work);
 void NopKennelModeWork(void);
-void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control);
+void UpdateVoiceMessageFieldState(struct FieldControl *control);
 u16 *GetVoiceMessageInsert(s32 tag, s32 a1);
-void UpdateNewItemFieldState(struct Unk0203b934_108 *control);
-void UpdateNewItemStep(struct Unk0203b934_108 *control);
+void UpdateNewItemFieldState(struct FieldControl *control);
+void UpdateNewItemStep(struct FieldControl *control);

@@ -127,7 +127,7 @@ void EnterDogState949(struct DogObject *dog) {
         return;
     }
     touchPtr = &touchPos;
-    *touchPtr = data_02159e94->mUnk_9c;
+    *touchPtr = data_02159e94->mTouchPos;
     VEC_Subtract(touchPtr, &dog->mUnk_2e8, &offset);
     dog->mStep = VEC_Mag(&offset);
 }

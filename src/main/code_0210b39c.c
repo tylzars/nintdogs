@@ -257,7 +257,7 @@ void CatchWindUpToyOnDogTouch(struct ItemObject *item, s32 dogIndex) {
 // Turns a wound toy that stands on the floor by the sideways pen movement.
 void TurnWindUpToyByTouch(struct ItemObject *item) {
     struct WindUpToyWork *toy;
-    struct Unk0203b934_108 *input;
+    struct FieldControl *input;
     s32 penDeltaX;
     Vec3 *frontAxis;
     s32 turnAmount;
@@ -275,7 +275,7 @@ void TurnWindUpToyByTouch(struct ItemObject *item) {
     toy = item->mWork;
     GetFieldControl(item->mStatus.mUnk_10);
     input = data_02159e94;
-    if ((input->mUnk_82.mFlags & 1) == 0) {
+    if ((input->mTouch.mFlags & 1) == 0) {
         return;
     }
     if (toy->mWindAmount <= 0) {
@@ -287,7 +287,7 @@ void TurnWindUpToyByTouch(struct ItemObject *item) {
     if (toy->mIsUpright == 0) {
         return;
     }
-    penDeltaX = input->mUnk_86;
+    penDeltaX = input->mTouchOffsetX;
     frontAxis = &front;
     turnAmount = -penDeltaX * VEC_Mag(&toy->mWalkVelocity);
     sideZ = item->mMotion.mRotation.mRows[0].z;
@@ -329,7 +329,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
     s32 penFlags;
     s32 prevWindAmount;
     struct WindUpToyWork *work;
-    struct Unk0203b934_108 *input;
+    struct FieldControl *input;
     s32 penDeltaX;
     s32 penDeltaY;
     s32 angle;
@@ -365,7 +365,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
         ratio = FX_Div(toy->mEaseFrames, toy->mEaseFrameCount);
         BlendMtxRotation(&toy->mEaseStartMtx, &toy->mTargetMtx, &item->mMotion.mRotation, ratio);
     } else {
-        penFlags = data_02159e94->mUnk_82.mFlags;
+        penFlags = data_02159e94->mTouch.mFlags;
         if ((penFlags & 4) != 0 || gItemManager->mFreeItemsRequested != 0) {
             RequestItemFree(item);
             return;
@@ -375,8 +375,8 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
             work = item->mWork;
             GetFieldControl(item->mStatus.mUnk_10);
             input = data_02159e94;
-            penDeltaX = input->mUnk_86;
-            penDeltaY = input->mUnk_88;
+            penDeltaX = input->mTouchOffsetX;
+            penDeltaY = input->mTouchOffsetY;
             if (GetAbsValue_inline(penDeltaX) < 2 && GetAbsValue_inline(penDeltaY) < 2) {
                 angle = work->mPrevTouchAngle;
             } else {
@@ -554,9 +554,9 @@ void CollideWindUpToy(struct ItemObject *item) {
 void UpdateWindUpToyState(struct ItemObject *item) {
     s32 state;
     struct WindUpToyWork *toy;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     struct WindUpToyWork *work;
-    struct Unk0203b934_108 *input;
+    struct FieldControl *input;
     s32 penDeltaX;
     s32 penDeltaY;
     s32 angle;
@@ -581,8 +581,8 @@ void UpdateWindUpToyState(struct ItemObject *item) {
                 work = item->mWork;
                 GetFieldControl(item->mStatus.mUnk_10);
                 input = data_02159e94;
-                penDeltaX = input->mUnk_86;
-                penDeltaY = input->mUnk_88;
+                penDeltaX = input->mTouchOffsetX;
+                penDeltaY = input->mTouchOffsetY;
                 if ((penDeltaX > 0 ? penDeltaX : -penDeltaX) < 2 && (penDeltaY > 0 ? penDeltaY : -penDeltaY) < 2) {
                     angle = work->mPrevTouchAngle;
                 } else {

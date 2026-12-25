@@ -82,7 +82,7 @@ struct ObjectNode *CreateObjectNode(NNSFndHeapHandle heap) {
     struct ObjectNode *node;
 
     node = HeapAlloc(heap, 0x1c);
-    node->mUnk_00 = 0xff;
+    node->mNodeKind = 0xff;
     node->mListFlags = 0;
     node->mUnk_02 = 0;
     node->mUnk_03 = 0;
@@ -96,7 +96,7 @@ struct ObjectNode *CreateObjectNode(NNSFndHeapHandle heap) {
 }
 
 void InitObjectNode(struct ObjectNode *node, s32 kind) {
-    node->mUnk_00 = kind;
+    node->mNodeKind = kind;
     node->mListFlags = 0;
     node->mUnk_02 = 0;
     node->mUnk_03 = 0;

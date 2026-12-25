@@ -232,7 +232,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     return refusal;
 }
 
-void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
+void UpdateDogSelectPrompt(struct FieldControl *field) {
     s32 promptStep;
     struct DogSelectRefusalMessage *message;
     s32 refusal;
@@ -243,15 +243,15 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
     s16 otherCount;
     s16 otherSlot;
 
-    promptStep = field->mUnk_2a;
+    promptStep = field->mRunStep;
     switch (promptStep) {
         default:
             return;
         case 0:
             if (gConsole->mKeepPressDone == 1) {
-                field->mUnk_6c = -2;
-                field->mUnk_2e = 2;
-                field->mUnk_30 = 0;
+                field->mPickedDogIndex = -2;
+                field->mStep = 2;
+                field->mStateFrames = 0;
                 return;
             }
             if (GetPickedDogIndex() < 0) {
@@ -260,10 +260,10 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
             refusal = GetDogSelectRefusal(GetPickedDogIndex());
             if (refusal != -1) {
                 message = &gDogSelectRefusalMessages[refusal];
-                field->mUnk_2a = 1;
+                field->mRunStep = 1;
                 OpenMessageWindow(0, message->mMessageId, message->mVariant, GetPickedDogNameInsert, 0);
             } else {
-                field->mUnk_2a = 2;
+                field->mRunStep = 2;
                 OpenMessageWindow(0, 0x44d, GetDogSelectMessageVariant(data_02159e74->mUnk_04), GetPickedDogNameInsert,
                                   0);
             }
@@ -281,13 +281,13 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
             }
             if (dogCount > 1) {
                 ResetDogSelection();
-                field->mUnk_2a = 0;
+                field->mRunStep = 0;
                 ClearSelectedDog();
                 return;
             }
-            field->mUnk_6c = -2;
-            field->mUnk_2e = 2;
-            field->mUnk_30 = 0;
+            field->mPickedDogIndex = -2;
+            field->mStep = 2;
+            field->mStateFrames = 0;
             return;
         case 2:
             window = gMessageWindow;
@@ -299,9 +299,9 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
                 default:
                     return;
                 case 0:
-                    field->mUnk_6c = GetPickedDogIndex();
-                    field->mUnk_2e = 2;
-                    field->mUnk_30 = 0;
+                    field->mPickedDogIndex = GetPickedDogIndex();
+                    field->mStep = 2;
+                    field->mStateFrames = 0;
                     return;
                 case 1:
                     otherCount = 0;
@@ -312,23 +312,23 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
                     }
                     if (otherCount > 1) {
                         ResetDogSelection();
-                        field->mUnk_2a = 0;
+                        field->mRunStep = 0;
                         ClearSelectedDog();
                         return;
                     }
-                    field->mUnk_6c = -2;
-                    field->mUnk_2e = 2;
-                    field->mUnk_30 = 0;
+                    field->mPickedDogIndex = -2;
+                    field->mStep = 2;
+                    field->mStateFrames = 0;
                     return;
             }
             break;
     }
 }
 
-void UpdateDogSelectState(struct Unk0203b934_108 *field) {
+void UpdateDogSelectState(struct FieldControl *field) {
     s32 step;
 
-    step = field->mUnk_2e;
+    step = field->mStep;
     switch (step) {
         case 0:
             TryFinishFieldEnter(field);
@@ -357,7 +357,7 @@ void SetDogSelectTaskResult(struct FieldModeWork *task) {
     struct DogSaveData *save;
     s32 purpose;
 
-    if (data_02159e94->mUnk_6c == -1) {
+    if (data_02159e94->mPickedDogIndex == -1) {
         return;
     }
     task->mState = 1;
@@ -366,8 +366,8 @@ void SetDogSelectTaskResult(struct FieldModeWork *task) {
     if (!args) {
         return;
     }
-    args->mDogIndex = data_02159e94->mUnk_6c;
-    dogSlot = data_02159e94->mUnk_6c;
+    args->mDogIndex = data_02159e94->mPickedDogIndex;
+    dogSlot = data_02159e94->mPickedDogIndex;
     if (dogSlot >= 0) {
         save = GetDogSaveData(GetDogObject(dogSlot));
         purpose = args->mPurpose;
@@ -460,7 +460,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
     struct HomeFieldArgs *thirdArgs;
     struct HomeFieldArgs *lastArgs;
 
-    request = data_02159e94->mUnk_100;
+    request = data_02159e94->mExitCode;
     switch (request) {
         case 1:
             task->mState = 1;
@@ -498,7 +498,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mNextActivity = 0xa;
             args = task->mArgs;
             if (args) {
-                args->mUnk_08 = data_02159e94->mUnk_7c;
+                args->mUnk_08 = data_02159e94->mItemId;
             }
             break;
         case 9:
@@ -507,7 +507,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mNextActivity = 0xb;
             secondArgs = task->mArgs;
             if (secondArgs) {
-                secondArgs->mUnk_08 = data_02159e94->mUnk_7c;
+                secondArgs->mUnk_08 = data_02159e94->mItemId;
             }
             break;
         case 0x14:
@@ -516,7 +516,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mNextActivity = 0x18;
             thirdArgs = task->mArgs;
             if (thirdArgs) {
-                thirdArgs->mUnk_08 = data_02159e94->mUnk_7c;
+                thirdArgs->mUnk_08 = data_02159e94->mItemId;
             }
             break;
         case 0xa:
@@ -557,9 +557,9 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             if (!lastArgs) {
                 return;
             }
-            lastArgs->mUnk_04 = data_02159e94->mUnk_11a;
+            lastArgs->mUnk_04 = data_02159e94->mTutorialEventKind;
             lastArgs = task->mArgs;
-            lastArgs->mUnk_06 = data_02159e94->mUnk_11c;
+            lastArgs->mUnk_06 = data_02159e94->mTutorialDogIndex;
             break;
         case 2:
             task->mState = 1;

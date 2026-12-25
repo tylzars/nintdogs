@@ -148,7 +148,7 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
             rope->mVelocities[0].x = 0;
             rope->mVelocities[0].y = 0;
             rope->mVelocities[0].z = 0;
-            if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
+            if ((data_02159e94->mTouch.mFlags & 2) != 0) {
                 PlayItemSound(&item->mSound, 5);
             }
         }
@@ -1187,7 +1187,7 @@ void CatchOrFreeDiscOnDogTouch(struct ItemObject *item, s32 dogIndex) {
                 ScoreDiscCatch(1);
             }
             RequestItemDogCatch(item, dogIndex);
-            data_02159e94->mUnk_50 = 0;
+            data_02159e94->mMoveLevel = 0;
             break;
     }
 }
@@ -1229,7 +1229,7 @@ static inline void ThrowDiscLerpScales_inline(struct ItemObject *item, void *con
     s32 sideHigh;
     s32 upHigh;
     s32 forwardHigh;
-    struct Unk0203b934_108 *touch;
+    struct FieldControl *touch;
     s32 rawX;
     s32 rawY;
 
@@ -1241,8 +1241,8 @@ static inline void ThrowDiscLerpScales_inline(struct ItemObject *item, void *con
     sideLow = gDiscSideScaleLow;
     GetDragAxes((s32) control, &item->mMotion.mPos, &sideDir, &upDir, &forwardDir);
     touch = data_02159e94;
-    rawX = touch->mUnk_94;
-    rawY = touch->mUnk_98;
+    rawX = touch->mTouchMoveX;
+    rawY = touch->mTouchMoveY;
     swipeX = RemapThrowSwipe(rawX << 12);
     swipeY = RemapThrowSwipe(rawY << 12);
     ComputeDragVelocity(&sideDir, &upDir, &forwardDir, swipeX, swipeY, LerpDiscFx_inline(sideLow, sideHigh, swipeX),
@@ -1264,7 +1264,7 @@ static inline void ThrowDiscFixedScales_inline(struct ItemObject *item, void *co
     enum func_020ac014_enum sideZero;
     enum func_020ac014_enum upZero;
     enum func_020ac014_enum forwardZero;
-    struct Unk0203b934_108 *touch;
+    struct FieldControl *touch;
     s32 rawX;
     s32 rawY;
 
@@ -1273,8 +1273,8 @@ static inline void ThrowDiscFixedScales_inline(struct ItemObject *item, void *co
     sideScale = gDiscFixedSideScale;
     GetDragAxes((s32) control, &item->mMotion.mPos, &sideDir, &upDir, &forwardDir);
     touch = data_02159e94;
-    rawX = touch->mUnk_94;
-    rawY = touch->mUnk_98;
+    rawX = touch->mTouchMoveX;
+    rawY = touch->mTouchMoveY;
     swipeX = RemapThrowSwipe(rawX << 12);
     swipeY = RemapThrowSwipe(rawY << 12);
     sideZero = func_020ac014_enum_0;
@@ -1302,7 +1302,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
     if (gItemManager->mFreeItemsRequested != 0) {
         return RequestItemFree(item);
     }
-    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) != 0) {
         Vec3 sideDir;
         Vec3 upDir;
         Vec3 forwardDir;
@@ -1314,7 +1314,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
         GetDragAxes((s32) control, &item->mMotion.mPos, &sideDir, &upDir, &forwardDir);
         GetPosAheadOfCamera(item, &heldPos, 0x7000);
         GetTouchPointFacingCamera(control, &item->mMotion.mPos, &heldPos);
-        bank = FX_Div((data_02159e94->mUnk_86 << 12) / 127, gDiscTiltRange);
+        bank = FX_Div((data_02159e94->mTouchOffsetX << 12) / 127, gDiscTiltRange);
         if (bank > 0x1000) {
             bank = 0x1000;
         }
@@ -1610,7 +1610,7 @@ void InitBowlItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mModelObject.mScale.y = scale;
     item->mModelObject.mScale.z = scale;
     item->mModelObject.mScale.y = 0x1000;
-    bowl->mServings = data_02159e94->mUnk_10c << 0xc;
+    bowl->mServings = data_02159e94->mServings << 0xc;
     scaleAgain = bowl->mScale;
     bowl->mRadius = MUL_FIXED12_ROUNDED(scaleAgain, 0xccd);
 }
@@ -1633,7 +1633,7 @@ void PlaceBowlOnFloor(struct ItemObject *item) {
 
     GetFieldControl(item->mStatus.mUnk_10);
     bowl = item->mWork;
-    viewPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    viewPos = data_02159e94->mCamera->mCamera.mPos;
     SetVec3_inline(&item->mMotion.mPos, viewPos.x / 2, 0xfffffe66, viewPos.z / 2);
     ShowItem(item);
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
@@ -2302,7 +2302,7 @@ void UpdateStringToyDrag(struct ItemObject *item) {
     }
     CollideStringToyWithDogs(item);
     ComputeStringToyRotations(item);
-    if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mFreeItemsRequested == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) != 0 && gItemManager->mFreeItemsRequested == 0) {
         return;
     }
     SetDragVelocity(control, touchPos, gStringToyThrowSideScale, gStringToyThrowUpScale, gStringToyThrowForwardScale,

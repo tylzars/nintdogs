@@ -345,7 +345,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
     u16 v11;
     s32 v12;
     u16 v13;
-    struct Unk0203b934_108 *v14;
+    struct FieldControl *v14;
     s32 v15;
     s32 v16;
     s32 v17;
@@ -410,10 +410,10 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x13ed:
-            branch = (u16) GetRopeItemPoint1Height(GetItemOrNull_inline(data_02159e94->mUnk_7a));
+            branch = (u16) GetRopeItemPoint1Height(GetItemOrNull_inline(data_02159e94->mItemIndex));
             break;
         case 0x13ee:
-            v10 = data_02159e94->mUnk_58 + 1;
+            v10 = data_02159e94->mCatchKind + 1;
             switch (v10) {
                 case 3:
                     branch = 0;
@@ -440,9 +440,9 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             break;
         case 0x13f1:
             v14 = data_02159e94;
-            v15 = v14->mUnk_5c;
+            v15 = v14->mCatchPoints;
             if (v15 == 0) {
-                v16 = v14->mUnk_58;
+                v16 = v14->mCatchKind;
                 branch = v16 == -1 || v16 == 0;
             } else {
                 branch = v15 <= 6 ? 2 : 3;

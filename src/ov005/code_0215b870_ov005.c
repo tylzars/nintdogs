@@ -23,21 +23,21 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
     struct ItemObject *item;
     s32 sizeA;
     s32 sizeB;
-    struct Unk0203b934_108 *touchInput;
+    struct FieldControl *touchInput;
     s32 moveY;
     s32 moveX;
     s32 timer;
     Vec3 lineStart;
     Vec3 lineEnd;
 
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
     }
     dog->mCounters.mUnk_1c++;
-    if (IsTouchCounterItemCategory10(data_02159e94->mUnk_7a) != 0) {
-        item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+    if (IsTouchCounterItemCategory10(data_02159e94->mItemIndex) != 0) {
+        item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
         if (item && GetShowerSprayLine(item, &lineStart, &lineEnd) != 0) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
@@ -48,8 +48,8 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
         }
     }
     touchInput = data_02159e94;
-    moveY = touchInput->mUnk_98;
-    moveX = touchInput->mUnk_94;
+    moveY = touchInput->mTouchMoveY;
+    moveX = touchInput->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }
@@ -73,7 +73,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     BOOL stateSet;
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
@@ -81,7 +81,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
     dog->mUnk_488++;
-    if (IsTouchCounterItemCategory10(data_02159e94->mUnk_7a) == 0 || (dog->mStep = dog->mStep + 1) > 0x12c) {
+    if (IsTouchCounterItemCategory10(data_02159e94->mItemIndex) == 0 || (dog->mStep = dog->mStep + 1) > 0x12c) {
         lookMode = dog->mLookMode;
         switch (lookMode) {
             case 0:

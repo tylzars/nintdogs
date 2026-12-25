@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 
-void EnterNextFieldState(struct Unk0203b934_108 *control);
+void EnterNextFieldState(struct FieldControl *control);

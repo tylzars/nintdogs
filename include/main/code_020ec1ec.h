@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02071e20.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 struct FieldModeWork;
 struct FieldMode8005Work;
 struct SlidingCell;
@@ -44,15 +44,15 @@ struct NumberDisplay {
 extern u16 gEmptyFieldTagText[];
 
 void AddStarterItems(void);
-BOOL TryStartTutorial(struct Unk0203b934_108 *control);
+BOOL TryStartTutorial(struct FieldControl *control);
 u16 *GetFieldTagText(s32 tag, s32 which);
 struct FieldModeWork *CreateFieldMode11Work(NNSFndHeapHandle heap);
 void UpdateFieldMode11Work(struct FieldModeWork *work);
 void NopFieldMode11Work(void);
-void UpdateFieldState31(struct Unk0203b934_108 *field);
-void UpdateFieldState32(struct Unk0203b934_108 *field);
-void UpdateFieldState30(struct Unk0203b934_108 *field);
-void UpdateDogInfoFieldState(struct Unk0203b934_108 *field);
+void UpdateFieldState31(struct FieldControl *field);
+void UpdateFieldState32(struct FieldControl *field);
+void UpdateFieldState30(struct FieldControl *field);
+void UpdateDogInfoFieldState(struct FieldControl *field);
 s32 RunScanStopScreen(void);
 struct FieldMode8005Work *CreateFieldMode8005Work(NNSFndHeapHandle heap);
 void UpdateFieldMode8005Work(struct FieldMode8005Work *work);

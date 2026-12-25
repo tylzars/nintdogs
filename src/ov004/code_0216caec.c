@@ -58,7 +58,7 @@ static inline void GetLeadCameraUpAxis(Vec3 *vec) {
 
 void UpdateLead(struct Unkov004_0216d678 *lead) {
     struct DogObject *dog;
-    struct Unk0203b934_108 *touchInput;
+    struct FieldControl *touchInput;
     s32 value;
     s32 xValue;
     s32 limit;
@@ -88,7 +88,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         Vec3 holdPlaneNormal = {0, 0, 0x1000};
 
         GetTouchPointOnPlane(touchInput, &lead->mUnk_a8, &holdPlanePoint, &holdPlaneNormal);
-        if ((data_02159e94->mUnk_82.mFlags & 1) == 0 || IsLeadTouchEnabled() == 0) {
+        if ((data_02159e94->mTouch.mFlags & 1) == 0 || IsLeadTouchEnabled() == 0) {
             lead->mUnk_a4 = FALSE;
         }
     } else if (lead->mUnk_a4 == FALSE) {
@@ -118,8 +118,8 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             Vec3 edgePlanePoint;
             Vec3 edgePlaneNormal;
 
-            cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
-            cameraDir = data_02159e94->mUnk_1c->mCamera.mForward;
+            cameraPos = data_02159e94->mCamera->mCamera.mPos;
+            cameraDir = data_02159e94->mCamera->mCamera.mForward;
             GetLeadCameraUpAxis(&cameraUp);
             AddScaledVec3(0x1000, &cameraDir, &cameraPos, &raisedPoint);
             AddScaledVec3(FX_Div(GetFieldCamera()->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos), &cameraUp,
@@ -134,8 +134,8 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
             xValue =
                 MulFixedRounded_inline(FX_Div(GetFieldCamera()->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos),
                                        GetFieldCamera()->mCamera.mAspect);
-            eyePos = data_02159e94->mUnk_1c->mCamera.mPos;
-            eyeDir = data_02159e94->mUnk_1c->mCamera.mForward;
+            eyePos = data_02159e94->mCamera->mCamera.mPos;
+            eyeDir = data_02159e94->mCamera->mCamera.mForward;
             GetLeadCameraSideAxis(&cameraSide);
             NegateLeadVec3(&cameraSide);
             AddScaledVec3(0x1000, &eyeDir, &eyePos, &highEdge);
@@ -172,7 +172,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
     }
     VEC_Subtract(&collarPos, &lead->mUnk_a8, &lead->mUnk_cc);
     if (!TryNormalizeLeadVec3(&lead->mUnk_cc)) {
-        lead->mUnk_cc = data_02159e94->mUnk_1c->mCamera.mForward;
+        lead->mUnk_cc = data_02159e94->mCamera->mCamera.mForward;
     }
     SetVec3_inline(&lead->mUnk_c0, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                    NNS_G3dGlb.mCameraMtx.mRows[2].y);
@@ -200,8 +200,8 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         Vec3 apart;
 
         maxSlack = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x99a);
-        moveX = data_02159e94->mUnk_94;
-        moveY = data_02159e94->mUnk_98;
+        moveX = data_02159e94->mTouchMoveX;
+        moveY = data_02159e94->mTouchMoveY;
         GetLeadCameraSideAxis(&sideShift);
         GetLeadCameraUpAxis(&upShift);
         ScaleRopeVec_inline(&sideShift, moveX);

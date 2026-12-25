@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct FieldModeWork;
-struct Unk0203b934_108;
+struct FieldControl;
 struct Unk02159ea0B;
 struct CompeFieldArgs;
 

@@ -42,18 +42,18 @@ u16 gEmptyTrickText[2] = {0, 0};
 #pragma explicit_zero_data off
 
 #define DOG_HOTEL_WORK_RUNNING 0x1000
-void UpdateTutorialFieldState(struct Unk0203b934_108 *control) {
+void UpdateTutorialFieldState(struct FieldControl *control) {
     s32 phase;
     s32 stepIndex;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
             OpenPendingFieldMessage(control);
-            stepIndex = control->mUnk_118 - 0x13;
+            stepIndex = control->mTutorialStep - 0x13;
             switch (stepIndex) {
                 case 0:
                     OpenMessageWindow(2, 0xc4f, NULL, GetFieldTagText, NULL);
@@ -93,10 +93,10 @@ void UpdateTutorialFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateTutorialKeyboardFieldState(struct Unk0203b934_108 *control) {
+void UpdateTutorialKeyboardFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (gConsole->mScene != 0x26) {
@@ -120,10 +120,10 @@ void UpdateTutorialKeyboardFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateTutorialPracticeFieldState(struct Unk0203b934_108 *control) {
+void UpdateTutorialPracticeFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -148,7 +148,7 @@ void UpdateTutorialPracticeFieldState(struct Unk0203b934_108 *control) {
 }
 
 void SetTutorialDogAction(s32 action) {
-    data_02159e94->mUnk_124 = action;
+    data_02159e94->mTutorialDogAction = action;
 }
 
 void NopDogHotelModeWork(void) {}
@@ -242,10 +242,10 @@ u16 *GetTrickMessageInsert(s32 tag, s32 variant) {
     text = gEmptyTrickText;
     switch (tag) {
         case 0x30002:
-            text = GetDogSaveData(GetDogObject(data_02159e94->mUnk_112))->mName;
+            text = GetDogSaveData(GetDogObject(data_02159e94->mNamedDogIndex))->mName;
             break;
         case 0x30005:
-            dog = GetDogObject(data_02159e94->mUnk_112);
+            dog = GetDogObject(data_02159e94->mNamedDogIndex);
             if (dog != NULL) {
                 text = GetDogSexWord(GetDogSex(dog), variant);
             }
@@ -258,20 +258,20 @@ u16 *GetTrickMessageInsert(s32 tag, s32 variant) {
 }
 
 s16 *SetLearnedTrick(s32 dogIndex, s32 trickIndex) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s16 *learned;
 
     control = data_02159e94;
-    learned = &control->mUnk_10e;
-    control->mUnk_10e = dogIndex;
+    learned = &control->mLearnedDogIndex;
+    control->mLearnedDogIndex = dogIndex;
     learned[1] = trickIndex;
     return learned;
 }
 
-void UpdateTrickLearnedFieldState(struct Unk0203b934_108 *control) {
+void UpdateTrickLearnedFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (TryFinishFieldEnter(control) == 0) {
@@ -303,12 +303,12 @@ void UpdateTrickLearnedFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateTrickNameEntryFieldState(struct Unk0203b934_108 *control) {
+void UpdateTrickNameEntryFieldState(struct FieldControl *control) {
     s32 phase;
     u16 *text;
     s32 unusable;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -352,10 +352,10 @@ void UpdateTrickNameEntryFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateTrickNameRetryFieldState(struct Unk0203b934_108 *control) {
+void UpdateTrickNameRetryFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -381,7 +381,7 @@ void UpdateTrickNameRetryFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
+void UpdateTrickNameConfirmStep(struct FieldControl *control) {
     s32 step;
     struct MessageWindow *window;
     s32 choice;
@@ -393,7 +393,7 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
     u16 slot;
     u16 i;
 
-    step = control->mUnk_2a;
+    step = control->mRunStep;
     switch (step) {
         default:
             return;
@@ -408,15 +408,15 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
                     return;
                 case 0:
                     if (gFieldSetup->mUnk_00 != 0x11) {
-                        control->mUnk_2a = 1;
+                        control->mRunStep = 1;
                         OpenMessageWindow(0, 0x4b0, 0, GetTrickMessageInsert, 0);
                     } else {
                         RequestFieldState(control, 0x19);
                         StartFieldLeave(control, 0);
                     }
-                    dog = GetDogObject(control->mUnk_112);
+                    dog = GetDogObject(control->mNamedDogIndex);
                     dogData = GetDogSaveData(dog);
-                    trick = &dogData->mTricks[control->mUnk_114];
+                    trick = &dogData->mTricks[control->mNamedTrickIndex];
                     SetTrickName(trick, GetKeyboardText());
                     saveData = gClockAndTouch;
                     AddTrickLesson(dogData, &saveData->mDate, &saveData->mTime);
@@ -433,7 +433,7 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
             if (gMessageWindow->mState != 2) {
                 return;
             }
-            dogIndex = control->mUnk_112;
+            dogIndex = control->mNamedDogIndex;
             WriteBackDog((s8) dogIndex);
             WriteDogSaveFooters(dogIndex);
             WriteSaveEntryFooter(0, 0, 0);
@@ -452,16 +452,16 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateTrickNameConfirmFieldState(struct Unk0203b934_108 *control) {
+void UpdateTrickNameConfirmFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
-            control->mUnk_2a = 0;
+            control->mRunStep = 0;
             OpenMessageWindow(2, 0xc1f, NULL, GetTrickMessageInsert, NULL);
             return;
         case 1:
@@ -480,11 +480,11 @@ void UpdateTrickNameConfirmFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateTrickNamedFieldState(struct Unk0203b934_108 *control) {
+void UpdateTrickNamedFieldState(struct FieldControl *control) {
     s32 phase;
     void *dog;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -501,12 +501,12 @@ void UpdateTrickNamedFieldState(struct Unk0203b934_108 *control) {
                 StartFieldLeave(control, 2);
                 DisableTrickVoice();
             }
-            dog = GetDogObject(control->mUnk_112);
+            dog = GetDogObject(control->mNamedDogIndex);
             if (dog != NULL) {
                 RequestDogAction(dog, 0x58, 1);
             }
-            control->mUnk_112 = -1;
-            control->mUnk_114 = -1;
+            control->mNamedDogIndex = -1;
+            control->mNamedTrickIndex = -1;
             return;
         case 4:
             if (IsFieldLeaveDone(control) == 0) {

@@ -48,12 +48,12 @@ s32 gIsTitlePending = 1;
 u16 gEmptyDogMessageInsert[2] = {0, 0};
 #pragma explicit_zero_data off
 
-void UpdateItemUseState(struct Unk0203b934_108 *field) {
+void UpdateItemUseState(struct FieldControl *field) {
     s32 step;
     s32 isLeaving;
     s32 isTimedOut;
 
-    step = field->mUnk_2e;
+    step = field->mStep;
     switch (step) {
         default:
             return;
@@ -66,7 +66,7 @@ void UpdateItemUseState(struct Unk0203b934_108 *field) {
                 isLeaving = 1;
             } else {
                 isTimedOut = 0;
-                if (field->mUnk_134 == -3) {
+                if (field->mLeaveTimer == -3) {
                     isTimedOut = 1;
                     RequestFieldState(field, 0xa);
                     StartFieldLeave(field, isLeaving);
@@ -87,18 +87,18 @@ void UpdateItemUseState(struct Unk0203b934_108 *field) {
             }
             EnterNextFieldState(field);
             gItemManager->mFreeItemsRequested = 1;
-            if (IsItemReleasedAtOnce(field->mUnk_7c) == 0) {
+            if (IsItemReleasedAtOnce(field->mItemId) == 0) {
                 return;
             }
-            field->mUnk_7c = -1;
+            field->mItemId = -1;
             ReleaseItems(0);
-            field->mUnk_76 = 0;
-            field->mUnk_78 = 0;
+            field->mItemLoadState = 0;
+            field->mItemCreateRequested = 0;
             return;
     }
 }
 
-s32 SetItemServingCount(struct Unk0203b934_108 *field, s32 itemId) {
+s32 SetItemServingCount(struct FieldControl *field, s32 itemId) {
     s16 dogCount;
     s16 slot;
     s32 servings;
@@ -113,11 +113,11 @@ s32 SetItemServingCount(struct Unk0203b934_108 *field, s32 itemId) {
     if (servings > dogCount) {
         servings = dogCount;
     }
-    field->mUnk_10c = servings;
+    field->mServings = servings;
     return servings;
 }
 
-void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
+void UseFieldItem(struct FieldControl *field, s32 itemId) {
     s32 oldItemId;
     s32 oldCategory;
     s32 category;
@@ -128,13 +128,13 @@ void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
         case 0x3c:
         case 0x3d:
             if (IsAnyDogPresent() != 0) {
-                field->mUnk_7c = itemId;
-                field->mUnk_2e = 2;
-                field->mUnk_30 = 0;
-                field->mUnk_100 = 8;
+                field->mItemId = itemId;
+                field->mStep = 2;
+                field->mStateFrames = 0;
+                field->mExitCode = 8;
                 return;
             }
-            field->mUnk_2a = 1;
+            field->mRunStep = 1;
             OpenMessageWindow(0, 0x44e, 0, NULL, 0);
             return;
         case -1:
@@ -142,13 +142,13 @@ void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
         case 0x3e:
         case 0x3f:
             if (IsAnyDogPresent() != 0) {
-                field->mUnk_7c = itemId;
-                field->mUnk_2e = 2;
-                field->mUnk_30 = 0;
-                field->mUnk_100 = 9;
+                field->mItemId = itemId;
+                field->mStep = 2;
+                field->mStateFrames = 0;
+                field->mExitCode = 9;
                 return;
             }
-            field->mUnk_2a = 1;
+            field->mRunStep = 1;
             OpenMessageWindow(0, 0x44e, 0, NULL, 0);
             return;
         case 0x65:
@@ -157,20 +157,20 @@ void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
         case 0x68:
         case 0x69:
         case 0x6a:
-            field->mUnk_7c = itemId;
-            field->mUnk_2e = 2;
-            field->mUnk_30 = 0;
-            field->mUnk_100 = 0x14;
+            field->mItemId = itemId;
+            field->mStep = 2;
+            field->mStateFrames = 0;
+            field->mExitCode = 0x14;
             return;
         default:
-            oldItemId = field->mUnk_7c;
+            oldItemId = field->mItemId;
             if (oldItemId != -1) {
                 oldCategory = GetItemCategory(oldItemId);
                 switch (oldCategory) {
                     case 2:
                     case 7:
                     case 0xf:
-                        AddItemById(field->mUnk_7c, 1);
+                        AddItemById(field->mItemId, 1);
                         break;
                     case 0:
                     case 1:
@@ -195,10 +195,10 @@ void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
             }
             RequestFieldState(field, 6);
             ResetFieldItem(field);
-            field->mUnk_7c = itemId;
-            field->mUnk_7e = -1;
+            field->mItemId = itemId;
+            field->mSavedItemId = -1;
             ResetAllDogReactions();
-            rangeIndex = field->mUnk_7c - 0x4f;
+            rangeIndex = field->mItemId - 0x4f;
             switch (rangeIndex) {
                 case 0:
                 case 1:
@@ -237,7 +237,7 @@ void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
     }
 }
 
-void ApplyItemListPick(struct Unk0203b934_108 *field) {
+void ApplyItemListPick(struct FieldControl *field) {
     struct Console *console;
     s32 pickKind;
     s32 pickId;
@@ -290,9 +290,9 @@ void ApplyItemListPick(struct Unk0203b934_108 *field) {
                         case 6:
                         case 7:
                             SetClockDesign(pickId);
-                            field->mUnk_2e = 2;
-                            field->mUnk_30 = 0;
-                            field->mUnk_100 = 7;
+                            field->mStep = 2;
+                            field->mStateFrames = 0;
+                            field->mExitCode = 7;
                             break;
                     }
                     return;
@@ -301,11 +301,11 @@ void ApplyItemListPick(struct Unk0203b934_108 *field) {
     }
 }
 
-void UpdateItemListState(struct Unk0203b934_108 *field) {
+void UpdateItemListState(struct FieldControl *field) {
     s32 step;
     s32 isLeaving;
 
-    step = field->mUnk_2e;
+    step = field->mStep;
     switch (step) {
         case 0:
             TryFinishFieldEnter(field);
@@ -318,11 +318,11 @@ void UpdateItemListState(struct Unk0203b934_108 *field) {
             if (isLeaving != 0) {
                 return;
             }
-            if (field->mUnk_2a == 1) {
+            if (field->mRunStep == 1) {
                 if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
-                field->mUnk_2a = 0;
+                field->mRunStep = 0;
                 gConsole->mActionRequested = 0;
                 ResetItemListSelection();
                 return;
@@ -334,7 +334,7 @@ void UpdateItemListState(struct Unk0203b934_108 *field) {
                 return;
             }
             EnterNextFieldState(field);
-            if (field->mUnk_26 != 6) {
+            if (field->mState != 6) {
                 return;
             }
             RequestFieldItemLoad(field);
@@ -346,7 +346,7 @@ void UpdateItemListState(struct Unk0203b934_108 *field) {
     }
 }
 
-void ApplyMainMenuPick(struct Unk0203b934_108 *field) {
+void ApplyMainMenuPick(struct FieldControl *field) {
     struct Console *console;
     s32 pick;
 
@@ -361,13 +361,13 @@ void ApplyMainMenuPick(struct Unk0203b934_108 *field) {
     switch (pick) {
         case 1:
             if (IsAnyDogPresent() != 0) {
-                field->mUnk_2e = 2;
-                field->mUnk_30 = 0;
-                field->mUnk_100 = 0xa;
+                field->mStep = 2;
+                field->mStateFrames = 0;
+                field->mExitCode = 0xa;
                 RequestConsoleScene(1);
                 return;
             }
-            field->mUnk_2a = 1;
+            field->mRunStep = 1;
             OpenMessageWindow(0, 0x44e, 0, NULL, 0);
             return;
         case 2:
@@ -380,18 +380,18 @@ void ApplyMainMenuPick(struct Unk0203b934_108 *field) {
             return;
         case 4:
             if (IsMacAddressSet() == 0) {
-                field->mUnk_2a = 1;
+                field->mRunStep = 1;
                 OpenMessageWindow(2, 0xc81, 0, NULL, 0);
                 return;
             }
             if (IsAnyDogPresent() == 0) {
-                field->mUnk_2a = 1;
+                field->mRunStep = 1;
                 OpenMessageWindow(0, 0x44e, 0, NULL, 0);
                 return;
             }
-            field->mUnk_2e = 2;
-            field->mUnk_30 = 0;
-            field->mUnk_100 = 6;
+            field->mStep = 2;
+            field->mStateFrames = 0;
+            field->mExitCode = 6;
             RequestConsoleScene(1);
             return;
         case 5:
@@ -400,16 +400,16 @@ void ApplyMainMenuPick(struct Unk0203b934_108 *field) {
                 StartFieldLeave(field, 0);
                 return;
             }
-            field->mUnk_2a = 1;
+            field->mRunStep = 1;
             OpenMessageWindow(0, 0x44e, 0, NULL, 0);
             break;
     }
 }
 
-void UpdateMainMenuState(struct Unk0203b934_108 *field) {
+void UpdateMainMenuState(struct FieldControl *field) {
     s32 step;
 
-    step = field->mUnk_2e;
+    step = field->mStep;
     switch (step) {
         case 0:
             TryFinishFieldEnter(field);
@@ -418,11 +418,11 @@ void UpdateMainMenuState(struct Unk0203b934_108 *field) {
             if (TryLeaveIdleField(field) != 0) {
                 return;
             }
-            if (field->mUnk_2a == 1) {
+            if (field->mRunStep == 1) {
                 if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
-                field->mUnk_2a = 0;
+                field->mRunStep = 0;
                 ResetMainMenuSelection();
                 return;
             }

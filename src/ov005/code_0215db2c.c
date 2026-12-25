@@ -15,7 +15,7 @@
 #include "code_020a54c0.h"
 
 void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale, Vec3 *point2, s32 radiusScale2) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 itemIndex;
     struct ItemObject *item;
     BOOL isBrush;
@@ -29,7 +29,7 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     s32 scale3;
     s32 scale4;
     s32 scaleSquared2;
-    struct Unk0203b934_108 *control2;
+    struct FieldControl *control2;
     s32 moveY;
     s32 moveX;
     u32 moveTimer;
@@ -37,21 +37,21 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     Vec3 lineEnd;
     Vec3 cameraFront;
 
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
     }
     dog->mCounters.mUnk_1c++;
     control = data_02159e94;
-    itemIndex = control->mUnk_7a;
+    itemIndex = control->mItemIndex;
     item = GetItemOrNull_inline(itemIndex);
     if (item && item->mStatus.mCategory == 8) {
         isBrush = TRUE;
     } else {
         isBrush = FALSE;
     }
-    if (isBrush != 0 && (control->mUnk_82.mFlags & 1) != 0 && (item2 = GetItemOrNull_inline(itemIndex)) != NULL &&
+    if (isBrush != 0 && (control->mTouch.mFlags & 1) != 0 && (item2 = GetItemOrNull_inline(itemIndex)) != NULL &&
         GetBrushTipPos(item2, &lineStart) != 0) {
         axisY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         axisZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
@@ -84,8 +84,8 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
         }
     }
     control2 = data_02159e94;
-    moveY = control2->mUnk_98;
-    moveX = control2->mUnk_94;
+    moveY = control2->mTouchMoveY;
+    moveX = control2->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }
@@ -168,7 +168,7 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
 void UpdateDogState1105(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
@@ -182,7 +182,7 @@ void UpdateDogState1105(struct DogObject *dog) {
     if (dog->mStep == 0) {
         AddScaledVec3(GetDogScale(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     } else {
-        dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
     }
     SetDogStateByHeldItem(dog, 1);
 }
@@ -190,7 +190,7 @@ void UpdateDogState1105(struct DogObject *dog) {
 void UpdateDogState1106(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
@@ -204,7 +204,7 @@ void UpdateDogState1106(struct DogObject *dog) {
     if (dog->mStep == 0) {
         AddScaledVec3(GetDogScale(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     } else {
-        dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
     }
     SetDogStateByHeldItem(dog, 2);
 }
@@ -212,7 +212,7 @@ void UpdateDogState1106(struct DogObject *dog) {
 void UpdateDogState1107(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
@@ -226,7 +226,7 @@ void UpdateDogState1107(struct DogObject *dog) {
     if (dog->mStep == 0) {
         AddScaledVec3(GetDogScale(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     } else {
-        dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
     }
     SetDogStateByHeldItem(dog, 3);
 }

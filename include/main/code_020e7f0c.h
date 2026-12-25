@@ -6,7 +6,7 @@
 
 struct NetFieldArgs;
 struct DisplaySettings;
-struct Unk0203b934_108;
+struct FieldControl;
 struct FieldModeWork;
 struct WalkMeetModeWork;
 struct NetItemModeWork;

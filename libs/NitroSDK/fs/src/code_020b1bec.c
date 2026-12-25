@@ -79,20 +79,20 @@ void UpdateDogHeldItem(struct ItemObject *item, s32 grabArg) {
 // Item held with the pen: it follows halfway to the touch point each frame
 void UpdatePenGrabbedItem(struct ItemObject *item) {
     void *holder;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     Vec3 touchPos;
 
     holder = GetDogObject(item->mStatus.mHolderIndex);
     GetFieldControl(0);
     UpdateHeldItem(item);
     control = data_02159e94;
-    if ((control->mUnk_82.mFlags & 1) != 0) {
-        touchPos = control->mUnk_9c;
+    if ((control->mTouch.mFlags & 1) != 0) {
+        touchPos = control->mTouchPos;
         item->mMotion.mPos.x = (item->mMotion.mPos.x >> 1) + (touchPos.x >> 1);
         item->mMotion.mPos.y = (item->mMotion.mPos.y >> 1) + (touchPos.y >> 1);
         item->mMotion.mPos.z = (item->mMotion.mPos.z >> 1) + (touchPos.z >> 1);
     }
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         RequestItemDogHold(item);
         return;
     }

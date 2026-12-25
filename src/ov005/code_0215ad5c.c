@@ -21,7 +21,7 @@ void UpdateDogState1085(struct DogObject *dog) {
     if (UpdateDogLookAndTouch(dog) != 0) {
         return;
     }
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
         item = NULL;
     } else {
@@ -77,12 +77,12 @@ void UpdateDogState1088(struct DogObject *dog) {
 }
 
 void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 moveX;
     s32 scale;
     s32 scale2;
     s32 scaleSquared;
-    struct Unk0203b934_108 *control2;
+    struct FieldControl *control2;
     s32 moveY2;
     s32 moveX2;
     s32 moveY;
@@ -99,9 +99,9 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         control = data_02159e94;
-        if ((control->mUnk_82.mFlags & 1) != 0) {
-            moveY = control->mUnk_98;
-            moveX = control->mUnk_94;
+        if ((control->mTouch.mFlags & 1) != 0) {
+            moveY = control->mTouchMoveY;
+            moveX = control->mTouchMoveX;
             if (moveY <= 0) {
                 moveY = -moveY;
             }
@@ -123,7 +123,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
             }
         }
     }
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
@@ -137,8 +137,8 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
         dog->mCounters.mUnk_1c = 0;
     }
     control2 = data_02159e94;
-    moveY2 = control2->mUnk_98;
-    moveX2 = control2->mUnk_94;
+    moveY2 = control2->mTouchMoveY;
+    moveX2 = control2->mTouchMoveX;
     if (moveY2 <= 0) {
         moveY2 = -moveY2;
     }
@@ -173,17 +173,17 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
     dog->mUnk_488++;
     awayFrames = dog->mCounters.mUnk_1c;
     if (awayFrames > 0x14) {
-        if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
+        if ((data_02159e94->mTouch.mFlags & 1) != 0) {
             SetDogState(dog, 0x43d);
             return;
         }
         SetDogState(dog, 0x440);
         return;
     }
-    if (((data_02159e94->mUnk_82.mFlags & 2) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE) != 0) {
+    if (((data_02159e94->mTouch.mFlags & 2) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE) != 0) {
         return;
     }
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
         item = NULL;
     } else {
@@ -219,7 +219,7 @@ void UpdateDogState1089(struct DogObject *dog) {
     Vec3 cameraSide;
     Vec3 toTouch;
 
-    cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    cameraPos = data_02159e94->mCamera->mCamera.mPos;
     GetTouchPointFacingCamera(gDogFieldControl, &touchPos, &dog->mHeadPos);
     sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -240,9 +240,9 @@ void UpdateDogState1089(struct DogObject *dog) {
 void UpdateDogState1090(struct DogObject *dog) {
     s32 sideY;
     s32 sideZ;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     Vec3 *toTouchPtr;
-    struct Unk0203b934_108 *control2;
+    struct FieldControl *control2;
     struct ItemObject *item;
     BOOL isSponge;
     s32 sector;
@@ -251,7 +251,7 @@ void UpdateDogState1090(struct DogObject *dog) {
     Vec3 cameraFront;
     Vec3 toTouch;
 
-    cameraPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    cameraPos = data_02159e94->mCamera->mCamera.mPos;
     sideY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     sideZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     control = gDogFieldControl;
@@ -272,7 +272,7 @@ void UpdateDogState1090(struct DogObject *dog) {
     cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     control2 = data_02159e94;
-    item = GetItemOrNull_inline2(control2->mUnk_7a);
+    item = GetItemOrNull_inline2(control2->mItemIndex);
     if (item && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
         isSponge = TRUE;
     } else {
@@ -298,11 +298,11 @@ void UpdateDogState1090(struct DogObject *dog) {
 void UpdateDogState1091(struct DogObject *dog) {
     s32 sideY;
     s32 sideZ;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     Vec3 *toTouchPtr;
     Vec3 *cameraPosPtr;
     Vec3 *lookTarget;
-    struct Unk0203b934_108 *control2;
+    struct FieldControl *control2;
     struct ItemObject *item;
     BOOL isSponge;
     s32 sector;
@@ -322,7 +322,7 @@ void UpdateDogState1091(struct DogObject *dog) {
     VEC_Subtract(toTouchPtr, &dog->mChestPos, toTouchPtr);
     cameraPosPtr = &cameraPos;
     lookTarget = &dog->mLookTargetPos;
-    *cameraPosPtr = data_02159e94->mUnk_1c->mCamera.mPos;
+    *cameraPosPtr = data_02159e94->mCamera->mCamera.mPos;
     AddScaledVec3(0x3000, &toTouch, cameraPosPtr, lookTarget);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&toTouch, &cameraSide) > 0) {
@@ -334,7 +334,7 @@ void UpdateDogState1091(struct DogObject *dog) {
     cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     control2 = data_02159e94;
-    item = GetItemOrNull_inline2(control2->mUnk_7a);
+    item = GetItemOrNull_inline2(control2->mItemIndex);
     if (item && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
         isSponge = TRUE;
     } else {

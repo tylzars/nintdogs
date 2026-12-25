@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 
 extern s32 gIsTitlePending;
 extern u16 gEmptyMessageInsert[];
@@ -16,10 +16,10 @@ void GetOwnerProfileWrapper(void);
 void RequestInteriorNotice(void);
 s32 *ClearTitlePending(void);
 BOOL IsTitlePending(void);
-void UpdateMainMenuState(struct Unk0203b934_108 *field);
-void ApplyMainMenuPick(struct Unk0203b934_108 *field);
-void UpdateItemListState(struct Unk0203b934_108 *field);
-void ApplyItemListPick(struct Unk0203b934_108 *field);
-void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId);
-s32 SetItemServingCount(struct Unk0203b934_108 *field, s32 itemId);
-void UpdateItemUseState(struct Unk0203b934_108 *field);
+void UpdateMainMenuState(struct FieldControl *field);
+void ApplyMainMenuPick(struct FieldControl *field);
+void UpdateItemListState(struct FieldControl *field);
+void ApplyItemListPick(struct FieldControl *field);
+void UseFieldItem(struct FieldControl *field, s32 itemId);
+s32 SetItemServingCount(struct FieldControl *field, s32 itemId);
+void UpdateItemUseState(struct FieldControl *field);

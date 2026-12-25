@@ -17,12 +17,12 @@ u16 *GetFieldDogNameInsert(s32 tag, s32 a1) {
     return name;
 }
 
-void RequestFieldItemLoad(struct Unk0203b934_108 *field) {
-    if (field->mUnk_7c == -1) {
+void RequestFieldItemLoad(struct FieldControl *field) {
+    if (field->mItemId == -1) {
         return;
     }
-    if (field->mUnk_76 == 0) {
-        field->mUnk_76 = 1;
+    if (field->mItemLoadState == 0) {
+        field->mItemLoadState = 1;
         return;
     }
     RequestFieldItemCreate(field);

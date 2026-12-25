@@ -218,7 +218,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     s32 otherScale;
     Vec3 *sidePoint;
     s32 squaredScale;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 moveY;
     s32 moveX;
     s32 movingLevel;
@@ -242,8 +242,8 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
         dog->mCounters.mUnk_1c = 0;
     }
     control = data_02159e94;
-    moveY = control->mUnk_98;
-    moveX = control->mUnk_94;
+    moveY = control->mTouchMoveY;
+    moveX = control->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }

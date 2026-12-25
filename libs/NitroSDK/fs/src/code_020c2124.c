@@ -147,7 +147,7 @@ void UpdateDiscCompeCamera(struct Unk020b89fc *camera) {
 
     upDogIndex = GetUpStateDogIndex();
     GetFieldControl(0);
-    item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+    item = GetItemOrNull_inline2(data_02159e94->mItemIndex);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (!item) {
         return;

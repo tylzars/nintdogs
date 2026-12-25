@@ -149,7 +149,7 @@ void UpdateDogState454(struct DogObject *dog) {
     s32 otherAnimId;
     s32 absMoveX;
     s32 absMoveY;
-    struct Unk0203b934_108 *fieldControl;
+    struct FieldControl *fieldControl;
     s32 moveY;
     s32 moveX;
     s32 timer;
@@ -195,12 +195,12 @@ void UpdateDogState454(struct DogObject *dog) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && IsTouchHeldNearDogPoint_inline(dog) != 0) {
         dog->mStateValue4 = 0;
         dog->mStateValue5++;
-        absMoveX = data_02159e94->mUnk_94;
+        absMoveX = data_02159e94->mTouchMoveX;
         if (absMoveX <= 0) {
             absMoveX = -absMoveX;
         }
         dog->mStateValue6 += absMoveX;
-        absMoveY = data_02159e94->mUnk_98;
+        absMoveY = data_02159e94->mTouchMoveY;
         if (absMoveY <= 0) {
             absMoveY = -absMoveY;
         }
@@ -212,8 +212,8 @@ void UpdateDogState454(struct DogObject *dog) {
     UpdateDogTapCameraReset(dog, 1);
     dog->mCounters.mUnk_1c = 0;
     fieldControl = data_02159e94;
-    moveY = fieldControl->mUnk_98;
-    moveX = fieldControl->mUnk_94;
+    moveY = fieldControl->mTouchMoveY;
+    moveX = fieldControl->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }

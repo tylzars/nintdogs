@@ -39,7 +39,7 @@
 #include "ov006/code_021625d0.h"
 #include "registers.h"
 
-void EnterNextFieldState(struct Unk0203b934_108 *control) {
+void EnterNextFieldState(struct FieldControl *control) {
     s32 prevState;
     s32 state;
     s32 v3;
@@ -53,13 +53,13 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
     s32 v11;
     u32 v12;
 
-    prevState = control->mUnk_26;
-    control->mUnk_26 = control->mUnk_28;
-    control->mUnk_28 = 0;
-    control->mUnk_2a = 0;
-    control->mUnk_2e = 0;
-    control->mUnk_30 = 0;
-    state = control->mUnk_26;
+    prevState = control->mState;
+    control->mState = control->mNextState;
+    control->mNextState = 0;
+    control->mRunStep = 0;
+    control->mStep = 0;
+    control->mStateFrames = 0;
+    state = control->mState;
     switch (state) {
         case 2:
             reg_GX_POWCNT |= 0x8000;
@@ -78,7 +78,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             v3 = gFieldSetup->mUnk_00;
             switch (v3) {
                 case 0xa:
-                    if (control->mUnk_134 != -3) {
+                    if (control->mLeaveTimer != -3) {
                         OpenMessageWindow(2, 0xd50, NULL, NULL, NULL);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
                         OpenMessageWindow(2, 0xd50, 1, GetFieldDogNameInsert, NULL);
@@ -87,7 +87,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                     }
                     break;
                 case 3:
-                    if (control->mUnk_134 != -3) {
+                    if (control->mLeaveTimer != -3) {
                         OpenMessageWindow(6, 0x1edd, NULL, NULL, 1);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
                         OpenMessageWindow(6, 0x1ede, NULL, GetFieldDogNameInsert, NULL);
@@ -96,7 +96,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                     }
                     break;
                 case 0xb:
-                    if (control->mUnk_130 != -3) {
+                    if (control->mGuestStayTimer != -3) {
                         OpenMessageWindow(2, 0xd16, NULL, NULL, NULL);
                     } else {
                         OpenMessageWindow(2, 0xd17, NULL, GetFieldMessageInsert, NULL);
@@ -111,11 +111,11 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             v4 = gFieldSetup->mUnk_00;
             switch (v4) {
                 case 9:
-                    if (control->mUnk_7c == -1) {
-                        control->mUnk_7c = 0x70;
-                        if (control->mUnk_7c != -1) {
-                            if (control->mUnk_76 == 0) {
-                                control->mUnk_76 = 1;
+                    if (control->mItemId == -1) {
+                        control->mItemId = 0x70;
+                        if (control->mItemId != -1) {
+                            if (control->mItemLoadState == 0) {
+                                control->mItemLoadState = 1;
                             } else {
                                 RequestFieldItemCreate(control);
                             }
@@ -125,10 +125,10 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                 case 0xb:
                     OpenMessageWindow(2, 0xcf9, NULL, GetNewItemMessageInsert, NULL);
                     RequestDogCameraMode(&GetFieldCamera()->mDogCamera, 2);
-                    control->mUnk_7c = 0x71;
-                    if (control->mUnk_7c != -1) {
-                        if (control->mUnk_76 == 0) {
-                            control->mUnk_76 = 1;
+                    control->mItemId = 0x71;
+                    if (control->mItemId != -1) {
+                        if (control->mItemLoadState == 0) {
+                            control->mItemLoadState = 1;
                         } else {
                             RequestFieldItemCreate(control);
                         }
@@ -138,24 +138,24 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                     OpenMessageWindow(2, 0xce4, NULL, GetNewItemMessageInsert, NULL);
                     EndBroughtItemWait();
                     RequestDogCameraMode(&GetFieldCamera()->mDogCamera, 2);
-                    control->mUnk_7c = 0x70;
-                    if (control->mUnk_7c != -1) {
-                        if (control->mUnk_76 == 0) {
-                            control->mUnk_76 = 1;
+                    control->mItemId = 0x70;
+                    if (control->mItemId != -1) {
+                        if (control->mItemLoadState == 0) {
+                            control->mItemLoadState = 1;
                         } else {
                             RequestFieldItemCreate(control);
                         }
                     }
                     break;
             }
-            control->mUnk_102 = 0;
+            control->mNewItemStep = 0;
             break;
         case 0x11:
             OpenMessageWindow(2, 0xcfb, NULL, GetVoiceMessageInsert, NULL);
             break;
         case 0x12:
             reg_GX_POWCNT |= 0x8000;
-            v5 = control->mUnk_118;
+            v5 = control->mTutorialStep;
             switch (v5) {
                 case 0:
                     if (GetTutorialStage() >= 1) {
@@ -183,7 +183,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             break;
         case 0x14:
             reg_GX_POWCNT &= ~0x8000;
-            v6 = control->mUnk_118;
+            v6 = control->mTutorialStep;
             switch (v6) {
                 case 0x11:
                     OpenMessageWindow(2, 0xc4e, 1, GetFieldTagText, NULL);
@@ -224,7 +224,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             if (prevState == 2) {
                 ShiftDogsAndEndStates();
             }
-            v8 = control->mUnk_7c - 0x4f;
+            v8 = control->mItemId - 0x4f;
             switch (v8) {
                 case 0:
                 case 1:
@@ -353,5 +353,5 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
     } else if (IsSubBrightnessFadeFaded() != 0) {
         StartSubFadeToClear(0x14);
     }
-    control->mUnk_2c = 0;
+    control->mLeaveScreens = 0;
 }

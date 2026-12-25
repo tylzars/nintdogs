@@ -116,7 +116,7 @@ BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
     struct ShowerWork *work;
 
     work = item->mWork;
-    if (GetFieldControl(item->mStatus.mUnk_10) != NULL && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
+    if (GetFieldControl(item->mStatus.mUnk_10) != NULL && (data_02159e94->mTouch.mFlags & 1) != 0) {
         outStart->x = work->mSprayStart.x;
         outStart->y = work->mSprayStart.y;
         outStart->z = work->mSprayStart.z;
@@ -179,7 +179,7 @@ void UpdateShowerItemState2(struct ItemObject *item) {
     GetFieldControl(item->mStatus.mUnk_10);
     dog = GetDogObject(work->mDogIndex);
     GetDogPos(dog, &dogPos);
-    targetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    targetPos = data_02159e94->mCamera->mCamera.mPos;
     distance = VEC_Distance(&targetPos, &dogPos);
     distance -= MulFixedRounded_inline(gShowerPlaneOffset, GetDogScale(dog));
     HoldItemAheadAtDistance(item, distance);
@@ -248,11 +248,11 @@ void UpdateShowerItemState3(struct ItemObject *item) {
         item->mMotion.mPos.y =
             MulFixedRounded_inline(gShowerHitRadius, GetDogScale(GetDogObject(GetShowerWork(item)->mDogIndex)));
     }
-    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
+    if ((data_02159e94->mTouch.mFlags & 2) != 0) {
         PlayItemSound(&item->mSound, 5);
     }
-    penX = data_02159e94->mUnk_86;
-    penY = data_02159e94->mUnk_88 + 0x60 << 0xc;
+    penX = data_02159e94->mTouchOffsetX;
+    penY = data_02159e94->mTouchOffsetY + 0x60 << 0xc;
     ratioX = (penX << 0xc) / 0x7f;
     ratioY = penY / 0xc0;
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
@@ -272,7 +272,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     axis.z = 0;
     tiltFixed = tilt * 0xb60b60b60bLL + 0x80000000000;
     RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, (u16) ((tiltFixed >> 32) >> 0xc));
-    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) != 0) {
         SetVec3_inline(&frontAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
                        item->mMotion.mRotation.mRows[2].z);
         sprayStart = &work->mSprayStart;

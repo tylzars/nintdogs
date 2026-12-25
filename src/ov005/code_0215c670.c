@@ -19,15 +19,15 @@ static inline s32 IsState1128BrushItem_inline(struct ItemObject *item) {
 }
 
 static inline s32 GetBrushTipLine_inline(Vec3 *lineStart, Vec3 *lineEnd) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s16 itemIndex;
     struct ItemObject *item;
     Vec3 cameraFront;
 
     control = data_02159e94;
-    itemIndex = control->mUnk_7a;
+    itemIndex = control->mItemIndex;
     item = GetItemOrNull_inline(itemIndex);
-    if (IsState1128BrushItem_inline(item) != 0 && (control->mUnk_82.mFlags & 1) != 0) {
+    if (IsState1128BrushItem_inline(item) != 0 && (control->mTouch.mFlags & 1) != 0) {
         item = GetItemOrNull_inline(itemIndex);
         if (item && GetBrushTipPos(item, lineStart) != 0) {
             SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
@@ -39,12 +39,12 @@ static inline s32 GetBrushTipLine_inline(Vec3 *lineStart, Vec3 *lineEnd) {
     return 0;
 }
 
-static inline s32 SumStylusMove_inline(struct Unk0203b934_108 *control) {
+static inline s32 SumStylusMove_inline(struct FieldControl *control) {
     s32 moveX;
     s32 moveY;
 
-    moveY = control->mUnk_98;
-    moveX = control->mUnk_94;
+    moveY = control->mTouchMoveY;
+    moveX = control->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }
@@ -70,11 +70,11 @@ void UpdateDogState1128(struct DogObject *dog) {
     s32 distanceSquared;
     s32 scale3;
     s32 minRadius;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 stylusX;
     s32 stylusY;
-    struct Unk0203b934_108 *control2;
-    struct Unk0203b934_108 *control3;
+    struct FieldControl *control2;
+    struct FieldControl *control3;
     s32 moveTimer;
     u16 roll;
     Vec3 lineStart;
@@ -112,14 +112,14 @@ void UpdateDogState1128(struct DogObject *dog) {
     SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                    NNS_G3dGlb.mCameraMtx.mRows[2].z);
     control = data_02159e94;
-    stylusX = control->mUnk_86;
+    stylusX = control->mTouchOffsetX;
     AddScaledVec3(MulState1128_inline(GetDogScale(dog), stylusX - 0x3c >> 3), &cameraFront, &dog->mPos,
                   &dog->mLookTargetPos);
-    stylusY = data_02159e94->mUnk_88;
+    stylusY = data_02159e94->mTouchOffsetY;
     AddScaledVec3(MulState1128_inline(GetDogScale(dog), 0xa - stylusY >> 3), &cameraSide, &dog->mLookTargetPos,
                   &dog->mLookTargetPos);
     control2 = data_02159e94;
-    if ((control2->mUnk_82.mFlags & 1) != 0) {
+    if ((control2->mTouch.mFlags & 1) != 0) {
         if (SumStylusMove_inline(control2) > 0xa) {
             AddDogStat(dog, 1, 0x1e);
         } else {
@@ -131,7 +131,7 @@ void UpdateDogState1128(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
@@ -171,8 +171,8 @@ void UpdateDogState1129(struct DogObject *dog) {
     s32 scale;
     s32 scale2;
     s32 scaleSquared;
-    struct Unk0203b934_108 *control;
-    struct Unk0203b934_108 *control2;
+    struct FieldControl *control;
+    struct FieldControl *control2;
     s32 moveTimer;
     Vec3 lineStart;
     Vec3 lineEnd;
@@ -188,12 +188,12 @@ void UpdateDogState1129(struct DogObject *dog) {
             dog->mStep = 0;
         }
     }
-    dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
     if (dog->mNextAnimIds[0] == 0x21c && IsDogAnimAtEnd(dog) != 0) {
         SetDogNextAnim(dog, 0, 0x2f);
     }
     control = data_02159e94;
-    if ((control->mUnk_82.mFlags & 1) != 0) {
+    if ((control->mTouch.mFlags & 1) != 0) {
         if (SumStylusMove_inline(control) > 0xa) {
             AddDogStat(dog, 1, 0x1e);
         } else {
@@ -205,7 +205,7 @@ void UpdateDogState1129(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;

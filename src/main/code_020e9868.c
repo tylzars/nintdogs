@@ -89,16 +89,16 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             }
             break;
         case 0x30006:
-            item = &data_02159e94->mUnk_104;
+            item = &data_02159e94->mNewItem;
             text =
                 GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mKind, item->mItemId)->mMessageId, NULL);
             break;
         case 0x30014:
-            item = &data_02159e94->mUnk_104;
+            item = &data_02159e94->mNewItem;
             text = GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mKind, item->mItemId)->mMessageId, 1);
             break;
         case 0x30015:
-            item = &data_02159e94->mUnk_104;
+            item = &data_02159e94->mNewItem;
             kind = FindItem(item->mKind, item->mItemId)->mCategory;
             switch (kind) {
                 case 0:
@@ -138,17 +138,17 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
     text = gEmptyUnlockText;
     switch (tag) {
         case 0x30000:
-            sender = FindFriendByUnlock(data_02159e94->mUnk_140);
+            sender = FindFriendByUnlock(data_02159e94->mUnlock);
             if (sender) {
                 text = sender->mUnk_00.mNickName;
             }
             break;
         case 0x30003:
-            text = GetBreedName(data_02159e94->mUnk_13c->mUnk_02);
+            text = GetBreedName(data_02159e94->mUnlockItem->mUnk_02);
             break;
         case 0x30006:
             text = GetMessageTextById(gMessageFiles->mUnk_04[0],
-                                      data_02130fb0[data_02159e94->mUnk_13c->mUnk_02].mUnk_00, NULL);
+                                      data_02130fb0[data_02159e94->mUnlockItem->mUnk_02].mUnk_00, NULL);
             break;
     }
     return text;
@@ -163,7 +163,7 @@ BOOL TryStartNewItem(void *control) {
     started = 0;
     if (gFieldSetup->mUnk_00 == 0) {
         triggered = 0;
-        if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
+        if ((data_02159e94->mTouch.mFlags & 1) != 0) {
             triggered = 1;
         } else if ((u16) (gKeyState.mDown & 0xcf3) != 0) {
             triggered = 1;
@@ -193,7 +193,7 @@ BOOL TryStartNewItem(void *control) {
     return started;
 }
 
-BOOL TryShowNewUnlock(struct Unk0203b934_108 *control) {
+BOOL TryShowNewUnlock(struct FieldControl *control) {
     s32 found;
     struct Unk020ce1d4 *unlock;
     const struct ItemKey *unlockItem;
@@ -206,12 +206,12 @@ BOOL TryShowNewUnlock(struct Unk0203b934_108 *control) {
         unlock = FindNewUnlock();
         if (unlock != NULL) {
             unlockItem = GetUnlockItem(unlock);
-            control->mUnk_13c = (struct Unk020ea1a0 *) unlockItem;
-            control->mUnk_140 = unlock;
+            control->mUnlockItem = (struct Unk020ea1a0 *) unlockItem;
+            control->mUnlock = unlock;
             kind = unlock->mUnk_0e;
             switch (kind) {
                 case 1:
-                    if (FindFriendByUnlock(data_02159e94->mUnk_140) != NULL) {
+                    if (FindFriendByUnlock(data_02159e94->mUnlock) != NULL) {
                         itemKind = unlockItem->mKind;
                         switch (itemKind) {
                             case 3:
@@ -243,19 +243,19 @@ BOOL TryShowNewUnlock(struct Unk0203b934_108 *control) {
 }
 
 // Picks the next state from a learned trick, a dog, a Keep button or the home result.
-void RequestHomeNextState(struct Unk0203b934_108 *control) {
+void RequestHomeNextState(struct FieldControl *control) {
     s32 keepPress;
     s32 homeResult;
 
-    if (control->mUnk_10e >= 0) {
+    if (control->mLearnedDogIndex >= 0) {
         RequestFieldState(control, 0x15);
         StartFieldLeave(control, 2);
         HideKeepBackAndNumber();
         return;
     }
     if (DoesAnyDogReact() != 0) {
-        control->mUnk_2e = 3;
-        control->mUnk_30 = 0;
+        control->mStep = 3;
+        control->mStateFrames = 0;
         return;
     }
     keepPress = gConsole->mKeepPressDone;
@@ -298,11 +298,11 @@ void RequestHomeNextState(struct Unk0203b934_108 *control) {
     }
 }
 
-static inline BOOL UpdateHomeFieldState_inline(struct Unk0203b934_108 *control) {
+static inline BOOL UpdateHomeFieldState_inline(struct FieldControl *control) {
     s32 request;
     s32 handled;
 
-    request = control->mUnk_138;
+    request = control->mPendingRequest;
     handled = 0;
     switch (request) {
         case 1:
@@ -318,17 +318,17 @@ static inline BOOL UpdateHomeFieldState_inline(struct Unk0203b934_108 *control) 
             break;
     }
     if (handled != 0) {
-        control->mUnk_138 = 0;
+        control->mPendingRequest = 0;
     }
     return handled;
 }
 
-void UpdateHomeFieldState(struct Unk0203b934_108 *control) {
+void UpdateHomeFieldState(struct FieldControl *control) {
     s32 phase;
     s32 handled;
     s32 requested;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (TryFinishFieldEnter(control) == 0) {
@@ -358,18 +358,18 @@ void UpdateHomeFieldState(struct Unk0203b934_108 *control) {
             if (handled != 0) {
                 return;
             }
-            if (control->mUnk_130 == -2) {
-                control->mUnk_130 = 0x8ca0;
+            if (control->mGuestStayTimer == -2) {
+                control->mGuestStayTimer = 0x8ca0;
             }
-            if (control->mUnk_134 == -2) {
-                control->mUnk_134 = 0x8ca0;
+            if (control->mLeaveTimer == -2) {
+                control->mLeaveTimer = 0x8ca0;
             }
             UpdateFieldMessageTimer(control);
             RequestHomeNextState(control);
             return;
         case 3:
-            control->mUnk_30++;
-            if (control->mUnk_30 < 0x3c) {
+            control->mStateFrames++;
+            if (control->mStateFrames < 0x3c) {
                 return;
             }
             RequestFieldState(control, 6);
@@ -387,12 +387,12 @@ void UpdateHomeFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateSaveConfirmFieldState(struct Unk0203b934_108 *control) {
+void UpdateSaveConfirmFieldState(struct FieldControl *control) {
     s32 phase;
     struct MessageWindow *window;
     s32 choice;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -407,9 +407,9 @@ void UpdateSaveConfirmFieldState(struct Unk0203b934_108 *control) {
                 default:
                     return;
                 case 0:
-                    control->mUnk_2e = 2;
-                    control->mUnk_30 = 0;
-                    control->mUnk_100 = 1;
+                    control->mStep = 2;
+                    control->mStateFrames = 0;
+                    control->mExitCode = 1;
                     return;
                 case 1:
                     RequestFieldState(control, 2);
@@ -431,13 +431,13 @@ void UpdateSaveConfirmFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateLeaveConfirmFieldState(struct Unk0203b934_108 *control) {
+void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
     s32 phase;
     struct MessageWindow *window;
     s32 promptKind;
     s32 answer;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -453,12 +453,12 @@ void UpdateLeaveConfirmFieldState(struct Unk0203b934_108 *control) {
                 default:
                     return;
                 case 0:
-                    control->mUnk_2e = 2;
-                    control->mUnk_30 = 0;
-                    control->mUnk_100 = 2;
+                    control->mStep = 2;
+                    control->mStateFrames = 0;
+                    control->mExitCode = 2;
                     return;
                 case 1:
-                    RequestFieldState(control, control->mUnk_80);
+                    RequestFieldState(control, control->mPrevState);
                     StartFieldLeave(control, 0);
                     ConsoleResetKeepButtons();
                     return;
@@ -477,7 +477,7 @@ void UpdateLeaveConfirmFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateTitleFieldState(struct Unk0203b934_108 *control) {
+void UpdateTitleFieldState(struct FieldControl *control) {
     s32 phase;
     s32 skip;
     s32 frames;
@@ -485,23 +485,23 @@ void UpdateTitleFieldState(struct Unk0203b934_108 *control) {
     s32 ready;
     struct Console *console;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     skip = 0;
     switch (phase) {
         default:
             return;
         case 0:
             TryFinishFieldEnter(control);
-            control->mUnk_30 = 0;
+            control->mStateFrames = 0;
             return;
         case 1:
-            frames = control->mUnk_30;
+            frames = control->mStateFrames;
             if (frames < 0xbb8) {
-                control->mUnk_30 = frames + 1;
+                control->mStateFrames = frames + 1;
             }
-            elapsed = control->mUnk_30;
+            elapsed = control->mStateFrames;
             if (elapsed >= 0x78) {
-                if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
+                if ((data_02159e94->mTouch.mFlags & 2) != 0) {
                     skip = 1;
                 } else if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
                     skip = 1;
@@ -515,7 +515,7 @@ void UpdateTitleFieldState(struct Unk0203b934_108 *control) {
             }
             RequestFieldState(control, 2);
             StartFieldLeave(control, 0);
-            control->mUnk_30 = 0;
+            control->mStateFrames = 0;
             StopMusic(0x78);
             PlayCommonSound(0x40);
             RequestHomeScene();

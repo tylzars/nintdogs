@@ -155,10 +155,10 @@ struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap) {
     return task;
 }
 
-void InitDiscDogCompeState(struct Unk0203b934_108 *field) {
-    field->mUnk_24 = 2;
-    field->mUnk_26 = 0x1a;
-    field->mUnk_7c = RefreshDiscId();
+void InitDiscDogCompeState(struct FieldControl *field) {
+    field->mDogItemUse = 2;
+    field->mState = 0x1a;
+    field->mItemId = RefreshDiscId();
     reg_GX_POWCNT &= ~0x8000;
 }
 
@@ -166,14 +166,14 @@ void RequestCurrentItemLoad(void) {
     RequestFieldItemLoad(data_02159e94);
 }
 
-void UpdateDiscDogCompeState(struct Unk0203b934_108 *field) {
+void UpdateDiscDogCompeState(struct FieldControl *field) {
     s32 step;
     s32 itemIndex;
     struct ItemObject *item;
     s32 isCountFrame;
     s32 count;
 
-    step = field->mUnk_2e;
+    step = field->mStep;
     switch (step) {
         default:
             return;
@@ -181,7 +181,7 @@ void UpdateDiscDogCompeState(struct Unk0203b934_108 *field) {
             TryFinishFieldEnter(field);
             return;
         case 1:
-            itemIndex = data_02159e94->mUnk_7a;
+            itemIndex = data_02159e94->mItemIndex;
             item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
             if (!item) {
                 return;
@@ -190,14 +190,14 @@ void UpdateDiscDogCompeState(struct Unk0203b934_108 *field) {
             if (isCountFrame == 0) {
                 return;
             }
-            field->mUnk_58 = -2;
-            count = field->mUnk_5a;
+            field->mCatchKind = -2;
+            count = field->mThrowCount;
             if (count < 0x3e8) {
-                field->mUnk_5a = count + 1;
+                field->mThrowCount = count + 1;
             }
-            field->mUnk_5c = 0;
-            field->mUnk_60 = 0;
-            field->mUnk_5e = 1;
+            field->mCatchPoints = 0;
+            field->mThrowDistance = 0;
+            field->mIsDiscThrown = 1;
             SetScriptLine(8);
             return;
         case 4:
@@ -217,35 +217,35 @@ void AddItemById(s32 itemId, s32 count) {
     AddItem(&key, count);
 }
 
-static inline void SetItemLoadState(struct Unk0203b934_108 *field, s32 loadStep, s32 createRequest) {
-    field->mUnk_76 = loadStep;
-    field->mUnk_78 = createRequest;
+static inline void SetItemLoadState(struct FieldControl *field, s32 loadStep, s32 createRequest) {
+    field->mItemLoadState = loadStep;
+    field->mItemCreateRequested = createRequest;
 }
 
-static inline void ResetFieldItemData(struct Unk0203b934_108 *field) {
-    field->mUnk_7c = -1;
+static inline void ResetFieldItemData(struct FieldControl *field) {
+    field->mItemId = -1;
     ReleaseItems(0);
     SetItemLoadState(field, 0, 0);
 }
 
-s32 ResetFieldItem(struct Unk0203b934_108 *field) {
+s32 ResetFieldItem(struct FieldControl *field) {
     ResetFieldItemData(field);
     return 0;
 }
 
-s32 ReturnItemServings(struct Unk0203b934_108 *field) {
+s32 ReturnItemServings(struct FieldControl *field) {
     s32 itemIndex;
     s32 servings;
     struct ItemObject *item;
     s32 itemId;
     struct ItemKey key;
 
-    itemIndex = field->mUnk_7a;
+    itemIndex = field->mItemIndex;
     servings = 0;
     item = GetItemOrNull_inline2(itemIndex);
     if (item) {
         servings = GetBowlServings(item) << 4 >> 0x10;
-        itemId = field->mUnk_7c;
+        itemId = field->mItemId;
         key.mKind = 0;
         key.mItemId = itemId;
         AddItem(&key, servings);
@@ -258,7 +258,7 @@ static inline void SetFieldItemKey(struct ItemKey *key, s32 category, s32 itemId
     key->mItemId = itemId;
 }
 
-void ReturnFieldItem(struct Unk0203b934_108 *field) {
+void ReturnFieldItem(struct FieldControl *field) {
     s32 itemId;
     s32 category;
     s32 itemIndex;
@@ -267,24 +267,24 @@ void ReturnFieldItem(struct Unk0203b934_108 *field) {
     struct ItemKey itemKey;
     struct ItemKey servingKey;
 
-    itemId = field->mUnk_7c;
+    itemId = field->mItemId;
     if (itemId != -1) {
         category = GetItemCategory(itemId);
-        field->mUnk_7e = -1;
+        field->mSavedItemId = -1;
         switch (category) {
             case 2:
             case 7:
             case 0xf:
-                SetFieldItemKey(&itemKey, 0, field->mUnk_7c);
+                SetFieldItemKey(&itemKey, 0, field->mItemId);
                 AddItem(&itemKey, 1);
                 break;
             case 0:
             case 1:
-                itemIndex = field->mUnk_7a;
+                itemIndex = field->mItemIndex;
                 item = GetItemOrNull_inline2(itemIndex);
                 if (item) {
                     servings = GetBowlServings(item) << 4 >> 0x10;
-                    SetFieldItemKey(&servingKey, 0, field->mUnk_7c);
+                    SetFieldItemKey(&servingKey, 0, field->mItemId);
                     AddItem(&servingKey, servings);
                 }
                 break;
@@ -355,7 +355,7 @@ static inline s32 IsOneScreenFadeItem(s32 a0) {
     return v2;
 }
 
-static inline void LeaveItemUse(struct Unk0203b934_108 *field, s32 nextState, s32 isOneScreenFade) {
+static inline void LeaveItemUse(struct FieldControl *field, s32 nextState, s32 isOneScreenFade) {
     RequestFieldState(field, nextState);
     ResetFieldDogReactions();
     if (isOneScreenFade != 0) {
@@ -366,7 +366,7 @@ static inline void LeaveItemUse(struct Unk0203b934_108 *field, s32 nextState, s3
     HideKeepBackAndNumber();
 }
 
-void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
+void UpdateItemUseButtons(struct FieldControl *field) {
     s32 button;
     s32 homeOneScreenFade;
     s32 storedItemId;
@@ -384,7 +384,7 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
     struct ItemKey takeServingKey;
     struct ItemKey returnServingKey;
 
-    if (field->mUnk_10e >= 0) {
+    if (field->mLearnedDogIndex >= 0) {
         RequestFieldState(field, 0x15);
         StartFieldLeave(field, 1);
         HideKeepBackAndNumber();
@@ -393,36 +393,36 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
     button = gConsole->mKeepPressDone;
     switch (button) {
         case 1:
-            homeOneScreenFade = IsOneScreenFadeItem(field->mUnk_7c);
+            homeOneScreenFade = IsOneScreenFadeItem(field->mItemId);
             LeaveItemUse(field, 2, homeOneScreenFade);
             return;
         case 2:
-            if (field->mUnk_74 > 0) {
+            if (field->mItemButtonTimer > 0) {
                 return;
             }
             if (button != 2) {
                 return;
             }
-            field->mUnk_74 = 0x1e;
-            storedItemId = field->mUnk_7e;
+            field->mItemButtonTimer = 0x1e;
+            storedItemId = field->mSavedItemId;
             if (storedItemId == -1) {
-                heldCategory = GetItemCategory(field->mUnk_7c);
-                field->mUnk_7e = field->mUnk_7c;
+                heldCategory = GetItemCategory(field->mItemId);
+                field->mSavedItemId = field->mItemId;
                 switch (heldCategory) {
                     case 2:
                     case 7:
                     case 0xf:
-                        AddItemWithKey(&returnKey, field->mUnk_7c, 1);
+                        AddItemWithKey(&returnKey, field->mItemId, 1);
                         break;
                     case 0:
                     case 1:
-                        item = GetItemOrNull_inline2(field->mUnk_7a);
+                        item = GetItemOrNull_inline2(field->mItemIndex);
                         if (item) {
                             servings = GetBowlServings(item) << 4 >> 0x10;
-                            AddItemWithKey(&returnServingKey, field->mUnk_7c, servings);
+                            AddItemWithKey(&returnServingKey, field->mItemId, servings);
                         }
-                        if (GetItemCount(0, field->mUnk_7c) <= 0) {
-                            field->mUnk_7e = -1;
+                        if (GetItemCount(0, field->mItemId) <= 0) {
+                            field->mSavedItemId = -1;
                         }
                         break;
                 }
@@ -434,18 +434,18 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
                 case 2:
                 case 7:
                 case 0xf:
-                    AddItemWithKey(&takeKey, field->mUnk_7e, -1);
+                    AddItemWithKey(&takeKey, field->mSavedItemId, -1);
                     break;
                 case 0:
                 case 1:
-                    takeCount = -SetItemServingCount(field, field->mUnk_7e);
-                    AddItemWithKey(&takeServingKey, field->mUnk_7e, takeCount);
+                    takeCount = -SetItemServingCount(field, field->mSavedItemId);
+                    AddItemWithKey(&takeServingKey, field->mSavedItemId, takeCount);
                     break;
             }
-            field->mUnk_7c = field->mUnk_7e;
-            field->mUnk_7e = -1;
+            field->mItemId = field->mSavedItemId;
+            field->mSavedItemId = -1;
             RequestFieldItemLoad(field);
-            field->mUnk_70 = 0;
+            field->mTouchPosEnabled = 0;
             for (slot = 0; slot < 3; slot++) {
                 dog = GetDogObject(slot);
                 if (dog != NULL) {
@@ -454,14 +454,14 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
             }
             return;
         case 4:
-            listOneScreenFade = IsOneScreenFadeItem(field->mUnk_7c);
+            listOneScreenFade = IsOneScreenFadeItem(field->mItemId);
             LeaveItemUse(field, 5, listOneScreenFade);
             return;
         default:
-            if (field->mUnk_bc < 0xe10) {
+            if (field->mNoInputFrames < 0xe10) {
                 return;
             }
-            timeoutOneScreenFade = IsOneScreenFadeItem(field->mUnk_7c);
+            timeoutOneScreenFade = IsOneScreenFadeItem(field->mItemId);
             LeaveItemUse(field, 2, timeoutOneScreenFade);
             return;
     }

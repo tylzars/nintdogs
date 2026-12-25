@@ -241,7 +241,7 @@ void UpdateItem(struct ItemObject *item) {
     } else {
         GetFieldControl(item->mStatus.mUnk_10);
         VEC_Subtract(&item->mMotion.mPos, &item->mPrevPos, &moved);
-        addBoost = data_02159e94->mUnk_34 == -2;
+        addBoost = data_02159e94->mHeardIndex == -2;
         UpdateMoveLevel(&item->mStatus.mMoveLevel, &moved, 0, addBoost, 0);
     }
     if (item->mModelObject.mModel != NULL && item) {

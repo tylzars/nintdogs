@@ -56,7 +56,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     switch (pose) {
         default:
             if (dog->mAction == 4) {
-                dog->mLookTargetPos = (data_02159e94->mUnk_1c)->mCamera.mPos;
+                dog->mLookTargetPos = (data_02159e94->mCamera)->mCamera.mPos;
             } else {
                 GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
             }
@@ -71,7 +71,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
             SetVec3_inline(&cameraUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                            NNS_G3dGlb.mCameraMtx.mRows[2].y);
-            dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+            dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
             AddScaledVec3(isPose8 != 0 ? -0x5000 : 0x5000, &cameraRight, &dog->mLookTargetPos, &dog->mLookTargetPos);
             lookTarget = &dog->mLookTargetPos;
             AddScaledVec3(0x1000, &cameraUp, lookTarget, lookTarget);
@@ -202,7 +202,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     s32 scale;
     s32 scale2;
     s32 scaleSquared;
-    struct Unk0203b934_108 *fieldControl;
+    struct FieldControl *fieldControl;
     s32 moveY;
     s32 moveX;
     s32 oldMoveFrames;
@@ -226,8 +226,8 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         dog->mCounters.mUnk_1c = 0;
     }
     fieldControl = data_02159e94;
-    moveY = fieldControl->mUnk_98;
-    moveX = fieldControl->mUnk_94;
+    moveY = fieldControl->mTouchMoveY;
+    moveX = fieldControl->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }
@@ -285,7 +285,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         SetDogState(dog, (s16) (pose + 0xec));
         return;
     }
-    if (((data_02159e94->mUnk_82.mFlags & 2) != 0 || offFrames > 1) &&
+    if (((data_02159e94->mTouch.mFlags & 2) != 0 || offFrames > 1) &&
         TryStartDogTouchState(dog, pose, pressMask, holdMask) != 0) {
         return;
     }

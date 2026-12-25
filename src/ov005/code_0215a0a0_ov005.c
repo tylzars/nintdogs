@@ -24,8 +24,8 @@ static inline void SetDogLookTargetOffset_inline(struct DogObject *dog, s32 fact
 }
 
 void UpdateDogState1092To1094(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
-    struct Unk0203b934_108 *control;
-    struct Unk0203b934_108 *control2;
+    struct FieldControl *control;
+    struct FieldControl *control2;
     s32 stylusX;
     s32 stylusY;
     u32 awayFrames;
@@ -33,8 +33,8 @@ void UpdateDogState1092To1094(struct DogObject *dog, Vec3 *point, s32 radiusScal
     Vec3 cameraFront;
 
     control = data_02159e94;
-    if ((control->mUnk_82.mFlags & 1) != 0) {
-        if (GetAbsValue_inline(control->mUnk_94) + GetAbsValue_inline(control->mUnk_98) > 0xa) {
+    if ((control->mTouch.mFlags & 1) != 0) {
+        if (GetAbsValue_inline(control->mTouchMoveX) + GetAbsValue_inline(control->mTouchMoveY) > 0xa) {
             AddDogStat(dog, 5, 0x1e);
         } else {
             AddDogStat(dog, 5, -0xa);
@@ -48,21 +48,21 @@ void UpdateDogState1092To1094(struct DogObject *dog, Vec3 *point, s32 radiusScal
     cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     control2 = data_02159e94;
-    stylusX = control2->mUnk_86;
+    stylusX = control2->mTouchOffsetX;
     SetDogLookTargetOffset_inline(dog, 0x28 - stylusX >> 3, &cameraSide, &dog->mPos);
-    stylusY = data_02159e94->mUnk_88;
+    stylusY = data_02159e94->mTouchOffsetY;
     SetDogLookTargetOffset_inline(dog, 0xa - stylusY >> 3, &cameraFront, &dog->mLookTargetPos);
     dog->mUnk_488++;
     awayFrames = dog->mCounters.mUnk_1c;
     if (awayFrames > 0x14) {
-        if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
+        if ((data_02159e94->mTouch.mFlags & 1) != 0) {
             SetDogState(dog, 0x43d);
             return;
         }
         SetDogState(dog, 0x440);
         return;
     }
-    if ((data_02159e94->mUnk_82.mFlags & 2) == 0 && awayFrames <= 1) {
+    if ((data_02159e94->mTouch.mFlags & 2) == 0 && awayFrames <= 1) {
         return;
     }
     SetDogStateByTouchPoint(dog, TRUE);
@@ -130,7 +130,7 @@ static inline s32 TrySetDogState1088_inline(struct DogObject *dog, s16 itemIndex
 }
 
 BOOL UpdateDogState1095To1101(struct DogObject *dog, s32 isDone) {
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
@@ -141,7 +141,7 @@ BOOL UpdateDogState1095To1101(struct DogObject *dog, s32 isDone) {
         return TRUE;
     }
     if (isDone != 0) {
-        if (TrySetDogState1088_inline(dog, data_02159e94->mUnk_7a) == 0) {
+        if (TrySetDogState1088_inline(dog, data_02159e94->mItemIndex) == 0) {
             SetDogState(dog, 0x43d);
             return TRUE;
         }
@@ -204,14 +204,14 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
                       &dog->mEarDragPoints[earIndex]);
     }
     AddDogStat(dog, 5, 0xa);
-    if (!(data_02159e94->mUnk_82.mFlags & 1)) {
+    if (!(data_02159e94->mTouch.mFlags & 1)) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
     }
     dog->mCounters.mUnk_1c = 0;
-    moveY = data_02159e94->mUnk_98;
-    moveX = data_02159e94->mUnk_94;
+    moveY = data_02159e94->mTouchMoveY;
+    moveX = data_02159e94->mTouchMoveX;
     if ((moveX > 0 ? moveX : -moveX) + (moveY > 0 ? moveY : -moveY) > 2) {
         dog->mCounters.mUnk_1e = 0xc;
     } else if (dog->mCounters.mUnk_1e != 0) {
@@ -224,7 +224,7 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
         SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 2));
     } else {
         dog->mWinkKind = 0;
-        dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+        dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
         SetDogNextAnim(dog, 2, 0);
         SetDogNextAnim(dog, 3, 0);
     }
@@ -236,7 +236,7 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
         SetDogState(dog, 0x43d);
         return;
     }
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     if (!IsSpongeItemInUse_inline(GetItemOrNullShort_inline(itemIndex)) &&
         !IsShowerItem_inline(GetItemOrNullShort_inline(itemIndex))) {
         return;
@@ -261,7 +261,7 @@ void UpdateDogState1104(struct DogObject *dog) {
     s32 scale;
     s32 scale2;
     s32 scaleSquared;
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     s32 moveY;
     s32 moveX;
     s32 moveTimer;
@@ -269,7 +269,7 @@ void UpdateDogState1104(struct DogObject *dog) {
     s32 stat5;
 
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mTailAimPoint, &dog->mTailTipPos);
-    dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    dog->mLookTargetPos = data_02159e94->mCamera->mCamera.mPos;
     if (dog->mNextAnimIds[0] == 0x15c && IsDogAnimAtEnd(dog) != 0) {
         SetDogNextAnim(dog, 0, 0x15d);
     }
@@ -279,21 +279,21 @@ void UpdateDogState1104(struct DogObject *dog) {
     if (IsTouchHeldNear(gDogFieldControl, &dog->mTailTipPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x802)) != 0) {
         dog->mStateValue4 = 0;
         dog->mStateValue5++;
-        dog->mStateValue6 += GetAbsValue_inline(data_02159e94->mUnk_94);
-        dog->mStateValue6 += GetAbsValue_inline(data_02159e94->mUnk_98);
+        dog->mStateValue6 += GetAbsValue_inline(data_02159e94->mTouchMoveX);
+        dog->mStateValue6 += GetAbsValue_inline(data_02159e94->mTouchMoveY);
     } else {
         dog->mStateValue4++;
     }
     AddDogStat(dog, 5, 0xa);
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
+    if ((data_02159e94->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {
         dog->mCounters.mUnk_1a = 0;
     }
     dog->mCounters.mUnk_1c = 0;
     control = data_02159e94;
-    moveY = control->mUnk_98;
-    moveX = control->mUnk_94;
+    moveY = control->mTouchMoveY;
+    moveX = control->mTouchMoveX;
     if (moveY <= 0) {
         moveY = -moveY;
     }
@@ -316,7 +316,7 @@ void UpdateDogState1104(struct DogObject *dog) {
         SetDogState(dog, 0x44d);
         return;
     }
-    itemIndex = data_02159e94->mUnk_7a;
+    itemIndex = data_02159e94->mItemIndex;
     if (!IsSpongeItemInUse_inline(GetItemOrNullShort_inline(itemIndex)) &&
         !IsShowerItem_inline(GetItemOrNullShort_inline(itemIndex))) {
         return;

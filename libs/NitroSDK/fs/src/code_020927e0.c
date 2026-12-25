@@ -27,7 +27,7 @@ void SetAllDogsRandomCueAction(void) {
     seed = time->mSecond + (clock->mTime.mHour + time->mMinute);
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
+        if (dog != NULL && GetDogSoundEmitter(dog)->mVolumeIndex < 5) {
             seed = seed * 0x10dcd + 1;
             if ((u16) ((u32) (seed << 0x10) >> 0x1f) != 0) {
                 variant = 2;
@@ -56,7 +56,7 @@ void RequestAllDogsTempoAction(void) {
     variant &= 0xff;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
+        if (dog != NULL && GetDogSoundEmitter(dog)->mVolumeIndex < 5) {
             dogVariant = variant;
             RequestDogActionIfFree(dog, 0x5a, dogVariant);
         }

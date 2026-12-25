@@ -67,7 +67,7 @@ void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint) {
     SetLayerPalette(0, paletteData);
     distance = GetDiscThrowDistance();
     framesLeft = data_02159e74->mUnk_04->mTimer;
-    totalPoints = (u16) data_02159e94->mUnk_56;
+    totalPoints = (u16) data_02159e94->mTotalPoints;
     InitNumberDisplay(&dcPoint->mNoticeNumber, 0, 0, 0x17, 2, 0xa, 1, 0);
     InitNumberDisplay(&dcPoint->mDistanceNumber, 0, 0xa, 0x1b, 2, (u16) (distance >> 0xc), 0, 0);
     roundedFrames = framesLeft + 0x3b;

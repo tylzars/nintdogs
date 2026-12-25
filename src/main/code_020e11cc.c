@@ -207,12 +207,12 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
 }
 
 void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
-    struct Unk0203b934_108 *startField;
-    struct Unk0203b934_108 *startField2;
+    struct FieldControl *startField;
+    struct FieldControl *startField2;
     s32 sound;
     s32 framesLeft;
-    struct Unk0203b934_108 *endField;
-    struct Unk0203b934_108 *endField2;
+    struct FieldControl *endField;
+    struct FieldControl *endField2;
 
     switch (task->mState) {
         case 0:
@@ -240,9 +240,9 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             task->mState = 0x302;
             task->mStateFrames = 0;
             startField = data_02159e94;
-            startField->mUnk_20 |= 1;
+            startField->mFlags |= 1;
             startField2 = data_02159e94;
-            startField2->mUnk_20 |= 2;
+            startField2->mFlags |= 2;
             RequestCurrentItemLoad();
             sound = GetAgLevelSoundId();
             if (sound >= 0) {
@@ -264,22 +264,22 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             task->mState = 0x303;
             task->mStateFrames = 0;
             endField = data_02159e94;
-            endField->mUnk_20 &= ~1;
+            endField->mFlags &= ~1;
             endField2 = data_02159e94;
-            endField2->mUnk_20 &= ~2;
+            endField2->mFlags &= ~2;
             OpenDcCountTxt();
             StopMusic(0x3c);
             MoveAreaSoundVolume(0, 0x6e, 0x78);
             SetTalkVolumePercent(0x64);
             return;
         case 0x303:
-            if (data_02159e94->mUnk_5e == 0) {
+            if (data_02159e94->mIsDiscThrown == 0) {
                 task->mStateFrames++;
             }
             if (task->mStateFrames < 0x78) {
                 return;
             }
-            RankDiscDogCompe(task->mArgs, data_02159e94->mUnk_56);
+            RankDiscDogCompe(task->mArgs, data_02159e94->mTotalPoints);
             ApplyCompeResult(task, task->mArgs);
             task->mState = 0x304;
             task->mStateFrames = 0;

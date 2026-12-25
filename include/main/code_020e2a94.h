@@ -6,7 +6,7 @@
 #include "code_02007de4.h"
 #include "screen_data_unpack.h"
 
-struct Unk0203b934_108;
+struct FieldControl;
 struct FieldModeWork;
 struct CompeFieldArgs;
 struct Unk021444acB;
@@ -34,7 +34,7 @@ struct Unk02159e9cB {
 
 extern struct Unk02159e9cB *gCompeLogo;
 
-void UpdateScriptState(struct Unk0203b934_108 *field);
+void UpdateScriptState(struct FieldControl *field);
 struct FieldModeWork *CreateCompeEndTask(NNSFndHeapHandle heap);
 void UpdateCompeEndTask(struct FieldModeWork *task);
 void NopCompeEndTaskCallback(void);

@@ -173,7 +173,7 @@ void UpdateBath(void) {
         SetBathEmitters56And57Emitting(0);
     }
     target = &steamPos;
-    *target = data_02159e94->mUnk_1c->mCamera.mPos;
+    *target = data_02159e94->mCamera->mCamera.mPos;
     camYz = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     camZz = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     camAxisZ.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;

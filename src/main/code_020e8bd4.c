@@ -65,7 +65,7 @@ static inline struct ItemObject *GetNewItemObject_inline(s32 itemIndex) {
     return itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
 }
 
-void UpdateNewItemStep(struct Unk0203b934_108 *control) {
+void UpdateNewItemStep(struct FieldControl *control) {
     struct ItemObject *object;
     s32 step;
     s32 mode;
@@ -75,14 +75,14 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
     const struct ItemPickEntry *itemIds;
     s32 itemId;
 
-    object = GetNewItemObject_inline(control->mUnk_7a);
-    step = control->mUnk_102;
+    object = GetNewItemObject_inline(control->mItemIndex);
+    step = control->mNewItemStep;
     switch (step) {
         case 0:
             if (IsBringingDogWaiting() == 0) {
                 return;
             }
-            control->mUnk_102 = 1;
+            control->mNewItemStep = 1;
             if (gFieldSetup->mUnk_00 != 0xb) {
                 OpenMessageWindow(2, 0xce5, 0, GetNewItemMessageInsert, 0);
                 return;
@@ -98,22 +98,22 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
                 case 9:
                     walkFind = GetWalkFoundItem();
                     findItemId = walkFind->mId;
-                    control->mUnk_104.mKind = walkFind->mKind;
-                    control->mUnk_104.mItemId = findItemId;
+                    control->mNewItem.mKind = walkFind->mKind;
+                    control->mNewItem.mItemId = findItemId;
                     CollectWalkFind();
                     break;
                 case 0xb:
                     partner = gNetPartnerData;
-                    control->mUnk_104 = partner->mItem;
+                    control->mNewItem = partner->mItem;
                     break;
                 default:
                     itemIds = GetItemBoxContents(object);
                     itemId = itemIds->mId;
-                    control->mUnk_104.mKind = itemIds->mKind;
-                    control->mUnk_104.mItemId = itemId;
+                    control->mNewItem.mKind = itemIds->mKind;
+                    control->mNewItem.mItemId = itemId;
                     break;
             }
-            control->mUnk_102 = 2;
+            control->mNewItemStep = 2;
             OpenMessageWindow(2, 0xce7, 0, GetNewItemMessageInsert, 0);
             EmitItemBoxOpenEffects(object);
             ResetFieldItem(control);
@@ -121,7 +121,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             return;
         case 2:
             if (gMessageWindow->mIsClosed != 0) {
-                control->mUnk_102 = 3;
+                control->mNewItemStep = 3;
             }
             return;
         case 3:
@@ -134,10 +134,10 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             StartFieldLeave(control, 0);
             FinishDogBringing();
             if (gFieldSetup->mUnk_00 != 0xb) {
-                AddItem(&control->mUnk_104.mKind, 1);
+                AddItem(&control->mNewItem.mKind, 1);
             }
-            control->mUnk_104.mKind = -1;
-            control->mUnk_104.mItemId = -1;
+            control->mNewItem.mKind = -1;
+            control->mNewItem.mItemId = -1;
             if (gFieldSetup->mUnk_00 == 9) {
                 return;
             }
@@ -148,10 +148,10 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
     }
 }
 
-void UpdateNewItemFieldState(struct Unk0203b934_108 *control) {
+void UpdateNewItemFieldState(struct FieldControl *control) {
     s32 phase;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             TryFinishFieldEnter(control);
@@ -182,19 +182,19 @@ u16 *GetVoiceMessageInsert(s32 tag, s32 a1) {
     return text;
 }
 
-void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control) {
+void UpdateVoiceMessageFieldState(struct FieldControl *control) {
     s32 phase;
     s32 step;
 
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         case 0:
             if (TryFinishFieldEnter(control) != 0) {
-                control->mUnk_2a = 0;
+                control->mRunStep = 0;
             }
             return;
         case 1:
-            step = control->mUnk_2a;
+            step = control->mRunStep;
             switch (step) {
                 default:
                     return;
@@ -202,7 +202,7 @@ void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control) {
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    control->mUnk_2a = 1;
+                    control->mRunStep = 1;
                     OpenMessageWindow(2, 0xcfc, NULL, GetVoiceMessageInsert, NULL);
                     PlayMessageVoice();
                     return;
@@ -220,7 +220,7 @@ void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control) {
             if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            control->mUnk_2a = 0;
+            control->mRunStep = 0;
             EnterNextFieldState(control);
             return;
         case 2:
@@ -349,7 +349,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
     return text;
 }
 
-void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
+void UpdateWalkMeetFieldState(struct FieldControl *control) {
     s32 guestSlot;
     s16 i;
     struct Unk020d9938C *slot;
@@ -358,8 +358,8 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
     s32 step;
     s32 relation;
     s32 record;
-    struct Unk0203b934_108 *fieldControl;
-    struct Unk0203b934_108 *inputControl;
+    struct FieldControl *fieldControl;
+    struct FieldControl *inputControl;
     s32 finished;
     s32 keepPress;
     s32 firstResult;
@@ -377,7 +377,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
         }
         slot++;
     }
-    phase = control->mUnk_2e;
+    phase = control->mStep;
     switch (phase) {
         default:
         case 2:
@@ -389,7 +389,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
             OpenMessageWindow(2, 0xd48, 0, GetWalkMeetMessageInsert, 0);
             return;
         case 1:
-            step = control->mUnk_108;
+            step = control->mWalkMeetStep;
             switch (step) {
                 case 0:
                     if (gMessageWindow->mIsClosed == 0) {
@@ -410,8 +410,8 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                             OpenMessageWindow(2, 0xd4b, NULL, GetWalkMeetMessageInsert, NULL);
                             break;
                     }
-                    control->mUnk_108 = 1;
-                    control->mUnk_30 = 0;
+                    control->mWalkMeetStep = 1;
+                    control->mStateFrames = 0;
                     record = gWalkData->mNpcRecordIndices[0];
                     PickNpcMessage(&message, record, GetDogObject(gFieldSetup->mUnk_0e));
                     OpenMessageWindow(7, message.mMessageId, message.mVariant, GetNpcMessageTagText, 0);
@@ -420,25 +420,25 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    control->mUnk_108 = 2;
-                    control->mUnk_30 = 0;
+                    control->mWalkMeetStep = 2;
+                    control->mStateFrames = 0;
                     fieldControl = data_02159e94;
-                    fieldControl->mUnk_20 |= 1;
+                    fieldControl->mFlags |= 1;
                     inputControl = data_02159e94;
-                    inputControl->mUnk_20 |= 2;
+                    inputControl->mFlags |= 2;
                     return;
                 case 2:
-                    control->mUnk_108 = 3;
-                    control->mUnk_30 = 0;
+                    control->mWalkMeetStep = 3;
+                    control->mStateFrames = 0;
                     gConsole->mKeep.mBackButtonBlocked = 0;
                     StartKeepBackSlideIn();
                     return;
                 case 3:
                     finished = 0;
                     keepPress = gConsole->mKeepPressDone;
-                    if (IsDogMeetResultOpen() == 0 && control->mUnk_10a == 3) {
-                        control->mUnk_10a = CloseDogMeetResult();
-                        firstResult = control->mUnk_10a;
+                    if (IsDogMeetResultOpen() == 0 && control->mMeetResult == 3) {
+                        control->mMeetResult = CloseDogMeetResult();
+                        firstResult = control->mMeetResult;
                         switch (firstResult) {
                             case 1:
                                 break;
@@ -452,8 +452,8 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                                 break;
                         }
                     }
-                    control->mUnk_30++;
-                    if (control->mUnk_30 >= 0x708) {
+                    control->mStateFrames++;
+                    if (control->mStateFrames >= 0x708) {
                         finished = 1;
                     } else if (keepPress == 1) {
                         finished = 1;
@@ -461,11 +461,11 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                     if (finished == 0) {
                         return;
                     }
-                    control->mUnk_108 = 4;
-                    control->mUnk_30 = 0;
-                    if (control->mUnk_10a == 3) {
-                        control->mUnk_10a = CloseDogMeetResult();
-                        lateResult = control->mUnk_10a;
+                    control->mWalkMeetStep = 4;
+                    control->mStateFrames = 0;
+                    if (control->mMeetResult == 3) {
+                        control->mMeetResult = CloseDogMeetResult();
+                        lateResult = control->mMeetResult;
                         switch (lateResult) {
                             case 1:
                                 break;
@@ -480,8 +480,8 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                         }
                     }
                     StartKeepBackSlideOut();
-                    AddWalkMeetStepGain(control->mUnk_10a);
-                    meetResult = control->mUnk_10a;
+                    AddWalkMeetStepGain(control->mMeetResult);
+                    meetResult = control->mMeetResult;
                     switch (meetResult) {
                         default:
                             return;
@@ -498,9 +498,9 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                     break;
                 case 4:
                     if (gMessageWindow->mIsClosed != 0) {
-                        control->mUnk_2e = 2;
-                        control->mUnk_30 = 0;
-                        control->mUnk_100 = 2;
+                        control->mStep = 2;
+                        control->mStateFrames = 0;
+                        control->mExitCode = 2;
                     }
                     return;
                 default:

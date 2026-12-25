@@ -426,12 +426,12 @@ struct FieldModeWork *CreateCompeEndTask(NNSFndHeapHandle heap) {
     return task;
 }
 
-void UpdateScriptState(struct Unk0203b934_108 *field) {
+void UpdateScriptState(struct FieldControl *field) {
     s32 step;
     s32 page;
-    struct Unk0203b934_108 *flagField;
+    struct FieldControl *flagField;
 
-    step = field->mUnk_2e;
+    step = field->mStep;
     switch (step) {
         default:
             return;
@@ -446,7 +446,7 @@ void UpdateScriptState(struct Unk0203b934_108 *field) {
             switch (page) {
                 case 1:
                     flagField = data_02159e94;
-                    flagField->mUnk_20 |= 2;
+                    flagField->mFlags |= 2;
                     RequestFieldState(field, 4);
                     StartFieldLeave(field, 0);
                     CloseScriptScene();

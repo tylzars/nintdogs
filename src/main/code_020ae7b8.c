@@ -258,8 +258,8 @@ void UpdateRopeItemPoints(struct ItemObject *item) {
         }
     }
     for (point = 1; point < 0xa; point++) {
-        swipeY = data_02159e94->mUnk_98;
-        swipeX = data_02159e94->mUnk_94;
+        swipeY = data_02159e94->mTouchMoveY;
+        swipeX = data_02159e94->mTouchMoveX;
         if (swipeY <= 0) {
             swipeY = -swipeY;
         }

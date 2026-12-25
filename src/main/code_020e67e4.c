@@ -145,7 +145,7 @@ void FinishDogShow(struct DogShowModeWork *work) {
 }
 
 void UpdateDogShowModeWork(struct DogShowModeWork *work) {
-    struct Unk0203b934_108 *control;
+    struct FieldControl *control;
     void *dog;
 
     switch (work->mState) {
@@ -179,7 +179,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             work->mState = 0x803;
             work->mStateFrames = 0;
             control = data_02159e94;
-            control->mUnk_20 |= 2;
+            control->mFlags |= 2;
             SetSelectedDog(gFieldSetup->mUnk_0e);
             StartDogShowRound(work);
             return;

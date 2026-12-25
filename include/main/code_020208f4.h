@@ -11,8 +11,8 @@
 struct GroupNode;
 struct Trick;
 
-struct Unk02023674B;
-struct Unk02138ed4;
+struct ActionTrick;
+struct ActionTrickTable;
 
 struct Unk020208f4M {
     /* 0 */ u8 mUnk_00[3];
@@ -662,7 +662,7 @@ void SetDogLookAtTarget(struct DogObject *dog);
 void SetDogLookTargetAhead(struct DogObject *dog);
 void SetDogCurrentSpeeds(struct DogObject *dog);
 void EnterChangedDogState(struct DogObject *dog);
-struct Unk02023674B *LookupActionTrick(u32 trickId, s32 variant);
+struct ActionTrick *LookupActionTrick(u32 trickId, s32 variant);
 s32 GetDogActionTrickId(struct DogObject *dog);
 
 void EnterDogState15(struct DogObject *dog);
@@ -1815,7 +1815,7 @@ void ReserveFocusDogIfNone(s32 dogIndex);
 void SetFocusDogIfNone(s32 dogIndex);
 s32 GetReservedFocusDogIndex(void);
 s32 GetFocusDogIndex(void);
-struct Unk0203b934_108 *GetFieldControl();
+struct FieldControl *GetFieldControl();
 void ClearDogPointer(s32 dogIndex);
 void *GetDogLoader(s32 dogIndex);
 BOOL IsGuestDog(s32 dogIndex);
