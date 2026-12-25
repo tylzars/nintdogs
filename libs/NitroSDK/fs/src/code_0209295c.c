@@ -22,6 +22,7 @@ static inline u8 GetBandLevel2_inline(u8 *levels, s32 band) {
     return levels[band / 2] & 0xf;
 }
 
+// Scores how well two voice patterns match at the best of a few frame shifts, 0 = no match
 s32 CompareVoiceBands(struct VoicePattern *input, struct VoicePattern *entry) {
     s32 frame;
     s32 shift;

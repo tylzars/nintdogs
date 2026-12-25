@@ -12,7 +12,7 @@ struct KennelTopScene {
     /* 1c18 */ s16 mTouchX;
     /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xc8];
-    /* 1ce4 */ s32 mGreetingShown;
+    /* 1ce4 */ BOOL mGreetingShown;
 };
 
 extern struct SceneHandlers gKennelTopSceneHandlers;

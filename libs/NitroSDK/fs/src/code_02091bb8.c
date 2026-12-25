@@ -191,7 +191,7 @@ void RequestAllDogsSubAnim3(void) {
     }
 }
 
-s32 GetAmbientSeqNo(s32 column) {
+s32 GetAmbientSeqNo(s32 timeOfDay) {
     s32 areaId;
     struct RTCDate *date;
     const struct TimeOfDaySeqNos *row;
@@ -230,7 +230,7 @@ s32 GetAmbientSeqNo(s32 column) {
                 break;
         }
     }
-    return row->mSeqNos[column];
+    return row->mSeqNos[timeOfDay];
 }
 
 s32 GetAmbientSeqArcNo(void) {

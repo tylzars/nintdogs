@@ -398,29 +398,26 @@ void UpdateMusicDogNotes(void) {
     s32 oldNote;
     void *dog;
     s32 note;
-    s16 *noteOut;
 
     music = &gMusic;
-    if (music->mIsReactionLimited != 0) {
+    if (music->mIsReactionLimited) {
         return;
     }
     if (music->mMusicHandle == NULL) {
         return;
     }
-    noteOut = &music->mLastSeqVariables;
     for (dogNo = 0; dogNo < 3; dogNo++) {
-        oldNote = (&music->mLastSeqVariables)[dogNo];
-        NNS_SndPlayerReadVariable(&music->mMusicHandle, dogNo, noteOut);
-        note = (&music->mLastSeqVariables)[dogNo];
+        oldNote = music->mLastSeqVariables[dogNo];
+        NNS_SndPlayerReadVariable(&music->mMusicHandle, dogNo, &music->mLastSeqVariables[dogNo]);
+        note = music->mLastSeqVariables[dogNo];
         if (oldNote != note && note > 0 && (dog = GetDogObject(dogNo)) != NULL) {
-            RequestDogNoteEvent(dog, (&music->mLastSeqVariables)[dogNo] + DOG_NOTE_MIN);
+            RequestDogNoteEvent(dog, music->mLastSeqVariables[dogNo] + DOG_NOTE_MIN);
         }
-        noteOut++;
     }
 }
 
 // moves the volume of the tracks in the mask over a number of frames
-void MoveMusicTrackVolume(void *handle, s32 trackMask, s32 volume, s32 frames) {
+void MoveMusicTrackVolume(struct NNSSndSeqPlayer **handle, s32 trackMask, s32 volume, s32 frames) {
     struct MusicWork *music;
     s16 track;
     u32 trackBit;
@@ -472,7 +469,7 @@ void InitMusic(void) {
     music->mFadeFrameCount = 0;
     music->mIsFading = FALSE;
     for (dog = 0; dog < 3; dog++) {
-        (&music->mLastSeqVariables)[dog] = -1;
+        music->mLastSeqVariables[dog] = -1;
     }
     music->mMusicVolumePercent = 0x64;
     music->mUnmutePercent = 0x64;
@@ -494,7 +491,7 @@ void InitMusic(void) {
     music->mIsScratchRequested = FALSE;
     music->mPitchCentTable = NULL;
     music->mSilentFrames = 0;
-    music->mIsReactionLimited = 0;
+    music->mIsReactionLimited = FALSE;
     music->mPausedSeqPos = -1;
     music->mIsLoweredForVoice = FALSE;
     music->mMovingTrackMask = 0;
@@ -724,12 +721,12 @@ BOOL SetMusicMode(s16 mode) {
                 isTrack3On = state->mIsTrack3On;
                 if (isTrack3On || state->mIsTrack5On) {
                     if (isTrack3On) {
-                        MoveMusicTrackVolume(music, MUSIC_TRACK_WALK_STOP, 0, 0x3c);
+                        MoveMusicTrackVolume(&music->mMusicHandle, MUSIC_TRACK_WALK_STOP, 0, 0x3c);
                         NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0x100);
                         state->mIsTrack3On = FALSE;
                     }
                     if (state->mIsTrack5On) {
-                        MoveMusicTrackVolume(music, MUSIC_TRACK_WALK_ITEM, 0, 0x3c);
+                        MoveMusicTrackVolume(&music->mMusicHandle, MUSIC_TRACK_WALK_ITEM, 0, 0x3c);
                         NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0x100);
                         SetSndTrackParam1a(&music->mMusicHandle, 0x7ca2, 0);
                         state->mIsTrack5On = FALSE;
@@ -741,13 +738,13 @@ BOOL SetMusicMode(s16 mode) {
             case MUSIC_MODE_WALK_RANDOM_STOP:
             case MUSIC_MODE_WALK_MARK_STOP:
                 state->mMode = mode;
-                MoveMusicTrackVolume(music, MUSIC_TRACK_WALK_STOP, 0x7f, 0x3c);
+                MoveMusicTrackVolume(&music->mMusicHandle, MUSIC_TRACK_WALK_STOP, 0x7f, 0x3c);
                 NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0xf0);
                 state->mIsTrack3On = TRUE;
                 return TRUE;
             case MUSIC_MODE_WALK_ITEM:
                 state->mMode = mode;
-                MoveMusicTrackVolume(music, MUSIC_TRACK_WALK_ITEM, 0x7f, 0x3c);
+                MoveMusicTrackVolume(&music->mMusicHandle, MUSIC_TRACK_WALK_ITEM, 0x7f, 0x3c);
                 NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0xe6);
                 SetSndTrackParam1a(&music->mMusicHandle, 0x7ca2, 0x46);
                 state->mIsTrack5On = TRUE;
@@ -960,7 +957,7 @@ BOOL RequestItemMusic(s32 seqNo) {
         NNS_SndPlayerStopSeq(handle, 0);
     } else if (!music->mIsItemMusicOn) {
         for (dog = 0; dog < 3; dog++) {
-            (&music->mLastSeqVariables)[dog] = -1;
+            music->mLastSeqVariables[dog] = -1;
         }
         music->mItemMusicSeqNo = seqNo;
         music->mIsItemMusicOn = TRUE;
@@ -1107,8 +1104,7 @@ void StartRecordSoundAt(s32 kind, s32 position) {
 
     music = &gMusic;
     seqNo = gItemSoundKinds[kind]->mSeqNo;
-    dogNo = 0;
-    music->mIsReactionLimited = dogNo;
+    music->mIsReactionLimited = FALSE;
     music->mRecordSeqPos = position;
     if (seqNo == 0x12) {
         if (GetVoiceStatus() != -0xb) {
@@ -1120,7 +1116,7 @@ void StartRecordSoundAt(s32 kind, s32 position) {
         if (position > 0x3b) {
             RequestRecordDogAction();
         } else {
-            for (; dogNo < 3; dogNo++) {
+            for (dogNo = 0; dogNo < 3; dogNo++) {
                 dog = GetDogObject(dogNo);
                 if (dog != NULL) {
                     RequestDogSoundReaction(dog);
@@ -1180,7 +1176,7 @@ BOOL RestartRecordSound(void) {
     music = &gMusic;
     volume = music->mMusicVolume;
     kind = gItemSoundWork.mRecordKind;
-    music->mIsReactionLimited = 1;
+    music->mIsReactionLimited = TRUE;
     isStarted = StartRecordSound(kind, 0, volume);
     if (gSoundWork.mIsMuted) {
         MoveMusicPercent_inline2(0, 0);

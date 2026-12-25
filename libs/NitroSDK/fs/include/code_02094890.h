@@ -39,7 +39,7 @@ struct VoiceDictionary {
 extern u32 gVoiceGroupSize;
 extern NNSFndHeapHandle gVoiceHeap;
 extern struct VoiceEntry *gVoiceInput;
-extern s32 gIsVoiceMatcherReady;
+extern BOOL gIsVoiceMatcherReady;
 
 void InitVoiceMatcher(void *buffer, u32 size);
 BOOL CreateVoiceDictionary(struct VoiceDictionary **dictionary, u32 entryCount);

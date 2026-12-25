@@ -359,6 +359,18 @@ void SetupShopSceneMain(struct ShopScene *scene) {
     scene->mStateFrames = 0;
 }
 
+static inline BOOL IsMessageWindowSliding_inline(void) {
+    BOOL isSliding;
+    s32 windowState;
+
+    isSliding = TRUE;
+    windowState = gMessageWindow->mState;
+    if (windowState != MESSAGE_WINDOW_STATE_SLIDE_IN && windowState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
+        isSliding = FALSE;
+    }
+    return isSliding;
+}
+
 void UpdateShopSceneMain(struct ShopScene *scene) {
     s32 state;
     struct ShopParams *params;
@@ -374,8 +386,6 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
     s32 choiceOrIndex;
     s32 random;
     s32 backKind;
-    BOOL isSliding;
-    s32 windowState;
 
     state = scene->mState;
     params = &scene->mShopParams;
@@ -509,12 +519,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             }
             break;
         case SHOP_STATE_WAIT_WINDOW:
-            isSliding = TRUE;
-            windowState = gMessageWindow->mState;
-            if (windowState != MESSAGE_WINDOW_STATE_SLIDE_IN && windowState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
-                isSliding = FALSE;
-            }
-            if (isSliding) {
+            if (IsMessageWindowSliding_inline()) {
                 return;
             }
             SetKeepTouchEnabled(TRUE);
@@ -554,9 +559,6 @@ void SetupShopSceneEnter(struct ShopScene *scene) {
 }
 
 void UpdateShopSceneEnter(void) {
-    BOOL isSliding;
-    s32 windowState;
-
     switch (gConsole->mPrevScene - 0x18) {
         case 0:
             if (!IsCircleWipeDone()) {
@@ -569,12 +571,7 @@ void UpdateShopSceneEnter(void) {
             if (!IsCircleWipeDone()) {
                 return;
             }
-            isSliding = TRUE;
-            windowState = gMessageWindow->mState;
-            if (windowState != MESSAGE_WINDOW_STATE_SLIDE_IN && windowState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
-                isSliding = FALSE;
-            }
-            if (isSliding) {
+            if (IsMessageWindowSliding_inline()) {
                 return;
             }
             FinishConsoleSceneEnter();
@@ -762,25 +759,14 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
                             struct LabelLayout *labelLayout) {
     s32 boxIndex;
     struct ShopParams *params;
-    s32 found;
+    BOOL isOwned;
     s32 entryIndex;
     struct OwnedItem *entry;
     s32 ownedCount;
     s32 ownedTens;
     s32 dogNumber;
-    s32 currentDog;
-    struct ShopParams *priceParams;
-    s32 price;
-    s32 quantity;
-    BOOL canAdd;
-    s32 buyQuantity;
     s32 startQuantity;
     s32 tens;
-    struct ShopParams *shownParams;
-    s32 shownPrice;
-    s32 sellQuantity;
-    BOOL canAddMore;
-    s32 moreBuyQuantity;
     u16 ownedText[4];
     u16 noneText[4];
     u16 quantityText[6];
@@ -808,68 +794,50 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
     }
     PrintTextBox(0, labelLayout, scene->mTextBoxes[4].mCell, scene->mTextBoxes[4].mLabel,
                  CopyConsoleMessage(2, 1, 0x2328, 0));
-    found = 0;
-    for (entryIndex = found; entryIndex < 0xc8; entryIndex++) {
+    isOwned = FALSE;
+    for (entryIndex = 0; entryIndex < 0xc8; entryIndex++) {
         entry = GetItemSlot((s16) entryIndex);
         if (entry->mKind == params->mItemKind && entry->mId == params->mItemId) {
-            found = 1;
+            isOwned = TRUE;
             scene->mOwnedCount = entry->mCount;
             if (params->mItemGroup == 4) {
-                dogNumber = 0;
-                while (dogNumber < CountDogs()) {
-                    currentDog = dogNumber;
-                    dogNumber++;
-                    if (entry->mId == GetNthHomeDog(currentDog)->mWornItemId) {
+                for (dogNumber = 0; dogNumber < CountDogs(); dogNumber++) {
+                    if (entry->mId == GetNthHomeDog(dogNumber)->mWornItemId) {
                         scene->mOwnedCount--;
                     }
                 }
             }
             ownedCount = scene->mOwnedCount;
             ownedTens = ownedCount / 0xa;
-            ownedText[0] = 0x78;
-            ownedText[1] = ownedTens % 0xa + 0x30;
+            ownedText[0] = 'x';
+            ownedText[1] = ownedTens % 0xa + '0';
             ownedText[3] = 0;
-            ownedText[2] = ownedCount % 0xa + 0x30;
+            ownedText[2] = ownedCount % 0xa + '0';
             ClearTextBoxByKey(0, scene->mTextBoxes[5].mCell);
             PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[5].mCell,
                                    scene->mTextBoxes[5].mLabel, ownedText, 7);
             break;
         }
     }
-    if (found == 0) {
-        noneText[0] = 0x78;
+    if (!isOwned) {
+        noneText[0] = 'x';
         noneText[3] = 0;
-        noneText[1] = 0x30;
-        noneText[2] = 0x30;
+        noneText[1] = '0';
+        noneText[2] = '0';
         ClearTextBoxByKey(0, scene->mTextBoxes[5].mCell);
         PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[5].mCell,
                                scene->mTextBoxes[5].mLabel, noneText, 7);
     }
     scene->mQuantity = 0;
-    priceParams = &scene->mShopParams;
-    price = GetShopPrice(FindItem(priceParams->mItemKind, priceParams->mItemId), scene->mShopParams.mShopKind);
-    if (scene->mShopParams.mShopKind == SHOP_KIND_RECYCLE) {
-        quantity = scene->mQuantity;
-        canAdd = FALSE;
-        if (quantity < scene->mOwnedCount && (quantity + 1) * price + scene->mMoney <= MONEY_MAX) {
-            canAdd = TRUE;
-        }
-    } else {
-        buyQuantity = scene->mQuantity;
-        canAdd = FALSE;
-        if (buyQuantity < 0x63 - scene->mOwnedCount && scene->mMoney >= (buyQuantity + 1) * price) {
-            canAdd = TRUE;
-        }
-    }
-    if (canAdd) {
+    if (CanAddShopQuantity(scene)) {
         scene->mQuantity++;
     }
     startQuantity = scene->mQuantity;
     tens = startQuantity / 0xa;
-    quantityText[0] = 0x78;
-    quantityText[1] = tens % 0xa + 0x30;
+    quantityText[0] = 'x';
+    quantityText[1] = tens % 0xa + '0';
     quantityText[3] = 0;
-    quantityText[2] = startQuantity % 0xa + 0x30;
+    quantityText[2] = startQuantity % 0xa + '0';
     ClearTextBoxByKey(0, scene->mTextBoxes[3].mCell);
     PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[3].mCell,
                            scene->mTextBoxes[3].mLabel, quantityText, 7);
@@ -879,22 +847,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
     SetCellVisible(CELL_LAYER_SUB, 5, FALSE);
     SetCellVisible(CELL_LAYER_SUB, 6, FALSE);
     SetCellVisible(CELL_LAYER_SUB, 7, FALSE);
-    shownParams = &scene->mShopParams;
-    shownPrice = GetShopPrice(FindItem(shownParams->mItemKind, shownParams->mItemId), scene->mShopParams.mShopKind);
-    if (scene->mShopParams.mShopKind == SHOP_KIND_RECYCLE) {
-        sellQuantity = scene->mQuantity;
-        canAddMore = FALSE;
-        if (sellQuantity < scene->mOwnedCount && (sellQuantity + 1) * shownPrice + scene->mMoney <= MONEY_MAX) {
-            canAddMore = TRUE;
-        }
-    } else {
-        moreBuyQuantity = scene->mQuantity;
-        canAddMore = FALSE;
-        if (moreBuyQuantity < 0x63 - scene->mOwnedCount && scene->mMoney >= (moreBuyQuantity + 1) * shownPrice) {
-            canAddMore = TRUE;
-        }
-    }
-    if (!canAddMore) {
+    if (!CanAddShopQuantity(scene)) {
         SetCellVisible(CELL_LAYER_SUB, 6, TRUE);
     }
     if (scene->mQuantity <= 0) {

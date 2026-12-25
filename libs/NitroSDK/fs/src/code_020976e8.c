@@ -204,7 +204,7 @@ s32 EncodeVoiceSamples(s16 *samples, s8 *codes, u32 sampleCount, struct VoiceCod
         } else {
             *codes++ = (code << 4) & 0xf0 | lowCode;
         }
-        isHighNibble = !isHighNibble ? TRUE : FALSE;
+        isHighNibble = !isHighNibble;
         sampleCount--;
     }
     if (isHighNibble) {
@@ -222,26 +222,17 @@ s32 DecodeVoiceSamples(s8 *codes, s16 *samples, s32 sampleCount, struct VoiceCod
     s32 code;
     s32 step;
     s32 prediction;
-    s32 minSample;
-    s32 unusedFirst;
-    s32 unusedSecond;
-    s32 maxStepIndex;
     s32 indexDelta;
     s32 delta;
     s32 stepIndex;
     s32 byte;
     s32 halfBit;
-    s32 savedHalfBit;
 
     stepIndex = state->mStepIndex;
     byteCount = sampleCount << 1;
     prediction = state->mPrediction;
     step = gVoiceStepSizes[stepIndex];
     isHighNibble = FALSE;
-    minSample = -0x8000;
-    unusedFirst = 0;
-    unusedSecond = 0;
-    maxStepIndex = VOICE_STEP_INDEX_MAX;
     for (; sampleCount != 0; samples++) {
         if (!isHighNibble) {
             byte = *codes;
@@ -251,11 +242,7 @@ s32 DecodeVoiceSamples(s8 *codes, s16 *samples, s32 sampleCount, struct VoiceCod
             code = (byte >> 4) & 0xf;
         }
         indexDelta = gVoiceStepIndexDeltas[code];
-        if (!isHighNibble) {
-            isHighNibble = TRUE;
-        } else {
-            isHighNibble = FALSE;
-        }
+        isHighNibble = !isHighNibble;
         signBit = code & 8;
         stepIndex += indexDelta;
         if (stepIndex < 0) {
@@ -280,7 +267,6 @@ s32 DecodeVoiceSamples(s8 *codes, s16 *samples, s32 sampleCount, struct VoiceCod
         } else {
             prediction += delta;
         }
-        savedHalfBit = halfBit;
         if (prediction > 0x7fff) {
             prediction = 0x7fff;
         } else if (prediction < -0x8000) {

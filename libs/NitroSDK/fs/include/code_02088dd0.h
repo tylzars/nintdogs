@@ -73,7 +73,7 @@ void LoadSoundGroup(s32 groupNo, void *heap);
 void LoadAreaSound(s32 areaId);
 void StartScreenSound(s32 kind);
 void UpdateSound(void);
-s32 SaveSoundHeapLevel(s32 level);
+BOOL SaveSoundHeapLevel(s32 level);
 BOOL RestoreSoundHeapLevel(s32 level);
 void ResetSoundSubHeap(void);
 s32 NopSound(void);

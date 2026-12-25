@@ -113,22 +113,12 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     scene->mTouchY = touchY;
 }
 
-static inline BOOL CanAddShopQuantity(struct ShopDetailScene *scene) {
-    struct ShopParams *params = &scene->mShopParams;
-    s32 price = GetShopPrice(FindItem(params->mItemKind, params->mItemId), params->mShopKind);
-
-    if (params->mShopKind == SHOP_KIND_RECYCLE) {
-        return scene->mQuantity < scene->mOwnedCount && (scene->mQuantity + 1) * price + scene->mMoney <= MONEY_MAX;
-    }
-    return scene->mQuantity < 0x63 - scene->mOwnedCount && scene->mMoney >= (scene->mQuantity + 1) * price;
-}
-
 void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     struct ItemEntry *item;
     s32 rect;
     s32 pressedOrBlocked;
     BOOL isHeld;
-    enum { K0 } one;
+    enum { CHANGED_NONE } changedValue;
     s32 price;
     s32 changed;
     s32 i;
@@ -136,7 +126,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     s32 k;
     s32 stepsLeft;
     struct ShopParams *params;
-    s32 *singleItem;
+    BOOL *singleItem;
     struct ItemEntry *shownItem;
     s32 buttonCell;
     struct QuantityText quantityText;
@@ -160,7 +150,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     }
     switch (scene->mRepeatStep) {
         case SHOP_REPEAT_NONE:
-            if (pressedOrBlocked != 0) {
+            if (pressedOrBlocked) {
                 if (rect == 0) {
                     if (CanAddShopQuantity(scene)) {
                         scene->mQuantity++;
@@ -188,9 +178,9 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
             if (isHeld && rect == 0) {
                 scene->mHeldFrames++;
                 if (scene->mHeldFrames > 0x5a) {
-                    for (i = 0xa - scene->mQuantity % 0xa, one = 1; i > 0 && CanAddShopQuantity(scene); i--) {
+                    for (i = 0xa - scene->mQuantity % 0xa, changedValue = 1; i > 0 && CanAddShopQuantity(scene); i--) {
                         scene->mQuantity++;
-                        changed = one;
+                        changed = changedValue;
                     }
                     scene->mRepeatStep = SHOP_REPEAT_ADD_TEN;
                 } else if (scene->mHeldFrames > 0x1e) {
@@ -236,10 +226,10 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                 scene->mHeldFrames++;
                 if ((scene->mHeldFrames - 0x5a) % 0xf == 0) {
                     k = 0xa;
-                    one = 1;
+                    changedValue = 1;
                     for (; k > 0 && CanAddShopQuantity(scene); k--) {
                         scene->mQuantity++;
-                        changed = one;
+                        changed = changedValue;
                     }
                 }
                 SetCellVisible(CELL_LAYER_SUB, 4, TRUE);
@@ -264,13 +254,13 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
             }
             break;
     }
-    if (changed != 0) {
+    if (changed) {
         s32 quantity = scene->mQuantity;
         s32 sound = 0;
 
-        quantityText.mTimesSign = 0x78;
-        quantityText.mTens = quantity / 0xa % 0xa + 0x30;
-        quantityText.mOnes = quantity % 0xa + 0x30;
+        quantityText.mTimesSign = 'x';
+        quantityText.mTens = quantity / 0xa % 0xa + '0';
+        quantityText.mOnes = quantity % 0xa + '0';
         quantityText.mEnd = sound;
         ClearTextBoxByKey(sound, scene->mTextBoxes[3].mCell);
         PrintTextBoxFixedPitch(sound, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[3].mCell,
@@ -305,7 +295,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     if (params->mShopKind != SHOP_KIND_RECYCLE) {
         pressedOrBlocked |= scene->mMoney < GetShopPrice(shownItem, params->mShopKind);
     }
-    buttonCell = *singleItem == 0 ? 0xa : 3;
+    buttonCell = !*singleItem ? 0xa : 3;
     SetCellVisible(CELL_LAYER_SUB, buttonCell, pressedOrBlocked);
 }
 
@@ -435,7 +425,7 @@ struct SceneHandlers gShopDetailSceneHandlers = {0,
 void InitShopDetailScene(struct ShopDetailScene *scene) {
     struct ShopParams *params;
     s32 itemKind;
-    s32 *singleItem;
+    BOOL *singleItem;
     s32 itemId;
     s16 *dogIndex;
     const struct ShopDetailFileNames *fileNames;
@@ -461,7 +451,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     u16 *labelText;
     u16 *otherLabelText;
     s32 shownKind;
-    s32 *singleItemPtr;
+    BOOL *singleItemPtr;
     struct ShopParams *shownParams;
     struct ItemEntry *shownItem;
     s32 quantity;
@@ -577,7 +567,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     SetConsoleMessageFile(2, 1, MESSAGE_FILE_SHOP);
     scene->mMoney = GetMoney();
     ResetTextBoxes();
-    if (*singleItem == 0) {
+    if (!*singleItem) {
         InitShopDetailQuantity(scene, nceData, cellLayout, labelLayout);
     } else {
         InitShopDetailSingle(scene, nceData, cellLayout);
@@ -633,13 +623,13 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     singleItemPtr = &scene->mSingleItem;
     shownItem = FindItem(shownParams->mItemKind, shownParams->mItemId);
     quantity = scene->mQuantity;
-    value = quantity == 0 ? 1 : 0;
+    value = quantity == 0;
     tradeKind = shownParams->mShopKind;
     if (tradeKind != SHOP_KIND_RECYCLE) {
         isShort = scene->mMoney < GetShopPrice(shownItem, tradeKind);
         value |= isShort;
     }
-    buttonCell = *singleItemPtr == 0 ? 0xa : 3;
+    buttonCell = !*singleItemPtr ? 0xa : 3;
     SetCellVisible(CELL_LAYER_SUB, buttonCell, value);
     HideKeepBackAndNumber();
     ShowMoneyCounter();

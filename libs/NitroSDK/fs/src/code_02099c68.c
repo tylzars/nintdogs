@@ -15,17 +15,17 @@ u32 gShopRandomSeed;
 u32 gMicMidBandFrames;
 
 s32 FindItemIndexById(struct ItemEntry *items, s32 count, s32 itemId) {
-    s32 found;
+    s32 foundIndex;
     s32 i;
 
-    found = -1;
+    foundIndex = -1;
     for (i = 0; i < count; i++) {
         if (itemId == items[i].mId) {
-            found = i;
+            foundIndex = i;
             break;
         }
     }
-    return found;
+    return foundIndex;
 }
 
 static inline u16 RollRandom_inline(s32 limit) {
@@ -85,7 +85,7 @@ BOOL HasSeveralOfItem(struct ItemEntry *item) {
     return found;
 }
 
-s32 GetNthHomeDogSlot(s32 rank) {
+static inline s32 FindNthHomeDogSlot_inline(s32 rank) {
     s16 count;
     s16 slot;
 
@@ -101,28 +101,23 @@ s32 GetNthHomeDogSlot(s32 rank) {
     return slot;
 }
 
+s32 GetNthHomeDogSlot(s32 rank) {
+    return FindNthHomeDogSlot_inline(rank);
+}
+
 struct DogSaveData *GetNthHomeDog(s32 rank) {
     struct DogSaveData *dog;
-    s16 count;
-    s16 slot;
+    s32 slot;
 
     dog = NULL;
-    count = 0;
-    slot = -1;
-    do {
-        for (slot++; slot < 3 && GetDog(slot)->mBreed == 0xffff; slot++) {
-        }
-    } while (count++ < rank);
-    if (slot >= 3) {
-        slot = -1;
-    }
+    slot = FindNthHomeDogSlot_inline(rank);
     if (slot >= 0) {
         dog = GetDog(slot);
     }
     return dog;
 }
 
-s32 GetNthHotelDogSlot(s32 rank) {
+static inline s32 FindNthHotelDogSlot_inline(s32 rank) {
     s16 count;
     s16 slot;
 
@@ -138,28 +133,23 @@ s32 GetNthHotelDogSlot(s32 rank) {
     return slot;
 }
 
+s32 GetNthHotelDogSlot(s32 rank) {
+    return FindNthHotelDogSlot_inline(rank);
+}
+
 struct DogSaveData *GetNthHotelDog(s32 rank) {
     struct DogSaveData *dog;
-    s16 count;
-    s16 slot;
+    s32 slot;
 
     dog = NULL;
-    count = 0;
-    slot = -1;
-    do {
-        for (slot++; slot < 5 && GetHotelDog(slot)->mBreed == 0xffff; slot++) {
-        }
-    } while (count++ < rank);
-    if (slot >= 5) {
-        slot = -1;
-    }
+    slot = FindNthHotelDogSlot_inline(rank);
     if (slot >= 0) {
         dog = GetHotelDog(slot);
     }
     return dog;
 }
 
-s32 GetNthOwnDogIndex(s32 rank) {
+static inline s32 FindNthOwnDogIndex_inline(s32 rank) {
     s16 count;
     s16 index;
     void *dog;
@@ -167,8 +157,8 @@ s32 GetNthOwnDogIndex(s32 rank) {
     count = 0;
     index = -1;
     do {
-        for (index++;
-             index < 3 && ((dog = GetDogObject(index)) == NULL || IsGuestDog(index) || GetDogAbsentBit(dog) != DOG_FLAG_NONE);
+        for (index++; index < 3 && ((dog = GetDogObject(index)) == NULL || IsGuestDog(index) ||
+                                    GetDogAbsentBit(dog) != DOG_FLAG_NONE);
              index++) {
         }
     } while (count++ < rank);
@@ -178,24 +168,16 @@ s32 GetNthOwnDogIndex(s32 rank) {
     return index;
 }
 
+s32 GetNthOwnDogIndex(s32 rank) {
+    return FindNthOwnDogIndex_inline(rank);
+}
+
 void *GetNthOwnDog(s32 rank) {
     struct DogObject *dog;
-    s16 count;
-    s16 index;
-    void *fieldDog;
+    s32 index;
 
     dog = NULL;
-    count = 0;
-    index = -1;
-    do {
-        for (index++; index < 3 &&
-                      ((fieldDog = GetDogObject(index)) == NULL || IsGuestDog(index) || GetDogAbsentBit(fieldDog) != DOG_FLAG_NONE);
-             index++) {
-        }
-    } while (count++ < rank);
-    if (index >= 3) {
-        index = -1;
-    }
+    index = FindNthOwnDogIndex_inline(rank);
     if (index >= 0) {
         dog = GetDogObject(index);
     }
@@ -214,24 +196,24 @@ void FormatDateTimeText(u8 *date, u16 *text) {
     day = date[3];
     hour = date[2];
     minute = date[1];
-    text[0] = (month / 10) % 10 + 0x30;
-    text[1] = month % 10 + 0x30;
-    text[2] = 0x2f;
-    text[3] = (day / 10) % 10 + 0x30;
-    text[4] = day % 10 + 0x30;
-    text[5] = 0x2f;
-    text[6] = (year / 1000) % 10 + 0x30;
-    text[7] = (year / 100) % 10 + 0x30;
-    text[8] = (year / 10) % 10 + 0x30;
-    text[9] = year % 10 + 0x30;
-    text[10] = 0x20;
-    text[11] = 0x20;
-    text[12] = 0x20;
-    text[13] = (hour / 10) % 10 + 0x30;
-    text[14] = hour % 10 + 0x30;
-    text[15] = 0x3a;
-    text[16] = (minute / 10) % 10 + 0x30;
-    text[17] = minute % 10 + 0x30;
+    text[0] = (month / 10) % 10 + '0';
+    text[1] = month % 10 + '0';
+    text[2] = '/';
+    text[3] = (day / 10) % 10 + '0';
+    text[4] = day % 10 + '0';
+    text[5] = '/';
+    text[6] = (year / 1000) % 10 + '0';
+    text[7] = (year / 100) % 10 + '0';
+    text[8] = (year / 10) % 10 + '0';
+    text[9] = year % 10 + '0';
+    text[10] = ' ';
+    text[11] = ' ';
+    text[12] = ' ';
+    text[13] = (hour / 10) % 10 + '0';
+    text[14] = hour % 10 + '0';
+    text[15] = ':';
+    text[16] = (minute / 10) % 10 + '0';
+    text[17] = minute % 10 + '0';
     text[18] = 0;
 }
 

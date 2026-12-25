@@ -23,21 +23,21 @@ static inline void ShowDogColorSelectDogs(void) {
     s32 firstCell;
     s32 secondCell;
     void *dog;
-    struct DogLoader *icon;
+    struct DogLoader *loader;
     s32 cell;
     s32 dogIndex;
-    s32 isFirstShown;
+    BOOL isFirstShown;
 
     for (dogIndex = 0, firstCell = 0xc, secondCell = 0xd; dogIndex < 3; dogIndex++, firstCell += 2, secondCell += 2) {
         dog = GetDogObject((s16) dogIndex);
         if (dog != NULL) {
-            icon = GetDogLoader(GetDogIndex(dog));
+            loader = GetDogLoader(GetDogIndex(dog));
             cell = cells.mCells[dogIndex];
-            QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mCellLayout, icon->mNceData, icon->mPalette, 1,
-                                 1);
-            isFirstShown = GetDogSex(dog) == 0 ? 1 : 0;
+            QueueCellImageUpload(2, cell, GetCellPalette(2, cell), loader->mCellLayout, loader->mNceData,
+                                 loader->mPalette, 1, 1);
+            isFirstShown = GetDogSex(dog) == 0;
             SetCellVisible(CELL_LAYER_SUB, (u16) firstCell, isFirstShown);
-            SetCellVisible(CELL_LAYER_SUB, (u16) secondCell, isFirstShown == 0 ? TRUE : FALSE);
+            SetCellVisible(CELL_LAYER_SUB, (u16) secondCell, !isFirstShown);
         }
     }
 }
@@ -68,8 +68,8 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
     SetLayerLabelLayout(2, labelLayout);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
-                     "/ht_shopDogColorSelect_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shopDogColorSelect_bg_00.NCLR",
+                     "/ht_shopDogColorSelect_bg_00.NCGR", "", "/ht_shopDogColorSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     SetConsoleMessageFile(2, 1, MESSAGE_FILE_SHOP);
@@ -299,7 +299,7 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
     struct DogSaveData *dog;
     s32 tens;
     s32 rowKind;
-    s32 group;
+    s32 category;
     s32 iconSet;
     u16 ownedText[4];
     u16 priceText[12] = {0};
@@ -309,8 +309,9 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
     }
     item = &sceneData->mItems[index];
     shopKind = params->mShopKind;
-    nameText = shopKind == SHOP_KIND_REFORM || shopKind == SHOP_KIND_KENNEL ? CopyConsoleMessage(2, 1, item->mMessageId, 0)
-                                              : CopyConsoleMessage(2, 0, item->mMessageId, 0);
+    nameText = shopKind == SHOP_KIND_REFORM || shopKind == SHOP_KIND_KENNEL
+                   ? CopyConsoleMessage(2, 1, item->mMessageId, 0)
+                   : CopyConsoleMessage(2, 0, item->mMessageId, 0);
     ClearTextBoxByKey(0, nameCell);
     PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, nameCell, nameLabel, nameText);
     FormatDollarPrice(priceText, 0xc, GetShopPrice(item, params->mShopKind));
@@ -326,11 +327,11 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
                 }
             }
         }
-        ownedText[0] = 0x78;
+        ownedText[0] = 'x';
         tens = ownedCount / 0xa;
         ownedText[3] = 0;
-        ownedText[1] = tens % 0xa + 0x30;
-        ownedText[2] = ownedCount % 0xa + 0x30;
+        ownedText[1] = tens % 0xa + '0';
+        ownedText[2] = ownedCount % 0xa + '0';
         PrintTextBoxFixedPitch(0, GetLayerLabelLayout(2), nameCell, ownedLabel, ownedText, 7);
     }
     rowKind = params->mShopKind;
@@ -343,9 +344,9 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
                              sceneData->mDogIcons[itemIndex].mPalette, 1, 1);
         return;
     }
-    group = item->mCategory;
+    category = item->mCategory;
     iconSet = 0;
-    switch (group) {
+    switch (category) {
         case ITEM_CATEGORY_TOY:
             iconSet = 1;
             break;

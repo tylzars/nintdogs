@@ -69,23 +69,25 @@ void RequestRecordDogAction(void) {
     RequestAllDogsSoundAction(DOG_SOUND_ACTION_RECORD, 2, FALSE);
 }
 
-void RequestDogNoteEvent(struct DogObject *dog, s32 note) {
-    s32 clamped;
+static inline void RequestDogNoteEvent_inline(struct DogObject *dog, s32 note) {
     s32 pitch;
 
-    clamped = note;
     GetDogSoundEmitter(dog);
-    if (clamped > DOG_NOTE_MAX) {
-        clamped = DOG_NOTE_MAX;
-    } else if (clamped < DOG_NOTE_MIN) {
-        clamped = DOG_NOTE_MIN;
+    if (note > DOG_NOTE_MAX) {
+        note = DOG_NOTE_MAX;
+    } else if (note < DOG_NOTE_MIN) {
+        note = DOG_NOTE_MIN;
     }
-    pitch = gNotePitchStep * (clamped - gCenterNote);
+    pitch = gNotePitchStep * (note - gCenterNote);
     RequestDogEvent(dog, DOG_EVENT_NOTE);
     SetDogEventValue(dog, pitch);
 }
 
-BOOL StartDogTrickPattern(void *dog, s32 trick) {
+void RequestDogNoteEvent(struct DogObject *dog, s32 note) {
+    RequestDogNoteEvent_inline(dog, note);
+}
+
+BOOL StartDogTrickPattern(struct DogObject *dog, s32 trick) {
     struct DogSoundEmitter *emitter;
 
     emitter = GetDogSoundEmitter(dog);
@@ -96,7 +98,7 @@ BOOL StartDogTrickPattern(void *dog, s32 trick) {
     return TRUE;
 }
 
-BOOL StartDogTrickPatternPart(void *dog, s32 trick, s32 progress) {
+BOOL StartDogTrickPatternPart(struct DogObject *dog, s32 trick, s32 progress) {
     struct DogSoundEmitter *emitter;
 
     emitter = GetDogSoundEmitter(dog);
@@ -142,20 +144,6 @@ static inline void StopDogTrickPattern_inline(struct DogSoundEmitter *emitter) {
     emitter->mPatternFrames = 0;
     emitter->mPatternIndex = 0;
     emitter->mPatternLimit = TUNE_NOTE_COUNT;
-}
-
-static inline void RequestDogNoteEvent_inline(struct DogObject *dog, s32 note) {
-    s32 pitch;
-
-    GetDogSoundEmitter(dog);
-    if (note > DOG_NOTE_MAX) {
-        note = DOG_NOTE_MAX;
-    } else if (note < DOG_NOTE_MIN) {
-        note = DOG_NOTE_MIN;
-    }
-    pitch = gNotePitchStep * (note - gCenterNote);
-    RequestDogEvent(dog, DOG_EVENT_NOTE);
-    SetDogEventValue(dog, pitch);
 }
 
 void UpdateDogTrickPattern(struct DogSoundEmitter *emitter) {
@@ -206,7 +194,7 @@ void ClearTuneRecording(void) {
     recorder->mIsUnrecognizedTune = FALSE;
 }
 
-void StopTuneRecording(void) {
+static inline void StopTuneRecording_inline(void) {
     struct TuneRecorder *recorder;
 
     recorder = &gTuneRecorder;
@@ -214,6 +202,10 @@ void StopTuneRecording(void) {
         recorder->mIsRecording = FALSE;
         recorder->mPrevDogIndex = -1;
     }
+}
+
+void StopTuneRecording(void) {
+    StopTuneRecording_inline();
 }
 
 void DiscardTune(s16 unused) {
@@ -287,16 +279,6 @@ static inline s16 FindDogTrickPattern_inline(s32 trickMask, s32 dog) {
         }
     }
     return -1;
-}
-
-static inline void StopTuneRecording_inline(void) {
-    struct TuneRecorder *recorder;
-
-    recorder = &gTuneRecorder;
-    if (recorder->mIsRecording) {
-        recorder->mIsRecording = FALSE;
-        recorder->mPrevDogIndex = -1;
-    }
 }
 
 void UpdateTuneRecording(void) {

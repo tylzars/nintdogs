@@ -1,7 +1,11 @@
 #pragma once
 
 #include "code_02085d14.h"
+#include "code_0209a5a0.h"
+#include "main/code_020ce6d0.h"
+#include "main/code_020ff1b4.h"
 #include "main/code_020f83fc.h"
+#include "ov000/code_0215a0a0_ov000.h"
 
 #define SHOP_DETAIL_STATE_INPUT 0
 #define SHOP_DETAIL_STATE_PRESSED 1
@@ -69,7 +73,7 @@ struct ShopDetailScene {
     /* 1c1c */ u8 pad_1c1c[0xa4];
     /* 1cc0 */ struct ShopParams mShopParams;
     /* 1cdc */ u8 pad_1cdc[0x4];
-    /* 1ce0 */ s32 mSingleItem;
+    /* 1ce0 */ BOOL mSingleItem;
     /* 1ce4 */ u8 pad_1ce4[0x4];
     /* 1ce8 */ s16 mDogIndex;
     /* 1cea */ u16 mDogMessageVariants[3];
@@ -96,3 +100,13 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene);
 void InitShopDetailScene(struct ShopDetailScene *scene);
 void NopUpdateShopDetailScene(void);
 void SetupShopDetailSceneMain(struct ShopDetailScene *scene);
+
+static inline BOOL CanAddShopQuantity(struct ShopDetailScene *scene) {
+    struct ShopParams *params = &scene->mShopParams;
+    s32 price = GetShopPrice(FindItem(params->mItemKind, params->mItemId), params->mShopKind);
+
+    if (params->mShopKind == SHOP_KIND_RECYCLE) {
+        return scene->mQuantity < scene->mOwnedCount && (scene->mQuantity + 1) * price + scene->mMoney <= MONEY_MAX;
+    }
+    return scene->mQuantity < 0x63 - scene->mOwnedCount && scene->mMoney >= (scene->mQuantity + 1) * price;
+}

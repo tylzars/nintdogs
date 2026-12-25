@@ -57,7 +57,8 @@ void InitKennelTopScene(void) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "",
+                     "/ht_kennelTop_bg_00.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     SetCellBlend(2, 0, 1);
@@ -190,7 +191,7 @@ void KennelTopSceneBeforeTransfer(struct KennelTopScene *scene) {
 void NopKennelTopSceneAfterTransfer(void) {}
 
 void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
-    s32 *greetingShown;
+    BOOL *greetingShown;
 
     scene->mFadeFrames = 0;
     scene->mState = KENNEL_TOP_STATE_FADE_CELL_2;
@@ -198,7 +199,7 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
     if (gConsole->mPrevScene == SCENE_SHOP) {
         RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
-    if (*greetingShown == 0) {
+    if (!*greetingShown) {
         if (!HasAnyDog() && !gKennelIntroShown) {
             OpenMessageWindow(MESSAGE_FILE_SHOP, 0x235a, 0, NULL, FALSE);
             gConsole->mFadeLevel = 0x10;

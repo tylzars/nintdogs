@@ -30,11 +30,11 @@ static inline void UpdateRestartListening_inline(void) {
     gNoiseChunkCount = 0;
 }
 
-s32 IsLoudSoundSustained(struct MicBlowResult *sound) {
+BOOL IsLoudSoundSustained(struct MicBlowResult *sound) {
     return sound->mSustained;
 }
 
-s32 IsShortLoudSoundEnded(struct MicBlowResult *sound) {
+BOOL IsShortLoudSoundEnded(struct MicBlowResult *sound) {
     return sound->mShortEnded;
 }
 
@@ -55,7 +55,7 @@ void InitVoiceRecognizer(struct MicRecognizer *buffer, s32 size, s32 unused) {
     i = 0;
     gRecordPos = gRecordSamples;
     gVoiceState = i;
-    gIsVoiceRecognizerReady = 1;
+    gIsVoiceRecognizerReady = TRUE;
     for (; i < 3; i++) {
         ResetVoiceResult(&gVoiceResults[i]);
         ResetVoiceResult(&gReadyVoiceResults[i]);
@@ -132,11 +132,12 @@ void ResumeVoiceSampling(void) {
 }
 
 void StartVoiceLessonListening(s32 dogIndex) {
-    s32 message;
+    s32 reply;
     BOOL wasSampling;
     s32 count;
 
-    if (gPendingVoiceMask != 0 && ((message = WaitRecognizeDone()) == 0x20000000 || message == 0x10000000)) {
+    if (gPendingVoiceMask != 0 &&
+        ((reply = WaitRecognizeDone()) == RECOGNIZE_REQUEST_CAPTURE || reply == RECOGNIZE_REQUEST_LESSON)) {
         gPendingVoiceMask = 0;
     }
     wasSampling = gVoiceSampling;
@@ -255,7 +256,7 @@ BOOL SubmitCapturedVoice(void) {
             }
         } else if (hasEntries == TRUE) {
             gPendingVoiceMask = gActiveVoiceMask;
-            RequestRecognize(gActiveVoiceMask, 0x20000000);
+            RequestRecognize(gActiveVoiceMask, RECOGNIZE_REQUEST_CAPTURE);
             gIsRecognizeJustRequested = TRUE;
         }
     } else {
@@ -281,7 +282,7 @@ BOOL SubmitCapturedVoice(void) {
             }
         }
         gPendingVoiceMask = gLessonVoiceMask;
-        RequestRecognize(gLessonVoiceMask, 0x10000000);
+        RequestRecognize(gLessonVoiceMask, RECOGNIZE_REQUEST_LESSON);
         gIsRecognizeJustRequested = TRUE;
     }
     if (!IsRecognizeThreadRunning()) {
@@ -326,7 +327,7 @@ s32 gStrictDetectTimer;
 s32 gVoiceSoundLevel;
 s32 gQuietChunkCount;
 u32 gNoiseChunkCount;
-s32 gIsVoiceRecognizerReady;
+BOOL gIsVoiceRecognizerReady;
 BOOL gUseMaxMicGain;
 
 static inline void CancelVoiceLesson_inline(void) {
@@ -388,7 +389,7 @@ void UpdateVoiceRecognizer(void) {
         reply = PollRecognizeDone();
         gIsRecognizeJustRequested = FALSE;
         switch (reply) {
-            case 0x20000000:
+            case RECOGNIZE_REQUEST_CAPTURE:
                 bestScore = 0;
                 bestIndex = -1;
                 for (i = 0; i < 3; i++) {
@@ -413,7 +414,7 @@ void UpdateVoiceRecognizer(void) {
                 gVoiceResultMask = gPendingVoiceMask;
                 gPendingVoiceMask = 0;
                 break;
-            case 0x10000000:
+            case RECOGNIZE_REQUEST_LESSON:
                 if (gVoiceStatus != -7) {
                     for (i = 0; i < 3; i++) {
                         if (gPendingVoiceMask & (1 << i)) {
@@ -585,9 +586,9 @@ void UpdateVoiceRecognizer(void) {
                                 return;
                             }
                         } else if (gVoiceState == VOICE_STATE_LESSON_CAPTURING) {
-                            vu16 b = 0;
+                            vu16 zero = 0;
 
-                            MIi_CpuClear16(b, gRecordSamples, length * 2);
+                            MIi_CpuClear16(zero, gRecordSamples, length * 2);
                             PlayRecordedVoice_inline();
                             CancelVoiceLesson_inline();
                         } else if (!gResumeSampling) {

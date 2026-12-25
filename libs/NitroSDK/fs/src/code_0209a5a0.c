@@ -93,42 +93,42 @@ void FormatDollarPrice(u16 *text, s32 length, s32 cents) {
 
     divisor = 1;
     ClearText_inline(text, length << 1);
-    text[0] = 0x24;
+    text[0] = '$';
     if (cents < 0x64) {
-        text[1] = 0x30;
-        text[2] = 0x2e;
-        text[3] = cents / 0xa % 0xa + 0x30;
-        text[4] = cents % 0xa + 0x30;
+        text[1] = '0';
+        text[2] = '.';
+        text[3] = cents / 0xa % 0xa + '0';
+        text[4] = cents % 0xa + '0';
     } else if (cents < 0x186a0) {
         digits = CountDigits_inline(cents, length - 1);
         for (pos = 1; pos < digits; pos++) {
             divisor *= 0xa;
         }
         for (pos = 1; pos <= digits - 2; pos++) {
-            text[pos] = cents / divisor % 0xa + 0x30;
+            text[pos] = cents / divisor % 0xa + '0';
             divisor /= 0xa;
         }
-        text[pos] = 0x2e;
-        text[pos + 1] = cents / 0xa % 0xa + 0x30;
-        text[pos + 2] = cents % 0xa + 0x30;
+        text[pos] = '.';
+        text[pos + 1] = cents / 0xa % 0xa + '0';
+        text[pos + 2] = cents % 0xa + '0';
     } else {
         digits = CountDigits_inline(cents, length - 1);
         for (pos = 1; pos < digits; pos++) {
             divisor *= 0xa;
         }
         for (pos = 1; pos <= digits - 5; pos++) {
-            text[pos] = cents / divisor % 0xa + 0x30;
+            text[pos] = cents / divisor % 0xa + '0';
             divisor /= 0xa;
         }
-        text[pos] = 0x2c;
+        text[pos] = ',';
         for (j = 1; j <= 3; j++) {
-            text[pos + j] = cents / divisor % 0xa + 0x30;
+            text[pos + j] = cents / divisor % 0xa + '0';
             divisor /= 0xa;
         }
         pos += j;
-        text[pos] = 0x2e;
-        text[pos + 1] = cents / 0xa % 0xa + 0x30;
-        text[pos + 2] = cents % 0xa + 0x30;
+        text[pos] = '.';
+        text[pos + 1] = cents / 0xa % 0xa + '0';
+        text[pos + 2] = cents % 0xa + '0';
     }
 }
 
@@ -192,7 +192,6 @@ s32 CollectUnwornItemsHeldCount(struct ItemEntry *out, s32 outSize, s32 category
     struct ItemEntry *item;
     struct ItemEntry *dest;
     s32 count;
-    s32 held;
 
     item = gItemTable;
     dest = out;
@@ -207,7 +206,7 @@ s32 CollectUnwornItemsHeldCount(struct ItemEntry *out, s32 outSize, s32 category
                 }
             }
         }
-        if (item->mCategory == category && (held = item->mCount) > wornCount && item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
+        if (item->mCategory == category && item->mCount > wornCount && item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
             *dest = *item;
             dest++;
             count++;
@@ -223,7 +222,6 @@ s32 CollectUnwornItems(struct ItemEntry *out, s32 outSize, s32 category) {
     struct ItemEntry *item;
     struct ItemEntry *dest;
     s32 count;
-    s32 held;
 
     item = gItemTable;
     dest = out;
@@ -238,7 +236,7 @@ s32 CollectUnwornItems(struct ItemEntry *out, s32 outSize, s32 category) {
                 }
             }
         }
-        if (item->mCategory == category && (held = item->mCount) > wornCount && item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
+        if (item->mCategory == category && item->mCount > wornCount && item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
             *dest = *item;
             if (item->mCategory == ITEM_CATEGORY_ACCESSORY) {
                 dest->mCount -= wornCount;
@@ -258,9 +256,8 @@ s32 CollectFilteredItems(struct ItemEntry *out, s32 outSize, s32 category) {
     struct ItemEntry *item;
     struct ItemEntry *dest;
     s32 count;
-    s32 held;
-    s32 categoryOneId;
-    s32 categoryFiveId;
+    s32 firstListedId;
+    s32 secondListedId;
 
     item = gItemTable;
     dest = out;
@@ -275,14 +272,14 @@ s32 CollectFilteredItems(struct ItemEntry *out, s32 outSize, s32 category) {
                 }
             }
         }
-        if (item->mCategory == category && (held = item->mCount) > wornCount &&
+        if (item->mCategory == category && item->mCount > wornCount &&
             (category != 1 ||
-             ((categoryOneId = item->mId) != 0x3e && categoryOneId != 0x3f && categoryOneId != 0x3c &&
-              categoryOneId != 0x3d && categoryOneId != 0x65 && categoryOneId != 0x66 && categoryOneId != 0x67 &&
-              categoryOneId != 0x68 && categoryOneId != 0x69 && categoryOneId != 0x6a)) &&
+             ((firstListedId = item->mId) != 0x3e && firstListedId != 0x3f && firstListedId != 0x3c &&
+              firstListedId != 0x3d && firstListedId != 0x65 && firstListedId != 0x66 && firstListedId != 0x67 &&
+              firstListedId != 0x68 && firstListedId != 0x69 && firstListedId != 0x6a)) &&
             (category != 5 ||
-             ((categoryFiveId = item->mId) != 0 && categoryFiveId != 1 && categoryFiveId != 2 && categoryFiveId != 3 &&
-              categoryFiveId != 4 && categoryFiveId != 5 && categoryFiveId != 6 && categoryFiveId != 7))) {
+             ((secondListedId = item->mId) != 0 && secondListedId != 1 && secondListedId != 2 && secondListedId != 3 &&
+              secondListedId != 4 && secondListedId != 5 && secondListedId != 6 && secondListedId != 7))) {
             *dest = *item;
             dest++;
             count++;
@@ -304,7 +301,8 @@ s32 CollectOwnedItemsOfKind(struct ItemEntry *out, s32 outSize, s32 kind) {
     item = gItemTable;
     RefreshItemCounts();
     while (item->mCategory != ITEM_CATEGORY_NONE) {
-        if (item->mKind == kind && item->mCount != 0 && ((item->mShopBits & ITEM_SHOP_BIT_INTERIOR) == 0 || interiorId != item->mId)) {
+        if (item->mKind == kind && item->mCount != 0 &&
+            ((item->mShopBits & ITEM_SHOP_BIT_INTERIOR) == 0 || interiorId != item->mId)) {
             *dest = *item;
             dest++;
             count++;

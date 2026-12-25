@@ -22,8 +22,6 @@
 
 NNSSndArc gSoundArc;
 
-enum SoundPan { SOUND_PAN_CENTER, func_02089c24_inline_enum_1 };
-
 static inline void SoundSaveHeapLevel_inline(s32 level) {
     struct SndHeapLevels *levels;
     void *heap;
@@ -242,16 +240,16 @@ void UpdateSound(void) {
     if (work->mAnimTrackIndex >= 3) {
         work->mAnimTrackIndex = 0;
     }
-    if (work->mIsChimeLocked && (u32) (work->mChimeFrames = work->mChimeFrames + 1) > 0xe10) {
+    if (work->mIsChimeLocked && (u32) (++work->mChimeFrames) > 0xe10) {
         work->mChimeFrames = 0;
         work->mIsChimeLocked = FALSE;
     }
     NNS_SndMain();
 }
 
-s32 SaveSoundHeapLevel(s32 level) {
+BOOL SaveSoundHeapLevel(s32 level) {
     SoundSaveHeapLevel_inline(level);
-    return 1;
+    return TRUE;
 }
 
 // Loads the newest sound heap state saved at or below the level

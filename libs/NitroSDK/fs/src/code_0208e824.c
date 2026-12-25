@@ -65,7 +65,7 @@ s32 UpdateSounds(void) {
     u16 slotBit;
     s16 slot;
     s32 dragHandle;
-    s32 isDragPlaying;
+    BOOL isDragPlaying;
 
     pool = &gSoundPool;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
@@ -92,7 +92,7 @@ s32 UpdateSounds(void) {
         return dragHandle;
     }
     isDragPlaying = pool->mIsDragPlaying;
-    if (isDragPlaying == 0) {
+    if (!isDragPlaying) {
         return isDragPlaying;
     }
     pool->mDragIdleFrames++;
@@ -329,7 +329,7 @@ void RestoreSoundVolumes(s32 frames) {
 s32 PlayCommonSound(s32 index) {
     switch (index) {
         case COMMON_SOUND_HOME_RESULT_1:
-            gMusic.mIsReactionLimited = 1;
+            gMusic.mIsReactionLimited = TRUE;
             break;
         case COMMON_SOUND_MAP_ENTER:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0x13) {
@@ -466,7 +466,7 @@ void PlayItemPickSound(s32 itemType, s32 itemKind) {
         if (soundKind->mSeqArcNo == ITEM_SEQ_ARC_RECORD && StopRecordSound(0x1e)) {
             NNS_SndArcPlayerStartSeqArc(&gMusic.mRecordNoiseHandle, 0x30, 9);
         }
-        gMusic.mIsReactionLimited = 1;
+        gMusic.mIsReactionLimited = TRUE;
     }
     PlayCommonSound(COMMON_SOUND_ITEM_OR_SHOWER_PICK);
 }
@@ -536,9 +536,9 @@ s32 StartSoundAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index, Vec3 
 s32 PlayLevelSound(s32 seqArcNo, s32 index, s32 level) {
     struct SoundPool *pool;
     s32 slot;
-    void *handle;
+    struct NNSSndSeqPlayer **handle;
     s32 fullLevel;
-    void *dogPos;
+    Vec3 *dogPos;
     void *dog;
     s16 i;
 
@@ -655,7 +655,7 @@ s32 PlaySoundByValueAt(s32 seqArcNo, s32 index, s32 value, Vec3 *pos) {
     return -1;
 }
 
-s32 StartSoundByValueAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index, s32 value, Vec3 *pos) {
+BOOL StartSoundByValueAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index, s32 value, Vec3 *pos) {
     s32 kind;
     s32 areaId;
     s32 farOrVolume;
@@ -691,14 +691,14 @@ s32 StartSoundByValueAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index
                     (farOrVolume - distance) * ComputeSoundVolume(kind, index, value) / (farOrVolume - nearDistance);
             } else {
                 NNS_SndPlayerStopSeq(handle, 0);
-                return 0;
+                return FALSE;
             }
             NNS_SndPlayerSetTrackPitch(handle, gSoundTrackMask, ComputeSoundPitch(kind, index, value));
             NNS_SndPlayerSetVolume(handle, farOrVolume);
             NNS_SndPlayerSetTrackPan(handle, gSoundTrackMask, ComputeSoundPan(pos));
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 PlayLoopSoundAt(s32 seqArcNo, s32 index, Vec3 *pos) {
@@ -865,7 +865,7 @@ static inline BOOL IsKeepButtonSoundPlaying_inline(void) {
     return FALSE;
 }
 
-s32 PlayAreaSoundAt(s32 index, void *pos) {
+s32 PlayAreaSoundAt(s32 index, Vec3 *pos) {
     s32 seqArcNo;
     s32 slot;
     struct SoundPool *pool;
@@ -1016,7 +1016,6 @@ void MoveAmbientVolume(s32 volume, s32 frames) {
 
 void StopAmbient(s32 frames) {
     s16 slot;
-    struct NNSSndSeqPlayer **effect;
     struct AmbientSound *ambient;
     NNSSndSeqPlayer **handle;
 
@@ -1025,12 +1024,10 @@ void StopAmbient(s32 frames) {
     if (*handle != NULL) {
         NNS_SndPlayerStopSeq(handle, frames);
     }
-    effect = ambient->mEffectHandles;
     for (slot = 0; slot < 2; slot++) {
         if (ambient->mEffectHandles[slot] != NULL) {
-            NNS_SndPlayerStopSeq(effect, frames);
+            NNS_SndPlayerStopSeq(&ambient->mEffectHandles[slot], frames);
         }
-        effect++;
     }
     ambient->mStatus = AMBIENT_STATUS_STOPPED;
 }
@@ -1073,8 +1070,7 @@ void UpdateAmbient(void) {
         watched = ambient->mWatchedHandle;
         if (watched != NULL && *watched != NULL) {
             index = GetSndSeqArcIndex(watched);
-            if ((index == 1 || (u32) (index - 0x28) <= 1) &&
-                (ambient->mWatchFrames = ambient->mWatchFrames + 1) > 0x3c) {
+            if ((index == 1 || (u32) (index - 0x28) <= 1) && ++ambient->mWatchFrames > 0x3c) {
                 RequestAllDogsSoundAction(DOG_SOUND_ACTION_LONG_EFFECT, 1, FALSE);
                 ambient->mIsLongEffectWatched = FALSE;
                 ambient->mWatchFrames = 0;
@@ -1137,11 +1133,11 @@ s32 PlayAmbientEffect(s32 index) {
             slotBit = 1 << slot;
             if (!(ambient->mUsedFlags & slotBit)) {
                 ambient->mUsedFlags |= slotBit;
-                goto l1;
+                goto found;
             }
         }
         slot = -1;
-    l1:
+    found:
         if (slot != -1 && ambient->mHandle != NULL) {
             handle = &ambient->mEffectHandles[slot];
             NNS_SndArcPlayerStartSeqArc(handle, GetAmbientSeqArcNo(), index);

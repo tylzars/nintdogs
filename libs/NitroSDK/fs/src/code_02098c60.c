@@ -15,7 +15,7 @@ struct VoiceClip *gVoiceDecodeSource;
 s32 gVoiceDecodeOffset;
 BOOL gVoiceCheckpointsBuilt;
 BOOL gVoiceDecodedForRecord;
-s32 gHasRecordedVoiceClip;
+BOOL gHasRecordedVoiceClip;
 BOOL gVoiceRecordStopping;
 BOOL gVoiceRecording;
 u32 gVoiceRecordPos;
@@ -155,7 +155,7 @@ void UpdateVoiceRecording(void) {
     if (gVoiceRecording) {
         block = GetMicSamples();
         count = gVoiceSampleCount - gVoiceRecordPos;
-        gHasRecordedVoiceClip = 1;
+        gHasRecordedVoiceClip = TRUE;
         if (count > block->mSampleCount) {
             count = block->mSampleCount;
         } else {
@@ -191,7 +191,7 @@ void UpdateVoiceRecording(void) {
     if (gVoiceDecodedParts >= VOICE_CHECKPOINT_COUNT) {
         return;
     }
-    if (gVoiceDecodeSource == 0) {
+    if (gVoiceDecodeSource == NULL) {
         return;
     }
     DecodeVoiceRange(gVoiceDecodeSource, gVoiceDecodeWave,

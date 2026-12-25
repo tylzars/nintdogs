@@ -57,7 +57,7 @@ void TurnMusicBox(s32 turn) {
     s32 *noteIndex;
     struct NNSSndSeqPlayer **handle;
     s16 *pan;
-    s32 *panFalling;
+    BOOL *panFalling;
     s32 previous;
     s32 seqIndex;
 
@@ -87,10 +87,10 @@ void TurnMusicBox(s32 turn) {
             NNS_SndPlayerWriteVariable(handle, 4, note->mKey);
             NNS_SndPlayerWriteVariable(handle, 2, note->mUnk_06);
             *pan = 0;
-            if (*panFalling != 0) {
-                *panFalling = 0;
+            if (*panFalling) {
+                *panFalling = FALSE;
             } else {
-                *panFalling = 1;
+                *panFalling = TRUE;
             }
             *progress -= note->mDuration << 5;
             (*noteIndex)++;
@@ -99,17 +99,17 @@ void TurnMusicBox(s32 turn) {
             }
             note = &data->mNotes[*noteIndex];
         }
-        if (*panFalling == 0) {
+        if (!*panFalling) {
             *pan += 0xf;
             if (*pan > 0x3f) {
                 *pan = 0x3f;
-                *panFalling = 1;
+                *panFalling = TRUE;
             }
         } else {
             *pan -= 0xf;
             if (*pan < -0x40) {
                 *pan = -0x40;
-                *panFalling = 0;
+                *panFalling = FALSE;
             }
         }
         NNS_SndPlayerSetTrackPan(handle, 0xffff, *pan);
@@ -126,25 +126,25 @@ void TurnMusicBox(s32 turn) {
             NNS_SndPlayerWriteVariable(handle, 4, note->mKey);
             NNS_SndPlayerWriteVariable(handle, 2, note->mUnk_06);
             *pan = 0;
-            if (*panFalling != 0) {
-                *panFalling = 0;
+            if (*panFalling) {
+                *panFalling = FALSE;
             } else {
-                *panFalling = 1;
+                *panFalling = TRUE;
             }
             *progress += note->mDuration << 5;
             *noteIndex = previous;
         }
-        if (*panFalling == 0) {
+        if (!*panFalling) {
             *pan -= 0xf;
             if (*pan < -0x40) {
                 *pan = 0;
-                *panFalling = 1;
+                *panFalling = TRUE;
             }
         } else {
             *pan += 0xf;
             if (*pan > 0x3f) {
                 *pan = 0x3f;
-                *panFalling = 0;
+                *panFalling = FALSE;
             }
         }
         NNS_SndPlayerSetTrackPan(handle, 0xffff, *pan);

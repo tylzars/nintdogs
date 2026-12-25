@@ -90,8 +90,7 @@ struct MusicWork {
     /* 00c */ s16 mMusicVolume;
     /* 00e */ u16 mMusicVolumePercent;
     /* 010 */ u16 mUnmutePercent;
-    /* 012 */ s16 mLastSeqVariables;
-    /* 014 */ s32 pad_14[1];
+    /* 012 */ s16 mLastSeqVariables[3];
     /* 018 */ u16 mFadeFrames;
     /* 01a */ u16 mFadeFrameCount;
     /* 01c */ BOOL mIsFading;
@@ -209,7 +208,7 @@ extern struct MusicWork gMusic;
 void PlayJingle(s32 seqNo);
 void PlayJingleByIndex(s32 index);
 void UpdateMusicDogNotes(void);
-void MoveMusicTrackVolume(void *handle, s32 trackMask, s32 volume, s32 frames);
+void MoveMusicTrackVolume(struct NNSSndSeqPlayer **handle, s32 trackMask, s32 volume, s32 frames);
 void InitMusic(void);
 BOOL PlayMusic(s32 seqNo);
 BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames);

@@ -20,7 +20,7 @@
 
 void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
     s32 state;
-    s32 *singleItem;
+    BOOL *singleItem;
     struct ShopParams *params;
     s16 *dogIndex;
     s32 buttonCell;
@@ -43,7 +43,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
     switch (state) {
         case SHOP_DETAIL_STATE_INPUT:
             UpdateShopDetailButtons(scene);
-            if (*singleItem != 0) {
+            if (*singleItem) {
                 return;
             }
             UpdateShopDetailQuantity(scene);
@@ -56,7 +56,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             scene->mStateFrames = 0;
             buttonCell = 2;
             scene->mState = buttonCell;
-            if (scene->mSingleItem == 0) {
+            if (!scene->mSingleItem) {
                 buttonCell = !scene->mIsCanceled ? 9 : 0xc;
             } else if (scene->mIsCanceled) {
                 buttonCell = 5;
@@ -137,7 +137,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     scene->mState = SHOP_DETAIL_STATE_TRADE;
                     return;
                 case MESSAGE_CHOICE_SECOND:
-                    pressedCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
+                    pressedCell = !scene->mSingleItem ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
                     SetCellVisible(CELL_LAYER_SUB, pressedCell, FALSE);
                     scene->mState = SHOP_DETAIL_STATE_INPUT;
                     return;

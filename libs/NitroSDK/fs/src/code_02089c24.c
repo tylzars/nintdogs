@@ -43,7 +43,7 @@ BOOL StartRecordSound(s32 kind, s32 position, s32 volume) {
         position = 0x7f;
     }
     for (i = 0; i < 3; i++) {
-        (&work->mLastSeqVariables)[i] = -1;
+        work->mLastSeqVariables[i] = -1;
     }
     if (soundKind != NULL && soundKind->mSeqArcNo == ITEM_SEQ_ARC_RECORD) {
         work->mRecordStartPos = position;
@@ -155,7 +155,7 @@ void UpdateRecordSound(void) {
                 if (gItemSoundWork.mRecordKind == ITEM_KIND_RECORD_ACTION_6) {
                     UpdateMusicDogNotes();
                 } else {
-                    ReactDogsToMusicCue(&beatWork->mMusicHandle, &beatWork->mLastSeqVariables);
+                    ReactDogsToMusicCue(&beatWork->mMusicHandle, beatWork->mLastSeqVariables);
                 }
             }
             if (gItemSoundWork.mRecordKind == ITEM_KIND_RECORD_WHITE) {
@@ -176,8 +176,7 @@ void UpdateRecordSound(void) {
             NNS_SndPlayerSetTrackPitch(noiseHandle, 0xffff, work->mSpeedOffset << 1);
         }
         work->mIsEndNoiseRequested = FALSE;
-    } else if (work->mMusicHandle == NULL && work->mIsRecordPlaying &&
-               (u32) (work->mSilentFrames = work->mSilentFrames + 1) > 0x1e) {
+    } else if (work->mMusicHandle == NULL && work->mIsRecordPlaying && (u32) (++work->mSilentFrames) > 0x1e) {
         RestartRecordSound();
         work->mSilentFrames = 0;
     }
@@ -224,7 +223,7 @@ s32 GetRecordLength(s32 kind) {
     return soundKind != NULL ? soundKind->mRecordLength : -1;
 }
 
-void PauseRecordSound(s32 pause) {
+void PauseRecordSound(BOOL pause) {
     struct MusicWork *work;
     NNSSndSeqPlayer **noiseHandle;
 
@@ -235,17 +234,17 @@ void PauseRecordSound(s32 pause) {
     }
     if (work->mMusicHandle != NULL) {
         if (gItemSoundWork.mRecordKind == ITEM_KIND_RECORD_WHITE) {
-            if (pause != 0) {
+            if (pause) {
                 work->mPausedSeqPos = work->mRecordSeqPos;
                 StopRecordSound(0);
             }
         } else {
             NNS_SndPlayerPause(&work->mMusicHandle, pause);
         }
-    } else if (pause == 0 && gItemSoundWork.mRecordKind == ITEM_KIND_RECORD_WHITE) {
+    } else if (!pause && gItemSoundWork.mRecordKind == ITEM_KIND_RECORD_WHITE) {
         StartRecordSoundAt(0x64, work->mPausedSeqPos);
     }
-    if (pause != 0) {
+    if (pause) {
         NNS_SndPlayerStopSeq(&work->mRecordNoiseHandle, 0);
         return;
     }
@@ -722,7 +721,7 @@ s32 PlayItemSoundVariableAt(struct SoundEmitter *emitter, s16 variable, Vec3 *po
     if (GetVoiceStatus() != -0xb) {
         handle = &gItemSoundWork.mVariablePosPlayer;
         result = gSoundWork.mAreaId == FIELD_ID_ROOM9 ? StartSoundAt(handle, emitter->mSeqArcNos[0], 9, pos)
-                                            : StartSoundAt(handle, emitter->mSeqArcNos[0], 8, pos);
+                                                      : StartSoundAt(handle, emitter->mSeqArcNos[0], 8, pos);
         NNS_SndPlayerWriteVariable(handle, 0, variable);
     }
     return result;
@@ -809,7 +808,7 @@ s32 PlayItemSoundLoopValue(struct SoundEmitter *emitter, s32 soundIndex, s32 val
     seqArcNo = soundKind->mSeqArcNo;
     work = &gMusic;
     itemWork = &gItemSoundWork;
-    if (seqNo != slot) {
+    if (seqNo != -1) {
         musicHandle = &gMusic.mItemMusicHandle;
         switch (seqNo) {
             case 0x21:
@@ -1141,7 +1140,7 @@ void SetPianoInstrument(s32 instrument) {
     }
 }
 
-void SetDogSoundAnim(struct DogSoundEmitter *emitter, s32 track, s32 animId, s32 isReversed) {
+void SetDogSoundAnim(struct DogSoundEmitter *emitter, s32 track, s32 animId, BOOL isReversed) {
     emitter->mAnimDataIds[track] = animId;
     emitter->mPrevAnimFrames[track] = -0x80000001;
     emitter->mIsReversed[track] = isReversed;
@@ -1603,7 +1602,7 @@ s32 ComputeSoundDistance(Vec3 *pos) {
     return 0;
 }
 
-enum SoundPan { SOUND_PAN_CENTER, func_02089c24_inline_enum_1 };
+enum SoundPan { SOUND_PAN_CENTER };
 
 s32 ComputeSoundPan(Vec3 *pos) {
     s32 pan;
@@ -1622,5 +1621,3 @@ s32 ComputeSoundPan(Vec3 *pos) {
     }
     return 0;
 }
-
-enum func_02089a4c_enum { func_02089a4c_enum_0 };

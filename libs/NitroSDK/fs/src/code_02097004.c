@@ -14,8 +14,8 @@ struct MicBlowResult gMicBlowResult;
 struct MicBlowResult *CheckMicBlow(void) {
     struct MicSampleBlock *block;
 
-    gMicBlowResult.mShortEnded = 0;
-    gMicBlowResult.mSustained = 0;
+    gMicBlowResult.mShortEnded = FALSE;
+    gMicBlowResult.mSustained = FALSE;
     gMicBlowResult.mPeak = 0;
     if (!IsMicSampling()) {
         return &gMicBlowResult;
@@ -86,7 +86,7 @@ void AnalyzeMicBlow(s16 *samples, s32 count, struct MicBlowResult *result) {
         (emptyBinCount <= 10 || shortGapCount >= 25 || lastGapBin >= 13)) {
         result->mSoundFrames++;
         if (result->mSoundFrames >= 5) {
-            result->mSustained = 1;
+            result->mSustained = TRUE;
         }
         if (gMicRunPeakLevel < peak) {
             gMicRunPeakLevel = peak;
@@ -95,14 +95,14 @@ void AnalyzeMicBlow(s16 *samples, s32 count, struct MicBlowResult *result) {
     } else {
         if (!gMicPrevBlockLoud) {
             if (result->mSoundFrames > 6 && result->mSoundFrames < 60 && gMicRunPeakLevel >= 0x7530) {
-                result->mShortEnded = 1;
+                result->mShortEnded = TRUE;
             }
             result->mSoundFrames = 0;
             gMicRunPeakLevel = 0;
         } else {
             result->mSoundFrames++;
             if (result->mSoundFrames >= 5) {
-                result->mSustained = 1;
+                result->mSustained = TRUE;
             }
         }
         gMicPrevBlockLoud = FALSE;

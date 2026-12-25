@@ -37,7 +37,7 @@ void WorkerRecognizeVoiceLoop(void *arg) {
         mask = message & ~0xff000000;
         kind = message & 0xff000000;
         result = BuildVoiceInput(gVoiceInput, gRecordSamples, &gRecordedSampleCount, 0, gCapturePeak);
-        if (kind == 0x10000000) {
+        if (kind == RECOGNIZE_REQUEST_LESSON) {
             if (result == -3 || result == -2) {
                 zero = 0;
                 MIi_CpuClear16(zero, gRecordSamples, gRecordedSampleCount << 1);

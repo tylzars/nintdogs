@@ -8,6 +8,10 @@ struct WaveData;
 #define RECOGNIZE_MESSAGE_PLAY 0x504c4159
 #define RECOGNIZE_MESSAGE_FINISHED 0x46494e
 
+// kinds of RequestRecognize, above the dog mask; the finished reply carries the kind back
+#define RECOGNIZE_REQUEST_CAPTURE 0x20000000
+#define RECOGNIZE_REQUEST_LESSON 0x10000000
+
 struct RecognizeThread {
     /* 000 */ OSThread mThread;
     /* 094 */ u8 mStack[0x600];

@@ -6,8 +6,8 @@
 #define MIC_LOUD_PEAK 0x5dc0
 
 struct MicBlowResult {
-    /* 0 */ s32 mShortEnded;
-    /* 4 */ s32 mSustained;
+    /* 0 */ BOOL mShortEnded;
+    /* 4 */ BOOL mSustained;
     /* 8 */ u16 mPeak;
     /* a */ u16 mSoundFrames;
 };

@@ -63,14 +63,14 @@ extern u32 gLessonVoiceMask;
 extern s16 gCaptureStartPeak;
 extern s32 data_02154628;
 extern s16 *gMicBuffer;
-extern s32 gIsVoiceRecognizerReady;
+extern BOOL gIsVoiceRecognizerReady;
 extern BOOL gResumeSampling;
 extern BOOL gVoicePaused;
 
 extern s32 gShortBitReversal[32];
 
-s32 IsLoudSoundSustained(struct MicBlowResult *sound);
-s32 IsShortLoudSoundEnded(struct MicBlowResult *sound);
+BOOL IsLoudSoundSustained(struct MicBlowResult *sound);
+BOOL IsShortLoudSoundEnded(struct MicBlowResult *sound);
 void InitVoiceRecognizer(struct MicRecognizer *buffer, s32 size, s32 unused);
 void SetVoiceMicGain(s32 setting);
 void StartVoicePatternRecording(void);
