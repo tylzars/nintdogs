@@ -28,7 +28,7 @@ extern const s16 gDogShowListTricksClass3Up[];
 extern struct SaveScreen *gSaveScreen;
 
 void ScoreDogShowListRound(struct DogShowModeWork *work, s32 frames);
-void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s32 sub, s32 text);
+void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s32 sub, u16 *text);
 void StartDogShowRound(struct DogShowModeWork *work);
 void PickDogShowHoldTrick(struct DogShowModeWork *work, s32 holdRound, s32 dogClass);
 void PickDogShowTrickList(struct DogShowModeWork *work, s32 count, s32 dogClass);

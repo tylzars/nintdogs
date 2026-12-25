@@ -37,6 +37,7 @@
 #include "scan_text_random.h"
 #include "code_02074848.h"
 #include "sin_cos_table.h"
+#include "main/code_020e8bd4.h"
 
 s32 gDogShowSweepRadius = 0x96000;
 s32 gDogShowSweepAngleMin = 0x14000;

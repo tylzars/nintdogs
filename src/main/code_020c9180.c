@@ -101,13 +101,13 @@ static inline NNSG3dAnmObj *AllocMatAnmObj(NNSFndHeapHandle heap, NNSG3dRenderOb
 
 static inline void InitMatAnim(struct Unk020c93d4 *anim, s32 kind, NNSG3dRenderObj *renderObj, NNSG3dAnmObj *anmObj,
                                NNSG3dResTex *tex) {
-    anim->mUnk_00 = 0;
-    anim->mUnk_01 = 0;
-    anim->mUnk_02 = 0;
-    anim->mUnk_04 = 0;
-    anim->mUnk_06 = 0;
-    anim->mUnk_08 = 0x1000;
-    anim->mUnk_0c = 0;
+    anim->mUnk_00.mUnk_00 = 0;
+    anim->mUnk_00.mUnk_01 = 0;
+    anim->mUnk_00.mUnk_02 = 0;
+    anim->mUnk_00.mFrameCount = 0;
+    anim->mUnk_00.mUnk_06 = 0;
+    anim->mUnk_00.mUnk_08 = 0x1000;
+    anim->mUnk_00.mFrameIndex = 0;
     anim->mUnk_10 = kind;
     anim->mUnk_12 = 0;
     anim->mUnk_14 = renderObj;
@@ -142,13 +142,13 @@ struct Unk020c93d4 *CreateNsbmaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRen
 }
 
 static inline void ResetMatAnim(struct Unk020c93d4 *anim, s32 frames) {
-    anim->mUnk_00 = 0;
-    anim->mUnk_01 = 0;
-    anim->mUnk_02 = 0;
-    anim->mUnk_04 = frames >> 0xc;
-    anim->mUnk_06 = 0;
-    anim->mUnk_08 = 0x1000;
-    anim->mUnk_0c = 0;
+    anim->mUnk_00.mUnk_00 = 0;
+    anim->mUnk_00.mUnk_01 = 0;
+    anim->mUnk_00.mUnk_02 = 0;
+    anim->mUnk_00.mFrameCount = frames >> 0xc;
+    anim->mUnk_00.mUnk_06 = 0;
+    anim->mUnk_00.mUnk_08 = 0x1000;
+    anim->mUnk_00.mFrameIndex = 0;
 }
 
 void SetMatAnim(struct Unk020c93d4 *anim, void *resource) {

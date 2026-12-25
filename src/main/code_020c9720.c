@@ -377,51 +377,48 @@ struct OrbitCamera *CreateOrbitCamera(s32 *heap) {
 }
 
 // Steps the frame and handles either end by the play mode.
-void AdvanceAnimFrame(void *object) {
-    struct Unk020c93d4 *anim;
+void AdvanceAnimFrame(struct AnimFrameState *anim) {
     s32 start;
     s32 end;
     s32 startFrame;
     s32 endFrame;
-
-    anim = object;
     start = anim->mUnk_02;
-    end = anim->mUnk_04;
+    end = anim->mFrameCount;
     anim->mUnk_01 = 0;
     startFrame = start << 0xc;
     endFrame = end << 0xc;
-    anim->mUnk_0c += anim->mUnk_08;
+    anim->mFrameIndex += anim->mUnk_08;
     switch (anim->mUnk_00) {
         case 1:
-            if (anim->mUnk_0c < startFrame) {
-                anim->mUnk_0c = startFrame;
+            if (anim->mFrameIndex < startFrame) {
+                anim->mFrameIndex = startFrame;
                 anim->mUnk_08 = 0;
                 anim->mUnk_01 |= 1;
             }
-            if (anim->mUnk_0c >= endFrame) {
-                anim->mUnk_0c = endFrame - 1;
+            if (anim->mFrameIndex >= endFrame) {
+                anim->mFrameIndex = endFrame - 1;
                 anim->mUnk_08 = 0;
                 anim->mUnk_01 |= 1;
             }
             break;
         case 0:
-            if (anim->mUnk_0c < startFrame) {
-                anim->mUnk_0c += endFrame;
+            if (anim->mFrameIndex < startFrame) {
+                anim->mFrameIndex += endFrame;
                 anim->mUnk_01 |= 2;
             }
-            if (anim->mUnk_0c >= endFrame) {
-                anim->mUnk_0c -= endFrame;
+            if (anim->mFrameIndex >= endFrame) {
+                anim->mFrameIndex -= endFrame;
                 anim->mUnk_01 |= 2;
             }
             break;
         case 2:
-            if (anim->mUnk_0c < startFrame) {
-                anim->mUnk_0c = startFrame;
+            if (anim->mFrameIndex < startFrame) {
+                anim->mFrameIndex = startFrame;
                 anim->mUnk_08 = 0;
                 anim->mUnk_01 |= 1;
             }
-            if (anim->mUnk_0c >= endFrame) {
-                anim->mUnk_0c = startFrame;
+            if (anim->mFrameIndex >= endFrame) {
+                anim->mFrameIndex = startFrame;
                 anim->mUnk_08 = 0;
                 anim->mUnk_01 |= 1;
             }

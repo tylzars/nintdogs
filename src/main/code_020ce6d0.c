@@ -239,9 +239,15 @@ static inline s32 CountItem(s32 kind, s32 itemId) {
 
     count = 0;
     for (i = 0; i < 0xc8; i++) {
-        s32 slotId = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mItems + i * 4))->mId;
-        s32 slotKind = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mItems + i * 4))->mKind;
-        s32 slotCount = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mItems + i * 4))->mCount;
+        struct OwnedItem *slot = gSaveData->mMainData->mItems;
+        s32 slotId;
+        s32 slotKind;
+        s32 slotCount;
+
+        slot += i;
+        slotId = slot->mId;
+        slotKind = slot->mKind;
+        slotCount = slot->mCount;
 
         if (slotCount > 0 && slotKind == kind && slotId == itemId) {
             count = slotCount;

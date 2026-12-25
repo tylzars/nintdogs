@@ -219,8 +219,8 @@ void NopMainMenuSceneAfterTransfer(void) {}
 
 void SetupMainMenuSceneEnter(struct MenuScene *scene) {
     scene->mStateFrames = 0;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     LoadConsoleSubBg(0xd, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
     if (gConsole->mPrevScene == 3) {
         StartSlideIn(&scene->mButtonSlide0);

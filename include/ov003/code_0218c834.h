@@ -9,15 +9,8 @@ struct DogObject;
 struct Unk0200cfc8Z;
 struct DogQueueGaitTable;
 struct DogGaitLevels;
-struct MapToolPathView;
-
 struct DogGaitLevels {
     /* 00 */ s32 mLevels[5];
-};
-
-struct MapToolPathView {
-    /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mPathIndex;
 };
 
 struct DogQueueGaitTable {
@@ -201,13 +194,6 @@ BOOL TryPickDogState982To984(struct DogObject *dog, struct ItemObject *item);
 
 BOOL TryPickDogState982To985(struct DogObject *dog, struct ItemObject *item);
 BOOL TryStartDogRandomItemState(struct DogObject *dog, s32 distanceSq, s32 radius, struct ItemObject *item);
-
-struct Unkov003_02196f4cX;
-
-struct Unkov003_02196f4cX {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
 
 BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius, struct ItemObject *item);
 

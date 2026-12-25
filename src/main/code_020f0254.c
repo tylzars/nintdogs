@@ -148,8 +148,8 @@ void InitItemListScene(struct ItemListScene *scene) {
     SetConsoleMessageFile(2, 0, 3);
     LoadConsoleSubBg(0xb, "/item_list_bg.NCLR", "/item_list_bg.NCGR", "/item_list_mask_bg.NSCR",
                      "/item_list_scroll_bg.NSCR");
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 7;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 7;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     scene->mPanelScrollX = 0;
     scene->mPanelSetupPending = 0;
     ResetTextBoxes();

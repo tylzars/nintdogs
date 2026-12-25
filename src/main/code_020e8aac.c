@@ -71,8 +71,8 @@ s32 RunNetPlay(struct DogSelectArgs *args) {
     partner = HeapAlloc(GetHeap(GetCurrentHeapCall()), 0x2610);
     ResetNetPartnerData(partner);
     itemField = (s32) &partner->mItem;
-    partner->mItem.mUnk_00 = -1;
-    ((struct Unk020e85f4B *) itemField)->mUnk_02 = -1;
+    partner->mItem.mKind = -1;
+    ((struct ItemKey *) itemField)->mItemId = -1;
     gNetPartnerData = partner;
     if (HasGiftableItem() != 0) {
         SetupNetItemField(args->mDogIndex);

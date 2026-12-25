@@ -120,11 +120,11 @@ void InitHomeScene(struct HomeScene *homeScene) {
     SetLayerLabelLayout(2, labels);
     system = gConsole;
     if (system->mPrevScene == 0x22) {
-        system->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-        gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+        system->mTextBoxPool.mUnk_7350 = 5;
+        gConsole->mTextBoxPool.mUnk_7354 = 1;
     } else {
-        system->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-        gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+        system->mTextBoxPool.mUnk_7350 = 1;
+        gConsole->mTextBoxPool.mUnk_7354 = 1;
     }
     LoadConsoleSubBg(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);

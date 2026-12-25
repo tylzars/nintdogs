@@ -106,8 +106,8 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x2e, "/ht_dogHotelSelect_bg_00.NCLR", "/ht_dogHotelSelect_bg_00.NCGR", "",
                      "/ht_dogHotelSelect_bg_00.NSCR");
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 5;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     scene->mHomeDogCount = CountDogs();
     scene->mHotelDogCount = CountHotelDogs();
     scene->mHotelDogIndex = -1;

@@ -107,8 +107,8 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     SetLayerNceData(2, objBank);
     SetLayerPalette(2, palette);
     SetLayerLabelLayout(2, labels);
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     LoadConsoleSubBg(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
     clockScene->mStateFrames = 0;

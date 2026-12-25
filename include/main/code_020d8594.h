@@ -54,7 +54,7 @@ struct BathOrBrushingFieldArgs {
 struct NetFieldArgs {
     /* 0 */ s32 mTag;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unk020e85f4B mItem;
+    /* 8 */ struct ItemKey mItem;
 };
 
 struct DogSelectArgs {

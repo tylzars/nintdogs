@@ -196,8 +196,8 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     ClearTextBoxByKey(0, 0x1f);
     PrintTextBox(0, labelLayout, 0x1e, 2, GetMessageTextById(gMessageFiles->mUnk_04[11], 0x2f76, 0));
     PrintTextBox(0, labelLayout, 0x1f, 3, GetMessageTextById(gMessageFiles->mUnk_04[11], 0x2f77, 0));
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    gConsole->mTextBoxPool.mUnk_7350 = 4;
+    gConsole->mTextBoxPool.mUnk_7354 = 0;
     LoadConsoleSubBg(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
                      "/fs_option_bg.NSCR");
     for (cellIndex = 0; cellIndex < 0x20; cellIndex++) {

@@ -57,6 +57,7 @@
 #include "main/code_02100c38.h"
 #include "main/code_02115084.h"
 #include "main/code_020d8594.h"
+#include "main/code_020ef7b8.h"
 
 u16 gDogSelectDog2Cells[4] = {2, 5, 9, 0xffff};
 u16 gDogSelectDog0Cells[4] = {0, 3, 7, 0xffff};
@@ -220,7 +221,7 @@ void ClearCircleWipe(struct CircleWipe *wipe) {
 void RequestCircleGrowWipe(s32 frameCount, s32 x, s32 y) {
     struct CircleWipe *wipe;
 
-    wipe = &gConsole->mTextBoxPool.mUnk_6b18.mUnk_840;
+    wipe = &gConsole->mTextBoxPool.mUnk_7358;
     wipe->mRequest = CIRCLE_WIPE_GROW;
     wipe->mFrameCount = frameCount;
     wipe->mCenterX = x;
@@ -231,7 +232,7 @@ void RequestCircleGrowWipe(s32 frameCount, s32 x, s32 y) {
 void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
     struct CircleWipe *wipe;
 
-    wipe = &gConsole->mTextBoxPool.mUnk_6b18.mUnk_840;
+    wipe = &gConsole->mTextBoxPool.mUnk_7358;
     wipe->mRequest = CIRCLE_WIPE_SHRINK;
     wipe->mFrameCount = frameCount;
     wipe->mCenterX = x;
@@ -240,14 +241,14 @@ void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
 }
 
 BOOL IsCircleWipeDone(void) {
-    if (gConsole->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest == 0 && gSubCircleWipe.mUnk_04 == 2) {
+    if (gConsole->mTextBoxPool.mUnk_7358.mRequest == 0 && gSubCircleWipe.mUnk_04 == 2) {
         return TRUE;
     }
     return FALSE;
 }
 
 void RequestCircleWipeEnd(void) {
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest = CIRCLE_WIPE_END;
+    gConsole->mTextBoxPool.mUnk_7358.mRequest = CIRCLE_WIPE_END;
 }
 
 void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
@@ -397,8 +398,8 @@ void InitDogSelectScene(struct DogSelectScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, paletteFile);
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    gConsole->mTextBoxPool.mUnk_7350 = 3;
+    gConsole->mTextBoxPool.mUnk_7354 = 0;
     LoadConsoleSubBg(0xf, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "", "/ht_dogSelect_bg_00.NSCR");
     for (i = 0, button = scene->mDogButtons; i < 3; i++, button++) {
         InitButton(button, 2, (u16) i, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
@@ -631,7 +632,7 @@ void PrintAccessoryRow(struct AccessoryListScene *list, struct AccessoryRowCells
     s32 i;
     s32 wornCount;
     s32 itemId;
-    struct TimesCountText countText;
+    struct ItemCountText countText;
 
     ownedCount = item->mCount;
     ClearAccessoryCountText((u16 *) &countText);
@@ -657,9 +658,9 @@ void PrintAccessoryRow(struct AccessoryListScene *list, struct AccessoryRowCells
                  CopyConsoleMessage(2, 0, item->mMessageId, 0));
     countText.mTimesSign = 0x78;
     tens = freeCount / 0xa;
-    countText.mTens = tens % 0xa + 0x30;
-    countText.mOnes = freeCount % 0xa + 0x30;
-    countText.mEnd = 0;
+    countText.mTensDigit = tens % 0xa + 0x30;
+    countText.mOnesDigit = freeCount % 0xa + 0x30;
+    countText.mTerminator = 0;
     PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, cells->mNameCell, cells->mCountLabel, &countText, 7);
 }
 

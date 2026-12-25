@@ -9,7 +9,7 @@ struct NetConnectModeWork;
 struct BathOrBrushingModeWork;
 struct BathOrBrushingFieldArgs;
 struct WalkModeWork;
-struct Unk020e85f4B;
+struct ItemKey;
 
 struct BathOrBrushingModeWork {
     /* 00 */ u16 mKind;

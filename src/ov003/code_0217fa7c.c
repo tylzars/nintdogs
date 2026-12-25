@@ -7,17 +7,8 @@
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
 
-static inline void UpdateSlowSideMoveDogUntilAnimEnd(struct DogObject *dog, s32 nextState) {
-    UpdateDogTouch569(dog);
-    TurnDogToCamera(dog);
-    if (IsDogAnimAtEnd(dog) == 0) {
-        return;
-    }
-    SetDogState(dog, nextState);
-}
-
 void UpdateDogState562(struct DogObject *dog) {
-    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xee);
+    UpdateDogUntilAnimEnd569(dog, 0xee);
 }
 
 void UpdateDogState563(struct DogObject *dog) {
@@ -28,19 +19,19 @@ void UpdateDogState563(struct DogObject *dog) {
         moveScale = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(moveScale, 0x4a));
     }
-    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xec);
+    UpdateDogUntilAnimEnd569(dog, 0xec);
 }
 
 void UpdateDogState564(struct DogObject *dog) {
-    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xed);
+    UpdateDogUntilAnimEnd569(dog, 0xed);
 }
 
 void UpdateDogState565(struct DogObject *dog) {
-    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xec);
+    UpdateDogUntilAnimEnd569(dog, 0xec);
 }
 
 void UpdateDogState566(struct DogObject *dog) {
-    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xf0);
+    UpdateDogUntilAnimEnd569(dog, 0xf0);
 }
 
 void UpdateDogState567(struct DogObject *dog) {

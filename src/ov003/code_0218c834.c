@@ -214,7 +214,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
     u16 roll;
     Vec3 velocity;
     Vec3 pos;
-    struct Unkov003_02196f4cX itemPos;
+    Vec3 itemPos;
 
     if (item) {
         value = item->mStatus.mState;
@@ -398,9 +398,9 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                 } else {
                     switch (reaction) {
                         case 2:
-                            itemPos.mUnk_00 = item->mMotion.mPos;
+                            itemPos = item->mMotion.mPos;
                             if (DoesDogPassChance(dog, 0) != 0) {
-                                switch (GetDogItemHeightLevel(dog, itemPos.mUnk_00.y)) {
+                                switch (GetDogItemHeightLevel(dog, itemPos.y)) {
                                     case 0:
                                     default:
                                         return FALSE;
@@ -471,7 +471,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                                         return TRUE;
                                 }
                             } else {
-                                switch (GetDogItemHeightLevel(dog, itemPos.mUnk_00.y)) {
+                                switch (GetDogItemHeightLevel(dog, itemPos.y)) {
                                     default:
                                         return FALSE;
                                     case 4:
@@ -4532,7 +4532,7 @@ void UpdateDogJoinQueueState(struct DogObject *dog) {
 }
 
 void UpdateDogLeadQueueState(struct DogObject *dog) {
-    struct MapToolPathView *entry;
+    struct Unkov006_0215e870 *entry;
     struct Unk0214da7c *mapData;
     struct Unk0200cfc8Z *path;
     struct Unk0200cfc8X *point;
@@ -4542,7 +4542,7 @@ void UpdateDogLeadQueueState(struct DogObject *dog) {
     entry = GetMapToolEntry(0xe, 0);
     if (entry != NULL) {
         mapData = gMapToolData;
-        path = mapData->mUnk_18 + (s16) entry->mPathIndex;
+        path = mapData->mUnk_18 + (s16) entry->mUnk_20;
         if (path != NULL && (point = mapData->mUnk_1c + (s16) (path->mUnk_00 + dog->mStep)) != NULL) {
             dog->mMoveTargetPos = point->mUnk_00;
             SetDogFaceTargetAhead(dog);

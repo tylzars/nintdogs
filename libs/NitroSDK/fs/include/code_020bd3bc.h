@@ -29,18 +29,9 @@
 struct Motion;
 struct Unk020b8774B;
 struct AgilityCamera;
-struct MapToolPoseView;
 struct WirelessLinkWork;
 struct WirelessScanResult;
 struct WirelessSsid;
-
-struct MapToolPoseView {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mRotX;
-    /* 4 */ u16 mRotY;
-    /* 6 */ u16 mRotZ;
-    /* 8 */ Vec3 mPos;
-};
 
 // Measure channel results use mStateCode for the channel and mAid for its load.
 struct WirelessSsid {

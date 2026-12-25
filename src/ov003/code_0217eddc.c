@@ -9,15 +9,6 @@
 #include "ov003/code_02181da0.h"
 #include "ov003/code_0218227c.h"
 
-static inline void UpdateDogUntilAnimEnd569(struct DogObject *dog, s32 nextState) {
-    UpdateDogTouch569(dog);
-    TurnDogToCamera(dog);
-    if (IsDogAnimAtEnd(dog) == 0) {
-        return;
-    }
-    SetDogState(dog, nextState);
-}
-
 void UpdateDogState569(struct DogObject *dog) {
     UpdateDogUntilAnimEnd569(dog, 0xec);
 }

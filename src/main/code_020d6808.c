@@ -93,6 +93,7 @@
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "ov004/code_0215a0a0_ov004.h"
+#include "main/code_020e8bd4.h"
 
 // Level used in place of the requested one unless -1.
 s16 gForcedAgLevel = -1;
@@ -386,10 +387,6 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
     SetMapToolData(LoadFileToHeap(heap, path));
 }
 
-static inline const struct Unk02130fb0 *GetFieldMapEntry(s32 index) {
-    return &data_02130fb0[index];
-}
-
 void *CreateFieldView3d(void *heap) {
     s32 kind;
     s16 slotIndex;
@@ -472,7 +469,7 @@ void *CreateFieldView3d(void *heap) {
         data_02159e74->mUnk_14 = CreateAgilityObjects(heap);
         func_ov006_0216341c(heap);
     }
-    SetLightingMode(GetFieldMapEntry(gField->mUnk_06)->mUnk_1a);
+    SetLightingMode(GetFieldTableEntry(gField->mUnk_06)->mUnk_1a);
     InitView3dParams(&viewParams);
     viewParams.mCameraCallback = (struct ObjectNode * (*) ()) CreateFieldCamera;
     viewParams.mLightCount = 3;

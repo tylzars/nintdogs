@@ -23,16 +23,6 @@ struct MBoxWork {
     /* 18 */ void *mDrumNsbca;
 };
 
-struct AnimFrameState {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s16 mFrameCount;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mFrameIndex;
-};
-
 struct RecordArmTip {
     /* 0 */ u8 mX;
     /* 1 */ u8 mY;

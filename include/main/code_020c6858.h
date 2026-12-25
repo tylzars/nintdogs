@@ -62,7 +62,7 @@ void *LoadFieldNsbma(NNSFndHeapHandle heap, s32 field);
 void *LoadFieldNsbca(NNSFndHeapHandle heap, s32 field);
 NNSG3dResFileHeader *LoadFieldVrModel(NNSFndHeapHandle heap, s32 field);
 void *LoadFieldModel(NNSFndHeapHandle heap, s32 field);
-struct Unk02140fe8 *GetSystemIni(void);
+u8 *GetSystemIni(void);
 void *InitFileManager(void *heap);
 struct Unk02140fe8 *ReleaseSceneDirArchive(void);
 void *FindSceneDirFile(char *name);

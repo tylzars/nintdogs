@@ -155,27 +155,27 @@ void UpdateModelAnims(void *node) {
     if (object->mNsbtpAnimCount > 0) {
         for (nsbtpIndex = 0; nsbtpIndex < object->mNsbtpAnimCount; nsbtpIndex++) {
             nsbtpAnim = &object->mNsbtpAnims[nsbtpIndex];
-            AdvanceAnimFrame(nsbtpAnim);
+            AdvanceAnimFrame(&nsbtpAnim->mUnk_00);
             if (nsbtpAnim->mUnk_18 != NULL) {
-                nsbtpAnim->mUnk_18->mFrame = nsbtpAnim->mUnk_0c;
+                nsbtpAnim->mUnk_18->mFrame = nsbtpAnim->mUnk_00.mFrameIndex;
             }
         }
     }
     if (object->mNsbtaAnimCount > 0) {
         for (nsbtaIndex = 0; nsbtaIndex < object->mNsbtaAnimCount; nsbtaIndex++) {
             nsbtaAnim = &object->mNsbtaAnims[nsbtaIndex];
-            AdvanceAnimFrame(nsbtaAnim);
+            AdvanceAnimFrame(&nsbtaAnim->mUnk_00);
             if (nsbtaAnim->mUnk_18 != NULL) {
-                nsbtaAnim->mUnk_18->mFrame = nsbtaAnim->mUnk_0c;
+                nsbtaAnim->mUnk_18->mFrame = nsbtaAnim->mUnk_00.mFrameIndex;
             }
         }
     }
     if (object->mNsbmaAnimCount > 0) {
         for (nsbmaIndex = 0; nsbmaIndex < object->mNsbmaAnimCount; nsbmaIndex++) {
             nsbmaAnim = &object->mNsbmaAnims[nsbmaIndex];
-            AdvanceAnimFrame(nsbmaAnim);
+            AdvanceAnimFrame(&nsbmaAnim->mUnk_00);
             if (nsbmaAnim->mUnk_18 != NULL) {
-                nsbmaAnim->mUnk_18->mFrame = nsbmaAnim->mUnk_0c;
+                nsbmaAnim->mUnk_18->mFrame = nsbmaAnim->mUnk_00.mFrameIndex;
             }
         }
     }

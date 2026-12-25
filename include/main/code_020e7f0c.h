@@ -34,7 +34,7 @@ struct NetPartnerData {
     /* 0000 */ struct DogSaveData mDog;
     /* 085c */ u8 mTrickVoices[20][0x13c];
     /* 210c */ u8 mTrickPatterns[20][0x40];
-    /* 260c */ struct Unk020e85f4B mItem;
+    /* 260c */ struct ItemKey mItem;
 };
 
 extern const u8 data_02131644[8];

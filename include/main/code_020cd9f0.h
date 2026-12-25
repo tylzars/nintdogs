@@ -35,11 +35,6 @@ struct Unk020ce174 {
     /* 4 */ struct WalkNpcEntry mUnk_04[8];
 };
 
-struct ItemKey {
-    /* 0 */ s16 mKind;
-    /* 2 */ s16 mItemId;
-};
-
 void AddFriendRecord(struct FriendProfile *profile);
 void CopyToFriendDog(struct FriendDog *friendDog, struct DogSaveData *dog);
 s32 FindFreeHotelDogSlot(void);

@@ -227,8 +227,8 @@ struct Unkov005_02165fa4 *InitBath(s32 *heap) {
     CreateModelNsbtaAnims(gBath->mUnk_84, heap, 1);
     texAnim = gBath->mUnk_84->mNsbtaAnims;
     SetMatAnim(texAnim, gBath->mUnk_80);
-    texAnim->mUnk_00 = 0;
-    texAnim->mUnk_08 = 0x1000;
+    texAnim->mUnk_00.mUnk_00 = 0;
+    texAnim->mUnk_00.mUnk_08 = 0x1000;
     SetDebugMonitorCallback(0xb, (void (*)()) GetBathRootNode);
     return gBath;
 }

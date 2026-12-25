@@ -16,19 +16,10 @@
 struct ItemEntry;
 struct AccessoryListScene;
 struct AccessoryRowCells;
-struct TimesCountText;
 struct DogSelectScene;
 struct DogSelectPick;
 struct TouchButton;
 struct CellSlide;
-
-struct TimesCountText {
-    /* 0 */ u16 mTimesSign;
-    /* 2 */ u16 mTens;
-    /* 4 */ u16 mOnes;
-    /* 6 */ u16 mEnd;
-    /* 8 */ s32 pad_08[1];
-};
 
 extern struct SceneHandlers gDogSelectSceneHandlers;
 

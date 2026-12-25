@@ -101,8 +101,8 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     LoadConsoleSubBg(0x2a, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
                      "/ht_shopDogColorSelect_bg_00.NSCR");
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     SetConsoleMessageFile(2, 1, 8);
     {
         struct Unk0209f304T textCells = {{0, 1, 2}};

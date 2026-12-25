@@ -138,8 +138,8 @@ void InitTitleScene(struct TitleScene *scene) {
     SetLayerNceData(2, objData);
     SetLayerLabelLayout(2, labelLayout);
     SetLayerPalette(2, palette);
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     bgVariant = scene->mVariant;
     switch (bgVariant) {
         case 3:

@@ -121,8 +121,8 @@ void InitTrickListScene(struct TrickListScene *scene) {
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x42, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
                      "/fs_trickList_scroll_bg.NSCR");
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    gConsole->mTextBoxPool.mUnk_7350 = 4;
+    gConsole->mTextBoxPool.mUnk_7354 = 0;
     func_02102608(1, 1);
     func_02102608(0, 1);
     func_02102608(3, 1);

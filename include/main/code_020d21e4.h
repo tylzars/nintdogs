@@ -7,7 +7,6 @@
 struct MessageWindow;
 struct SaveArea;
 struct OwnerProfile;
-struct Unk020d2394Y;
 struct DogSaveData;
 struct SaveEntry;
 struct OverlayEntry;
@@ -51,12 +50,6 @@ struct FriendProfile {
         /* 60 */ struct Unk020d0668 mUnk_60D;
     };
     /* 68 */ struct FriendDog mDogs[3];
-};
-
-struct Unk020d2394Y {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u16 mUnk_08;
-    /* a */ u8 pad_0a[0x2];
 };
 
 struct SaveEntry {

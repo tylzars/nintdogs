@@ -85,8 +85,8 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
         FindOrCreateObjTextBox(0, nceData, cellLayout, gBestRecordsNameCellIds[i], 0);
         FindOrCreateObjTextBox(0, nceData, cellLayout, gBestRecordsScoreCellIds[i], 0);
     }
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    gConsole->mTextBoxPool.mUnk_7350 = 4;
+    gConsole->mTextBoxPool.mUnk_7354 = 0;
     LoadConsoleSubBg(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
                      "/fs_option_bg.NSCR");
     scene->mTargetY = GetCellLayoutY(2, 0x1b) << 0xc;

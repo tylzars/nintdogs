@@ -9,7 +9,6 @@
 struct Unk02006cb4;
 struct CellLayout;
 struct CellState;
-struct Unk020fbcb0;
 struct Unk020fbca0;
 extern struct PanelHandlers gDcEndPanelHandlers;
 
@@ -20,7 +19,7 @@ s32 DrawCellLayout(void *nceData, struct CellLayout *layout, void *oamBuffer, vo
 s32 DrawLayoutCell(Unk02085d14 *nceData, struct CellLayout *layout, void *oamBuffer, void *cellStates, s32 charOffset,
                    s32 cellIndex);
 void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellStates, s32 visible);
-void LoadDcEndPlaceBg(s32 place, struct Unk020fbcb0 *dcEnd);
+void LoadDcEndPlaceBg(s32 place, struct Unk020fbca0 *dcEnd);
 void InitDcEndPanel(struct Unk020fbca0 *dcEnd);
 void NopAdvanceDcEndPanel(void);
 void NopSetupDcEndPanelMain(void);

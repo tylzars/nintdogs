@@ -6,17 +6,9 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
-static inline void UpdateFastSideMoveDogUntilAnimEnd(struct DogObject *dog, s32 nextState) {
-    UpdateDogTouch569(dog);
-    TurnDogToCamera(dog);
-    if (IsDogAnimAtEnd(dog) == 0) {
-        return;
-    }
-    SetDogState(dog, nextState);
-}
 
 void UpdateDogState554(struct DogObject *dog) {
-    UpdateFastSideMoveDogUntilAnimEnd(dog, 0xf0);
+    UpdateDogUntilAnimEnd569(dog, 0xf0);
 }
 
 void UpdateDogState555(struct DogObject *dog) {
@@ -56,13 +48,13 @@ void UpdateDogState558(struct DogObject *dog) {
 }
 
 void UpdateDogState559(struct DogObject *dog) {
-    UpdateFastSideMoveDogUntilAnimEnd(dog, 0xec);
+    UpdateDogUntilAnimEnd569(dog, 0xec);
 }
 
 void UpdateDogState560(struct DogObject *dog) {
-    UpdateFastSideMoveDogUntilAnimEnd(dog, 0xec);
+    UpdateDogUntilAnimEnd569(dog, 0xec);
 }
 
 void UpdateDogState561(struct DogObject *dog) {
-    UpdateFastSideMoveDogUntilAnimEnd(dog, 0xec);
+    UpdateDogUntilAnimEnd569(dog, 0xec);
 }

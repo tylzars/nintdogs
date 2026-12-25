@@ -58,7 +58,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
     void *dog;
     struct DogObject *trickDog;
     s32 kind;
-    struct Unk020e85f4B *item;
+    struct ItemKey *item;
 
     dogIndex = 0;
     text = gEmptyNewItemText;
@@ -91,15 +91,15 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
         case 0x30006:
             item = &data_02159e94->mUnk_104;
             text =
-                GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, NULL);
+                GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mKind, item->mItemId)->mMessageId, NULL);
             break;
         case 0x30014:
             item = &data_02159e94->mUnk_104;
-            text = GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, 1);
+            text = GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mKind, item->mItemId)->mMessageId, 1);
             break;
         case 0x30015:
             item = &data_02159e94->mUnk_104;
-            kind = FindItem(item->mUnk_00, item->mUnk_02)->mCategory;
+            kind = FindItem(item->mKind, item->mItemId)->mCategory;
             switch (kind) {
                 case 0:
                     text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 1);

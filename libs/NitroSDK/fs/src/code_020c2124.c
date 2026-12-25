@@ -44,6 +44,7 @@
 
 #define DISC_CAMERA_TIMER_UNSET -1
 #define DISC_CAMERA_TIMER_OFF -2
+#include "main/code_020e8bd4.h"
 struct DiscCameraTimers gDiscCameraTimers = {DISC_CAMERA_TIMER_OFF, DISC_CAMERA_TIMER_OFF, DISC_CAMERA_TIMER_OFF,
                                              DISC_CAMERA_TIMER_OFF};
 

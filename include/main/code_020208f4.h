@@ -1767,16 +1767,8 @@ struct DogManager *CreateDogManager(NNSFndHeapHandle heap);
 
 struct Unk02043bbcB;
 struct Unk02043bbcC;
-struct Unk02043bbcD;
 struct Unk021350a4;
 struct Unk021350ba;
-
-struct Unk02043bbcD {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x4];
-    /* 28 */ s32 mUnk_28;
-};
 
 struct Unk0204474c {
     /* 0 */ u16 mUnk_00;

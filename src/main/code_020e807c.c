@@ -141,7 +141,7 @@ void UpdateNetItemPickFieldState(struct Unk0203b934_108 *control) {
     s16 listPick;
     struct MessageWindow *window;
     s32 choice;
-    struct Unk020e85f4B *item;
+    struct ItemKey *item;
 
     phase = control->mUnk_2e;
     switch (phase) {
@@ -186,8 +186,8 @@ void UpdateNetItemPickFieldState(struct Unk0203b934_108 *control) {
                             return;
                         case 0:
                             item = &data_02159e94->mUnk_104;
-                            item->mUnk_00 = gConsole->mItemKind;
-                            item->mUnk_02 = gConsole->mItemId;
+                            item->mKind = gConsole->mItemKind;
+                            item->mItemId = gConsole->mItemId;
                             control->mUnk_2e = 2;
                             control->mUnk_30 = 0;
                             control->mUnk_100 = 2;
@@ -223,7 +223,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
     s32 state;
     struct NetFieldArgs *args;
     struct Unk0203b934_108 *control;
-    struct Unk020e85f4B *item;
+    struct ItemKey *item;
 
     state = work->mState;
     switch (state) {
@@ -248,7 +248,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
             control = data_02159e94;
             item = &control->mUnk_104;
             args->mItem = *item;
-            if (control->mUnk_104.mUnk_00 == -1) {
+            if (control->mUnk_104.mKind == -1) {
                 return;
             }
             AddItem(item, -1);

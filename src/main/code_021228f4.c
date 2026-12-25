@@ -159,8 +159,8 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     for (i = 0; i < 0x37; i++) {
         SetCellVisible(2, (u16) i, FALSE);
     }
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    gConsole->mTextBoxPool.mUnk_7350 = 4;
+    gConsole->mTextBoxPool.mUnk_7354 = 0;
     LoadConsoleSubBg(0x16, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR", "/fs_friendInfo_bg.NSCR",
                      "/fs_option_bg.NSCR");
     work = self;

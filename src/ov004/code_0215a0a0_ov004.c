@@ -122,7 +122,7 @@ void InitWalkMap(void *heap) {
     reg_GXS_DB_DISPCNT |= 0x1e00;
     reg_G2S_DB_BLDCNT = 0;
     gWalkMap->mUnk_36c0 = OS_GetTick();
-    gWalkMap->mUnk_36c4 = (struct Unkov004_0215b5a4 *) ((u8 *) gWalkRun + 8);
+    gWalkMap->mUnk_36c4 = &gWalkRun->mUnk_08;
     {
         struct WalkBlockNames blockNames = {
             {{data_ov004_0216df00, data_ov004_0216def8, data_ov004_0216dec0, data_ov004_0216dee0},
@@ -974,7 +974,7 @@ void AddWalkRouteStep(u32 x, u32 y) {
     DrawWalkRouteTile(x, y, 1);
     gWalkMap->mUnk_36c4->mUnk_08++;
     {
-        struct Unkov004_0216e164 cornerTiles = {
+        struct WalkRouteTileTable cornerTiles = {
             {{2, 6, 2, 8, 12, 6, 6, 16, 8, 8, 16, 6, 12, 16, 12, 6, 16, 16, 16, 6, 2, 8, 12, 2, 2, 8, 12, 16, 28},
              {3, 7, 9, 3, 7, 13, 17, 7, 9, 9, 17, 17, 17, 13, 17, 13, 17, 17, 7, 17, 9, 3, 13, 3, 9, 3, 17, 13, 28},
              {4, 7, 14, 7, 4, 10, 18, 7, 18, 7, 10, 10, 14, 7, 14, 18, 18, 7, 18, 18, 4, 10, 4, 14, 14, 18, 4, 10, 28},
@@ -992,30 +992,30 @@ void AddWalkRouteStep(u32 x, u32 y) {
         if (prevX == leftX) {
             upY = y - 1;
             if (prevY == upY) {
-                AddWalkRouteStep_inline7(leftX, y, cornerTiles.mUnk_00[3]);
-                AddWalkRouteStep_inline8(x, upY, cornerTiles.mUnk_00[0]);
+                AddWalkRouteStep_inline7(leftX, y, cornerTiles.mTiles[3]);
+                AddWalkRouteStep_inline8(x, upY, cornerTiles.mTiles[0]);
             }
         }
         if (prevX == leftX) {
             downY = y + 1;
             if (prevY == downY) {
-                AddWalkRouteStep_inline7(leftX, y, cornerTiles.mUnk_00[1]);
-                AddWalkRouteStep_inline8(x, downY, cornerTiles.mUnk_00[2]);
+                AddWalkRouteStep_inline7(leftX, y, cornerTiles.mTiles[1]);
+                AddWalkRouteStep_inline8(x, downY, cornerTiles.mTiles[2]);
             }
         }
         rightX = x + 1;
         if (prevX == rightX) {
             upY2 = y - 1;
             if (prevY == upY2) {
-                AddWalkRouteStep_inline7(rightX, y, cornerTiles.mUnk_00[2]);
-                AddWalkRouteStep_inline8(x, upY2, cornerTiles.mUnk_00[1]);
+                AddWalkRouteStep_inline7(rightX, y, cornerTiles.mTiles[2]);
+                AddWalkRouteStep_inline8(x, upY2, cornerTiles.mTiles[1]);
             }
         }
         if (prevX == rightX) {
             downY2 = y + 1;
             if (prevY == downY2) {
-                AddWalkRouteStep_inline7(rightX, y, cornerTiles.mUnk_00[0]);
-                AddWalkRouteStep_inline8(x, downY2, cornerTiles.mUnk_00[3]);
+                AddWalkRouteStep_inline7(rightX, y, cornerTiles.mTiles[0]);
+                AddWalkRouteStep_inline8(x, downY2, cornerTiles.mTiles[3]);
             }
         }
     }

@@ -18,12 +18,10 @@ extern const u8 gTrainingPictureIds[][14];
 
 void InitTrainingBook(NNSFndHeapHandle heap, s32 category);
 
-struct Unkov001_0215ba74;
-
 extern const u8 gTrainingCategoryCells[][2];
 
 void UpdateTrainingCategoryCells(void);
-struct Unkov001_0215ba74 *UpdateTrainingPageButtons(void);
+void UpdateTrainingPageButtons(void);
 
 struct Font;
 

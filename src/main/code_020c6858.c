@@ -166,7 +166,7 @@ void *InitFileManager(void *heap) {
     FSFile iniFile;
     struct Unk02140fe8 *manager;
     u32 tableSize;
-    struct Unk02140fe8 *iniText;
+    u8 *iniText;
     char *timeText;
     u8 *end;
     const char *iniPath;
@@ -217,7 +217,7 @@ void *InitFileManager(void *heap) {
     return &gFileManager;
 }
 
-struct Unk02140fe8 *GetSystemIni(void) {
+u8 *GetSystemIni(void) {
     return gFileManager.mUnk_00->mUnk_14;
 }
 

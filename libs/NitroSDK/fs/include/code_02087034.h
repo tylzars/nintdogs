@@ -12,7 +12,7 @@ void FSi_ReleaseCommand(FSFile *file, FSResult result);
 
 extern s32 (*const gFileCommandHandlers[])(FSFile *file);
 
-static inline BOOL IsFileOpen_inline(FSFile *file) {
+static inline BOOL IsFileOpen(FSFile *file) {
     return (file->mStat & 0x10) ? TRUE : FALSE;
 }
 

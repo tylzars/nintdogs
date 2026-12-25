@@ -71,8 +71,8 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     SetLayerCellLayout(2, buttonLayout);
     SetLayerNceData(2, buttonImages);
     SetLayerPalette(2, buttonPalette);
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 1;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     LoadConsoleSubBg(0x11, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "", "/optionTop_bg.NSCR");
     scene->mUnk_04 = 0;
     scene->mState = 0;

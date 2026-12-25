@@ -26,10 +26,6 @@
 #include "code_020c4038.h"
 #include "code_020c4be4.h"
 
-static inline struct ItemObject *GetDogCameraItem_inline(s32 index) {
-    return index < 0 || gItemManager->mItemCount <= index ? 0 : gItemManager->mItems[index];
-}
-
 void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera) {
     s32 newMode;
     s32 curMode;
@@ -198,7 +194,7 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
             ComputeAllDogsView(&goal, &orbitPos2, GetFieldCamera()->mCamera.mAspect);
             break;
         case 3:
-            item = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            item = GetItemOrNull_inline(data_02159e94->mUnk_7a);
             GetCameraOrbitViewPos(&orbitPos3);
             ComputeDogsAndItemView(&goal, &orbitPos3, GetFieldCamera()->mCamera.mAspect, item);
             break;
@@ -273,13 +269,13 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
             break;
         case 0x15:
             GetFieldControl(0);
-            item21 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            item21 = GetItemOrNull_inline(data_02159e94->mUnk_7a);
             GetCameraOrbitViewPos(&orbitPos21);
             ComputeItemView(&goal, &orbitPos21, item21);
             break;
         case 0x16:
             GetFieldControl(0);
-            item22 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            item22 = GetItemOrNull_inline(data_02159e94->mUnk_7a);
             aspect22 = GetFieldCamera()->mCamera.mAspect;
             ComputeRandomItemView(&goal, GetSelectedDogIndex(), item22, aspect22);
             break;
@@ -301,11 +297,11 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
             ComputeDogSizedNearView(&goal, &orbitPos26, aspect26, GetSelectedDogIndex());
             break;
         case 0x1b:
-            item27 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            item27 = GetItemOrNull_inline(data_02159e94->mUnk_7a);
             ComputeItemHeadingView(&goal, item27);
             break;
         case 0x1c:
-            item28 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            item28 = GetItemOrNull_inline(data_02159e94->mUnk_7a);
             ComputeItemFollowView(&goal, item28);
             break;
     }

@@ -52,7 +52,7 @@ void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *
     u32 attr;
     s32 shape;
 
-    chars = gTextBoxPool->mUnk_6b18.mUnk_830;
+    chars = gTextBoxPool->mUnk_7348;
     entryIndex = cellLayout->mCells[cellEntry].mImage;
     parts = &box->mUnk_18B;
     objCount = GetLayoutEntryRecordCount(cells, entryIndex);
@@ -82,9 +82,9 @@ void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *
             parts->mObjY[i] = objY;
             objTiles = (objWidth >> 3) * (objHeight >> 3);
             if (objTiles != 0 && objTiles <= 0x40) {
-                InitTextCanvas((struct TextCanvas *) ((u8 *) partsAlias->mCanvases + i * 0x10),
-                               gTextBoxPool->mUnk_6b18.mUnk_830, objWidth, objHeight, 0, 0);
-                gTextBoxPool->mUnk_6b18.mUnk_830 += (objTiles << 5);
+                InitTextCanvas((struct TextCanvas *) ((u8 *) partsAlias->mCanvases + i * 0x10), gTextBoxPool->mUnk_7348,
+                               objWidth, objHeight, 0, 0);
+                gTextBoxPool->mUnk_7348 += (objTiles << 5);
             }
             objX += objWidth;
             tiles += objTiles;

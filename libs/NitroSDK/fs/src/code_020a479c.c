@@ -88,8 +88,8 @@ void InitFriendListScene(struct FriendListScene *scene) {
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x43, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR", "/fs_friendList_scroll_bg.NSCR",
                      "/fs_option_bg.NSCR");
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    gConsole->mTextBoxPool.mUnk_7350 = 4;
+    gConsole->mTextBoxPool.mUnk_7354 = 0;
     ResetTextBoxes();
     for (row = 0; row < 6; row++) {
         FindOrCreateObjTextBox(0, nceData, cellLayout, row + 0xc, 0);

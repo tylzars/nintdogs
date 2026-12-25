@@ -108,41 +108,38 @@ void PrintTrainingPageText(void) {
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, gTrainingBook->mUnk_34, 0x6000);
 }
 
-struct Unkov001_0215ba74 *UpdateTrainingPageButtons(void) {
+void UpdateTrainingPageButtons(void) {
     struct Unkov001_0215c540 *prevBook;
     struct Unkov001_0215c540 *nextBook;
     struct Unkov001_0215c540 *prevIdleBook;
     struct Unkov001_0215c540 *prevDownBook;
     struct Unkov001_0215c540 *nextIdleBook;
     struct Unkov001_0215c540 *nextDownBook;
-    struct Unkov001_0215ba74 *prevIdleCell;
 
     prevBook = gTrainingBook;
     if (prevBook->mUnk_2c != 0) {
-        prevBook->mUnk_c100.mUnk_04 = 0;
-        gTrainingBook->mUnk_c124 = 1;
+        prevBook->mUnk_c034[13].mVisible = 0;
+        gTrainingBook->mUnk_c034[15].mVisible = 1;
     } else {
-        prevBook->mUnk_c100.mUnk_04 = 1;
-        gTrainingBook->mUnk_c124 = 0;
+        prevBook->mUnk_c034[13].mVisible = 1;
+        gTrainingBook->mUnk_c034[15].mVisible = 0;
     }
     nextBook = gTrainingBook;
     if (nextBook->mUnk_30 != 0) {
-        nextBook->mUnk_c0f4 = 0;
-        gTrainingBook->mUnk_c100.mUnk_14 = 1;
+        nextBook->mUnk_c034[12].mVisible = 0;
+        gTrainingBook->mUnk_c034[14].mVisible = 1;
     } else {
-        nextBook->mUnk_c0f4 = 1;
-        gTrainingBook->mUnk_c100.mUnk_14 = 0;
+        nextBook->mUnk_c034[12].mVisible = 1;
+        gTrainingBook->mUnk_c034[14].mVisible = 0;
     }
     prevIdleBook = gTrainingBook;
-    prevIdleBook->mUnk_c100.mUnk_0e = prevIdleBook->mUnk_24 >> 0xc;
+    prevIdleBook->mUnk_c034[13].mShiftX = prevIdleBook->mUnk_24 >> 0xc;
     prevDownBook = gTrainingBook;
-    prevDownBook->mUnk_c12e = prevDownBook->mUnk_24 >> 0xc;
+    prevDownBook->mUnk_c034[15].mShiftX = prevDownBook->mUnk_24 >> 0xc;
     nextIdleBook = gTrainingBook;
-    nextIdleBook->mUnk_c0fe = nextIdleBook->mUnk_28 >> 0xc;
+    nextIdleBook->mUnk_c034[12].mShiftX = nextIdleBook->mUnk_28 >> 0xc;
     nextDownBook = gTrainingBook;
-    prevIdleCell = &nextDownBook->mUnk_c100;
-    prevIdleCell->mUnk_1e = nextDownBook->mUnk_28 >> 0xc;
-    return prevIdleCell;
+    nextDownBook->mUnk_c034[14].mShiftX = nextDownBook->mUnk_28 >> 0xc;
 }
 
 void UpdateTrainingCategoryCells(void) {

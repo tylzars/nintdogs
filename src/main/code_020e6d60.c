@@ -159,6 +159,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     s32 sub;
     struct Unk02023674B *trick;
     s32 textVariant;
+    struct Trick *tricks;
     struct Unk02023674B *lastTrick;
     s32 roundType;
     s32 goalRoundType;
@@ -174,8 +175,8 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
         work->mHoldFrames = 0;
         if (action != 0) {
             textVariant = GetDogCommandedSlot(dog);
-            AddDogShowTrick(work, round->mKind, action, sub,
-                            (s16) textVariant * 0x3c + (u32) GetDogSaveData(dog)->mTricks + 0x12);
+            tricks = GetDogSaveData(dog)->mTricks;
+            AddDogShowTrick(work, round->mKind, action, sub, tricks[(s16) textVariant].mUnk_12);
         } else {
             lastTrick = LookupActionTrick(work->mUnk_24, work->mUnk_26 & 0xff);
             roundType = round->mKind;

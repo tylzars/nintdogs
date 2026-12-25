@@ -50,6 +50,7 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02164b18.h"
+#include "main/code_020e8bd4.h"
 
 struct WalkRun *gWalkRun;
 
@@ -162,8 +163,8 @@ static inline void ResetNetData_inline(struct Unk020e565c *data) {
     MIi_CpuClear16(b2, &data->mUnk_860, 0x18b0);
     b4 = 0;
     MIi_CpuClear16(b4, &data->mUnk_2110, 0x500);
-    data->mUnk_2610.mUnk_00 = -1;
-    data->mUnk_2610.mUnk_02 = -1;
+    data->mUnk_2610.mKind = -1;
+    data->mUnk_2610.mItemId = -1;
     b6 = 0;
     MIi_CpuClear16(b6, &data->mUnk_2614, 0xa4);
     data->mUnk_74f0 = -1;
@@ -175,12 +176,12 @@ void ResetNetData(struct Unk020e565c *data) {
 
 void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
     struct DogSaveData *dogData;
-    struct Unk020e85f4B item;
+    struct ItemKey item;
     s32 *dogTestWords;
     s32 *profileTestWords;
 
-    item.mUnk_00 = 0;
-    item.mUnk_02 = 0x5a;
+    item.mKind = 0;
+    item.mItemId = 0x5a;
     BuildNetData(data, dogIndex, &item);
     dogData = &data->mUnk_04;
     dogTestWords = &dogData->mUnk_640.mUnk_00;
@@ -196,17 +197,17 @@ void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
     data->mUnk_74f0 = 2;
 }
 
-static inline void SetNetDataItem_inline(struct Unk020e565c *data, struct Unk020e85f4B *item) {
+static inline void SetNetDataItem_inline(struct Unk020e565c *data, struct ItemKey *item) {
     if (item) {
         data->mUnk_2610 = *item;
         return;
     }
-    data->mUnk_2610.mUnk_00 = -1;
-    data->mUnk_2610.mUnk_02 = -1;
+    data->mUnk_2610.mKind = -1;
+    data->mUnk_2610.mItemId = -1;
 }
 
 // Fills the block sent to the partner: dog, tricks, item, profile, friend dogs, voice and MAC address.
-void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct Unk020e85f4B *item) {
+void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item) {
     s16 trick;
     struct Unk020d5e78B *voice;
     struct Unk020d5e78C *pattern;
@@ -241,7 +242,7 @@ struct DogSaveData *GetNetDataDog(struct Unk020e565c *data) {
     return &data->mUnk_04;
 }
 
-struct Unk020e85f4B *GetNetDataItem(struct Unk020e565c *data) {
+struct ItemKey *GetNetDataItem(struct Unk020e565c *data) {
     return &data->mUnk_2610;
 }
 

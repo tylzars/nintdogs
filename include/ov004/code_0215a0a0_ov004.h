@@ -149,12 +149,6 @@ extern const struct WalkTileOffset gWalkRouteTileOffsets[];
 void StepWalkRouteTo(u8 x, u8 y);
 void RemoveWalkRouteStep(void);
 
-struct Unkov004_0216e164;
-
-struct Unkov004_0216e164 {
-    /* 0 */ u8 mUnk_00[4][29];
-};
-
 void AddWalkRouteStep(u32 x, u32 y);
 
 struct WalkRouteTileTable;

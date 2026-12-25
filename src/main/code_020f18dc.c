@@ -92,7 +92,7 @@ s32 FindOrCreateObjTextBox(s32 layer, Unk02085d14 *cells, struct CellLayout *cel
         freeBox = &gTextBoxPool->mBoxes;
         for (i = 0; i < 0x18; i++) {
             if (freeBox->mUsed != 0 && freeBox->mIsObj != 0) {
-                count += freeBox->mData.mUnk_0c;
+                count += freeBox->mUnk_18B.mTileCount;
             }
             freeBox++;
         }
@@ -163,7 +163,7 @@ s32 CountObjTextBoxTiles(void) {
     box = &gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
         if (box->mUsed != 0 && box->mIsObj != 0) {
-            tiles += box->mData.mUnk_0c;
+            tiles += box->mUnk_18B.mTileCount;
         }
         box++;
     }

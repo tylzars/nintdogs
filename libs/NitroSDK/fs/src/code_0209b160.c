@@ -78,8 +78,8 @@ void InitKennelTopScene(void) {
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x29, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 5;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     func_02102c34(2, 0, 1);
     func_02102c34(2, 2, 1);
     SetCellVisible(2, 0, 0);

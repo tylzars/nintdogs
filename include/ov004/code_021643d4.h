@@ -53,12 +53,6 @@ void UpdateDogState1206(struct DogObject *dog);
 void UpdateDogState1205(struct DogObject *dog);
 void UpdateDogState1222(struct DogObject *dog);
 
-struct ItemPosVec;
-
-struct ItemPosVec {
-    /* 0 */ Vec3 mPos;
-};
-
 BOOL UpdateDogRoadWalk(struct DogObject *dog, s32 shouldCheckItem);
 void UpdateDogState1195(struct DogObject *dog);
 void UpdateDogState1194(struct DogObject *dog);
@@ -77,16 +71,9 @@ void UpdateDogState1192(struct DogObject *dog);
 void UpdateDogState1191(struct DogObject *dog);
 
 struct CameraPosVec;
-struct MapToolEntryPosView;
-
 struct CameraPosVec {
     /* 0 */ Vec3 mPos;
     /* c */ s32 pad_0c[1];
-};
-
-struct MapToolEntryPosView {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ Vec3 mPos;
 };
 
 BOOL UpdateDogRoadStop(struct DogObject *dog, s32 pose, s32 leaveAtAnimEnd);

@@ -533,8 +533,8 @@ void InitScriptScene(struct Unk020f4f70 *state) {
         reloadBg = 1;
     }
     if (reloadBg != 0) {
-        gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-        gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+        gConsole->mTextBoxPool.mUnk_7350 = 1;
+        gConsole->mTextBoxPool.mUnk_7354 = 1;
         LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
     objectShown = state->mUnk_08;

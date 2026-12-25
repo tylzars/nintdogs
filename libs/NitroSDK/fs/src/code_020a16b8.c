@@ -86,8 +86,8 @@ void InitDogHotelTopScene(void) {
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x2d, "/ht_dogHotelTop_bg_00.NCLR", "/ht_dogHotelTop_bg_00.NCGR", "",
                      "/ht_dogHotelTop_bg_00.NSCR");
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 5;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     LoadConsoleArchive(0x36);
     LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
                       "/ht_shopUp_bg_04.NSCR");

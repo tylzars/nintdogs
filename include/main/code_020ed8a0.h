@@ -10,20 +10,8 @@ struct CellLayout;
 struct CellState;
 struct Unk02085ce8;
 struct CellLayer;
-struct Unkov001_0215ba74;
 struct Unkov001_0215bb70;
 struct Unkov001_0215c540;
-
-struct Unkov001_0215ba74 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x6];
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x6];
-    /* 1e */ u16 mUnk_1e;
-};
 
 struct Unkov001_0215bb70 {
     /* 0 */ u8 pad_00[0x1];
@@ -46,16 +34,7 @@ struct Unkov001_0215c540 {
     /* 002c */ s32 mUnk_2c;
     /* 0030 */ s32 mUnk_30;
     /* 0034 */ u8 mUnk_34[0xc000];
-    /* c034 */ struct CellState mUnk_c034[12];
-    /* c0f4 */ s32 mUnk_c0f4;
-    /* c0f8 */ u8 pad_c0f8[0x6];
-    /* c0fe */ u16 mUnk_c0fe;
-    /* c100 */ struct Unkov001_0215ba74 mUnk_c100;
-    /* c120 */ u8 pad_c120[0x4];
-    /* c124 */ s32 mUnk_c124;
-    /* c128 */ u8 pad_c128[0x6];
-    /* c12e */ u16 mUnk_c12e;
-    /* c130 */ u8 pad_c130[0x4];
+    /* c034 */ struct CellState mUnk_c034[16];
     /* c134 */ s32 mUnk_c134;
     /* c138 */ s32 mUnk_c138;
     /* c13c */ s32 mUnk_c13c;

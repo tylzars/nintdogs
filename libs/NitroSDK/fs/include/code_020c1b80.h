@@ -25,12 +25,6 @@ struct ItemPickEntry {
     /* 2 */ u8 mTiers[0x6];
 };
 
-struct WalkRun {
-    /* 0 */ s16 mIsFirstPass;
-    /* 2 */ s16 mDogIndex;
-    /* 4 */ s16 mIsMeetDone;
-};
-
 extern const ParentParameter gBlockParentParam;
 extern UserGameInfo gBlockGameInfo;
 extern struct DiscCameraTimers gDiscCameraTimers;

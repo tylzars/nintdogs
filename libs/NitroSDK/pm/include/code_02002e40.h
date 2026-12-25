@@ -124,7 +124,7 @@ struct Unk020f240cY;
 struct KeepState;
 struct Unk020f8ca0;
 struct DsPointText;
-struct Unk020fbcb0;
+struct Unk020fbca0;
 struct CellState;
 struct Clock3d;
 struct Unk020fd6e4;
@@ -141,7 +141,6 @@ struct Unk02073888B;
 struct SceneHandlers;
 struct Unk0214cf5cB;
 struct Unk0214d758;
-struct Unk02159eb4;
 struct TextBoxPool;
 struct PanelState;
 struct Console;
@@ -523,7 +522,7 @@ struct ItemEntry {
     /* 1c */ s32 mSellPrice;
 };
 
-struct Unk020fbcb0 {
+struct Unk020fbca0 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
@@ -568,7 +567,7 @@ struct Unk02140fe8 {
     /* 0a */ u16 mUnk_0a;
     /* 0c */ FSArchive *mUnk_0c;
     /* 10 */ FSArchive *mUnk_10;
-    /* 14 */ struct Unk02140fe8 *mUnk_14;
+    /* 14 */ u8 *mUnk_14;
     /* 18 */ char *mUnk_18;
 };
 
@@ -607,24 +606,17 @@ struct Unk0214d758 {
     /* 1a4 */ s16 mUnk_1a4[192];
 };
 
-struct Unk02159eb4 {
-    /* 000 */ struct Console *mUnk_00;
-    /* 004 */ u8 pad_04[0x82c];
-    /* 830 */ u8 *mUnk_830;
-    /* 834 */ u8 pad_834[0x4];
-    /* 838 */ s32 mUnk_838;
-    /* 83c */ s32 mUnk_83c;
-    /* 840 */ struct CircleWipe mUnk_840;
-};
-
 struct TextBoxPool {
     /* 0000 */ s16 mObjCount;
     /* 0002 */ u8 pad_02[0x2];
     /* 0004 */ struct TextBox mBoxes;
     /* 01bc */ u8 pad_1bc[0x278c];
-    /* 2948 */ u8 mCharBuffer[1];
-    /* 2949 */ u8 pad_2949[0x41cf];
-    /* 6b18 */ struct Unk02159eb4 mUnk_6b18;
+    /* 2948 */ u8 mCharBuffer[0x4a00];
+    /* 7348 */ u8 *mUnk_7348;
+    /* 734c */ u8 pad_734c[0x4];
+    /* 7350 */ s32 mUnk_7350;
+    /* 7354 */ s32 mUnk_7354;
+    /* 7358 */ struct CircleWipe mUnk_7358;
 };
 
 struct PanelState {
@@ -632,7 +624,7 @@ struct PanelState {
     /* 004 */ s32 mNextPanelId;
     /* 008 */ s32 mState;
     /* 00c */ struct PanelHandlers *mHandlers;
-    /* 010 */ struct Unk020fbcb0 mWork;
+    /* 010 */ struct Unk020fbca0 mWork;
     /* 018 */ u8 pad_18[0x4];
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 pad_20[0x28];
@@ -654,7 +646,7 @@ struct CellLayer {
     /* 04 */ struct RectTable *mRects;
     /* 08 */ struct CellLayout *mCellLayout;
     /* 0c */ Unk02085d14 *mImages;
-    /* 10 */ struct Unk02073888B *mPalette;
+    /* 10 */ void *mPalette;
     /* 14 */ void *mChars;
     /* 18 */ struct Unk02085ce8 *mLabelLayout;
     /* 1c */ s32 mCharSize;
@@ -769,7 +761,7 @@ struct Console {
     /* 11162 */ u16 mFadePerFrame;
     /* 11164 */ u8 mUnk_11164;
     /* 11165 */ u8 pad_11165[0x3];
-    /* 11168 */ s32 mUnk_11168;
+    /* 11168 */ u16 *mUnk_11168;
 };
 
 s32 _ll_udiv();

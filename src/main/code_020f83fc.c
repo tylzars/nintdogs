@@ -161,11 +161,11 @@ s32 GetDsTrickValue(void) {
     return gConsole->mUnk_11164;
 }
 
-s32 GetDsTrickText(void) {
+u16 *GetDsTrickText(void) {
     return gConsole->mUnk_11168;
 }
 
-void RequestDsTrickResult(s32 kind, s32 value, s32 text) {
+void RequestDsTrickResult(s32 kind, s32 value, u16 *text) {
     struct Unk020f4f70 *script;
     struct Unk020f8c2c *request;
 
@@ -191,7 +191,7 @@ void RequestDsRoundDone(void) {
     request->mTimer = 0x1e;
 }
 
-void ShowDsMiss(s32 text) {
+void ShowDsMiss(u16 *text) {
     gConsole->mScriptData.mState = 2;
     if (gConsole->mScene == 2) {
         gPanel->mUnk_48 = 1;

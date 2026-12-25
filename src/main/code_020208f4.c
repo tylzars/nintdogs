@@ -755,7 +755,7 @@ void ResetDogManager(void) {
     s8 trick;
     s8 index;
     struct Unkov006_0215e870 *firstEntry;
-    struct Unk02043bbcD *entry;
+    struct Unkov006_0215e870 *entry;
     s16 entryIndex;
     s32 entryCount;
     Vec3 *pos;
@@ -2803,8 +2803,8 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         CreateModelNsbtpAnims(&dog->mModelObject, loader->mUnk_6c, 1);
         matAnim = dog->mModelObject.mNsbtpAnims;
         SetMatAnim(matAnim, FindDogKeepEntry(data_02139ce4[0]));
-        matAnim->mUnk_00 = 2;
-        matAnim->mUnk_08 = 0x1000;
+        matAnim->mUnk_00.mUnk_00 = 2;
+        matAnim->mUnk_00.mUnk_08 = 0x1000;
         RefreshDogConditionKind(dog);
         dog->mKind = PickInitDogKind(dog->mSaveData);
         dog->mCurrentKind = dog->mKind;
@@ -4427,19 +4427,6 @@ static inline s16 GetMinuteDogStat(struct DogObject *dog, u32 i) {
     return dog->mSaveData->mStats[(s16) i];
 }
 
-static inline BOOL HasMinuteTrick(struct DogObject *dog, u16 trickId) {
-    s16 i;
-
-    for (i = 0; i < 20; i++) {
-        struct Trick *trick = GetLessonTrickRecord_inline(dog, i);
-
-        if (GetMinuteTrickStage(dog, trick) == 2 && trick->mId == trickId) {
-            return TRUE;
-        }
-    }
-    return FALSE;
-}
-
 static inline struct DogObject *GetMinuteDog(struct DogManager *manager, s16 i) {
     if (i < 0 || i >= 3) {
         return NULL;
@@ -4691,8 +4678,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
         for (i = 0; i < 8; i++) {
             u16 friendId = GetMinuteFriendTrick(dog, i);
 
-            if (friendId != 0 && friendId < 99 && HasMinuteTrick(dog, friendId) &&
-                !HasMinuteTrick(otherDog, friendId)) {
+            if (friendId != 0 && friendId < 99 && HasVoiceTrick(dog, friendId) && !HasVoiceTrick(otherDog, friendId)) {
                 pickedId = friendId;
                 if (PickRandomBelow_inline(2) != 0) {
                     break;
@@ -4715,7 +4701,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
         for (i = 0; i < 8; i++) {
             u16 friendId = GetMinuteFriendTrick(dog, i);
 
-            if (friendId != 0 && friendId < 99 && !HasMinuteTrick(dog, friendId)) {
+            if (friendId != 0 && friendId < 99 && !HasVoiceTrick(dog, friendId)) {
                 pickedId = friendId;
                 if (PickRandomBelow_inline(2) != 0) {
                     break;
@@ -4727,11 +4713,11 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
             return;
         }
         for (probe.mId = 0x4f; probe.mId < 0x63; probe.mId++) {
-            if (HasMinuteTrick(dog, probe.mId) && PickRandomBelow_inline(2) != 0) {
+            if (HasVoiceTrick(dog, probe.mId) && PickRandomBelow_inline(2) != 0) {
                 break;
             }
         }
-        if (!HasMinuteTrick(dog, probe.mId)) {
+        if (!HasVoiceTrick(dog, probe.mId)) {
             return;
         }
         SetOrRequestDogAction(dog, (s16) (probe.mId + 12), 3);
@@ -17162,39 +17148,39 @@ void UpdateDog(void *object) {
             if (data_02139d50[dog->mWinkKind].mUnk_00 != data_02139d50[prevWinkKind].mUnk_00) {
                 SetMatAnim(matAnim, FindDogKeepEntry(data_02139ce4[data_02139d50[dog->mWinkKind].mUnk_00]));
             }
-            matAnim->mUnk_00 = data_02139d50[dog->mWinkKind].mUnk_03;
-            matAnim->mUnk_08 = data_02139d50[dog->mWinkKind].mUnk_02 << 12;
+            matAnim->mUnk_00.mUnk_00 = data_02139d50[dog->mWinkKind].mUnk_03;
+            matAnim->mUnk_00.mUnk_08 = data_02139d50[dog->mWinkKind].mUnk_02 << 12;
             dog->mCounters.mUnk_0e = 0;
         }
         switch (dog->mWinkKind) {
             case 0:
             case 5:
-                if (matAnim->mUnk_08 == 0 && dog->mCounters.mUnk_0e > 0x3c) {
+                if (matAnim->mUnk_00.mUnk_08 == 0 && dog->mCounters.mUnk_0e > 0x3c) {
                     if (RollDogWinkChance_inline(dog->mConditionKind) == 0) {
                         dog->mCounters.mUnk_0e = 0;
-                        matAnim->mUnk_0c = matAnim->mUnk_02 << 12;
-                        matAnim->mUnk_08 = 0x1000;
-                        matAnim->mUnk_01 = 0;
-                        matAnim->mUnk_08 = 0x1000;
+                        matAnim->mUnk_00.mFrameIndex = matAnim->mUnk_00.mUnk_02 << 12;
+                        matAnim->mUnk_00.mUnk_08 = 0x1000;
+                        matAnim->mUnk_00.mUnk_01 = 0;
+                        matAnim->mUnk_00.mUnk_08 = 0x1000;
                     }
                 }
                 break;
             case 4:
-                if ((matAnim->mUnk_0c >> 12) == 5) {
+                if ((matAnim->mUnk_00.mFrameIndex >> 12) == 5) {
                     dog->mCounters.mUnk_0e = 0;
-                    matAnim->mUnk_08 = 0;
+                    matAnim->mUnk_00.mUnk_08 = 0;
                 }
                 break;
             case 3:
-                if ((matAnim->mUnk_0c >> 12) == 7) {
+                if ((matAnim->mUnk_00.mFrameIndex >> 12) == 7) {
                     dog->mCounters.mUnk_0e = 0;
-                    matAnim->mUnk_08 = 0;
+                    matAnim->mUnk_00.mUnk_08 = 0;
                 }
                 break;
             case 6:
-                if ((matAnim->mUnk_0c >> 12) == 0xe) {
+                if ((matAnim->mUnk_00.mFrameIndex >> 12) == 0xe) {
                     dog->mCounters.mUnk_0e = 0;
-                    matAnim->mUnk_08 = 0;
+                    matAnim->mUnk_00.mUnk_08 = 0;
                 }
                 break;
         }

@@ -7,28 +7,6 @@
 #include "ov005/code_02164b18.h"
 #include "code_02074848.h"
 
-static inline s32 GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
-    struct Unk0203b934_108 *touchInput;
-    struct ItemObject *item;
-    Vec3 cameraFront;
-    s32 itemIndex;
-    s32 unused;
-
-    touchInput = data_02159e94;
-    itemIndex = touchInput->mUnk_7a;
-    if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mUnk_82.mFlags & 1) != 0) {
-        item = GetItemOrNull_inline2(itemIndex);
-        if (item != 0 && GetBrushTipPos(item, itemPos) != 0) {
-            cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-            cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-            cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-            VEC_Add(itemPos, &cameraFront, linePoint);
-            return 1;
-        }
-    }
-    return 0;
-}
-
 static inline s32 IsNearHeldStateLine(struct DogObject *dog, Vec3 *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
     s32 sizeA;
     s32 sizeB;

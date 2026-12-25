@@ -51,10 +51,10 @@ s32 gToyBirdOffsetY = -410;
 s32 gToyBirdOffsetZ = 0x119a;
 struct ItemHeldParams gToyBirdCaughtParams = {0, 0, 0, 1, 1, 0x4cd};
 
-static inline void ResetToyBirdAnim_inline(struct Unk020c93d4 *anim) {
+static inline void ResetToyBirdAnim_inline(struct AnimFrameState *anim) {
     anim->mUnk_00 = 0;
     anim->mUnk_08 = 0;
-    anim->mUnk_0c = 0;
+    anim->mFrameIndex = 0;
 }
 
 void InitToyBirdItem(struct ItemObject *item, NNSFndHeapHandle heap) {
@@ -78,13 +78,13 @@ void InitToyBirdItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     file = GetFileEntryByIndex(ArchiveFileGetAddress(jointPath), 0);
     jointAnim = item->mModelObject.mNsbcaAnims;
     SetNsbcaAnim(jointAnim, file);
-    ResetToyBirdAnim_inline((struct Unk020c93d4 *) &jointAnim->mUnk_14.mUnk_00);
+    ResetToyBirdAnim_inline(&jointAnim->mUnk_14);
     CreateModelNsbtpAnims(&item->mModelObject, heap, 1);
     snprintf(patternPath, 0x40, "%s:Tbird.nsbtp", item->mArcName);
     file = GetFileEntryByIndex(ArchiveFileGetAddress(patternPath), 0);
     patternAnim = item->mModelObject.mNsbtpAnims;
     SetMatAnim(patternAnim, file);
-    ResetToyBirdAnim_inline(patternAnim);
+    ResetToyBirdAnim_inline(&patternAnim->mUnk_00);
 }
 
 void RemoveToyBirdItem(struct ItemObject *item) {
@@ -113,7 +113,7 @@ void EnterToyBirdState(struct ItemObject *ptr) {
             patternAnim = item->mModelObject.mNsbtpAnims;
             jointAnim = item->mModelObject.mNsbcaAnims;
             jointAnim->mUnk_14.mFrameIndex = 0;
-            patternAnim->mUnk_0c = 0;
+            patternAnim->mUnk_00.mFrameIndex = 0;
             return;
         case 3:
             work = item->mWork;
@@ -121,7 +121,7 @@ void EnterToyBirdState(struct ItemObject *ptr) {
             patternAnim = item->mModelObject.mNsbtpAnims;
             jointAnim = item->mModelObject.mNsbcaAnims;
             jointAnim->mUnk_14.mFrameIndex = 0x1000;
-            patternAnim->mUnk_0c = 0x1000;
+            patternAnim->mUnk_00.mFrameIndex = 0x1000;
             work->mUnk_04 = 0;
             StartItemMicRecording(&item->mSound);
             return;
@@ -221,7 +221,7 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
     patternAnim = item->mModelObject.mNsbtpAnims;
     jointAnim = item->mModelObject.mNsbcaAnims;
     jointAnim->mUnk_14.mFrameIndex = 0;
-    patternAnim->mUnk_0c = 0;
+    patternAnim->mUnk_00.mFrameIndex = 0;
     PlayItemSound(&item->mSound, 8);
     work->mUnk_04 = 0x1;
     PlayItemMicRecording(&item->mSound);

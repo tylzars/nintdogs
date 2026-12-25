@@ -187,7 +187,7 @@ void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellState
     }
 }
 
-void LoadDcEndPlaceBg(s32 place, struct Unk020fbcb0 *dcEnd) {
+void LoadDcEndPlaceBg(s32 place, struct Unk020fbca0 *dcEnd) {
     s32 storedPlace;
 
     dcEnd->mUnk_04 = place;

@@ -10,28 +10,6 @@
 #include "code_02099660.h"
 #include "code_02099c68.h"
 
-static inline s32 GetRubbingItemLine(Vec3 *itemPos, Vec3 *linePoint) {
-    struct Unk0203b934_108 *touchInput;
-    struct ItemObject *item;
-    Vec3 cameraFront;
-    s32 itemIndex;
-    s32 unused;
-
-    touchInput = data_02159e94;
-    itemIndex = touchInput->mUnk_7a;
-    if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mUnk_82.mFlags & 1) != 0) {
-        item = GetItemOrNull_inline2(itemIndex);
-        if (item != 0 && GetBrushTipPos(item, itemPos) != 0) {
-            cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-            cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-            cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-            VEC_Add(itemPos, &cameraFront, linePoint);
-            return 1;
-        }
-    }
-    return 0;
-}
-
 BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
     s32 state;
     BOOL nearItem;
@@ -44,7 +22,7 @@ BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
     state = dog->mState;
     nearItem = FALSE;
     if (state >= 0x451 && state <= 0x46a) {
-        if (GetRubbingItemLine(&itemPos, &linePoint) != 0) {
+        if (GetHeldStateItemLine(&itemPos, &linePoint) != 0) {
             if (IsNearState1130Line(dog, dog->mUnk_348, &itemPos, &linePoint,
                                     data_0213aa1c[dog->mSaveData->mBreed].mUnk_60)) {
                 nearItem = TRUE;

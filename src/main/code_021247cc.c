@@ -94,8 +94,7 @@ void UpdateBestRecordsCells(void *work) {
     scene = work;
     cellId = gBestRecordsButtonCellIds;
     for (i = 0; i < 3; i++) {
-        SetCellShift(2, *cellId, (s16) (scene->mButtonShifts[i].mUnk_00 >> 12),
-                     (s16) (scene->mButtonShifts[i].mUnk_04 >> 12));
+        SetCellShift(2, *cellId, (s16) (scene->mButtonShifts[i].mX >> 12), (s16) (scene->mButtonShifts[i].mY >> 12));
         cellId++;
     }
     cellId = gBestRecordsCellIds;

@@ -26,6 +26,7 @@
 #include "main/code_02123cfc.h"
 #include "main/code_02124520.h"
 #include "ov004/code_0215a0a0_ov004.h"
+#include "main/code_020e8bd4.h"
 
 const s32 gWalkItemRadii[3] = {0x829, 0xa3d, 0x9c3};
 

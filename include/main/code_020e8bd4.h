@@ -13,7 +13,7 @@ struct CellState;
 struct CellLayout;
 struct Unk0203b934_108;
 struct FieldModeWork;
-struct Unk020e85f4B;
+struct ItemKey;
 struct NpcMessageId;
 struct Unk0214cf5cB;
 struct Unkov004_0215ad34;
@@ -75,6 +75,14 @@ struct Unkov004_0215b5a4 {
     /* 2317 */ u8 mUnk_2317;
     /* 2318 */ s8 mUnk_2318;
     /* 2319 */ s8 mUnk_2319;
+};
+
+struct WalkRun {
+    /* 0000 */ s16 mIsFirstPass;
+    /* 0002 */ s16 mDogIndex;
+    /* 0004 */ s16 mIsMeetDone;
+    /* 0006 */ u8 pad_06[0x2];
+    /* 0008 */ struct Unkov004_0215b5a4 mUnk_08;
 };
 
 struct Unkov004_0216e3c0C {
@@ -164,7 +172,7 @@ struct Unkov004_0216e3c0B {
 };
 
 BOOL HasNetPartnerItem(void);
-void StoreNetPartnerData(struct DogSaveData *dogData, struct Unk020e85f4B *item);
+void StoreNetPartnerData(struct DogSaveData *dogData, struct ItemKey *item);
 void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control);
 u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant);
 struct FieldModeWork *CreateKennelModeWork(NNSFndHeapHandle heap);

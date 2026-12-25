@@ -120,7 +120,7 @@ void ReleaseDogAcce(void) {
     noArchive = NULL;
     for (i = 0; i < 3; i++) {
         arcFile = &gDogAcce->mArcFiles[i];
-        if (IsFileOpen_inline(&arcFile->mUnk_00)) {
+        if (IsFileOpen(&arcFile->mUnk_00)) {
             CancelFile(&arcFile->mUnk_00);
             FS_WaitAsync(&arcFile->mUnk_00);
         }
@@ -173,7 +173,7 @@ void UpdateDogAcceLoad(void) {
         switch (gDogAcce->mLoadStep) {
             case DOG_ACCE_LOAD_ARCHIVE:
                 arcFile = &gDogAcce->mArcFiles[loadIndex];
-                if (IsFileOpen_inline(&arcFile->mUnk_00)) {
+                if (IsFileOpen(&arcFile->mUnk_00)) {
                     if (IsFileBusy_inline(&arcFile->mUnk_00)) {
                         return;
                     }

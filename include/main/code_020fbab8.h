@@ -9,7 +9,6 @@ struct Unk02006cb4;
 struct DcPointPanel;
 struct CellState;
 struct Unk020fbca0;
-struct Unk020fbcb0;
 struct LayoutCell;
 struct CellLayout;
 struct Clock3d;
@@ -17,11 +16,6 @@ struct KeyboardScene;
 struct ClockStyle;
 struct Unkov001_0215c540;
 struct PanelHandlers;
-
-struct Unk020fbca0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct LayoutCell {
     /* 0 */ LayoutAxis mX;

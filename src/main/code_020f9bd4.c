@@ -49,7 +49,7 @@ void ProcessDsTrickResult(void) {
     struct Console *manager;
     struct Unk020f4f70 *script;
     struct Unk020f8c2c *request;
-    s32 text;
+    u16 *text;
     s32 kind;
 
     manager = gConsole;

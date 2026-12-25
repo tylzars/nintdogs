@@ -10,8 +10,6 @@
 #include "code_020c4be4.h"
 
 struct ItemObject;
-struct ItemLoaderSlotView;
-struct ItemLoaderView;
 struct ItemViewAxisZ;
 struct ItemViewAxisY;
 struct ItemViewAxisX;
@@ -29,16 +27,6 @@ struct ItemViewAxisZValues {
     /* 0 */ s32 mX;
     /* 4 */ s32 mY;
     /* 8 */ s32 mZ;
-};
-
-struct ItemLoaderSlotView {
-    /* 0 */ struct ModelObject *mModel;
-    /* 4 */ u8 pad_04[0x8];
-};
-
-struct ItemLoaderView {
-    /* 000 */ u8 pad_00[0x1b0];
-    /* 1b0 */ struct ItemLoaderSlotView mSlots[1];
 };
 
 struct ItemViewAxisZ {

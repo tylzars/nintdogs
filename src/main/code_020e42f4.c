@@ -193,7 +193,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     s32 trickIndex;
     struct DogSaveData *dogData;
     struct Unk020e565c *data;
-    struct Unk020e85f4B *item;
+    struct ItemKey *item;
     u16 dogKind;
     void *dog;
 
@@ -206,7 +206,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     }
     KeepOnlyTrick(dogData, trickIndex);
     StoreNetPartnerData(dogData, item);
-    if (item->mUnk_00 != -1) {
+    if (item->mKind != -1) {
         AddItem(item, 1);
     }
     AddFriendRecord(GetNetDataOwnerProfile(data_02159e74->mUnk_1c));
@@ -243,7 +243,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
     struct MessageWindow *window;
     s32 choice;
     struct NetFieldArgs *args;
-    struct Unk020e85f4B *itemIds;
+    struct ItemKey *itemIds;
     struct BlockExchange *exchange;
     struct MessageWindow *messageWindow;
 
@@ -296,7 +296,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             work->mNextActivity = 9;
             args = work->mArgs;
             itemIds = &args->mItem;
-            if (args->mItem.mUnk_00 == -1) {
+            if (args->mItem.mKind == -1) {
                 return;
             }
             AddItem(itemIds, 1);

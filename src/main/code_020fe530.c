@@ -95,8 +95,8 @@ void InitItemGroupScene(struct ItemGroupScene *param) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(2, charData);
     SetLayerPalette(2, nceData);
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 5;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     LoadConsoleSubBg(0xa, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
     for (groupIndex = 0; groupIndex < 7; groupIndex++) {
         SetCellVisible(2, (u16) (groupIndex + 0xe), 0);

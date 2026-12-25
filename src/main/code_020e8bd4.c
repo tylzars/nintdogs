@@ -98,8 +98,8 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
                 case 9:
                     walkFind = GetWalkFoundItem();
                     findItemId = walkFind->mId;
-                    control->mUnk_104.mUnk_00 = walkFind->mKind;
-                    control->mUnk_104.mUnk_02 = findItemId;
+                    control->mUnk_104.mKind = walkFind->mKind;
+                    control->mUnk_104.mItemId = findItemId;
                     CollectWalkFind();
                     break;
                 case 0xb:
@@ -109,8 +109,8 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
                 default:
                     itemIds = GetItemBoxContents(object);
                     itemId = itemIds->mId;
-                    control->mUnk_104.mUnk_00 = itemIds->mKind;
-                    control->mUnk_104.mUnk_02 = itemId;
+                    control->mUnk_104.mKind = itemIds->mKind;
+                    control->mUnk_104.mItemId = itemId;
                     break;
             }
             control->mUnk_102 = 2;
@@ -134,10 +134,10 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             StartFieldLeave(control, 0);
             FinishDogBringing();
             if (gFieldSetup->mUnk_00 != 0xb) {
-                AddItem(&control->mUnk_104.mUnk_00, 1);
+                AddItem(&control->mUnk_104.mKind, 1);
             }
-            control->mUnk_104.mUnk_00 = -1;
-            control->mUnk_104.mUnk_02 = -1;
+            control->mUnk_104.mKind = -1;
+            control->mUnk_104.mItemId = -1;
             if (gFieldSetup->mUnk_00 == 9) {
                 return;
             }
@@ -510,7 +510,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void StoreNetPartnerData(struct DogSaveData *dogData, struct Unk020e85f4B *item) {
+void StoreNetPartnerData(struct DogSaveData *dogData, struct ItemKey *item) {
     struct NetPartnerData *partner;
 
     MIi_CpuCopy16(dogData, gNetPartnerData, 0x260c);
@@ -519,5 +519,5 @@ void StoreNetPartnerData(struct DogSaveData *dogData, struct Unk020e85f4B *item)
 }
 
 BOOL HasNetPartnerItem(void) {
-    return gNetPartnerData->mItem.mUnk_00 != -1;
+    return gNetPartnerData->mItem.mKind != -1;
 }

@@ -12,6 +12,7 @@
 
 struct FieldCamera;
 struct Unk020ca3a8;
+struct AnimFrameState;
 struct NsbcaAnim;
 struct OrbitCamera;
 struct Camera;
@@ -69,7 +70,7 @@ extern u8 gDefaultModelResName[];
 extern u8 gEmptyModelResName[];
 
 struct NsbcaAnim *CreateNsbcaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj);
-void AdvanceAnimFrame(void *object);
+void AdvanceAnimFrame(struct AnimFrameState *anim);
 struct OrbitCamera *CreateOrbitCamera(s32 *heap);
 void UpdateOrbitCamera(struct OrbitCamera *camera);
 void ComputeViewPos(struct FieldCamera *camera, void *point, Vec3 *viewPos);

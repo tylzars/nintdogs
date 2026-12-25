@@ -180,7 +180,7 @@ struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
     CreateModelNsbcaAnims(&model->mUnk_00, heap, 1);
     CreateModelNsbtpAnims(&model->mUnk_00, heap, 1);
     SetModelNsbtpAnim(&model->mUnk_00, FindDogKeepEntry(gWinkNsbtpName));
-    model->mUnk_00.mNsbtpAnims->mUnk_00 = 0;
+    model->mUnk_00.mNsbtpAnims->mUnk_00.mUnk_00 = 0;
     SetNodeUpdateCallback(&model->mUnk_00.mNode, UpdateWinkViewerModel);
     return view;
 }

@@ -65,8 +65,8 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x22, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_7350 = 5;
+    gConsole->mTextBoxPool.mUnk_7354 = 1;
     LoadConsoleArchive(0x33);
     LoadConsoleMainBg(0x33, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR", "/ht_shopUp_bg_02.NSCR",
                       "/ht_shopUp_bg_02.NSCR");

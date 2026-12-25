@@ -359,7 +359,7 @@ void UpdateConsoleBeforeTransfer(void) {
     layer2 = &subLayers[2];
     layer3 = &subLayers[3];
     layer2Bg = &layer2->mBgImage;
-    switch (gConsole->mTextBoxPool.mUnk_6b18.mUnk_838) {
+    switch (gConsole->mTextBoxPool.mUnk_7350) {
         case 1:
             InitSubScreenBg2(layer2Bg);
             break;
@@ -382,7 +382,7 @@ void UpdateConsoleBeforeTransfer(void) {
             SetupSubBg12Chars7Kb(layer2Bg);
             break;
     }
-    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 0;
+    gConsole->mTextBoxPool.mUnk_7350 = 0;
     if (layer3->mTransferPending != 0) {
         QueueSubKeepObjTransfer(layer3);
     }

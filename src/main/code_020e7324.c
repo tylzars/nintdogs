@@ -235,7 +235,7 @@ void StartDogShowRound(struct DogShowModeWork *work) {
 }
 
 // Records a trick the dog did, by round type.
-void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s32 sub, s32 text) {
+void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s32 sub, u16 *text) {
     struct Unk02023674B *trick;
     s32 doneCount;
     s32 listCount;

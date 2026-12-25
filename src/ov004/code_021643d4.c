@@ -1201,7 +1201,7 @@ void UpdateDogState1233(struct DogObject *dog) {
 
 void UpdateDogState1234(struct DogObject *dog) {
     struct DogObject *otherDog;
-    struct MapToolEntryPosView *mapPoint;
+    struct Unkov006_0215e870 *mapPoint;
     u16 roll;
     u16 roll2;
 
@@ -1211,7 +1211,7 @@ void UpdateDogState1234(struct DogObject *dog) {
         SetDogNextAnim(dog, 1, 0);
     }
     if (otherDog && mapPoint) {
-        dog->mMoveTargetPos = mapPoint->mPos;
+        dog->mMoveTargetPos = mapPoint->mUnk_08;
         GetDogHeadPos(otherDog, &dog->mFaceTargetPos);
         UpdateDogWalkToTarget(dog, 0x302);
     }
@@ -1313,12 +1313,12 @@ void UpdateDogRoadLookAtCamera(struct DogObject *dog) {
 }
 
 static inline s32 TryRoadStopSetState1213_inline(struct DogObject *dog, struct ItemObject *item) {
-    struct ItemPosVec itemPos;
+    Vec3 itemPos;
     s32 itemX;
 
     if (item != 0 && IsItemUnavailable_inline(item) == 0 && item->mStatus.mCategory == 0x14) {
-        itemPos.mPos = item->mMotion.mPos;
-        itemX = itemPos.mPos.x;
+        itemPos = item->mMotion.mPos;
+        itemX = itemPos.x;
         if (itemX > 0 && itemX < 0x1000) {
             SetDogState(dog, 0x4bd);
             return 1;
@@ -1396,21 +1396,6 @@ BOOL UpdateDogRoadStop(struct DogObject *dog, s32 pose, s32 leaveAtAnimEnd) {
     return FALSE;
 }
 
-static inline s32 TryRoadStopToSetState1213_inline(struct DogObject *dog, struct ItemObject *item) {
-    struct ItemPosVec itemPos;
-    s32 itemX;
-
-    if (item != 0 && IsItemUnavailable_inline(item) == 0 && item->mStatus.mCategory == 0x14) {
-        itemPos.mPos = item->mMotion.mPos;
-        itemX = itemPos.mPos.x;
-        if (itemX > 0 && itemX < 0x1000) {
-            SetDogState(dog, 0x4bd);
-            return 1;
-        }
-    }
-    return 0;
-}
-
 void UpdateDogState1191(struct DogObject *dog) {
     UpdateDogRoadStop(dog, 0, 0);
 }
@@ -1450,7 +1435,7 @@ void UpdateDogRoadStopToState(struct DogObject *dog, s32 pose, s32 nextState, s3
     }
     itemIndex = data_02159e94->mUnk_7a;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
-    if (TryRoadStopToSetState1213_inline(dog, item) != 0) {
+    if (TryRoadStopSetState1213_inline(dog, item) != 0) {
         SetDogState(dog, nextState);
         return;
     }
@@ -1535,7 +1520,7 @@ BOOL UpdateDogRoadWalk(struct DogObject *dog, s32 shouldCheckItem) {
         } else {
             item = gItemManager->mItems[itemIndex];
         }
-        if (TryRoadStopToSetState1213_inline(dog, item) != 0) {
+        if (TryRoadStopSetState1213_inline(dog, item) != 0) {
             return TRUE;
         }
     }

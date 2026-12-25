@@ -189,7 +189,7 @@ struct Unk020e565c {
     /* 099c */ u8 pad_99c[0x1774];
     /* 2110 */ struct Unk020d5e78C mUnk_2110;
     /* 2150 */ u8 pad_2150[0x4c0];
-    /* 2610 */ struct Unk020e85f4B mUnk_2610;
+    /* 2610 */ struct ItemKey mUnk_2610;
     /* 2614 */ struct FriendProfile mUnk_2614;
     /* 26b8 */ struct VoiceClip mUnk_26b8;
     /* 74f0 */ s16 mUnk_74f0;

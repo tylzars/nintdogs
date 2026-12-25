@@ -42,7 +42,7 @@ s32 UpdateConsoleAfterTransfer(void) {
     if (gate != 0) {
         return gate;
     }
-    ProcessCircleWipeRequest(&gConsole->mTextBoxPool.mUnk_6b18.mUnk_840);
+    ProcessCircleWipeRequest(&gConsole->mTextBoxPool.mUnk_7358);
     sceneId = gConsole->mScene;
     if (sceneId == 1) {
         return sceneId;

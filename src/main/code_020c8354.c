@@ -90,7 +90,7 @@ void UpdateModelLoader(struct Unk02159e0c *loader) {
         case 1:
             for (index = 0; index < loader->mUnk_32; index++) {
                 archive = &loader->mUnk_38[index];
-                if (IsFileOpen_inline(&archive->mUnk_00) && !IsFileBusy_inline(&archive->mUnk_00)) {
+                if (IsFileOpen(&archive->mUnk_00) && !IsFileBusy_inline(&archive->mUnk_00)) {
                     header = (NNSiFndArchiveHeader *) ((u8 *) archive->mUnk_48 + 0x60);
                     FS_CloseFile(&archive->mUnk_00);
                     ArchiveLoadFromMemory(archive->mUnk_48, gItemArcMountNames[index], header);

@@ -13,7 +13,7 @@
 struct View3d;
 struct OptionTopScene;
 struct ItemView3d;
-struct ItemLoaderView;
+struct Unk02159e0c;
 void SetupOptionTopSceneEnter(void);
 void UpdateOptionTopSceneEnter(void);
 void NopSetupOptionTopSceneLeave(void);
@@ -25,7 +25,7 @@ void InitItemView3dVram(void);
 void AddItemView3dDrawList(void);
 void UpdateItemView3d(void);
 void RotateItemView3dModel(void);
-void SetItemView3dModel(struct ItemLoaderView *loader, s32 event, s32 slot);
+void SetItemView3dModel(struct Unk02159e0c *loader, s32 event, s32 slot);
 void RequestItemView3dItem(s32 kind, s32 number);
 void ShowItemView3dModel(void);
 struct ItemView3d *HideItemView3dModel(void);

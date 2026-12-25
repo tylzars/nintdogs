@@ -1407,8 +1407,8 @@ void SetupCompeEndField(s32 dog, s32 compeKind, s32 dogClass, s32 fieldKind) {
 struct NetFieldArgs *InitNetFieldArgs(struct NetFieldArgs *args) {
     args->mTag = 0x4e455457;
     args->mUnk_04 = 0;
-    args->mItem.mUnk_00 = -1;
-    args->mItem.mUnk_02 = -1;
+    args->mItem.mKind = -1;
+    args->mItem.mItemId = -1;
     return args;
 }
 
@@ -1476,10 +1476,6 @@ void SetupEventDogField(s32 eventKind, s32 dog) {
 struct Unk02159e7cB *gFieldSetup;
 
 struct Unk02159e78B *gField;
-
-static inline const struct Unk02130fb0 *GetFieldTableEntry(s32 i) {
-    return &data_02130fb0[i];
-}
 
 void SetupWalkField(s32 dog) {
     struct Unk02159e7cB *setup;
@@ -1904,11 +1900,11 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
             CreateModelNsbmaAnims(&modelObject->mUnk_00, heap, 1);
             matAnim = modelObject->mUnk_00.mNsbmaAnims;
             SetMatAnim(matAnim, gField->mUnk_24);
-            matAnim->mUnk_00 = 1;
+            matAnim->mUnk_00.mUnk_00 = 1;
             if (GetTimeOfDay() == TIME_OF_DAY_NIGHT) {
-                matAnim->mUnk_0c = 0x1000;
+                matAnim->mUnk_00.mFrameIndex = 0x1000;
             }
-            matAnim->mUnk_08 = 0;
+            matAnim->mUnk_00.mUnk_08 = 0;
         }
         SetNodeDrawCallback(&modelObject->mUnk_00.mNode, (void (*)()) DrawFieldModel);
         scale = gField->mUnk_08;

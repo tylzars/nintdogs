@@ -169,7 +169,7 @@ void *GetCompeScoreText(s32 place) {
     return gScriptScoreText;
 }
 
-void *GetDsRoundTrickText(s32 entry) {
+u16 *GetDsRoundTrickText(s32 entry) {
     struct DsPointText *roundParams;
     s32 roundKind;
 
@@ -181,16 +181,16 @@ void *GetDsRoundTrickText(s32 entry) {
                 return GetTrickNameText((&roundParams->mUnk_04)[GetDsListIndex()]);
             }
             if (entry == 0xa) {
-                return (void *) GetDsTrickText();
+                return GetDsTrickText();
             }
             return GetTrickNameText((&gPanel->mUnk_160.mUnk_04)[entry]);
         case 2:
             if (entry == 0xa) {
-                return (void *) GetDsTrickText();
+                return GetDsTrickText();
             }
             return GetTrickNameText(roundParams->mUnk_04);
         case 3:
-            return (void *) GetDsTrickText();
+            return GetDsTrickText();
         case 4:
             return L"[\x30a4\x30f3\x30bf\x30fc\x30d0\x30eb]";
         case 0:

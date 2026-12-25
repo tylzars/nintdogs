@@ -36,13 +36,10 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "sound_archive_open_and_lookup.h"
 #include "main/data_02130fb0.h"
+#include "code_02087034.h"
 
 static inline BOOL IsFileReadBusy(const FSFile *file) {
     return (file->mStat & 1) ? TRUE : FALSE;
-}
-
-static inline BOOL IsFileOpen(FSFile *file) {
-    return (file->mStat & 0x10) ? TRUE : FALSE;
 }
 
 // Closes finished animation reads, then moves the dog load on by one step.

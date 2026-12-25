@@ -233,11 +233,16 @@ struct Unk020ce1d4;
 struct Unk020dcb40;
 struct Unk020a72f0B;
 struct Unk020e85f4B;
-struct Unk020ea1a0;
+struct ItemKey;
 
 struct Unk020e85f4B {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
+};
+
+struct ItemKey {
+    /* 0 */ s16 mKind;
+    /* 2 */ s16 mItemId;
 };
 
 struct Unk020dcb40 {
@@ -332,7 +337,7 @@ struct Unk0203b934_108 {
     /* 0f4 */ Vec3 mUnk_f4;
     /* 100 */ s16 mUnk_100;
     /* 102 */ s16 mUnk_102;
-    /* 104 */ struct Unk020e85f4B mUnk_104;
+    /* 104 */ struct ItemKey mUnk_104;
     /* 108 */ s16 mUnk_108;
     /* 10a */ s16 mUnk_10a;
     /* 10c */ s16 mUnk_10c;
@@ -876,14 +881,18 @@ struct SoundEmitter {
     /* 40 */ s32 mVolumes[3];
 };
 
+struct AnimFrameState {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mFrameCount;
+    /* 6 */ u16 mUnk_06;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mFrameIndex;
+};
+
 struct Unk020c93d4 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ struct AnimFrameState mUnk_00;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ NNSG3dRenderObj *mUnk_14;
