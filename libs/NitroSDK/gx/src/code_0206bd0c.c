@@ -93,24 +93,24 @@ void GX_BeginLoadTexPltt(void) {
 }
 
 void GX_LoadTexPltt(const void *src, u32 offset, u32 size) {
-    void *v1;
-    s32 v2;
+    void *dest;
+    s32 dmaNo;
 
-    v1 = (void *) (sTexPltt + offset);
-    v2 = GXi_DmaId;
-    if (v2 != -1) {
-        MI_DmaCopy32Async(v2, src, v1, size, 0, 0);
+    dest = (void *) (sTexPltt + offset);
+    dmaNo = GXi_DmaId;
+    if (dmaNo != -1) {
+        MI_DmaCopy32Async(dmaNo, src, dest, size, 0, 0);
         return;
     }
-    MIi_CpuCopy32(src, v1, size);
+    MIi_CpuCopy32(src, dest, size);
 }
 
 void GX_EndLoadTexPltt(void) {
-    s32 v1;
+    s32 dmaNo;
 
-    v1 = GXi_DmaId;
-    if (v1 != -1) {
-        MI_WaitDma(v1);
+    dmaNo = GXi_DmaId;
+    if (dmaNo != -1) {
+        MI_WaitDma(dmaNo);
     }
     GX_SetBankForTexPltt(gTexturePaletteLoadBankMask);
     gTexturePaletteLoadBankMask = 0;
@@ -157,11 +157,11 @@ void GX_LoadClearImageDepth(const void *src, u32 size) {
 }
 
 void GX_EndLoadClearImage(void) {
-    s32 v1;
+    s32 dmaNo;
 
-    v1 = GXi_DmaId;
-    if (v1 != -1) {
-        MI_WaitDma(v1);
+    dmaNo = GXi_DmaId;
+    if (dmaNo != -1) {
+        MI_WaitDma(dmaNo);
     }
     GX_SetBankForClearImage(gClearImageLoadBankMask);
     gClearImageLoadBankMask = 0;

@@ -3,38 +3,38 @@
 #include "code_0207f3ec.h"
 
 s32 OS_TryLockMutex(OSMutex *mutex) {
-    s32 v1;
-    OSThread *v2;
-    OSThread *v3;
-    s32 v4;
+    s32 enabled;
+    OSThread *holder;
+    OSThread *current;
+    s32 acquired;
 
-    v1 = OS_DisableInterrupts();
-    v2 = mutex->mHolder;
-    v3 = gThreadSystem.mCurrent;
-    if (v2 == 0) {
-        mutex->mHolder = v3;
-        v4 = 1;
+    enabled = OS_DisableInterrupts();
+    holder = mutex->mHolder;
+    current = gThreadSystem.mCurrent;
+    if (holder == 0) {
+        mutex->mHolder = current;
+        acquired = 1;
         mutex->mLockCount++;
-    } else if (v2 == v3) {
-        v4 = 1;
+    } else if (holder == current) {
+        acquired = 1;
         mutex->mLockCount++;
     } else {
-        v4 = 0;
+        acquired = 0;
     }
-    OS_RestoreInterrupts(v1);
-    return v4;
+    OS_RestoreInterrupts(enabled);
+    return acquired;
 }
 
 void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex) {
-    OSMutex *v1;
+    OSMutex *tail;
 
-    v1 = thread->mMutexQueue.mTail;
-    if (!v1) {
+    tail = thread->mMutexQueue.mTail;
+    if (!tail) {
         thread->mMutexQueue.mHead = mutex;
     } else {
         thread->mMutexQueue.mHead->mNext = mutex;
     }
-    mutex->mPrev = v1;
+    mutex->mPrev = tail;
     mutex->mNext = 0;
     thread->mMutexQueue.mTail = mutex;
 }

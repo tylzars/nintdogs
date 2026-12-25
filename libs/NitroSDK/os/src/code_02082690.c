@@ -5,7 +5,7 @@
 void SPLUtil_SetTextureNop(void) {}
 
 void SPLEmitter_Init(struct ParticleEmitter *emtr, struct ParticleResource *res, Vec3 *pos) {
-    ParticleResourceHeader *v1;
+    ParticleResourceHeader *header;
 
     emtr->mResource = res;
     emtr->mFlags = 0;
@@ -17,8 +17,8 @@ void SPLEmitter_Init(struct ParticleEmitter *emtr, struct ParticleResource *res,
     emtr->mParticleShift.x = emtr->mParticleShift.y;
     emtr->mAge = 0;
     emtr->mEmitFraction = 0;
-    v1 = emtr->mResource->mHeader;
-    emtr->mDirection = v1->mDirection;
+    header = emtr->mResource->mHeader;
+    emtr->mDirection = header->mDirection;
     emtr->mUnk_42 = 0;
     emtr->mRadius = emtr->mResource->mHeader->mRadius;
     emtr->mHalfLength = emtr->mResource->mHeader->mHalfLength;

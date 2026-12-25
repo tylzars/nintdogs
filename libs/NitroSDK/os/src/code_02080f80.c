@@ -13,240 +13,240 @@ const u8 gScanDataSignature[4] = {0xf, 0, 0, 0};
 
 struct SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId,
                                      u16 minPolyId, u16 maxPolyId) {
-    struct SPLManager *v1;
-    s32 v3;
-    void *v4;
-    s32 v6;
-    u8 *v5;
-    struct ParticleList *v7;
-    s32 v8;
-    void *v9;
-    u8 *v10;
-    s32 v11;
-    struct ParticleList *v12;
+    struct SPLManager *mgr;
+    s32 emittersSize;
+    void *emitterBlock;
+    s32 emitterIndex;
+    u8 *emitter;
+    struct ParticleList *freeEmitters;
+    s32 particlesSize;
+    void *particleBlock;
+    u8 *particle;
+    s32 particleIndex;
+    struct ParticleList *freeParticles;
 
-    v1 = alloc(0x3c);
-    MI_CpuFill8(v1, 0, 0x3c);
-    v1->mMaxEmitters = maxEmitters;
-    v1->mMaxParticles = maxParticles;
-    v1->mPolygonIDMin = minPolyId;
-    v1->mPolygonIDMax = maxPolyId;
-    v1->mPolygonIDCurrent = v1->mPolygonIDMin;
-    v1->mPolygonIDFix = fixPolyId;
-    v1->mUnk_2f_0 = 0;
-    v3 = maxEmitters * 0x78;
-    v1->mAllocAndEmitters.mAlloc = alloc;
-    v1->mAllocAndEmitters.mActiveEmitters.mCount = 0;
-    v1->mFreeEmitters.mCount = 0;
-    v1->mFreeParticles.mCount = 0;
-    v1->mAllocAndEmitters.mActiveEmitters.mFront = NULL;
-    v1->mFreeEmitters.mFront = NULL;
-    v1->mFreeParticles.mFront = NULL;
-    v1->mMiscPolygonAttr = 0;
-    v4 = alloc(v3);
-    v5 = v4;
-    MI_CpuFill8(v4, 0, v3);
-    v6 = 0;
+    mgr = alloc(0x3c);
+    MI_CpuFill8(mgr, 0, 0x3c);
+    mgr->mMaxEmitters = maxEmitters;
+    mgr->mMaxParticles = maxParticles;
+    mgr->mPolygonIDMin = minPolyId;
+    mgr->mPolygonIDMax = maxPolyId;
+    mgr->mPolygonIDCurrent = mgr->mPolygonIDMin;
+    mgr->mPolygonIDFix = fixPolyId;
+    mgr->mUnk_2f_0 = 0;
+    emittersSize = maxEmitters * 0x78;
+    mgr->mAllocAndEmitters.mAlloc = alloc;
+    mgr->mAllocAndEmitters.mActiveEmitters.mCount = 0;
+    mgr->mFreeEmitters.mCount = 0;
+    mgr->mFreeParticles.mCount = 0;
+    mgr->mAllocAndEmitters.mActiveEmitters.mFront = NULL;
+    mgr->mFreeEmitters.mFront = NULL;
+    mgr->mFreeParticles.mFront = NULL;
+    mgr->mMiscPolygonAttr = 0;
+    emitterBlock = alloc(emittersSize);
+    emitter = emitterBlock;
+    MI_CpuFill8(emitterBlock, 0, emittersSize);
+    emitterIndex = 0;
     if (maxEmitters > 0) {
-        v7 = &v1->mFreeEmitters;
+        freeEmitters = &mgr->mFreeEmitters;
         do {
-            SPLList_PushFront(v7, v5);
-            v6++;
-            v5 += 0x78;
-        } while (v6 < maxEmitters);
+            SPLList_PushFront(freeEmitters, emitter);
+            emitterIndex++;
+            emitter += 0x78;
+        } while (emitterIndex < maxEmitters);
     }
-    v8 = maxParticles * 0x44;
-    v9 = alloc(v8);
-    v10 = v9;
-    MI_CpuFill8(v9, 0, v8);
-    v11 = 0;
+    particlesSize = maxParticles * 0x44;
+    particleBlock = alloc(particlesSize);
+    particle = particleBlock;
+    MI_CpuFill8(particleBlock, 0, particlesSize);
+    particleIndex = 0;
     if (maxParticles > 0) {
-        v12 = &v1->mFreeParticles;
+        freeParticles = &mgr->mFreeParticles;
         do {
-            SPLList_PushFront(v12, v10);
-            v11++;
-            v10 += 0x44;
-        } while (v11 < maxParticles);
+            SPLList_PushFront(freeParticles, particle);
+            particleIndex++;
+            particle += 0x44;
+        } while (particleIndex < maxParticles);
     }
-    v1->mResources = NULL;
-    v1->mTextures = NULL;
-    v1->mTexCount = 0;
-    v1->mResCount = v1->mTexCount;
-    return v1;
+    mgr->mResources = NULL;
+    mgr->mTextures = NULL;
+    mgr->mTexCount = 0;
+    mgr->mResCount = mgr->mTexCount;
+    return mgr;
 }
 
 void SPLManager_LoadResources(struct SPLManager *mgr, void *data) {
-    struct ParticleFileHeader *v1;
-    s32 v3;
-    s32 v4;
-    struct ParticleResource *v5;
-    ParticleBehaviorEntry *v6;
-    struct ParticleTexture *v13;
-    ParticleTextureHeader *v14;
-    ParticleResourceFlags b0;
+    struct ParticleFileHeader *fileHeader;
+    s32 offset;
+    s32 index;
+    struct ParticleResource *resource;
+    ParticleBehaviorEntry *behaviorEntry;
+    struct ParticleTexture *texture;
+    ParticleTextureHeader *textureHeader;
+    ParticleResourceFlags flags;
 
-    v1 = data;
-    v3 = 0x20;
-    mgr->mResCount = v1->mResCount;
-    mgr->mTexCount = v1->mTexCount;
+    fileHeader = data;
+    offset = 0x20;
+    mgr->mResCount = fileHeader->mResCount;
+    mgr->mTexCount = fileHeader->mTexCount;
     mgr->mResources = mgr->mAllocAndEmitters.mAlloc(mgr->mResCount << 5);
     MI_CpuFill8(mgr->mResources, 0, mgr->mResCount << 5);
-    for (v4 = 0; v4 < mgr->mResCount; v4++) {
-        v5 = &mgr->mResources[v4];
-        v5->mHeader = (ParticleResourceHeader *) (data + v3);
-        v3 += 0x4c;
-        b0 = v5->mHeader->mFlags;
-        if (b0.mHasScaleAnim) {
-            v5->mScaleAnim = (ParticleScaleAnim *) (data + v3);
-            v3 += 0xc;
+    for (index = 0; index < mgr->mResCount; index++) {
+        resource = &mgr->mResources[index];
+        resource->mHeader = (ParticleResourceHeader *) (data + offset);
+        offset += 0x4c;
+        flags = resource->mHeader->mFlags;
+        if (flags.mHasScaleAnim) {
+            resource->mScaleAnim = (ParticleScaleAnim *) (data + offset);
+            offset += 0xc;
         } else {
-            v5->mScaleAnim = NULL;
+            resource->mScaleAnim = NULL;
         }
-        if (b0.mHasColorAnim) {
-            v5->mColorAnim = (ParticleColorAnim *) (data + v3);
-            v3 += 0xc;
+        if (flags.mHasColorAnim) {
+            resource->mColorAnim = (ParticleColorAnim *) (data + offset);
+            offset += 0xc;
         } else {
-            v5->mColorAnim = NULL;
+            resource->mColorAnim = NULL;
         }
-        if (b0.mHasAlphaAnim) {
-            v5->mAlphaAnim = (ParticleAlphaAnim *) (data + v3);
-            v3 += 8;
+        if (flags.mHasAlphaAnim) {
+            resource->mAlphaAnim = (ParticleAlphaAnim *) (data + offset);
+            offset += 8;
         } else {
-            v5->mAlphaAnim = NULL;
+            resource->mAlphaAnim = NULL;
         }
-        if (b0.mHasTextureAnim) {
-            v5->mTextureAnim = (ParticleTextureAnim *) (data + v3);
-            v3 += 0xc;
+        if (flags.mHasTextureAnim) {
+            resource->mTextureAnim = (ParticleTextureAnim *) (data + offset);
+            offset += 0xc;
         } else {
-            v5->mTextureAnim = NULL;
+            resource->mTextureAnim = NULL;
         }
-        if (b0.mHasChildAnim) {
-            v5->mChildAnim = (ParticleChildAnim *) (data + v3);
-            v3 += 0x14;
+        if (flags.mHasChildAnim) {
+            resource->mChildAnim = (ParticleChildAnim *) (data + offset);
+            offset += 0x14;
         } else {
-            v5->mChildAnim = NULL;
+            resource->mChildAnim = NULL;
         }
-        v5->mBehaviorCount =
-            b0.mHasGravity + b0.mHasRandom + b0.mHasMagnet + b0.mHasSpin + b0.mHasCollisionPlane + b0.mHasConvergence;
-        if (v5->mBehaviorCount != 0) {
-            v5->mBehaviors = mgr->mAllocAndEmitters.mAlloc(v5->mBehaviorCount << 3);
-            v6 = v5->mBehaviors;
-            if (b0.mHasGravity) {
-                v6->mData = data + v3;
-                v6->mApply = SPLBehavior_ApplyGravity;
-                v3 += 8;
-                v6++;
+        resource->mBehaviorCount =
+            flags.mHasGravity + flags.mHasRandom + flags.mHasMagnet + flags.mHasSpin + flags.mHasCollisionPlane + flags.mHasConvergence;
+        if (resource->mBehaviorCount != 0) {
+            resource->mBehaviors = mgr->mAllocAndEmitters.mAlloc(resource->mBehaviorCount << 3);
+            behaviorEntry = resource->mBehaviors;
+            if (flags.mHasGravity) {
+                behaviorEntry->mData = data + offset;
+                behaviorEntry->mApply = SPLBehavior_ApplyGravity;
+                offset += 8;
+                behaviorEntry++;
             }
-            if (b0.mHasRandom) {
-                v6->mData = data + v3;
-                v6->mApply = SPLBehavior_ApplyRandom;
-                v3 += 8;
-                v6++;
+            if (flags.mHasRandom) {
+                behaviorEntry->mData = data + offset;
+                behaviorEntry->mApply = SPLBehavior_ApplyRandom;
+                offset += 8;
+                behaviorEntry++;
             }
-            if (b0.mHasMagnet) {
-                v6->mData = data + v3;
-                v6->mApply = SPLBehavior_ApplyMagnet;
-                v3 += 0x10;
-                v6++;
+            if (flags.mHasMagnet) {
+                behaviorEntry->mData = data + offset;
+                behaviorEntry->mApply = SPLBehavior_ApplyMagnet;
+                offset += 0x10;
+                behaviorEntry++;
             }
-            if (b0.mHasSpin) {
-                v6->mData = data + v3;
-                v6->mApply = SPLBehavior_ApplySpin;
-                v3 += 4;
-                v6++;
+            if (flags.mHasSpin) {
+                behaviorEntry->mData = data + offset;
+                behaviorEntry->mApply = SPLBehavior_ApplySpin;
+                offset += 4;
+                behaviorEntry++;
             }
-            if (b0.mHasCollisionPlane) {
-                v6->mData = data + v3;
-                v6->mApply = SPLBehavior_ApplyCollisionPlane;
-                v3 += 8;
-                v6++;
+            if (flags.mHasCollisionPlane) {
+                behaviorEntry->mData = data + offset;
+                behaviorEntry->mApply = SPLBehavior_ApplyCollisionPlane;
+                offset += 8;
+                behaviorEntry++;
             }
-            if (b0.mHasConvergence) {
-                v6->mData = data + v3;
-                v3 += 0x10;
-                v6->mApply = SPLBehavior_ApplyConvergence;
+            if (flags.mHasConvergence) {
+                behaviorEntry->mData = data + offset;
+                offset += 0x10;
+                behaviorEntry->mApply = SPLBehavior_ApplyConvergence;
             }
         } else {
-            v5->mBehaviors = NULL;
+            resource->mBehaviors = NULL;
         }
     }
     mgr->mTextures = mgr->mAllocAndEmitters.mAlloc(mgr->mTexCount * 0x14);
     MI_CpuFill8(mgr->mTextures, 0, mgr->mTexCount * 0x14);
-    for (v4 = 0; v4 < mgr->mTexCount; v4++) {
-        v13 = &mgr->mTextures[v4];
-        v14 = (ParticleTextureHeader *) (data + v3);
-        v13->mHeader = v14;
-        v13->mWidth = 1 << (v14->mImageParam.mSizeS + 3);
-        v13->mHeight = 1 << (v14->mImageParam.mSizeT + 3);
-        v13->mParam = v14->mImageParam;
-        v3 += v14->mBlockSize;
+    for (index = 0; index < mgr->mTexCount; index++) {
+        texture = &mgr->mTextures[index];
+        textureHeader = (ParticleTextureHeader *) (data + offset);
+        texture->mHeader = textureHeader;
+        texture->mWidth = 1 << (textureHeader->mImageParam.mSizeS + 3);
+        texture->mHeight = 1 << (textureHeader->mImageParam.mSizeT + 3);
+        texture->mParam = textureHeader->mImageParam;
+        offset += textureHeader->mBlockSize;
     }
 }
 
 s32 SPLManager_UploadTexturesEx(struct SPLManager *mgr, s32 (*vramAlloc)()) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct ParticleTexture *v4;
-    struct ParticleTexture *v6;
-    s32 v7;
-    s32 v8;
-    ParticleTextureHeader *v5;
-    s32 v9;
+    s32 index;
+    s32 textureCount;
+    s32 unused;
+    struct ParticleTexture *textures;
+    struct ParticleTexture *texture;
+    s32 is4x4;
+    s32 vramAddr;
+    ParticleTextureHeader *textureHeader;
+    s32 currentTextureCount;
 
     GX_BeginLoadTex();
-    v1 = 0;
-    v2 = mgr->mTexCount;
-    if (v2 > 0) {
-        v3 = 0;
+    index = 0;
+    textureCount = mgr->mTexCount;
+    if (textureCount > 0) {
+        unused = 0;
         do {
-            v4 = mgr->mTextures;
-            v6 = &v4[v1];
-            v5 = v6->mHeader;
-            v7 = v5->mImageParam.mFormat == 5;
-            v8 = vramAlloc(v5->mTextureSize, v7);
-            GX_LoadTex(v6->mHeader->mTextureData, v8, v5->mTextureSize);
-            v6->mTextureVramAddr = v8;
-            v1++;
-            v9 = mgr->mTexCount;
-        } while (v1 < v9);
+            textures = mgr->mTextures;
+            texture = &textures[index];
+            textureHeader = texture->mHeader;
+            is4x4 = textureHeader->mImageParam.mFormat == 5;
+            vramAddr = vramAlloc(textureHeader->mTextureSize, is4x4);
+            GX_LoadTex(texture->mHeader->mTextureData, vramAddr, textureHeader->mTextureSize);
+            texture->mTextureVramAddr = vramAddr;
+            index++;
+            currentTextureCount = mgr->mTexCount;
+        } while (index < currentTextureCount);
     }
     GX_EndLoadTex();
     return 1;
 }
 
 s32 SPLManager_UploadPalettesEx(struct SPLManager *mgr, s32 (*vramAlloc)()) {
-    s32 v1;
-    struct ParticleTexture *v7;
-    s32 v2;
-    s32 v3;
-    struct ParticleTexture *v4;
-    ParticleTextureHeader *v6;
-    s32 v8;
-    s32 v5;
-    s32 v9;
-    s32 v10;
+    s32 index;
+    struct ParticleTexture *texture;
+    s32 textureCount;
+    s32 unused;
+    struct ParticleTexture *textures;
+    ParticleTextureHeader *textureHeader;
+    s32 paletteSize;
+    s32 vramAddr;
+    s32 isFourColor;
+    s32 currentTextureCount;
 
     GX_BeginLoadTexPltt();
-    v1 = 0;
-    v2 = mgr->mTexCount;
-    if (v2 > 0) {
-        v3 = 1;
+    index = 0;
+    textureCount = mgr->mTexCount;
+    if (textureCount > 0) {
+        unused = 1;
         do {
-            v4 = mgr->mTextures;
-            v5 = 0;
-            v7 = &v4[v1];
-            v6 = v7->mHeader;
-            v8 = v6->mPaletteSize;
-            if (v8 != 0) {
-                v9 = v6->mImageParam.mFormat == 2;
-                v5 = vramAlloc(v8, v9);
-                GX_LoadTexPltt((u8 *) v7->mHeader + v6->mPaletteOffset, v5, v6->mPaletteSize);
+            textures = mgr->mTextures;
+            vramAddr = 0;
+            texture = &textures[index];
+            textureHeader = texture->mHeader;
+            paletteSize = textureHeader->mPaletteSize;
+            if (paletteSize != 0) {
+                isFourColor = textureHeader->mImageParam.mFormat == 2;
+                vramAddr = vramAlloc(paletteSize, isFourColor);
+                GX_LoadTexPltt((u8 *) texture->mHeader + textureHeader->mPaletteOffset, vramAddr, textureHeader->mPaletteSize);
             }
-            v7->mPaletteVramAddr = v5;
-            v1++;
-            v10 = mgr->mTexCount;
-        } while (v1 < v10);
+            texture->mPaletteVramAddr = vramAddr;
+            index++;
+            currentTextureCount = mgr->mTexCount;
+        } while (index < currentTextureCount);
     }
     GX_EndLoadTexPltt();
     return 1;
@@ -261,69 +261,69 @@ s32 SPLManager_UploadPalettes(struct SPLManager *mgr) {
 }
 
 void SPLManager_Update(struct SPLManager *mgr) {
-    struct ParticleEmitter *v1;
-    s32 v4;
-    struct ParticleEmitter *v6;
-    u32 v7;
-    ParticleResourceHeader *v5;
+    struct ParticleEmitter *emitter;
+    s32 flags;
+    struct ParticleEmitter *next;
+    u32 emitFrameCount;
+    ParticleResourceHeader *header;
 
-    v1 = mgr->mAllocAndEmitters.mActiveEmitters.mFront;
-    if (!v1) {
+    emitter = mgr->mAllocAndEmitters.mActiveEmitters.mFront;
+    if (!emitter) {
         return;
     }
     do {
-        v4 = v1->mFlags;
-        v5 = v1->mResource->mHeader;
-        v6 = v1->mNext;
-        if ((u32) (v4 << 0x1b) >> 0x1f == 0 && v1->mAge >= v5->mDelayFrameCount) {
-            v1->mFlags = v4 | 0x10;
-            v1->mAge = 0;
+        flags = emitter->mFlags;
+        header = emitter->mResource->mHeader;
+        next = emitter->mNext;
+        if ((u32) (flags << 0x1b) >> 0x1f == 0 && emitter->mAge >= header->mDelayFrameCount) {
+            emitter->mFlags = flags | 0x10;
+            emitter->mAge = 0;
         }
-        if (v1->mPaused == 0) {
-            UpdateParticleEmitter(mgr, v1, v4);
+        if (emitter->mPaused == 0) {
+            UpdateParticleEmitter(mgr, emitter, flags);
         }
-        if (((v5->mFlags.mEndAfterEmit && (v7 = v5->mEmitFrameCount) != 0 && v1->mStarted != 0 && v1->mAge > v7) ||
-             v1->mEnding != 0) &&
-            v1->mParticles.mCount == 0 && v1->mChildParticles.mCount == 0) {
-            SPLList_PushFront(&mgr->mFreeEmitters, SPLList_Erase(&mgr->mAllocAndEmitters.mActiveEmitters, v1));
+        if (((header->mFlags.mEndAfterEmit && (emitFrameCount = header->mEmitFrameCount) != 0 && emitter->mStarted != 0 && emitter->mAge > emitFrameCount) ||
+             emitter->mEnding != 0) &&
+            emitter->mParticles.mCount == 0 && emitter->mChildParticles.mCount == 0) {
+            SPLList_PushFront(&mgr->mFreeEmitters, SPLList_Erase(&mgr->mAllocAndEmitters.mActiveEmitters, emitter));
         }
-        v1 = v6;
-    } while (v6);
+        emitter = next;
+    } while (next);
 }
 
 void SPLManager_Draw(struct SPLManager *mgr, MtxFx43 *viewMatrix) {
-    struct ParticleEmitter *v1;
+    struct ParticleEmitter *emitter;
 
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     mgr->mRenderStateViewMatrix = viewMatrix;
-    v1 = mgr->mAllocAndEmitters.mActiveEmitters.mFront;
-    if (!v1) {
+    emitter = mgr->mAllocAndEmitters.mActiveEmitters.mFront;
+    if (!emitter) {
         return;
     }
     do {
-        mgr->mRenderStateEmitter = v1;
-        if (v1->mHidden == 0) {
+        mgr->mRenderStateEmitter = emitter;
+        if (emitter->mHidden == 0) {
             SPLManager_DoDraw(mgr);
         }
-        v1 = v1->mNext;
-    } while (v1);
+        emitter = emitter->mNext;
+    } while (emitter);
 }
 
 struct ParticleEmitter *SPLManager_CreateEmitter(struct SPLManager *mgr, s32 resourceId, Vec3 *pos) {
-    struct ParticleEmitter *v1;
-    struct ParticleEmitter *v2;
+    struct ParticleEmitter *emitter;
+    struct ParticleEmitter *newEmitter;
 
-    v1 = NULL;
+    emitter = NULL;
     if (mgr->mFreeEmitters.mFront) {
-        v2 = SPLList_PopFront(&mgr->mFreeEmitters);
-        v1 = v2;
-        SPLEmitter_Init(v2, &mgr->mResources[resourceId], pos);
-        SPLList_PushFront(&mgr->mAllocAndEmitters.mActiveEmitters, v1);
-        if (v1->mResource->mHeader->mFlags.mEndAfterEmit) {
-            v1 = NULL;
+        newEmitter = SPLList_PopFront(&mgr->mFreeEmitters);
+        emitter = newEmitter;
+        SPLEmitter_Init(newEmitter, &mgr->mResources[resourceId], pos);
+        SPLList_PushFront(&mgr->mAllocAndEmitters.mActiveEmitters, emitter);
+        if (emitter->mResource->mHeader->mFlags.mEndAfterEmit) {
+            emitter = NULL;
         }
     }
-    return v1;
+    return emitter;
 }
 
 struct ParticleEmitter *CreateEmitterAtOrigin(struct SPLManager *mgr, s32 resourceId,
@@ -354,35 +354,35 @@ struct ParticleEmitter *CreateEmitterAtOrigin(struct SPLManager *mgr, s32 resour
 }
 
 void SPLManager_DeleteEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr) {
-    struct SPLManager *v8 = mgr;
-    struct ParticleEmitter *v7 = emtr;
-    struct ParticleInstance *v1;
-    struct ParticleList *v2;
-    struct ParticleList *v3;
-    struct ParticleInstance *v4;
-    struct ParticleList *v5;
-    struct ParticleList *v6;
+    struct SPLManager *manager = mgr;
+    struct ParticleEmitter *emitter = emtr;
+    struct ParticleInstance *particle;
+    struct ParticleList *freeList;
+    struct ParticleList *particleList;
+    struct ParticleInstance *childParticle;
+    struct ParticleList *freeListForChildren;
+    struct ParticleList *childList;
 
-    v1 = SPLList_PopFront(&v7->mParticles);
-    if (v1 != NULL) {
-        v2 = &v8->mFreeParticles;
-        v3 = &v7->mParticles;
+    particle = SPLList_PopFront(&emitter->mParticles);
+    if (particle != NULL) {
+        freeList = &manager->mFreeParticles;
+        particleList = &emitter->mParticles;
         do {
-            SPLList_PushFront(v2, v1);
-            v1 = SPLList_PopFront(v3);
-        } while (v1 != NULL);
+            SPLList_PushFront(freeList, particle);
+            particle = SPLList_PopFront(particleList);
+        } while (particle != NULL);
     }
-    v4 = SPLList_PopFront(&v7->mChildParticles);
-    if (v4 != NULL) {
-        v5 = &v8->mFreeParticles;
-        v6 = &v7->mChildParticles;
+    childParticle = SPLList_PopFront(&emitter->mChildParticles);
+    if (childParticle != NULL) {
+        freeListForChildren = &manager->mFreeParticles;
+        childList = &emitter->mChildParticles;
         do {
-            SPLList_PushFront(v5, v4);
-            v4 = SPLList_PopFront(v6);
-        } while (v4 != NULL);
+            SPLList_PushFront(freeListForChildren, childParticle);
+            childParticle = SPLList_PopFront(childList);
+        } while (childParticle != NULL);
     }
-    SPLList_Erase(&v8->mAllocAndEmitters.mActiveEmitters, v7);
-    SPLList_PushFront(&v8->mFreeEmitters, v7);
+    SPLList_Erase(&manager->mAllocAndEmitters.mActiveEmitters, emitter);
+    SPLList_PushFront(&manager->mFreeEmitters, emitter);
 }
 
 void DeleteAllEmitters(struct SPLManager *mgr) {

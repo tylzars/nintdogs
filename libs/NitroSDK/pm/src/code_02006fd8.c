@@ -21,12 +21,12 @@ struct CircleWipeState gSubCircleWipe;
 NNSGfdVramTransferTask *gVramTransferQueue;
 
 static inline s32 GetSubWin0Planes_inline(void) {
-    u8 b0[1];
-    u8 b1[3];
+    u8 planeByte[1];
+    u8 windowByte[3];
 
-    *b1 = ((vu8 *) &reg_G2S_DB_WININ)[0];
-    *b0 = *(u8 *) b1;
-    return (u32) (*(u8 *) b0 << 0x1b) >> 0x1b;
+    *windowByte = ((vu8 *) &reg_G2S_DB_WININ)[0];
+    *planeByte = *(u8 *) windowByte;
+    return (u32) (*(u8 *) planeByte << 0x1b) >> 0x1b;
 }
 
 void SetGrowingWipeBrightness(struct CircleWipeState *wipe) {

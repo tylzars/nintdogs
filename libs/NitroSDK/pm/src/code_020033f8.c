@@ -1615,17 +1615,17 @@ void VBlankIrqHandler(void) {
 }
 
 void HBlankIrqHandler(void) {
-    u16 v1;
+    u16 line;
 
-    v1 = reg_GX_VCOUNT;
+    line = reg_GX_VCOUNT;
     if (gMainBrightnessFade.mHBlankCallback != NULL) {
-        gMainBrightnessFade.mHBlankCallback(&gMainBrightnessFade, v1);
+        gMainBrightnessFade.mHBlankCallback(&gMainBrightnessFade, line);
     }
     if (gSubBrightnessFade.mHBlankCallback != NULL) {
-        gSubBrightnessFade.mHBlankCallback(&gSubBrightnessFade, v1);
+        gSubBrightnessFade.mHBlankCallback(&gSubBrightnessFade, line);
     }
     if (gSubCircleWipe.mHBlankCallback != NULL) {
-        gSubCircleWipe.mHBlankCallback(&gSubCircleWipe, v1);
+        gSubCircleWipe.mHBlankCallback(&gSubCircleWipe, line);
     }
     IRQ_CHECK_FLAGS |= 2;
 }
