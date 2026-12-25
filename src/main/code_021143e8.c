@@ -43,96 +43,96 @@
 #include "render_object_resources_2.h"
 #include "sound_archive_open_and_lookup.h"
 
-void func_021145d4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0);
-    a0->mEnterStateCallback = func_021143e8;
-    a0->mUpdateStateCallback = func_02114048;
-    a0->mRemoveCallback = func_02114528;
-    a0->mWork = func_020038a8(a1, 2);
-    a0->mStatus.mShadowScale = 0x2bc;
-    a0->mRadius = 0x666;
-    a0->mGripLength = 0x666;
-    a0->mHitRadius = 0x666;
-    a0->mGripThickness = 0x333;
-    a0->mGripOffsetKind = 1;
-    a0->mModelObject.mModelFlags |= 8;
-    a0->mModelObject.mMatId = 0;
-    a0->mModelObject.mShpId = 0;
+void InitBallAItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    func_020a7924(item, 0);
+    item->mEnterStateCallback = EnterBallState;
+    item->mUpdateStateCallback = UpdateBallState;
+    item->mRemoveCallback = RemoveBallItem;
+    item->mWork = func_020038a8(heap, 2);
+    item->mStatus.mShadowScale = 0x2bc;
+    item->mRadius = 0x666;
+    item->mGripLength = 0x666;
+    item->mHitRadius = 0x666;
+    item->mGripThickness = 0x333;
+    item->mGripOffsetKind = 1;
+    item->mModelObject.mModelFlags |= 8;
+    item->mModelObject.mMatId = 0;
+    item->mModelObject.mShpId = 0;
 }
 
-void func_02114534(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 2);
-    a0->mEnterStateCallback = func_021143e8;
-    a0->mUpdateStateCallback = func_02114048;
-    a0->mRemoveCallback = func_02114528;
-    a0->mWork = func_020038a8(a1, 2);
-    a0->mStatus.mShadowScale = 0x2bc;
-    a0->mRadius = 0x666;
-    a0->mGripLength = 0x666;
-    a0->mHitRadius = 0x666;
-    a0->mGripThickness = 0x333;
-    a0->mGripOffsetKind = 1;
-    a0->mModelObject.mModelFlags |= 8;
-    a0->mModelObject.mMatId = 0;
-    a0->mModelObject.mShpId = 0;
+void InitBallDItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    func_020a7924(item, 2);
+    item->mEnterStateCallback = EnterBallState;
+    item->mUpdateStateCallback = UpdateBallState;
+    item->mRemoveCallback = RemoveBallItem;
+    item->mWork = func_020038a8(heap, 2);
+    item->mStatus.mShadowScale = 0x2bc;
+    item->mRadius = 0x666;
+    item->mGripLength = 0x666;
+    item->mHitRadius = 0x666;
+    item->mGripThickness = 0x333;
+    item->mGripOffsetKind = 1;
+    item->mModelObject.mModelFlags |= 8;
+    item->mModelObject.mMatId = 0;
+    item->mModelObject.mShpId = 0;
 }
 
-void func_02114528(struct ItemObject *a0) {
-    func_020a7460(a0);
+void RemoveBallItem(struct ItemObject *item) {
+    func_020a7460(item);
 }
 
-void func_021143e8(struct ItemObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    void *v6;
-    void *v7;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void EnterBallState(struct ItemObject *itemArg) {
+    s32 state;
+    s32 rightZ;
+    s32 rightY;
+    s32 upZ;
+    s32 upY;
+    void *rightVec;
+    void *lookVec;
+    Vec3 right;
+    Vec3 upward;
+    Vec3 look;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = itemArg->mStatus.mState;
+    switch (state) {
         case 0:
-            func_020a7460(a0);
+            func_020a7460(itemArg);
             return;
         case 2:
-            func_020a7470(a0);
+            func_020a7470(itemArg);
             return;
         case 3:
-            a0->mStatus.mMoveLevel = 0;
+            itemArg->mStatus.mMoveLevel = 0;
             return;
         case 1:
-            v2 = a0->mMotion.mRotation.mRows[0].z;
-            v3 = a0->mMotion.mRotation.mRows[0].y;
-            b0.x = a0->mMotion.mRotation.mRows[0].x;
-            b0.y = v3;
-            b0.z = v2;
-            v4 = a0->mMotion.mRotation.mRows[1].z;
-            v5 = a0->mMotion.mRotation.mRows[1].y;
-            b12.x = a0->mMotion.mRotation.mRows[1].x;
-            b12.y = v5;
-            b12.z = v4;
-            VEC_CrossProduct(&b0, &b12, &b24);
-            v6 = &b0;
-            func_02006a20(v6, v6);
-            v7 = &b24;
-            func_02006a20(v7, v7);
-            VEC_CrossProduct(&b24, &b0, &b12);
-            a0->mMotion.mRotation.mRows[0].x = b0.x;
-            a0->mMotion.mRotation.mRows[0].y = b0.y;
-            a0->mMotion.mRotation.mRows[0].z = b0.z;
-            a0->mMotion.mRotation.mRows[1].x = b12.x;
-            a0->mMotion.mRotation.mRows[1].y = b12.y;
-            a0->mMotion.mRotation.mRows[1].z = b12.z;
-            a0->mMotion.mRotation.mRows[2].x = b24.x;
-            a0->mMotion.mRotation.mRows[2].y = b24.y;
-            a0->mMotion.mRotation.mRows[2].z = b24.z;
+            rightZ = itemArg->mMotion.mRotation.mRows[0].z;
+            rightY = itemArg->mMotion.mRotation.mRows[0].y;
+            right.x = itemArg->mMotion.mRotation.mRows[0].x;
+            right.y = rightY;
+            right.z = rightZ;
+            upZ = itemArg->mMotion.mRotation.mRows[1].z;
+            upY = itemArg->mMotion.mRotation.mRows[1].y;
+            upward.x = itemArg->mMotion.mRotation.mRows[1].x;
+            upward.y = upY;
+            upward.z = upZ;
+            VEC_CrossProduct(&right, &upward, &look);
+            rightVec = &right;
+            func_02006a20(rightVec, rightVec);
+            lookVec = &look;
+            func_02006a20(lookVec, lookVec);
+            VEC_CrossProduct(&look, &right, &upward);
+            itemArg->mMotion.mRotation.mRows[0].x = right.x;
+            itemArg->mMotion.mRotation.mRows[0].y = right.y;
+            itemArg->mMotion.mRotation.mRows[0].z = right.z;
+            itemArg->mMotion.mRotation.mRows[1].x = upward.x;
+            itemArg->mMotion.mRotation.mRows[1].y = upward.y;
+            itemArg->mMotion.mRotation.mRows[1].z = upward.z;
+            itemArg->mMotion.mRotation.mRows[2].x = look.x;
+            itemArg->mMotion.mRotation.mRows[2].y = look.y;
+            itemArg->mMotion.mRotation.mRows[2].z = look.z;
             return;
         case 4:
-            func_020a8df4(a0);
+            func_020a8df4(itemArg);
             return;
         case 5:
         case 6:

@@ -83,7 +83,7 @@ void func_ov005_02163fc4(struct ItemObject *a0) {
     if (v2 == 0) {
         return;
     }
-    v3 = data_0215a070;
+    v3 = gEffects;
     v4 = v3 ? v3->mUnk_00 : 0;
     if (!v4) {
         return;
@@ -124,8 +124,8 @@ void func_ov005_02163ebc(struct ItemObject *a0) {
     v5->x = 0;
     v5->y = 0;
     v5->z = 0;
-    if (data_0215a070) {
-        v8 = data_0215a070->mUnk_00;
+    if (gEffects) {
+        v8 = gEffects->mUnk_00;
     }
     v1->mUnk_04 = SPLManager_CreateEmitter(v8, 0x28, &b0);
     v1->mUnk_04->mUnk_6c = func_ov005_02164090;

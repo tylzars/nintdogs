@@ -27,16 +27,16 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void func_02111e28(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk02111dac *v1;
+void InitBiscuitItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    struct Unk02111dac *work;
 
-    func_020a7924(a0, 0x3a);
-    a0->mEnterStateCallback = func_02111c54;
-    a0->mUpdateStateCallback = func_0211194c;
-    a0->mRemoveCallback = func_02111da8;
-    a0->mWork = func_020038a8(a1, 4);
-    v1 = a0->mWork;
-    v1->mUnk_00 = GetItemPhysicsParams(0x19);
-    ApplyItemPhysicsParams(0x19, a0);
-    a0->mStatus.mReactionOverride = 2;
+    func_020a7924(item, 0x3a);
+    item->mEnterStateCallback = EnterTreatState;
+    item->mUpdateStateCallback = UpdateTreatState;
+    item->mRemoveCallback = NopRemoveTreat;
+    item->mWork = func_020038a8(heap, 4);
+    work = item->mWork;
+    work->mUnk_00 = GetItemPhysicsParams(0x19);
+    ApplyItemPhysicsParams(0x19, item);
+    item->mStatus.mReactionOverride = 2;
 }

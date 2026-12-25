@@ -243,18 +243,18 @@ void func_ov006_0215f7d8(void) {
             struct DogManager *v15 = gDogManager;
             if (!v15->mTouchNearEmitter) {
                 v15->mTouchNearEmitter =
-                    SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x61, &v15->mTouchNearPos);
+                    SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : 0, 0x61, &v15->mTouchNearPos);
             }
         }
         {
             struct DogManager *v15 = gDogManager;
             if (!v15->mTouchFloorEmitter) {
-                v15->mTouchFloorEmitter = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x64,
-                                                                   (Vec3 *) &v15->mTouchFloorPos);
+                v15->mTouchFloorEmitter =
+                    SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : 0, 0x64, (Vec3 *) &v15->mTouchFloorPos);
             }
         }
-        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x62, PlaceAgilityTouchEmitter);
-        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x63, PlaceAgilityTouchEmitter);
+        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x62, PlaceAgilityTouchEmitter);
+        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x63, PlaceAgilityTouchEmitter);
         {
             Vec3 b112;
             ComputeViewPos(func_020a5fcc(), &gDogManager->mTouchPos, &b112);

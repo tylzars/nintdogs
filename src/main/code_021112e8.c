@@ -52,7 +52,7 @@ u8 *data_0214a068[7] = {
 };
 
 void func_02111844(struct ItemObject *a0, s32 *a1) {
-    struct Unk02110abcB *v1;
+    struct TdogWork *v1;
     s32 v2;
     void *v3;
     u8 *v6;
@@ -73,11 +73,11 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
             b0.mUnk_08 = 0;
             b0.mUnk_0c = 0;
             snprintf(&b0, 0x10, v6);
-            v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, &b0);
-            func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_04[v2], func_02110abc);
+            v1->mNodeIds[v2] = NNS_G3dGetResDictIdxByName(v3, &b0);
+            func_020ca7d8(&a0->mModelObject, (s16) v1->mNodeIds[v2], SwingTdogNode);
         }
     }
-    v1->mUnk_00 = GetItemPhysicsParams(0x21);
+    v1->mPhysicsParams = GetItemPhysicsParams(0x21);
     ApplyItemPhysicsParams(0x21, a0);
     a0->mModelObject.mModelFlags |= 0x10;
 }
@@ -88,7 +88,7 @@ void func_02111838(struct ItemObject *a0) {
 
 void func_02111798(struct ItemObject *a0) {
     s32 v1;
-    struct Unk02110abcB *v2;
+    struct TdogWork *v2;
     s32 v3;
 
     v1 = a0->mStatus.mState;
@@ -99,7 +99,7 @@ void func_02111798(struct ItemObject *a0) {
         case 2:
             v2 = a0->mWork;
             for (v3 = 0; v3 < 7; v3++) {
-                v2->mUnk_20[v3] = 0;
+                v2->mStarted[v3] = 0;
             }
             func_020a7470(a0);
             return;
@@ -180,10 +180,10 @@ void func_02111638(struct ItemObject *a0) {
 
 void func_0211158c(struct ItemObject *a0) {
     struct Unk0214a3d0 *v1;
-    struct Unk02110abcB *v2;
+    struct TdogWork *v2;
 
     v2 = a0->mWork;
-    v1 = v2->mUnk_00;
+    v1 = v2->mPhysicsParams;
     func_020b26f0(a0, v1->mUnk_30[6], v1->mUnk_30[7], v1->mUnk_30[8], v1->mUnk_30[9], v1->mUnk_30[10], 4);
     func_02111654(a0);
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
@@ -192,7 +192,7 @@ void func_0211158c(struct ItemObject *a0) {
 }
 
 void func_02111430(struct ItemObject *a0) {
-    struct Unk02110abcB *v1;
+    struct TdogWork *v1;
     Vec3 *v2;
     s32 v3;
     s32 v4;
@@ -206,9 +206,9 @@ void func_02111430(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     v2 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y += v1->mUnk_00->mUnk_00[0];
+    a0->mMotion.mVelocity.y += v1->mPhysicsParams->mUnk_00[0];
     VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    func_020a7ea0(a0, v1->mUnk_00->mUnk_30[11]);
+    func_020a7ea0(a0, v1->mPhysicsParams->mUnk_30[11]);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;
     b24.x = a0->mMotion.mRotation.mRows[0].x;

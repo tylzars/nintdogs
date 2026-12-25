@@ -4100,8 +4100,8 @@ void func_0203b384(struct DogObject *a0) {
 }
 
 static inline void *func_0203b0dc_inline2(void) {
-    if (data_0215a070 != 0) {
-        return data_0215a070->mUnk_00;
+    if (gEffects != 0) {
+        return gEffects->mUnk_00;
     }
     return 0;
 }
@@ -15010,8 +15010,7 @@ void func_02022438(struct DogObject *a0) {
     AddScaledVec3(gDogManager->mUnk_73d4.z, &b92, &b12, &b12);
     for (i = 0; i < 9; i++) {
         v2 = gDogManager;
-        v2->mEffectEmitters[i] =
-            SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, b48.mUnk_00[i], &b0);
+        v2->mEffectEmitters[i] = SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : 0, b48.mUnk_00[i], &b0);
         if (gDogManager->mEffectEmitters[i]) {
             gDogManager->mEffectEmitters[i]->mUnk_54 = (s16) a0->mSaveData->mScale;
             if (i == 2) {
@@ -15083,16 +15082,16 @@ void func_02022124(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     func_02022a80();
     switch (a2) {
         case 0:
-            func_02081208(func_02022124_inline(data_0215a070), 0x6c, data_02138498[v0->mDogIndex]);
-            func_02081208(func_02022124_inline(data_0215a070), 0x6d, data_02138474[v0->mDogIndex]);
+            func_02081208(func_02022124_inline(gEffects), 0x6c, data_02138498[v0->mDogIndex]);
+            func_02081208(func_02022124_inline(gEffects), 0x6d, data_02138474[v0->mDogIndex]);
             break;
         case 1:
-            func_02081208(func_02022124_inline(data_0215a070), 0x6c, data_0213848c[v0->mDogIndex]);
-            func_02081208(func_02022124_inline(data_0215a070), 0x6d, data_02138468[v0->mDogIndex]);
+            func_02081208(func_02022124_inline(gEffects), 0x6c, data_0213848c[v0->mDogIndex]);
+            func_02081208(func_02022124_inline(gEffects), 0x6d, data_02138468[v0->mDogIndex]);
             break;
         case 2:
-            func_02081208(func_02022124_inline(data_0215a070), 0x6c, data_02138480[v0->mDogIndex]);
-            func_02081208(func_02022124_inline(data_0215a070), 0x6d, data_0213845c[v0->mDogIndex]);
+            func_02081208(func_02022124_inline(gEffects), 0x6c, data_02138480[v0->mDogIndex]);
+            func_02081208(func_02022124_inline(gEffects), 0x6d, data_0213845c[v0->mDogIndex]);
             break;
     }
     func_0208ff8c(0x42);
@@ -15105,7 +15104,7 @@ void func_02022124(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 
         func_0202285c(a0, &b20[0], &b20[1]);
         for (v29 = 0; v29 < 3; v29++) {
-            func_02022124_inline3(data_0215a070, v29, b8, b20, b14);
+            func_02022124_inline3(gEffects, v29, b8, b20, b14);
         }
     }
     gDogManager->mEffectState = 2;
@@ -15119,7 +15118,7 @@ void func_02022020(s32 a0, s32 a1) {
 
     func_02022a80();
     func_02022810(&b0);
-    func_02022124_inline2(data_0215a070, 0, 0x78, &b0);
+    func_02022124_inline2(gEffects, 0, 0x78, &b0);
     gDogManager->mEffectState = 3;
     gDogManager->mEffectDogIndex = a0;
     gDogManager->mEffectTrickIndex = a1;
@@ -17470,7 +17469,7 @@ void func_01ffb34c(void *a0) {
     v1 = (v45->mSaveData->mStats[7] >> 9) + 0xb;
     func_020ca78c(a0, (u16) (v1 | v1 << 5 | v1 << 10));
     if (a0) {
-        func_020ca750(a0, (u16) (data_027c0bbc.mUnk_00 | data_027c0bbc.mUnk_01 << 5 | data_027c0bbc.mUnk_02 << 10));
+        func_020ca750(a0, (u16) (gEmissionColor.mUnk_00 | gEmissionColor.mUnk_01 << 5 | gEmissionColor.mUnk_02 << 10));
     }
     ComputeViewPos(func_020a5fcc(), &v45->mPos, &v45->mSoundPos);
     {

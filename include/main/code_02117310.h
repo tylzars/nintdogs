@@ -6,29 +6,29 @@
 #include "code_02007de4.h"
 
 struct Unk0207d42cB;
-struct Unk02085d14B;
+struct LayoutImageSize;
 struct SoundEmitter;
 struct ItemObject;
-struct Unk02117e08;
+struct MBoxWork;
 struct AnimFrameState;
-struct Unk021317a8;
+struct RecordArmTip;
 
-struct Unk02085d14B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct LayoutImageSize {
+    /* 0 */ u8 mWidth;
+    /* 1 */ u8 mHeight;
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mUnk_04;
 };
 
-struct Unk02117e08 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
+struct MBoxWork {
+    /* 00 */ s32 mHandleAngle;
+    /* 04 */ s32 mPrevHandleAngle;
+    /* 08 */ u16 mTouchAngle;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ struct AnimFrameState *mUnk_0c;
-    /* 10 */ struct AnimFrameState *mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ void *mUnk_18;
+    /* 0c */ struct AnimFrameState *mHandleAnim;
+    /* 10 */ struct AnimFrameState *mDrumAnim;
+    /* 14 */ void *mHandleNsbca;
+    /* 18 */ void *mDrumNsbca;
 };
 
 struct AnimFrameState {
@@ -41,9 +41,9 @@ struct AnimFrameState {
     /* c */ s32 mFrameIndex;
 };
 
-struct Unk021317a8 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct RecordArmTip {
+    /* 0 */ u8 mX;
+    /* 1 */ u8 mY;
 };
 
-void func_02117310(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2);
+void InitRecordItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 discKind);

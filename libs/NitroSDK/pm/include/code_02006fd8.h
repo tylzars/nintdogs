@@ -1281,7 +1281,7 @@ struct Unk0215a070 {
 };
 
 extern void (*data_02138504[])(struct Unk02081174 *);
-extern struct Unk02111fc4 *data_0215a070;
+extern struct Unk02111fc4 *gEffects;
 
 static inline s32 IsDogChasingTarget_inline(struct DogObject *dog, s32 state, s32 targetId) {
     if (state >= 0x26c && state <= 0x26f && dog->mTargetId == targetId) {

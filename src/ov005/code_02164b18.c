@@ -160,12 +160,12 @@ void RemoveBrushItem(struct ItemObject *item) {
 
     work = item->mWork;
     func_020a7460(item);
-    splMgr = data_0215a070 ? data_0215a070->mUnk_00 : NULL;
+    splMgr = gEffects ? gEffects->mUnk_00 : NULL;
     if (!splMgr) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, (&work->mUnk_08)[i]);
+        SPLManager_DeleteEmitter(gEffects ? gEffects->mUnk_00 : NULL, (&work->mUnk_08)[i]);
         (&work->mUnk_08)[i] = NULL;
     }
 }
@@ -257,7 +257,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     item->mModelObject.mScale.z = itemScale;
     if (work->mUnk_08 == NULL) {
         pos87 = &zeroPos;
-        particleSys87 = data_0215a070;
+        particleSys87 = gEffects;
         if (particleSys87 != NULL) {
             splMgr = particleSys87->mUnk_00;
         }
@@ -268,7 +268,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     }
     if (work->mUnk_0c == NULL) {
         pos55 = &zeroPos;
-        particleSys55 = data_0215a070;
+        particleSys55 = gEffects;
         splMgr55 = particleSys55 != NULL ? particleSys55->mUnk_00 : NULL;
         work->mUnk_0c = SPLManager_CreateEmitter(splMgr55, 0x37, pos55);
         emitter55 = work->mUnk_0c;
@@ -277,7 +277,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     }
     if (work->mUnk_10 == NULL) {
         pos111 = &zeroPos;
-        particleSys111 = data_0215a070;
+        particleSys111 = gEffects;
         splMgr111 = particleSys111 != NULL ? particleSys111->mUnk_00 : NULL;
         work->mUnk_10 = SPLManager_CreateEmitter(splMgr111, 0x6f, pos111);
         emitter111 = work->mUnk_10;
@@ -286,7 +286,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     }
     if (work->mUnk_14 == NULL) {
         pos112 = &zeroPos;
-        particleSys112 = data_0215a070;
+        particleSys112 = gEffects;
         splMgr112 = particleSys112 != NULL ? particleSys112->mUnk_00 : NULL;
         work->mUnk_14 = SPLManager_CreateEmitter(splMgr112, 0x70, pos112);
         emitter112 = work->mUnk_14;

@@ -229,7 +229,7 @@ static inline void func_02011d60_inline2(struct DogObject *a0) {
             case 0x5e:
                 if (func_0203547c(a0, 1) != 0 || func_0203547c(a0, 0xd) != 0) {
                     if (PickRandomBelow_inline(0x64) < 0x64 - v1 * 0xf) {
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x32, data_021384f8[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x32, data_021384f8[a0->mDogIndex]);
                     }
                 }
                 break;
@@ -238,7 +238,7 @@ static inline void func_02011d60_inline2(struct DogObject *a0) {
             case 0x5f:
                 if (func_0203547c(a0, 1) != 0 || func_0203547c(a0, 0xd) != 0) {
                     if (PickRandomBelow_inline(0x64) < 0x64 - v1 * 0xf) {
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x32, data_02138504[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x32, data_02138504[a0->mDogIndex]);
                     }
                 }
                 break;
@@ -3617,7 +3617,7 @@ s32 func_02009434(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s16 a5, Vec3 *a6, Ve
     if (i == -1) {
         return -1;
     }
-    v2 = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, a1, &v1->mPos);
+    v2 = SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : 0, a1, &v1->mPos);
     v1->mEmitters[i] = v2;
     v1->mEmitterResourceIds[i] = a1;
     v1->mEmitterSizeModes[i] = a2;

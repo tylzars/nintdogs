@@ -11,57 +11,57 @@ struct DogObject;
 struct Unk0207d42cB;
 struct Unk02087e90;
 struct ItemObject;
-struct Unk02114698;
-struct Unk02114698B;
-struct Unk02114820;
-struct Unk0215a074B;
+struct DogAcceSlot;
+struct DogAcceRequest;
+struct DogAcceModel;
+struct DogAcceManager;
 
-struct Unk02114698 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ NNSFndHeapHandle mUnk_08;
+struct DogAcceSlot {
+    /* 0 */ s32 mObjectSize;
+    /* 4 */ void *mModelObject;
+    /* 8 */ NNSFndHeapHandle mHeap;
 };
 
-struct Unk02114698B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ s32 mUnk_04;
+struct DogAcceRequest {
+    /* 0 */ s16 mKind;
+    /* 2 */ u8 mDogIndex;
+    /* 3 */ u8 mVariant;
+    /* 4 */ s32 mObjectSize;
 };
 
-struct Unk02114820 {
-    /* 0 */ char *mUnk_00;
-    /* 4 */ NNSG3dResFileHeader *mUnk_04;
-    /* 8 */ struct Unk020ca3a8 *mUnk_08;
+struct DogAcceModel {
+    /* 0 */ char *mModelName;
+    /* 4 */ NNSG3dResFileHeader *mNsbmdFile;
+    /* 8 */ struct Unk020ca3a8 *mModelRes;
 };
 
-struct Unk0215a074B {
-    /* 000 */ s16 mUnk_00;
-    /* 002 */ s16 mUnk_02;
-    /* 004 */ struct GroupNode mUnk_04;
-    /* 028 */ s32 *mUnk_28;
-    /* 02c */ void (*mUnk_2c)();
-    /* 030 */ struct Unk02087e90 mUnk_30[3];
-    /* 12c */ struct Unk02114820 mUnk_12c[3];
-    /* 150 */ struct Unk02114698 mUnk_150[3];
-    /* 174 */ s16 mUnk_174;
+struct DogAcceManager {
+    /* 000 */ s16 mLoadStep;
+    /* 002 */ s16 mPendingTexIndex;
+    /* 004 */ struct GroupNode mNode;
+    /* 028 */ s32 *mHeap;
+    /* 02c */ void (*mSlotCallback)();
+    /* 030 */ struct Unk02087e90 mArcFiles[3];
+    /* 12c */ struct DogAcceModel mModels[3];
+    /* 150 */ struct DogAcceSlot mSlots[3];
+    /* 174 */ s16 mLoadIndex;
     /* 176 */ u8 pad_176[0x2];
-    /* 178 */ s32 mUnk_178[3];
-    /* 184 */ struct Unk02114698B mUnk_184[3];
-    /* 19c */ s32 mUnk_19c[3];
-    /* 1a8 */ s32 mUnk_1a8[3];
-    /* 1b4 */ s32 mUnk_1b4;
+    /* 178 */ s32 mSlotRequested[3];
+    /* 184 */ struct DogAcceRequest mRequests[3];
+    /* 19c */ s32 mTexKeys[3];
+    /* 1a8 */ s32 mPlttKeys[3];
+    /* 1b4 */ s32 mIsVramAllocated;
 };
 
-extern const u32 data_02131744[];
-extern const s32 data_02131750[];
-extern char *data_0214a224[];
-extern u8 data_0214a230[];
-extern u8 data_0214a23c[];
-extern u8 data_0214a248[];
-extern struct Unk0215a074B *data_0215a074;
+extern const u32 gDogAcceHeapTags[];
+extern const s32 gBreedDogAcceVariants[];
+extern char *gDogAcceArcNames[];
+extern u8 gDogAcceNkbsdPathFormat[];
+extern u8 gDogAcceNsbmdPathFormat[];
+extern u8 gDogAcceNarcPathFormat[];
+extern struct DogAcceManager *gDogAcce;
 
-void func_021143e8(struct ItemObject *a0);
-void func_02114528(struct ItemObject *a0);
-void func_02114534(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_021145d4(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void EnterBallState(struct ItemObject *itemArg);
+void RemoveBallItem(struct ItemObject *item);
+void InitBallDItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitBallAItem(struct ItemObject *item, struct Unk0207d42cB **heap);

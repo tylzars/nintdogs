@@ -4,21 +4,28 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
+#define TIME_OF_DAY_MORNING 0
+#define TIME_OF_DAY_DAY 1
+#define TIME_OF_DAY_EVENING 2
+#define TIME_OF_DAY_NIGHT 3
+#define LIGHTING_MODE_CLOCK 0
+#define LIGHTING_MODE_DAY_NIGHT 1
+#define LIGHTING_MODE_FIXED_DAY 2
 struct LightNode;
 struct Unk0207d42cB;
 struct Unk02111fc4;
-void func_0211296c(void);
-s32 func_021125cc(s32 a0, s32 a1);
-void func_02112384(void);
-void func_02112290(struct LightNode *a0);
-struct LightNode *func_02112180(struct Unk0207d42cB **a0, s32 a1);
-void func_02112170(s32 a0);
-s32 func_02112160(void);
-void *func_02112140(u32 a0);
-s32 func_02112108(s32 a0, s32 a1);
-s32 func_021120d0(s32 a0, s32 a1);
-void func_02111fc4(void *a0);
-struct Unk02111fc4 **func_02111f90(void);
-void func_02111f58(void);
-void func_02111f1c(MtxFx43 *a0);
-s32 func_02111ea4(s32 a0);
+void UpdateTimeOfDay(void);
+s32 ComputeLightColor(s32 lightSet, s32 lightIndex);
+void UpdateEmissionColor(void);
+void UpdateTimeOfDayLight(struct LightNode *light);
+struct LightNode *CreateTimeOfDayLight(struct Unk0207d42cB **heap, s32 lightId);
+void SetLightingMode(s32 mode);
+s32 GetTimeOfDay(void);
+void *AllocEffectMemory(u32 size);
+s32 AllocEffectTexVram(s32 size, s32 is4x4);
+s32 AllocEffectPlttVram(s32 size, s32 is4Color);
+void CreateEffects(void *parentHeap);
+struct Unk02111fc4 **ReleaseEffectHeap(void);
+void UpdateEffects(void);
+void DrawEffects(MtxFx43 *viewMtx);
+s32 LoadEffectResources(s32 fileIndex);

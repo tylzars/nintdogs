@@ -14,8 +14,8 @@ static inline void func_ov003_0215cf28_inline(struct DogObject *a0, s32 a1) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, a1);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
     func_0208d438(0x1e, 0x7f);
     func_02023580(a0);
 }

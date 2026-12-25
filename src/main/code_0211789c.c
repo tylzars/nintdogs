@@ -42,241 +42,245 @@
 #include "screen_data_unpack.h"
 #include "code_02074848.h"
 
-void func_02117fac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x47);
-    func_0211800c(a0, a1);
+void InitMBoxBItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    func_020a7924(item, 0x47);
+    InitMBoxItem(item, heap);
 }
 
-void func_02117f7c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x48);
-    func_0211800c(a0, a1);
+void InitMBoxItem48(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    func_020a7924(item, 0x48);
+    InitMBoxItem(item, heap);
 }
 
-void func_02117f4c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x49);
-    func_0211800c(a0, a1);
+void InitMBoxEItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    func_020a7924(item, 0x49);
+    InitMBoxItem(item, heap);
 }
 
-void func_02117f1c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x4a);
-    func_0211800c(a0, a1);
+void InitMBoxCItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    func_020a7924(item, 0x4a);
+    InitMBoxItem(item, heap);
 }
 
-void func_02117f10(struct ItemObject *a0) {
-    func_020a7460(a0);
+void RemoveMBoxItem(struct ItemObject *item) {
+    func_020a7460(item);
 }
 
-void func_02117eb4(struct ItemObject *a0) {
-    s32 v1;
+void EnterMBoxState(struct ItemObject *item) {
+    s32 state;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         default:
-            if (v1 == 3) {
-                a0->mStatus.mReactionOverride = 1;
-                a0->mStatus.mMoveLevel = 0;
+            if (state == 3) {
+                item->mStatus.mReactionOverride = 1;
+                item->mStatus.mMoveLevel = 0;
             }
             return;
         case 0:
-            func_020a7460(a0);
+            func_020a7460(item);
             return;
         case 2:
-            func_020a7470(a0);
+            func_020a7470(item);
             return;
     }
 }
 
-void func_02117e08(struct ItemObject *a0) {
-    struct Unk02117e08 *v1;
-    s32 v2;
-    s32 v4;
-    s32 v7;
-    s32 v8;
+// poses the handle and drum animations from the handle angle
+void UpdateMBoxAnim(struct ItemObject *item) {
+    struct MBoxWork *work;
+    s32 handleFrames;
+    s32 drumPos;
+    s32 handlePos;
+    s32 angleDelta;
 
-    v1 = a0->mWork;
-    v2 = v1->mUnk_0c->mFrameCount;
-    v4 = v2 * FX_Div(v1->mUnk_00, 0x100000);
-    if (v4 >= v1->mUnk_10->mFrameCount << 0xc) {
-        v4 = (v1->mUnk_10->mFrameCount << 0xc) - 1;
+    work = item->mWork;
+    handleFrames = work->mHandleAnim->mFrameCount;
+    drumPos = handleFrames * FX_Div(work->mHandleAngle, 0x100000);
+    if (drumPos >= work->mDrumAnim->mFrameCount << 0xc) {
+        drumPos = (work->mDrumAnim->mFrameCount << 0xc) - 1;
     }
-    for (v7 = v4 << 4; v7 >= v2 << 0xc; v7 -= v2 << 0xc) {
+    for (handlePos = drumPos << 4; handlePos >= handleFrames << 0xc; handlePos -= handleFrames << 0xc) {
     }
-    v1->mUnk_10->mFrameIndex = (v1->mUnk_10->mFrameCount << 0xc) - 1 - v4;
-    v1->mUnk_0c->mFrameIndex = v7;
-    v8 = v1->mUnk_00 - v1->mUnk_04;
-    if (v8 > 0x80000) {
-        v8 -= 0x100000;
+    work->mDrumAnim->mFrameIndex = (work->mDrumAnim->mFrameCount << 0xc) - 1 - drumPos;
+    work->mHandleAnim->mFrameIndex = handlePos;
+    angleDelta = work->mHandleAngle - work->mPrevHandleAngle;
+    if (angleDelta > 0x80000) {
+        angleDelta -= 0x100000;
     }
-    if (v8 < -0x80000) {
-        v8 += 0x100000;
+    if (angleDelta < -0x80000) {
+        angleDelta += 0x100000;
     }
-    func_0208b3dc(&a0->mSound, 0, v8 >> 5);
-    v1->mUnk_04 = v1->mUnk_00;
+    func_0208b3dc(&item->mSound, 0, angleDelta >> 5);
+    work->mPrevHandleAngle = work->mHandleAngle;
 }
 
-static inline void func_02117c60_inline(Vec3 *a0, s64 a1) {
-    if (LENGTH_SQUARED(*a0) >= a1) {
-        func_02006a20(a0, a0);
+static inline void NormalizeMBoxVec(Vec3 *vec, s64 minLengthSquared) {
+    if (LENGTH_SQUARED(*vec) >= minLengthSquared) {
+        func_02006a20(vec, vec);
     }
 }
 
-void func_02117c60(struct ItemObject *a0, MtxFx43 *a1) {
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
-    s64 v1;
+// builds the music box rotation from the camera's axes
+void ComputeMBoxRotation(struct ItemObject *item, MtxFx43 *rotation) {
+    Vec3 side;
+    Vec3 upward;
+    Vec3 facing;
+    Vec3 forwardPart;
+    s64 minLengthSquared;
 
-    func_02044980(a0->mStatus.mUnk_10);
-    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    b0.x >>= 2;
-    b0.y >>= 2;
-    b0.z >>= 2;
-    b24 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-    b36.x = b24.x >> 2;
-    b36.y = b24.y >> 2;
-    b36.z = b24.z >> 1;
-    VEC_Add(&b24, &b0, &b24);
-    v1 = data_02124d24;
-    func_02117c60_inline(&b24, v1);
-    b12.x = 0;
-    b12.y = 0x1000;
-    b12.z = 0;
-    VEC_Subtract(&b12, &b36, &b12);
-    func_02117c60_inline(&b12, v1);
-    VEC_CrossProduct(&b12, &b24, &b0);
-    VEC_CrossProduct(&b0, &b12, &b24);
-    a1->mRows[0].x = b0.x;
-    a1->mRows[0].y = b0.y;
-    a1->mRows[0].z = b0.z;
-    a1->mRows[1].x = b12.x;
-    a1->mRows[1].y = b12.y;
-    a1->mRows[1].z = b12.z;
-    a1->mRows[2].x = b24.x;
-    a1->mRows[2].y = b24.y;
-    a1->mRows[2].z = b24.z;
+    func_02044980(item->mStatus.mUnk_10);
+    side.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    side.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    side.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    side.x >>= 2;
+    side.y >>= 2;
+    side.z >>= 2;
+    facing = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    forwardPart.x = facing.x >> 2;
+    forwardPart.y = facing.y >> 2;
+    forwardPart.z = facing.z >> 1;
+    VEC_Add(&facing, &side, &facing);
+    minLengthSquared = data_02124d24;
+    NormalizeMBoxVec(&facing, minLengthSquared);
+    upward.x = 0;
+    upward.y = 0x1000;
+    upward.z = 0;
+    VEC_Subtract(&upward, &forwardPart, &upward);
+    NormalizeMBoxVec(&upward, minLengthSquared);
+    VEC_CrossProduct(&upward, &facing, &side);
+    VEC_CrossProduct(&side, &upward, &facing);
+    rotation->mRows[0].x = side.x;
+    rotation->mRows[0].y = side.y;
+    rotation->mRows[0].z = side.z;
+    rotation->mRows[1].x = upward.x;
+    rotation->mRows[1].y = upward.y;
+    rotation->mRows[1].z = upward.z;
+    rotation->mRows[2].x = facing.x;
+    rotation->mRows[2].y = facing.y;
+    rotation->mRows[2].z = facing.z;
 }
 
-static inline s32 func_02117af4_inline2(struct Unk02117e08 *a0) {
-    s32 v1;
-    s32 v2;
+static inline s32 GetMBoxTouchAngle(struct MBoxWork *work) {
+    s32 touchX;
+    s32 touchY;
 
-    v1 = data_02159e94->mUnk_86;
-    v2 = data_02159e94->mUnk_88;
-    if ((v1 > 0 ? v1 : -v1) < 2 && (v2 > 0 ? v2 : -v2) < 2) {
-        return a0->mUnk_08;
+    touchX = data_02159e94->mUnk_86;
+    touchY = data_02159e94->mUnk_88;
+    if ((touchX > 0 ? touchX : -touchX) < 2 && (touchY > 0 ? touchY : -touchY) < 2) {
+        return work->mTouchAngle;
     }
-    return FX_Atan2Idx(v2, v1);
+    return FX_Atan2Idx(touchY, touchX);
 }
 
-void func_02117af4(struct ItemObject *a0) {
-    struct Unk02117e08 *v1;
-    struct Unk0203b934_108 *v2;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
+// holds the music box before the camera until the screen is touched
+void UpdateMBoxIdle(struct ItemObject *item) {
+    struct MBoxWork *work;
+    struct Unk0203b934_108 *control;
+    Vec3 cameraForward;
+    Vec3 cameraRight;
+    Vec3 cameraUp;
+    Vec3 cameraPos;
 
-    v2 = func_02044980(a0->mStatus.mUnk_10);
-    v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-    SetVec3_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+    control = func_02044980(item->mStatus.mUnk_10);
+    work = item->mWork;
+    func_02044980(item->mStatus.mUnk_10);
+    cameraForward = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
-    SetVec3_inline(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+    SetVec3_inline(&cameraUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                    NNS_G3dGlb.mCameraMtx.mRows[2].y);
-    b36 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    AddScaledVec3(0x4000, &b0, &b36, &a0->mMotion.mPos);
-    AddScaledVec3(-0x171, &b12, &a0->mMotion.mPos, &a0->mMotion.mPos);
-    AddScaledVec3(0x28f, &b24, &a0->mMotion.mPos, &a0->mMotion.mPos);
-    func_02117c60(a0, &a0->mMotion.mRotation);
-    if (v2 == 0) {
+    cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    AddScaledVec3(0x4000, &cameraForward, &cameraPos, &item->mMotion.mPos);
+    AddScaledVec3(-0x171, &cameraRight, &item->mMotion.mPos, &item->mMotion.mPos);
+    AddScaledVec3(0x28f, &cameraUp, &item->mMotion.mPos, &item->mMotion.mPos);
+    ComputeMBoxRotation(item, &item->mMotion.mRotation);
+    if (control == NULL) {
         return;
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) == 0) {
         return;
     }
-    func_020afbf4(a0);
-    func_02044980(a0->mStatus.mUnk_10);
-    v1->mUnk_08 = func_02117af4_inline2(a0->mWork);
+    func_020afbf4(item);
+    func_02044980(item->mStatus.mUnk_10);
+    work->mTouchAngle = GetMBoxTouchAngle(item->mWork);
 }
 
-void func_02117908(struct ItemObject *a0) {
-    struct Unk02117e08 *v1;
-    struct Unk0203b934_108 *v2;
-    s32 v23;
-    u16 v24;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
+// turns the handle as the stylus circles the screen center
+void UpdateMBoxCrank(struct ItemObject *item) {
+    struct MBoxWork *work;
+    struct Unk0203b934_108 *control;
+    s32 touchAngle;
+    u16 angleDelta;
+    Vec3 cameraForward;
+    Vec3 cameraRight;
+    Vec3 cameraUp;
+    Vec3 cameraPos;
 
-    v2 = func_02044980(a0->mStatus.mUnk_10);
-    v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-    SetVec3_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+    control = func_02044980(item->mStatus.mUnk_10);
+    work = item->mWork;
+    func_02044980(item->mStatus.mUnk_10);
+    cameraForward = data_02159e94->mUnk_1c->mUnk_00.mForward;
+    SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
-    SetVec3_inline(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+    SetVec3_inline(&cameraUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                    NNS_G3dGlb.mCameraMtx.mRows[2].y);
-    b36 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    AddScaledVec3(0x4000, &b0, &b36, &a0->mMotion.mPos);
-    AddScaledVec3(-0x171, &b12, &a0->mMotion.mPos, &a0->mMotion.mPos);
-    AddScaledVec3(0x28f, &b24, &a0->mMotion.mPos, &a0->mMotion.mPos);
-    func_02117c60(a0, &a0->mMotion.mRotation);
-    if (v2 == 0) {
+    cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    AddScaledVec3(0x4000, &cameraForward, &cameraPos, &item->mMotion.mPos);
+    AddScaledVec3(-0x171, &cameraRight, &item->mMotion.mPos, &item->mMotion.mPos);
+    AddScaledVec3(0x28f, &cameraUp, &item->mMotion.mPos, &item->mMotion.mPos);
+    ComputeMBoxRotation(item, &item->mMotion.mRotation);
+    if (control == NULL) {
         return;
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-        func_02044980(a0->mStatus.mUnk_10);
-        v23 = func_02117af4_inline2(a0->mWork);
-        v24 = v23 - v1->mUnk_08;
-        if (v24 > 0x8000) {
-            if (v24 < 0xe000) {
-                v24 = 0xe000;
+        func_02044980(item->mStatus.mUnk_10);
+        touchAngle = GetMBoxTouchAngle(item->mWork);
+        angleDelta = touchAngle - work->mTouchAngle;
+        if (angleDelta > 0x8000) {
+            if (angleDelta < 0xe000) {
+                angleDelta = 0xe000;
             }
-            v1->mUnk_00 += (0x10000 - v24);
-            if (v1->mUnk_00 >= 0x100000) {
-                v1->mUnk_00 -= 0x100000;
+            work->mHandleAngle += (0x10000 - angleDelta);
+            if (work->mHandleAngle >= 0x100000) {
+                work->mHandleAngle -= 0x100000;
             }
-            func_02117e08(a0);
+            UpdateMBoxAnim(item);
         } else {
-            if (v24 > 0x2000) {
-                v24 = 0x2000;
+            if (angleDelta > 0x2000) {
+                angleDelta = 0x2000;
             }
-            v1->mUnk_00 -= v24;
-            if (v1->mUnk_00 < 0) {
-                v1->mUnk_00 += 0x100000;
+            work->mHandleAngle -= angleDelta;
+            if (work->mHandleAngle < 0) {
+                work->mHandleAngle += 0x100000;
             }
-            func_02117e08(a0);
+            UpdateMBoxAnim(item);
         }
-        v1->mUnk_08 = v23;
+        work->mTouchAngle = touchAngle;
     } else {
-        func_020afc24(a0);
+        func_020afc24(item);
     }
 }
 
-void func_021178b0(struct ItemObject *a0) {
-    s32 v1;
+void UpdateMBoxState(struct ItemObject *item) {
+    s32 state;
 
-    v1 = a0->mStatus.mState;
-    if (v1 == 0) {
+    state = item->mStatus.mState;
+    if (state == 0) {
         return;
     }
-    switch (v1) {
+    switch (state) {
         default:
             return;
         case 2:
-            func_02117af4(a0);
+            UpdateMBoxIdle(item);
             return;
         case 3:
-            func_02117908(a0);
+            UpdateMBoxCrank(item);
             return;
     }
 }
 
-void func_0211789c(struct ItemObject *a0) {
-    func_0208ad24(&a0->mSound, 0);
+void UpdateMBoxSound(struct ItemObject *item) {
+    func_0208ad24(&item->mSound, NULL);
 }

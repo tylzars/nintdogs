@@ -29,11 +29,11 @@ static inline void func_0210de64_inline(struct ItemObject *a0, s32 a1, void (*a2
     struct Unk0215a070 *v2;
 
     v1 = a0->mWork;
-    SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, v1->mEmitter);
+    SPLManager_DeleteEmitter(gEffects ? gEffects->mUnk_00 : 0, v1->mEmitter);
     v1->mEmitter = 0;
     gBubbleBurstPos.mPos = a0->mMotion.mPos;
     gBubbleBurstScale = v1->mSize >> 5;
-    v2 = data_0215a070 ? data_0215a070->mUnk_00 : 0;
+    v2 = gEffects ? gEffects->mUnk_00 : 0;
     func_02081208(v2, a1, a2);
     v1->mPresent = 0;
 }

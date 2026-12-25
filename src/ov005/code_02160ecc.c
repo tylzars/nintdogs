@@ -628,7 +628,7 @@ void DropBathParticle(struct Unk02081174 *emitter, s32 part) {
         dropPos->z = particle->mEmitterPosition.z + particle->mOffset.z;
         colorWork = gBathEmitters;
         colorWork->mEmitter52Color = colorWork->mPartColors[part];
-        particleSys = data_0215a070;
+        particleSys = gEffects;
         splMgr = particleSys ? particleSys->mUnk_00 : NULL;
         func_02081208(splMgr, 0x34, UpdateBathEmitter52);
         count--;

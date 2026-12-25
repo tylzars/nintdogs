@@ -91,7 +91,7 @@ void func_020a7924(struct ItemObject *a0, s32 a1) {
     }
     if (a0) {
         func_020ca750(&a0->mModelObject,
-                      (u16) (data_027c0bbc.mUnk_00 | (data_027c0bbc.mUnk_01 << 5) | (data_027c0bbc.mUnk_02 << 0xa)));
+                      (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
     }
     func_020ca78c(&a0->mModelObject, 0x7fff);
     func_020ca73c(&a0->mModelObject, 3);

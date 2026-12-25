@@ -41,9 +41,9 @@ struct BallBHeldParams gBallBHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
 
 void InitBallBItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
     func_020a7924(item, 3);
-    item->mEnterStateCallback = func_021143e8;
+    item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallBState;
-    item->mRemoveCallback = func_02114528;
+    item->mRemoveCallback = RemoveBallItem;
     item->mWork = func_020038a8(heap, 2);
     item->mRadius = 0x802;
     item->mHitRadius = 0x802;

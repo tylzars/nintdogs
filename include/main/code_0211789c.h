@@ -7,15 +7,15 @@
 
 struct ItemObject;
 struct Unk0207d42cB;
-void func_02117fac(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02117f7c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02117f4c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02117f1c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02117f10(struct ItemObject *a0);
-void func_02117eb4(struct ItemObject *a0);
-void func_02117e08(struct ItemObject *a0);
-void func_02117c60(struct ItemObject *a0, MtxFx43 *a1);
-void func_02117af4(struct ItemObject *a0);
-void func_02117908(struct ItemObject *a0);
-void func_021178b0(struct ItemObject *a0);
-void func_0211789c(struct ItemObject *a0);
+void InitMBoxBItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitMBoxItem48(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitMBoxEItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitMBoxCItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void RemoveMBoxItem(struct ItemObject *item);
+void EnterMBoxState(struct ItemObject *item);
+void UpdateMBoxAnim(struct ItemObject *item);
+void ComputeMBoxRotation(struct ItemObject *item, MtxFx43 *rotation);
+void UpdateMBoxIdle(struct ItemObject *item);
+void UpdateMBoxCrank(struct ItemObject *item);
+void UpdateMBoxState(struct ItemObject *item);
+void UpdateMBoxSound(struct ItemObject *item);

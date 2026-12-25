@@ -39,77 +39,77 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void func_02111dac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk02111dac *v1;
+void InitJerkyItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    struct Unk02111dac *work;
 
-    func_020a7924(a0, 0x3b);
-    a0->mEnterStateCallback = func_02111c54;
-    a0->mUpdateStateCallback = func_0211194c;
-    a0->mRemoveCallback = func_02111da8;
-    a0->mWork = func_020038a8(a1, 4);
-    v1 = a0->mWork;
-    v1->mUnk_00 = GetItemPhysicsParams(0x1a);
-    ApplyItemPhysicsParams(0x1a, a0);
-    a0->mStatus.mReactionOverride = 2;
+    func_020a7924(item, 0x3b);
+    item->mEnterStateCallback = EnterTreatState;
+    item->mUpdateStateCallback = UpdateTreatState;
+    item->mRemoveCallback = NopRemoveTreat;
+    item->mWork = func_020038a8(heap, 4);
+    work = item->mWork;
+    work->mUnk_00 = GetItemPhysicsParams(0x1a);
+    ApplyItemPhysicsParams(0x1a, item);
+    item->mStatus.mReactionOverride = 2;
 }
 
-void func_02111da8(struct ItemObject *a0) {}
+void NopRemoveTreat(struct ItemObject *a0) {}
 
-void func_02111c54(struct ItemObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    Vec3 *v6;
-    Vec3 *v7;
-    s16 v8;
-    void *v9;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void EnterTreatState(struct ItemObject *item) {
+    s32 state;
+    s32 rightZ;
+    s32 rightY;
+    s32 upZ;
+    s32 upY;
+    Vec3 *rightVec;
+    Vec3 *lookVec;
+    s16 dogIndex;
+    void *dog;
+    Vec3 right;
+    Vec3 upward;
+    Vec3 look;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 0:
-            func_020a7460(a0);
+            func_020a7460(item);
             return;
         case 1:
-            v2 = a0->mMotion.mRotation.mRows[0].z;
-            v3 = a0->mMotion.mRotation.mRows[0].y;
-            b0.x = a0->mMotion.mRotation.mRows[0].x;
-            b0.y = v3;
-            b0.z = v2;
-            v4 = a0->mMotion.mRotation.mRows[1].z;
-            v5 = a0->mMotion.mRotation.mRows[1].y;
-            b12.x = a0->mMotion.mRotation.mRows[1].x;
-            b12.y = v5;
-            b12.z = v4;
-            VEC_CrossProduct(&b0, &b12, &b24);
-            v6 = &b0;
-            func_02006a20(v6, v6);
-            v7 = &b24;
-            func_02006a20(v7, v7);
-            VEC_CrossProduct(&b24, &b0, &b12);
-            a0->mMotion.mRotation.mRows[0].x = b0.x;
-            a0->mMotion.mRotation.mRows[0].y = b0.y;
-            a0->mMotion.mRotation.mRows[0].z = b0.z;
-            a0->mMotion.mRotation.mRows[1].x = b12.x;
-            a0->mMotion.mRotation.mRows[1].y = b12.y;
-            a0->mMotion.mRotation.mRows[1].z = b12.z;
-            a0->mMotion.mRotation.mRows[2].x = b24.x;
-            a0->mMotion.mRotation.mRows[2].y = b24.y;
-            a0->mMotion.mRotation.mRows[2].z = b24.z;
+            rightZ = item->mMotion.mRotation.mRows[0].z;
+            rightY = item->mMotion.mRotation.mRows[0].y;
+            right.x = item->mMotion.mRotation.mRows[0].x;
+            right.y = rightY;
+            right.z = rightZ;
+            upZ = item->mMotion.mRotation.mRows[1].z;
+            upY = item->mMotion.mRotation.mRows[1].y;
+            upward.x = item->mMotion.mRotation.mRows[1].x;
+            upward.y = upY;
+            upward.z = upZ;
+            VEC_CrossProduct(&right, &upward, &look);
+            rightVec = &right;
+            func_02006a20(rightVec, rightVec);
+            lookVec = &look;
+            func_02006a20(lookVec, lookVec);
+            VEC_CrossProduct(&look, &right, &upward);
+            item->mMotion.mRotation.mRows[0].x = right.x;
+            item->mMotion.mRotation.mRows[0].y = right.y;
+            item->mMotion.mRotation.mRows[0].z = right.z;
+            item->mMotion.mRotation.mRows[1].x = upward.x;
+            item->mMotion.mRotation.mRows[1].y = upward.y;
+            item->mMotion.mRotation.mRows[1].z = upward.z;
+            item->mMotion.mRotation.mRows[2].x = look.x;
+            item->mMotion.mRotation.mRows[2].y = look.y;
+            item->mMotion.mRotation.mRows[2].z = look.z;
             return;
         case 2:
-            func_020a7470(a0);
+            func_020a7470(item);
             return;
         case 3:
-            a0->mStatus.mMoveLevel = 0;
-            for (v8 = 0; v8 < 3; v8++) {
-                v9 = func_01ffdb08(v8);
-                if (v9 != 0) {
-                    func_02029008(v9, 0x4b, 1);
+            item->mStatus.mMoveLevel = 0;
+            for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+                dog = func_01ffdb08(dogIndex);
+                if (dog != NULL) {
+                    func_02029008(dog, 0x4b, 1);
                 }
             }
             return;
@@ -118,104 +118,107 @@ void func_02111c54(struct ItemObject *a0) {
     }
 }
 
-void func_02111c3c(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0210d688 *v1 = a0->mWork;
-    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_0c);
+void BounceTreatOffDog(struct ItemObject *item, Vec3 *pushVec) {
+    struct Unk0210d688 *v1 = item->mWork;
+    func_020b15c0(item, pushVec, v1->mUnk_00->mUnk_0c);
 }
 
-void func_02111c08(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
-    struct Unk0214a3d0 *v1;
+void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct Unk020b114cB *rotation) {
+    struct Unk0214a3d0 *params;
 
-    v1 = GetItemPhysicsWork_inline(a0)->mUnk_00;
-    func_020b114c(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
+    params = GetItemPhysicsWork_inline(item)->mUnk_00;
+    func_020b114c(item, pushVec, rotation, params->mUnk_00[1], params->mUnk_00[4], 0);
 }
 
-void func_02111bec(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk020c3b60C **v1 = a0->mWork;
-    func_020b103c(a0, a1, (*v1)->mUnk_08, 0);
+void BounceTreatOffWall(struct ItemObject *item, Vec3 *pushVec) {
+    struct Unk020c3b60C **v1 = item->mWork;
+    func_020b103c(item, pushVec, (*v1)->mUnk_08, 0);
 }
 
-void func_02111b8c(struct ItemObject *a0, s32 a1) {
-    void *v1;
+// gives the treat to a dog that accepts it and removes the item
+void FeedTreatToDog(struct ItemObject *item, s32 dogIndex) {
+    void *dog;
 
-    v1 = func_01ffdb08(a1);
-    if (func_02034208(v1) == 0) {
+    dog = func_01ffdb08(dogIndex);
+    if (func_02034208(dog) == 0) {
         return;
     }
-    func_0202706c(v1, 0x23);
-    func_020274d8(v1, a0->mStatus.mKind);
-    func_020dc1f4(a0->mStatus.mKind);
-    func_020afc54(a0);
+    func_0202706c(dog, 0x23);
+    func_020274d8(dog, item->mStatus.mKind);
+    func_020dc1f4(item->mStatus.mKind);
+    func_020afc54(item);
 }
 
-void func_02111a30(struct ItemObject *a0) {
-    struct Unk02111dac *v1;
-    Vec3 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
+// one step of the flight: gravity, movement, rotation and collisions
+void UpdateTreatFlight(struct ItemObject *item) {
+    struct Unk02111dac *work;
+    Vec3 *position;
+    s32 rightZ;
+    s32 rightY;
+    s32 upZ;
+    s32 upY;
+    Vec3 *rightVec;
+    Vec3 *lookVec;
+    Vec3 right;
+    Vec3 upward;
+    Vec3 look;
 
-    v1 = a0->mWork;
-    v2 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y += v1->mUnk_00->mUnk_00[0];
-    VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    func_020a7ea0(a0, v1->mUnk_00->mUnk_30[11]);
-    v3 = a0->mMotion.mRotation.mRows[0].z;
-    v4 = a0->mMotion.mRotation.mRows[0].y;
-    b24.x = a0->mMotion.mRotation.mRows[0].x;
-    b24.y = v4;
-    b24.z = v3;
-    v5 = a0->mMotion.mRotation.mRows[1].z;
-    v6 = a0->mMotion.mRotation.mRows[1].y;
-    b36.x = a0->mMotion.mRotation.mRows[1].x;
-    b36.y = v6;
-    b36.z = v5;
-    VEC_CrossProduct(&b24, &b36, &b48);
-    v7 = &b24;
-    func_02006a20(v7, v7);
-    v8 = &b48;
-    func_02006a20(v8, v8);
-    VEC_CrossProduct(&b48, &b24, &b36);
-    a0->mMotion.mRotation.mRows[0].x = b24.x;
-    a0->mMotion.mRotation.mRows[0].y = b24.y;
-    a0->mMotion.mRotation.mRows[0].z = b24.z;
-    a0->mMotion.mRotation.mRows[1].x = b36.x;
-    a0->mMotion.mRotation.mRows[1].y = b36.y;
-    a0->mMotion.mRotation.mRows[1].z = b36.z;
-    a0->mMotion.mRotation.mRows[2].x = b48.x;
-    a0->mMotion.mRotation.mRows[2].y = b48.y;
-    a0->mMotion.mRotation.mRows[2].z = b48.z;
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111c3c, 0, func_02111c08,
-                  (s32(*)()) func_02111bec, func_02111b8c);
+    work = item->mWork;
+    position = &item->mMotion.mPos;
+    item->mMotion.mVelocity.y += work->mUnk_00->mUnk_00[0];
+    VEC_Add(position, &item->mMotion.mVelocity, position);
+    func_020a7ea0(item, work->mUnk_00->mUnk_30[11]);
+    rightZ = item->mMotion.mRotation.mRows[0].z;
+    rightY = item->mMotion.mRotation.mRows[0].y;
+    right.x = item->mMotion.mRotation.mRows[0].x;
+    right.y = rightY;
+    right.z = rightZ;
+    upZ = item->mMotion.mRotation.mRows[1].z;
+    upY = item->mMotion.mRotation.mRows[1].y;
+    upward.x = item->mMotion.mRotation.mRows[1].x;
+    upward.y = upY;
+    upward.z = upZ;
+    VEC_CrossProduct(&right, &upward, &look);
+    rightVec = &right;
+    func_02006a20(rightVec, rightVec);
+    lookVec = &look;
+    func_02006a20(lookVec, lookVec);
+    VEC_CrossProduct(&look, &right, &upward);
+    item->mMotion.mRotation.mRows[0].x = right.x;
+    item->mMotion.mRotation.mRows[0].y = right.y;
+    item->mMotion.mRotation.mRows[0].z = right.z;
+    item->mMotion.mRotation.mRows[1].x = upward.x;
+    item->mMotion.mRotation.mRows[1].y = upward.y;
+    item->mMotion.mRotation.mRows[1].z = upward.z;
+    item->mMotion.mRotation.mRows[2].x = look.x;
+    item->mMotion.mRotation.mRows[2].y = look.y;
+    item->mMotion.mRotation.mRows[2].z = look.z;
+    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                  func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
+                  BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
 }
 
-void func_0211194c(struct ItemObject *a0) {
-    s32 v1;
-    struct Unk0214a3d0 *v2;
-    struct Unk02111dac *v3;
+void UpdateTreatState(struct ItemObject *item) {
+    s32 state;
+    struct Unk0214a3d0 *params;
+    struct Unk02111dac *work;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 1:
-            func_02111a30(a0);
+            UpdateTreatFlight(item);
             break;
         case 2:
-            func_020b27dc(a0);
+            func_020b27dc(item);
             break;
         case 3:
-            v3 = a0->mWork;
-            v2 = v3->mUnk_00;
-            func_020b26f0(a0, v2->mUnk_30[6], v2->mUnk_30[7], v2->mUnk_30[8], v2->mUnk_30[9], v2->mUnk_30[10], 4);
-            func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                          func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111c3c, 0, func_02111c08,
-                          (s32(*)()) func_02111bec, func_02111b8c);
+            work = item->mWork;
+            params = work->mUnk_00;
+            func_020b26f0(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
+                          params->mUnk_30[10], 4);
+            func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                          func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
+                          BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
             break;
         case 0:
         default:

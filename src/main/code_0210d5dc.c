@@ -75,7 +75,7 @@ void InitBalloonItem(struct ItemObject *item, s32 *heap) {
     if (!work) {
         return;
     }
-    system = data_0215a070;
+    system = gEffects;
     particles = system ? system->mUnk_00 : 0;
     work->mUnk_18 = particles;
     work->mUnk_10 = 0;

@@ -45,68 +45,68 @@
 #include "main/data_02132260.h"
 #include "code_02087034.h"
 
-const s32 data_02131750[22] = {0, 1, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 1, 0, 2, 0, 2, 2, 0, 2, 2};
+const s32 gBreedDogAcceVariants[22] = {0, 1, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 1, 0, 2, 0, 2, 2, 0, 2, 2};
 
-const u32 data_02131744[3] = {0x41434830, 0x41434831, 0x41434832};
+const u32 gDogAcceHeapTags[3] = {0x41434830, 0x41434831, 0x41434832};
 char data_0214a220[4] = "NA0";
 char data_0214a218[4] = "NA2";
 char data_0214a21c[4] = "NA1";
-u8 data_0214a230[12] = "%s:%s.nkbsd";
-u8 data_0214a23c[12] = "%s:%s.nsbmd";
-char *data_0214a224[3] = {data_0214a220, data_0214a21c, data_0214a218};
-u8 data_0214a248[] = "/DogAcce/%s.narc";
-struct Unk0215a074B *data_0215a074;
+u8 gDogAcceNkbsdPathFormat[12] = "%s:%s.nkbsd";
+u8 gDogAcceNsbmdPathFormat[12] = "%s:%s.nsbmd";
+char *gDogAcceArcNames[3] = {data_0214a220, data_0214a21c, data_0214a218};
+u8 gDogAcceNarcPathFormat[] = "/DogAcce/%s.narc";
+struct DogAcceManager *gDogAcce;
 
 s32 func_02115060(struct DogObject *a0) {
-    return data_02131750[func_02028108(a0)];
+    return gBreedDogAcceVariants[func_02028108(a0)];
 }
 
-struct Unk0215a074B *func_02115050(void) {
-    return data_0215a074;
+struct DogAcceManager *func_02115050(void) {
+    return gDogAcce;
 }
 
 void func_02114e70(s32 *a0) {
     s32 v1;
 
-    data_0215a074 = func_020038a8(a0, 0x1b8);
-    InitGroupNode(&data_0215a074->mUnk_04);
-    data_0215a074->mUnk_28 = func_020034f0(a0, 0xa000);
+    gDogAcce = func_020038a8(a0, 0x1b8);
+    InitGroupNode(&gDogAcce->mNode);
+    gDogAcce->mHeap = func_020034f0(a0, 0xa000);
     for (v1 = 0; v1 < 3; v1++) {
-        data_0215a074->mUnk_30[v1].mUnk_50 = func_020034f0(data_0215a074->mUnk_28, 0x2800);
-        data_0215a074->mUnk_30[v1].mUnk_44 = func_02003850(data_0215a074->mUnk_30[v1].mUnk_50, 0x27c0, 0x10);
-        data_0215a074->mUnk_150[v1].mUnk_08 = func_020034f0(data_0215a074->mUnk_28, 0x800);
-        NNS_FndRecordStateForFrmHeap(data_0215a074->mUnk_150[v1].mUnk_08, data_02131744[v1]);
+        gDogAcce->mArcFiles[v1].mUnk_50 = func_020034f0(gDogAcce->mHeap, 0x2800);
+        gDogAcce->mArcFiles[v1].mUnk_44 = func_02003850(gDogAcce->mArcFiles[v1].mUnk_50, 0x27c0, 0x10);
+        gDogAcce->mSlots[v1].mHeap = func_020034f0(gDogAcce->mHeap, 0x800);
+        NNS_FndRecordStateForFrmHeap(gDogAcce->mSlots[v1].mHeap, gDogAcceHeapTags[v1]);
     }
-    data_0215a074->mUnk_2c = 0;
+    gDogAcce->mSlotCallback = 0;
     for (v1 = 0; v1 < 3; v1++) {
         struct Unk02087e90 *v2;
 
-        v2 = &data_0215a074->mUnk_30[v1];
+        v2 = &gDogAcce->mArcFiles[v1];
         InitFile(&v2->mUnk_00);
         v2->mUnk_4c = 0;
         v2->mUnk_48 = 0;
     }
     for (v1 = 0; v1 < 3; v1++) {
-        struct Unk02114820 *v3;
+        struct DogAcceModel *v3;
 
-        v3 = data_0215a074->mUnk_12c;
-        v3[v1].mUnk_00 = 0;
-        v3[v1].mUnk_04 = 0;
-        v3[v1].mUnk_08 = 0;
+        v3 = gDogAcce->mModels;
+        v3[v1].mModelName = 0;
+        v3[v1].mNsbmdFile = 0;
+        v3[v1].mModelRes = 0;
     }
     for (v1 = 0; v1 < 3; v1++) {
-        struct Unk02114698 *v4;
+        struct DogAcceSlot *v4;
 
-        v4 = data_0215a074->mUnk_150;
-        v4[v1].mUnk_00 = 0;
-        v4[v1].mUnk_04 = 0;
+        v4 = gDogAcce->mSlots;
+        v4[v1].mObjectSize = 0;
+        v4[v1].mModelObject = 0;
     }
-    data_0215a074->mUnk_174 = -1;
+    gDogAcce->mLoadIndex = -1;
     for (v1 = 0; v1 < 3; v1++) {
-        data_0215a074->mUnk_178[v1] = 0;
+        gDogAcce->mSlotRequested[v1] = 0;
     }
-    data_0215a074->mUnk_1b4 = 0;
-    data_0215a074->mUnk_02 = -1;
+    gDogAcce->mIsVramAllocated = 0;
+    gDogAcce->mPendingTexIndex = -1;
 }
 
 void func_02114ddc(void) {
@@ -117,7 +117,7 @@ void func_02114ddc(void) {
 
     v2 = 0;
     for (v1 = 0; v1 < 3; v1++) {
-        v3 = &data_0215a074->mUnk_30[v1];
+        v3 = &gDogAcce->mArcFiles[v1];
         if (IsFileOpen_inline(&v3->mUnk_00)) {
             CancelFile(&v3->mUnk_00);
             func_02087edc(&v3->mUnk_00);
@@ -128,21 +128,21 @@ void func_02114ddc(void) {
             v3->mUnk_4c = v2;
         }
     }
-    data_0215a074 = 0;
+    gDogAcce = 0;
 }
 
 void func_02114d44(void) {
     s32 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
-        data_0215a074->mUnk_19c[v1] = data_0213cd70(0x800, 0, 0);
-        data_0215a074->mUnk_1a8[v1] = data_0213cd78(0x400, 0, 0);
+        gDogAcce->mTexKeys[v1] = data_0213cd70(0x800, 0, 0);
+        gDogAcce->mPlttKeys[v1] = data_0213cd78(0x400, 0, 0);
     }
-    data_0215a074->mUnk_1b4 = 1;
+    gDogAcce->mIsVramAllocated = 1;
 }
 
 void func_02114d28(struct DogObject *a0) {
-    func_020ca670(a0, &data_0215a074->mUnk_04);
+    func_020ca670(a0, &gDogAcce->mNode);
 }
 
 static inline void func_0211493c_inline3(struct ItemObject *a0, struct Unk027c0bbc *a1) {
@@ -154,32 +154,32 @@ static inline void func_0211493c_inline3(struct ItemObject *a0, struct Unk027c0b
 void func_0211493c(void) {
     s32 v1;
     s16 v2;
-    struct Unk02114820 *v4;
-    struct Unk02114698 *v5;
+    struct DogAcceModel *v4;
+    struct DogAcceSlot *v5;
     struct ItemObject *v6;
     struct Unk02087e90 *v9;
     const struct DogAccessory *v7;
     struct Unk02087e90 *v3;
-    struct Unk0215a074B *v8;
+    struct DogAcceManager *v8;
     char b8[0x40];
     char b72[0x40];
     char b136[0x40];
 
-    v1 = data_0215a074->mUnk_174;
+    v1 = gDogAcce->mLoadIndex;
     if (v1 >= 0) {
-        switch (data_0215a074->mUnk_00) {
+        switch (gDogAcce->mLoadStep) {
             case 0:
-                v3 = &data_0215a074->mUnk_30[v1];
+                v3 = &gDogAcce->mArcFiles[v1];
                 if (IsFileOpen_inline(&v3->mUnk_00)) {
                     if (IsFileBusy_inline(&v3->mUnk_00)) {
                         return;
                     }
                     v3->mUnk_4c = (FSArchive *) v3->mUnk_44;
-                    ArchiveLoadFromMemory(v3->mUnk_4c, data_0214a224[v1],
+                    ArchiveLoadFromMemory(v3->mUnk_4c, gDogAcceArcNames[v1],
                                           (NNSiFndArchiveHeader *) (v3->mUnk_44 + 0x60));
                     FS_CloseFile(&v3->mUnk_00);
                     func_0208022c(v3->mUnk_4c, 0x27c0);
-                    snprintf(b8, 0x40, data_0214a230, data_0214a224[v1], v3->mUnk_48);
+                    snprintf(b8, 0x40, gDogAcceNkbsdPathFormat, gDogAcceArcNames[v1], v3->mUnk_48);
                     v3 = ArchiveFileGetAddress(b8);
                     if (v3 == 0) {
                         return;
@@ -187,62 +187,62 @@ void func_0211493c(void) {
                     func_02112bac(v3);
                     return;
                 }
-                v4 = &data_0215a074->mUnk_12c[v1];
-                v5 = &data_0215a074->mUnk_150[v1];
-                snprintf(b72, 0x40, data_0214a23c, data_0214a224[v1], v4->mUnk_00);
-                v4->mUnk_04 = ArchiveFileGetAddress(b72);
-                v4->mUnk_08 = CreateModelRes(v5->mUnk_08, v4->mUnk_04);
-                AddModelRes(v4->mUnk_08);
-                data_0215a074->mUnk_02 = v1;
-                data_0215a074->mUnk_00 = 1;
+                v4 = &gDogAcce->mModels[v1];
+                v5 = &gDogAcce->mSlots[v1];
+                snprintf(b72, 0x40, gDogAcceNsbmdPathFormat, gDogAcceArcNames[v1], v4->mModelName);
+                v4->mNsbmdFile = ArchiveFileGetAddress(b72);
+                v4->mModelRes = CreateModelRes(v5->mHeap, v4->mNsbmdFile);
+                AddModelRes(v4->mModelRes);
+                gDogAcce->mPendingTexIndex = v1;
+                gDogAcce->mLoadStep = 1;
                 return;
             case 1:
-                v5 = &data_0215a074->mUnk_150[v1];
-                v5->mUnk_04 = func_020caa6c(v5->mUnk_08, v5->mUnk_00, data_0215a074->mUnk_12c[v1].mUnk_08);
-                func_0211493c_inline3(v5->mUnk_04, &data_027c0bbc);
-                func_020ca78c(v5->mUnk_04, 0x7fff);
-                func_020ca73c(v5->mUnk_04, 3);
-                v6 = v5->mUnk_04;
+                v5 = &gDogAcce->mSlots[v1];
+                v5->mModelObject = func_020caa6c(v5->mHeap, v5->mObjectSize, gDogAcce->mModels[v1].mModelRes);
+                func_0211493c_inline3(v5->mModelObject, &gEmissionColor);
+                func_020ca78c(v5->mModelObject, 0x7fff);
+                func_020ca73c(v5->mModelObject, 3);
+                v6 = v5->mModelObject;
                 v6->mModelObject.mModelFlags |= 8;
                 v6->mModelObject.mMatId = 0;
                 v6->mModelObject.mShpId = 0;
-                if (data_0215a074->mUnk_2c) {
-                    data_0215a074->mUnk_2c(0, v1, data_0215a074->mUnk_184[v1].mUnk_00);
+                if (gDogAcce->mSlotCallback) {
+                    gDogAcce->mSlotCallback(0, v1, gDogAcce->mRequests[v1].mKind);
                 }
-                func_020ca4f4(&data_0215a074->mUnk_04, v5->mUnk_04);
-                data_0215a074->mUnk_178[v1] = 0;
-                data_0215a074->mUnk_174 = -1;
+                func_020ca4f4(&gDogAcce->mNode, v5->mModelObject);
+                gDogAcce->mSlotRequested[v1] = 0;
+                gDogAcce->mLoadIndex = -1;
                 return;
         }
         return;
     }
     for (v2 = 0; v2 < 3; v2++) {
-        if (data_0215a074->mUnk_178[v2]) {
-            if (data_0215a074->mUnk_150[v2].mUnk_04) {
+        if (gDogAcce->mSlotRequested[v2]) {
+            if (gDogAcce->mSlots[v2].mModelObject) {
                 func_02114698(v2);
-                data_0215a074->mUnk_178[v2] = 1;
+                gDogAcce->mSlotRequested[v2] = 1;
             }
-            data_0215a074->mUnk_174 = v2;
-            data_0215a074->mUnk_00 = 0;
-            v8 = data_0215a074;
-            v9 = &v8->mUnk_30[v2];
-            v7 = &data_02132514[v8->mUnk_184[v2].mUnk_00];
-            v9->mUnk_48 = (s32) v7->mArcNames[v8->mUnk_184[v2].mUnk_03];
-            snprintf(b136, 0x40, data_0214a248, v9->mUnk_48);
+            gDogAcce->mLoadIndex = v2;
+            gDogAcce->mLoadStep = 0;
+            v8 = gDogAcce;
+            v9 = &v8->mArcFiles[v2];
+            v7 = &data_02132514[v8->mRequests[v2].mKind];
+            v9->mUnk_48 = (s32) v7->mArcNames[v8->mRequests[v2].mVariant];
+            snprintf(b136, 0x40, gDogAcceNarcPathFormat, v9->mUnk_48);
             if (FS_OpenFile(&v9->mUnk_00, b136)) {
                 func_02087e80(v9, v9->mUnk_44 + 0x60, v9->mUnk_00.mProp.w.mUnk_08 - v9->mUnk_00.mProp.w.mUnk_04);
             }
-            data_0215a074->mUnk_12c[v2].mUnk_00 = v7->mModelNames[data_0215a074->mUnk_184[v2].mUnk_03];
-            v5 = data_0215a074->mUnk_150;
-            v5[v2].mUnk_00 = data_0215a074->mUnk_184[v2].mUnk_04;
-            v5[v2].mUnk_04 = 0;
+            gDogAcce->mModels[v2].mModelName = v7->mModelNames[gDogAcce->mRequests[v2].mVariant];
+            v5 = gDogAcce->mSlots;
+            v5[v2].mObjectSize = gDogAcce->mRequests[v2].mObjectSize;
+            v5[v2].mModelObject = 0;
             v2 = 3;
         }
     }
 }
 
 void func_02114820(void) {
-    struct Unk0215a074B *v1;
+    struct DogAcceManager *v1;
     s32 v2;
     struct Unk020ca3a8 *v3;
     NNSG3dResFileHeader *v4;
@@ -251,73 +251,72 @@ void func_02114820(void) {
     u32 v7;
     u32 v8;
 
-    v1 = data_0215a074;
-    v2 = v1->mUnk_02;
+    v1 = gDogAcce;
+    v2 = v1->mPendingTexIndex;
     if (v2 < 0) {
         return;
     }
-    v3 = v1->mUnk_12c[v2].mUnk_08;
+    v3 = v1->mModels[v2].mModelRes;
     if (v3) {
         v4 = v3->mUnk_08;
         v5 = NNS_G3dGetTex(v4);
         if (v5) {
             v6 = NNS_G3dTexGetRequiredSize(v5);
             v7 = NNS_G3dPlttGetRequiredSize(v5);
-            v8 = (data_0215a074->mUnk_1a8[v2] & 0xffff) << 3;
-            data_0215a074->mUnk_19c[v2] =
-                (0xffff & (u32) ((data_0215a074->mUnk_19c[v2] & 0xffff) << 3) >> 3) | (v6 >> 4 << 0x10);
-            data_0215a074->mUnk_1a8[v2] = (v7 >> 3 << 0x10) | (0xffff & (v8 >> 3));
-            NNS_G3dTexSetTexKey(v5, data_0215a074->mUnk_19c[v2], 0);
-            NNS_G3dPlttSetPlttKey(v5, data_0215a074->mUnk_1a8[v2]);
+            v8 = (gDogAcce->mPlttKeys[v2] & 0xffff) << 3;
+            gDogAcce->mTexKeys[v2] = (0xffff & (u32) ((gDogAcce->mTexKeys[v2] & 0xffff) << 3) >> 3) | (v6 >> 4 << 0x10);
+            gDogAcce->mPlttKeys[v2] = (v7 >> 3 << 0x10) | (0xffff & (v8 >> 3));
+            NNS_G3dTexSetTexKey(v5, gDogAcce->mTexKeys[v2], 0);
+            NNS_G3dPlttSetPlttKey(v5, gDogAcce->mPlttKeys[v2]);
             NNS_G3dTexLoad(v5, 1);
             NNS_G3dPlttLoad(v5, 1);
             NNS_G3dBindMdlSet(NNS_G3dGetMdlSet(v4), v5);
         }
     }
-    data_0215a074->mUnk_02 = -1;
+    gDogAcce->mPendingTexIndex = -1;
 }
 
-s32 func_021147b8(struct Unk02114698B *a0) {
-    if (data_0215a074->mUnk_178[a0->mUnk_02] == 0) {
-        data_0215a074->mUnk_178[a0->mUnk_02] = 1;
-        data_0215a074->mUnk_184[a0->mUnk_02] = *a0;
+s32 func_021147b8(struct DogAcceRequest *a0) {
+    if (gDogAcce->mSlotRequested[a0->mDogIndex] == 0) {
+        gDogAcce->mSlotRequested[a0->mDogIndex] = 1;
+        gDogAcce->mRequests[a0->mDogIndex] = *a0;
         return 1;
     }
     return 0;
 }
 
 s32 func_02114698(s32 a0) {
-    struct Unk02114698 *v1;
+    struct DogAcceSlot *v1;
     struct Unk02087e90 *v2;
     u32 v3;
 
-    if (data_0215a074->mUnk_174 != a0) {
-        data_0215a074->mUnk_178[a0] = 0;
-        v1 = &data_0215a074->mUnk_150[a0];
-        if (data_0215a074->mUnk_2c) {
-            data_0215a074->mUnk_2c(1, a0, data_0215a074->mUnk_184[a0].mUnk_00);
+    if (gDogAcce->mLoadIndex != a0) {
+        gDogAcce->mSlotRequested[a0] = 0;
+        v1 = &gDogAcce->mSlots[a0];
+        if (gDogAcce->mSlotCallback) {
+            gDogAcce->mSlotCallback(1, a0, gDogAcce->mRequests[a0].mKind);
         }
-        func_020ca4b8(&data_0215a074->mUnk_04, v1->mUnk_04);
-        v1->mUnk_04 = 0;
-        if (data_0215a074->mUnk_12c[a0].mUnk_08) {
-            RemoveModelRes(data_0215a074->mUnk_12c[a0].mUnk_08);
+        func_020ca4b8(&gDogAcce->mNode, v1->mModelObject);
+        v1->mModelObject = 0;
+        if (gDogAcce->mModels[a0].mModelRes) {
+            RemoveModelRes(gDogAcce->mModels[a0].mModelRes);
         }
-        v2 = &data_0215a074->mUnk_30[a0];
+        v2 = &gDogAcce->mArcFiles[a0];
         ArchiveUnload(v2->mUnk_4c);
         v2->mUnk_4c = 0;
-        v3 = data_02131744[a0];
-        NNS_FndFreeByStateToFrmHeap(data_0215a074->mUnk_150[a0].mUnk_08, v3);
-        NNS_FndRecordStateForFrmHeap(data_0215a074->mUnk_150[a0].mUnk_08, v3);
+        v3 = gDogAcceHeapTags[a0];
+        NNS_FndFreeByStateToFrmHeap(gDogAcce->mSlots[a0].mHeap, v3);
+        NNS_FndRecordStateForFrmHeap(gDogAcce->mSlots[a0].mHeap, v3);
         return 1;
     }
     return 0;
 }
 
 void *func_02114684(void (*a0)()) {
-    data_0215a074->mUnk_2c = a0;
+    gDogAcce->mSlotCallback = a0;
     return a0;
 }
 
 s32 func_02114674(s32 a0) {
-    return (s32) data_0214a224[a0];
+    return (s32) gDogAcceArcNames[a0];
 }

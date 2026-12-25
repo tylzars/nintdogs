@@ -392,7 +392,7 @@ void UpdateCompeEndTask(struct Unk020e2ba4 *task) {
             if (place >= 1 && place <= 3) {
                 Vec3 b0 = {0, 0xc000, 0};
 
-                holder = data_0215a070;
+                holder = gEffects;
                 manager = holder ? holder->mUnk_00 : NULL;
                 SPLManager_CreateEmitter(manager, 5, &b0);
                 SPLManager_CreateEmitter(manager, 6, &b0);

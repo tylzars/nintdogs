@@ -27,12 +27,12 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-const struct Unk027c0bbc data_021316cc[4] = {{15, 9, 18}, {22, 22, 21}, {15, 10, 10}, {23, 23, 21}};
-const struct Unk021316d8 data_021316d8[2] = {
+const struct Unk027c0bbc gEmissionColors[4] = {{15, 9, 18}, {22, 22, 21}, {15, 10, 10}, {23, 23, 21}};
+const struct LightVectorSet gLightVectorSets[2] = {
     {{{-2048, -2867, -2048}, {2048, 2867, 2048}, {4096, 0, 0}}},
     {{{-2048, -2867, -2048}, {2048, 2867, 2048}, {4096, 0, 0}}},
 };
-const struct Unk027c0bbc data_021316fc[2][4][3] = {
+const struct Unk027c0bbc gTimeOfDayLightColors[2][4][3] = {
     {{{25, 19, 31}, {0, 0, 0}, {31, 20, 20}},
      {{31, 31, 31}, {9, 9, 7}, {31, 31, 31}},
      {{31, 27, 17}, {0, 0, 0}, {31, 18, 6}},
@@ -42,342 +42,347 @@ const struct Unk027c0bbc data_021316fc[2][4][3] = {
      {{31, 27, 17}, {0, 0, 0}, {31, 18, 6}},
      {{31, 31, 23}, {9, 9, 7}, {12, 14, 18}}},
 };
-char *data_0214a084[1] = {"Effect/all.spa"};
+char *gEffectFileNames[1] = {"Effect/all.spa"};
 
-struct Unk02111fc4 *data_0215a070;
+struct Unk02111fc4 *gEffects;
 
-void func_0211296c(void) {
-    struct Unk0214d750B *v1;
-    u32 v3;
-    u32 v4;
-    s32 v5;
+// reads the clock and sets the time of day by the lighting mode
+void UpdateTimeOfDay(void) {
+    struct Unk0214d750B *clock;
+    u32 hour;
+    u32 minute;
+    s32 timeOfDay;
 
-    v1 = data_0214d750;
-    v3 = v1->mUnk_2c.mHour;
-    data_027c0bc4 = v3;
-    v4 = v1->mUnk_2c.mMinute;
-    data_027c0bc0 = v4;
-    switch (data_027c0bb4) {
+    clock = data_0214d750;
+    hour = clock->mUnk_2c.mHour;
+    gClockHour = hour;
+    minute = clock->mUnk_2c.mMinute;
+    gClockMinute = minute;
+    switch (gLightingMode) {
         default:
-            if (data_027c0bb4 == 2) {
-                data_027c0bb8 = 1;
+            if (gLightingMode == LIGHTING_MODE_FIXED_DAY) {
+                gTimeOfDay = TIME_OF_DAY_DAY;
             }
             break;
-        case 0:
-            if (v3 < 6) {
-                data_027c0bb8 = 3;
-            } else if (v3 < 7) {
-                data_027c0bb8 = 0;
-            } else if (v3 < 0x12) {
-                data_027c0bb8 = 1;
-            } else if (v3 < 0x13) {
-                data_027c0bb8 = 2;
+        case LIGHTING_MODE_CLOCK:
+            if (hour < 6) {
+                gTimeOfDay = TIME_OF_DAY_NIGHT;
+            } else if (hour < 7) {
+                gTimeOfDay = TIME_OF_DAY_MORNING;
+            } else if (hour < 0x12) {
+                gTimeOfDay = TIME_OF_DAY_DAY;
+            } else if (hour < 0x13) {
+                gTimeOfDay = TIME_OF_DAY_EVENING;
             } else {
-                data_027c0bb8 = 3;
+                gTimeOfDay = TIME_OF_DAY_NIGHT;
             }
             break;
-        case 1:
-            if (v3 < 6) {
-                data_027c0bb8 = 3;
-            } else if (v3 < 7 && v4 < 0x1e) {
-                data_027c0bb8 = 3;
-            } else if (v3 < 0x12) {
-                data_027c0bb8 = 1;
-            } else if (v3 < 0x13 && *(u32 *) &data_027c0bc0 < 0x1e) {
-                data_027c0bb8 = 1;
+        case LIGHTING_MODE_DAY_NIGHT:
+            if (hour < 6) {
+                gTimeOfDay = TIME_OF_DAY_NIGHT;
+            } else if (hour < 7 && minute < 0x1e) {
+                gTimeOfDay = TIME_OF_DAY_NIGHT;
+            } else if (hour < 0x12) {
+                gTimeOfDay = TIME_OF_DAY_DAY;
+            } else if (hour < 0x13 && *(u32 *) &gClockMinute < 0x1e) {
+                gTimeOfDay = TIME_OF_DAY_DAY;
             } else {
-                data_027c0bb8 = 3;
+                gTimeOfDay = TIME_OF_DAY_NIGHT;
             }
             break;
     }
-    v5 = data_027c0bb8;
-    if (v5 == data_027c0bb0) {
+    timeOfDay = gTimeOfDay;
+    if (timeOfDay == gPrevTimeOfDay) {
         return;
     }
-    func_0208ee94((u16) v5);
-    data_027c0bb0 = data_027c0bb8;
+    func_0208ee94((u16) timeOfDay);
+    gPrevTimeOfDay = gTimeOfDay;
 }
 
-static inline void func_02112384_inline(u8 *a0, const u8 *a1) {
-    a0[0] = a1[0];
-    a0[1] = a1[1];
-    a0[2] = a1[2];
+static inline void CopyColor(u8 *dst, const u8 *src) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
 }
 
-static inline void func_021125cc_inline(const u8 *a0, const u8 *a1, u8 *a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+static inline void BlendColors(const u8 *from, const u8 *dest, u8 *out, s32 weight) {
+    s32 channel;
+    s32 mixed;
+    s32 fromValue;
+    s32 destValue;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v3 = a0[v1];
-        v4 = a1[v1];
-        v2 = (v3 * (0x1000 - a3) + v4 * a3) >> 12;
-        if (v2 > 0x1f) {
-            v2 = 0x1f;
+    for (channel = 0; channel < 3; channel++) {
+        fromValue = from[channel];
+        destValue = dest[channel];
+        mixed = (fromValue * (0x1000 - weight) + destValue * weight) >> 12;
+        if (mixed > 0x1f) {
+            mixed = 0x1f;
         }
-        a2[v1] = v2;
+        out[channel] = mixed;
     }
 }
 
-s32 func_021125cc(s32 a0, s32 a1) {
-    s32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unk027c0bbc b0;
-    struct Unk027c0bbc b3;
-    struct Unk027c0bbc b6;
+// light color of a set for the time of day, blended with the next one in the morning and evening
+s32 ComputeLightColor(s32 lightSet, s32 lightIndex) {
+    s32 timeOfDay;
+    u32 minute;
+    s32 weight;
+    s32 hour;
+    struct Unk027c0bbc fromColor;
+    struct Unk027c0bbc mixedColor;
+    struct Unk027c0bbc destColor;
 
-    v1 = data_027c0bb8;
-    if (v1 == 3 || v1 == 1) {
-        return (u16) (data_021316fc[a0][v1][a1].mUnk_00 | (data_021316fc[a0][v1][a1].mUnk_01 << 5) |
-                      (data_021316fc[a0][v1][a1].mUnk_02 << 0xa));
+    timeOfDay = gTimeOfDay;
+    if (timeOfDay == TIME_OF_DAY_NIGHT || timeOfDay == TIME_OF_DAY_DAY) {
+        return (u16) (gTimeOfDayLightColors[lightSet][timeOfDay][lightIndex].mUnk_00 |
+                      (gTimeOfDayLightColors[lightSet][timeOfDay][lightIndex].mUnk_01 << 5) |
+                      (gTimeOfDayLightColors[lightSet][timeOfDay][lightIndex].mUnk_02 << 0xa));
     }
-    v2 = data_027c0bc0;
-    v3 = v2 << 7;
-    if (v2 >= 0x1e) {
-        v3 = v2 - 0x1e << 7;
+    minute = gClockMinute;
+    weight = minute << 7;
+    if (minute >= 0x1e) {
+        weight = minute - 0x1e << 7;
     }
-    v4 = data_027c0bc4;
-    if (v4 == 6) {
-        if (v2 < 0x1e) {
-            b0.mUnk_00 = data_021316fc[a0][3][a1].mUnk_00;
-            b0.mUnk_01 = data_021316fc[a0][3][a1].mUnk_01;
-            b0.mUnk_02 = data_021316fc[a0][3][a1].mUnk_02;
-            b6.mUnk_00 = data_021316fc[a0][0][a1].mUnk_00;
-            b6.mUnk_01 = data_021316fc[a0][0][a1].mUnk_01;
-            b6.mUnk_02 = data_021316fc[a0][0][a1].mUnk_02;
+    hour = gClockHour;
+    if (hour == 6) {
+        if (minute < 0x1e) {
+            fromColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_00;
+            fromColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_01;
+            fromColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_02;
+            destColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_00;
+            destColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_01;
+            destColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_02;
         } else {
-            b0.mUnk_00 = data_021316fc[a0][0][a1].mUnk_00;
-            b0.mUnk_01 = data_021316fc[a0][0][a1].mUnk_01;
-            b0.mUnk_02 = data_021316fc[a0][0][a1].mUnk_02;
-            b6.mUnk_00 = data_021316fc[a0][1][a1].mUnk_00;
-            b6.mUnk_01 = data_021316fc[a0][1][a1].mUnk_01;
-            b6.mUnk_02 = data_021316fc[a0][1][a1].mUnk_02;
+            fromColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_00;
+            fromColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_01;
+            fromColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mUnk_02;
+            destColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_00;
+            destColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_01;
+            destColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_02;
         }
     }
-    if (v4 == 0x12) {
-        if (v2 < 0x1e) {
-            b0.mUnk_00 = data_021316fc[a0][1][a1].mUnk_00;
-            b0.mUnk_01 = data_021316fc[a0][1][a1].mUnk_01;
-            b0.mUnk_02 = data_021316fc[a0][1][a1].mUnk_02;
-            b6.mUnk_00 = data_021316fc[a0][2][a1].mUnk_00;
-            b6.mUnk_01 = data_021316fc[a0][2][a1].mUnk_01;
-            b6.mUnk_02 = data_021316fc[a0][2][a1].mUnk_02;
+    if (hour == 0x12) {
+        if (minute < 0x1e) {
+            fromColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_00;
+            fromColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_01;
+            fromColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mUnk_02;
+            destColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_00;
+            destColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_01;
+            destColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_02;
         } else {
-            b0.mUnk_00 = data_021316fc[a0][2][a1].mUnk_00;
-            b0.mUnk_01 = data_021316fc[a0][2][a1].mUnk_01;
-            b0.mUnk_02 = data_021316fc[a0][2][a1].mUnk_02;
-            b6.mUnk_00 = data_021316fc[a0][3][a1].mUnk_00;
-            b6.mUnk_01 = data_021316fc[a0][3][a1].mUnk_01;
-            b6.mUnk_02 = data_021316fc[a0][3][a1].mUnk_02;
+            fromColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_00;
+            fromColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_01;
+            fromColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mUnk_02;
+            destColor.mUnk_00 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_00;
+            destColor.mUnk_01 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_01;
+            destColor.mUnk_02 = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mUnk_02;
         }
     }
-    func_021125cc_inline(&b0.mUnk_00, &b6.mUnk_00, &b3.mUnk_00, v3);
-    return (u16) (b3.mUnk_00 | (b3.mUnk_01 << 5) | (b3.mUnk_02 << 0xa));
+    BlendColors(&fromColor.mUnk_00, &destColor.mUnk_00, &mixedColor.mUnk_00, weight);
+    return (u16) (mixedColor.mUnk_00 | (mixedColor.mUnk_01 << 5) | (mixedColor.mUnk_02 << 0xa));
 }
 
-void func_02112384(void) {
-    s32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unk027c0bbc b0;
-    struct Unk027c0bbc b3;
+// sets the emission color for the time of day, blended with the next one in the morning and evening
+void UpdateEmissionColor(void) {
+    s32 timeOfDay;
+    u32 minute;
+    s32 weight;
+    s32 hour;
+    struct Unk027c0bbc fromColor;
+    struct Unk027c0bbc destColor;
 
-    v1 = data_027c0bb8;
-    if (v1 == 3 || v1 == 1) {
-        func_02112384_inline((u8 *) &data_027c0bbc, (u8 *) &data_021316cc[v1]);
+    timeOfDay = gTimeOfDay;
+    if (timeOfDay == TIME_OF_DAY_NIGHT || timeOfDay == TIME_OF_DAY_DAY) {
+        CopyColor((u8 *) &gEmissionColor, (u8 *) &gEmissionColors[timeOfDay]);
         return;
     }
-    v2 = data_027c0bc0;
-    v3 = v2 << 7;
-    if (v2 >= 0x1e) {
-        v3 = v2 - 0x1e << 7;
+    minute = gClockMinute;
+    weight = minute << 7;
+    if (minute >= 0x1e) {
+        weight = minute - 0x1e << 7;
     }
-    v4 = data_027c0bc4;
-    if (v4 == 6) {
-        if (v2 < 0x1e) {
-            b0 = data_021316cc[3];
-            b3 = data_021316cc[0];
+    hour = gClockHour;
+    if (hour == 6) {
+        if (minute < 0x1e) {
+            fromColor = gEmissionColors[TIME_OF_DAY_NIGHT];
+            destColor = gEmissionColors[TIME_OF_DAY_MORNING];
         } else {
-            b0 = data_021316cc[0];
-            b3 = data_021316cc[1];
+            fromColor = gEmissionColors[TIME_OF_DAY_MORNING];
+            destColor = gEmissionColors[TIME_OF_DAY_DAY];
         }
     }
-    if (v4 == 0x12) {
-        if (v2 < 0x1e) {
-            b0 = data_021316cc[1];
-            b3 = data_021316cc[2];
+    if (hour == 0x12) {
+        if (minute < 0x1e) {
+            fromColor = gEmissionColors[TIME_OF_DAY_DAY];
+            destColor = gEmissionColors[TIME_OF_DAY_EVENING];
         } else {
-            b0 = data_021316cc[2];
-            b3 = data_021316cc[3];
+            fromColor = gEmissionColors[TIME_OF_DAY_EVENING];
+            destColor = gEmissionColors[TIME_OF_DAY_NIGHT];
         }
     }
-    func_021125cc_inline(&b0.mUnk_00, &b3.mUnk_00, &data_027c0bbc.mUnk_00, v3);
+    BlendColors(&fromColor.mUnk_00, &destColor.mUnk_00, &gEmissionColor.mUnk_00, weight);
 }
 
-void func_02112290(struct LightNode *a0) {
-    struct Unk02159e78B *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void UpdateTimeOfDayLight(struct LightNode *light) {
+    struct Unk02159e78B *field;
+    s32 lightSet;
+    s32 lightId;
+    s32 lightIndex;
 
-    v1 = gField;
-    v2 = 0;
-    if (v1 && v1->mUnk_06 == 0x18) {
-        v2 = 1;
+    field = gField;
+    lightSet = 0;
+    if (field && field->mUnk_06 == 0x18) {
+        lightSet = 1;
     }
-    if (data_027c0bb4 == 0 && a0->mLightId == 0) {
-        func_0211296c();
+    if (gLightingMode == LIGHTING_MODE_CLOCK && light->mLightId == 0) {
+        UpdateTimeOfDay();
     }
-    v3 = a0->mLightId;
-    if (v3 == 0) {
-        v4 = 0;
-    } else if (v3 == 1) {
-        v4 = 1;
-    } else if (v3 == 2) {
-        v4 = 2;
+    lightId = light->mLightId;
+    if (lightId == 0) {
+        lightIndex = 0;
+    } else if (lightId == 1) {
+        lightIndex = 1;
+    } else if (lightId == 2) {
+        lightIndex = 2;
     } else {
-        v4 = 0;
+        lightIndex = 0;
     }
-    a0->mColor = func_021125cc(v2, v4);
-    a0->mDirX = data_021316d8[v2].mUnk_00[v4].mUnk_00;
-    a0->mDirY = data_021316d8[v2].mUnk_00[v4].mUnk_02;
-    a0->mDirZ = data_021316d8[v2].mUnk_00[v4].mUnk_04;
-    if (a0->mLightId == 0) {
-        func_02112384();
+    light->mColor = ComputeLightColor(lightSet, lightIndex);
+    light->mDirX = gLightVectorSets[lightSet].mVectors[lightIndex].mX;
+    light->mDirY = gLightVectorSets[lightSet].mVectors[lightIndex].mY;
+    light->mDirZ = gLightVectorSets[lightSet].mVectors[lightIndex].mZ;
+    if (light->mLightId == 0) {
+        UpdateEmissionColor();
     }
-    UpdateLight(a0);
+    UpdateLight(light);
 }
 
-struct LightNode *func_02112180(struct Unk0207d42cB **a0, s32 a1) {
-    struct LightNode *v1;
-    s32 v2;
-    struct Unk02159e78B *v3;
-    s32 v4;
-    s32 v5;
+// allocates a light node whose color follows the time of day
+struct LightNode *CreateTimeOfDayLight(struct Unk0207d42cB **heap, s32 lightId) {
+    struct LightNode *light;
+    s32 lightSet;
+    struct Unk02159e78B *field;
+    s32 storedId;
+    s32 lightIndex;
 
-    v1 = func_020038a8(a0, 0x34);
-    v2 = 0;
-    InitLight(v1, a1);
-    v3 = gField;
-    if (v3 && v3->mUnk_06 == 0x18) {
-        v2 = 1;
+    light = func_020038a8(heap, 0x34);
+    lightSet = 0;
+    InitLight(light, lightId);
+    field = gField;
+    if (field && field->mUnk_06 == 0x18) {
+        lightSet = 1;
     }
-    if (v1->mLightId == 0) {
-        data_027c0bb0 = 4;
-        func_0211296c();
+    if (light->mLightId == 0) {
+        gPrevTimeOfDay = 4;
+        UpdateTimeOfDay();
     }
-    v4 = v1->mLightId;
-    if (v4 == 0) {
-        v5 = 0;
-    } else if (v4 == 1) {
-        v5 = 1;
-    } else if (v4 == 2) {
-        v5 = 2;
+    storedId = light->mLightId;
+    if (storedId == 0) {
+        lightIndex = 0;
+    } else if (storedId == 1) {
+        lightIndex = 1;
+    } else if (storedId == 2) {
+        lightIndex = 2;
     } else {
-        v5 = 0;
+        lightIndex = 0;
     }
-    v1->mColor = func_021125cc(v2, v5);
-    v1->mDirX = data_021316d8[v2].mUnk_00[v5].mUnk_00;
-    v1->mDirY = data_021316d8[v2].mUnk_00[v5].mUnk_02;
-    v1->mDirZ = data_021316d8[v2].mUnk_00[v5].mUnk_04;
-    if (v1->mLightId == 0) {
-        func_02112384();
+    light->mColor = ComputeLightColor(lightSet, lightIndex);
+    light->mDirX = gLightVectorSets[lightSet].mVectors[lightIndex].mX;
+    light->mDirY = gLightVectorSets[lightSet].mVectors[lightIndex].mY;
+    light->mDirZ = gLightVectorSets[lightSet].mVectors[lightIndex].mZ;
+    if (light->mLightId == 0) {
+        UpdateEmissionColor();
     }
-    func_020ca4b0(&v1->mNode, func_02112290);
-    return v1;
+    func_020ca4b0(&light->mNode, UpdateTimeOfDayLight);
+    return light;
 }
 
-void func_02112170(s32 a0) {
-    data_027c0bb4 = a0;
+void SetLightingMode(s32 mode) {
+    gLightingMode = mode;
 }
 
-s32 func_02112160(void) {
-    return data_027c0bb8;
+s32 GetTimeOfDay(void) {
+    return gTimeOfDay;
 }
 
-void *func_02112140(u32 a0) {
-    return func_020038a8(data_0215a070->mUnk_08, a0);
+void *AllocEffectMemory(u32 size) {
+    return func_020038a8(gEffects->mUnk_08, size);
 }
 
-s32 func_02112108(s32 a0, s32 a1) {
-    return (data_0213cd70(a0, a1, 0) & 0xffff) << 3;
+s32 AllocEffectTexVram(s32 size, s32 is4x4) {
+    return (data_0213cd70(size, is4x4, 0) & 0xffff) << 3;
 }
 
-s32 func_021120d0(s32 a0, s32 a1) {
-    return (data_0213cd78(a0, a1, 0) & 0xffff) << 3;
+s32 AllocEffectPlttVram(s32 size, s32 is4Color) {
+    return (data_0213cd78(size, is4Color, 0) & 0xffff) << 3;
 }
 
-void func_02111fc4(void *a0) {
-    s32 v1;
-    struct Unk0207d42cB **v2;
-    struct Unk02111fc4 *v3;
-    s32 v4;
+void CreateEffects(void *parentHeap) {
+    s32 scene;
+    struct Unk0207d42cB **heap;
+    struct Unk02111fc4 *effects;
+    s32 sceneId;
 
-    v1 = gFieldSetup->mUnk_00;
-    v2 = (v1 == 8 || v1 == 0x10) ? func_020034f0(a0, 0x4b000) : func_020034f0(a0, 0xb000);
-    v3 = func_02003850(v2, 0x10, 4);
-    data_0215a070 = v3;
-    v3->mUnk_04 = a0;
-    data_0215a070->mUnk_08 = v2;
-    v4 = gFieldSetup->mUnk_00;
-    if (v4 == 8 || v4 == 0x10) {
-        data_0215a070->mUnk_00 = SPLManager_Create(func_02112140, 0x40, 0x320, 0xd, 0xe, 0x3d);
+    scene = gFieldSetup->mUnk_00;
+    heap = (scene == 8 || scene == 0x10) ? func_020034f0(parentHeap, 0x4b000) : func_020034f0(parentHeap, 0xb000);
+    effects = func_02003850(heap, 0x10, 4);
+    gEffects = effects;
+    effects->mUnk_04 = parentHeap;
+    gEffects->mUnk_08 = heap;
+    sceneId = gFieldSetup->mUnk_00;
+    if (sceneId == 8 || sceneId == 0x10) {
+        gEffects->mUnk_00 = SPLManager_Create(AllocEffectMemory, 0x40, 0x320, 0xd, 0xe, 0x3d);
         return;
     }
-    data_0215a070->mUnk_00 = SPLManager_Create(func_02112140, 0x14, 0x3c, 0x1e, 0x1f, 0x3d);
+    gEffects->mUnk_00 = SPLManager_Create(AllocEffectMemory, 0x14, 0x3c, 0x1e, 0x1f, 0x3d);
 }
 
-struct Unk02111fc4 **func_02111f90(void) {
-    func_02003718(data_0215a070->mUnk_08);
-    data_0215a070 = 0;
-    return &data_0215a070;
+struct Unk02111fc4 **ReleaseEffectHeap(void) {
+    func_02003718(gEffects->mUnk_08);
+    gEffects = NULL;
+    return &gEffects;
 }
 
-void func_02111f58(void) {
-    struct Unk02111fc4 *v1;
+void UpdateEffects(void) {
+    struct Unk02111fc4 *effects;
 
-    v1 = data_0215a070;
-    if (!v1) {
+    effects = gEffects;
+    if (!effects) {
         return;
     }
-    SPLManager_Update(v1->mUnk_00);
+    SPLManager_Update(effects->mUnk_00);
 }
 
-void func_02111f1c(MtxFx43 *a0) {
-    struct Unk02111fc4 *v1;
+void DrawEffects(MtxFx43 *viewMtx) {
+    struct Unk02111fc4 *effects;
 
-    v1 = data_0215a070;
-    if (!v1) {
+    effects = gEffects;
+    if (!effects) {
         return;
     }
-    SPLManager_Draw(v1->mUnk_00, a0);
+    SPLManager_Draw(effects->mUnk_00, viewMtx);
 }
 
-s32 func_02111ea4(s32 a0) {
-    struct Unk02111fc4 *v1;
+s32 LoadEffectResources(s32 fileIndex) {
+    struct Unk02111fc4 *effects;
 
-    v1 = data_0215a070;
-    v1->mUnk_0c = LoadFileToHeap(v1->mUnk_08, data_0214a084[a0]);
-    func_02081130(v1->mUnk_00);
-    SPLManager_LoadResources(v1->mUnk_00, v1->mUnk_0c);
-    SPLManager_UploadTexturesEx(v1->mUnk_00, func_02112108);
-    SPLManager_UploadPalettesEx(v1->mUnk_00, func_021120d0);
-    SPLManager_UploadTextures(v1->mUnk_00);
-    return SPLManager_UploadPalettes(v1->mUnk_00);
+    effects = gEffects;
+    effects->mUnk_0c = LoadFileToHeap(effects->mUnk_08, gEffectFileNames[fileIndex]);
+    func_02081130(effects->mUnk_00);
+    SPLManager_LoadResources(effects->mUnk_00, effects->mUnk_0c);
+    SPLManager_UploadTexturesEx(effects->mUnk_00, AllocEffectTexVram);
+    SPLManager_UploadPalettesEx(effects->mUnk_00, AllocEffectPlttVram);
+    SPLManager_UploadTextures(effects->mUnk_00);
+    return SPLManager_UploadPalettes(effects->mUnk_00);
 }
 
 #pragma define_section DTCM ".dtcm" abs32 RWX
 #pragma section DTCM begin
-s8 data_027c0bb8 = 0;
-s8 data_027c0bb0 = 0;
-u8 data_027c0bb4 = 0;
-struct Unk027c0bbc data_027c0bbc = {0};
-u32 data_027c0bc0 = 0;
-s32 data_027c0bc4 = 0;
+s8 gTimeOfDay = 0;
+s8 gPrevTimeOfDay = 0;
+u8 gLightingMode = 0;
+struct Unk027c0bbc gEmissionColor = {0};
+u32 gClockMinute = 0;
+s32 gClockHour = 0;
 
 #pragma section DTCM end

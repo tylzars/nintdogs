@@ -134,7 +134,7 @@ void func_0211576c(struct Unk021153a0 *a0) {
     a0->mUnk_00.mPos.x = b0[0].x + MUL_FIXED12_ROUNDED(v6, b0[1].x + b0[2].x + b0[3].x);
     a0->mUnk_00.mPos.y = b0[0].y + MUL_FIXED12_ROUNDED(v6, b0[1].y + b0[2].y + b0[3].y);
     a0->mUnk_00.mPos.z = b0[0].z + MUL_FIXED12_ROUNDED(v6, b0[1].z + b0[2].z + b0[3].z);
-    func_0211576c_inline3(a0, &data_027c0bbc);
+    func_0211576c_inline3(a0, &gEmissionColor);
 }
 
 void func_021156e0(s32 a0, s32 a1, s32 a2) {
@@ -142,7 +142,7 @@ void func_021156e0(s32 a0, s32 a1, s32 a2) {
 
     switch (a0) {
         case 0:
-            v1 = func_02115050()->mUnk_150[a1].mUnk_04;
+            v1 = func_02115050()->mSlots[a1].mModelObject;
             func_02115b38(v1, a2, a1);
             v1->mUnk_90 = func_02114674(a1);
             data_0215a078->mUnk_08[a1] = v1;
@@ -221,16 +221,16 @@ void func_02115548(void) {
 
 s32 func_021154b4(s32 a0, s32 a1) {
     void *v1;
-    struct Unk02114698B b0;
+    struct DogAcceRequest b0;
 
     v1 = func_01ffdb08(a0);
     if (v1 == 0) {
         return 0;
     }
-    b0.mUnk_02 = a0;
-    b0.mUnk_00 = a1;
-    b0.mUnk_03 = data_02131750[func_02028108(v1)];
-    b0.mUnk_04 = 0x94;
+    b0.mDogIndex = a0;
+    b0.mKind = a1;
+    b0.mVariant = gBreedDogAcceVariants[func_02028108(v1)];
+    b0.mObjectSize = 0x94;
     if (func_021147b8(&b0) != 0) {
         data_0215a078->mUnk_00[a0] = 1;
         return 1;

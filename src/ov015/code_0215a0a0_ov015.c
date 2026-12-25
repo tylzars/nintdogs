@@ -151,7 +151,7 @@ void *CreateFieldViewerView3d(struct Unk0207d42cB **heap) {
     SetupModelResList();
     InitView3dParams(&params);
     params.mLightCount = 2;
-    params.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
+    params.mLightCallback = (struct ObjectNode * (*) ()) CreateTimeOfDayLight;
     view3d = CreateView3d(heap, &params);
     gFieldViewerView3d = view3d;
     camera = func_020ca604(view3d);
@@ -231,8 +231,8 @@ void InitFieldViewer(void) {
     gFieldViewer = viewer;
     func_020042d8(display);
     gFieldViewer->mView3d = CreateFieldViewerView3d(heap);
-    func_02111fc4(heap);
-    func_02111ea4(0);
+    CreateEffects(heap);
+    LoadEffectResources(0);
     func_020058f0();
 }
 
@@ -269,7 +269,7 @@ void UpdateFieldViewer(void) {
     func_020ca618(gFieldViewer->mView3d);
     viewCamera = func_020ca604(gFieldViewerView3d);
     G3i_LookAt_(&viewCamera->mPos, &viewCamera->mUp, &viewCamera->mTarget, 1, &lookAt);
-    func_02111f1c(&lookAt);
+    DrawEffects(&lookAt);
     camera = func_020ca604(gFieldViewerView3d);
     {
         Vec3 yAxis = {0, 0x1000, 0};
@@ -328,8 +328,8 @@ void UpdateFieldViewer(void) {
         Vec3 origin;
         Vec3 *originPtr;
 
-        if (data_0215a070 != NULL) {
-            effects = data_0215a070->mUnk_00;
+        if (gEffects != NULL) {
+            effects = gEffects->mUnk_00;
         }
         originPtr = (Vec3 *) &origin.x;
         originPtr->x = 0;
@@ -341,7 +341,7 @@ void UpdateFieldViewer(void) {
             func_02081118(effects, emitter);
         }
     }
-    func_02111f58();
+    UpdateEffects();
     func_020ca5ec(gFieldViewerView3d, 0);
     func_020ca5ec(gFieldViewerView3d, 1);
     if (gFieldViewerAxisNegY.x != 0 || gFieldViewerAxisNegY.y != 0 || gFieldViewerAxisNegY.z != 0) {
@@ -377,6 +377,6 @@ s32 RunFieldViewer(void) {
     func_02004270();
     func_02006894();
     *(&gFieldViewer) = NULL;
-    func_02111f90();
+    ReleaseEffectHeap();
     return 0;
 }

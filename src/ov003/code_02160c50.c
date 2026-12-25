@@ -12,8 +12,8 @@
 #include "ov003/code_0215c368.h"
 
 static inline void func_ov003_021617c8_inline(struct DogObject *a0) {
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
+    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
     func_0208d438(0x1e, 0x7f);
     func_02023580(a0);
 }

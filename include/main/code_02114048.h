@@ -9,4 +9,4 @@
 #include "screen_data_unpack.h"
 
 struct ItemObject;
-void func_02114048(struct ItemObject *a0);
+void UpdateBallState(struct ItemObject *item);

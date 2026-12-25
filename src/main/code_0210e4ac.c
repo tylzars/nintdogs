@@ -151,7 +151,7 @@ void RemoveBubble(struct ItemObject *item) {
     if (emitter == NULL) {
         return;
     }
-    system = data_0215a070;
+    system = gEffects;
     particles = system ? system->mUnk_00 : NULL;
     if (!particles) {
         return;
@@ -244,7 +244,7 @@ void BurstBubble(struct ItemObject *item) {
     struct Unk0215a070 *manager;
     Vec3 viewPos;
 
-    system = data_0215a070;
+    system = gEffects;
     work = item->mWork;
     emitter = work->mEmitter;
     if (system) {
@@ -257,7 +257,7 @@ void BurstBubble(struct ItemObject *item) {
     work->mEmitter = NULL;
     gBubbleBurstPos.mPos = item->mMotion.mPos;
     gBubbleBurstScale = work->mSize >> 5;
-    burstSystem = data_0215a070;
+    burstSystem = gEffects;
     if (burstSystem) {
         particles = burstSystem->mUnk_00;
     }
@@ -385,7 +385,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
     }
     wandPos = &((struct ItemObject *) GetBubbleItem(0))->mMotion.mPos;
     if (work->mEmitter != NULL) {
-        SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, work->mEmitter);
+        SPLManager_DeleteEmitter(gEffects ? gEffects->mUnk_00 : NULL, work->mEmitter);
         work->mEmitter = NULL;
     }
     {
@@ -399,8 +399,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
         view = data_02159e94->mUnk_1c->mUnk_00.mForward;
         AddScaledVec3(0x4cd, &view, wandPos, &item->mMotion.mPos);
         item->mMotion.mPos.y += 0xee2;
-        work->mEmitter =
-            SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, 0xe, &item->mMotion.mPos);
+        work->mEmitter = SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : NULL, 0xe, &item->mMotion.mPos);
         if (work->mEmitter == NULL) {
             return;
         }

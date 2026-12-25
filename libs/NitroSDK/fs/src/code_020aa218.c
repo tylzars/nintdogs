@@ -1630,7 +1630,7 @@ void func_020ab804(struct ItemObject *a0) {
     v8 = v1->mUnk_00;
     if (v8) {
         func_020ca750(v8,
-                      (u16) (data_027c0bbc.mUnk_00 | (data_027c0bbc.mUnk_01 << 5) | (data_027c0bbc.mUnk_02 << 0xa)));
+                      (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
     }
     func_020ca78c(v1->mUnk_00, 0x7fff);
     func_020ca73c(v1->mUnk_00, 3);
@@ -1757,7 +1757,7 @@ void func_020ab454(struct ItemObject *a0) {
     v14->mModelMtx = a0->mMotion.mRotation;
     if (v14) {
         func_020ca750(v14,
-                      (u16) (data_027c0bbc.mUnk_00 | (data_027c0bbc.mUnk_01 << 5) | (data_027c0bbc.mUnk_02 << 0xa)));
+                      (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
     }
 }
 

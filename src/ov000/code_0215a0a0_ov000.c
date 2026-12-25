@@ -101,9 +101,9 @@ void InitShopScreen(s32 shopKind) {
     UploadMessageWindow();
     InitG3dManager(heap);
     InitView3dParams(&sceneParams);
-    func_02112170(2);
+    SetLightingMode(LIGHTING_MODE_FIXED_DAY);
     sceneParams.mLightCount = 3;
-    sceneParams.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
+    sceneParams.mLightCallback = (struct ObjectNode * (*) ()) CreateTimeOfDayLight;
     scene = CreateView3d(heap, &sceneParams);
     gShopScene = scene;
     camera = func_020ca604(scene);

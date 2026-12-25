@@ -3703,7 +3703,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                 v14 = v10 - 0x35;
                 switch (v14) {
                     case 0:
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x65, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x65, data_02138450[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x50);
                         func_02027ed0(a0, 3, -0x1e);
                         func_02027ed0(a0, 1, -0x32);
@@ -3727,7 +3727,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 1:
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x68, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x68, data_02138450[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x5a);
                         func_02027ed0(a0, 3, -0x1e);
                         func_02027ed0(a0, 1, -0x32);
@@ -3751,7 +3751,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 2:
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x67, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x67, data_02138450[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x64);
                         func_02027ed0(a0, 3, -0x1e);
                         func_02027ed0(a0, 1, -0x32);
@@ -3773,7 +3773,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 3:
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x66, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x66, data_02138450[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x32);
                         func_02027ed0(a0, 4, -0x14);
                         func_02027ed0(a0, 1, -0x32);
@@ -3796,7 +3796,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 4:
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x69, data_02138450[a0->mDogIndex]);
+                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x69, data_02138450[a0->mDogIndex]);
                         func_02027ed0(a0, 0, 0x3c);
                         func_02027ed0(a0, 4, -0x14);
                         func_02027ed0(a0, 1, -0x32);

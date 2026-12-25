@@ -52,9 +52,9 @@ s32 func_02113740(struct ItemObject *a0) {
 
 void func_021136a0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 1);
-    a0->mEnterStateCallback = func_021143e8;
+    a0->mEnterStateCallback = EnterBallState;
     a0->mUpdateStateCallback = func_02113334;
-    a0->mRemoveCallback = func_02114528;
+    a0->mRemoveCallback = RemoveBallItem;
     a0->mWork = func_020038a8(a1, 2);
     a0->mStatus.mShadowScale = 0x6a4;
     func_020a7470(a0);
@@ -204,7 +204,7 @@ void func_021131b4(struct ItemObject *a0, s32 *a1, s32 a2) {
         switch (v3) {
             case 0x6b:
                 v4 = &a0->mMotion.mPos;
-                v5 = data_0215a070;
+                v5 = gEffects;
                 if (v5) {
                     v2 = v5->mUnk_00;
                 }
@@ -212,7 +212,7 @@ void func_021131b4(struct ItemObject *a0, s32 *a1, s32 a2) {
                 break;
             case 0x6c:
                 v6 = &a0->mMotion.mPos;
-                v7 = data_0215a070;
+                v7 = gEffects;
                 if (v7) {
                     v2 = v7->mUnk_00;
                 }
@@ -220,7 +220,7 @@ void func_021131b4(struct ItemObject *a0, s32 *a1, s32 a2) {
                 break;
             case 0x6d:
                 v8 = &a0->mMotion.mPos;
-                v9 = data_0215a070;
+                v9 = gEffects;
                 if (v9) {
                     v2 = v9->mUnk_00;
                 }
@@ -270,7 +270,7 @@ void func_02113124(struct ItemObject *a0) {
     if (v2 == 0) {
         return;
     }
-    v3 = data_0215a070;
+    v3 = gEffects;
     v4 = v3 ? v3->mUnk_00 : 0;
     if (!v4) {
         return;

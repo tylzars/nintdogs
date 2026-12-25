@@ -205,7 +205,7 @@ struct Unk0215a080 **ReleaseRoad(void) {
     struct Unk02081174 *fourth;
     struct Unk02081174 *fifth;
 
-    manager = data_0215a070;
+    manager = gEffects;
     particles = manager ? manager->mUnk_00 : NULL;
     if (particles) {
         first = gRoad->mUnk_2c;
@@ -413,7 +413,7 @@ void UpdateRoadScenery(void) {
 static inline struct Unk0215a070 *GetRoadParticleSystem(void) {
     struct Unk02111fc4 *manager;
 
-    manager = data_0215a070;
+    manager = gEffects;
     return manager ? manager->mUnk_00 : NULL;
 }
 
@@ -692,7 +692,7 @@ void CreateRoadEffect(Vec3 *position, s32 angle) {
     struct Unk02081174 *effect;
     s16 emitterAngle;
 
-    manager = data_0215a070;
+    manager = gEffects;
     particles = manager ? manager->mUnk_00 : NULL;
     first = gRoad->mUnk_2c;
     if (first) {

@@ -476,11 +476,11 @@ void *CreateFieldView3d(void *heap) {
         data_02159e74->mUnk_14 = CreateAgilityObjects(heap);
         func_ov006_0216341c(heap);
     }
-    func_02112170(GetFieldMapEntry(gField->mUnk_06)->mUnk_1a);
+    SetLightingMode(GetFieldMapEntry(gField->mUnk_06)->mUnk_1a);
     InitView3dParams(&viewParams);
     viewParams.mCameraCallback = (struct ObjectNode * (*) ()) func_020a5ee4;
     viewParams.mLightCount = 3;
-    viewParams.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
+    viewParams.mLightCallback = (struct ObjectNode * (*) ()) CreateTimeOfDayLight;
     viewHeap = func_02003558(heap);
     view = CreateView3d(viewHeap, &viewParams);
     if ((gFieldSetup->mUnk_00 & 0x4000) != 0) {
@@ -605,7 +605,7 @@ void ReleaseField(void) {
     if ((gFieldSetup->mUnk_00 & 0x8000) == 0) {
         StopMicListening();
     }
-    func_02111f90();
+    ReleaseEffectHeap();
     ResetMessageWindow();
     func_020a5ec8();
     if (data_02159e74->mUnk_14 != 0) {
@@ -953,8 +953,8 @@ s32 LoadField(void *args) {
             func_ov004_0215a174();
         }
     }
-    func_02111fc4(heap);
-    func_02111ea4(0);
+    CreateEffects(heap);
+    LoadEffectResources(0);
     hasBathOverlay = gLoadedOverlayIndex == 0x17 ? func_ov005_02162f64() != NULL : 0;
     if (hasBathOverlay != 0) {
         itemId = gFieldSetup->mUnk_10;

@@ -2294,7 +2294,7 @@ void func_ov004_02165004(struct DogObject *a0) {
             if (data_02124d4c[a0->mStateValue] == -1) {
                 a0->mStateValue = 0;
             }
-            v5 = data_0215a070 ? data_0215a070->mUnk_00 : 0;
+            v5 = gEffects ? gEffects->mUnk_00 : 0;
             func_02081208(v5, 0x65, data_02138450[a0->mDogIndex]);
             func_0208a2b4(&a0->mSound, -2, 0);
         }

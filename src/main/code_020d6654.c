@@ -86,13 +86,13 @@ s32 UpdateField(void) {
     }
     func_020ca618(data_02159e74->mUnk_08);
     camera = func_020ca604(data_02159e74->mUnk_08);
-    func_02111f58();
+    UpdateEffects();
     if ((NNS_G3dGlb.mFlag & 1) == 0) {
         reg_G3_MTX_MODE = 0;
         G3_LoadMtx44(&NNS_G3dGlb.mProjMtx);
     }
     G3i_LookAt_(&camera->mPos, &camera->mUp, &camera->mTarget, 1, &viewMatrix);
-    func_02111f1c(&viewMatrix);
+    DrawEffects(&viewMatrix);
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         DrawSubScreenCaptureObjs();
     }

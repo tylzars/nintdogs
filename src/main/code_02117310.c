@@ -44,147 +44,149 @@
 #include "code_02074848.h"
 #include "main/data_021317a8.h"
 
-static inline s32 func_02117310_inline(const struct Unk02116be0 *a0) {
-    return a0->mUnk_38;
+static inline s32 GetRecordSliderX(const struct RecordPlayer *player) {
+    return player->mSpeedSliderX;
 }
 
-static inline s32 func_02117310_inline2(const struct Unk02116be0 *a0) {
-    return a0->mUnk_3c;
+static inline s32 GetRecordSliderY(const struct RecordPlayer *player) {
+    return player->mSpeedSliderY;
 }
 
-void func_02117310(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
-    struct Unk02116be0 *v1;
-    s32 v2;
-    enum { func_02117310_enum } v23;
-    struct CellLayout *v8;
-    struct Unk02085d14B *v9;
-    struct CellLayout *v12;
-    struct Unk02085d14B *v13;
-    s32 v14;
-    struct CellLayout *v15;
-    struct Unk02085d14B *v16;
-    struct LayoutCell *v24;
-    struct LayoutCell *v25;
-    enum { func_02117310_enum2 } v26;
-    enum { func_02117310_enum3 } v27;
-    s32 v17;
-    s32 v18;
-    u16 v19;
-    s32 v20;
-    s32 v21;
-    char b4[68];
+void InitRecordItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 discKind) {
+    struct RecordPlayer *player;
+    s32 cellIndex;
+    enum { func_02117310_enum } knobCell;
+    struct CellLayout *cellLayout;
+    struct LayoutImageSize *knobImage;
+    struct CellLayout *minLayout;
+    struct LayoutImageSize *minImage;
+    s32 minHeight;
+    struct CellLayout *maxLayout;
+    struct LayoutImageSize *maxImage;
+    struct LayoutCell *minCells;
+    struct LayoutCell *maxCells;
+    enum { func_02117310_enum2 } minCell;
+    enum { func_02117310_enum3 } maxCell;
+    s32 maxHeight;
+    s32 soundPos;
+    u16 armAngle;
+    s32 speedScaled;
+    s32 sliderHalf;
+    char path[68];
 
-    a0->mEnterStateCallback = func_02116ec4;
-    a0->mUpdateStateCallback = func_02115e58;
-    a0->mRemoveCallback = func_02116ec8;
-    a0->mPreDrawCallback = func_02115e04;
-    a0->mDisplayCallback = func_02115c1c;
-    a0->mSoundCallback = func_02115c08;
-    a0->mWork = func_020038a8(a1, 0x158);
-    v1 = a0->mWork;
-    snprintf(b4, 0x40, "%s:record.bnbl", a0->mArcName);
-    v1->mUnk_60 = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:record.bncl", a0->mArcName);
-    v1->mUnk_64 = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:record_obj.nce.bncd", a0->mArcName);
-    v1->mUnk_68 = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:record_obj.NCLR", a0->mArcName);
-    v1->mUnk_6c = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:record.NCGR", a0->mArcName);
-    v1->mUnk_70 = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:record_base.NCGR", a0->mArcName);
-    v1->mUnk_74 = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:record.NCLR", a0->mArcName);
-    v1->mUnk_78 = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:record.NSCR", a0->mArcName);
-    v1->mUnk_7c = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:record_bar.NSCR", a0->mArcName);
-    v1->mUnk_80 = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:bg_record_base.NSCR", a0->mArcName);
-    v1->mUnk_84 = ArchiveFileGetAddress(b4);
-    func_020739e8(v1->mUnk_6c, &v1->mUnk_88);
-    func_02073978(v1->mUnk_70, &v1->mUnk_8c);
-    func_02073978(v1->mUnk_74, &v1->mUnk_90);
-    func_020739e8(v1->mUnk_78, &v1->mUnk_94);
-    NNS_G2dGetUnpackedScreenData(v1->mUnk_7c, &v1->mUnk_98);
-    NNS_G2dGetUnpackedScreenData(v1->mUnk_80, &v1->mUnk_9c);
-    NNS_G2dGetUnpackedScreenData(v1->mUnk_84, &v1->mUnk_a0);
-    for (v2 = 0; v2 < 0xb; v2++) {
-        v1->mUnk_a4[v2].mVisible = 1;
-        if ((u32) (v2 - 1) <= 1) {
-            v1->mUnk_a4[v2].mVisible = 0;
+    item->mEnterStateCallback = NopEnterRecordState;
+    item->mUpdateStateCallback = UpdateRecordState;
+    item->mRemoveCallback = NopRemoveRecord;
+    item->mPreDrawCallback = DrawRecordPlayer;
+    item->mDisplayCallback = UpdateRecordDisplay;
+    item->mSoundCallback = func_02115c08;
+    item->mWork = func_020038a8(heap, 0x158);
+    player = item->mWork;
+    snprintf(path, 0x40, "%s:record.bnbl", item->mArcName);
+    player->mButtonRects = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:record.bncl", item->mArcName);
+    player->mCellLayout = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:record_obj.nce.bncd", item->mArcName);
+    player->mImages = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:record_obj.NCLR", item->mArcName);
+    player->mObjPaletteFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:record.NCGR", item->mArcName);
+    player->mCharsFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:record_base.NCGR", item->mArcName);
+    player->mBaseCharsFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:record.NCLR", item->mArcName);
+    player->mPaletteFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:record.NSCR", item->mArcName);
+    player->mScreenMapFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:record_bar.NSCR", item->mArcName);
+    player->mBarScreenMapFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:bg_record_base.NSCR", item->mArcName);
+    player->mBaseScreenMapFile = ArchiveFileGetAddress(path);
+    func_020739e8(player->mObjPaletteFile, &player->mObjPalette);
+    func_02073978(player->mCharsFile, &player->mChars);
+    func_02073978(player->mBaseCharsFile, &player->mBaseChars);
+    func_020739e8(player->mPaletteFile, &player->mPalette);
+    NNS_G2dGetUnpackedScreenData(player->mScreenMapFile, &player->mScreenMap);
+    NNS_G2dGetUnpackedScreenData(player->mBarScreenMapFile, &player->mBarScreenMap);
+    NNS_G2dGetUnpackedScreenData(player->mBaseScreenMapFile, &player->mBaseScreenMap);
+    for (cellIndex = 0; cellIndex < 0xb; cellIndex++) {
+        player->mCells[cellIndex].mVisible = 1;
+        if ((u32) (cellIndex - 1) <= 1) {
+            player->mCells[cellIndex].mVisible = 0;
         }
-        if (a0->mStatus.mKind == 0x64) {
-            if (v2 == 9 || (u32) (v2 - 5) <= 1) {
-                v1->mUnk_a4[v2].mVisible = 0;
+        if (item->mStatus.mKind == 0x64) {
+            if (cellIndex == 9 || (u32) (cellIndex - 5) <= 1) {
+                player->mCells[cellIndex].mVisible = 0;
             }
-        } else if ((u32) (v2 - 3) <= 7) {
-            v1->mUnk_a4[v2].mVisible = 0;
+        } else if ((u32) (cellIndex - 3) <= 7) {
+            player->mCells[cellIndex].mVisible = 0;
         }
-        v1->mUnk_a4[v2].mOffsetX = 0;
-        v1->mUnk_a4[v2].mOffsetY = 0;
-        v1->mUnk_a4[v2].mShiftX = 0;
-        v1->mUnk_a4[v2].mShiftY = 0;
-        v1->mUnk_a4[v2].mPriority = 1;
+        player->mCells[cellIndex].mOffsetX = 0;
+        player->mCells[cellIndex].mOffsetY = 0;
+        player->mCells[cellIndex].mShiftX = 0;
+        player->mCells[cellIndex].mShiftY = 0;
+        player->mCells[cellIndex].mPriority = 1;
     }
-    v8 = v1->mUnk_64;
-    v23 = (s32) v8->mCells;
-    v9 = GetLayoutEntry(v1->mUnk_68, 0);
-    v1->mUnk_40 = v9->mUnk_00;
-    v1->mUnk_44 = v9->mUnk_01;
-    v1->mUnk_38 = GetLayoutAxisStartX(v8->mCells[0].mX, v1->mUnk_40);
-    v1->mUnk_3c = GetLayoutAxisStartX(((struct LayoutCell *) v23)->mY, v1->mUnk_44);
-    v1->mUnk_38 = func_02117310_inline(v1) + v1->mUnk_40 / 2;
-    v1->mUnk_3c = func_02117310_inline2(v1) + v1->mUnk_44 / 2;
-    v12 = v1->mUnk_64;
-    v24 = v12->mCells;
-    v26 = (s32) &v24[1];
-    v13 = GetLayoutEntry(v1->mUnk_68, 1);
-    v14 = v13->mUnk_01;
-    GetLayoutAxisStartX(v24[1].mX, v13->mUnk_00);
-    v1->mUnk_34 = GetLayoutAxisStartX(((struct LayoutCell *) v26)->mY, v14) + v14 / 2 - v1->mUnk_3c;
-    v15 = v1->mUnk_64;
-    v25 = v15->mCells;
-    v27 = (s32) &v25[2];
-    v16 = GetLayoutEntry(v1->mUnk_68, 2);
-    v17 = v16->mUnk_01;
-    GetLayoutAxisStartX(v25[2].mX, v16->mUnk_00);
-    v1->mUnk_30 = GetLayoutAxisStartX(((struct LayoutCell *) v27)->mY, v17) + v17 / 2 - v1->mUnk_3c;
-    v1->mUnk_54 = 1;
-    v1->mUnk_154 = 0;
-    v1->mUnk_06 = 0x7f;
-    v1->mUnk_08 = func_0208c660(a0->mStatus.mKind);
-    v18 = data_02154350.mUnk_3c >> 8;
-    if (v18 > 0) {
-        v1->mUnk_18 = 1;
-        v19 = v18 * 0x11c7 / v1->mUnk_08 + 0xeef;
-        if (v19 > 0x20b6) {
-            v19 = 0x20b6;
+    cellLayout = player->mCellLayout;
+    knobCell = (s32) cellLayout->mCells;
+    knobImage = GetLayoutEntry(player->mImages, 0);
+    player->mSpeedSliderWidth = knobImage->mWidth;
+    player->mSpeedSliderHeight = knobImage->mHeight;
+    player->mSpeedSliderX = GetLayoutAxisStartX(cellLayout->mCells[0].mX, player->mSpeedSliderWidth);
+    player->mSpeedSliderY = GetLayoutAxisStartX(((struct LayoutCell *) knobCell)->mY, player->mSpeedSliderHeight);
+    player->mSpeedSliderX = GetRecordSliderX(player) + player->mSpeedSliderWidth / 2;
+    player->mSpeedSliderY = GetRecordSliderY(player) + player->mSpeedSliderHeight / 2;
+    minLayout = player->mCellLayout;
+    minCells = minLayout->mCells;
+    minCell = (s32) &minCells[1];
+    minImage = GetLayoutEntry(player->mImages, 1);
+    minHeight = minImage->mHeight;
+    GetLayoutAxisStartX(minCells[1].mX, minImage->mWidth);
+    player->mSpeedSliderMin =
+        GetLayoutAxisStartX(((struct LayoutCell *) minCell)->mY, minHeight) + minHeight / 2 - player->mSpeedSliderY;
+    maxLayout = player->mCellLayout;
+    maxCells = maxLayout->mCells;
+    maxCell = (s32) &maxCells[2];
+    maxImage = GetLayoutEntry(player->mImages, 2);
+    maxHeight = maxImage->mHeight;
+    GetLayoutAxisStartX(maxCells[2].mX, maxImage->mWidth);
+    player->mSpeedSliderMax =
+        GetLayoutAxisStartX(((struct LayoutCell *) maxCell)->mY, maxHeight) + maxHeight / 2 - player->mSpeedSliderY;
+    player->mUseSeqSound = TRUE;
+    player->mIsDisplayPending = FALSE;
+    player->mSoundPosCount = 0x7f;
+    player->mSoundLength = func_0208c660(item->mStatus.mKind);
+    soundPos = data_02154350.mUnk_3c >> 8;
+    if (soundPos > 0) {
+        player->mIsDiscSpinning = TRUE;
+        armAngle = soundPos * 0x11c7 / player->mSoundLength + RECORD_ARM_ANGLE_PLAY_START;
+        if (armAngle > RECORD_ARM_ANGLE_MAX) {
+            armAngle = RECORD_ARM_ANGLE_MAX;
         }
-        v1->mUnk_1c = v19;
-        v20 = data_02154350.mUnk_32 + 0x100 << 0xa;
-        v1->mUnk_0e = v20 / 0x100;
-        v21 = v1->mUnk_30 - v1->mUnk_34 >> 1;
-        v1->mUnk_2c = v21 * -data_02154350.mUnk_32 / 100;
-        v1->mUnk_a4[0].mShiftY = v1->mUnk_2c;
+        player->mArmAngle = armAngle;
+        speedScaled = data_02154350.mUnk_32 + 0x100 << 0xa;
+        player->mDiscAnglePerFrame = speedScaled / 0x100;
+        sliderHalf = player->mSpeedSliderMax - player->mSpeedSliderMin >> 1;
+        player->mSpeedSliderOffset = sliderHalf * -data_02154350.mUnk_32 / 100;
+        player->mCells[0].mShiftY = player->mSpeedSliderOffset;
     } else {
-        v1->mUnk_18 = 0;
-        v1->mUnk_1c = 0;
-        v1->mUnk_0e = 0x400;
-        v1->mUnk_2c = 0;
+        player->mIsDiscSpinning = FALSE;
+        player->mArmAngle = 0;
+        player->mDiscAnglePerFrame = 0x400;
+        player->mSpeedSliderOffset = 0;
     }
-    v1->mUnk_00 = 0;
-    v1->mUnk_02 = v1->mUnk_00;
-    v1->mUnk_04 = a2;
-    v1->mUnk_0c = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_5c = 0;
-    v1->mUnk_50 = 0;
-    v1->mUnk_58 = 0;
-    v1->mUnk_20 = data_021317a8.mUnk_00 - data_021317ac.mUnk_02;
-    v1->mUnk_24 = data_021317a8.mUnk_01 - data_021317ac.mUnk_03;
-    if (a0->mStatus.mKind != 0x64) {
+    player->mState = RECORD_STATE_IDLE;
+    player->mPrevState = player->mState;
+    player->mDiscKind = discKind;
+    player->mDiscAngle = 0;
+    player->mDragAngle = 0;
+    player->mIsButtonLocked = FALSE;
+    player->mBlinkFrames = 0;
+    player->mIsSoundPaused = FALSE;
+    player->mArmTipX = data_021317a8.mX - data_021317ac.mArmCenterX;
+    player->mArmTipY = data_021317a8.mY - data_021317ac.mArmCenterY;
+    if (item->mStatus.mKind != 0x64) {
         return;
     }
-    OpenMessageWindow(2, 0xdac, 1, 0, 1);
+    OpenMessageWindow(2, 0xdac, 1, NULL, 1);
 }

@@ -985,7 +985,7 @@ void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
             b4[3] = 0;
             snprintf(b4, 0x10, v7);
             (&v2->mUnk_04)[v3] = NNS_G3dGetResDictIdxByName(v4, b4);
-            func_020ca7d8(a0, (s16) (&v2->mUnk_04)[v3], func_021181ac);
+            func_020ca7d8(a0, (s16) (&v2->mUnk_04)[v3], SwingDollNode);
         }
     }
     v8 = a3;

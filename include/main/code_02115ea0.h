@@ -4,4 +4,4 @@
 
 struct ItemObject;
 
-void func_02115ea0(struct ItemObject *a0);
+void UpdateRecordPlayer(struct ItemObject *item);

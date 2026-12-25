@@ -5,7 +5,7 @@
 struct Unk0207d42cB;
 struct ItemObject;
 
-extern const u8 data_02131674[];
-extern const u8 data_02131684[];
+extern const u8 gHeliPrANodeName[];
+extern const u8 gHeliPrBNodeName[];
 
-void func_02110960(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2);
+void InitHeliItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 kind);

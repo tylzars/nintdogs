@@ -102,7 +102,7 @@ void RemoveShowerItem(struct ItemObject *item) {
     if (emitter == NULL) {
         return;
     }
-    particleSys = data_0215a070;
+    particleSys = gEffects;
     splMgr = particleSys ? particleSys->mUnk_00 : NULL;
     if (!splMgr) {
         return;
@@ -161,8 +161,7 @@ void EnterShowerItemState(struct ItemObject *item) {
             zeroPos->x = 0;
             zeroPos->y = 0;
             zeroPos->z = 0;
-            work->mSplashEmitter =
-                SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, 0x29, &splashPos);
+            work->mSplashEmitter = SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : NULL, 0x29, &splashPos);
             work->mSplashEmitter->mUnk_1c |= 2;
             work->mWaterAlpha = 0;
             return;

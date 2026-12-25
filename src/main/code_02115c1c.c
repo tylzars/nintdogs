@@ -23,18 +23,18 @@
 #include "main/data_021317a8.h"
 #include "sin_cos_table.h"
 
-const struct Unk021317b4 data_021317b4 = {10, 32, -90, 22, 0, 0};
+const struct RecordBgOffsets gRecordBgOffsets = {10, 32, -90, 22, 0, 0};
 
-void func_02115e58(struct ItemObject *a0) {
-    s32 v1;
+void UpdateRecordState(struct ItemObject *item) {
+    s32 state;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 2:
-            func_02116be0(a0);
+            OpenRecordPlayer(item);
             return;
         case 3:
-            func_02115ea0(a0);
+            UpdateRecordPlayer(item);
             return;
         case 0:
         case 1:
@@ -43,32 +43,33 @@ void func_02115e58(struct ItemObject *a0) {
     }
 }
 
-void func_02115e04(struct ItemObject *a0) {
-    struct Unk02116be0 *v1;
+void DrawRecordPlayer(struct ItemObject *item) {
+    struct RecordPlayer *player;
 
-    if (a0->mStatus.mState != 3) {
+    if (item->mStatus.mState != 3) {
         return;
     }
-    v1 = a0->mWork;
-    DrawCellLayout(v1->mUnk_68, v1->mUnk_64, data_02159e74->mUnk_10, v1->mUnk_a4, 0);
+    player = item->mWork;
+    DrawCellLayout(player->mImages, player->mCellLayout, data_02159e74->mUnk_10, player->mCells, 0);
 }
 
-void func_02115c1c(struct ItemObject *a0) {
-    struct Unk02116be0 *v1;
-    const s16 *v2;
-    s32 v3;
-    const s16 *v4;
-    s32 v5;
-    const struct Unk021317b4 *v6;
-    const struct Unk021317ac *v7;
-    const struct Unk021317b4 *v8;
-    const struct Unk021317ac *v9;
-    const struct Unk021317b4 *v10;
-    struct Unk0206a3dc b8;
-    struct Unk0206a3dc b24;
+// sets up the sub screen once, then turns the disc and arm backgrounds
+void UpdateRecordDisplay(struct ItemObject *item) {
+    struct RecordPlayer *player;
+    const s16 *discTable;
+    s32 discEntry;
+    const s16 *armTable;
+    s32 armEntry;
+    const struct RecordBgOffsets *discOffsets;
+    const struct RecordPivots *discPivots;
+    const struct RecordBgOffsets *armOffsets;
+    const struct RecordPivots *armPivots;
+    const struct RecordBgOffsets *bg1Offsets;
+    struct Unk0206a3dc discMtx;
+    struct Unk0206a3dc armMtx;
 
-    v1 = a0->mWork;
-    if (v1->mUnk_154 != 0) {
+    player = item->mWork;
+    if (player->mIsDisplayPending != 0) {
         GXS_SetGraphicsMode(2);
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4608;
@@ -79,20 +80,22 @@ void func_02115c1c(struct ItemObject *a0) {
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
         *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
         reg_G2S_DB_BLDCNT = 0;
-        v1->mUnk_154 = 0;
+        player->mIsDisplayPending = FALSE;
     }
-    v2 = FX_SinCosTable_;
-    v3 = v1->mUnk_0c >> 4 << 1;
-    MTX_Rot22_(&b8, v2[v3], v2[v3 + 1]);
-    v4 = FX_SinCosTable_;
-    v5 = v1->mUnk_1c >> 4 << 1;
-    MTX_Rot22_(&b24, v4[v5], v4[v5 + 1]);
-    v6 = &data_021317b4;
-    v7 = &data_021317ac;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, &b8.mUnk_00, v7->mUnk_00, v7->mUnk_01, v6->mUnk_00, v6->mUnk_01);
-    v8 = &data_021317b4;
-    v9 = &data_021317ac;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, &b24.mUnk_00, v9->mUnk_02, v9->mUnk_03, v8->mUnk_02, v8->mUnk_03);
-    v10 = &data_021317b4;
-    *(volatile s32 *) 0x4001014 = (v10->mUnk_04 & 0x1ff) | (0x1ff0000 & (v10->mUnk_05 << 0x10));
+    discTable = FX_SinCosTable_;
+    discEntry = player->mDiscAngle >> 4 << 1;
+    MTX_Rot22_(&discMtx, discTable[discEntry], discTable[discEntry + 1]);
+    armTable = FX_SinCosTable_;
+    armEntry = player->mArmAngle >> 4 << 1;
+    MTX_Rot22_(&armMtx, armTable[armEntry], armTable[armEntry + 1]);
+    discOffsets = &gRecordBgOffsets;
+    discPivots = &data_021317ac;
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, &discMtx.mUnk_00, discPivots->mDiscCenterX, discPivots->mDiscCenterY,
+                      discOffsets->mDiscX, discOffsets->mDiscY);
+    armOffsets = &gRecordBgOffsets;
+    armPivots = &data_021317ac;
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, &armMtx.mUnk_00, armPivots->mArmCenterX, armPivots->mArmCenterY,
+                      armOffsets->mArmX, armOffsets->mArmY);
+    bg1Offsets = &gRecordBgOffsets;
+    *(volatile s32 *) 0x4001014 = (bg1Offsets->mBg1X & 0x1ff) | (0x1ff0000 & (bg1Offsets->mBg1Y << 0x10));
 }

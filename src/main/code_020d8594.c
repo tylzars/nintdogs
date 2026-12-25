@@ -1913,7 +1913,7 @@ void CreateFieldModels(struct Unk0207d42cB **heap, struct GroupNode *parent) {
             matAnim = modelObject->mUnk_00.mNsbmaAnims;
             SetMatAnim(matAnim, gField->mUnk_24);
             matAnim->mUnk_00 = 1;
-            if (func_02112160() == 3) {
+            if (GetTimeOfDay() == TIME_OF_DAY_NIGHT) {
                 matAnim->mUnk_0c = 0x1000;
             }
             matAnim->mUnk_08 = 0;

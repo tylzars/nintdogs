@@ -50,7 +50,7 @@ struct Unk027c0bbc {
     /* 2 */ u8 mUnk_02;
 };
 
-extern struct Unk027c0bbc data_027c0bbc;
+extern struct Unk027c0bbc gEmissionColor;
 
 s32 func_020a6d78(s32 a0);
 void func_020a6df8(s16 a0);

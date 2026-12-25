@@ -21,46 +21,46 @@
 #include "main/code_02117310.h"
 #include "main/code_0211789c.h"
 
-const u32 data_021317dc[4] = {0x646e6168, 0x656c, 0, 0};
-const u32 data_021317ec[4] = {0x6d757264, 0, 0, 0};
+const u32 gMBoxHandleNodeName[4] = {0x646e6168, 0x656c, 0, 0};
+const u32 gMBoxDrumNodeName[4] = {0x6d757264, 0, 0, 0};
 
-static inline struct AnimFrameState *func_0211800c_inline(struct NsbcaAnim *a0) {
-    return &a0->mUnk_14;
+static inline struct AnimFrameState *GetMBoxAnimState(struct NsbcaAnim *anim) {
+    return &anim->mUnk_14;
 }
 
-void func_0211800c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk02117e08 *v1;
-    char b0[64];
+void InitMBoxItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    struct MBoxWork *work;
+    char path[64];
 
-    a0->mEnterStateCallback = func_02117eb4;
-    a0->mUpdateStateCallback = func_021178b0;
-    a0->mRemoveCallback = func_02117f10;
-    a0->mSoundCallback = func_0211789c;
-    a0->mWork = func_020038a8(a1, 0x1c);
-    v1 = a0->mWork;
-    if (v1 != 0) {
-        snprintf(b0, 0x40, "%s:handle_a.nsbca", a0->mArcName);
-        v1->mUnk_14 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
-        snprintf(b0, 0x40, "%s:drum_a.nsbca", a0->mArcName);
-        v1->mUnk_18 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
-        func_020ca9b8(&a0->mModelObject, a1, 3);
-        func_020ca7f0(
-            &a0->mModelObject, 1,
-            (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_021317dc));
-        func_020ca7f0(
-            &a0->mModelObject, 2,
-            (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_021317ec));
-        SetNsbcaAnim(&a0->mModelObject.mNsbcaAnims[1], v1->mUnk_14);
-        SetNsbcaAnim(&a0->mModelObject.mNsbcaAnims[2], v1->mUnk_18);
-        v1->mUnk_0c = func_0211800c_inline(&a0->mModelObject.mNsbcaAnims[1]);
-        v1->mUnk_10 = func_0211800c_inline(&a0->mModelObject.mNsbcaAnims[2]);
-        v1->mUnk_0c->mFrameIndex = 0;
-        v1->mUnk_10->mFrameIndex = 0;
-        v1->mUnk_0c->mUnk_08 = 0;
-        v1->mUnk_10->mUnk_08 = 0;
-        v1->mUnk_00 = 0;
-        v1->mUnk_04 = 0;
-        v1->mUnk_08 = 0;
+    item->mEnterStateCallback = EnterMBoxState;
+    item->mUpdateStateCallback = UpdateMBoxState;
+    item->mRemoveCallback = RemoveMBoxItem;
+    item->mSoundCallback = UpdateMBoxSound;
+    item->mWork = func_020038a8(heap, 0x1c);
+    work = item->mWork;
+    if (work != NULL) {
+        snprintf(path, 0x40, "%s:handle_a.nsbca", item->mArcName);
+        work->mHandleNsbca = GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
+        snprintf(path, 0x40, "%s:drum_a.nsbca", item->mArcName);
+        work->mDrumNsbca = GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
+        func_020ca9b8(&item->mModelObject, heap, 3);
+        func_020ca7f0(&item->mModelObject, 1,
+                      (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo,
+                                                       gMBoxHandleNodeName));
+        func_020ca7f0(&item->mModelObject, 2,
+                      (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo,
+                                                       gMBoxDrumNodeName));
+        SetNsbcaAnim(&item->mModelObject.mNsbcaAnims[1], work->mHandleNsbca);
+        SetNsbcaAnim(&item->mModelObject.mNsbcaAnims[2], work->mDrumNsbca);
+        work->mHandleAnim = GetMBoxAnimState(&item->mModelObject.mNsbcaAnims[1]);
+        work->mDrumAnim = GetMBoxAnimState(&item->mModelObject.mNsbcaAnims[2]);
+        work->mHandleAnim->mFrameIndex = 0;
+        work->mDrumAnim->mFrameIndex = 0;
+        work->mHandleAnim->mUnk_08 = 0;
+        work->mDrumAnim->mUnk_08 = 0;
+        work->mHandleAngle = 0;
+        work->mPrevHandleAngle = 0;
+        work->mTouchAngle = 0;
     }
-    a0->mStatus.mShadowScale = 0;
+    item->mStatus.mShadowScale = 0;
 }

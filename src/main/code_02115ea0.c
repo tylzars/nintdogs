@@ -23,386 +23,391 @@
 #include "main/data_021317a8.h"
 #include "sin_cos_table.h"
 
-static inline s32 func_02115ea0_inline(void) {
+static inline s32 IsRecordMessageReady(void) {
     return gMessageWindow->mState != 0 && gMessageWindow->mUnk_74 != 0;
 }
 
-static inline void func_02115ea0_inline2(struct ItemObject *a0) {
-    struct Unk02116be0 *v1 = a0->mWork;
-    s32 v2 = data_02154350.mUnk_3c >> 8;
-    u16 v3;
+static inline void SetRecordArmFromSound(struct ItemObject *item) {
+    struct RecordPlayer *player = item->mWork;
+    s32 soundPos = data_02154350.mUnk_3c >> 8;
+    u16 armAngle;
 
-    if (v2 != -1) {
-        v3 = v2 * 0x11c7 / v1->mUnk_08 + 0xeef;
-        if (v3 > 0x20b6) {
-            v3 = 0x20b6;
+    if (soundPos != -1) {
+        armAngle = soundPos * 0x11c7 / player->mSoundLength + RECORD_ARM_ANGLE_PLAY_START;
+        if (armAngle > RECORD_ARM_ANGLE_MAX) {
+            armAngle = RECORD_ARM_ANGLE_MAX;
         }
-        v1->mUnk_1c = v3;
+        player->mArmAngle = armAngle;
     }
 }
 
-static inline void func_02115ea0_inline3(struct ItemObject *a0) {
-    struct Unk02116be0 *v1 = a0->mWork;
-    s32 v2;
+// with the arm far in and no song playing, plays the arm noise unless the arm or disc is dragged
+static inline void PlayRecordArmNoise(struct ItemObject *item) {
+    struct RecordPlayer *player = item->mWork;
+    s32 soundPos;
 
-    if (v1->mUnk_00 == 0 || v1->mUnk_00 == 3) {
-        v2 = data_02154350.mUnk_3c >> 8;
-        if (v1->mUnk_1c > 0x17d2 && v2 == -1) {
+    if (player->mState == RECORD_STATE_IDLE || player->mState == RECORD_STATE_DRAG_SLIDER) {
+        soundPos = data_02154350.mUnk_3c >> 8;
+        if (player->mArmAngle > 0x17d2 && soundPos == -1) {
             func_0208c4fc();
         }
     }
 }
 
-static inline s32 func_02115ea0_inline4(struct ItemObject *a0, s32 x, s32 y, s32 a3, s32 *a4, s32 *a5) {
-    struct Unk02116be0 *v1 = a0->mWork;
-    s32 i = v1->mUnk_1c >> 4 << 1;
-    s32 v5 = FX_SinCosTable_[i];
-    s32 v2 = FX_SinCosTable_[i + 1];
-    s32 v4 = v1->mUnk_24;
-    s32 v3 = v1->mUnk_20;
-    s32 v6 = (data_021317ac.mUnk_02 - data_021317b4.mUnk_02) << 12;
-    s32 v7 = (data_021317ac.mUnk_03 - data_021317b4.mUnk_03) << 12;
-    s32 v8 = v2 * v3 - v5 * v4 + v6 - x;
-    s32 v9 = v5 * v3 + v2 * v4 + v7 - y;
+static inline s32 IsTouchOnRecordArm(struct ItemObject *item, s32 x, s32 y, s32 radiusSquared, s32 *centerX,
+                                     s32 *centerY) {
+    struct RecordPlayer *player = item->mWork;
+    s32 entry = player->mArmAngle >> 4 << 1;
+    s32 sine = FX_SinCosTable_[entry];
+    s32 cosine = FX_SinCosTable_[entry + 1];
+    s32 tipY = player->mArmTipY;
+    s32 tipX = player->mArmTipX;
+    s32 pivotX = (data_021317ac.mArmCenterX - gRecordBgOffsets.mArmX) << 12;
+    s32 pivotY = (data_021317ac.mArmCenterY - gRecordBgOffsets.mArmY) << 12;
+    s32 deltaX = cosine * tipX - sine * tipY + pivotX - x;
+    s32 deltaY = sine * tipX + cosine * tipY + pivotY - y;
 
-    *a4 = v6;
-    *a5 = v7;
-    return MUL_FIXED12_ROUNDED_S64(v8, v8) + MUL_FIXED12_ROUNDED_S64(v9, v9) < a3;
+    *centerX = pivotX;
+    *centerY = pivotY;
+    return MUL_FIXED12_ROUNDED_S64(deltaX, deltaX) + MUL_FIXED12_ROUNDED_S64(deltaY, deltaY) < radiusSquared;
 }
 
-static inline s32 func_02115ea0_inline5(s32 x, s32 y, s32 *a2, s32 *a3) {
-    s32 v2 = (data_021317ac.mUnk_00 - data_021317b4.mUnk_00) << 12;
-    s32 v3 = (data_021317ac.mUnk_01 - data_021317b4.mUnk_01) << 12;
-    s32 v4 = v2 - x;
-    s32 v5 = v3 - y;
-    s32 v1 = MUL_FIXED12_ROUNDED_S64(v4, v4) + MUL_FIXED12_ROUNDED_S64(v5, v5);
+static inline s32 IsTouchOnRecordDisc(s32 x, s32 y, s32 *centerX, s32 *centerY) {
+    s32 pivotX = (data_021317ac.mDiscCenterX - gRecordBgOffsets.mDiscX) << 12;
+    s32 pivotY = (data_021317ac.mDiscCenterY - gRecordBgOffsets.mDiscY) << 12;
+    s32 deltaX = pivotX - x;
+    s32 deltaY = pivotY - y;
+    s32 distanceSquared = MUL_FIXED12_ROUNDED_S64(deltaX, deltaX) + MUL_FIXED12_ROUNDED_S64(deltaY, deltaY);
 
-    *a2 = v2;
-    *a3 = v3;
-    if (v1 >= 0x24000 && v1 <= 0x15f9000) {
-        return 1;
+    *centerX = pivotX;
+    *centerY = pivotY;
+    if (distanceSquared >= 0x24000 && distanceSquared <= 0x15f9000) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_02115ea0_inline6(struct ItemObject *a0, s32 x, s32 y, s32 a3) {
-    struct Unk02116be0 *v1 = a0->mWork;
-    s32 v3 = v1->mUnk_40 * a3 >> 1;
-    s32 v2 = v1->mUnk_44 * a3 >> 1;
-    s32 v4 = v1->mUnk_38 + ((v1->mUnk_40 - 6) >> 1) - x;
-    s32 v5 = v1->mUnk_2c + (v1->mUnk_3c + ((v1->mUnk_44 - 2) >> 1)) - y;
+static inline s32 IsTouchOnRecordSlider(struct ItemObject *item, s32 x, s32 y, s32 scale) {
+    struct RecordPlayer *player = item->mWork;
+    s32 halfWidth = player->mSpeedSliderWidth * scale >> 1;
+    s32 halfHeight = player->mSpeedSliderHeight * scale >> 1;
+    s32 deltaX = player->mSpeedSliderX + ((player->mSpeedSliderWidth - 6) >> 1) - x;
+    s32 deltaY = player->mSpeedSliderOffset + (player->mSpeedSliderY + ((player->mSpeedSliderHeight - 2) >> 1)) - y;
 
-    if (v4 >= -v3 && v4 <= v3 && v5 >= -v2 && v5 <= v2) {
-        return 1;
+    if (deltaX >= -halfWidth && deltaX <= halfWidth && deltaY >= -halfHeight && deltaY <= halfHeight) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02115ea0(struct ItemObject *a0) {
-    struct Unk0203b934_108 *v1;
-    struct Unk02116be0 *v2;
+// touch handling of the arm, the disc, the speed slider and the buttons
+void UpdateRecordPlayer(struct ItemObject *item) {
+    struct Unk0203b934_108 *control;
+    struct RecordPlayer *player;
     s32 x;
     s32 y;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v11;
-    s32 v12;
-    u16 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+    s32 angle;
+    s32 button;
+    s32 dragStep;
+    s32 prevOffset;
+    s32 deltaX;
+    s32 deltaY;
+    u16 discAngle;
+    s32 speed;
+    s32 centerX;
+    s32 centerY;
 
-    v1 = func_02044980(a0->mStatus.mUnk_10);
-    v2 = a0->mWork;
+    control = func_02044980(item->mStatus.mUnk_10);
+    player = item->mWork;
     if (gConsole->mKeepPress == 1 || gConsole->mKeepPress == 4) {
-        v2->mUnk_5c = 1;
-        if (a0->mStatus.mKind == 0x64) {
+        player->mIsButtonLocked = TRUE;
+        if (item->mStatus.mKind == 0x64) {
             CloseMessageWindow();
         }
     }
-    if (a0->mStatus.mKind == 0x64) {
-        if (gMessageWindow->mState == 2 && func_02115ea0_inline()) {
+    if (item->mStatus.mKind == 0x64) {
+        if (gMessageWindow->mState == 2 && IsRecordMessageReady()) {
             SetKeepTouchEnabled(1);
         } else {
             SetKeepTouchEnabled(0);
         }
     }
-    if (!v1) {
+    if (!control) {
         return;
     }
     x = 0;
     y = 0;
-    a0->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    item->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     if (data_02159e94->mUnk_82.mFlags & 1) {
         x = (data_02159e94->mUnk_86 + 0x7f) << 12;
         y = (0x60 - data_02159e94->mUnk_88) << 12;
     }
-    if (v2->mUnk_00 != 2) {
-        if (v2->mUnk_1c > 0xb6) {
-            v2->mUnk_0c += v2->mUnk_0e;
-            if (v2->mUnk_18 == 0) {
-                func_0208b9c8(&a0->mSound, 0);
+    if (player->mState != RECORD_STATE_DRAG_DISC) {
+        if (player->mArmAngle > 0xb6) {
+            player->mDiscAngle += player->mDiscAnglePerFrame;
+            if (player->mIsDiscSpinning == 0) {
+                func_0208b9c8(&item->mSound, 0);
             }
-            v2->mUnk_18 = 1;
+            player->mIsDiscSpinning = TRUE;
         } else {
-            if (v2->mUnk_18 != 0) {
-                func_0208b9c8(&a0->mSound, 1);
+            if (player->mIsDiscSpinning != 0) {
+                func_0208b9c8(&item->mSound, 1);
             }
-            v2->mUnk_18 = 0;
+            player->mIsDiscSpinning = FALSE;
         }
     }
-    if (v2->mUnk_00 != 1 && v2->mUnk_00 != 2) {
-        func_02115ea0_inline2(a0);
+    if (player->mState != RECORD_STATE_DRAG_ARM && player->mState != RECORD_STATE_DRAG_DISC) {
+        SetRecordArmFromSound(item);
     }
-    if (v2->mUnk_00 != 1 && v2->mUnk_1c < 0xeef) {
-        if (v2->mUnk_1c >= 0xaab) {
-            v2->mUnk_1c += 0x5b;
-            func_02116d70(a0);
+    if (player->mState != RECORD_STATE_DRAG_ARM && player->mArmAngle < RECORD_ARM_ANGLE_PLAY_START) {
+        if (player->mArmAngle >= 0xaab) {
+            player->mArmAngle += 0x5b;
+            PlayRecordFromArm(item);
         } else {
-            v3 = v2->mUnk_1c - 0xb6;
-            if (v3 < 0) {
-                v3 = 0;
+            angle = player->mArmAngle - 0xb6;
+            if (angle < 0) {
+                angle = 0;
             }
-            v2->mUnk_1c = v3;
+            player->mArmAngle = angle;
         }
     }
-    if (a0->mStatus.mKind == 0x64) {
-        if (v2->mUnk_1c >= 0xeef && v2->mUnk_1c <= 0x20b6 && v2->mUnk_00 != 1 && data_02154350.mUnk_3c >> 8 != -1) {
-            v2->mUnk_50++;
-            if (v2->mUnk_50 > 0x1e) {
-                v2->mUnk_50 = 0;
-                if (v2->mUnk_a4[3].mVisible != 0) {
-                    v2->mUnk_a4[3].mVisible = 0;
-                    v2->mUnk_a4[4].mVisible = 0;
-                    v2->mUnk_a4[5].mVisible = 1;
-                    v2->mUnk_a4[6].mVisible = 1;
+    if (item->mStatus.mKind == 0x64) {
+        if (player->mArmAngle >= RECORD_ARM_ANGLE_PLAY_START && player->mArmAngle <= RECORD_ARM_ANGLE_MAX &&
+            player->mState != RECORD_STATE_DRAG_ARM && data_02154350.mUnk_3c >> 8 != -1) {
+            player->mBlinkFrames++;
+            if (player->mBlinkFrames > 0x1e) {
+                player->mBlinkFrames = 0;
+                if (player->mCells[3].mVisible != 0) {
+                    player->mCells[3].mVisible = 0;
+                    player->mCells[4].mVisible = 0;
+                    player->mCells[5].mVisible = 1;
+                    player->mCells[6].mVisible = 1;
                 } else {
-                    v2->mUnk_a4[3].mVisible = 1;
-                    v2->mUnk_a4[4].mVisible = 1;
-                    v2->mUnk_a4[5].mVisible = 0;
-                    v2->mUnk_a4[6].mVisible = 0;
+                    player->mCells[3].mVisible = 1;
+                    player->mCells[4].mVisible = 1;
+                    player->mCells[5].mVisible = 0;
+                    player->mCells[6].mVisible = 0;
                 }
             }
         } else {
-            v2->mUnk_a4[3].mVisible = 1;
-            v2->mUnk_a4[4].mVisible = 1;
-            v2->mUnk_a4[5].mVisible = 0;
-            v2->mUnk_a4[6].mVisible = 0;
-            v2->mUnk_50 = 0;
+            player->mCells[3].mVisible = 1;
+            player->mCells[4].mVisible = 1;
+            player->mCells[5].mVisible = 0;
+            player->mCells[6].mVisible = 0;
+            player->mBlinkFrames = 0;
         }
     }
-    func_02115ea0_inline3(a0);
-    switch (v2->mUnk_00) {
-        case 0:
-            if ((data_02159e94->mUnk_82.mFlags & 1) && func_02115ea0_inline4(a0, x, y, 0x240000, &v9, &v10)) {
-                v2->mUnk_28 = v2->mUnk_1c;
-                v2->mUnk_2a = FX_Atan2Idx(y - v10, x - v9);
-                v2->mUnk_02 = v2->mUnk_00;
-                v2->mUnk_00 = 1;
-                if (v2->mUnk_54 != 0) {
+    PlayRecordArmNoise(item);
+    switch (player->mState) {
+        case RECORD_STATE_IDLE:
+            if ((data_02159e94->mUnk_82.mFlags & 1) && IsTouchOnRecordArm(item, x, y, 0x240000, &centerX, &centerY)) {
+                player->mGrabArmAngle = player->mArmAngle;
+                player->mGrabArmTouchAngle = FX_Atan2Idx(y - centerY, x - centerX);
+                player->mPrevState = player->mState;
+                player->mState = RECORD_STATE_DRAG_ARM;
+                if (player->mUseSeqSound != 0) {
                     func_0208c550(1);
-                    v2->mUnk_58 = 1;
+                    player->mIsSoundPaused = TRUE;
                 } else {
                     func_02088f38();
                 }
-            } else if ((data_02159e94->mUnk_82.mFlags & 1) && func_02115ea0_inline5(x, y, &v9, &v10)) {
-                v2->mUnk_28 = v2->mUnk_1c;
-                v2->mUnk_10 = v2->mUnk_0c;
-                v2->mUnk_12 = FX_Atan2Idx(y - v10, x - v9);
-                v2->mUnk_14 = 0;
-                v2->mUnk_02 = v2->mUnk_00;
-                v2->mUnk_00 = 2;
-                if (v2->mUnk_54 != 0) {
+            } else if ((data_02159e94->mUnk_82.mFlags & 1) && IsTouchOnRecordDisc(x, y, &centerX, &centerY)) {
+                player->mGrabArmAngle = player->mArmAngle;
+                player->mGrabDiscAngle = player->mDiscAngle;
+                player->mGrabDiscTouchAngle = FX_Atan2Idx(y - centerY, x - centerX);
+                player->mDragAngle = 0;
+                player->mPrevState = player->mState;
+                player->mState = RECORD_STATE_DRAG_DISC;
+                if (player->mUseSeqSound != 0) {
                     func_0208c550(1);
-                    v2->mUnk_58 = 1;
+                    player->mIsSoundPaused = TRUE;
                 } else {
                     func_02088f38();
                 }
-            } else if ((data_02159e94->mUnk_82.mFlags & 1) && func_02115ea0_inline6(a0, x >> 12, y >> 12, 1)) {
-                v2->mUnk_48 = v2->mUnk_2c;
-                v2->mUnk_4c = x >> 12;
-                v2->mUnk_4e = y >> 12;
-                v2->mUnk_00 = 3;
+            } else if ((data_02159e94->mUnk_82.mFlags & 1) && IsTouchOnRecordSlider(item, x >> 12, y >> 12, 1)) {
+                player->mGrabSpeedSliderOffset = player->mSpeedSliderOffset;
+                player->mGrabTouchX = x >> 12;
+                player->mGrabTouchY = y >> 12;
+                player->mState = RECORD_STATE_DRAG_SLIDER;
             }
-            if (a0->mStatus.mKind != 0x64) {
+            if (item->mStatus.mKind != 0x64) {
                 return;
             }
             if (!(data_02159e94->mUnk_82.mFlags & 2)) {
                 return;
             }
-            if (v2->mUnk_5c != 0) {
+            if (player->mIsButtonLocked != 0) {
                 return;
             }
-            if (v2->mUnk_1c != 0) {
+            if (player->mArmAngle != 0) {
                 return;
             }
-            v4 = RectTableFindContaining(v2->mUnk_60, data_02159e94->mUnk_86 + 0x80, 0x60 - data_02159e94->mUnk_88);
-            if (gMessageWindow->mState != 2 || !func_02115ea0_inline()) {
-                v4 = -1;
+            button = RectTableFindContaining(player->mButtonRects, data_02159e94->mUnk_86 + 0x80,
+                                             0x60 - data_02159e94->mUnk_88);
+            if (gMessageWindow->mState != 2 || !IsRecordMessageReady()) {
+                button = -1;
             }
-            if (v2->mUnk_1c >= 0xeef && v2->mUnk_1c <= 0x20b6) {
-                v4 = -1;
+            if (player->mArmAngle >= RECORD_ARM_ANGLE_PLAY_START && player->mArmAngle <= RECORD_ARM_ANGLE_MAX) {
+                button = -1;
             }
-            if (v4 == 0) {
-                v2->mUnk_54 = 0;
-                v2->mUnk_a4[8].mVisible = 0;
-                v2->mUnk_a4[9].mVisible = 1;
-                func_0208b9c8(&a0->mSound, 0xd);
+            if (button == 0) {
+                player->mUseSeqSound = FALSE;
+                player->mCells[8].mVisible = 0;
+                player->mCells[9].mVisible = 1;
+                func_0208b9c8(&item->mSound, 0xd);
             }
-            if (v4 == 1) {
-                v2->mUnk_54 = 1;
-                v2->mUnk_a4[8].mVisible = 1;
-                v2->mUnk_a4[9].mVisible = 0;
-                func_0208b9c8(&a0->mSound, 0xc);
+            if (button == 1) {
+                player->mUseSeqSound = TRUE;
+                player->mCells[8].mVisible = 1;
+                player->mCells[9].mVisible = 0;
+                func_0208b9c8(&item->mSound, 0xc);
             }
-            if (v4 != 2) {
+            if (button != 2) {
                 return;
             }
-            OpenMessageWindow(2, 0xdac, 0, 0, 0);
-            v2->mUnk_00 = 4;
-            v2->mUnk_a4[8].mVisible = 1;
-            v2->mUnk_a4[9].mVisible = 1;
-            v2->mUnk_a4[10].mVisible = 0;
-            func_0208b9c8(&a0->mSound, 0xe);
+            OpenMessageWindow(2, 0xdac, 0, NULL, 0);
+            player->mState = RECORD_STATE_CONFIRM_ERASE;
+            player->mCells[8].mVisible = 1;
+            player->mCells[9].mVisible = 1;
+            player->mCells[10].mVisible = 0;
+            func_0208b9c8(&item->mSound, 0xe);
             return;
-        case 1:
+        case RECORD_STATE_DRAG_ARM:
             if (!(data_02159e94->mUnk_82.mFlags & 1)) {
-                v2->mUnk_02 = v2->mUnk_00;
-                v2->mUnk_00 = 0;
-            } else if (func_02115ea0_inline4(a0, x, y, 0xe10000, &v9, &v10)) {
-                v11 = x - v9;
-                v12 = y - v10;
-                if (v11 != 0 || v12 != 0) {
-                    v3 = v2->mUnk_28 + (FX_Atan2Idx(v12, v11) - v2->mUnk_2a);
-                    if (v3 < 0) {
-                        v3 = 0;
+                player->mPrevState = player->mState;
+                player->mState = RECORD_STATE_IDLE;
+            } else if (IsTouchOnRecordArm(item, x, y, 0xe10000, &centerX, &centerY)) {
+                deltaX = x - centerX;
+                deltaY = y - centerY;
+                if (deltaX != 0 || deltaY != 0) {
+                    angle = player->mGrabArmAngle + (FX_Atan2Idx(deltaY, deltaX) - player->mGrabArmTouchAngle);
+                    if (angle < 0) {
+                        angle = 0;
                     }
-                    if (v3 > 0x20b6) {
-                        v3 = 0x20b6;
+                    if (angle > RECORD_ARM_ANGLE_MAX) {
+                        angle = RECORD_ARM_ANGLE_MAX;
                     }
-                    v2->mUnk_1c = v3;
+                    player->mArmAngle = angle;
                 }
             } else {
-                v2->mUnk_02 = v2->mUnk_00;
-                v2->mUnk_00 = 0;
+                player->mPrevState = player->mState;
+                player->mState = RECORD_STATE_IDLE;
             }
-            if (v2->mUnk_00 != 0) {
+            if (player->mState != RECORD_STATE_IDLE) {
                 return;
             }
-            func_02116d70(a0);
+            PlayRecordFromArm(item);
             return;
-        case 2:
+        case RECORD_STATE_DRAG_DISC:
             if (!(data_02159e94->mUnk_82.mFlags & 1)) {
-                v2->mUnk_02 = v2->mUnk_00;
-                v2->mUnk_00 = 0;
-                func_02116d70(a0);
-                v2->mUnk_14 = 0;
+                player->mPrevState = player->mState;
+                player->mState = RECORD_STATE_IDLE;
+                PlayRecordFromArm(item);
+                player->mDragAngle = 0;
                 return;
             }
-            if (func_02115ea0_inline5(x, y, &v9, &v10)) {
-                v11 = x - v9;
-                v12 = y - v10;
-                if (v11 == 0 && v12 == 0) {
+            if (IsTouchOnRecordDisc(x, y, &centerX, &centerY)) {
+                deltaX = x - centerX;
+                deltaY = y - centerY;
+                if (deltaX == 0 && deltaY == 0) {
                     return;
                 }
-                v7 = v2->mUnk_10 + (FX_Atan2Idx(v12, v11) - v2->mUnk_12);
-                v5 = (s16) (v7 - v2->mUnk_0c);
-                v2->mUnk_14 += v5;
-                if (v2->mUnk_14 > 0x200000) {
-                    v2->mUnk_14 = 0x200000;
+                discAngle = player->mGrabDiscAngle + (FX_Atan2Idx(deltaY, deltaX) - player->mGrabDiscTouchAngle);
+                dragStep = (s16) (discAngle - player->mDiscAngle);
+                player->mDragAngle += dragStep;
+                if (player->mDragAngle > 0x200000) {
+                    player->mDragAngle = 0x200000;
                 }
-                if (v2->mUnk_14 < -0x200000) {
-                    v2->mUnk_14 = -0x200000;
+                if (player->mDragAngle < -0x200000) {
+                    player->mDragAngle = -0x200000;
                 }
-                if (v2->mUnk_1c >= 0xeef) {
-                    v2->mUnk_1c = v2->mUnk_28 + (v2->mUnk_14 >> 8);
-                    if (v2->mUnk_1c > 0x20b6) {
-                        v2->mUnk_1c = 0x20b6;
-                        v2->mUnk_14 = (0x20b6 - v2->mUnk_28) << 8;
+                if (player->mArmAngle >= RECORD_ARM_ANGLE_PLAY_START) {
+                    player->mArmAngle = player->mGrabArmAngle + (player->mDragAngle >> 8);
+                    if (player->mArmAngle > RECORD_ARM_ANGLE_MAX) {
+                        player->mArmAngle = RECORD_ARM_ANGLE_MAX;
+                        player->mDragAngle = (RECORD_ARM_ANGLE_MAX - player->mGrabArmAngle) << 8;
                     }
-                    if (v2->mUnk_1c < 0xeef) {
-                        v2->mUnk_1c = 0xeef;
-                        v2->mUnk_14 = (0xeef - v2->mUnk_28) << 8;
+                    if (player->mArmAngle < RECORD_ARM_ANGLE_PLAY_START) {
+                        player->mArmAngle = RECORD_ARM_ANGLE_PLAY_START;
+                        player->mDragAngle = (RECORD_ARM_ANGLE_PLAY_START - player->mGrabArmAngle) << 8;
                     }
                 }
-                if ((v5 > 0 ? v5 : -v5) > 0x200) {
-                    if (v2->mUnk_1c >= 0xeef && v2->mUnk_1c <= 0x20b6) {
-                        func_0208c3e0(v5, 1);
+                if ((dragStep > 0 ? dragStep : -dragStep) > 0x200) {
+                    if (player->mArmAngle >= RECORD_ARM_ANGLE_PLAY_START && player->mArmAngle <= RECORD_ARM_ANGLE_MAX) {
+                        func_0208c3e0(dragStep, 1);
                     } else {
-                        func_0208c3e0(v5, 0);
+                        func_0208c3e0(dragStep, 0);
                     }
                 }
-                v2->mUnk_0c = v7;
+                player->mDiscAngle = discAngle;
                 return;
             }
-            v2->mUnk_02 = v2->mUnk_00;
-            v2->mUnk_00 = 0;
-            func_02116d70(a0);
+            player->mPrevState = player->mState;
+            player->mState = RECORD_STATE_IDLE;
+            PlayRecordFromArm(item);
             return;
-        case 3:
+        case RECORD_STATE_DRAG_SLIDER:
             if (!(data_02159e94->mUnk_82.mFlags & 1)) {
-                v2->mUnk_02 = v2->mUnk_00;
-                v2->mUnk_00 = 0;
+                player->mPrevState = player->mState;
+                player->mState = RECORD_STATE_IDLE;
                 func_0208c67c(0);
                 return;
             }
-            if (func_02115ea0_inline6(a0, x >> 12, y >> 12, 4)) {
-                v6 = v2->mUnk_2c;
-                v2->mUnk_2c = v2->mUnk_48 + ((y >> 12) - v2->mUnk_4e);
-                if ((v2->mUnk_2c > 0 ? v2->mUnk_2c : -v2->mUnk_2c) <= 4) {
-                    v2->mUnk_2c = 0;
-                    if (v6 != 0) {
-                        func_0208b9c8(&a0->mSound, 2);
+            if (IsTouchOnRecordSlider(item, x >> 12, y >> 12, 4)) {
+                prevOffset = player->mSpeedSliderOffset;
+                player->mSpeedSliderOffset = player->mGrabSpeedSliderOffset + ((y >> 12) - player->mGrabTouchY);
+                if ((player->mSpeedSliderOffset > 0 ? player->mSpeedSliderOffset : -player->mSpeedSliderOffset) <= 4) {
+                    player->mSpeedSliderOffset = 0;
+                    if (prevOffset != 0) {
+                        func_0208b9c8(&item->mSound, 2);
                     }
                 }
-                if (v2->mUnk_2c < v2->mUnk_34) {
-                    v2->mUnk_2c = v2->mUnk_34;
+                if (player->mSpeedSliderOffset < player->mSpeedSliderMin) {
+                    player->mSpeedSliderOffset = player->mSpeedSliderMin;
                 }
-                if (v2->mUnk_2c == v2->mUnk_34 && v6 != v2->mUnk_34) {
-                    func_0208b9c8(&a0->mSound, 2);
+                if (player->mSpeedSliderOffset == player->mSpeedSliderMin && prevOffset != player->mSpeedSliderMin) {
+                    func_0208b9c8(&item->mSound, 2);
                 }
-                if (v2->mUnk_2c > v2->mUnk_30) {
-                    v2->mUnk_2c = v2->mUnk_30;
+                if (player->mSpeedSliderOffset > player->mSpeedSliderMax) {
+                    player->mSpeedSliderOffset = player->mSpeedSliderMax;
                 }
-                if (v2->mUnk_2c == v2->mUnk_30 && v6 != v2->mUnk_30) {
-                    func_0208b9c8(&a0->mSound, 2);
+                if (player->mSpeedSliderOffset == player->mSpeedSliderMax && prevOffset != player->mSpeedSliderMax) {
+                    func_0208b9c8(&item->mSound, 2);
                 }
-                v2->mUnk_a4[0].mShiftY = v2->mUnk_2c;
-                v8 = -v2->mUnk_2c * 100 / ((v2->mUnk_30 - v2->mUnk_34) >> 1);
-                if (v8 < -100) {
-                    v8 = -100;
+                player->mCells[0].mShiftY = player->mSpeedSliderOffset;
+                speed = -player->mSpeedSliderOffset * 100 / ((player->mSpeedSliderMax - player->mSpeedSliderMin) >> 1);
+                if (speed < -100) {
+                    speed = -100;
                 }
-                if (v8 > 100) {
-                    v8 = 100;
+                if (speed > 100) {
+                    speed = 100;
                 }
-                data_02154350.mUnk_32 = v8;
-                v2->mUnk_0e = (v8 + 0x100) * 0x400 / 0x100;
-                func_0208c67c(v2->mUnk_4c - (x >> 12));
+                data_02154350.mUnk_32 = speed;
+                player->mDiscAnglePerFrame = (speed + 0x100) * 0x400 / 0x100;
+                func_0208c67c(player->mGrabTouchX - (x >> 12));
                 return;
             }
-            v2->mUnk_02 = v2->mUnk_00;
-            v2->mUnk_00 = 0;
+            player->mPrevState = player->mState;
+            player->mState = RECORD_STATE_IDLE;
             return;
-        case 4:
+        case RECORD_STATE_CONFIRM_ERASE:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             if (gMessageWindow->mChoice == 0) {
                 func_02088ee4();
             }
-            v2->mUnk_a4[10].mVisible = 1;
-            if (v2->mUnk_54 != 0) {
-                v2->mUnk_a4[8].mVisible = 1;
-                v2->mUnk_a4[9].mVisible = 0;
+            player->mCells[10].mVisible = 1;
+            if (player->mUseSeqSound != 0) {
+                player->mCells[8].mVisible = 1;
+                player->mCells[9].mVisible = 0;
             } else {
-                v2->mUnk_a4[8].mVisible = 0;
-                v2->mUnk_a4[9].mVisible = 1;
+                player->mCells[8].mVisible = 0;
+                player->mCells[9].mVisible = 1;
             }
-            v2->mUnk_02 = v2->mUnk_00;
-            v2->mUnk_00 = 0;
-            OpenMessageWindow(2, 0xdac, 1, 0, 1);
+            player->mPrevState = player->mState;
+            player->mState = RECORD_STATE_IDLE;
+            OpenMessageWindow(2, 0xdac, 1, NULL, 1);
             break;
     }
 }

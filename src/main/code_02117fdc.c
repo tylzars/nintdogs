@@ -21,7 +21,7 @@
 #include "main/code_02117310.h"
 #include "main/code_0211789c.h"
 
-void func_02117fdc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    func_020a7924(a0, 0x46);
-    func_0211800c(a0, a1);
+void InitMBoxAItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    func_020a7924(item, 0x46);
+    InitMBoxItem(item, heap);
 }

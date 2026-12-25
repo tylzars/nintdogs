@@ -6,221 +6,222 @@
 #include "itcm/code_01ff8058.h"
 #include "code_020742bc.h"
 
-const s32 data_021317fc[6] = {0, 1, 1, 1, 1, 1};
+const s32 gDollNodeSwings[6] = {0, 1, 1, 1, 1, 1};
 
-static inline s32 func_021181ac_inline(Vec3 *a0) {
-    if (a0->x > 40) {
-        return 1;
+static inline s32 IsDollVecLong(Vec3 *vec) {
+    if (vec->x > 40) {
+        return TRUE;
     }
-    if (a0->x < -40) {
-        return 1;
+    if (vec->x < -40) {
+        return TRUE;
     }
-    if (a0->y > 40) {
-        return 1;
+    if (vec->y > 40) {
+        return TRUE;
     }
-    if (a0->y < -40) {
-        return 1;
+    if (vec->y < -40) {
+        return TRUE;
     }
-    if (a0->z > 40) {
-        return 1;
+    if (vec->z > 40) {
+        return TRUE;
     }
-    if (a0->z < -40) {
-        return 1;
+    if (vec->z < -40) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline void func_021181ac_inline5(Vec3 *a0, Vec3 *a1, s32 a2) {
-    a0->x = MulFixedRounded_inline(a1->x, a2);
-    a0->y = MulFixedRounded_inline(a1->y, a2);
-    a0->z = MulFixedRounded_inline(a1->z, a2);
+static inline void ScaleDollVec(Vec3 *dst, Vec3 *src, s32 scale) {
+    dst->x = MulFixedRounded_inline(src->x, scale);
+    dst->y = MulFixedRounded_inline(src->y, scale);
+    dst->z = MulFixedRounded_inline(src->z, scale);
 }
 
-static inline void func_021181ac_inline6(s32 *a0, s32 a1) {
-    if (*a0 < a1) {
-        *a0 = a1;
-    }
-}
-
-static inline void func_021181ac_inline7(s32 *a0, s32 a1) {
-    if (*a0 > a1) {
-        *a0 = a1;
+static inline void ClampDollMin(s32 *value, s32 low) {
+    if (*value < low) {
+        *value = low;
     }
 }
 
-static inline void func_021181ac_inline8(s32 *a0, s32 a1, s32 a2) {
-    if (a1 == 1 || a1 == 3) {
-        func_021181ac_inline6(a0, -a2);
+static inline void ClampDollMax(s32 *value, s32 high) {
+    if (*value > high) {
+        *value = high;
+    }
+}
+
+static inline void ClampDollSide(s32 *value, s32 node, s32 limit) {
+    if (node == 1 || node == 3) {
+        ClampDollMin(value, -limit);
     } else {
-        func_021181ac_inline7(a0, a2);
+        ClampDollMax(value, limit);
     }
 }
 
-static inline void func_021181ac_inline9(s32 *a0, s32 a1) {
-    func_021181ac_inline6(a0, -a1);
-    func_021181ac_inline7(a0, a1);
+static inline void ClampDollRange(s32 *value, s32 limit) {
+    ClampDollMin(value, -limit);
+    ClampDollMax(value, limit);
 }
 
-static inline void func_021181ac_inline10(MtxFx43 *a0, MtxFx43 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+static inline void TransposeDollRotation(MtxFx43 *dst, MtxFx43 *src) {
+    s32 elem1;
+    s32 elem2;
+    s32 elem5;
 
-    v1 = a1->mAxes.mElements[1];
-    v2 = a1->mAxes.mElements[2];
-    v3 = a1->mAxes.mElements[5];
-    a0->mAxes.mElements[1] = a1->mAxes.mElements[3];
-    a0->mAxes.mElements[2] = a1->mAxes.mElements[6];
-    a0->mAxes.mElements[5] = a1->mAxes.mElements[7];
-    a0->mAxes.mElements[3] = v1;
-    a0->mAxes.mElements[6] = v2;
-    a0->mAxes.mElements[7] = v3;
-    a0->mAxes.mElements[0] = a1->mAxes.mElements[0];
-    a0->mAxes.mElements[4] = a1->mAxes.mElements[4];
-    a0->mAxes.mElements[8] = a1->mAxes.mElements[8];
-    a0->mRows[3].x = 0;
-    a0->mRows[3].y = 0;
-    a0->mRows[3].z = 0;
+    elem1 = src->mAxes.mElements[1];
+    elem2 = src->mAxes.mElements[2];
+    elem5 = src->mAxes.mElements[5];
+    dst->mAxes.mElements[1] = src->mAxes.mElements[3];
+    dst->mAxes.mElements[2] = src->mAxes.mElements[6];
+    dst->mAxes.mElements[5] = src->mAxes.mElements[7];
+    dst->mAxes.mElements[3] = elem1;
+    dst->mAxes.mElements[6] = elem2;
+    dst->mAxes.mElements[7] = elem5;
+    dst->mAxes.mElements[0] = src->mAxes.mElements[0];
+    dst->mAxes.mElements[4] = src->mAxes.mElements[4];
+    dst->mAxes.mElements[8] = src->mAxes.mElements[8];
+    dst->mRows[3].x = 0;
+    dst->mRows[3].y = 0;
+    dst->mRows[3].z = 0;
 }
 
-void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
-    struct ItemObject *v1;
-    struct Unk021181ac *v2;
-    s32 v3;
-    MtxFx43 *v4;
-    long v5;
+// node callback: swinging nodes trail the movement of the item, fall (node 5 does not) and are limited
+void SwingDollNode(NNSG3dRS *render, MtxFx43 *nodeMtx) {
+    struct ItemObject *item;
+    struct DollWork *work;
+    s32 node;
+    MtxFx43 *lastMtx;
+    long amount;
     s32 i;
-    MtxFx43 b0;
-    Vec3 b1;
-    Vec3 b2;
-    Vec3 b3;
-    Vec3 b4;
-    Vec3 b5;
-    Vec3 b6;
-    Vec3 b7;
-    Vec3 b8;
-    Vec3 b9;
+    MtxFx43 invRotation;
+    Vec3 position;
+    Vec3 tipAxis;
+    Vec3 axisX;
+    Vec3 axisY;
+    Vec3 axisZ;
+    Vec3 pushX;
+    Vec3 pushY;
+    Vec3 direction;
+    Vec3 movement;
 
-    v1 = (struct ItemObject *) data_027c0b64;
-    v2 = v1->mWork;
+    item = (struct ItemObject *) data_027c0b64;
+    work = item->mWork;
     for (i = 0; i < 6; i++) {
-        if (a0->mC[1] == v2->mUnk_04[i]) {
-            v3 = i;
+        if (render->mC[1] == work->mNodeIds[i]) {
+            node = i;
         }
     }
-    if (data_021317fc[v3] == 0) {
+    if (gDollNodeSwings[node] == 0) {
         return;
     }
-    v4 = &v2->mUnk_34[v3];
-    if (v2->mUnk_1c[v3] == 0) {
-        *v4 = *a1;
-        v2->mUnk_1c[v3] = 1;
-        SetVec3_inline(&b1, v4->mRows[3].x, v4->mRows[3].y, v4->mRows[3].z);
-        TransformPoint(&b1, &v1->mMotion.mRotation, &b1);
-        VEC_Add(&b1, &v1->mMotion.mPos, &v2->mUnk_154[v3]);
-        SetVec3_inline(&b2, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
-        TransformPoint(&b2, &v1->mMotion.mRotation, &b2);
-        func_021181ac_inline5(&v2->mUnk_19c[v3], &b2, v2->mUnk_1e4[v3]);
+    lastMtx = &work->mNodeMtxs[node];
+    if (work->mStarted[node] == 0) {
+        *lastMtx = *nodeMtx;
+        work->mStarted[node] = TRUE;
+        SetVec3_inline(&position, lastMtx->mRows[3].x, lastMtx->mRows[3].y, lastMtx->mRows[3].z);
+        TransformPoint(&position, &item->mMotion.mRotation, &position);
+        VEC_Add(&position, &item->mMotion.mPos, &work->mNodePositions[node]);
+        SetVec3_inline(&tipAxis, nodeMtx->mRows[0].x, nodeMtx->mRows[0].y, nodeMtx->mRows[0].z);
+        TransformPoint(&tipAxis, &item->mMotion.mRotation, &tipAxis);
+        ScaleDollVec(&work->mTipOffsets[node], &tipAxis, work->mNodeLengths[node]);
         return;
     }
-    SetVec3_inline(&b1, a1->mRows[3].x, a1->mRows[3].y, a1->mRows[3].z);
-    TransformPoint(&b1, &v1->mMotion.mRotation, &b1);
-    VEC_Add(&b1, &v1->mMotion.mPos, &b1);
-    func_021181ac_inline10(&b0, &v1->mMotion.mRotation);
-    SetVec3_inline(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
-    SetVec3_inline(&b5, v4->mRows[2].x, v4->mRows[2].y, v4->mRows[2].z);
-    VEC_Subtract(&v2->mUnk_154[v3], &b1, &b9);
-    VEC_Add(&b9, &v2->mUnk_19c[v3], &b8);
-    v2->mUnk_154[v3] = b1;
-    if (v3 != 5) {
-        b8.y -= v2->mUnk_1e4[v3] >> 3;
+    SetVec3_inline(&position, nodeMtx->mRows[3].x, nodeMtx->mRows[3].y, nodeMtx->mRows[3].z);
+    TransformPoint(&position, &item->mMotion.mRotation, &position);
+    VEC_Add(&position, &item->mMotion.mPos, &position);
+    TransposeDollRotation(&invRotation, &item->mMotion.mRotation);
+    SetVec3_inline(&axisY, lastMtx->mRows[1].x, lastMtx->mRows[1].y, lastMtx->mRows[1].z);
+    SetVec3_inline(&axisZ, lastMtx->mRows[2].x, lastMtx->mRows[2].y, lastMtx->mRows[2].z);
+    VEC_Subtract(&work->mNodePositions[node], &position, &movement);
+    VEC_Add(&movement, &work->mTipOffsets[node], &direction);
+    work->mNodePositions[node] = position;
+    if (node != 5) {
+        direction.y -= work->mNodeLengths[node] >> 3;
     }
-    if (v1->mStatus.mState == 1 && v3 != 5) {
-        v5 = b1.y + b8.y;
-        if (v5 < 0) {
-            v5 = -v5;
-            b8.y += v5;
-            if (GetAbsValue_inline(b8.x) < 41) {
-                b8.x = 41;
-            } else if (b8.x > 0) {
-                b8.x += v5;
+    if (item->mStatus.mState == 1 && node != 5) {
+        amount = position.y + direction.y;
+        if (amount < 0) {
+            amount = -amount;
+            direction.y += amount;
+            if (GetAbsValue_inline(direction.x) < 41) {
+                direction.x = 41;
+            } else if (direction.x > 0) {
+                direction.x += amount;
             } else {
-                b8.x -= v5;
+                direction.x -= amount;
             }
-            if (GetAbsValue_inline(b8.z) < 41) {
-                b8.z = 41;
-            } else if (b8.z > 0) {
-                b8.z += v5;
+            if (GetAbsValue_inline(direction.z) < 41) {
+                direction.z = 41;
+            } else if (direction.z > 0) {
+                direction.z += amount;
             } else {
-                b8.z -= v5;
+                direction.z -= amount;
             }
         }
     }
-    TransformPoint(&b8, &b0, &b3);
-    if (v3 >= 1 && v3 <= 4) {
-        s32 v7 = v2->mUnk_1e4[v3];
-        s32 v6 = v7 >> 1;
+    TransformPoint(&direction, &invRotation, &axisX);
+    if (node >= 1 && node <= 4) {
+        s32 length = work->mNodeLengths[node];
+        s32 halfLength = length >> 1;
 
-        func_021181ac_inline7(&b3.y, v7 >> 3);
-        func_021181ac_inline8(&b3.x, v3, v6);
-        SetVec3_inline(&b7, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
-        b7.x >>= 4;
-        b7.y >>= 4;
-        b7.z >>= 4;
-        VEC_Add(&b4, &b7, &b4);
+        ClampDollMax(&axisX.y, length >> 3);
+        ClampDollSide(&axisX.x, node, halfLength);
+        SetVec3_inline(&pushY, nodeMtx->mRows[1].x, nodeMtx->mRows[1].y, nodeMtx->mRows[1].z);
+        pushY.x >>= 4;
+        pushY.y >>= 4;
+        pushY.z >>= 4;
+        VEC_Add(&axisY, &pushY, &axisY);
     }
-    if (v3 == 5) {
-        v5 = v2->mUnk_1e4[v3];
-        func_021181ac_inline6(&b3.y, -v5);
-        func_021181ac_inline6(&b3.y, 0);
-        func_021181ac_inline9(&b3.x, v5);
-        func_021181ac_inline6(&b3.z, 0x802);
-        func_021181ac_inline6(&b4.y, 0x802);
-        SetVec3_inline(&b6, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
-        func_021181ac_inline5(&b6, &b6, v2->mUnk_1e4[v3] >> 4);
-        SetVec3_inline(&b7, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
-        func_021181ac_inline5(&b7, &b7, v2->mUnk_1e4[v3] >> 4);
-        VEC_Add(&b3, &b6, &b3);
-        VEC_Add(&b4, &b7, &b4);
+    if (node == 5) {
+        amount = work->mNodeLengths[node];
+        ClampDollMin(&axisX.y, -amount);
+        ClampDollMin(&axisX.y, 0);
+        ClampDollRange(&axisX.x, amount);
+        ClampDollMin(&axisX.z, 0x802);
+        ClampDollMin(&axisY.y, 0x802);
+        SetVec3_inline(&pushX, nodeMtx->mRows[0].x, nodeMtx->mRows[0].y, nodeMtx->mRows[0].z);
+        ScaleDollVec(&pushX, &pushX, work->mNodeLengths[node] >> 4);
+        SetVec3_inline(&pushY, nodeMtx->mRows[1].x, nodeMtx->mRows[1].y, nodeMtx->mRows[1].z);
+        ScaleDollVec(&pushY, &pushY, work->mNodeLengths[node] >> 4);
+        VEC_Add(&axisX, &pushX, &axisX);
+        VEC_Add(&axisY, &pushY, &axisY);
     }
-    if (func_021181ac_inline(&b3)) {
-        VEC_Normalize(&b3, &b3);
+    if (IsDollVecLong(&axisX)) {
+        VEC_Normalize(&axisX, &axisX);
     } else {
-        SetVec3_inline(&b3, v4->mRows[0].x, v4->mRows[0].y, v4->mRows[0].z);
+        SetVec3_inline(&axisX, lastMtx->mRows[0].x, lastMtx->mRows[0].y, lastMtx->mRows[0].z);
     }
-    VEC_CrossProduct(&b3, &b4, &b5);
-    if (b5.x == 0 && b5.y == 0 && b5.z == 0) {
-        VEC_CrossProduct(&b3, &b5, &b4);
-        b4.x = -b4.x;
-        b4.y = -b4.y;
-        b4.z = -b4.z;
-        if (b4.x == 0 && b4.y == 0 && b4.z == 0) {
-            SetVec3_inline(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
+    VEC_CrossProduct(&axisX, &axisY, &axisZ);
+    if (axisZ.x == 0 && axisZ.y == 0 && axisZ.z == 0) {
+        VEC_CrossProduct(&axisX, &axisZ, &axisY);
+        axisY.x = -axisY.x;
+        axisY.y = -axisY.y;
+        axisY.z = -axisY.z;
+        if (axisY.x == 0 && axisY.y == 0 && axisY.z == 0) {
+            SetVec3_inline(&axisY, lastMtx->mRows[1].x, lastMtx->mRows[1].y, lastMtx->mRows[1].z);
         } else {
-            VEC_Normalize(&b4, &b4);
+            VEC_Normalize(&axisY, &axisY);
         }
-        VEC_CrossProduct(&b3, &b4, &b5);
-        if (b5.x == 0 && b5.y == 0 && b5.z == 0) {
-            SetVec3_inline(&b5, v4->mRows[2].x, v4->mRows[2].y, v4->mRows[2].z);
+        VEC_CrossProduct(&axisX, &axisY, &axisZ);
+        if (axisZ.x == 0 && axisZ.y == 0 && axisZ.z == 0) {
+            SetVec3_inline(&axisZ, lastMtx->mRows[2].x, lastMtx->mRows[2].y, lastMtx->mRows[2].z);
         }
     } else {
-        VEC_Normalize(&b5, &b5);
-        VEC_CrossProduct(&b5, &b3, &b4);
-        if (b4.x == 0 && b4.y == 0 && b4.z == 0) {
-            SetVec3_inline(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
+        VEC_Normalize(&axisZ, &axisZ);
+        VEC_CrossProduct(&axisZ, &axisX, &axisY);
+        if (axisY.x == 0 && axisY.y == 0 && axisY.z == 0) {
+            SetVec3_inline(&axisY, lastMtx->mRows[1].x, lastMtx->mRows[1].y, lastMtx->mRows[1].z);
         }
     }
-    a1->mRows[0].x = b3.x;
-    a1->mRows[0].y = b3.y;
-    a1->mRows[0].z = b3.z;
-    a1->mRows[1].x = b4.x;
-    a1->mRows[1].y = b4.y;
-    a1->mRows[1].z = b4.z;
-    a1->mRows[2].x = b5.x;
-    a1->mRows[2].y = b5.y;
-    a1->mRows[2].z = b5.z;
-    *v4 = *a1;
-    SetVec3_inline(&b3, v4->mRows[0].x, v4->mRows[0].y, v4->mRows[0].z);
-    TransformPoint(&b3, &v1->mMotion.mRotation, &b8);
-    func_021181ac_inline5(&v2->mUnk_19c[v3], &b8, v2->mUnk_1e4[v3]);
+    nodeMtx->mRows[0].x = axisX.x;
+    nodeMtx->mRows[0].y = axisX.y;
+    nodeMtx->mRows[0].z = axisX.z;
+    nodeMtx->mRows[1].x = axisY.x;
+    nodeMtx->mRows[1].y = axisY.y;
+    nodeMtx->mRows[1].z = axisY.z;
+    nodeMtx->mRows[2].x = axisZ.x;
+    nodeMtx->mRows[2].y = axisZ.y;
+    nodeMtx->mRows[2].z = axisZ.z;
+    *lastMtx = *nodeMtx;
+    SetVec3_inline(&axisX, lastMtx->mRows[0].x, lastMtx->mRows[0].y, lastMtx->mRows[0].z);
+    TransformPoint(&axisX, &item->mMotion.mRotation, &direction);
+    ScaleDollVec(&work->mTipOffsets[node], &direction, work->mNodeLengths[node]);
 }

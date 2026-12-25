@@ -6,4 +6,4 @@
 
 struct ItemObject;
 struct Unk0207d42cB;
-void func_0211800c(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void InitMBoxItem(struct ItemObject *item, struct Unk0207d42cB **heap);

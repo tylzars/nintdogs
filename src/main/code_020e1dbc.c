@@ -38,8 +38,8 @@ struct DogSelectRefusalMessage gDogSelectRefusalMessages[7] = {{0x44f, 0}, {0x45
 void NopCompeLogoTaskCallback(void) {}
 
 static inline void *GetCompeLogoEffectManager(void) {
-    if (data_0215a070) {
-        return data_0215a070->mUnk_00;
+    if (gEffects) {
+        return gEffects->mUnk_00;
     }
     return NULL;
 }

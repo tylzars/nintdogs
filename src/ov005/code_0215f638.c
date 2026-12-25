@@ -107,7 +107,7 @@ void UpdateBathEmitter56And57(struct Unk02081174 *emitter) {
 static inline struct Unk02081174 *CreateBathEmitter(s32 resourceId, Vec3 *pos) {
     struct Unk02111fc4 *effects;
 
-    effects = data_0215a070;
+    effects = gEffects;
     return SPLManager_CreateEmitter(effects ? effects->mUnk_00 : 0, resourceId, pos);
 }
 
@@ -194,7 +194,7 @@ void DeleteBathEmitters(void) {
     for (i = 0; i < 0xb; i++) {
         emitter = (&gBathEmitters->mEmitter42)[i];
         if (emitter != NULL) {
-            effects = data_0215a070;
+            effects = gEffects;
             manager = effects != NULL ? effects->mUnk_00 : NULL;
             SPLManager_DeleteEmitter(manager, emitter);
             (&gBathEmitters->mEmitter42)[i] = cleared;
@@ -204,7 +204,7 @@ void DeleteBathEmitters(void) {
     for (j = 0; j < 4; j++) {
         emitter2 = (&gBathEmitters->mEmitter36)[j];
         if (emitter2 != NULL) {
-            effects2 = data_0215a070;
+            effects2 = gEffects;
             manager2 = effects2 != NULL ? effects2->mUnk_00 : NULL;
             SPLManager_DeleteEmitter(manager2, emitter2);
             (&gBathEmitters->mEmitter36)[j] = cleared2;
@@ -212,14 +212,14 @@ void DeleteBathEmitters(void) {
     }
     emitter55 = gBathEmitters->mEmitter55;
     if (emitter55 != NULL) {
-        effects55 = data_0215a070;
+        effects55 = gEffects;
         manager55 = effects55 != NULL ? effects55->mUnk_00 : NULL;
         SPLManager_DeleteEmitter(manager55, emitter55);
         gBathEmitters->mEmitter55 = NULL;
     }
     emitter56 = gBathEmitters->mEmitter56;
     if (emitter56 != NULL) {
-        effects56 = data_0215a070;
+        effects56 = gEffects;
         manager56 = effects56 != NULL ? effects56->mUnk_00 : NULL;
         SPLManager_DeleteEmitter(manager56, emitter56);
         gBathEmitters->mEmitter56 = NULL;
@@ -228,7 +228,7 @@ void DeleteBathEmitters(void) {
     if (emitter57 == NULL) {
         return;
     }
-    effects57 = data_0215a070;
+    effects57 = gEffects;
     manager57 = effects57 != NULL ? effects57->mUnk_00 : NULL;
     SPLManager_DeleteEmitter(manager57, emitter57);
     gBathEmitters->mEmitter57 = NULL;

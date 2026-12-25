@@ -7,7 +7,7 @@
 struct ItemObject;
 struct Unk0207d42cB;
 
-extern const u32 data_021317dc[];
-extern const u32 data_021317ec[];
+extern const u32 gMBoxHandleNodeName[];
+extern const u32 gMBoxDrumNodeName[];
 
-void func_02117fdc(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void InitMBoxAItem(struct ItemObject *item, struct Unk0207d42cB **heap);

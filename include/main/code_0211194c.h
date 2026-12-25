@@ -7,15 +7,15 @@ struct Unk02111dac;
 struct ItemObject;
 struct Unk0207d42cB;
 struct Unk020b114cB;
-void func_02111dac(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02111da8(struct ItemObject *a0);
-void func_02111c54(struct ItemObject *a0);
-void func_02111c3c(struct ItemObject *a0, Vec3 *a1);
-void func_02111c08(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2);
-void func_02111bec(struct ItemObject *a0, Vec3 *a1);
-void func_02111b8c(struct ItemObject *a0, s32 a1);
-void func_02111a30(struct ItemObject *a0);
-void func_0211194c(struct ItemObject *a0);
+void InitJerkyItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void NopRemoveTreat(struct ItemObject *a0);
+void EnterTreatState(struct ItemObject *item);
+void BounceTreatOffDog(struct ItemObject *item, Vec3 *pushVec);
+void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct Unk020b114cB *rotation);
+void BounceTreatOffWall(struct ItemObject *item, Vec3 *pushVec);
+void FeedTreatToDog(struct ItemObject *item, s32 dogIndex);
+void UpdateTreatFlight(struct ItemObject *item);
+void UpdateTreatState(struct ItemObject *item);
 
 struct Unk02111dac {
     /* 0 */ struct Unk0214a3d0 *mUnk_00;

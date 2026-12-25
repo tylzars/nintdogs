@@ -9,9 +9,9 @@ data_027c07e0 kind:data(any) addr:0x027c07e0
 gGeBuffer kind:data(any) addr:0x027c0860
 data_027c0b64 kind:data(any) addr:0x027c0b64
 gJointMtxPacket kind:data(any) addr:0x027c0b68
-data_027c0bb0 kind:data(any) addr:0x027c0bb0
-data_027c0bb4 kind:data(any) addr:0x027c0bb4
-data_027c0bb8 kind:data(any) addr:0x027c0bb8
-data_027c0bbc kind:data(any) addr:0x027c0bbc
-data_027c0bc0 kind:data(any) addr:0x027c0bc0
-data_027c0bc4 kind:data(any) addr:0x027c0bc4
+gPrevTimeOfDay kind:data(any) addr:0x027c0bb0
+gLightingMode kind:data(any) addr:0x027c0bb4
+gTimeOfDay kind:data(any) addr:0x027c0bb8
+gEmissionColor kind:data(any) addr:0x027c0bbc
+gClockMinute kind:data(any) addr:0x027c0bc0
+gClockHour kind:data(any) addr:0x027c0bc4
