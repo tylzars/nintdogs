@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020208f4.h"
 
 #define DOG_ITEM_HEIGHT_LOW 0
 #define DOG_ITEM_HEIGHT_MIDDLE 1
@@ -193,3 +194,37 @@ void UpdateDogScatteredViewSpotRunA(struct DogObject *dog);
 void UpdateDogScatteredViewSpotRunForSize(struct DogObject *dog);
 BOOL UpdateDogFollowItem(struct DogObject *dog, s32 stateBase, s32 heightLevel, s32 walkFlags, BOOL useSubAnim,
                          BOOL canRandomState, BOOL setPointTargets, BOOL pullHard, BOOL checkSide);
+
+static inline void SetDogRandomLevelState_inline(struct DogObject *dog) {
+    s32 level;
+
+    level = PickDogRandomLevel(dog);
+    switch (level) {
+        case 0:
+            SetDogState(dog, DOG_STATE_TO_EDGE_WALK);
+            break;
+        case 1:
+            SetDogState(dog, DOG_STATE_TO_EDGE_TROT);
+            break;
+        case 2:
+            SetDogState(dog, DOG_STATE_TO_EDGE_RUN);
+            break;
+        case 3:
+            SetDogState(dog, DOG_STATE_TO_EDGE_RUN_FOR_SIZE);
+            break;
+    }
+}
+
+// Ends the action or trick number 1, if the dog is on it.
+static inline void ClearDogActionOne_inline(struct DogObject *dog) {
+    if (dog->mAction == DOG_ACTION_START_IDLE_TRICK) {
+        ClearDogAction(dog);
+    } else if (IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
+        ClearDogAction(dog);
+    }
+}
+
+static inline void PickDogWeightedState_inline(struct DogObject *dog) {
+    SetDogRandomLevelState_inline(dog);
+    ClearDogActionOne_inline(dog);
+}

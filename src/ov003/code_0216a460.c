@@ -13,16 +13,14 @@ void EnterDogFocusTouchHeadStand(struct DogObject *dog) {
 
 void EnterDogFocusTouchHeadStandA(struct DogObject *dog) {
     s32 animId;
-    s8 *winkKind;
 
     animId = dog->mNextAnimIds[0];
-    winkKind = &dog->mWinkKind;
     if (animId == DOG_ANIM_UP_H) {
         animId = DOG_ANIM_UP_A;
     }
     dog->mNextAnimIds[0] = animId;
     dog->mLookMode = DOG_LOOK_AT_POINT_SLOW;
-    *winkKind = 4;
+    dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     SetDogSlowTurnMotion(dog);
     SetDogCollision100Priority2(dog);
 }
@@ -103,13 +101,11 @@ void EnterDogUntouchedLieRight(struct DogObject *dog) {
 
 static inline void EnterDogUntouchedBellyUp_inline(struct DogObject *dog, s32 animId, s32 trickId) {
     s32 prevState;
-    s32 lookMode;
 
     dog->mNextAnimIds[0] = animId;
     prevState = dog->mPrevState;
-    lookMode =
+    dog->mLookMode =
         prevState == DOG_STATE_TRICK_BELLY_UP_M_TO_RIGHT || prevState == DOG_STATE_TRICK_BELLY_UP_M_TO_LEFT ? 0 : 9;
-    dog->mLookMode = lookMode;
     dog->mSwingKind = DOG_SWING_BY_CONDITION;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);

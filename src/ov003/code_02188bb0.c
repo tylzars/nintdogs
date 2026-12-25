@@ -35,13 +35,10 @@ void UpdateDogFocusTouchHeadFrontStandA(struct DogObject *dog) {
 void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 trickVariant, s32 pressMask) {
     s32 holdMask;
     BOOL isPose8;
-    Vec3 *lookTarget;
-    s32 twistAngle;
     s32 fieldMode;
     s32 condition;
     u16 timeOut;
     s32 holdFrames;
-    s32 stateFrames;
     Vec3 cameraRight;
     Vec3 cameraUp;
     struct DogUntouchedPoseFrameCounts frameCounts;
@@ -67,11 +64,9 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
                            NNS_G3dGlb.mCameraMtx.mRows[2].y);
             dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
             AddScaledVec3(isPose8 ? -0x5000 : 0x5000, &cameraRight, &dog->mLookTargetPos, &dog->mLookTargetPos);
-            lookTarget = &dog->mLookTargetPos;
-            AddScaledVec3(0x1000, &cameraUp, lookTarget, lookTarget);
+            AddScaledVec3(0x1000, &cameraUp, &dog->mLookTargetPos, &dog->mLookTargetPos);
             if (dog->mLookMode != DOG_LOOK_AHEAD) {
-                twistAngle = isPose8 ? 0x6000 : -0x6000;
-                dog->mHeadTwistAngle = twistAngle;
+                dog->mHeadTwistAngle = (isPose8 ? 0x6000 : -0x6000);
             }
             break;
     }
@@ -111,8 +106,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     if (dog->mIsTrickCommanded && IsDogDoingTrickVariant(dog, trickId, trickVariant)) {
         (dog->mTrickHeldFrames)++;
         holdFrames = GetDogTrickHoldFrames(dog);
-        stateFrames = dog->mStateFrames;
-        if (stateFrames <= holdFrames) {
+        if (dog->mStateFrames <= holdFrames) {
             return;
         }
         if (gFieldSetup->mMode == FIELD_MODE_EVENT_DOG) {
@@ -150,7 +144,6 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
         FinishDogTarget(dog);
     }
     SetDogPoseEndState(dog, pose);
-    return;
 }
 
 void UpdateDogUntouchedStand(struct DogObject *dog) {
@@ -194,13 +187,7 @@ void UpdateDogUntouchedBellyUpRight(struct DogObject *dog) {
 void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *point, s32 radiusScale,
                           s32 pointIndex) {
     s32 holdMask;
-    s32 scale;
-    s32 scale2;
     s32 scaleSquared;
-    struct FieldControl *fieldControl;
-    s32 moveY;
-    s32 moveX;
-    s32 oldMoveFrames;
     u32 moveFrames;
     u32 offFrames;
     BOOL isTimedOut;
@@ -212,30 +199,16 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
     holdMask = 7;
     UpdateDogTouchStats(dog, *(s8 *) &pointIndex);
     UpdateDogTapCameraReset(dog, TRUE);
-    scale = GetDogScale(dog);
-    scale2 = GetDogScale(dog);
-    scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
+    scaleSquared = GetDogScaleSquared_inline(dog);
     if (!IsTouchHeldNear(gDogFieldControl, point, MUL_FIXED12_ROUNDED(scaleSquared, radiusScale))) {
         dog->mCounters.mOffPointFrames++;
     } else {
         dog->mCounters.mOffPointFrames = 0;
     }
-    fieldControl = gFieldControl;
-    moveY = fieldControl->mTouchMoveY;
-    moveX = fieldControl->mTouchMoveX;
-    if (moveY <= 0) {
-        moveY = -moveY;
-    }
-    if (moveX <= 0) {
-        moveX = -moveX;
-    }
-    if (moveX + moveY > 2) {
+    if (GetDogTouchMoveSum_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel++;
-    } else {
-        oldMoveFrames = dog->mCounters.mTouchMoveLevel;
-        if (oldMoveFrames != 0) {
-            dog->mCounters.mTouchMoveLevel = oldMoveFrames - 1;
-        }
+    } else if (dog->mCounters.mTouchMoveLevel != 0) {
+        dog->mCounters.mTouchMoveLevel--;
     }
     UpdateDogPoseFace(dog, pose);
     if (dog->mCounters.mOffPointFrames <= 2) {
@@ -339,5 +312,4 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         return;
     }
     TryStartDogCondition2State(dog, pose);
-    return;
 }

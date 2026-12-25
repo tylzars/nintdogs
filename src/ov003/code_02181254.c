@@ -4,7 +4,6 @@
 
 void UpdateDogTimedSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 startFrame, s16 endFrame,
                                  s32 sideSpeed) {
-
     AddDogSideVelocityBetweenFrames(dog, startFrame, endFrame, sideSpeed);
     UpdateDogBodyTouch(dog);
     TurnDogCameraRelative_inline(dog, faceKind);
@@ -16,7 +15,6 @@ void UpdateDogTimedSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextSt
 
 void UpdateDogTwoSideMovesState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 startFrame, s16 endFrame,
                                 s32 sideSpeed, s16 secondStartFrame, s16 secondEndFrame, s32 secondSideSpeed) {
-
     if (!AddDogSideVelocityBetweenFrames(dog, startFrame, endFrame, sideSpeed)) {
         AddDogSideVelocityBetweenFrames(dog, secondStartFrame, secondEndFrame, secondSideSpeed);
     }

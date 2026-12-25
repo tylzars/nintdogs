@@ -3,14 +3,12 @@
 #include "main/code_020208f4.h"
 
 void UpdateDogWaitAfterLearning(struct DogObject *dog) {
-    s32 lookMode;
     u16 roll;
-    struct WanderPoint *source;
+    struct WanderPoint *point;
 
     dog->mStep++;
     if (dog->mStep > 0x12c) {
-        lookMode = dog->mLookMode;
-        switch (lookMode) {
+        switch (dog->mLookMode) {
             case DOG_LOOK_AHEAD:
                 roll = PickRandomBelow_inline(0x3c);
                 if (roll != 0) {
@@ -27,9 +25,9 @@ void UpdateDogWaitAfterLearning(struct DogObject *dog) {
                 }
                 break;
             case DOG_LOOK_AT_POINT:
-                source = GetDogWanderPoint();
-                if (source != NULL) {
-                    GetWanderPointPos(source, &dog->mLookTargetPos);
+                point = GetDogWanderPoint();
+                if (point != NULL) {
+                    GetWanderPointPos(point, &dog->mLookTargetPos);
                 }
                 if (PickRandomBelow_inline(0x64) == 0) {
                     dog->mLookMode = DOG_LOOK_AHEAD;

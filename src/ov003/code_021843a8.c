@@ -12,8 +12,6 @@
 #include "code_02006fd8.h"
 
 void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
-    s32 animOffset;
-
     if (UpdateDogSideHold(dog, 3, side)) {
         if (gFieldControl->mTouchOffsetY < 0xa) {
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (side + DOG_ANIM_OTEL_B));
@@ -38,8 +36,7 @@ void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
         SetSettledDogTrickCandidate(dog, DOG_TRICK_SIT_OTE, 4);
         return;
     }
-    animOffset = dog->mNextAnimIds[0] - DOG_ANIM_OTEL_B;
-    switch (animOffset) {
+    switch (dog->mNextAnimIds[0] - DOG_ANIM_OTEL_B) {
         case 0:
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x1ba);
             dog->mAimModes[0] = DOG_AIM_NONE;
@@ -64,21 +61,14 @@ void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {
 }
 
 void UpdateDogSideHoldByCameraX(struct DogObject *dog, s32 pose, s32 side) {
-    s32 xAxisY;
-    s32 xAxisZ;
-    BOOL passesDotTest;
     Vec3 xAxis;
     Vec3 offset;
 
     if (UpdateDogSideHold(dog, pose, side)) {
-        xAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-        xAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-        xAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-        xAxis.y = xAxisY;
-        xAxis.z = xAxisZ;
+        SetVec3_inline(&xAxis, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                       NNS_G3dGlb.mCameraMtx.mRows[2].x);
         VEC_Subtract(&dog->mWaistPos, &dog->mHandPos[(s16) side], &offset);
-        passesDotTest = side != 0 ? IsDotPositive(&xAxis, &offset) == 0 : IsDotPositive(&xAxis, &offset);
-        if (passesDotTest) {
+        if (side != 0 ? !IsDotPositive(&xAxis, &offset) : IsDotPositive(&xAxis, &offset)) {
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (DOG_ANIM_LIER_BLH_QUICK_BLEND - side));
             return;
         }
@@ -214,24 +204,15 @@ void UpdateDogTouchLeftFootStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogTouchLeftFootSit(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, dog->mStateFrames > 0x28);
 }
 
 void UpdateDogTouchLeftFootDown(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, dog->mStateFrames > 0x28);
 }
 
 void UpdateDogTouchLeftFootLieLeft(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, DOG_POSE_LIE_L, 0x57, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_L, 0x57, dog->mStateFrames > 0x28);
 }
 
 void UpdateDogTouchLeftFootLieRight(struct DogObject *dog) {
@@ -275,17 +256,11 @@ void UpdateDogTouchRightFootStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogTouchRightFootSit(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, dog->mStateFrames > 0x28);
 }
 
 void UpdateDogTouchRightFootDown(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, dog->mStateFrames > 0x28);
 }
 
 void UpdateDogTouchRightFootLieLeft(struct DogObject *dog) {
@@ -297,10 +272,7 @@ void UpdateDogTouchRightFootLieLeft(struct DogObject *dog) {
 }
 
 void UpdateDogTouchRightFootLieRight(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x28;
-    UpdateDogPoseState(dog, DOG_POSE_LIE_R, 0x2f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_R, 0x2f, dog->mStateFrames > 0x28);
 }
 
 void UpdateDogTouchRightFootBellyUpLeft(struct DogObject *dog) {
@@ -320,121 +292,25 @@ void UpdateDogTouchRightFootBellyUpRight(struct DogObject *dog) {
 }
 
 void UpdateDogSettleBowStand(struct DogObject *dog) {
-    BOOL isAnimEnd;
-    s32 touchedSpot;
-
-    isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
-    touchedSpot = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedSpot != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    if (!isAnimEnd) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_UNTOUCHED_STAND);
+    UpdateDogSettleBow_inline(dog, IsDogLayerAnimAtEnd(dog, 1), 0xec);
 }
 
 void UpdateDogSettleBowStandA(struct DogObject *dog) {
-    BOOL isAnimEnd;
-    s32 touchedSpot;
-
-    isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
-    touchedSpot = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedSpot != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    if (!isAnimEnd) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_A);
+    UpdateDogSettleBow_inline(dog, IsDogLayerAnimAtEnd(dog, 1), 0xed);
 }
 
 void UpdateDogSettleBowStandB(struct DogObject *dog) {
-    BOOL isAnimEnd;
-    s32 touchedSpot;
-
-    isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
-    touchedSpot = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedSpot != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    if (!isAnimEnd) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_UNTOUCHED_STAND_B);
+    UpdateDogSettleBow_inline(dog, IsDogLayerAnimAtEnd(dog, 1), 0xee);
 }
 
 void UpdateDogSettleBowSit(struct DogObject *dog) {
-    BOOL isAnimEnd;
-    s32 touchedSpot;
-
-    isAnimEnd = IsDogAnimAtEnd(dog);
-    touchedSpot = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedSpot != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    if (!isAnimEnd) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_UNTOUCHED_SIT);
+    UpdateDogSettleBow_inline(dog, IsDogAnimAtEnd(dog), 0xef);
 }
 
 void UpdateDogSettleBowDown(struct DogObject *dog) {
-    BOOL isAnimEnd;
-    s32 touchedSpot;
-
-    isAnimEnd = IsDogLayerAnimAtEnd(dog, 1);
-    touchedSpot = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedSpot != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    if (!isAnimEnd) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_UNTOUCHED_DOWN);
+    UpdateDogSettleBow_inline(dog, IsDogLayerAnimAtEnd(dog, 1), 0xf0);
 }
 
 void UpdateDogSettleBowLieLeft(struct DogObject *dog) {
-    BOOL isAnimEnd;
-    s32 touchedSpot;
-
-    isAnimEnd = IsDogAnimAtEnd(dog);
-    touchedSpot = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedSpot != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    if (!isAnimEnd) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_UNTOUCHED_LIE_LEFT);
+    UpdateDogSettleBow_inline(dog, IsDogAnimAtEnd(dog), DOG_STATE_UNTOUCHED_LIE_LEFT);
 }

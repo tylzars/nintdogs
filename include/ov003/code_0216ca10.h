@@ -1,5 +1,9 @@
 #pragma once
 
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
+#include "code_020a7924.h"
+
 struct DogObject;
 
 void EnterDogWaitByItem(struct DogObject *dog);
@@ -39,3 +43,28 @@ void EnterDogTugItemUpC(struct DogObject *dog);
 void EnterDogTugItemUpWalkLeft(struct DogObject *dog);
 void EnterDogTugItemUpWalkRight(struct DogObject *dog);
 void EnterDogBowlEatA(struct DogObject *dog);
+
+// eating from a bowl: remembers the item and caps the two needs it fills
+static inline void EnterDogBowlEat_inline(struct DogObject *dog) {
+    struct ItemObject *item;
+    s32 itemKind;
+
+    SetDogTurnMotion200Decay668(dog);
+    SetDogCurrentSpeeds(dog);
+    SetDogCollisionRadius190(dog);
+    item = GetDogTargetItem(dog);
+    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_FOOD) {
+        itemKind = item->mStatus.mKind;
+        SetDogSavePending(dog);
+        dog->mSaveData->mLastItemId = itemKind;
+        if (GetDogStat(dog, DOG_STAT_HUNGER) <= 0x7d0) {
+            return;
+        }
+        SetDogStat(dog, DOG_STAT_HUNGER, 0x7d0);
+    } else {
+        if (GetDogStat(dog, DOG_STAT_THIRST) <= 0x3e8) {
+            return;
+        }
+        SetDogStat(dog, DOG_STAT_THIRST, 0x3e8);
+    }
+}

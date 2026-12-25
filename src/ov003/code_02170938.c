@@ -4,51 +4,18 @@
 #include "code_02006fd8.h"
 
 void UpdateDogLessonNotYetSleepRightB(struct DogObject *dog) {
-    BOOL done;
-    s32 state;
-
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_SLEEP_RIGHT_B, DOG_ANIM_ID_UNSET, 0x2000);
-    state = dog->mState;
-    if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
-        return;
-    }
-    if (!done) {
-        return;
-    }
-    RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, DOG_STATE_SLEEP_RIGHT_B);
+    UpdateDogNotYetLessonPose_inline(dog, DOG_STATE_LESSON_LEARNED_SLEEP_RIGHT_B, DOG_ANIM_ID_UNSET, 0x2000,
+                                     DOG_STATE_SLEEP_RIGHT_B);
 }
 
 void UpdateDogLessonNotYetBellyUpLeft(struct DogObject *dog) {
-    BOOL done;
-    s32 state;
-
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_BELLY_UP_LEFT, DOG_ANIM_AOML_A_QUICKER_BLEND, 0x8000);
-    state = dog->mState;
-    if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
-        return;
-    }
-    if (!done) {
-        return;
-    }
-    RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, DOG_STATE_BELLY_UP_LEFT_A);
+    UpdateDogNotYetLessonPose_inline(dog, DOG_STATE_LESSON_LEARNED_BELLY_UP_LEFT, DOG_ANIM_AOML_A_QUICKER_BLEND, 0x8000,
+                                     DOG_STATE_BELLY_UP_LEFT_A);
 }
 
 void UpdateDogLessonNotYetBellyUpRight(struct DogObject *dog) {
-    BOOL done;
-    s32 state;
-
-    done = UpdateDogLessonPose(dog, DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT, DOG_ANIM_AOMR_A_QUICK_BLEND, 0x8000);
-    state = dog->mState;
-    if (state >= DOG_STATE_LESSON_LEARNED_STAND && state <= DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT) {
-        return;
-    }
-    if (!done) {
-        return;
-    }
-    RequestDogCameraView2_inline(dog);
-    SetDogStateByTrick_inline(dog, DOG_STATE_BELLY_UP_RIGHT_A);
+    UpdateDogNotYetLessonPose_inline(dog, DOG_STATE_LESSON_LEARNED_BELLY_UP_RIGHT, DOG_ANIM_AOMR_A_QUICK_BLEND, 0x8000,
+                                     DOG_STATE_BELLY_UP_RIGHT_A);
 }
 
 void UpdateDogLessonFailedStand(struct DogObject *dog) {

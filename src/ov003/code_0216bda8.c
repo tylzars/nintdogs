@@ -1,4 +1,5 @@
 #include "ov003/code_0216bda8.h"
+#include "ov003/code_0216ca10.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
@@ -8,28 +9,8 @@
 #include "code_020748c0.h"
 
 void EnterDogBowlEatB(struct DogObject *dog) {
-    struct ItemObject *item;
-    s32 itemKind;
-
     dog->mNextAnimIds[0] = DOG_ANIM_EAT_B;
-    SetDogTurnMotion200Decay668(dog);
-    SetDogCurrentSpeeds(dog);
-    SetDogCollisionRadius190(dog);
-    item = GetDogTargetItem(dog);
-    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_FOOD) {
-        itemKind = item->mStatus.mKind;
-        SetDogSavePending(dog);
-        dog->mSaveData->mLastItemId = itemKind;
-        if (GetDogStat(dog, DOG_STAT_HUNGER) <= 0x7d0) {
-            return;
-        }
-        SetDogStat(dog, DOG_STAT_HUNGER, 0x7d0);
-    } else {
-        if (GetDogStat(dog, DOG_STAT_THIRST) <= 0x3e8) {
-            return;
-        }
-        SetDogStat(dog, DOG_STAT_THIRST, 0x3e8);
-    }
+    EnterDogBowlEat_inline(dog);
 }
 
 void EnterDogBowlTouchedSitDown(struct DogObject *dog) {
@@ -131,28 +112,22 @@ void EnterDogRopeItemRunHopLeft(struct DogObject *dog) {
 }
 
 void EnterDogRopeItemJumpA(struct DogObject *dog) {
-    s32 bodySize;
-
     dog->mNextAnimIds[0] = DOG_ANIM_JUMP_A_MIDWAY;
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogSpeed20Motion(dog);
     SetDogCollision80Priority1(dog);
     AddDogToFrontRow(dog);
-    bodySize = GetDogBodySize(dog);
-    dog->mGravity = MUL_FIXED12_ROUNDED(bodySize, -0x50);
+    dog->mGravity = MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x50);
     dog->mVelocity.y = -(dog->mGravity << 4);
 }
 
 void EnterDogRopeItemHopH(struct DogObject *dog) {
-    s32 bodySize;
-
     dog->mNextAnimIds[0] = DOG_ANIM_HOP_H_COPY;
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogSpeed20Motion(dog);
     SetDogCollision80Priority1(dog);
     AddDogToFrontRow(dog);
-    bodySize = GetDogBodySize(dog);
-    dog->mGravity = MUL_FIXED12_ROUNDED(bodySize, -0x54);
+    dog->mGravity = MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x54);
     dog->mVelocity.y = dog->mGravity * -0xc;
 }
 
@@ -178,25 +153,19 @@ void EnterDogRopeItemCrawlStart(struct DogObject *dog) {
 }
 
 void EnterDogRopeItemSlipA(struct DogObject *dog) {
-    s32 inverseScale;
-
     dog->mNextAnimIds[0] = DOG_ANIM_SLIP_B;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotionSlow(dog);
     SetDogWideCollisionPriority1(dog);
-    inverseScale = InvertUnlessZero(GetDogScale(dog));
-    dog->mGravity = MUL_FIXED12_ROUNDED(inverseScale, -0xc0);
+    dog->mGravity = MUL_FIXED12_ROUNDED(InvertUnlessZero(GetDogScale(dog)), -0xc0);
 }
 
 void EnterDogRopeItemSlipB(struct DogObject *dog) {
-    s32 inverseScale;
-
     dog->mNextAnimIds[0] = DOG_ANIM_SLIP_B_COPY;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotionSlow(dog);
     SetDogWideCollisionPriority1(dog);
-    inverseScale = InvertUnlessZero(GetDogScale(dog));
-    dog->mGravity = MUL_FIXED12_ROUNDED(inverseScale, -0xc0);
+    dog->mGravity = MUL_FIXED12_ROUNDED(InvertUnlessZero(GetDogScale(dog)), -0xc0);
 }
 
 void EnterDogRopeItemSlipEnd(struct DogObject *dog) {
@@ -287,55 +256,42 @@ void EnterDogCarryTrophyToSpot(struct DogObject *dog) {
 
 void SetDogRandomNearTargets(struct DogObject *dog) {
     s32 sideSteps;
-    Vec3 *moveTarget;
-    Vec3 *faceTarget;
     Vec3 axis;
 
     sideSteps = PickRandomBelow_inline(0x5a) + 0x1e;
     if (PickRandomBelow_inline(2) != 0) {
         sideSteps = -sideSteps;
     }
-    axis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    axis.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    axis.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    SetVec3_inline(&axis, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
     AddScaledVec3(sideSteps * 0x29, &axis, &dog->mPos, &dog->mMoveTargetPos);
-    AddScaledVec3(sideSteps * 0xfffffe66, &axis, &dog->mPos, &dog->mFaceTargetPos);
-    moveTarget = &dog->mMoveTargetPos;
-    axis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    axis.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    axis.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    AddScaledVec3(0x1806, &axis, moveTarget, moveTarget);
-    faceTarget = &dog->mFaceTargetPos;
-    AddScaledVec3(0xf03c, &axis, faceTarget, faceTarget);
+    AddScaledVec3(sideSteps * -0x19a, &axis, &dog->mPos, &dog->mFaceTargetPos);
+    SetVec3_inline(&axis, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].z);
+    AddScaledVec3(0x1806, &axis, &dog->mMoveTargetPos, &dog->mMoveTargetPos);
+    AddScaledVec3(0xf03c, &axis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
 }
 
 void SetDogRandomFarTargets(struct DogObject *dog) {
     s32 sideSteps;
-    Vec3 *moveTarget;
-    Vec3 *faceTarget;
     Vec3 axis;
 
     sideSteps = PickRandomBelow_inline(0x14) + 0x32;
     if (PickRandomBelow_inline(2) != 0) {
         sideSteps = -sideSteps;
     }
-    axis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    axis.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    axis.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    SetVec3_inline(&axis, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
     AddScaledVec3(sideSteps * 0x29, &axis, &dog->mPos, &dog->mMoveTargetPos);
-    AddScaledVec3(sideSteps * 0xfffffe66, &axis, &dog->mPos, &dog->mFaceTargetPos);
-    moveTarget = &dog->mMoveTargetPos;
-    axis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    axis.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    axis.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    AddScaledVec3(0xffffe7fa, &axis, moveTarget, moveTarget);
-    faceTarget = &dog->mFaceTargetPos;
-    AddScaledVec3(0xffff0fc4, &axis, faceTarget, faceTarget);
+    AddScaledVec3(sideSteps * -0x19a, &axis, &dog->mPos, &dog->mFaceTargetPos);
+    SetVec3_inline(&axis, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].z);
+    AddScaledVec3(-0x1806, &axis, &dog->mMoveTargetPos, &dog->mMoveTargetPos);
+    AddScaledVec3(-0xf03c, &axis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
 }
 
 void SetDogRandomNearFaceTarget(struct DogObject *dog) {
     s32 sideSteps;
-    Vec3 *faceTarget;
     Vec3 right;
     Vec3 look;
 
@@ -343,14 +299,11 @@ void SetDogRandomNearFaceTarget(struct DogObject *dog) {
     if (PickRandomBelow_inline(2) != 0) {
         sideSteps = -sideSteps;
     }
-    right.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    right.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    right.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    look.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    look.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    look.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    SetVec3_inline(&right, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
+    SetVec3_inline(&look, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].z);
     SetDogMoveTargetToPos(dog);
     AddScaledVec3(sideSteps * 0x19a, &right, &dog->mPos, &dog->mFaceTargetPos);
-    faceTarget = &dog->mFaceTargetPos;
-    AddScaledVec3(0xf03c, &look, faceTarget, faceTarget);
+    AddScaledVec3(0xf03c, &look, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
 }

@@ -1,4 +1,5 @@
 #include "ov003/code_02189794.h"
+#include "ov003/code_021734f8.h"
 #include "code_020681f8.h"
 #include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
@@ -61,7 +62,6 @@ static inline u16 PickRubFaceRandom_inline(s32 range) {
 BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 mouthRange, u16 mouthBase) {
     u32 moveFrames;
     BOOL isRubbed;
-    s32 mouthAnimId;
 
     moveFrames = dog->mCounters.mTouchMoveLevel;
     isRubbed = FALSE;
@@ -69,8 +69,7 @@ BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 
         SetDogNextAnim(dog, DOG_ANIM_SLOT_EAR,
                        (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + DOG_EAR_ANIM_EARL_A));
         dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
-        mouthAnimId = dog->mNextAnimIds[2];
-        switch (mouthAnimId) {
+        switch (dog->mNextAnimIds[2]) {
             case DOG_MOUTH_ANIM_MOUTH_B:
             case DOG_MOUTH_ANIM_MOUTH_C:
             case DOG_MOUTH_ANIM_MOUTH_D:
@@ -136,10 +135,7 @@ BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 
 }
 
 void UpdateDogPoseFace(struct DogObject *dog, s32 pose) {
-    s32 condition;
-
-    condition = dog->mConditionKind;
-    switch (condition) {
+    switch (dog->mConditionKind) {
         case DOG_CONDITION_SLEEPY:
             if (UpdateDogRubFace(dog, pose, 0x3c, 0xc8, 2)) {
                 return;
@@ -181,10 +177,7 @@ void UpdateDogPoseFace(struct DogObject *dog, s32 pose) {
 }
 
 void UpdateDogFaceAndLook(struct DogObject *dog) {
-    s32 condition;
-
-    condition = dog->mConditionKind;
-    switch (condition) {
+    switch (dog->mConditionKind) {
         case DOG_CONDITION_SLEEPY:
             dog->mLookTargetPos = dog->mFaceTargetPos;
             dog->mSwingKind = DOG_SWING_BY_CONDITION;
@@ -230,37 +223,18 @@ void StartDogFocus(struct DogObject *dog) {
 }
 
 void UpdateDogFocusTouch(struct DogObject *dog) {
-    s32 rightY;
-    s32 rightZ;
     struct FieldControl *dogControl;
-    Vec3 *offsetPtr;
-    Vec3 *cameraPosPtr;
-    Vec3 *lookTarget;
-    s32 scale;
-    s32 scale2;
-    s32 scaleSquared;
-    struct FieldControl *fieldControl;
-    s32 moveY;
-    s32 moveX;
-    s32 oldMoveFrames;
-    s32 level;
     Vec3 cameraRight;
     Vec3 touchOffset;
     Vec3 cameraPos;
 
-    rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     dogControl = gDogFieldControl;
-    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraRight.y = rightY;
-    cameraRight.z = rightZ;
+    SetVec3_inline(&cameraRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
     GetTouchPointFacingCamera(dogControl, &touchOffset, &dog->mHeadPos);
-    offsetPtr = &touchOffset;
-    VEC_Subtract(offsetPtr, &dog->mHeadPos, offsetPtr);
-    cameraPosPtr = &cameraPos;
-    lookTarget = &dog->mLookTargetPos;
-    (*cameraPosPtr) = gFieldControl->mCamera->mCamera.mPos;
-    AddScaledVec3(0x3000, &touchOffset, cameraPosPtr, lookTarget);
+    VEC_Subtract(&touchOffset, &dog->mHeadPos, &touchOffset);
+    cameraPos = gFieldControl->mCamera->mCamera.mPos;
+    AddScaledVec3(0x3000, &touchOffset, &cameraPos, &dog->mLookTargetPos);
     dog->mLookTargetPos.y += touchOffset.y * 3 - 0x5000;
     if (VEC_DotProduct(&touchOffset, &cameraRight) > 0) {
         dog->mHeadTwistAngle = 0xf400;
@@ -268,30 +242,16 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
         dog->mHeadTwistAngle = 0xc00;
     }
     UpdateDogTapCameraReset(dog, TRUE);
-    scale = GetDogScale(dog);
-    scale2 = GetDogScale(dog);
-    scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
-    if (!IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x1004))) {
+    if (!IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,
+                         MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x1004))) {
         dog->mCounters.mOffPointFrames++;
     } else {
         dog->mCounters.mOffPointFrames = 0;
     }
-    fieldControl = gFieldControl;
-    moveY = fieldControl->mTouchMoveY;
-    moveX = fieldControl->mTouchMoveX;
-    if (moveY <= 0) {
-        moveY = -moveY;
-    }
-    if (moveX <= 0) {
-        moveX = -moveX;
-    }
-    if (moveX + moveY > 2) {
+    if (GetDogTouchMoveSum_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel++;
-    } else {
-        oldMoveFrames = dog->mCounters.mTouchMoveLevel;
-        if (oldMoveFrames != 0) {
-            dog->mCounters.mTouchMoveLevel = oldMoveFrames - 1;
-        }
+    } else if (dog->mCounters.mTouchMoveLevel != 0) {
+        dog->mCounters.mTouchMoveLevel--;
     }
     TurnDogToCamera(dog);
     if (dog->mCounters.mOffPointFrames <= 2) {
@@ -306,29 +266,7 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
     }
     if (ShouldDogStopAttending(dog)) {
         CancelFocusDogReservation(dog->mDogIndex);
-        level = PickDogRandomLevel(dog);
-        switch (level) {
-            case 0:
-                SetDogState(dog, DOG_STATE_TO_EDGE_WALK);
-                break;
-            case 1:
-                SetDogState(dog, DOG_STATE_TO_EDGE_TROT);
-                break;
-            case 2:
-                SetDogState(dog, DOG_STATE_TO_EDGE_RUN);
-                break;
-            case 3:
-                SetDogState(dog, DOG_STATE_TO_EDGE_RUN_FOR_SIZE);
-                break;
-        }
-        if (dog->mAction == DOG_ACTION_START_IDLE_TRICK) {
-            ClearDogAction(dog);
-            return;
-        }
-        if (!IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
-            return;
-        }
-        ClearDogAction(dog);
+        PickDogWeightedState_inline(dog);
         return;
     }
     if (IsAnotherDogFocused(dog)) {

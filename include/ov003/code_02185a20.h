@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ov003/code_02189794.h"
+
 #include "types.h"
 
 struct DogObject;
@@ -34,3 +36,25 @@ void UpdateDogRightPawTappedBellyUpLeft(struct DogObject *dog);
 void UpdateDogRightPawTappedBellyUpRight(struct DogObject *dog);
 void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 variant, s32 pressMask, s32 holdMask,
                          s32 side, s16 startFrame, s16 startAnimId, s16 endAnimId);
+
+static inline void UpdateDogNecomaneHold_inline(struct DogObject *dog, s32 pose, s32 nextState) {
+    BOOL isPicked;
+    BOOL isTouchState;
+
+    isPicked = FALSE;
+    if (dog->mStateFrames > 0x3c) {
+        if (PickRandomBelow_inline(0x1e) == 0) {
+            isPicked = TRUE;
+        }
+    }
+    IncrementDogTrickHeldFrames(dog);
+    UpdateDogTouchCursor_inline(dog);
+    isTouchState = SetDogTouchActionState(dog, pose) ? TRUE : TryStartDogTouchState(dog, pose, 0x1f, 0) != 0;
+    if (isTouchState) {
+        return;
+    }
+    if (!isPicked) {
+        return;
+    }
+    SetDogState(dog, nextState);
+}

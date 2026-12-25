@@ -93,16 +93,9 @@ void UpdateDogTrickBellyUpRightK(struct DogObject *dog) {
 }
 
 void UpdateDogTrickJumpF(struct DogObject *dog) {
-    s32 firstSize;
-    s32 secondSize;
-    s32 thirdSize;
-
-    firstSize = GetDogBodySize(dog);
-    if (!AddDogFrontVelocityUpToFrame(dog, 0xc, MUL_FIXED12_ROUNDED(firstSize, 0xaf))) {
-        secondSize = GetDogBodySize(dog);
-        if (!AddDogFrontVelocityBetweenFrames(dog, 0xc, 0x31, MUL_FIXED12_ROUNDED(secondSize, -0x1d8))) {
-            thirdSize = GetDogBodySize(dog);
-            AddDogFrontVelocityBetweenFrames(dog, 0x31, 0x49, MUL_FIXED12_ROUNDED(thirdSize, 0x69));
+    if (!AddDogFrontVelocityUpToFrame(dog, 0xc, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0xaf))) {
+        if (!AddDogFrontVelocityBetweenFrames(dog, 0xc, 0x31, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x1d8))) {
+            AddDogFrontVelocityBetweenFrames(dog, 0x31, 0x49, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x69));
         }
     }
     IncrementDogTrickHeldFrames(dog);

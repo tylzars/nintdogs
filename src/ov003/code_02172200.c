@@ -12,11 +12,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
     BOOL stateChanged;
     s32 reactionFrames;
     s32 framesLeft;
-    s32 scale;
     s32 slot;
-    s32 scaleA;
-    s32 scaleB;
-    s32 scaleSq;
     Vec3 point;
 
     done = dog->mStep != 0 && dog->mStateFrames > 0x78;
@@ -60,8 +56,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
     } else {
         point = dog->mEventVector;
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-            scale = GetDogScale(dog);
-            if (IsTouchHeldNear(gDogFieldControl, &point, MUL_FIXED12_ROUNDED_S64(scale, 0xcd0))) {
+            if (IsTouchHeldNear(gDogFieldControl, &point, MUL_FIXED12_ROUNDED_S64(GetDogScale(dog), 0xcd0))) {
                 slot = FindDogEmitterSlot(dog, 0x13, 0);
                 GetTouchPointFacingCamera(gDogFieldControl, &point, &point);
                 dog->mEventVector = point;
@@ -75,14 +70,12 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
                     DeleteDogEmitterByResource(dog, 0x4c, DOG_EMITTER_ANCHOR_WORLD);
                     DeleteDogEmitterByResource(dog, 0x4d, DOG_EMITTER_ANCHOR_WORLD);
                     DeleteDogEmitterByResource(dog, 0x4e, DOG_EMITTER_ANCHOR_WORLD);
-                    CreateDogSizedEmitter(dog, 0x13, DOG_EMITTER_ANCHOR_WORLD, &point, 1);
+                    CreateDogSizedEmitter(dog, 0x13, DOG_EMITTER_ANCHOR_WORLD, &point, TRUE);
                 }
-                scaleA = GetDogScale(dog);
-                scaleB = GetDogScale(dog);
-                scaleSq = MUL_FIXED12_ROUNDED_S64(scaleB, scaleA);
-                if (IsTouchHeldNear(gDogFieldControl, &dog->mMouthPos, MUL_FIXED12_ROUNDED_S64(scaleSq, 0x19a))) {
+                if (IsTouchHeldNear(gDogFieldControl, &dog->mMouthPos,
+                                    MUL_FIXED12_ROUNDED_S64(GetDogScaleSquared_inline(dog), 0x19a))) {
                     DeleteDogEmitterByResource(dog, 0x13, DOG_EMITTER_ANCHOR_WORLD);
-                    CreateDogSizedEmitter(dog, 0x12, DOG_EMITTER_ANCHOR_MOUTH, NULL, 1);
+                    CreateDogSizedEmitter(dog, 0x12, DOG_EMITTER_ANCHOR_MOUTH, NULL, TRUE);
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0xd);
                     dog->mStateValue = 0x5a;
                 }
@@ -116,7 +109,6 @@ BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 ent
                        s16 minStateFrames) {
     s32 anim;
     BOOL done;
-    s32 frames;
 
     anim = dog->mNextAnimIds[layer];
     done = FALSE;
@@ -129,8 +121,7 @@ BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 ent
             SetDogNextAnim(dog, layer, heldAnimB);
         }
     } else if (heldAnimA == anim || heldAnimB == anim) {
-        frames = dog->mStateFrames;
-        if (frames > minStateFrames) {
+        if (dog->mStateFrames > minStateFrames) {
             done = TRUE;
         }
     }

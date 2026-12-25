@@ -4,6 +4,7 @@
 #include "code_020a54c0.h"
 #include "itcm/code_01ff8058.h"
 #include "ov003/code_0217fa7c.h"
+#include "ov003/code_02185a20.h"
 #include "ov003/code_02187360.h"
 #include "ov003/code_02189794.h"
 #include "registers.h"
@@ -43,40 +44,22 @@ void UpdateDogFungOrUpBellyUpRight(struct DogObject *dog) {
 }
 
 void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) {
-    struct FieldControl *view;
-    s32 moveY;
-    s32 moveX;
-    s32 moveTimer;
     s32 index;
     s32 offsetY;
     s32 offsetZ;
     s32 offsetX;
     s32 distanceSquared;
-    s32 scale;
     s32 radius;
-    s32 lookScale;
     Vec3 cameraDir;
     Vec3 offset;
 
     AddDogStat(dog, 5, 0xa);
     UpdateDogTapCameraReset(dog, TRUE);
     dog->mCounters.mOffPointFrames = 0;
-    view = gFieldControl;
-    moveY = view->mTouchMoveY;
-    moveX = view->mTouchMoveX;
-    if (moveY <= 0) {
-        moveY = -moveY;
-    }
-    if (moveX <= 0) {
-        moveX = -moveX;
-    }
-    if (moveX + moveY > 2) {
+    if (GetDogTouchMoveSum_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel = 0xc;
-    } else {
-        moveTimer = dog->mCounters.mTouchMoveLevel;
-        if (moveTimer != 0) {
-            dog->mCounters.mTouchMoveLevel = moveTimer - 1;
-        }
+    } else if (dog->mCounters.mTouchMoveLevel != 0) {
+        dog->mCounters.mTouchMoveLevel--;
     }
     UpdateDogFaceAndLook(dog);
     dog->mCursorKind = DOG_CURSOR_TOUCH;
@@ -89,13 +72,11 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
     offsetX = offset.x;
     distanceSquared = MUL_FIXED12_ROUNDED(offsetZ, offsetZ) +
                       (MUL_FIXED12_ROUNDED(offsetX, offsetX) + MUL_FIXED12_ROUNDED(offsetY, offsetY));
-    scale = GetDogScale(dog);
-    radius = MUL_FIXED12_ROUNDED(scale, 0x19a0);
+    radius = MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x19a0);
     if (distanceSquared < MUL_FIXED12_ROUNDED(radius, radius)) {
         AddScaledVec3(FX_Div(radius, FX_Sqrt(distanceSquared)), &offset, &dog->mHeadPos, &dog->mEarDragPoints[index]);
     }
-    lookScale = GetDogScale(dog);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(lookScale, -0x280a), &cameraDir, &dog->mPos, &offset);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(GetDogScale(dog), -0x280a), &cameraDir, &dog->mPos, &offset);
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &offset);
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0 ||
         !IsTouchHeldNear(
@@ -202,214 +183,48 @@ void UpdateDogEarDragRightBellyUpRight(struct DogObject *dog) {
     UpdateDogPoseEarDragState(dog, DOG_POSE_BELLY_UP_R, 1);
 }
 
-void UpdateDogNecomaneLeftStandAStart(struct DogObject *dog) {
-    BOOL frameReached;
-    s32 touchedPoint;
-    BOOL reacted;
+static inline void UpdateDogNecomaneStart_inline(struct DogObject *dog, s32 frame, s32 pose, s32 nextState) {
+    BOOL isFrameReached;
 
-    frameReached = IsDogAnimFrameAtLeast(dog, 7);
-    touchedPoint = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedPoint);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedPoint != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
-    if (reacted) {
+    isFrameReached = IsDogAnimFrameAtLeast(dog, frame);
+    UpdateDogTouchCursor_inline(dog);
+    if (SetDogTouchActionState(dog, pose) ? TRUE : TryStartDogTouchState(dog, pose, 0x1f, 0) != 0) {
         return;
     }
-    if (!frameReached) {
+    if (!isFrameReached) {
         return;
     }
-    SetDogState(dog, DOG_STATE_NECOMANE_LEFT_STAND_A);
+    SetDogState(dog, nextState);
+}
+
+void UpdateDogNecomaneLeftStandAStart(struct DogObject *dog) {
+    UpdateDogNecomaneStart_inline(dog, 7, 1, 0x167);
 }
 
 void UpdateDogNecomaneRightStandAStart(struct DogObject *dog) {
-    BOOL frameReached;
-    s32 touchedPoint;
-    BOOL reacted;
-
-    frameReached = IsDogAnimFrameAtLeast(dog, 7);
-    touchedPoint = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedPoint);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedPoint != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
-    if (reacted) {
-        return;
-    }
-    if (!frameReached) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_NECOMANE_RIGHT_STAND_A);
+    UpdateDogNecomaneStart_inline(dog, 7, 1, 0x168);
 }
 
 void UpdateDogNecomaneLeftSitStart(struct DogObject *dog) {
-    BOOL frameReached;
-    s32 touchedPoint;
-    BOOL reacted;
-
-    frameReached = IsDogAnimFrameAtLeast(dog, 7);
-    touchedPoint = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedPoint);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedPoint != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    reacted = SetDogTouchActionState(dog, 3) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_SIT, 0x1f, 0) != 0;
-    if (reacted) {
-        return;
-    }
-    if (!frameReached) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_NECOMANE_LEFT_SIT);
+    UpdateDogNecomaneStart_inline(dog, 7, 3, 0x169);
 }
 
 void UpdateDogNecomaneRightSitStart(struct DogObject *dog) {
-    BOOL frameReached;
-    s32 touchedPoint;
-    BOOL reacted;
-
-    frameReached = IsDogAnimFrameAtLeast(dog, 7);
-    touchedPoint = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedPoint);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedPoint != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    reacted = SetDogTouchActionState(dog, 3) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_SIT, 0x1f, 0) != 0;
-    if (reacted) {
-        return;
-    }
-    if (!frameReached) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_NECOMANE_RIGHT_SIT);
+    UpdateDogNecomaneStart_inline(dog, 7, 3, 0x16a);
 }
 
 void UpdateDogNecomaneLeftDownStart(struct DogObject *dog) {
-    BOOL frameReached;
-    s32 touchedPoint;
-    BOOL reacted;
-
-    frameReached = IsDogAnimFrameAtLeast(dog, 4);
-    touchedPoint = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedPoint);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedPoint != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    reacted = SetDogTouchActionState(dog, 4) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_DOWN, 0x1f, 0) != 0;
-    if (reacted) {
-        return;
-    }
-    if (!frameReached) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_NECOMANE_LEFT_DOWN);
+    UpdateDogNecomaneStart_inline(dog, 4, 4, 0x16b);
 }
 
 void UpdateDogNecomaneRightDownStart(struct DogObject *dog) {
-    BOOL frameReached;
-    s32 touchedPoint;
-    BOOL reacted;
-
-    frameReached = IsDogAnimFrameAtLeast(dog, 4);
-    touchedPoint = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedPoint);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedPoint != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    reacted = SetDogTouchActionState(dog, 4) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_DOWN, 0x1f, 0) != 0;
-    if (reacted) {
-        return;
-    }
-    if (!frameReached) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_NECOMANE_RIGHT_DOWN);
+    UpdateDogNecomaneStart_inline(dog, 4, 4, 0x16c);
 }
 
 void UpdateDogNecomaneLeftStandA(struct DogObject *dog) {
-    BOOL chanceHit;
-    s32 touchedPoint;
-    BOOL reacted;
-
-    chanceHit = FALSE;
-    if (dog->mStateFrames > 0x3c) {
-        if (PickRandomBelow_inline(0x1e) == 0) {
-            chanceHit = TRUE;
-        }
-    }
-    IncrementDogTrickHeldFrames(dog);
-    touchedPoint = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedPoint);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedPoint != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
-    if (reacted) {
-        return;
-    }
-    if (!chanceHit) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_NECOMANE_LEFT_STAND_A_END);
+    UpdateDogNecomaneHold_inline(dog, 1, 0x16d);
 }
 
 void UpdateDogNecomaneRightStandA(struct DogObject *dog) {
-    BOOL chanceHit;
-    s32 touchedPoint;
-    BOOL reacted;
-
-    chanceHit = FALSE;
-    if (dog->mStateFrames > 0x3c) {
-        if (PickRandomBelow_inline(0x1e) == 0) {
-            chanceHit = TRUE;
-        }
-    }
-    IncrementDogTrickHeldFrames(dog);
-    touchedPoint = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedPoint);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedPoint != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    reacted = SetDogTouchActionState(dog, 1) ? TRUE : TryStartDogTouchState(dog, DOG_POSE_STAND_A, 0x1f, 0) != 0;
-    if (reacted) {
-        return;
-    }
-    if (!chanceHit) {
-        return;
-    }
-    SetDogState(dog, DOG_STATE_NECOMANE_RIGHT_STAND_A_END);
+    UpdateDogNecomaneHold_inline(dog, DOG_POSE_STAND_A, DOG_STATE_NECOMANE_RIGHT_STAND_A_END);
 }

@@ -17,79 +17,41 @@ void UpdateDogTouchWaistStandBToStand(struct DogObject *dog) {
     UpdateDogStandBToUntouchedStand(dog);
 }
 
-void UpdateDogTouchWaistSit(struct DogObject *dog) {
-    s32 xAxisY;
-    s32 xAxisZ;
+static inline void UpdateDogTouchWaistUpright_inline(struct DogObject *dog, s32 pose) {
     struct FieldControl *control;
-    void *offsetPtr;
-    struct DogCameraPos *cameraPosPtr;
-    Vec3 *lookTarget;
     Vec3 xAxis;
     Vec3 offset;
     struct DogCameraPos cameraPos;
 
-    xAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    xAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     control = gDogFieldControl;
-    xAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    xAxis.y = xAxisY;
-    xAxis.z = xAxisZ;
+    SetVec3_inline(&xAxis, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
     GetTouchPointFacingCamera(control, &offset, &dog->mChestPos);
-    offsetPtr = &offset;
-    VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
-    cameraPosPtr = &cameraPos;
-    lookTarget = &dog->mLookTargetPos;
-    cameraPosPtr->mPos = gFieldControl->mCamera->mCamera.mPos;
-    AddScaledVec3(0x3000, &offset, &cameraPosPtr->mPos, lookTarget);
+    VEC_Subtract(&offset, &dog->mChestPos, &offset);
+    cameraPos.mPos = gFieldControl->mCamera->mCamera.mPos;
+    AddScaledVec3(0x3000, &offset, &cameraPos.mPos, &dog->mLookTargetPos);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&offset, &xAxis) > 0) {
         dog->mHeadTwistAngle = 0x1000;
     } else {
         dog->mHeadTwistAngle = 0xf000;
     }
-    UpdateDogTouchedPose(dog, DOG_POSE_SIT, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchedPose(dog, pose, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
+}
+
+void UpdateDogTouchWaistSit(struct DogObject *dog) {
+    UpdateDogTouchWaistUpright_inline(dog, 3);
 }
 
 void UpdateDogTouchWaistDown(struct DogObject *dog) {
-    s32 xAxisY;
-    s32 xAxisZ;
-    struct FieldControl *control;
-    void *offsetPtr;
-    struct DogCameraPos *cameraPosPtr;
-    Vec3 *lookTarget;
-    Vec3 xAxis;
-    Vec3 offset;
-    struct DogCameraPos cameraPos;
-
-    xAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    xAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    control = gDogFieldControl;
-    xAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    xAxis.y = xAxisY;
-    xAxis.z = xAxisZ;
-    GetTouchPointFacingCamera(control, &offset, &dog->mChestPos);
-    offsetPtr = &offset;
-    VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
-    cameraPosPtr = &cameraPos;
-    lookTarget = &dog->mLookTargetPos;
-    cameraPosPtr->mPos = gFieldControl->mCamera->mCamera.mPos;
-    AddScaledVec3(0x3000, &offset, &cameraPosPtr->mPos, lookTarget);
-    dog->mLookTargetPos.y += 0xa000;
-    if (VEC_DotProduct(&offset, &xAxis) > 0) {
-        dog->mHeadTwistAngle = 0x1000;
-    } else {
-        dog->mHeadTwistAngle = 0xf000;
-    }
-    UpdateDogTouchedPose(dog, DOG_POSE_DOWN, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
+    UpdateDogTouchWaistUpright_inline(dog, DOG_POSE_DOWN);
 }
 
 void UpdateDogTouchWaistLieLeft(struct DogObject *dog) {
-    void *offsetPtr;
     Vec3 offset;
 
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mChestPos);
-    offsetPtr = &offset;
-    VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
+    VEC_Subtract(&offset, &dog->mChestPos, &offset);
     UpdateDogTouchedPose(dog, DOG_POSE_LIE_L, 0x57, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x74);
@@ -102,12 +64,10 @@ void UpdateDogTouchWaistLieLeft(struct DogObject *dog) {
 }
 
 void UpdateDogTouchWaistLieRight(struct DogObject *dog) {
-    void *offsetPtr;
     Vec3 offset;
 
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mChestPos);
-    offsetPtr = &offset;
-    VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
+    VEC_Subtract(&offset, &dog->mChestPos, &offset);
     UpdateDogTouchedPose(dog, DOG_POSE_LIE_R, 0x2f, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x75);
@@ -120,12 +80,10 @@ void UpdateDogTouchWaistLieRight(struct DogObject *dog) {
 }
 
 void UpdateDogTouchWaistBellyUpLeft(struct DogObject *dog) {
-    void *offsetPtr;
     Vec3 offset;
 
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mChestPos);
-    offsetPtr = &offset;
-    VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
+    VEC_Subtract(&offset, &dog->mChestPos, &offset);
     UpdateDogTouchedPose(dog, DOG_POSE_BELLY_UP_L, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x18f);
@@ -138,12 +96,10 @@ void UpdateDogTouchWaistBellyUpLeft(struct DogObject *dog) {
 }
 
 void UpdateDogTouchWaistBellyUpRight(struct DogObject *dog) {
-    void *offsetPtr;
     Vec3 offset;
 
     GetTouchPointFacingCamera(gDogFieldControl, &offset, &dog->mChestPos);
-    offsetPtr = &offset;
-    VEC_Subtract(offsetPtr, &dog->mChestPos, offsetPtr);
+    VEC_Subtract(&offset, &dog->mChestPos, &offset);
     UpdateDogTouchedPose(dog, DOG_POSE_BELLY_UP_R, 0x7f, dog->mWaistTailOffsetPos, 0x14d2, 2);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x190);
@@ -157,14 +113,14 @@ void UpdateDogTouchWaistBellyUpRight(struct DogObject *dog) {
 
 void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
     s32 timer;
-    s32 isDone;
+    BOOL isDone;
     s32 timeLeft;
     s32 effectSlot;
     struct Trick *slotTrick;
     struct Trick *firstTrick;
 
     timer = dog->mStateValue;
-    isDone = 0;
+    isDone = FALSE;
     if (timer > 0) {
         dog->mStateValue = timer - 1;
         dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
@@ -185,7 +141,7 @@ void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
                 MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(GetDogScale(dog), GetDogScale(dog)), 0x19a))) {
             effectSlot = GetDogEffectSlot(dog->mDogIndex);
             if (effectSlot == 0x14) {
-                AddDogDriftStat(dog, isDone, -0x19);
+                AddDogDriftStat(dog, 0, -0x19);
                 AddDogDriftStat(dog, 1, -0x19);
                 AddDogDriftStat(dog, 2, 0x19);
                 AddDogDriftStat(dog, 3, 0x19);
@@ -203,15 +159,15 @@ void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
                 slotTrick->mCount += 0x32;
             }
             StopDogPetOrTouchEffect();
-            CreateDogSizedEmitter(dog, 0x77, DOG_EMITTER_ANCHOR_MOUTH, NULL, 1);
+            CreateDogSizedEmitter(dog, 0x77, DOG_EMITTER_ANCHOR_MOUTH, NULL, TRUE);
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0xd);
             dog->mStateValue = 0x5a;
-            isDone = 0;
+            isDone = FALSE;
         } else if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
-            isDone = 1;
+            isDone = TRUE;
         }
     }
-    if (isDone == 0) {
+    if (!isDone) {
         return;
     }
     StopDogPetOrTouchEffect();

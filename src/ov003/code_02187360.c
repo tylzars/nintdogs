@@ -5,18 +5,9 @@
 #include "ov003/code_0218c834.h"
 
 BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isDone) {
-    s32 touchedSpot;
     BOOL isTouchState;
 
-    touchedSpot = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedSpot != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
+    UpdateDogTouchCursor_inline(dog);
     isTouchState = SetDogTouchActionState(dog, pose) ? TRUE : TryStartDogTouchState(dog, pose, pressMask, 0) != 0;
     if (isTouchState) {
         return TRUE;
@@ -58,17 +49,11 @@ BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isD
 }
 
 void UpdateDogHeadShakeStand(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x3c;
-    UpdateDogPoseState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_STAND, DOG_TOUCH_MASK_ALL, dog->mStateFrames > 0x3c);
 }
 
 void UpdateDogHeadShakeStandA(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x3c;
-    UpdateDogPoseState(dog, DOG_POSE_STAND_A, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_STAND_A, 0x1f, dog->mStateFrames > 0x3c);
 }
 
 void UpdateDogHeadShakeStandBToStand(struct DogObject *dog) {
@@ -76,45 +61,27 @@ void UpdateDogHeadShakeStandBToStand(struct DogObject *dog) {
 }
 
 void UpdateDogHeadShakeSit(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x3c;
-    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_SIT, 0x1f, dog->mStateFrames > 0x3c);
 }
 
 void UpdateDogHeadShakeDown(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x3c;
-    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_DOWN, 0x1f, dog->mStateFrames > 0x3c);
 }
 
 void UpdateDogHeadShakeLieLeft(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x3c;
-    UpdateDogPoseState(dog, DOG_POSE_LIE_L, 0x57, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_L, 0x57, dog->mStateFrames > 0x3c);
 }
 
 void UpdateDogHeadShakeLieRight(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x3c;
-    UpdateDogPoseState(dog, DOG_POSE_LIE_R, 0x2f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_LIE_R, 0x2f, dog->mStateFrames > 0x3c);
 }
 
 void UpdateDogHeadShakeBellyUpLeft(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x3c;
-    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_L, 0x7f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_L, 0x7f, dog->mStateFrames > 0x3c);
 }
 
 void UpdateDogHeadShakeBellyUpRight(struct DogObject *dog) {
-    BOOL isTimeUp;
-
-    isTimeUp = dog->mStateFrames > 0x3c;
-    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_R, 0x7f, isTimeUp);
+    UpdateDogPoseState(dog, DOG_POSE_BELLY_UP_R, 0x7f, dog->mStateFrames > 0x3c);
 }
 
 void UpdateDogFungOrUpStand(struct DogObject *dog) {

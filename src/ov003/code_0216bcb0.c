@@ -6,7 +6,6 @@
 // Picks a face target to one side of the dog, away from the camera.
 void SetDogRandomFarFaceTarget(struct DogObject *dog) {
     s32 sideSteps;
-    void *target;
     Vec3 right;
     Vec3 look;
 
@@ -14,14 +13,11 @@ void SetDogRandomFarFaceTarget(struct DogObject *dog) {
     if (PickRandomBelow_inline(2) != 0) {
         sideSteps = -sideSteps;
     }
-    right.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    right.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    right.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    look.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    look.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    look.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    SetVec3_inline(&right, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
+    SetVec3_inline(&look, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].z);
     SetDogMoveTargetToPos(dog);
-    AddScaledVec3(sideSteps * 0xfffffe66, &right, &dog->mPos, &dog->mFaceTargetPos);
-    target = &dog->mFaceTargetPos;
-    AddScaledVec3(0xffff0fc4, &look, target, target);
+    AddScaledVec3(sideSteps * -0x19a, &right, &dog->mPos, &dog->mFaceTargetPos);
+    AddScaledVec3(-0xf03c, &look, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
 }

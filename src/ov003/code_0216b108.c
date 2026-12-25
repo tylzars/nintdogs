@@ -8,10 +8,10 @@ void EnterDogMoveAsideRight(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    AddScaledVec3(0xfffff4ca, &dog->mSideAxis, &dog->mPos, &dog->mMoveTargetPos);
+    AddScaledVec3(-0xb36, &dog->mSideAxis, &dog->mPos, &dog->mMoveTargetPos);
     AddScaledVec3(0x701c, &dog->mSideAxis, &dog->mPos, &dog->mFaceTargetPos);
-    AddScaledVec3(0xffffe7fa, &dog->mFrontAxis, &dog->mMoveTargetPos, &dog->mMoveTargetPos);
-    AddScaledVec3(0xffff0fc4, &dog->mFrontAxis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
+    AddScaledVec3(-0x1806, &dog->mFrontAxis, &dog->mMoveTargetPos, &dog->mMoveTargetPos);
+    AddScaledVec3(-0xf03c, &dog->mFrontAxis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
     RequestDogPoseCamera(dog, DOG_POSE_STAND);
 }
 
@@ -21,9 +21,9 @@ void EnterDogMoveAsideLeft(struct DogObject *dog) {
     SetDogWalkMotion(dog);
     SetDogWideCollisionPriority3(dog);
     AddScaledVec3(0xb36, &dog->mSideAxis, &dog->mPos, &dog->mMoveTargetPos);
-    AddScaledVec3(0xffff8fe4, &dog->mSideAxis, &dog->mPos, &dog->mFaceTargetPos);
-    AddScaledVec3(0xffffe7fa, &dog->mFrontAxis, &dog->mMoveTargetPos, &dog->mMoveTargetPos);
-    AddScaledVec3(0xffff0fc4, &dog->mFrontAxis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
+    AddScaledVec3(-0x701c, &dog->mSideAxis, &dog->mPos, &dog->mFaceTargetPos);
+    AddScaledVec3(-0x1806, &dog->mFrontAxis, &dog->mMoveTargetPos, &dog->mMoveTargetPos);
+    AddScaledVec3(-0xf03c, &dog->mFrontAxis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
     RequestDogPoseCamera(dog, DOG_POSE_STAND);
 }
 

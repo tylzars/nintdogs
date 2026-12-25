@@ -275,14 +275,11 @@ void EnterDogTugWithPartnerUpC(struct DogObject *dog) {
 }
 
 void EnterDogBellyUpLeftBackAway(struct DogObject *dog) {
-    s32 bodySize;
-
     dog->mNextAnimIds[0] = DOG_ANIM_AOML_A_IN_STAND_POSE;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_MOUTH_B;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     dog->mSwingKind = DOG_SWING_SLOW;
-    bodySize = GetDogBodySize(dog);
-    dog->mSpeed = MUL_FIXED12_ROUNDED(bodySize, -0x400);
+    dog->mSpeed = MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x400);
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0x99c;
     SetDogWideCollisionPriority2(dog);

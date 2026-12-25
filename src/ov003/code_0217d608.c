@@ -10,11 +10,11 @@
 // Runs one frame of a pose state and says whether it changed the state.
 BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {
     s32 moves;
-    s32 delta1;
-    s32 delta2;
+    s32 moveX;
+    s32 moveY;
     struct FieldControl *touchNow;
-    s32 heldDelta1;
-    s32 heldDelta2;
+    s32 heldMoveX;
+    s32 heldMoveY;
     struct FieldControl *touch;
 
     if (dog->mLookMode != DOG_LOOK_AHEAD) {
@@ -41,15 +41,15 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         touch = gFieldControl;
         if ((touch->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
-            heldDelta2 = touch->mTouchMoveY;
-            heldDelta1 = touch->mTouchMoveX;
-            if (heldDelta2 <= 0) {
-                heldDelta2 = -heldDelta2;
+            heldMoveY = touch->mTouchMoveY;
+            heldMoveX = touch->mTouchMoveX;
+            if (heldMoveY <= 0) {
+                heldMoveY = -heldMoveY;
             }
-            if (heldDelta1 <= 0) {
-                heldDelta1 = -heldDelta1;
+            if (heldMoveX <= 0) {
+                heldMoveX = -heldMoveX;
             }
-            if (heldDelta1 + heldDelta2 > 0xa) {
+            if (heldMoveX + heldMoveY > 0xa) {
                 AddDogStat(dog, 5, 0x1e);
             } else {
                 AddDogStat(dog, 5, -0xa);
@@ -62,15 +62,15 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {
         dog->mCounters.mOffPointFrames++;
     }
     touchNow = gFieldControl;
-    delta2 = touchNow->mTouchMoveY;
-    delta1 = touchNow->mTouchMoveX;
-    if (delta2 <= 0) {
-        delta2 = -delta2;
+    moveY = touchNow->mTouchMoveY;
+    moveX = touchNow->mTouchMoveX;
+    if (moveY <= 0) {
+        moveY = -moveY;
     }
-    if (delta1 <= 0) {
-        delta1 = -delta1;
+    if (moveX <= 0) {
+        moveX = -moveX;
     }
-    if (delta1 + delta2 > 2) {
+    if (moveX + moveY > 2) {
         dog->mCounters.mTouchMoveLevel++;
     } else {
         moves = dog->mCounters.mTouchMoveLevel;
@@ -98,17 +98,14 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {
 }
 
 void UpdateDogLieBLDownRight(struct DogObject *dog) {
-    Vec3 *target;
     Vec3 right;
     Vec3 cameraDir;
 
-    right.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    right.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    right.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    SetVec3_inline(&right, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
     GetFlatViewDirection(&cameraDir);
     AddScaledVec3(-0x6000, &right, &dog->mPos, &dog->mFaceTargetPos);
-    target = &dog->mFaceTargetPos;
-    AddScaledVec3(0x3000, &cameraDir, target, target);
+    AddScaledVec3(0x3000, &cameraDir, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
     SetDogMoveTargetToPos(dog);
     UpdateDogWalkToTarget(dog, DOG_WALK_IN_FIELD);
     if (UpdateDogPoseTouchState(dog, DOG_POSE_BELLY_UP_L, FALSE)) {
@@ -121,17 +118,14 @@ void UpdateDogLieBLDownRight(struct DogObject *dog) {
 }
 
 void UpdateDogLieBLDownLeft(struct DogObject *dog) {
-    Vec3 *target;
     Vec3 right;
     Vec3 cameraDir;
 
-    right.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    right.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    right.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    SetVec3_inline(&right, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                   NNS_G3dGlb.mCameraMtx.mRows[2].x);
     GetFlatViewDirection(&cameraDir);
     AddScaledVec3(0x6000, &right, &dog->mPos, &dog->mFaceTargetPos);
-    target = &dog->mFaceTargetPos;
-    AddScaledVec3(0x3000, &cameraDir, target, target);
+    AddScaledVec3(0x3000, &cameraDir, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
     SetDogMoveTargetToPos(dog);
     UpdateDogWalkToTarget(dog, DOG_WALK_IN_FIELD);
     if (UpdateDogPoseTouchState(dog, DOG_POSE_BELLY_UP_R, FALSE)) {
@@ -144,8 +138,6 @@ void UpdateDogLieBLDownLeft(struct DogObject *dog) {
 }
 
 void UpdateDogLieBLBellyUpA(struct DogObject *dog) {
-    u16 roll;
-
     if (UpdateDogPoseTouchState(dog, (s16) (dog->mEventValue + 7), TRUE)) {
         return;
     }
@@ -155,8 +147,7 @@ void UpdateDogLieBLBellyUpA(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x64) != 0) {
         return;
     }
-    roll = PickRandomBelow_inline(0xa);
-    switch (roll) {
+    switch (PickRandomBelow_inline(0xa)) {
         case 0:
             SetDogState(dog, DOG_STATE_LIE_BL_ROLL_RANDOM_LEFT);
             return;
@@ -207,16 +198,13 @@ void UpdateDogLieBLRollToWaitRight(struct DogObject *dog) {
 }
 
 static inline void UpdateDogLieBLWait_inline(struct DogObject *dog) {
-    u16 roll;
-
     if (UpdateDogPoseTouchState(dog, (s16) (dog->mEventValue + 5), TRUE)) {
         return;
     }
     if (TryStartDogSideTouchState(dog)) {
         return;
     }
-    roll = PickRandomBelow_inline(0x32);
-    switch (roll) {
+    switch (PickRandomBelow_inline(0x32)) {
         default:
             return;
         case 0:
@@ -257,7 +245,6 @@ void UpdateDogLieBLRollToBellyUpLeft(struct DogObject *dog) {
 }
 
 void UpdateDogLieBLRollRandom(struct DogObject *dog, s32 pose) {
-
     if (UpdateDogPoseTouchState(dog, pose, FALSE)) {
         return;
     }
@@ -300,15 +287,13 @@ void UpdateDogLieBLRollRandomRight(struct DogObject *dog) {
 }
 
 void UpdateDogLieBLKick(struct DogObject *dog) {
-    BOOL rolled;
-    s32 pose;
+    BOOL isPicked;
 
-    rolled = PickRandomBelow_inline(0x32) == 0;
-    pose = (s16) (dog->mEventValue + 7);
-    if (UpdateDogPoseTouchState(dog, pose, FALSE)) {
+    isPicked = PickRandomBelow_inline(0x32) == 0;
+    if (UpdateDogPoseTouchState(dog, (s16) (dog->mEventValue + 7), FALSE)) {
         return;
     }
-    if (!rolled) {
+    if (!isPicked) {
         return;
     }
     if (dog->mEventValue == 0) {

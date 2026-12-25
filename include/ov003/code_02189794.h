@@ -2,6 +2,7 @@
 
 #include "main/code_020208f4.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020dc7dc.h"
 
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps);
 BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 mouthRange, u16 mouthBase);
@@ -9,6 +10,44 @@ void UpdateDogPoseFace(struct DogObject *dog, s32 pose);
 void UpdateDogFaceAndLook(struct DogObject *dog);
 void StartDogFocus(struct DogObject *dog);
 void UpdateDogFocusTouch(struct DogObject *dog);
+
+// How far the touch moved since the last frame, both axes added.
+static inline s32 GetDogTouchMoveSum_inline(struct FieldControl *control) {
+    s32 moveY;
+    s32 moveX;
+
+    moveY = control->mTouchMoveY;
+    moveX = control->mTouchMoveX;
+    if (moveY <= 0) {
+        moveY = -moveY;
+    }
+    if (moveX <= 0) {
+        moveX = -moveX;
+    }
+    return moveX + moveY;
+}
+
+static inline void UpdateDogTouchCursor_inline(struct DogObject *dog) {
+    s32 touchedSpot;
+
+    touchedSpot = GetDogTouchedSpot(dog);
+    UpdateDogTapCameraReset(dog, touchedSpot);
+    dog->mCounters.mOffPointFrames = 1;
+    dog->mCounters.mTouchMoveLevel = 0;
+    if (touchedSpot != 0) {
+        dog->mCursorKind = DOG_CURSOR_TOUCH;
+    } else {
+        dog->mCursorKind = DOG_CURSOR_NONE;
+    }
+}
+
+static inline void UpdateDogSettleBow_inline(struct DogObject *dog, BOOL isAnimEnd, s32 nextState) {
+    UpdateDogTouchCursor_inline(dog);
+    if (!isAnimEnd) {
+        return;
+    }
+    SetDogState(dog, nextState);
+}
 
 static inline void UpdateDogBodyTouchCursor(struct DogObject *dog) {
     if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,

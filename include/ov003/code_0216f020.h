@@ -1,5 +1,7 @@
 #pragma once
 
+#include "main/code_020208f4.h"
+
 struct DogObject;
 
 void UpdateDogTurningLessonLearnedStand(struct DogObject *dog);
@@ -25,3 +27,14 @@ void UpdateDogTurningLessonFailedStandA(struct DogObject *dog);
 void UpdateDogTurningLessonFailedStandB(struct DogObject *dog);
 void UpdateDogTurningLessonFailedSit(struct DogObject *dog);
 void UpdateDogTurningLessonFailedDown(struct DogObject *dog);
+
+static inline void SetDogPoseEndStateByTrick_inline(struct DogObject *dog, s32 pose) {
+    u32 trickId;
+
+    trickId = dog->mLessonTrickId;
+    if (trickId >= 0x4f && trickId < 0x63) {
+        SetDogState(dog, DOG_STATE_SIT_SING_NOTES);
+        return;
+    }
+    SetDogPoseEndState(dog, pose);
+}

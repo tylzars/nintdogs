@@ -60,7 +60,6 @@ void EnterDogCatchCrawlB(struct DogObject *dog) {
 
 void EnterDogEatTreat(struct DogObject *dog) {
     BOOL shouldLowerStat;
-    s32 itemKind;
 
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mNextAnimIds[2] = DOG_MOUTH_ANIM_EAT_A;
@@ -71,15 +70,14 @@ void EnterDogEatTreat(struct DogObject *dog) {
         SetDogStat(dog, DOG_STAT_HUNGER, 0x7d0);
         shouldLowerStat = FALSE;
     }
-    itemKind = GetDogEventValue(dog);
-    switch (itemKind) {
+    switch (GetDogEventValue(dog)) {
         default:
             return;
         case 0x3a:
             CreateDogSizedEmitter(dog, EFFECT_EAT_BISCUIT, DOG_EMITTER_ANCHOR_MOUTH, NULL, TRUE);
             SetDogSavePending(dog);
             dog->mSaveData->mLastItemId = 0x3a;
-            AddDogStat(dog, 5, 0xfffff448);
+            AddDogStat(dog, 5, -0xbb8);
             if (shouldLowerStat) {
                 AddDogStat(dog, DOG_STAT_HUNGER, -0xc8);
             }
@@ -186,12 +184,9 @@ void EnterDogWatchItemWalk(struct DogObject *dog) {
 }
 
 void EnterDogNearItemWalkBackward(struct DogObject *dog) {
-    s32 bodySize;
-
     dog->mNextAnimIds[0] = DOG_ANIM_WALK_A_REVERSE;
     dog->mSwingKind = DOG_SWING_SLOW;
-    bodySize = GetDogBodySize(dog);
-    dog->mSpeed = MUL_FIXED12_ROUNDED_S64(bodySize, -0x4c);
+    dog->mSpeed = MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x4c);
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0xb36;
     SetDogWideCollisionPriority1(dog);
@@ -361,26 +356,6 @@ void EnterDogTugItemUpWalkRight(struct DogObject *dog) {
 }
 
 void EnterDogBowlEatA(struct DogObject *dog) {
-    struct ItemObject *item;
-    s32 itemKind;
-
     dog->mNextAnimIds[0] = DOG_ANIM_EAT_A;
-    SetDogTurnMotion200Decay668(dog);
-    SetDogCurrentSpeeds(dog);
-    SetDogCollisionRadius190(dog);
-    item = GetDogTargetItem(dog);
-    if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_FOOD) {
-        itemKind = item->mStatus.mKind;
-        SetDogSavePending(dog);
-        dog->mSaveData->mLastItemId = itemKind;
-        if (GetDogStat(dog, DOG_STAT_HUNGER) <= 0x7d0) {
-            return;
-        }
-        SetDogStat(dog, DOG_STAT_HUNGER, 0x7d0);
-    } else {
-        if (GetDogStat(dog, DOG_STAT_THIRST) <= 0x3e8) {
-            return;
-        }
-        SetDogStat(dog, DOG_STAT_THIRST, 0x3e8);
-    }
+    EnterDogBowlEat_inline(dog);
 }

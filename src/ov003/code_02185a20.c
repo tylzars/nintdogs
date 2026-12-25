@@ -7,37 +7,6 @@
 #include "ov003/code_0218c834.h"
 #include "code_02006fd8.h"
 
-static inline void UpdateDogNecomaneHold_inline(struct DogObject *dog, s32 pose, s32 nextState) {
-    BOOL isPicked;
-    s32 touchedSpot;
-    BOOL isTouchState;
-
-    isPicked = FALSE;
-    if (dog->mStateFrames > 0x3c) {
-        if (PickRandomBelow_inline(0x1e) == 0) {
-            isPicked = TRUE;
-        }
-    }
-    IncrementDogTrickHeldFrames(dog);
-    touchedSpot = GetDogTouchedSpot(dog);
-    UpdateDogTapCameraReset(dog, touchedSpot);
-    dog->mCounters.mOffPointFrames = 1;
-    dog->mCounters.mTouchMoveLevel = 0;
-    if (touchedSpot != 0) {
-        dog->mCursorKind = DOG_CURSOR_TOUCH;
-    } else {
-        dog->mCursorKind = DOG_CURSOR_NONE;
-    }
-    isTouchState = SetDogTouchActionState(dog, pose) ? TRUE : TryStartDogTouchState(dog, pose, 0x1f, 0) != 0;
-    if (isTouchState) {
-        return;
-    }
-    if (!isPicked) {
-        return;
-    }
-    SetDogState(dog, nextState);
-}
-
 void UpdateDogNecomaneLeftSit(struct DogObject *dog) {
     UpdateDogNecomaneHold_inline(dog, 3, 0x16f);
 }
@@ -211,15 +180,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     BOOL isDone;
     BOOL isCommanded;
     BOOL isOtherTrick;
-    s32 scale;
-    s32 otherScale;
     Vec3 *sidePoint;
-    s32 squaredScale;
-    struct FieldControl *control;
-    s32 moveY;
-    s32 moveX;
-    s32 movingLevel;
-    s32 step;
     s32 holdFrames;
 
     isDone = FALSE;
@@ -229,34 +190,18 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
         isOtherTrick = TRUE;
     }
     UpdateDogTapCameraReset(dog, TRUE);
-    scale = GetDogScale(dog);
-    otherScale = GetDogScale(dog);
     sidePoint = &(&dog->mTouchPoints[2])[(s16) side];
-    squaredScale = MUL_FIXED12_ROUNDED_S64(otherScale, scale);
-    if (!IsTouchHeldNear(gDogFieldControl, sidePoint, MUL_FIXED12_ROUNDED(squaredScale, 0xcd))) {
+    if (!IsTouchHeldNear(gDogFieldControl, sidePoint, MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0xcd))) {
         dog->mCounters.mOffPointFrames++;
     } else {
         dog->mCounters.mOffPointFrames = 0;
     }
-    control = gFieldControl;
-    moveY = control->mTouchMoveY;
-    moveX = control->mTouchMoveX;
-    if (moveY <= 0) {
-        moveY = -moveY;
-    }
-    if (moveX <= 0) {
-        moveX = -moveX;
-    }
-    if (moveX + moveY > 2) {
+    if (GetDogTouchMoveSum_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel++;
-    } else {
-        movingLevel = dog->mCounters.mTouchMoveLevel;
-        if (movingLevel != 0) {
-            dog->mCounters.mTouchMoveLevel = movingLevel - 1;
-        }
+    } else if (dog->mCounters.mTouchMoveLevel != 0) {
+        dog->mCounters.mTouchMoveLevel--;
     }
-    step = dog->mStep;
-    switch (step) {
+    switch (dog->mStep) {
         case 0:
             if (IsDogAnimFrameAtLeast(dog, startFrame)) {
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, startAnimId);

@@ -73,7 +73,7 @@ void UpdateDogGiveRightPawLieLeft(struct DogObject *dog) {
 }
 
 void UpdateDogGiveRightPawLieRight(struct DogObject *dog) {
-    UpdateDogTrickState(dog, 6, 0xe, 1, 0x2f, 1, 1, 0x25, DOG_ANIM_OTELRH_E, 0x7e);
+    UpdateDogTrickState(dog, 6, 0xe, 1, 0x2f, 1, 1, 0x25, DOG_ANIM_OTELRH_E, DOG_ANIM_OTELRH_E);
 }
 
 void UpdateDogGiveRightPawBellyUpLeft(struct DogObject *dog) {
@@ -95,14 +95,7 @@ void UpdateDogGiveRightPawSitC(struct DogObject *dog) {
 
 BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
     s32 sideIndex;
-    s32 scale;
-    struct FieldControl *control;
-    s32 moveY;
-    s32 moveX;
-    s32 movingLevel;
     BOOL isHeld;
-    s32 radiusScale;
-    s32 otherScale;
     s32 squaredScale;
     Vec3 cameraAxis;
     Vec3 point;
@@ -111,8 +104,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
     cameraAxis = gFieldControl->mCamera->mCamera.mForward;
     AddScaledVec3(-0x400, &cameraAxis, &dog->mTouchPoints[2] + sideIndex, &point);
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mAimPoints[sideIndex], &point);
-    scale = GetDogScale(dog);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(scale, -0x300c), &cameraAxis, &dog->mPos, &point);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(GetDogScale(dog), -0x300c), &cameraAxis, &dog->mPos, &point);
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mFaceTargetPos, &point);
     SetDogMoveTargetToPos(dog);
     if (pose <= 4) {
@@ -121,31 +113,17 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
     AddDogStat(dog, 5, 0xa);
     UpdateDogTapCameraReset(dog, TRUE);
     dog->mCounters.mOffPointFrames = 0;
-    control = gFieldControl;
-    moveY = control->mTouchMoveY;
-    moveX = control->mTouchMoveX;
-    if (moveY <= 0) {
-        moveY = -moveY;
-    }
-    if (moveX <= 0) {
-        moveX = -moveX;
-    }
-    if (moveX + moveY > 2) {
+    if (GetDogTouchMoveSum_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel = 0xc;
-    } else {
-        movingLevel = dog->mCounters.mTouchMoveLevel;
-        if (movingLevel != 0) {
-            dog->mCounters.mTouchMoveLevel = movingLevel - 1;
-        }
+    } else if (dog->mCounters.mTouchMoveLevel != 0) {
+        dog->mCounters.mTouchMoveLevel--;
     }
     UpdateDogFaceAndLook(dog);
     dog->mCursorKind = DOG_CURSOR_TOUCH;
     TryStartDogCondition2State(dog, pose);
     isHeld = FALSE;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        radiusScale = GetDogScale(dog);
-        otherScale = GetDogScale(dog);
-        squaredScale = MUL_FIXED12_ROUNDED(otherScale, radiusScale);
+        squaredScale = GetDogScaleSquared_inline(dog);
         if (IsTouchHeldNear(gDogFieldControl, &dog->mTouchPoints[2] + sideIndex,
                             MUL_FIXED12_ROUNDED(squaredScale, 0x334))) {
             isHeld = TRUE;
@@ -165,25 +143,16 @@ void UpdateDogSideHoldBelowNeck(struct DogObject *dog, s32 pose, s32 side) {
 }
 
 void UpdateDogPawHeldStandA(struct DogObject *dog, s32 side) {
-    s32 yAxisY;
-    s32 yAxisZ;
-    s32 scale;
-    s32 turnKind;
     Vec3 yAxis;
     Vec3 offset;
 
     if (UpdateDogSideHold(dog, 1, side)) {
-        yAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].y;
-        yAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].y;
-        yAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-        yAxis.y = yAxisY;
-        yAxis.z = yAxisZ;
+        SetVec3_inline(&yAxis, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+                       NNS_G3dGlb.mCameraMtx.mRows[2].y);
         VEC_Subtract(&dog->mPos, &dog->mTouchPoints[2] + (s16) side, &offset);
-        scale = GetDogScale(dog);
-        offset.y += MUL_FIXED12_ROUNDED(scale, 0x1c00);
+        offset.y += MUL_FIXED12_ROUNDED(GetDogScale(dog), 0x1c00);
         if (IsDotPositive(&yAxis, &offset)) {
-            turnKind = dog->mTurnKind;
-            switch (turnKind) {
+            switch (dog->mTurnKind) {
                 case DOG_TURN_NONE:
                     SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, (s16) (side + DOG_ANIM_OTEL_G));
                     break;

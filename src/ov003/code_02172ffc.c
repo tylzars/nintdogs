@@ -9,13 +9,11 @@ void UpdateDogFollowItemThreaten(struct DogObject *dog) {
 
 void UpdateDogFollowItemHopBack(struct DogObject *dog) {
     BOOL notPushed;
-    s32 scale;
-    BOOL pushed;
+    s32 bodySize;
 
     notPushed = TRUE;
-    scale = GetDogBodySize(dog);
-    pushed = AddDogFrontVelocityBetweenFrames(dog, 5, 0x11, MUL_FIXED12_ROUNDED_S64(scale, -0x276));
-    if (pushed) {
+    bodySize = GetDogBodySize(dog);
+    if (AddDogFrontVelocityBetweenFrames(dog, 5, 0x11, MUL_FIXED12_ROUNDED_S64(bodySize, -0x276))) {
         notPushed = FALSE;
     }
     if (UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_LOW, 0x300, TRUE, FALSE, TRUE, notPushed, FALSE)) {
@@ -32,16 +30,12 @@ void UpdateDogFollowItemPull(struct DogObject *dog) {
 }
 
 static inline void UpdateDogFollowItemPullSideState_inline(struct DogObject *dog) {
-    s32 scale;
-    BOOL inRange;
-
     if (IsDogAnimFrame(dog, 3)) {
-        scale = GetDogBodySize(dog);
-        dog->mGravity = MUL_FIXED12_ROUNDED_S64(scale, -0x20);
+        dog->mGravity = MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), -0x20);
         dog->mVelocity.y = -(dog->mGravity << 3);
     }
-    inRange = IsDogAnimFrameAtLeast(dog, 3) && IsDogAnimFrameAtMost(dog, 0x14);
-    if (UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_MIDDLE, 0x200, FALSE, FALSE, FALSE, inRange, FALSE)) {
+    if (UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_MIDDLE, 0x200, FALSE, FALSE, FALSE,
+                            IsDogAnimFrameAtLeast(dog, 3) && IsDogAnimFrameAtMost(dog, 0x14), FALSE)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -63,10 +57,7 @@ void UpdateDogFollowItemPullHigh(struct DogObject *dog) {
 }
 
 void UpdateDogFollowItemHopLeft(struct DogObject *dog) {
-    s32 scale;
-
-    scale = GetDogBodySize(dog);
-    AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
+    AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x1eb));
     if (UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_LOW, 0x300, TRUE, FALSE, TRUE, FALSE, FALSE)) {
         return;
     }
@@ -77,10 +68,7 @@ void UpdateDogFollowItemHopLeft(struct DogObject *dog) {
 }
 
 void UpdateDogFollowItemHopRight(struct DogObject *dog) {
-    s32 scale;
-
-    scale = GetDogBodySize(dog);
-    AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
+    AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED_S64(GetDogBodySize(dog), 0x1eb));
     if (UpdateDogFollowItem(dog, 0x3b0, DOG_ITEM_HEIGHT_LOW, 0x300, TRUE, FALSE, TRUE, FALSE, FALSE)) {
         return;
     }
