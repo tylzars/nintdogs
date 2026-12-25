@@ -12,175 +12,175 @@ static inline char *WriteNumberSign(char *cursor, s32 isNegative, u8 signMode) {
 }
 
 char *FormatInt32(s32 value, char *end, FmtSpec spec) {
-    s32 v1;
-    u8 v3;
-    s32 v4;
-    u8 v5;
-    u32 v6;
-    s32 v9;
-    char *v10;
-    s32 v7;
-    s32 v2;
-    u8 v8;
+    s32 isNegative;
+    u8 signMode;
+    s32 width;
+    u8 alternate;
+    u32 base;
+    s32 digit;
+    char *cursor;
+    s32 digitCount;
+    s32 precision;
+    u8 conversion;
 
-    v2 = spec.mPrec;
-    v5 = spec.mAlt;
-    v8 = spec.mConv;
-    v4 = spec.mWidth;
-    v3 = spec.mSign;
-    v10 = end;
-    v1 = 0;
-    *--v10 = v1;
-    v7 = 0;
-    if (value == 0 && v2 == 0 && (v5 == 0 || v8 != 'o')) {
-        return v10;
+    precision = spec.mPrec;
+    alternate = spec.mAlt;
+    conversion = spec.mConv;
+    width = spec.mWidth;
+    signMode = spec.mSign;
+    cursor = end;
+    isNegative = 0;
+    *--cursor = isNegative;
+    digitCount = 0;
+    if (value == 0 && precision == 0 && (alternate == 0 || conversion != 'o')) {
+        return cursor;
     }
-    switch (v8) {
+    switch (conversion) {
         case 'd':
         case 'i':
-            v6 = 10;
+            base = 10;
             if (value < 0) {
                 value = -value;
-                v1 = 1;
+                isNegative = 1;
             }
             break;
         case 'o':
-            v6 = 8;
-            v3 = 0;
+            base = 8;
+            signMode = 0;
             break;
         case 'u':
-            v6 = 10;
-            v3 = 0;
+            base = 10;
+            signMode = 0;
             break;
         case 'X':
         case 'x':
-            v6 = 16;
-            v3 = 0;
+            base = 16;
+            signMode = 0;
             break;
     }
     do {
-        v9 = (u32) value % v6;
-        value = (u32) value / v6;
-        if (v9 < 10) {
-            v9 += '0';
-        } else if (v8 == 'x') {
-            v9 += 'a' - 10;
+        digit = (u32) value % base;
+        value = (u32) value / base;
+        if (digit < 10) {
+            digit += '0';
+        } else if (conversion == 'x') {
+            digit += 'a' - 10;
         } else {
-            v9 += 'A' - 10;
+            digit += 'A' - 10;
         }
-        *--v10 = v9;
-        v7++;
+        *--cursor = digit;
+        digitCount++;
     } while (value != 0);
-    if (v6 == 8 && v5 != 0 && *(u8 *) v10 != '0') {
-        *--v10 = '0';
-        v7++;
+    if (base == 8 && alternate != 0 && *(u8 *) cursor != '0') {
+        *--cursor = '0';
+        digitCount++;
     }
     if (spec.mJustify == 2) {
-        v2 = v4;
-        if (v1 != 0 || v3 != 0) {
-            v2--;
+        precision = width;
+        if (isNegative != 0 || signMode != 0) {
+            precision--;
         }
-        if (v6 == 16 && v5 != 0) {
-            v2 -= 2;
+        if (base == 16 && alternate != 0) {
+            precision -= 2;
         }
     }
-    if (v2 + (end - v10) > 0x1fd) {
+    if (precision + (end - cursor) > 0x1fd) {
         return 0;
     }
-    while (v7 < v2) {
-        *--v10 = '0';
-        v7++;
+    while (digitCount < precision) {
+        *--cursor = '0';
+        digitCount++;
     }
-    if (v6 == 16 && v5 != 0) {
-        *--v10 = v8;
-        *--v10 = '0';
+    if (base == 16 && alternate != 0) {
+        *--cursor = conversion;
+        *--cursor = '0';
     }
-    return WriteNumberSign(v10, v1, v3);
+    return WriteNumberSign(cursor, isNegative, signMode);
 }
 
 char *FormatInt64(s64 value, char *end, FmtSpec spec) {
-    s32 v1;
-    s32 v2;
-    u8 v3;
-    s32 v4;
-    u8 v5;
-    u64 v6;
-    s32 v9;
-    char *v10;
-    s32 v7;
-    u8 v8;
+    s32 isNegative;
+    s32 precision;
+    u8 signMode;
+    s32 width;
+    u8 alternate;
+    u64 base;
+    s32 digit;
+    char *cursor;
+    s32 digitCount;
+    u8 conversion;
 
-    v2 = spec.mPrec;
-    v5 = spec.mAlt;
-    v8 = spec.mConv;
-    v4 = spec.mWidth;
-    v3 = spec.mSign;
-    v10 = end;
-    v1 = 0;
-    *--v10 = v1;
-    v7 = 0;
-    if (value == 0 && v2 == 0 && (v5 == 0 || v8 != 'o')) {
-        return v10;
+    precision = spec.mPrec;
+    alternate = spec.mAlt;
+    conversion = spec.mConv;
+    width = spec.mWidth;
+    signMode = spec.mSign;
+    cursor = end;
+    isNegative = 0;
+    *--cursor = isNegative;
+    digitCount = 0;
+    if (value == 0 && precision == 0 && (alternate == 0 || conversion != 'o')) {
+        return cursor;
     }
-    switch (v8) {
+    switch (conversion) {
         case 'd':
         case 'i':
-            v6 = 10;
+            base = 10;
             if (value < 0) {
                 value = -value;
-                v1 = 1;
+                isNegative = 1;
             }
             break;
         case 'o':
-            v6 = 8;
-            v3 = 0;
+            base = 8;
+            signMode = 0;
             break;
         case 'u':
-            v6 = 10;
-            v3 = 0;
+            base = 10;
+            signMode = 0;
             break;
         case 'X':
         case 'x':
-            v6 = 16;
-            v3 = 0;
+            base = 16;
+            signMode = 0;
             break;
     }
     do {
-        v9 = (u64) value % v6;
-        value = (u64) value / v6;
-        if (v9 < 10) {
-            v9 += '0';
-        } else if (v8 == 'x') {
-            v9 += 'a' - 10;
+        digit = (u64) value % base;
+        value = (u64) value / base;
+        if (digit < 10) {
+            digit += '0';
+        } else if (conversion == 'x') {
+            digit += 'a' - 10;
         } else {
-            v9 += 'A' - 10;
+            digit += 'A' - 10;
         }
-        *--v10 = v9;
-        v7++;
+        *--cursor = digit;
+        digitCount++;
     } while (value != 0);
-    if (v6 == 8 && v5 != 0 && *(u8 *) v10 != '0') {
-        *--v10 = '0';
-        v7++;
+    if (base == 8 && alternate != 0 && *(u8 *) cursor != '0') {
+        *--cursor = '0';
+        digitCount++;
     }
     if (spec.mJustify == 2) {
-        v2 = v4;
-        if (v1 != 0 || v3 != 0) {
-            v2--;
+        precision = width;
+        if (isNegative != 0 || signMode != 0) {
+            precision--;
         }
-        if (v6 == 16 && v5 != 0) {
-            v2 -= 2;
+        if (base == 16 && alternate != 0) {
+            precision -= 2;
         }
     }
-    if (v2 + (end - v10) > 0x1fd) {
+    if (precision + (end - cursor) > 0x1fd) {
         return 0;
     }
-    while (v7 < v2) {
-        *--v10 = '0';
-        v7++;
+    while (digitCount < precision) {
+        *--cursor = '0';
+        digitCount++;
     }
-    if (v6 == 16 && v5 != 0) {
-        *--v10 = v8;
-        *--v10 = '0';
+    if (base == 16 && alternate != 0) {
+        *--cursor = conversion;
+        *--cursor = '0';
     }
-    return WriteNumberSign(v10, v1, v3);
+    return WriteNumberSign(cursor, isNegative, signMode);
 }

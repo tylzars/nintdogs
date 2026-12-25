@@ -4,27 +4,27 @@
 #include "sound_heap_allocation_and_levels.h"
 
 void func_020721a0(void *a0, s32 a1) {
-    NNSSndHeap *v1 = a0;
-    NNSSndHeapSection *v2;
-    NNSSndHeapBlock *v3 = 0;
+    NNSSndHeap *heap = a0;
+    NNSSndHeapSection *heapSection;
+    NNSSndHeapBlock *block = 0;
 
     if (a1 == 0) {
-        func_02072340(v1);
+        func_02072340(heap);
         return;
     }
-    while (a1 < v1->mSectionList.mCount) {
-        v2 = NNS_FndGetPrevListObject(&v1->mSectionList, 0);
-        while ((v3 = NNS_FndGetPrevListObject(&v2->mBlockList, v3)) != 0) {
-            if (v3->mCallback != 0) {
-                v3->mCallback(v3 + 1, v3->mSize, v3->mData1, v3->mData2);
+    while (a1 < heap->mSectionList.mCount) {
+        heapSection = NNS_FndGetPrevListObject(&heap->mSectionList, 0);
+        while ((block = NNS_FndGetPrevListObject(&heapSection->mBlockList, block)) != 0) {
+            if (block->mCallback != 0) {
+                block->mCallback(block + 1, block->mSize, block->mData1, block->mData2);
             }
         }
-        NNS_FndRemoveListObject(&v1->mSectionList, v2);
+        NNS_FndRemoveListObject(&heap->mSectionList, heapSection);
     }
-    NNS_FndFreeByStateToFrmHeap(v1->mHandle, a1);
+    NNS_FndFreeByStateToFrmHeap(heap->mHandle, a1);
     EraseSync();
-    NNS_FndRecordStateForFrmHeap(v1->mHandle, v1->mSectionList.mCount);
-    NewSection(v1);
+    NNS_FndRecordStateForFrmHeap(heap->mHandle, heap->mSectionList.mCount);
+    NewSection(heap);
 }
 
 void func_02072190(NNSFndList *a0) {

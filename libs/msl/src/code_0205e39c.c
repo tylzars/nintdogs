@@ -14,13 +14,13 @@ s32 gExitFunctionCount;
 void (*gExitFunctions[64])(void);
 
 void exit(s32 status) {
-    s32 (*v1)();
+    s32 (*exitCallback)();
 
     if (gAborted == 0) {
         RunGlobalDestructors();
-        v1 = gExitCallback;
-        if (v1 != 0) {
-            v1();
+        exitCallback = gExitCallback;
+        if (exitCallback != 0) {
+            exitCallback();
             gExitCallback = 0;
         }
     }

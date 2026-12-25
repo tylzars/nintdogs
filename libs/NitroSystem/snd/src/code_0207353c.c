@@ -21,29 +21,29 @@ void func_020735dc(NNSSndStrmPlayer *a0) {
 }
 
 void func_0207353c(NNSSndStrmPlayer *a0) {
-    s32 v1;
-    LoadCommand *v2;
-    LoadCommand *v4;
-    void *v3;
+    s32 enabled;
+    LoadCommand *command;
+    LoadCommand *next;
+    void *commandList;
 
     if (a0->mActiveFlag == 0) {
         return;
     }
     FreeChannel(a0);
     FS_CloseFile(&a0->mFile);
-    v1 = OS_DisableInterrupts();
-    v2 = NNS_FndGetNextListObject(&sStrmCommandList, 0);
-    if (v2) {
-        v3 = &sStrmCommandList;
+    enabled = OS_DisableInterrupts();
+    command = NNS_FndGetNextListObject(&sStrmCommandList, 0);
+    if (command) {
+        commandList = &sStrmCommandList;
         do {
-            v4 = NNS_FndGetNextListObject(v3, v2);
-            if (v2->mPlayer == a0) {
-                NNS_FndRemoveListObject(v3, v2);
-                FreeCommandBuffer(v2);
+            next = NNS_FndGetNextListObject(commandList, command);
+            if (command->mPlayer == a0) {
+                NNS_FndRemoveListObject(commandList, command);
+                FreeCommandBuffer(command);
             }
-            v2 = v4;
-        } while (v4);
+            command = next;
+        } while (next);
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
     FreePlayer(a0);
 }

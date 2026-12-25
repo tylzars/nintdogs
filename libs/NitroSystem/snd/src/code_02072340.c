@@ -3,17 +3,17 @@
 #include "sound_heap_allocation_and_levels.h"
 
 void func_02072340(NNSSndHeap *a0) {
-    NNSSndHeapSection *v1;
-    NNSSndHeapBlock *v2;
+    NNSSndHeapSection *heapSection;
+    NNSSndHeapBlock *block;
 
-    while ((v1 = NNS_FndGetPrevListObject(&a0->mSectionList, 0)) != 0) {
-        for (v2 = NNS_FndGetPrevListObject(&v1->mBlockList, 0); v2 != 0;
-             v2 = NNS_FndGetPrevListObject(&v1->mBlockList, v2)) {
-            if (v2->mCallback != 0) {
-                v2->mCallback(v2 + 1, v2->mSize, v2->mData1, v2->mData2);
+    while ((heapSection = NNS_FndGetPrevListObject(&a0->mSectionList, 0)) != 0) {
+        for (block = NNS_FndGetPrevListObject(&heapSection->mBlockList, 0); block != 0;
+             block = NNS_FndGetPrevListObject(&heapSection->mBlockList, block)) {
+            if (block->mCallback != 0) {
+                block->mCallback(block + 1, block->mSize, block->mData1, block->mData2);
             }
         }
-        NNS_FndRemoveListObject(&a0->mSectionList, v1);
+        NNS_FndRemoveListObject(&a0->mSectionList, heapSection);
     }
     NNS_FndFreeToFrmHeap(a0->mHandle, 3);
     EraseSync();

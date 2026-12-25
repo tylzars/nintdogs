@@ -11,146 +11,146 @@
 #pragma dont_reuse_strings off
 
 char *FormatDoubleHex(double value, char *end, FmtSpec spec) {
-    s32 v4;
-    s32 v3;
-    s32 v2;
-    s32 v1;
-    struct DigitFormat b7;
-    FmtSpec b8;
-    struct DecimalDigits b9;
+    s32 signMode;
+    s32 alternate;
+    s32 conversion;
+    s32 precision;
+    struct DigitFormat digitOptions;
+    FmtSpec exponentSpec;
+    struct DecimalDigits record;
     s32 i;
-    u8 v10;
-    u8 *b2;
-    u32 v6;
-    u8 *v11;
-    char *v12;
-    u8 v13;
-    s32 v14;
-    s32 v5;
+    u8 swapTemp;
+    u8 *mantissaBytes;
+    u32 biasedExponent;
+    u8 *swapBytes;
+    char *cursor;
+    u8 nibble;
+    s32 remaining;
+    s32 bitOffset;
 
-    v1 = spec.mPrec;
-    v2 = spec.mConv;
-    v3 = spec.mAlt;
-    v4 = spec.mSign;
-    if (v1 > 509) {
+    precision = spec.mPrec;
+    conversion = spec.mConv;
+    alternate = spec.mAlt;
+    signMode = spec.mSign;
+    if (precision > 509) {
         return NULL;
     }
-    b7.mUnk_00 = 0;
-    b7.mDigitCount = 32;
-    ComputeDoubleDigits(&b7, value, &b9);
+    digitOptions.mUnk_00 = 0;
+    digitOptions.mDigitCount = 32;
+    ComputeDoubleDigits(&digitOptions, value, &record);
     if (0.0 == fabs(value)) {
-        v12 = end - 6;
-        strcpy(v12, "0x0p0");
-        return v12;
+        cursor = end - 6;
+        strcpy(cursor, "0x0p0");
+        return cursor;
     }
-    if (b9.mDigits[0] == 'I') {
-        if (b9.mSign != 0) {
-            v12 = end - 5;
-            if (v2 == 'A') {
-                strcpy(v12, "-INF");
+    if (record.mDigits[0] == 'I') {
+        if (record.mSign != 0) {
+            cursor = end - 5;
+            if (conversion == 'A') {
+                strcpy(cursor, "-INF");
             } else {
-                strcpy(v12, "-inf");
+                strcpy(cursor, "-inf");
             }
         } else {
-            v12 = end - 4;
-            if (v2 == 'A') {
-                strcpy(v12, "INF");
+            cursor = end - 4;
+            if (conversion == 'A') {
+                strcpy(cursor, "INF");
             } else {
-                strcpy(v12, "inf");
+                strcpy(cursor, "inf");
             }
         }
-        return v12;
+        return cursor;
     }
-    if (b9.mDigits[0] == 'N') {
-        if (b9.mSign != 0) {
-            v12 = end - 5;
-            if (v2 == 'A') {
-                strcpy(v12, "-NAN");
+    if (record.mDigits[0] == 'N') {
+        if (record.mSign != 0) {
+            cursor = end - 5;
+            if (conversion == 'A') {
+                strcpy(cursor, "-NAN");
             } else {
-                strcpy(v12, "-nan");
+                strcpy(cursor, "-nan");
             }
         } else {
-            v12 = end - 4;
-            if (v2 == 'A') {
-                strcpy(v12, "NAN");
+            cursor = end - 4;
+            if (conversion == 'A') {
+                strcpy(cursor, "NAN");
             } else {
-                strcpy(v12, "nan");
+                strcpy(cursor, "nan");
             }
         }
-        return v12;
+        return cursor;
     }
-    b8.mJustify = 1;
-    b8.mSign = 1;
-    b8.mHasPrecision = 0;
-    b8.mAlt = 0;
-    b8.mLen = 0;
-    b8.mWidth = 0;
-    b8.mPrec = 1;
-    b8.mConv = 'd';
-    v11 = (u8 *) &value;
+    exponentSpec.mJustify = 1;
+    exponentSpec.mSign = 1;
+    exponentSpec.mHasPrecision = 0;
+    exponentSpec.mAlt = 0;
+    exponentSpec.mLen = 0;
+    exponentSpec.mWidth = 0;
+    exponentSpec.mPrec = 1;
+    exponentSpec.mConv = 'd';
+    swapBytes = (u8 *) &value;
     for (i = 0; i < 4; i++) {
-        v10 = v11[i];
-        v11[i] = v11[7 - i];
-        v11[7 - i] = v10;
+        swapTemp = swapBytes[i];
+        swapBytes[i] = swapBytes[7 - i];
+        swapBytes[7 - i] = swapTemp;
     }
-    v6 = (((u8 *) &value)[0] << 25) | (((u8 *) &value)[1] << 17);
-    v6 = (v6 >> 21) & 0x7ff;
-    v12 = FormatInt32(v6 - 1023, end, b8);
-    if (v2 == 'a') {
-        *--v12 = 'p';
+    biasedExponent = (((u8 *) &value)[0] << 25) | (((u8 *) &value)[1] << 17);
+    biasedExponent = (biasedExponent >> 21) & 0x7ff;
+    cursor = FormatInt32(biasedExponent - 1023, end, exponentSpec);
+    if (conversion == 'a') {
+        *--cursor = 'p';
     } else {
-        *--v12 = 'P';
+        *--cursor = 'P';
     }
-    v14 = v1;
-    v5 = v1 * 4 + 11;
-    b2 = (u8 *) &value;
-    for (; v14 >= 1; v14--) {
-        if (v5 < 64) {
-            v13 = b2[v5 >> 3] >> (7 - (v5 & 7));
-            if ((v5 & ~7) != ((v5 - 4) & ~7)) {
-                v13 |= (b2[(v5 >> 3) - 1] << 8) >> (7 - (v5 & 7));
+    remaining = precision;
+    bitOffset = precision * 4 + 11;
+    mantissaBytes = (u8 *) &value;
+    for (; remaining >= 1; remaining--) {
+        if (bitOffset < 64) {
+            nibble = mantissaBytes[bitOffset >> 3] >> (7 - (bitOffset & 7));
+            if ((bitOffset & ~7) != ((bitOffset - 4) & ~7)) {
+                nibble |= (mantissaBytes[(bitOffset >> 3) - 1] << 8) >> (7 - (bitOffset & 7));
             }
-            v13 &= 15;
-            if (v13 < 10) {
-                v13 += '0';
-            } else if (v2 == 'a') {
-                v13 += 'a' - 10;
+            nibble &= 15;
+            if (nibble < 10) {
+                nibble += '0';
+            } else if (conversion == 'a') {
+                nibble += 'a' - 10;
             } else {
-                v13 += 'A' - 10;
+                nibble += 'A' - 10;
             }
         } else {
-            v13 = '0';
+            nibble = '0';
         }
-        *--v12 = v13;
-        v5 -= 4;
+        *--cursor = nibble;
+        bitOffset -= 4;
     }
-    if (v1 != 0 || v3 != 0) {
-        *--v12 = '.';
+    if (precision != 0 || alternate != 0) {
+        *--cursor = '.';
     }
-    *--v12 = '1';
-    if (v2 == 'a') {
-        *--v12 = 'x';
+    *--cursor = '1';
+    if (conversion == 'a') {
+        *--cursor = 'x';
     } else {
-        *--v12 = 'X';
+        *--cursor = 'X';
     }
-    *--v12 = '0';
-    if (b9.mSign != 0) {
-        *--v12 = '-';
-    } else if (v4 == 1) {
-        *--v12 = '+';
-    } else if (v4 == 2) {
-        *--v12 = ' ';
+    *--cursor = '0';
+    if (record.mSign != 0) {
+        *--cursor = '-';
+    } else if (signMode == 1) {
+        *--cursor = '+';
+    } else if (signMode == 2) {
+        *--cursor = ' ';
     }
-    return v12;
+    return cursor;
 }
 
 void FormatRoundDigitChars(struct DecimalDigits *record, s32 keepCount) {
-    u8 *v6;
-    u8 *v3;
-    u8 *v4;
-    s32 v2;
-    u8 v1;
-    s32 v5;
+    u8 *digitStart;
+    u8 *cursor;
+    u8 *tail;
+    s32 digitCount;
+    u8 digit;
+    s32 roundUp;
 
     if (keepCount < 0) {
     zero:
@@ -159,36 +159,36 @@ void FormatRoundDigitChars(struct DecimalDigits *record, s32 keepCount) {
         record->mDigits[0] = '0';
         return;
     }
-    v2 = record->mDigitCount;
-    if (keepCount >= v2) {
+    digitCount = record->mDigitCount;
+    if (keepCount >= digitCount) {
         return;
     }
-    v6 = record->mDigits;
-    v3 = v6 + keepCount + 1;
-    v1 = *--v3 - '0';
-    if (v1 == 5) {
-        v4 = v6 + v2;
-        while (--v4 > v3 && *v4 == '0') {
+    digitStart = record->mDigits;
+    cursor = digitStart + keepCount + 1;
+    digit = *--cursor - '0';
+    if (digit == 5) {
+        tail = digitStart + digitCount;
+        while (--tail > cursor && *tail == '0') {
         }
-        if (v4 == v3) {
-            v5 = v3[-1] & 1;
+        if (tail == cursor) {
+            roundUp = cursor[-1] & 1;
         } else {
-            v5 = 1;
+            roundUp = 1;
         }
     } else {
-        v5 = v1 > 5;
+        roundUp = digit > 5;
     }
     while (keepCount != 0) {
-        v1 = *--v3 - '0' + v5;
-        v5 = v1 > 9;
-        if (v5 != 0 || v1 == 0) {
+        digit = *--cursor - '0' + roundUp;
+        roundUp = digit > 9;
+        if (roundUp != 0 || digit == 0) {
             keepCount--;
         } else {
-            *v3 = v1 + '0';
+            *cursor = digit + '0';
             break;
         }
     }
-    if (v5 != 0) {
+    if (roundUp != 0) {
         record->mExponent = record->mExponent + 1;
         record->mDigitCount = 1;
         record->mDigits[0] = '1';
@@ -210,197 +210,197 @@ const u16 gCharClassFlags[128] = {
     0xd0,  0x471, 0x471, 0x471, 0x471, 0x471, 0x471, 0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,
     0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0xd0,  0xd0,  0xd0,  0xd0,  4};
 char *FormatDouble(double value, char *end, FmtSpec spec) {
-    struct DigitFormat b13;
-    struct DecimalDigits b14;
-    char *v15;
-    u8 v12;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v16;
-    s32 v6;
-    u8 *v17;
+    struct DigitFormat digitOptions;
+    struct DecimalDigits record;
+    char *cursor;
+    u8 specConversion;
+    s32 conversion;
+    s32 precision;
+    s32 signMode;
+    s32 alternate;
+    s32 exponent;
+    s32 exponentSign;
+    s32 integerDigitCount;
+    u8 *tail;
     s32 i;
-    u8 *v18;
-    s32 v7;
-    s32 v19;
+    u8 *source;
+    s32 fractionDigitCount;
+    s32 exponentDigitCount;
 
-    v12 = spec.mConv;
-    v2 = spec.mPrec;
-    v1 = v12;
-    v4 = spec.mAlt;
-    v3 = spec.mSign;
-    b13.mUnk_00 = 0;
-    b13.mDigitCount = 32;
-    ComputeDoubleDigits(&b13, value, &b14);
-    v17 = b14.mDigits + b14.mDigitCount;
-    while (b14.mDigitCount > 1 && *--v17 == '0') {
-        b14.mDigitCount--;
-        b14.mExponent++;
+    specConversion = spec.mConv;
+    precision = spec.mPrec;
+    conversion = specConversion;
+    alternate = spec.mAlt;
+    signMode = spec.mSign;
+    digitOptions.mUnk_00 = 0;
+    digitOptions.mDigitCount = 32;
+    ComputeDoubleDigits(&digitOptions, value, &record);
+    tail = record.mDigits + record.mDigitCount;
+    while (record.mDigitCount > 1 && *--tail == '0') {
+        record.mDigitCount--;
+        record.mExponent++;
     }
-    switch (b14.mDigits[0]) {
+    switch (record.mDigits[0]) {
         case '0':
-            b14.mExponent = 0;
+            record.mExponent = 0;
             break;
         case 'I':
             if (value < 0.0) {
-                v15 = end - 5;
-                if ((v1 < 0 || v1 >= 128) ? 0 : gCharClassFlags[v1] & 0x200) {
-                    strcpy(v15, "-INF");
+                cursor = end - 5;
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & 0x200) {
+                    strcpy(cursor, "-INF");
                 } else {
-                    strcpy(v15, "-inf");
+                    strcpy(cursor, "-inf");
                 }
             } else {
-                v15 = end - 4;
-                if ((v1 < 0 || v1 >= 128) ? 0 : gCharClassFlags[v1] & 0x200) {
-                    strcpy(v15, "INF");
+                cursor = end - 4;
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & 0x200) {
+                    strcpy(cursor, "INF");
                 } else {
-                    strcpy(v15, "inf");
+                    strcpy(cursor, "inf");
                 }
             }
-            return v15;
+            return cursor;
         case 'N':
-            if (b14.mSign != 0) {
-                v15 = end - 5;
-                if ((v1 < 0 || v1 >= 128) ? 0 : gCharClassFlags[v1] & 0x200) {
-                    strcpy(v15, "-NAN");
+            if (record.mSign != 0) {
+                cursor = end - 5;
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & 0x200) {
+                    strcpy(cursor, "-NAN");
                 } else {
-                    strcpy(v15, "-nan");
+                    strcpy(cursor, "-nan");
                 }
             } else {
-                v15 = end - 4;
-                if ((v1 < 0 || v1 >= 128) ? 0 : gCharClassFlags[v1] & 0x200) {
-                    strcpy(v15, "NAN");
+                cursor = end - 4;
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharClassFlags[conversion] & 0x200) {
+                    strcpy(cursor, "NAN");
                 } else {
-                    strcpy(v15, "nan");
+                    strcpy(cursor, "nan");
                 }
             }
-            return v15;
+            return cursor;
     }
-    v15 = end;
-    b14.mExponent += (b14.mDigitCount - 1);
-    *--v15 = 0;
-    switch (v1) {
+    cursor = end;
+    record.mExponent += (record.mDigitCount - 1);
+    *--cursor = 0;
+    switch (conversion) {
         case 'g':
         case 'G':
-            if (b14.mDigitCount > v2) {
-                FormatRoundDigitChars(&b14, v2);
+            if (record.mDigitCount > precision) {
+                FormatRoundDigitChars(&record, precision);
             }
-            if (b14.mExponent < -4 || b14.mExponent >= v2) {
-                if (v4 != 0) {
-                    v2--;
+            if (record.mExponent < -4 || record.mExponent >= precision) {
+                if (alternate != 0) {
+                    precision--;
                 } else {
-                    v2 = b14.mDigitCount - 1;
+                    precision = record.mDigitCount - 1;
                 }
-                v1 = v1 == 'g' ? 'e' : 'E';
+                conversion = conversion == 'g' ? 'e' : 'E';
             } else {
-                if (v4 != 0) {
-                    v2 -= b14.mExponent + 1;
+                if (alternate != 0) {
+                    precision -= record.mExponent + 1;
                 } else {
-                    v2 = b14.mDigitCount - (b14.mExponent + 1);
-                    if (v2 < 0) {
-                        v2 = 0;
+                    precision = record.mDigitCount - (record.mExponent + 1);
+                    if (precision < 0) {
+                        precision = 0;
                     }
                 }
                 goto L_fixed;
             }
         case 'e':
         case 'E':
-            if (b14.mDigitCount > v2 + 1) {
-                FormatRoundDigitChars(&b14, v2 + 1);
+            if (record.mDigitCount > precision + 1) {
+                FormatRoundDigitChars(&record, precision + 1);
             }
-            v5 = b14.mExponent;
-            v16 = '+';
-            if (v5 < 0) {
-                v5 = -v5;
-                v16 = '-';
+            exponent = record.mExponent;
+            exponentSign = '+';
+            if (exponent < 0) {
+                exponent = -exponent;
+                exponentSign = '-';
             }
-            for (v19 = 0; v5 != 0 || v19 < 2; v19++) {
-                *--v15 = v5 % 10 + '0';
-                v5 /= 10;
+            for (exponentDigitCount = 0; exponent != 0 || exponentDigitCount < 2; exponentDigitCount++) {
+                *--cursor = exponent % 10 + '0';
+                exponent /= 10;
             }
-            *--v15 = v16;
-            *--v15 = v1;
-            if (v2 + (end - v15) > 509) {
+            *--cursor = exponentSign;
+            *--cursor = conversion;
+            if (precision + (end - cursor) > 509) {
                 return NULL;
             }
-            if (b14.mDigitCount < v2 + 1) {
-                for (i = v2 + 2 - b14.mDigitCount; --i != 0;) {
-                    *--v15 = '0';
+            if (record.mDigitCount < precision + 1) {
+                for (i = precision + 2 - record.mDigitCount; --i != 0;) {
+                    *--cursor = '0';
                 }
             }
-            v18 = b14.mDigits + b14.mDigitCount;
-            for (i = b14.mDigitCount - 1; i != 0; i--) {
-                *--v15 = *--v18;
+            source = record.mDigits + record.mDigitCount;
+            for (i = record.mDigitCount - 1; i != 0; i--) {
+                *--cursor = *--source;
             }
-            if (v2 != 0 || v4 != 0) {
-                *--v15 = '.';
+            if (precision != 0 || alternate != 0) {
+                *--cursor = '.';
             }
-            *--v15 = b14.mDigits[0];
-            if (b14.mSign != 0) {
-                *--v15 = '-';
-            } else if (v3 == 1) {
-                *--v15 = '+';
-            } else if (v3 == 2) {
-                *--v15 = ' ';
+            *--cursor = record.mDigits[0];
+            if (record.mSign != 0) {
+                *--cursor = '-';
+            } else if (signMode == 1) {
+                *--cursor = '+';
+            } else if (signMode == 2) {
+                *--cursor = ' ';
             }
             break;
         case 'f':
         case 'F':
         L_fixed:
-            v7 = b14.mDigitCount - b14.mExponent - 1;
-            if (v7 < 0) {
-                v7 = 0;
+            fractionDigitCount = record.mDigitCount - record.mExponent - 1;
+            if (fractionDigitCount < 0) {
+                fractionDigitCount = 0;
             }
-            if (v7 > v2) {
-                FormatRoundDigitChars(&b14, b14.mDigitCount - (v7 - v2));
-                v7 = b14.mDigitCount - b14.mExponent - 1;
-                if (v7 < 0) {
-                    v7 = 0;
+            if (fractionDigitCount > precision) {
+                FormatRoundDigitChars(&record, record.mDigitCount - (fractionDigitCount - precision));
+                fractionDigitCount = record.mDigitCount - record.mExponent - 1;
+                if (fractionDigitCount < 0) {
+                    fractionDigitCount = 0;
                 }
             }
-            v6 = b14.mExponent + 1;
-            if (v6 < 0) {
-                v6 = 0;
+            integerDigitCount = record.mExponent + 1;
+            if (integerDigitCount < 0) {
+                integerDigitCount = 0;
             }
-            if (v6 + v7 > 509) {
+            if (integerDigitCount + fractionDigitCount > 509) {
                 return NULL;
             }
-            v18 = b14.mDigits + b14.mDigitCount;
-            for (i = 0; i < v2 - v7; i++) {
-                *--v15 = '0';
+            source = record.mDigits + record.mDigitCount;
+            for (i = 0; i < precision - fractionDigitCount; i++) {
+                *--cursor = '0';
             }
-            for (i = 0; i < v7 && i < b14.mDigitCount; i++) {
-                *--v15 = *--v18;
+            for (i = 0; i < fractionDigitCount && i < record.mDigitCount; i++) {
+                *--cursor = *--source;
             }
-            for (; i < v7; i++) {
-                *--v15 = '0';
+            for (; i < fractionDigitCount; i++) {
+                *--cursor = '0';
             }
-            if (v2 != 0 || v4 != 0) {
-                *--v15 = '.';
+            if (precision != 0 || alternate != 0) {
+                *--cursor = '.';
             }
-            if (v6 != 0) {
-                for (i = 0; i < v6 - b14.mDigitCount; i++) {
-                    *--v15 = '0';
+            if (integerDigitCount != 0) {
+                for (i = 0; i < integerDigitCount - record.mDigitCount; i++) {
+                    *--cursor = '0';
                 }
-                for (; i < v6; i++) {
-                    *--v15 = *--v18;
+                for (; i < integerDigitCount; i++) {
+                    *--cursor = *--source;
                 }
             } else {
-                *--v15 = '0';
+                *--cursor = '0';
             }
-            if (b14.mSign != 0) {
-                *--v15 = '-';
-            } else if (v3 == 1) {
-                *--v15 = '+';
-            } else if (v3 == 2) {
-                *--v15 = ' ';
+            if (record.mSign != 0) {
+                *--cursor = '-';
+            } else if (signMode == 1) {
+                *--cursor = '+';
+            } else if (signMode == 2) {
+                *--cursor = ' ';
             }
             break;
     }
-    return v15;
+    return cursor;
 }
 
 s32 FormatWithPutFunc(void *(*putFunc)(void *, const char *, u32), void *putArg, const char *format, u8 *argList) {

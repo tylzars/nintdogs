@@ -1,27 +1,27 @@
 #include "code_0205eb60.h"
 
-void *memcpy(void *a0, const void *a1, u32 a2) {
-    const u8 *v1;
-    char *v2;
+void *memcpy(void *dest, const void *source, u32 count) {
+    const u8 *sourceBytes;
+    char *destBytes;
 
-    v1 = a1;
-    v2 = a0;
-    while (a2 != 0) {
-        *v2++ = *v1++;
-        a2--;
+    sourceBytes = source;
+    destBytes = dest;
+    while (count != 0) {
+        *destBytes++ = *sourceBytes++;
+        count--;
     }
-    return a0;
+    return dest;
 }
 
 char *memchr(const char *source, s32 value, s32 total) {
-    s32 v1;
-    s32 v2;
+    s32 target;
+    s32 word;
 
-    v1 = value & 0xff;
+    target = value & 0xff;
     while (total != 0) {
-        v2 = *(s32 *) source;
+        word = *(s32 *) source;
         source++;
-        if ((v2 & 0xff) == v1) {
+        if ((word & 0xff) == target) {
             return (char *) (source - 1);
         }
         total--;
@@ -30,15 +30,15 @@ char *memchr(const char *source, s32 value, s32 total) {
 }
 
 s32 memcmp(void *left, void *right, s32 count) {
-    u8 *v1;
-    u8 *v2;
+    u8 *leftBytes;
+    u8 *rightBytes;
 
-    v1 = left;
-    v2 = right;
+    leftBytes = left;
+    rightBytes = right;
     if (count != 0) {
         do {
-            if (*v1++ != *v2++) {
-                return v1[-1] < v2[-1] ? -1 : 1;
+            if (*leftBytes++ != *rightBytes++) {
+                return leftBytes[-1] < rightBytes[-1] ? -1 : 1;
             }
         } while (--count != 0);
     }

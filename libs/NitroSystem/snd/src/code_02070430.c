@@ -74,21 +74,21 @@ void func_02070f88(struct NNSSndSeqPlayer **a0, s32 a1) {
     NNSi_SndPlayerStopSeq(*a0, a1);
 }
 
-void func_02070f18(s32 a0, s32 a1, s32 a2) {
-    s32 v2;
-    struct NNSSndSeqPlayer *v1;
+void func_02070f18(s32 seqArcNo, s32 index, s32 fadeSteps) {
+    s32 i;
+    struct NNSSndSeqPlayer *seq;
 
-    v1 = sSeqPlayer;
-    for (v2 = 0; v2 < 0x10; v2++) {
-        if (v1->mStatus != 0 && v1->mSeqType == 2 && v1->mSeqNo == a0 && v1->mSeqArcIndex == a1) {
-            NNSi_SndPlayerStopSeq(v1, a2);
+    seq = sSeqPlayer;
+    for (i = 0; i < 0x10; i++) {
+        if (seq->mStatus != 0 && seq->mSeqType == 2 && seq->mSeqNo == seqArcNo && seq->mSeqArcIndex == index) {
+            NNSi_SndPlayerStopSeq(seq, fadeSteps);
         }
-        v1++;
+        seq++;
     }
 }
 
-void func_02070f08(struct NNSSndSeqPlayer **a0, s32 a1) {
-    func_02070798(*a0, a1);
+void func_02070f08(struct NNSSndSeqPlayer **handle, s32 pause) {
+    func_02070798(*handle, pause);
 }
 
 void func_02070efc(struct NNSSndSeqPlayer **a0) {
@@ -138,23 +138,23 @@ void NNS_SndPlayerMoveVolume(NNSSndSeqPlayer **handle, int target, int steps) {
 }
 
 void func_02070e4c(NNSSndSeqPlayer **a0, int a1) {
-    NNSSndSeqPlayer *v1;
+    NNSSndSeqPlayer *seq;
 
-    v1 = *a0;
-    if (!v1) {
+    seq = *a0;
+    if (!seq) {
         return;
     }
-    SND_SetPlayerChannelPriority(v1->mPlayerNo, a1);
+    SND_SetPlayerChannelPriority(seq->mPlayerNo, a1);
 }
 
 void func_02070e1c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
-    struct NNSSndSeqPlayer *v1;
+    struct NNSSndSeqPlayer *seq;
 
-    v1 = *a0;
-    if (!v1) {
+    seq = *a0;
+    if (!seq) {
         return;
     }
-    SND_SetTrackMuteEx(v1->mPlayerNo, a1, a2);
+    SND_SetTrackMuteEx(seq->mPlayerNo, a1, a2);
 }
 
 // Sets the volume of the tracks selected by tracks, converted to a decibel value.
@@ -168,23 +168,23 @@ void NNS_SndPlayerSetTrackVolume(NNSSndSeqPlayer **handle, u32 tracks, int volum
 }
 
 void func_02070dac(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
-    struct NNSSndSeqPlayer *v1;
+    struct NNSSndSeqPlayer *seq;
 
-    v1 = *a0;
-    if (!v1) {
+    seq = *a0;
+    if (!seq) {
         return;
     }
-    SND_SetTrackPitch(v1->mPlayerNo, a1, a2);
+    SND_SetTrackPitch(seq->mPlayerNo, a1, a2);
 }
 
 void func_02070d7c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
-    struct NNSSndSeqPlayer *v1;
+    struct NNSSndSeqPlayer *seq;
 
-    v1 = *a0;
-    if (!v1) {
+    seq = *a0;
+    if (!seq) {
         return;
     }
-    SND_SetTrackPan(v1->mPlayerNo, a1, a2);
+    SND_SetTrackPan(seq->mPlayerNo, a1, a2);
 }
 
 void SetSndTrackParam1a(struct NNSSndSeqPlayer **handle, s32 trackBitMask, s32 value) {
@@ -198,23 +198,23 @@ void SetSndTrackParam1a(struct NNSSndSeqPlayer **handle, s32 trackBitMask, s32 v
 }
 
 void func_02070d1c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
-    struct NNSSndSeqPlayer *v1;
+    struct NNSSndSeqPlayer *seq;
 
-    v1 = *a0;
-    if (!v1) {
+    seq = *a0;
+    if (!seq) {
         return;
     }
-    SND_SetTrackModSpeed(v1->mPlayerNo, a1, a2);
+    SND_SetTrackModSpeed(seq->mPlayerNo, a1, a2);
 }
 
 void func_02070cec(struct NNSSndSeqPlayer **a0, s32 a1) {
-    struct NNSSndSeqPlayer *v1;
+    struct NNSSndSeqPlayer *seq;
 
-    v1 = *a0;
-    if (!v1) {
+    seq = *a0;
+    if (!seq) {
         return;
     }
-    SND_SetPlayerTempoRatio(v1->mPlayerNo, a1);
+    SND_SetPlayerTempoRatio(seq->mPlayerNo, a1);
 }
 
 // Marks the sequence of handle as a plain sequence number: NNSSndSeqPlayer.mSeqType 1 and NNSSndSeqPlayer.mSeqNo.
@@ -295,8 +295,8 @@ BOOL NNS_SndPlayerWriteVariable(NNSSndSeqPlayer **handle, int variable, s16 valu
     return TRUE;
 }
 
-s32 func_02070b98(s32 a0, s32 a1) {
-    SND_SetPlayerGlobalVariable(a0, a1);
+s32 func_02070b98(s32 variable, s32 value) {
+    SND_SetPlayerGlobalVariable(variable, value);
     return 1;
 }
 
@@ -325,46 +325,46 @@ void NNSi_SndPlayerInit(void) {
 }
 
 void func_02070984(void) {
-    NNSSndSeqPlayer *v1;
-    NNSSndSeqPlayer *v2;
-    u32 v3;
-    s32 v4;
-    s32 v7;
-    s32 v6;
-    s32 v5;
+    NNSSndSeqPlayer *seq;
+    NNSSndSeqPlayer *next;
+    u32 status;
+    s32 volume;
+    s32 extDecibel;
+    s32 initDecibel;
+    s32 playerDecibel;
 
-    v3 = SND_GetPlayerStatus();
-    for (v1 = NNS_FndGetNextListObject(&sPrioList, NULL); v1 != NULL; v1 = v2) {
-        v2 = NNS_FndGetNextListObject(&sPrioList, v1);
-        if (v1->mStartFlag == 0) {
-            if (SND_IsFinishedCommandTag(v1->mCommandTag) != 0) {
-                v1->mStartFlag = 1;
+    status = SND_GetPlayerStatus();
+    for (seq = NNS_FndGetNextListObject(&sPrioList, NULL); seq != NULL; seq = next) {
+        next = NNS_FndGetNextListObject(&sPrioList, seq);
+        if (seq->mStartFlag == 0) {
+            if (SND_IsFinishedCommandTag(seq->mCommandTag) != 0) {
+                seq->mStartFlag = 1;
             }
         }
-        if (v1->mStartFlag != 0) {
-            if ((v3 & (1 << v1->mPlayerNo)) == 0) {
-                ShutdownPlayer(v1);
+        if (seq->mStartFlag != 0) {
+            if ((status & (1 << seq->mPlayerNo)) == 0) {
+                ShutdownPlayer(seq);
                 continue;
             }
         }
-        NNSi_SndFaderUpdate(&v1->mFader);
-        v7 = gVolumeDecibelTable[v1->mExtVolume];
-        v6 = gVolumeDecibelTable[v1->mInitVolume];
-        v5 = gVolumeDecibelTable[v1->mPlayer->mVolume];
-        v4 = gVolumeDecibelTable[NNSi_SndFaderGet(&v1->mFader) >> 8];
-        v4 += v5 + (v6 + v7);
-        if (v4 < -723) {
-            v4 = -723;
-        } else if (v4 > 0) {
-            v4 = 0;
+        NNSi_SndFaderUpdate(&seq->mFader);
+        extDecibel = gVolumeDecibelTable[seq->mExtVolume];
+        initDecibel = gVolumeDecibelTable[seq->mInitVolume];
+        playerDecibel = gVolumeDecibelTable[seq->mPlayer->mVolume];
+        volume = gVolumeDecibelTable[NNSi_SndFaderGet(&seq->mFader) >> 8];
+        volume += playerDecibel + (initDecibel + extDecibel);
+        if (volume < -723) {
+            volume = -723;
+        } else if (volume > 0) {
+            volume = 0;
         }
-        if (v4 != v1->mVolume) {
-            SND_SetPlayerVolume(v1->mPlayerNo, v4);
-            v1->mVolume = v4;
+        if (volume != seq->mVolume) {
+            SND_SetPlayerVolume(seq->mPlayerNo, volume);
+            seq->mVolume = volume;
         }
-        if (v1->mStatus == SEQ_PLAYER_FADING_OUT) {
-            if (NNSi_SndFaderIsFinished(&v1->mFader) != 0) {
-                ForceStopSeq(v1);
+        if (seq->mStatus == SEQ_PLAYER_FADING_OUT) {
+            if (NNSi_SndFaderIsFinished(&seq->mFader) != 0) {
+                ForceStopSeq(seq);
             }
         }
     }
@@ -411,17 +411,17 @@ void func_020708bc(NNSSndSeqPlayer *a0) {
 }
 
 void func_02070840(NNSSndSeqPlayer *a0, const void *a1, u32 a2, SNDBankData *a3) {
-    NNSSndPlayer *v1;
-    s32 v2;
+    NNSSndPlayer *playerSlot;
+    s32 channels;
 
-    v1 = a0->mPlayer;
-    if (v1->mAllocChBitFlag != 0) {
+    playerSlot = a0->mPlayer;
+    if (playerSlot->mAllocChBitFlag != 0) {
         WaitForFreeCommands(2);
     }
     PushStartSeqCommand(a0->mPlayerNo, (s32) a1, a2, (s32) a3);
-    v2 = v1->mAllocChBitFlag;
-    if (v2 != 0) {
-        SND_SetTrackAllocatableChannel(a0->mPlayerNo, 0xffff, v2);
+    channels = playerSlot->mAllocChBitFlag;
+    if (channels != 0) {
+        SND_SetTrackAllocatableChannel(a0->mPlayerNo, 0xffff, channels);
     }
     func_020706f4(a0);
     a0->mCommandTag = SND_GetCurrentCommandTag();
@@ -447,15 +447,15 @@ void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps) {
     seq->mStatus = SEQ_PLAYER_FADING_OUT;
 }
 
-void func_02070798(struct NNSSndSeqPlayer *a0, s32 a1) {
-    if (!a0) {
+void func_02070798(struct NNSSndSeqPlayer *seq, s32 pause) {
+    if (!seq) {
         return;
     }
-    if (a1 == a0->mPauseFlag) {
+    if (pause == seq->mPauseFlag) {
         return;
     }
-    SND_PauseSeq(a0->mPlayerNo, a1);
-    a0->mPauseFlag = a1;
+    SND_PauseSeq(seq->mPlayerNo, pause);
+    seq->mPauseFlag = pause;
 }
 
 // Takes a free player heap of index for seq, empties it and returns its heap.

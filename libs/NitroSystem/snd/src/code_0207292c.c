@@ -4,61 +4,61 @@
 #include "sound_archive_data_loading.h"
 
 NNSSndSeqData *func_02072aa0(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    NNSSndSeqData *v1;
-    NNSSndArc *v2;
+    NNSSndSeqData *seqData;
+    NNSSndArc *arc;
 
-    v1 = ArcGetFileAddress(a0);
-    if (!v1) {
-        v2 = a2 == 0 ? 0 : func_02071e10();
-        v1 = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) SeqDisposeCallback, v2, a0, a1);
-        if (a2 != 0 && v1) {
-            ArcSetFileAddress(a0, v1);
+    seqData = ArcGetFileAddress(a0);
+    if (!seqData) {
+        arc = a2 == 0 ? 0 : func_02071e10();
+        seqData = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) SeqDisposeCallback, arc, a0, a1);
+        if (a2 != 0 && seqData) {
+            ArcSetFileAddress(a0, seqData);
         }
     }
-    return v1;
+    return seqData;
 }
 
 NNSSndSeqArc *func_02072a24(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    NNSSndSeqArc *v1;
-    NNSSndArc *v2;
+    NNSSndSeqArc *seqArc;
+    NNSSndArc *arc;
 
-    v1 = ArcGetFileAddress(a0);
-    if (!v1) {
-        v2 = a2 == 0 ? 0 : func_02071e10();
-        v1 = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) SeqDisposeCallback, v2, a0, a1);
-        if (a2 != 0 && v1) {
-            ArcSetFileAddress(a0, v1);
+    seqArc = ArcGetFileAddress(a0);
+    if (!seqArc) {
+        arc = a2 == 0 ? 0 : func_02071e10();
+        seqArc = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) SeqDisposeCallback, arc, a0, a1);
+        if (a2 != 0 && seqArc) {
+            ArcSetFileAddress(a0, seqArc);
         }
     }
-    return v1;
+    return seqArc;
 }
 
 SNDBankData *func_020729a8(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    SNDBankData *v1;
-    NNSSndArc *v2;
+    SNDBankData *bank;
+    NNSSndArc *arc;
 
-    v1 = ArcGetFileAddress(a0);
-    if (!v1) {
-        v2 = a2 == 0 ? 0 : func_02071e10();
-        v1 = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) func_0207271c, v2, a0, a1);
-        if (a2 != 0 && v1) {
-            ArcSetFileAddress(a0, v1);
+    bank = ArcGetFileAddress(a0);
+    if (!bank) {
+        arc = a2 == 0 ? 0 : func_02071e10();
+        bank = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) func_0207271c, arc, a0, a1);
+        if (a2 != 0 && bank) {
+            ArcSetFileAddress(a0, bank);
         }
     }
-    return v1;
+    return bank;
 }
 
 SNDWaveArc *func_0207292c(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    SNDWaveArc *v1;
-    NNSSndArc *v2;
+    SNDWaveArc *waveArc;
+    NNSSndArc *arc;
 
-    v1 = ArcGetFileAddress(a0);
-    if (!v1) {
-        v2 = a2 == 0 ? 0 : func_02071e10();
-        v1 = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) func_020726e0, v2, a0, a1);
-        if (a2 != 0 && v1) {
-            ArcSetFileAddress(a0, v1);
+    waveArc = ArcGetFileAddress(a0);
+    if (!waveArc) {
+        arc = a2 == 0 ? 0 : func_02071e10();
+        waveArc = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) func_020726e0, arc, a0, a1);
+        if (a2 != 0 && waveArc) {
+            ArcSetFileAddress(a0, waveArc);
         }
     }
-    return v1;
+    return waveArc;
 }

@@ -7,37 +7,37 @@
 NNSSndStrmPlayer sStrmPlayer[4];
 
 void func_02073674(void) {
-    s32 v2;
-    s32 v4;
-    NNSSndStrmPlayer *v1;
-    s32 v5;
+    s32 playerIndex;
+    s32 initDecibel;
+    NNSSndStrmPlayer *player;
+    s32 volume;
 
-    v1 = sStrmPlayer;
-    for (v2 = 0; v2 < 4; v2++) {
-        if (v1->mActiveFlag != 0) {
-            if (v1->mFinishCounter == 0) {
-                func_020735dc(v1);
+    player = sStrmPlayer;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        if (player->mActiveFlag != 0) {
+            if (player->mFinishCounter == 0) {
+                func_020735dc(player);
             } else {
-                if (v1->mStartFlag != 0 && v1->mPrepareFlag != 0) {
-                    NNS_SndStrmStart(&v1->mStream);
-                    v1->mPlayFlag = 1;
-                    v1->mStartFlag = 0;
+                if (player->mStartFlag != 0 && player->mPrepareFlag != 0) {
+                    NNS_SndStrmStart(&player->mStream);
+                    player->mPlayFlag = 1;
+                    player->mStartFlag = 0;
                 }
-                if (v1->mPlayFlag != 0) {
-                    NNSi_SndFaderUpdate(&v1->mFader);
-                    v4 = gVolumeDecibelTable[v1->mInitVolume];
-                    v5 = gVolumeDecibelTable[NNSi_SndFaderGet(&v1->mFader) >> 8];
-                    v5 += v4;
-                    if (v5 != v1->mVolume) {
-                        NNS_SndStrmSetVolume(&v1->mStream, v5);
-                        v1->mVolume = v5;
+                if (player->mPlayFlag != 0) {
+                    NNSi_SndFaderUpdate(&player->mFader);
+                    initDecibel = gVolumeDecibelTable[player->mInitVolume];
+                    volume = gVolumeDecibelTable[NNSi_SndFaderGet(&player->mFader) >> 8];
+                    volume += initDecibel;
+                    if (volume != player->mVolume) {
+                        NNS_SndStrmSetVolume(&player->mStream, volume);
+                        player->mVolume = volume;
                     }
-                    if (v1->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(&v1->mFader)) {
-                        func_020735dc(v1);
+                    if (player->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(&player->mFader)) {
+                        func_020735dc(player);
                     }
                 }
             }
         }
-        v1++;
+        player++;
     }
 }

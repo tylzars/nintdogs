@@ -3,76 +3,76 @@
 #include "code_020638d0.h"
 
 union WordPair FloatTrapDispatch(union WordPair firstPair, union WordPair secondPair, s32 statusFlags) {
-    struct FloatTrapTable *v1;
-    union WordPair (*v2)(union WordPair, union WordPair, s32);
+    struct FloatTrapTable *floatTrapTable;
+    union WordPair (*handler)(union WordPair, union WordPair, s32);
 
-    v1 = GetFloatTrapTable();
+    floatTrapTable = GetFloatTrapTable();
     if ((statusFlags & 0xc00000) == 0) {
         statusFlags |= FloatStatusClearXor(0, 0) & 0xc00000;
     }
     switch ((u32) (statusFlags & 0x7c000000)) {
         case 0x40000000:
-            v2 = v1->mInexactTrapCallback;
+            handler = floatTrapTable->mInexactTrapCallback;
             break;
         case 0x4000000:
-            v2 = v1->mInvalidTrapCallback;
+            handler = floatTrapTable->mInvalidTrapCallback;
             break;
         case 0x10000000:
-            v2 = v1->mOverflowTrapCallback;
+            handler = floatTrapTable->mOverflowTrapCallback;
             break;
         case 0x20000000:
-            v2 = v1->mUnderflowTrapCallback;
+            handler = floatTrapTable->mUnderflowTrapCallback;
             break;
         case 0x8000000:
-            v2 = v1->mDivideByZeroTrapCallback;
+            handler = floatTrapTable->mDivideByZeroTrapCallback;
             break;
         default:
-            v2 = 0;
+            handler = 0;
             break;
     }
-    if (v2 == 0) {
+    if (handler == 0) {
         raise(2);
     }
-    return v2(firstPair, secondPair, statusFlags);
+    return handler(firstPair, secondPair, statusFlags);
 }
 
-float FloatTrapWordToWord(float a0, s32 a1) {
-    union WordPair v1;
+float FloatTrapWordToWord(float word, s32 statusFlags) {
+    union WordPair operand;
 
-    v1.mLow = a0;
-    return FloatTrapDispatch(v1, v1, a1).mLow;
+    operand.mLow = word;
+    return FloatTrapDispatch(operand, operand, statusFlags).mLow;
 }
 
-double FloatTrapPairToPair(double a0, s32 a1) {
-    union WordPair v1;
+double FloatTrapPairToPair(double pair, s32 statusFlags) {
+    union WordPair operand;
 
-    v1.mWhole = a0;
-    return FloatTrapDispatch(v1, v1, a1).mWhole;
+    operand.mWhole = pair;
+    return FloatTrapDispatch(operand, operand, statusFlags).mWhole;
 }
 
-float FloatTrapWordWordToWord(float a0, float a1, s32 a2) {
-    union WordPair v1;
-    union WordPair v2;
+float FloatTrapWordWordToWord(float firstWord, float secondWord, s32 statusFlags) {
+    union WordPair firstOperand;
+    union WordPair secondOperand;
 
-    v1.mLow = a0;
-    v2.mLow = a1;
-    return FloatTrapDispatch(v1, v2, a2).mLow;
+    firstOperand.mLow = firstWord;
+    secondOperand.mLow = secondWord;
+    return FloatTrapDispatch(firstOperand, secondOperand, statusFlags).mLow;
 }
 
-double FloatTrapPairPairToPair(double a0, double a1, s32 a2) {
-    union WordPair v1;
-    union WordPair v2;
+double FloatTrapPairPairToPair(double firstPair, double secondPair, s32 statusFlags) {
+    union WordPair firstOperand;
+    union WordPair secondOperand;
 
-    v1.mWhole = a0;
-    v2.mWhole = a1;
-    return FloatTrapDispatch(v1, v2, a2).mWhole;
+    firstOperand.mWhole = firstPair;
+    secondOperand.mWhole = secondPair;
+    return FloatTrapDispatch(firstOperand, secondOperand, statusFlags).mWhole;
 }
 
-float FloatTrapPairPairToWord(double a0, double a1, s32 a2) {
-    union WordPair v1;
-    union WordPair v2;
+float FloatTrapPairPairToWord(double firstPair, double secondPair, s32 statusFlags) {
+    union WordPair firstOperand;
+    union WordPair secondOperand;
 
-    v1.mWhole = a0;
-    v2.mWhole = a1;
-    return FloatTrapDispatch(v1, v2, a2).mLow;
+    firstOperand.mWhole = firstPair;
+    secondOperand.mWhole = secondPair;
+    return FloatTrapDispatch(firstOperand, secondOperand, statusFlags).mLow;
 }

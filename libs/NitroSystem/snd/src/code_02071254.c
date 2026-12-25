@@ -18,225 +18,225 @@ CaptureParam sCapParam;
 struct EffectInfo sEffectInfoBuffer[8];
 
 void func_020718b8(void) {
-    CaptureParam *v1;
-    NNSSndFader *v2;
-    s32 v3;
+    CaptureParam *capture;
+    NNSSndFader *fader;
+    s32 volume;
 
-    v1 = &sCapParam;
-    if (v1->mActiveFlag == 0) {
+    capture = &sCapParam;
+    if (capture->mActiveFlag == 0) {
         return;
     }
-    if (v1->mType != 0) {
+    if (capture->mType != 0) {
         return;
     }
-    v2 = &v1->mFader;
-    NNSi_SndFaderUpdate(v2);
-    if (v1->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(v2) != 0) {
+    fader = &capture->mFader;
+    NNSi_SndFaderUpdate(fader);
+    if (capture->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(fader) != 0) {
         func_02071464();
         return;
     }
-    v3 = NNSi_SndFaderGet(v2) >> 8;
-    if (v3 == v1->mVolume) {
+    volume = NNSi_SndFaderGet(fader) >> 8;
+    if (volume == capture->mVolume) {
         return;
     }
-    SND_SetChannelVolume(v1->mPlayChBitMask, v3, 0);
-    v1->mVolume = v3;
+    SND_SetChannelVolume(capture->mPlayChBitMask, volume, 0);
+    capture->mVolume = volume;
 }
 
 enum CaptureWaveFormat { CAPTURE_WAVE_FORMAT_PCM8, CAPTURE_WAVE_FORMAT_PCM16 };
 
 s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 a7, s32 a8, u32 a9, s32 a10, s32 a11,
                   u32 a12, NNSSndCaptureCallback a13, void *a14) {
-    s32 v2;
-    u32 v7;
-    s32 v9;
-    s32 v10;
-    s32 v3;
-    s32 v5;
-    u32 v8;
-    s32 v6;
-    u32 v11;
-    s32 v4;
-    CaptureParam *v1;
+    s32 playChannels;
+    u32 alarmPeriod;
+    s32 waveFormat;
+    s32 captureFormat;
+    s32 alarm;
+    s32 timerPeriod;
+    u32 alarmDelay;
+    s32 ticksPerSample;
+    u32 sampleCount;
+    s32 isByteFormat;
+    CaptureParam *capture;
 
-    v2 = 0;
-    v3 = -1;
-    v1 = &sCapParam;
+    playChannels = 0;
+    alarm = -1;
+    capture = &sCapParam;
     DC_FlushRange(a1, a3);
     DC_FlushRange(a2, a3);
-    v4 = a4 == 1;
-    v5 = 0x00ffb0ff / a8;
+    isByteFormat = a4 == 1;
+    timerPeriod = 0x00ffb0ff / a8;
     if (a13 != 0) {
-        v11 = a3;
-        if (!v4) {
-            v11 >>= 1;
+        sampleCount = a3;
+        if (!isByteFormat) {
+            sampleCount >>= 1;
         }
-        v5 = (v5 + 0x10) & ~0x1f;
-        v6 = v5 >> 5;
-        v7 = v6 * (v11 / a12);
-        v8 = 0x20;
-        if (!v4) {
-            v8 >>= 1;
+        timerPeriod = (timerPeriod + 0x10) & ~0x1f;
+        ticksPerSample = timerPeriod >> 5;
+        alarmPeriod = ticksPerSample * (sampleCount / a12);
+        alarmDelay = 0x20;
+        if (!isByteFormat) {
+            alarmDelay >>= 1;
         }
-        v8 *= v6;
+        alarmDelay *= ticksPerSample;
     }
-    v9 = v4 ? CAPTURE_WAVE_FORMAT_PCM8 : CAPTURE_WAVE_FORMAT_PCM16;
-    v10 = v4 ? 1 : 0;
+    waveFormat = isByteFormat ? CAPTURE_WAVE_FORMAT_PCM8 : CAPTURE_WAVE_FORMAT_PCM16;
+    captureFormat = isByteFormat ? 1 : 0;
     if (a0 != 2) {
-        v2 = 10;
+        playChannels = 10;
     }
     if (a13 != 0) {
-        v3 = NNS_SndAllocAlarm();
-        if (v3 < 0) {
+        alarm = NNS_SndAllocAlarm();
+        if (alarm < 0) {
             return 0;
         }
     }
     if (NNS_SndLockCapture(3) == 0) {
-        if (v3 >= 0) {
-            NNS_SndFreeAlarm(v3);
+        if (alarm >= 0) {
+            NNS_SndFreeAlarm(alarm);
         }
         return 0;
     }
     if (NNS_SndLockChannel(10) == 0) {
-        if (v3 >= 0) {
-            NNS_SndFreeAlarm(v3);
+        if (alarm >= 0) {
+            NNS_SndFreeAlarm(alarm);
         }
         NNS_SndUnlockCapture(3);
         return 0;
     }
-    SND_SetupChannelPcm(1, v9, a1, a7 ? 1 : 2, 0, a3 >> 2, a9, 0, v5, a10);
-    SND_SetupCapture(0, v10, a1, a3 >> 2, a7, a5, a6);
-    SND_SetupChannelPcm(3, v9, a2, a7 ? 1 : 2, 0, a3 >> 2, a9, 0, v5, a11);
-    SND_SetupCapture(1, v10, a2, a3 >> 2, a7, a5, a6);
-    if (v3 >= 0) {
-        SND_SetupAlarm(v3, v7 + v8, v7, func_02071254, v1);
+    SND_SetupChannelPcm(1, waveFormat, a1, a7 ? 1 : 2, 0, a3 >> 2, a9, 0, timerPeriod, a10);
+    SND_SetupCapture(0, captureFormat, a1, a3 >> 2, a7, a5, a6);
+    SND_SetupChannelPcm(3, waveFormat, a2, a7 ? 1 : 2, 0, a3 >> 2, a9, 0, timerPeriod, a11);
+    SND_SetupCapture(1, captureFormat, a2, a3 >> 2, a7, a5, a6);
+    if (alarm >= 0) {
+        SND_SetupAlarm(alarm, alarmPeriod + alarmDelay, alarmPeriod, func_02071254, capture);
     }
     if (a0 == 1) {
         SND_SetOutputSelector(3, 3, 1, 1);
     }
-    SND_StartTimer(v2, 3, v3 >= 0 ? 1 << v3 : 0, 0);
-    v1->mActiveFlag = 1;
-    v1->mType = a0;
-    v1->mChBitMask = 10;
-    v1->mPlayChBitMask = v2;
-    v1->mCapBitMask = 3;
-    v1->mAlarmNo = v3;
-    v1->mFormat = a4;
-    v1->mBufferL = a1;
-    v1->mBufferR = a2;
-    v1->mBufLen = a3;
-    v1->mCurBuffer = 0;
-    v1->mInterval = a12;
-    v1->mCallback = a13;
-    v1->mCallbackArg = a14;
-    v1->mVolume = a9;
-    NNSi_SndFaderInit(&v1->mFader);
-    NNSi_SndFaderSet(&v1->mFader, a9 << 8, 1);
-    v1->mFadeOutFlag = 0;
+    SND_StartTimer(playChannels, 3, alarm >= 0 ? 1 << alarm : 0, 0);
+    capture->mActiveFlag = 1;
+    capture->mType = a0;
+    capture->mChBitMask = 10;
+    capture->mPlayChBitMask = playChannels;
+    capture->mCapBitMask = 3;
+    capture->mAlarmNo = alarm;
+    capture->mFormat = a4;
+    capture->mBufferL = a1;
+    capture->mBufferR = a2;
+    capture->mBufLen = a3;
+    capture->mCurBuffer = 0;
+    capture->mInterval = a12;
+    capture->mCallback = a13;
+    capture->mCallbackArg = a14;
+    capture->mVolume = a9;
+    NNSi_SndFaderInit(&capture->mFader);
+    NNSi_SndFaderSet(&capture->mFader, a9 << 8, 1);
+    capture->mFadeOutFlag = 0;
     return 1;
 }
 
 void func_02071464(void) {
-    CaptureParam *v1;
-    s32 v2;
-    u32 v3;
+    CaptureParam *capture;
+    s32 hasAlarm;
+    u32 tag;
 
-    v1 = &sCapParam;
-    if (v1->mActiveFlag == 0) {
+    capture = &sCapParam;
+    if (capture->mActiveFlag == 0) {
         return;
     }
-    v2 = v1->mAlarmNo >= 0;
-    SND_StopTimer(v1->mPlayChBitMask, v1->mCapBitMask, v2 ? 1 << v1->mAlarmNo : 0, 0);
-    if (v2) {
-        v3 = SND_GetCurrentCommandTag();
+    hasAlarm = capture->mAlarmNo >= 0;
+    SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, hasAlarm ? 1 << capture->mAlarmNo : 0, 0);
+    if (hasAlarm) {
+        tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
-        SND_WaitForCommandProc(v3);
+        SND_WaitForCommandProc(tag);
         while (ReceiveMessage(&sMesgQ, 0, 0) != 0) {
         }
     }
-    if (v1->mCapBitMask != 0) {
-        NNS_SndUnlockCapture(v1->mCapBitMask);
+    if (capture->mCapBitMask != 0) {
+        NNS_SndUnlockCapture(capture->mCapBitMask);
     }
-    if (v1->mChBitMask != 0) {
-        NNS_SndUnlockChannel(v1->mChBitMask);
+    if (capture->mChBitMask != 0) {
+        NNS_SndUnlockChannel(capture->mChBitMask);
     }
-    if (v2) {
-        NNS_SndFreeAlarm(v1->mAlarmNo);
+    if (hasAlarm) {
+        NNS_SndFreeAlarm(capture->mAlarmNo);
     }
-    if (v1->mType == 1) {
+    if (capture->mType == 1) {
         SND_SetOutputSelector(0, 0, 0, 0);
     }
-    v1->mActiveFlag = 0;
+    capture->mActiveFlag = 0;
 }
 
 void func_02071404(void) {
-    CaptureParam *v1;
-    u32 v5;
+    CaptureParam *capture;
+    u32 tag;
 
-    v1 = &sCapParam;
-    if (v1->mActiveFlag == 0) {
+    capture = &sCapParam;
+    if (capture->mActiveFlag == 0) {
         return;
     }
-    SND_StopTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);
-    v5 = SND_GetCurrentCommandTag();
+    SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
+    tag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
-    SND_WaitForCommandProc(v5);
+    SND_WaitForCommandProc(tag);
 }
 
 void func_02071364(void) {
-    CaptureParam *v1;
+    CaptureParam *capture;
 
-    v1 = &sCapParam;
-    if (v1->mActiveFlag == 0) {
+    capture = &sCapParam;
+    if (capture->mActiveFlag == 0) {
         return;
     }
-    v1->mCurBuffer = 0;
+    capture->mCurBuffer = 0;
     {
-        vu32 v2 = 0;
-        MIi_CpuClear32(v2, v1->mBufferL, v1->mBufLen);
+        vu32 zeroL = 0;
+        MIi_CpuClear32(zeroL, capture->mBufferL, capture->mBufLen);
     }
     {
-        vu32 v3 = 0;
-        MIi_CpuClear32(v3, v1->mBufferR, v1->mBufLen);
+        vu32 zeroR = 0;
+        MIi_CpuClear32(zeroR, capture->mBufferR, capture->mBufLen);
     }
-    DC_FlushRange(v1->mBufferL, v1->mBufLen);
-    DC_FlushRange(v1->mBufferR, v1->mBufLen);
-    SND_StartTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);
+    DC_FlushRange(capture->mBufferL, capture->mBufLen);
+    DC_FlushRange(capture->mBufferR, capture->mBufLen);
+    SND_StartTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
 }
 
 void func_02071254(void *v8) {
-    CaptureParam *a0 = v8;
-    s32 v1;
-    s32 v2;
-    void *v3;
-    void *v4;
-    struct EffectInfo *v6;
-    s32 v7;
+    CaptureParam *capture = v8;
+    s32 chunkSize;
+    s32 offset;
+    void *left;
+    void *right;
+    struct EffectInfo *message;
+    s32 nextIndex;
 
-    v1 = a0->mBufLen / (u32) a0->mInterval;
-    v2 = v1 * a0->mCurBuffer;
-    v3 = a0->mBufferL + v2;
-    v4 = a0->mBufferR + v2;
+    chunkSize = capture->mBufLen / (u32) capture->mInterval;
+    offset = chunkSize * capture->mCurBuffer;
+    left = capture->mBufferL + offset;
+    right = capture->mBufferR + offset;
     if (sIsThreadCreated != 0) {
-        v6 = &sEffectInfoBuffer[sCurEffectInfo];
-        v6->mCap = a0;
-        v6->mBlockSize = v1;
-        v6->mOffset = v2;
-        v6->mBufferL = v3;
-        v6->mBufferR = v4;
-        SendMessage(&sMesgQ, (OSMessage) v6, 0);
-        v7 = sCurEffectInfo + 1;
-        sCurEffectInfo = v7;
-        if (v7 >= 8) {
+        message = &sEffectInfoBuffer[sCurEffectInfo];
+        message->mCap = capture;
+        message->mBlockSize = chunkSize;
+        message->mOffset = offset;
+        message->mBufferL = left;
+        message->mBufferR = right;
+        SendMessage(&sMesgQ, (OSMessage) message, 0);
+        nextIndex = sCurEffectInfo + 1;
+        sCurEffectInfo = nextIndex;
+        if (nextIndex >= 8) {
             sCurEffectInfo = 0;
         }
     } else {
-        DC_InvalidateRange(v3, v1);
-        DC_InvalidateRange(v4, v1);
-        a0->mCallback(v3, v4, v1, a0->mFormat, a0->mCallbackArg);
+        DC_InvalidateRange(left, chunkSize);
+        DC_InvalidateRange(right, chunkSize);
+        capture->mCallback(left, right, chunkSize, capture->mFormat, capture->mCallbackArg);
     }
-    a0->mCurBuffer++;
-    if (a0->mCurBuffer >= a0->mInterval) {
-        a0->mCurBuffer = 0;
+    capture->mCurBuffer++;
+    if (capture->mCurBuffer >= capture->mInterval) {
+        capture->mCurBuffer = 0;
     }
 }

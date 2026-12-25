@@ -5,59 +5,59 @@
 #include "print_memory_multibyte_write.h"
 
 s32 wcstombs(char *dest, u16 *source, u32 limit) {
-    u32 v1;
-    s32 v2;
-    char b0[4];
-    char *v3;
+    u32 written;
+    s32 length;
+    char buffer[4];
+    char *encoded;
 
-    v1 = 0;
+    written = 0;
     if (!dest || !source) {
         return 0;
     }
-    v3 = b0;
-    while (v1 <= limit) {
+    encoded = buffer;
+    while (written <= limit) {
         if (*source == 0) {
-            dest[v1] = 0;
+            dest[written] = 0;
             break;
         }
-        v2 = wctomb(v3, *source++);
-        if (v1 + v2 > limit) {
+        length = wctomb(encoded, *source++);
+        if (written + length > limit) {
             break;
         }
-        strncpy(dest + v1, v3, v2);
-        v1 += v2;
+        strncpy(dest + written, encoded, length);
+        written += length;
     }
-    return v1;
+    return written;
 }
 
-s32 fflush(FILE *a0) {
-    if (a0 == 0) {
+s32 fflush(FILE *stream) {
+    if (stream == 0) {
         return FflushAll();
     }
-    if (a0->mFailed != 0 || a0->mKind == 0) {
+    if (stream->mFailed != 0 || stream->mKind == 0) {
         return -1;
     }
-    if (a0->mWriteMode == FILE_MODE_READ) {
+    if (stream->mWriteMode == FILE_MODE_READ) {
         return 0;
     }
-    if (a0->mWriteState >= 3) {
-        a0->mWriteState = 2;
+    if (stream->mWriteState >= 3) {
+        stream->mWriteState = 2;
     }
-    if (a0->mWriteState == 2) {
-        a0->mBufferRemaining = 0;
+    if (stream->mWriteState == 2) {
+        stream->mBufferRemaining = 0;
     }
-    if (a0->mWriteState != 1) {
-        a0->mWriteState = 0;
+    if (stream->mWriteState != 1) {
+        stream->mWriteState = 0;
         return 0;
     }
-    if (FileFlushBuffer(a0, 0) != 0) {
-        a0->mFailed = 1;
-        a0->mBufferRemaining = 0;
+    if (FileFlushBuffer(stream, 0) != 0) {
+        stream->mFailed = 1;
+        stream->mBufferRemaining = 0;
         return -1;
     }
-    a0->mWriteState = 0;
-    a0->mPosition = 0;
-    a0->mBufferRemaining = 0;
+    stream->mWriteState = 0;
+    stream->mPosition = 0;
+    stream->mBufferRemaining = 0;
     return 0;
 }
 

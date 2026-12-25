@@ -8,8 +8,8 @@ union WordPair {
 };
 
 union WordPair FloatTrapDispatch(union WordPair firstPair, union WordPair secondPair, s32 statusFlags);
-float FloatTrapWordToWord(float a0, s32 a1);
-double FloatTrapPairToPair(double a0, s32 a1);
-float FloatTrapWordWordToWord(float a0, float a1, s32 a2);
-double FloatTrapPairPairToPair(double a0, double a1, s32 a2);
-float FloatTrapPairPairToWord(double a0, double a1, s32 a2);
+float FloatTrapWordToWord(float word, s32 statusFlags);
+double FloatTrapPairToPair(double pair, s32 statusFlags);
+float FloatTrapWordWordToWord(float firstWord, float secondWord, s32 statusFlags);
+double FloatTrapPairPairToPair(double firstPair, double secondPair, s32 statusFlags);
+float FloatTrapPairPairToWord(double firstPair, double secondPair, s32 statusFlags);

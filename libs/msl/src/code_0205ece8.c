@@ -4,22 +4,22 @@
 #include "code_0205ee34.h"
 
 int vsnprintf(char *buffer, u32 size, const char *format, u8 *args) {
-    FormatPutTarget v2;
-    int v1;
+    FormatPutTarget target;
+    int result;
 
-    v2.mBuffer = buffer;
-    v2.mSize = size;
-    v2.mWrittenCount = 0;
-    v1 = FormatWithPutFunc(FormatPutBuffer, &v2, format, args);
+    target.mBuffer = buffer;
+    target.mSize = size;
+    target.mWrittenCount = 0;
+    result = FormatWithPutFunc(FormatPutBuffer, &target, format, args);
     if (buffer == 0) {
-        return v1;
+        return result;
     }
-    if (v1 < size) {
-        buffer[v1] = 0;
+    if (result < size) {
+        buffer[result] = 0;
     } else if (size != 0) {
         *(buffer + size - 1) = 0;
     }
-    return v1;
+    return result;
 }
 
 int snprintf(void *buf, u32 size, const void *fmt, ...) {
