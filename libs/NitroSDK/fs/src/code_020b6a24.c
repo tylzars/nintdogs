@@ -17,336 +17,336 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffab98.h"
 
-s32 data_0213eeb8 = 0x19000;
+s32 gCameraGroundTargetDistance = 0x19000;
 
-s32 data_0213eeb4 = 0xc000;
-s32 data_0213eebc = 0x1e000;
+s32 gCameraOneDogFov = 0xc000;
+s32 gDogsAndItemViewMaxFov = 0x1e000;
 
-void func_020b758c(Vec3 *a0, Vec3 *a1, Vec3 *a2, void *a3, void *a4, void *a5) {
-    VEC_Subtract(a4, a3, a2);
-    NormalizeVecUnlessTiny_inline2(a2);
-    VEC_CrossProduct(a5, a2, a0);
-    NormalizeVecUnlessTiny_inline2(a0);
-    VEC_CrossProduct(a2, a0, a1);
-    NormalizeVecUnlessTiny_inline2(a1);
+void ComputeCameraAxes(Vec3 *side, Vec3 *upAxis, Vec3 *forward, Vec3 *eye, Vec3 *target, Vec3 *viewUp) {
+    VEC_Subtract(target, eye, forward);
+    NormalizeVecUnlessTiny_inline2(forward);
+    VEC_CrossProduct(viewUp, forward, side);
+    NormalizeVecUnlessTiny_inline2(side);
+    VEC_CrossProduct(forward, side, upAxis);
+    NormalizeVecUnlessTiny_inline2(upAxis);
 }
 
-void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
-    void *v3;
-    void *v4;
-    s32 v14;
-    s32 v15;
-    s32 v17;
-    s32 v1;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v33;
-    s32 v35;
-    s16 b4;
-    s16 b6;
-    s16 b8;
-    s16 b10;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
-    Vec3 b60;
-    Vec3 b72;
-    Vec3 b84;
-    Vec3 b96;
-    Vec3 b108;
-    Vec3 b120;
-    Vec3 b132;
-    Vec3 b144;
-    Vec3 b156;
-    Vec3 b168;
-    Vec3 b180;
-    Vec3 b192;
-    Vec3 b204;
-    Vec3 b216;
-    Vec3 b228;
-    Vec3 b240;
-    Vec3 b252;
-    Vec3 b264;
-    Vec3 b276;
-    Vec3 b288;
+void ComputeAllDogsView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect) {
+    void *minDogObject;
+    void *maxDogObject;
+    s32 frontDepth;
+    s32 frontSide;
+    s32 frontTangent;
+    s32 dogCount;
+    s32 topDepth;
+    s32 topSide;
+    s32 topTangent;
+    s32 tangent;
+    s32 angle;
+    s32 negatedX;
+    s32 distance;
+    s16 minDog;
+    s16 maxDog;
+    s16 lowDog;
+    s16 highDog;
+    Vec3 center;
+    Vec3 forward;
+    Vec3 upAxis;
+    Vec3 side;
+    Vec3 eye;
+    Vec3 minPos;
+    Vec3 maxPos;
+    Vec3 toMin;
+    Vec3 toMax;
+    Vec3 minDir;
+    Vec3 maxDir;
+    Vec3 minVelocity;
+    Vec3 maxVelocity;
+    Vec3 middleDir;
+    Vec3 lowPos;
+    Vec3 highPos;
+    Vec3 toLow;
+    Vec3 toHigh;
+    Vec3 lowDir;
+    Vec3 highDir;
+    Vec3 heightDir;
+    Vec3 toCenter;
+    Vec3 backDir;
+    Vec3 flatPos;
 
-    v1 = ComputeDogCenter(&b12);
-    if (v1 == 0) {
-        a0->mUnk_00 = *a1;
-        v33 = -(&a0->mUnk_00)->x;
-        b276.y = 0;
-        b276.x = v33;
-        b276.z = -(&a0->mUnk_00)->z;
-        v35 = data_0213eeb8;
-        func_02006a20(&b276, &b276);
-        b288.x = (&a0->mUnk_00)->x;
-        b288.y = 0;
-        b288.z = (&a0->mUnk_00)->z;
-        AddScaledVec3(v35, &b276, &b288, &a0->mUnk_0c);
-        a0->mUnk_18.x = 0;
-        a0->mUnk_18.y = 0x1000;
-        a0->mUnk_18.z = 0;
-        a0->mUnk_24 = gFieldViewFov;
+    dogCount = ComputeDogCenter(&center);
+    if (dogCount == 0) {
+        view->mUnk_00 = *orbit;
+        negatedX = -(&view->mUnk_00)->x;
+        backDir.y = 0;
+        backDir.x = negatedX;
+        backDir.z = -(&view->mUnk_00)->z;
+        distance = gCameraGroundTargetDistance;
+        func_02006a20(&backDir, &backDir);
+        flatPos.x = (&view->mUnk_00)->x;
+        flatPos.y = 0;
+        flatPos.z = (&view->mUnk_00)->z;
+        AddScaledVec3(distance, &backDir, &flatPos, &view->mUnk_0c);
+        view->mUnk_18.x = 0;
+        view->mUnk_18.y = 0x1000;
+        view->mUnk_18.z = 0;
+        view->mUnk_24 = gFieldViewFov;
         return;
     }
-    b60 = *a1;
-    func_020b7674(&b48, &b36, &b24, &b60, &b12);
-    FindOutermostDogs(&b4, &b6, &b60, &b24, &b48);
-    GetDogPos(GetDogObject(b4), &b72);
-    GetDogPos(GetDogObject(b6), &b84);
-    v3 = GetDogObject(b4);
-    v4 = GetDogObject(b6);
-    GetDogVelocity(v3, &b144);
-    GetDogVelocity(v4, &b156);
-    AddScaledVec3(-(GetDogViewMargin(b4) + 0x2000), &b48, &b72, &b72);
-    AddScaledVec3(GetDogViewMargin(b6) + 0x2000, &b48, &b84, &b84);
-    AddScaledVec3(VEC_DotProduct(&b144, &b48) * 0x1e, &b48, &b72, &b72);
-    AddScaledVec3(VEC_DotProduct(&b156, &b48) * 0x1e, &b48, &b84, &b84);
-    VEC_Subtract(&b72, &b60, &b96);
-    VEC_Subtract(&b84, &b60, &b108);
-    b120 = b96;
-    b132 = b108;
-    func_02006a20(&b120, &b120);
-    func_02006a20(&b132, &b132);
-    VEC_Add(&b120, &b132, &b168);
-    func_02006a20(&b168, &b168);
-    VEC_CrossProduct(&b36, &b168, &b48);
-    func_02006a20(&b48, &b48);
-    VEC_CrossProduct(&b48, &b36, &b24);
-    v14 = VEC_DotProduct(&b96, &b24);
-    v15 = VEC_DotProduct(&b96, &b48);
-    if (v15 <= 0) {
-        v15 = -v15;
+    eye = *orbit;
+    ComputeLevelCameraAxes(&side, &upAxis, &forward, &eye, &center);
+    FindOutermostDogs(&minDog, &maxDog, &eye, &forward, &side);
+    GetDogPos(GetDogObject(minDog), &minPos);
+    GetDogPos(GetDogObject(maxDog), &maxPos);
+    minDogObject = GetDogObject(minDog);
+    maxDogObject = GetDogObject(maxDog);
+    GetDogVelocity(minDogObject, &minVelocity);
+    GetDogVelocity(maxDogObject, &maxVelocity);
+    AddScaledVec3(-(GetDogViewMargin(minDog) + 0x2000), &side, &minPos, &minPos);
+    AddScaledVec3(GetDogViewMargin(maxDog) + 0x2000, &side, &maxPos, &maxPos);
+    AddScaledVec3(VEC_DotProduct(&minVelocity, &side) * 0x1e, &side, &minPos, &minPos);
+    AddScaledVec3(VEC_DotProduct(&maxVelocity, &side) * 0x1e, &side, &maxPos, &maxPos);
+    VEC_Subtract(&minPos, &eye, &toMin);
+    VEC_Subtract(&maxPos, &eye, &toMax);
+    minDir = toMin;
+    maxDir = toMax;
+    func_02006a20(&minDir, &minDir);
+    func_02006a20(&maxDir, &maxDir);
+    VEC_Add(&minDir, &maxDir, &middleDir);
+    func_02006a20(&middleDir, &middleDir);
+    VEC_CrossProduct(&upAxis, &middleDir, &side);
+    func_02006a20(&side, &side);
+    VEC_CrossProduct(&side, &upAxis, &forward);
+    frontDepth = VEC_DotProduct(&toMin, &forward);
+    frontSide = VEC_DotProduct(&toMin, &side);
+    if (frontSide <= 0) {
+        frontSide = -frontSide;
     }
-    v17 = FX_Div(v15, v14);
-    FindOutermostDogs(&b8, &b10, &b60, &b24, &b36);
-    GetDogCameraTarget(GetDogObject(b8), &b180);
-    GetDogCameraTarget(GetDogObject(b10), &b192);
-    AddScaledVec3(-GetDogViewMargin(b8), &b36, &b180, &b180);
-    AddScaledVec3(GetDogViewMargin(b10), &b36, &b192, &b192);
-    VEC_Subtract(&b180, &b60, &b204);
-    VEC_Subtract(&b192, &b60, &b216);
-    b228 = b204;
-    b240 = b216;
-    func_02006a20(&b228, &b228);
-    func_02006a20(&b240, &b240);
-    VEC_Add(&b228, &b240, &b252);
-    func_02006a20(&b252, &b252);
-    VEC_CrossProduct(&b252, &b48, &b36);
-    func_02006a20(&b36, &b36);
-    VEC_CrossProduct(&b48, &b36, &b24);
-    v25 = VEC_DotProduct(&b204, &b24);
-    v26 = VEC_DotProduct(&b204, &b36);
-    if (v26 <= 0) {
-        v26 = -v26;
+    frontTangent = FX_Div(frontSide, frontDepth);
+    FindOutermostDogs(&lowDog, &highDog, &eye, &forward, &upAxis);
+    GetDogCameraTarget(GetDogObject(lowDog), &lowPos);
+    GetDogCameraTarget(GetDogObject(highDog), &highPos);
+    AddScaledVec3(-GetDogViewMargin(lowDog), &upAxis, &lowPos, &lowPos);
+    AddScaledVec3(GetDogViewMargin(highDog), &upAxis, &highPos, &highPos);
+    VEC_Subtract(&lowPos, &eye, &toLow);
+    VEC_Subtract(&highPos, &eye, &toHigh);
+    lowDir = toLow;
+    highDir = toHigh;
+    func_02006a20(&lowDir, &lowDir);
+    func_02006a20(&highDir, &highDir);
+    VEC_Add(&lowDir, &highDir, &heightDir);
+    func_02006a20(&heightDir, &heightDir);
+    VEC_CrossProduct(&heightDir, &side, &upAxis);
+    func_02006a20(&upAxis, &upAxis);
+    VEC_CrossProduct(&side, &upAxis, &forward);
+    topDepth = VEC_DotProduct(&toLow, &forward);
+    topSide = VEC_DotProduct(&toLow, &upAxis);
+    if (topSide <= 0) {
+        topSide = -topSide;
     }
-    v27 = FX_Div(v26, v25);
-    VEC_Subtract(&b12, &b60, &b264);
-    AddScaledVec3(VEC_Mag(&b264), &b24, &b60, &b12);
-    v28 = FX_Div(v17, a2);
-    if (v28 < v27) {
-        v28 = v27;
+    topTangent = FX_Div(topSide, topDepth);
+    VEC_Subtract(&center, &eye, &toCenter);
+    AddScaledVec3(VEC_Mag(&toCenter), &forward, &eye, &center);
+    tangent = FX_Div(frontTangent, aspect);
+    if (tangent < topTangent) {
+        tangent = topTangent;
     }
-    v29 = ComputeAtanIdx(v28);
-    a0->mUnk_24 = ((s64) v29 * 0x1680000 + 0x80000) >> 20;
-    if (v1 == 1) {
-        a0->mUnk_24 = data_0213eeb4;
+    angle = ComputeAtanIdx(tangent);
+    view->mUnk_24 = ((s64) angle * 0x1680000 + 0x80000) >> 20;
+    if (dogCount == 1) {
+        view->mUnk_24 = gCameraOneDogFov;
     }
-    a0->mUnk_00 = b60;
-    a0->mUnk_0c = b12;
-    a0->mUnk_18.x = 0;
-    a0->mUnk_18.y = 0x1000;
-    a0->mUnk_18.z = 0;
+    view->mUnk_00 = eye;
+    view->mUnk_0c = center;
+    view->mUnk_18.x = 0;
+    view->mUnk_18.y = 0x1000;
+    view->mUnk_18.z = 0;
 }
 
-void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct ItemObject *a5) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s16 v8;
-    void *v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    Vec3 *v13;
-    Vec3 *v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    Vec3 b4;
-    Vec3 b16;
-    Vec3 b28;
-    Vec3 b40;
-    Vec3 b52;
-    Vec3 b64;
-    Vec3 b76;
-    Vec3 b88;
+void FindViewEdgePoints(Vec3 *minPoint, Vec3 *maxPoint, Vec3 *eye, Vec3 *forward, Vec3 *side, struct ItemObject *item) {
+    s32 itemRadius;
+    s32 itemSideSpeed;
+    s32 itemLead;
+    s32 minDot;
+    s32 minRatio;
+    s32 maxDot;
+    s32 maxRatio;
+    s16 dogIndex;
+    void *dog;
+    s32 radius;
+    s32 sideSpeed;
+    s32 lead;
+    Vec3 *maxLead;
+    Vec3 *minLead;
+    s32 dogMinDot;
+    s32 dogMinRatio;
+    s32 dogMaxDot;
+    s32 dogMaxRatio;
+    Vec3 dogPos;
+    Vec3 velocity;
+    Vec3 dogMinPoint;
+    Vec3 dogMaxPoint;
+    Vec3 toMin;
+    Vec3 toMax;
+    Vec3 toDogMin;
+    Vec3 toDogMax;
 
-    if (a5) {
-        v1 = a5->mRadius + 0x1000;
-        AddScaledVec3(-v1, a4, &a5->mMotion.mPos, a0);
-        AddScaledVec3(v1, a4, &a5->mMotion.mPos, a1);
-        v2 = VEC_DotProduct(&a5->mMotion.mVelocity, a4);
-        v3 = MUL_FIXED12_ROUNDED(v2, 0x3c000);
-        if (v3 > 0) {
-            AddScaledVec3(v3, a4, a1, a1);
+    if (item) {
+        itemRadius = item->mRadius + 0x1000;
+        AddScaledVec3(-itemRadius, side, &item->mMotion.mPos, minPoint);
+        AddScaledVec3(itemRadius, side, &item->mMotion.mPos, maxPoint);
+        itemSideSpeed = VEC_DotProduct(&item->mMotion.mVelocity, side);
+        itemLead = MUL_FIXED12_ROUNDED(itemSideSpeed, 0x3c000);
+        if (itemLead > 0) {
+            AddScaledVec3(itemLead, side, maxPoint, maxPoint);
         } else {
-            AddScaledVec3(v3, a4, a0, a0);
+            AddScaledVec3(itemLead, side, minPoint, minPoint);
         }
-        VEC_Subtract(a0, a2, &b52);
-        v4 = VEC_DotProduct(&b52, a4);
-        v5 = FX_Div(v4, VEC_DotProduct(&b52, a3));
-        VEC_Subtract(a1, a2, &b64);
-        v6 = VEC_DotProduct(&b64, a4);
-        v7 = FX_Div(v6, VEC_DotProduct(&b64, a3));
+        VEC_Subtract(minPoint, eye, &toMin);
+        minDot = VEC_DotProduct(&toMin, side);
+        minRatio = FX_Div(minDot, VEC_DotProduct(&toMin, forward));
+        VEC_Subtract(maxPoint, eye, &toMax);
+        maxDot = VEC_DotProduct(&toMax, side);
+        maxRatio = FX_Div(maxDot, VEC_DotProduct(&toMax, forward));
     } else {
-        v5 = 0x64000;
-        v7 = -v5;
+        minRatio = 0x64000;
+        maxRatio = -minRatio;
     }
-    for (v8 = 0; v8 < 3; v8++) {
-        v9 = GetDogObject(v8);
-        if (v9 != 0 && GetDogCameraSkipBit(v9) == 0) {
-            GetDogCameraTarget(v9, &b4);
-            GetDogVelocity(v9, &b16);
-            v10 = GetDogViewMargin(v8) + 0x1000;
-            AddScaledVec3(-v10, a4, &b4, &b28);
-            AddScaledVec3(v10, a4, &b4, &b40);
-            v11 = VEC_DotProduct(&b16, a4);
-            v12 = MUL_FIXED12_ROUNDED(v11, 0x1e000);
-            if (v12 > 0) {
-                v13 = &b40;
-                AddScaledVec3(v12, a4, v13, v13);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != 0 && GetDogCameraSkipBit(dog) == 0) {
+            GetDogCameraTarget(dog, &dogPos);
+            GetDogVelocity(dog, &velocity);
+            radius = GetDogViewMargin(dogIndex) + 0x1000;
+            AddScaledVec3(-radius, side, &dogPos, &dogMinPoint);
+            AddScaledVec3(radius, side, &dogPos, &dogMaxPoint);
+            sideSpeed = VEC_DotProduct(&velocity, side);
+            lead = MUL_FIXED12_ROUNDED(sideSpeed, 0x1e000);
+            if (lead > 0) {
+                maxLead = &dogMaxPoint;
+                AddScaledVec3(lead, side, maxLead, maxLead);
             } else {
-                v14 = &b28;
-                AddScaledVec3(v12, a4, v14, v14);
+                minLead = &dogMinPoint;
+                AddScaledVec3(lead, side, minLead, minLead);
             }
-            VEC_Subtract(&b28, a2, &b76);
-            v15 = VEC_DotProduct(&b76, a4);
-            v16 = FX_Div(v15, VEC_DotProduct(&b76, a3));
-            if (v16 < v5) {
-                v5 = v16;
-                a0->x = b28.x;
-                a0->y = b28.y;
-                a0->z = b28.z;
+            VEC_Subtract(&dogMinPoint, eye, &toDogMin);
+            dogMinDot = VEC_DotProduct(&toDogMin, side);
+            dogMinRatio = FX_Div(dogMinDot, VEC_DotProduct(&toDogMin, forward));
+            if (dogMinRatio < minRatio) {
+                minRatio = dogMinRatio;
+                minPoint->x = dogMinPoint.x;
+                minPoint->y = dogMinPoint.y;
+                minPoint->z = dogMinPoint.z;
             }
-            VEC_Subtract(&b40, a2, &b88);
-            v17 = VEC_DotProduct(&b88, a4);
-            v18 = FX_Div(v17, VEC_DotProduct(&b88, a3));
-            if (v18 > v7) {
-                v7 = v18;
-                a1->x = b40.x;
-                a1->y = b40.y;
-                a1->z = b40.z;
+            VEC_Subtract(&dogMaxPoint, eye, &toDogMax);
+            dogMaxDot = VEC_DotProduct(&toDogMax, side);
+            dogMaxRatio = FX_Div(dogMaxDot, VEC_DotProduct(&toDogMax, forward));
+            if (dogMaxRatio > maxRatio) {
+                maxRatio = dogMaxRatio;
+                maxPoint->x = dogMaxPoint.x;
+                maxPoint->y = dogMaxPoint.y;
+                maxPoint->z = dogMaxPoint.z;
             }
         }
     }
 }
 
-void func_020b6a24(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, struct ItemObject *a3) {
-    s32 v1;
-    s32 v12;
-    s32 v13;
-    s32 v15;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    Vec3 b8;
-    Vec3 b20;
-    Vec3 b32;
-    Vec3 b44;
-    Vec3 b56;
-    Vec3 b68;
-    Vec3 b80;
-    Vec3 b92;
-    Vec3 b104;
-    Vec3 b116;
-    Vec3 b128;
-    Vec3 b140;
-    Vec3 b152;
-    Vec3 b164;
-    Vec3 b176;
-    Vec3 b188;
-    Vec3 b200;
-    Vec3 b212;
-    Vec3 b224;
-    Vec3 b236;
+void ComputeDogsAndItemView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, struct ItemObject *item) {
+    s32 dogCount;
+    s32 frontDepth;
+    s32 frontSide;
+    s32 frontTangent;
+    s32 topDepth;
+    s32 topSide;
+    s32 topTangent;
+    s32 tangent;
+    s32 angle;
+    s32 maxFov;
+    Vec3 center;
+    Vec3 forward;
+    Vec3 upAxis;
+    Vec3 side;
+    Vec3 eye;
+    Vec3 minPoint;
+    Vec3 maxPoint;
+    Vec3 toMin;
+    Vec3 toMax;
+    Vec3 middleDir;
+    Vec3 minDir;
+    Vec3 maxDir;
+    Vec3 lowPoint;
+    Vec3 highPoint;
+    Vec3 toLow;
+    Vec3 toHigh;
+    Vec3 heightDir;
+    Vec3 lowDir;
+    Vec3 highDir;
+    Vec3 toCenter;
 
-    v1 = ComputeDogCenter(&b8);
-    if (v1 == 0) {
+    dogCount = ComputeDogCenter(&center);
+    if (dogCount == 0) {
         return;
     }
-    if (a3 != 0) {
-        VEC_Add(&a3->mMotion.mPos, &b8, &b8);
-        b8.x = MUL_FIXED12_ROUNDED(b8.x, 0x800);
-        b8.y = MUL_FIXED12_ROUNDED(b8.y, 0x800);
-        b8.z = MUL_FIXED12_ROUNDED(b8.z, 0x800);
+    if (item != 0) {
+        VEC_Add(&item->mMotion.mPos, &center, &center);
+        center.x = MUL_FIXED12_ROUNDED(center.x, 0x800);
+        center.y = MUL_FIXED12_ROUNDED(center.y, 0x800);
+        center.z = MUL_FIXED12_ROUNDED(center.z, 0x800);
     }
-    b56 = *a1;
-    func_020b7674(&b44, &b32, &b20, &b56, &b8);
-    func_020b6df0(&b68, &b80, &b56, &b20, &b44, a3);
-    VEC_Subtract(&b68, &b56, &b92);
-    VEC_Subtract(&b80, &b56, &b104);
-    b128 = b92;
-    b140 = b104;
-    func_02006a20(&b128, &b128);
-    func_02006a20(&b140, &b140);
-    VEC_Add(&b128, &b140, &b116);
-    func_02006a20(&b116, &b116);
-    VEC_CrossProduct(&b32, &b116, &b44);
-    func_02006a20(&b44, &b44);
-    VEC_CrossProduct(&b44, &b32, &b20);
-    v12 = VEC_DotProduct(&b92, &b20);
-    v13 = VEC_DotProduct(&b92, &b44);
-    if (v13 <= 0) {
-        v13 = -v13;
+    eye = *orbit;
+    ComputeLevelCameraAxes(&side, &upAxis, &forward, &eye, &center);
+    FindViewEdgePoints(&minPoint, &maxPoint, &eye, &forward, &side, item);
+    VEC_Subtract(&minPoint, &eye, &toMin);
+    VEC_Subtract(&maxPoint, &eye, &toMax);
+    minDir = toMin;
+    maxDir = toMax;
+    func_02006a20(&minDir, &minDir);
+    func_02006a20(&maxDir, &maxDir);
+    VEC_Add(&minDir, &maxDir, &middleDir);
+    func_02006a20(&middleDir, &middleDir);
+    VEC_CrossProduct(&upAxis, &middleDir, &side);
+    func_02006a20(&side, &side);
+    VEC_CrossProduct(&side, &upAxis, &forward);
+    frontDepth = VEC_DotProduct(&toMin, &forward);
+    frontSide = VEC_DotProduct(&toMin, &side);
+    if (frontSide <= 0) {
+        frontSide = -frontSide;
     }
-    v15 = FX_Div(v13, v12);
-    func_020b6df0(&b152, &b164, &b56, &b20, &b32, a3);
-    VEC_Subtract(&b152, &b56, &b176);
-    VEC_Subtract(&b164, &b56, &b188);
-    b212 = b176;
-    b224 = b188;
-    func_02006a20(&b212, &b212);
-    func_02006a20(&b224, &b224);
-    VEC_Add(&b212, &b224, &b200);
-    func_02006a20(&b200, &b200);
-    VEC_CrossProduct(&b200, &b44, &b32);
-    func_02006a20(&b32, &b32);
-    VEC_CrossProduct(&b44, &b32, &b20);
-    v21 = VEC_DotProduct(&b176, &b20);
-    v22 = VEC_DotProduct(&b176, &b32) > 0 ? VEC_DotProduct(&b176, &b32) : -VEC_DotProduct(&b176, &b32);
-    v23 = FX_Div(v22, v21);
-    VEC_Subtract(&b8, &b56, &b236);
-    AddScaledVec3(VEC_Mag(&b236), &b20, &b56, &b8);
-    v24 = FX_Div(v15, a2);
-    if (v24 < v23) {
-        v24 = v23;
+    frontTangent = FX_Div(frontSide, frontDepth);
+    FindViewEdgePoints(&lowPoint, &highPoint, &eye, &forward, &upAxis, item);
+    VEC_Subtract(&lowPoint, &eye, &toLow);
+    VEC_Subtract(&highPoint, &eye, &toHigh);
+    lowDir = toLow;
+    highDir = toHigh;
+    func_02006a20(&lowDir, &lowDir);
+    func_02006a20(&highDir, &highDir);
+    VEC_Add(&lowDir, &highDir, &heightDir);
+    func_02006a20(&heightDir, &heightDir);
+    VEC_CrossProduct(&heightDir, &side, &upAxis);
+    func_02006a20(&upAxis, &upAxis);
+    VEC_CrossProduct(&side, &upAxis, &forward);
+    topDepth = VEC_DotProduct(&toLow, &forward);
+    topSide = VEC_DotProduct(&toLow, &upAxis) > 0 ? VEC_DotProduct(&toLow, &upAxis) : -VEC_DotProduct(&toLow, &upAxis);
+    topTangent = FX_Div(topSide, topDepth);
+    VEC_Subtract(&center, &eye, &toCenter);
+    AddScaledVec3(VEC_Mag(&toCenter), &forward, &eye, &center);
+    tangent = FX_Div(frontTangent, aspect);
+    if (tangent < topTangent) {
+        tangent = topTangent;
     }
-    v25 = ComputeAtanIdx(v24);
-    a0->mUnk_24 = ((s64) v25 * 0x1680000 + 0x80000) >> 20;
-    if (v1 == 1 && a3 == 0) {
-        a0->mUnk_24 = data_0213eeb4;
+    angle = ComputeAtanIdx(tangent);
+    view->mUnk_24 = ((s64) angle * 0x1680000 + 0x80000) >> 20;
+    if (dogCount == 1 && item == 0) {
+        view->mUnk_24 = gCameraOneDogFov;
     } else {
-        v26 = data_0213eebc;
-        if (a0->mUnk_24 > v26) {
-            a0->mUnk_24 = v26;
+        maxFov = gDogsAndItemViewMaxFov;
+        if (view->mUnk_24 > maxFov) {
+            view->mUnk_24 = maxFov;
         }
     }
-    a0->mUnk_00 = b56;
-    a0->mUnk_0c = b8;
-    a0->mUnk_18.x = 0;
-    a0->mUnk_18.y = 0x1000;
-    a0->mUnk_18.z = 0;
+    view->mUnk_00 = eye;
+    view->mUnk_0c = center;
+    view->mUnk_18.x = 0;
+    view->mUnk_18.y = 0x1000;
+    view->mUnk_18.z = 0;
 }

@@ -6,40 +6,40 @@
 
 struct Unk021555f4;
 struct Unk020b8774B;
-struct Unk020b777cB;
-struct Unk0213eee8;
+struct CameraOrbitAngles;
+struct CameraPathKey;
 struct Unk020ba16cB;
 struct Unk02155638;
-struct Unk0215563c;
+struct CameraEditOrbit;
 
-struct Unk020b777cB {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
+struct CameraOrbitAngles {
+    /* 0 */ u16 mPitch;
+    /* 2 */ u16 mYaw;
+    /* 4 */ s32 mDistance;
 };
 
-struct Unk0213eee8 {
-    /* 00 */ struct Unk020b8774B mUnk_00;
-    /* 28 */ s32 mUnk_28;
+struct CameraPathKey {
+    /* 00 */ struct Unk020b8774B mView;
+    /* 28 */ s32 mFrameCount;
 };
 
-struct Unk0215563c {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ struct Unk020b777cB mUnk_18;
-    /* 20 */ s32 mUnk_20;
+struct CameraEditOrbit {
+    /* 00 */ Vec3 mTarget;
+    /* 0c */ Vec3 mUp;
+    /* 18 */ struct CameraOrbitAngles mPitch;
+    /* 20 */ s32 mFov;
 };
 
-extern s32 data_0213eee0;
-extern s32 data_0213eee4;
-extern struct Unk0213eee8 data_0213eee8;
-extern s32 data_02155634;
-extern struct Unk02155638 *data_02155638;
-extern struct Unk0215563c data_0215563c;
+extern s32 gCameraEditCommand;
+extern s32 gCameraEditFastMove;
+extern struct CameraPathKey gCameraEditKey;
+extern s32 gCameraEditPlaying;
+extern struct Unk02155638 *gCameraEditPath;
+extern struct CameraEditOrbit gCameraEditOrbit;
 
-void func_020b970c();
-void func_020b9900(u8 *a0, s32 a1);
-void func_020b993c(u8 *a0, struct Unk021555f4 *a1);
-void func_020b9954(struct Unk02155638 *a0, struct Unk021555f4 *a1);
-void func_020b9d20(struct Unk02155638 *a0, struct Unk021555f4 *a1);
-void func_020ba058();
+void InitDogCamera();
+void PrintCameraEditorDebug(u8 *unused, s32 line);
+void UpdateCameraEditor(u8 *unused, struct Unk021555f4 *fieldCamera);
+void UpdateCameraPathEditor(struct Unk02155638 *path, struct Unk021555f4 *fieldCamera);
+void UpdateCameraEditOrbit(struct Unk02155638 *path, struct Unk021555f4 *fieldCamera);
+void InitCameraEditor();

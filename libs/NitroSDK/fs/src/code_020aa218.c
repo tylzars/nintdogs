@@ -2176,7 +2176,7 @@ void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin) {
     }
     func_020bcdf0(chain, 0);
     func_020bcf5c(chain);
-    func_020bc580(chain);
+    SolveChainConstraints(chain);
     func_020bcdf0(chain, gStringToyPushGain);
     func_020bd064(chain, 2, &item->mMotion.mPos);
     func_020bd030(chain, 2, &item->mMotion.mVelocity);

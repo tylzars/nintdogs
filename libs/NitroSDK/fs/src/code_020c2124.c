@@ -91,23 +91,23 @@ void func_020c2578(struct Unk020b89fc *a0, s32 a1) {
         default:
             return;
         case 0:
-            func_020b95d0(a0, 0x18, -1, 0);
-            func_020b95c4(a0);
+            RequestDogCameraState(a0, 0x18, -1, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(a0);
             return;
         case 1:
-            func_020b95d0(a0, 4, FindNextCameraDog(-1), 0);
-            func_020b95c4(a0);
+            RequestDogCameraState(a0, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(a0);
             return;
         case 2:
-            func_020b95d0(a0, 0x10, -1, 0);
-            func_020b95c4(a0);
+            RequestDogCameraState(a0, 0x10, -1, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(a0);
             return;
     }
 }
 
 void func_020c2550(void *a0) {
-    func_020b95d0(a0, 0x18, -1, 0);
-    func_020b95c4(a0);
+    RequestDogCameraState(a0, 0x18, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(a0);
 }
 
 static inline s32 func_020c2124_inline2(struct ItemObject *a0) {
@@ -144,7 +144,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
         return;
     }
     if (v5->mStatus.mState == 2 || v5->mStatus.mState == 3 || v5->mStatus.mState == 6) {
-        func_020b95d0(a0, 0x10, -1, 0);
+        RequestDogCameraState(a0, 0x10, -1, CAMERA_BLEND_DEFAULT);
         data_02140bbc.mUnk_00 = -1;
         return;
     }
@@ -152,7 +152,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
         if (v1 != v5->mStatus.mHolderIndex) {
             return;
         }
-        func_020b95d0(a0, 0x12, v5->mStatus.mHolderIndex, 0);
+        RequestDogCameraState(a0, 0x12, v5->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
     if (a0->mUnk_34 == 0x17) {
@@ -165,16 +165,16 @@ void func_020c2124(struct Unk020b89fc *a0) {
             return;
         }
         data_02140bbc.mUnk_04 = -2;
-        func_020b95d0(a0, 0x15, -1, 0);
-        func_020b95c4(a0);
+        RequestDogCameraState(a0, 0x15, -1, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraCut(a0);
         data_02140bbc.mUnk_00 = 0x1e;
         return;
     }
     if (a0->mUnk_34 == 0x16) {
         v3 = GetDogIndexWithSignal2();
         if (v3 != -1) {
-            func_020b95d0(a0, 0x17, v3, 0);
-            func_020b95c4(a0);
+            RequestDogCameraState(a0, 0x17, v3, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(a0);
             data_02140bbc.mUnk_04 = -1;
             return;
         }
@@ -187,8 +187,8 @@ void func_020c2124(struct Unk020b89fc *a0) {
                 data_02140bbc.mUnk_08--;
                 return;
             }
-            func_020b95d0(a0, 2, v3, 0);
-            func_020b95c4(a0);
+            RequestDogCameraState(a0, 2, v3, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(a0);
             return;
         }
         if ((u16) (s16) (v5->mStatus.mState - 4) <= 1) {
@@ -199,8 +199,8 @@ void func_020c2124(struct Unk020b89fc *a0) {
             return;
         }
         if (data_02140bbc.mUnk_0c == 0 && IsItemStillHigh(v5) == 0) {
-            func_020b95d0(a0, 2, v3, 0);
-            func_020b95c4(a0);
+            RequestDogCameraState(a0, 2, v3, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(a0);
             return;
         }
         data_02140bbc.mUnk_0c--;
@@ -208,14 +208,14 @@ void func_020c2124(struct Unk020b89fc *a0) {
     }
     v3 = GetDogIndexWithSignal2();
     if (v3 != -1) {
-        func_020b95d0(a0, 0x17, v3, 0);
-        func_020b95c4(a0);
+        RequestDogCameraState(a0, 0x17, v3, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraCut(a0);
         data_02140bbc.mUnk_04 = -1;
         return;
     }
     if (IsItemStillHigh(v5) != 0) {
-        func_020b95d0(a0, 0x16, FindNextCameraDog(-1), 0);
-        func_020b95c4(a0);
+        RequestDogCameraState(a0, 0x16, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
+        RequestDogCameraCut(a0);
         data_02140bbc.mUnk_08 = -2;
         data_02140bbc.mUnk_0c = -1;
         return;
@@ -224,7 +224,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
         if (!func_020c2124_inline2(v5) && !func_020c2124_inline3(v5)) {
             return;
         }
-        func_020b95d0(a0, 0x15, -1, 3);
+        RequestDogCameraState(a0, 0x15, -1, CAMERA_BLEND_MEDIUM);
         data_02140bbc.mUnk_00 = 0xc8;
         return;
     }
@@ -232,6 +232,6 @@ void func_020c2124(struct Unk020b89fc *a0) {
         data_02140bbc.mUnk_00--;
         return;
     }
-    func_020b95d0(a0, 2, -1, 3);
+    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_MEDIUM);
     data_02140bbc.mUnk_00 = -1;
 }

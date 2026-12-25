@@ -392,7 +392,7 @@ struct Unk0200cfc8X;
 struct Unk0200cfc8Z;
 struct Unk020b89fc;
 struct Unk020bb12c;
-struct Unk020bc2ecB;
+struct DogCameraMode3State;
 struct ModelObject;
 struct Unk020c93d4;
 struct Unk020ca3a8;
@@ -423,10 +423,13 @@ struct Unk020b8774B {
     /* 24 */ s32 mUnk_24;
 };
 
-struct Unk020bc2ecB {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
+#define DOG_CAMERA_MODE3_HOLD 0
+#define DOG_CAMERA_MODE3_ITEM 1
+#define DOG_CAMERA_MODE3_DOGS 2
+struct DogCameraMode3State {
+    /* 0 */ s16 mNextState;
+    /* 2 */ s16 mState;
+    /* 4 */ s16 mPrevState;
 };
 
 struct Unk020bb12c {
@@ -455,7 +458,7 @@ struct Unk020b89fc {
     /* 54 */ Vec3 mUnk_54;
     union {
         /* 60 */ struct Unk020bb12c mUnk_60;
-        /* 60 */ struct Unk020bc2ecB mUnk_60B;
+        /* 60 */ struct DogCameraMode3State mUnk_60B;
     };
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;

@@ -43,8 +43,8 @@
 #include "scan_text_random.h"
 
 void func_020c20fc(void *a0) {
-    func_020b95d0(a0, 2, -1, 0);
-    func_020b95c4(a0);
+    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(a0);
 }
 
 struct Unk020b89fc *func_020c20f8(struct Unk020b89fc *a0) {
@@ -52,8 +52,8 @@ struct Unk020b89fc *func_020c20f8(struct Unk020b89fc *a0) {
 }
 
 void func_020c20c8(void *a0) {
-    func_020b95d0(a0, 2, -1, 0);
-    func_020b95c4(a0);
+    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(a0);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
 }
 
@@ -63,7 +63,7 @@ void func_020c2028(struct Unk020b89fc *a0) {
 
     v1 = FindNextCameraDog(-1);
     if (v1 == -1) {
-        func_020b95d0(a0, 2, -1, 0);
+        RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
     if (a0->mUnk_34 == 4) {
@@ -74,13 +74,13 @@ void func_020c2028(struct Unk020b89fc *a0) {
     b0.z = 0x1000;
     SetCameraOrbitFromPos(&b0);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
-    func_020b95c4(a0);
-    func_020b95d0(a0, 4, v1, 0);
+    RequestDogCameraCut(a0);
+    RequestDogCameraState(a0, 4, v1, CAMERA_BLEND_DEFAULT);
 }
 
 void func_020c1fe4(struct Unk020b89fc *a0) {
-    func_020b95d0(a0, 4, FindNextCameraDog(-1), 0);
-    func_020b95c4(a0);
+    RequestDogCameraState(a0, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(a0);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     a0->mUnk_6c = 1;
 }
@@ -90,8 +90,8 @@ struct Unk020b89fc *func_020c1fe0(struct Unk020b89fc *a0) {
 }
 
 void func_020c1fa4(struct Unk020b89fc *a0) {
-    func_020b95d0(a0, 2, -1, 0);
-    func_020b95c4(a0);
+    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(a0);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     a0->mUnk_6c = 0;
     a0->mUnk_60.mUnk_04 = 0;
@@ -118,8 +118,8 @@ void func_020c1ed8(struct Unk020b89fc *a0) {
     } else {
         SetCameraOrbitHeight(GetCameraOrbitMaxHeight());
     }
-    func_020b95d0(a0, 2, -1, 0);
-    func_020b95c4(a0);
+    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(a0);
     v1->mUnk_04 = 0x4b0;
 }
 
@@ -142,11 +142,11 @@ void func_020c1e3c(void *a0, struct Unk021555f4 *a1) {
     } else if (func_020a5dcc() == 0x12) {
         ComputeFixedEyeDogView(a0, v1);
     }
-    func_020ba364(a0, a1);
+    ApplyCameraView(a0, a1);
 }
 
 void func_020c1e28(void *a0, s32 a1) {
-    func_020ba164(a0, (a1 + 1) & 0xff);
+    PrintCameraViewDebug(a0, (a1 + 1) & 0xff);
 }
 
 void func_020c1de0(struct Unk020ba16cB *a0) {
@@ -174,7 +174,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
     switch (a0->mUnk_28) {
         case 0:
             ComputeWalkDogView(&b8, v1);
-            func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x100, 0x100, 0x80);
+            BlendCameraView(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x100, 0x100, 0x80);
             break;
         case 1:
             break;
@@ -184,14 +184,14 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
             b48.y = 0x3000;
             b48.z = v2;
             ComputeDogSizedView(&b8, &b48, func_020a5fcc()->mUnk_00.mAspect, v1);
-            func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x80, 0x80, 0x40);
+            BlendCameraView(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x80, 0x80, 0x40);
             break;
     }
-    func_020ba364(&a0->mUnk_00, a1);
+    ApplyCameraView(&a0->mUnk_00, a1);
 }
 
 void func_020c1cf0(void *a0, s32 a1) {
-    func_020ba164(a0, (a1 + 1) & 0xff);
+    PrintCameraViewDebug(a0, (a1 + 1) & 0xff);
 }
 
 void func_020c1ce0(void) {

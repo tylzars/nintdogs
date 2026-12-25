@@ -31,198 +31,199 @@
 #include "main/code_020c78f4.h"
 #include "registers.h"
 
-s32 data_0213ef14 = -2;
-s32 data_0213ef18[2] = {-2, 0};
-char data_0213ef38[] = "/AgilityOpening1.dgc";
-char data_0213ef20[] = "/FrisbeeOpening1.dgc";
-char data_0213ef50[] = "/DogShowOpening1.dgc";
-char data_0213ef68[] = "/DogShowOpening2.dgc";
+s32 gItemStateCameraHoldTimer = -2;
+s32 gItemCategory6CameraHold[2] = {-2, 0};
+char gAgilityOpening1DgcName[] = "/AgilityOpening1.dgc";
+char gFrisbeeOpening1DgcName[] = "/FrisbeeOpening1.dgc";
+char gDogShowOpening1DgcName[] = "/DogShowOpening1.dgc";
+char gDogShowOpening2DgcName[] = "/DogShowOpening2.dgc";
 
-void func_020bc3a4(struct Unk02155638 *a0) {
-    func_020bae34(a0);
+void InitOpeningCamera(struct Unk02155638 *path) {
+    InitCameraPath(path);
     if (func_020a5dcc() == 6) {
-        a0->mUnk_38 = FindSceneDirFile(data_0213ef20);
+        path->mUnk_38 = FindSceneDirFile(gFrisbeeOpening1DgcName);
     } else if (func_020a5dcc() == 9) {
-        a0->mUnk_38 = FindSceneDirFile(data_0213ef38);
+        path->mUnk_38 = FindSceneDirFile(gAgilityOpening1DgcName);
     } else if (func_020a5dcc() == 0xc) {
-        a0->mUnk_38 = FindSceneDirFile(data_0213ef50);
+        path->mUnk_38 = FindSceneDirFile(gDogShowOpening1DgcName);
     } else if (func_020a5dcc() == 0xd) {
-        a0->mUnk_38 = FindSceneDirFile(data_0213ef68);
+        path->mUnk_38 = FindSceneDirFile(gDogShowOpening2DgcName);
     }
-    func_020bae2c(a0, a0->mUnk_38);
-    func_020bae1c(a0);
+    SetCameraPathData(path, path->mUnk_38);
+    RewindCameraPath(path);
 }
 
-void func_020bc364(struct Unk02155638 *a0, struct Unk021555f4 *a1) {
-    struct Unk020b8774B b0;
+void UpdateOpeningCamera(struct Unk02155638 *path, struct Unk021555f4 *fieldCamera) {
+    struct Unk020b8774B view;
 
-    func_020bad7c(a0);
-    func_020ba460(a0);
-    func_020ba42c(a0, &b0);
-    func_020ba364(&b0, a1);
+    IncrementCameraPathFrame(path);
+    ComputeCameraPathView(path);
+    GetCameraPathView(path, &view);
+    ApplyCameraView(&view, fieldCamera);
 }
 
-void func_020bc328(struct Unk02155638 *a0, s32 a1) {
-    func_020ba418(a0, func_020ba164(&a0->mUnk_10, a1));
-    if (!a0->mUnk_00) {
+void PrintOpeningCameraDebug(struct Unk02155638 *path, s32 line) {
+    PrintCameraPathDebug(path, PrintCameraViewDebug(&path->mUnk_10, line));
+    if (!path->mUnk_00) {
         return;
     }
-    func_020bac9c(a0);
+    IsCameraPathAtEnd(path);
 }
 
-void func_020bc2ec(struct Unk020b89fc *a0) {
-    struct Unk020bc2ecB *v1;
+void SetupDogCameraMode3(struct Unk020b89fc *camera) {
+    struct DogCameraMode3State *modeState;
 
-    v1 = &a0->mUnk_60B;
+    modeState = &camera->mUnk_60B;
     GetFieldControl(0);
-    func_020b95c4(a0);
-    v1->mUnk_00 = 2;
-    v1->mUnk_02 = 2;
-    v1->mUnk_04 = 2;
+    RequestDogCameraCut(camera);
+    modeState->mNextState = DOG_CAMERA_MODE3_DOGS;
+    modeState->mState = DOG_CAMERA_MODE3_DOGS;
+    modeState->mPrevState = DOG_CAMERA_MODE3_DOGS;
 }
 
-void func_020bc1c8(struct Unk020b89fc *a0) {
-    struct Unk020bc2ecB *v1;
-    s32 v2;
+void UpdateDogCameraMode3(struct Unk020b89fc *camera) {
+    struct DogCameraMode3State *modeState;
+    s32 state;
 
-    v1 = &a0->mUnk_60B;
+    modeState = &camera->mUnk_60B;
     GetFieldControl(0);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (IsAnyItemAwaitOrDrag() != 0) {
-        v1->mUnk_00 = 1;
-        a0->mUnk_6c = 0;
-    } else if (a0->mUnk_6c == 1) {
-        v1->mUnk_00 = 0;
+        modeState->mNextState = DOG_CAMERA_MODE3_ITEM;
+        camera->mUnk_6c = 0;
+    } else if (camera->mUnk_6c == 1) {
+        modeState->mNextState = DOG_CAMERA_MODE3_HOLD;
     } else if (IsAnyItemInUse() != 0) {
-        v1->mUnk_00 = 1;
+        modeState->mNextState = DOG_CAMERA_MODE3_ITEM;
     } else {
-        v1->mUnk_00 = 2;
+        modeState->mNextState = DOG_CAMERA_MODE3_DOGS;
     }
-    if (v1->mUnk_00 != v1->mUnk_02) {
-        v1->mUnk_04 = v1->mUnk_02;
-        v1->mUnk_02 = v1->mUnk_00;
-        v2 = v1->mUnk_02;
-        switch (v2) {
-            case 0:
+    if (modeState->mNextState != modeState->mState) {
+        modeState->mPrevState = modeState->mState;
+        modeState->mState = modeState->mNextState;
+        state = modeState->mState;
+        switch (state) {
+            case DOG_CAMERA_MODE3_HOLD:
                 break;
-            case 1:
-                func_020bbd00(a0);
+            case DOG_CAMERA_MODE3_ITEM:
+                RequestItemCategoryCamera(camera);
                 break;
-            case 2:
-                func_020b95d0(a0, 2, -1, 0);
+            case DOG_CAMERA_MODE3_DOGS:
+                RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
                 break;
         }
     }
-    v2 = v1->mUnk_02;
-    switch (v2) {
-        case 0:
+    state = modeState->mState;
+    switch (state) {
+        case DOG_CAMERA_MODE3_HOLD:
             break;
-        case 1:
-            func_020bbab0(a0);
+        case DOG_CAMERA_MODE3_ITEM:
+            UpdateItemCategoryCamera(camera);
             break;
-        case 2:
+        case DOG_CAMERA_MODE3_DOGS:
             break;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-        func_020b95a0(a0, 1);
+        RequestDogCameraMode(camera, 1);
     }
 }
 
-static inline s32 func_020bc004_inline(const struct ItemObject *a0) {
-    if (a0->mStatus.mPrevUpdateState == 3 && a0->mStatus.mState == 1) {
+static inline s32 IsItemState3To1_inline(const struct ItemObject *item) {
+    if (item->mStatus.mPrevUpdateState == 3 && item->mStatus.mState == 1) {
         return 1;
     }
     return 0;
 }
 
-static inline s32 func_020bc004_inline2(const struct ItemObject *a0) {
-    if ((a0->mStatus.mPrevUpdateState == 3 || a0->mStatus.mPrevUpdateState == 6 || a0->mStatus.mPrevUpdateState == 8) &&
-        a0->mStatus.mState == 4) {
+static inline s32 IsOtherItemViewChange_inline(const struct ItemObject *item) {
+    if ((item->mStatus.mPrevUpdateState == 3 || item->mStatus.mPrevUpdateState == 6 ||
+         item->mStatus.mPrevUpdateState == 8) &&
+        item->mStatus.mState == 4) {
         return 1;
     }
-    if (a0->mStatus.mPrevUpdateState == 5 && a0->mStatus.mState == 7) {
+    if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 7) {
         return 1;
     }
-    if (a0->mStatus.mPrevUpdateState == 5 && a0->mStatus.mState == 1) {
+    if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 1) {
         return 1;
     }
     return 0;
 }
 
-void func_020bc004(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {
-    struct ItemObject *v3;
-    s32 v4;
+void UpdateItemStateCamera(struct Unk020b89fc *camera, s32 holdFrames, s32 blend, s32 restState) {
+    struct ItemObject *item;
+    s32 upDogIndex;
 
-    v3 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-    v4 = GetUpStateDogIndex();
-    if (v3->mStatus.mState == 2 || v3->mStatus.mState == 3 || v3->mStatus.mState == 6) {
-        func_020b95d0(a0, 0x10, -1, 0);
+    item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+    upDogIndex = GetUpStateDogIndex();
+    if (item->mStatus.mState == 2 || item->mStatus.mState == 3 || item->mStatus.mState == 6) {
+        RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (v4 != -1) {
-        if (v4 != v3->mStatus.mHolderIndex) {
+    if (upDogIndex != -1) {
+        if (upDogIndex != item->mStatus.mHolderIndex) {
             return;
         }
-        func_020b95d0(a0, 0x12, v3->mStatus.mHolderIndex, 0);
+        RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (func_020bc004_inline(v3) || func_020bc004_inline2(v3)) {
-        func_020b95d0(a0, 0x15, -1, a2);
-        data_0213ef14 = (s16) a1;
+    if (IsItemState3To1_inline(item) || IsOtherItemViewChange_inline(item)) {
+        RequestDogCameraState(camera, 0x15, -1, blend);
+        gItemStateCameraHoldTimer = (s16) holdFrames;
         return;
     }
-    if (--data_0213ef14 > 0) {
+    if (--gItemStateCameraHoldTimer > 0) {
         return;
     }
-    func_020b95d0(a0, a3, -1, 0);
-    data_0213ef14 = -1;
+    RequestDogCameraState(camera, restState, -1, CAMERA_BLEND_DEFAULT);
+    gItemStateCameraHoldTimer = -1;
 }
 
-void func_020bbd7c(struct Unk020b89fc *a0, s32 a1, s32 a2) {
-    struct ItemObject *v3;
-    s32 v4;
-    s32 v5;
+void UpdateItemCategory6Camera(struct Unk020b89fc *camera, s32 holdFrames, s32 blend) {
+    struct ItemObject *item;
+    s32 upDogIndex;
+    s32 holderIndex;
 
-    v3 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-    v4 = GetUpStateDogIndex();
-    if ((u16) (s16) (v3->mStatus.mState - 2) <= 1) {
-        data_0213ef18[1] = 0;
-        func_020b95d0(a0, 0x10, -1, 0);
+    item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+    upDogIndex = GetUpStateDogIndex();
+    if ((u16) (s16) (item->mStatus.mState - 2) <= 1) {
+        gItemCategory6CameraHold[1] = 0;
+        RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (v3->mStatus.mState == 6) {
-        v5 = v3->mStatus.mHolderIndex;
-        if (data_0213ef18[1] != 0) {
-            func_020b95d0(a0, 0x1a, v5, 0);
+    if (item->mStatus.mState == 6) {
+        holderIndex = item->mStatus.mHolderIndex;
+        if (gItemCategory6CameraHold[1] != 0) {
+            RequestDogCameraState(camera, 0x1a, holderIndex, CAMERA_BLEND_DEFAULT);
             return;
         }
         GetFieldControl(0);
-        if (v5 != -1) {
-            func_020b95d0(a0, 0x19, v5, 0);
+        if (holderIndex != -1) {
+            RequestDogCameraState(camera, 0x19, holderIndex, CAMERA_BLEND_DEFAULT);
         }
         if (data_02159e94->mUnk_98 <= 8) {
             return;
         }
         if (data_02159e94->mUnk_88 > 0x50) {
-            data_0213ef18[1] = 1;
+            gItemCategory6CameraHold[1] = 1;
         }
         return;
     }
-    if (v4 != -1) {
-        if (v4 != v3->mStatus.mHolderIndex) {
+    if (upDogIndex != -1) {
+        if (upDogIndex != item->mStatus.mHolderIndex) {
             return;
         }
-        func_020b95d0(a0, 0x12, v3->mStatus.mHolderIndex, 0);
+        RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (func_020bc004_inline(v3) || func_020bc004_inline2(v3)) {
-        func_020b95d0(a0, 0x15, -1, a2);
-        data_0213ef18[0] = (s16) a1;
+    if (IsItemState3To1_inline(item) || IsOtherItemViewChange_inline(item)) {
+        RequestDogCameraState(camera, 0x15, -1, blend);
+        gItemCategory6CameraHold[0] = (s16) holdFrames;
         return;
     }
-    if (--data_0213ef18[0] > 0) {
+    if (--gItemCategory6CameraHold[0] > 0) {
         return;
     }
-    func_020b95d0(a0, 2, -1, 0);
-    data_0213ef18[0] = -1;
+    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    gItemCategory6CameraHold[0] = -1;
 }

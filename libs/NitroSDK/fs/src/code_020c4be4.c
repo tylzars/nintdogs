@@ -48,7 +48,7 @@
 #include "main/code_0211a420.h"
 
 void func_020c4c88(void *a0) {
-    func_020b95d0(a0, 2, -1, 0);
+    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
 }
 
@@ -67,5 +67,5 @@ void func_020c4be4(void *a0) {
     if (v1 != v4->mStatus.mHolderIndex) {
         return;
     }
-    func_020b95d0(a0, 0x12, v4->mStatus.mHolderIndex, 4);
+    RequestDogCameraState(a0, 0x12, v4->mStatus.mHolderIndex, CAMERA_BLEND_SLOW);
 }

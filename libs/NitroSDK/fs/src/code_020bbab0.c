@@ -31,80 +31,80 @@
 #include "main/code_020c78f4.h"
 #include "registers.h"
 
-void func_020bbd00(struct Unk020b89fc *a0) {
-    s32 v1;
+void RequestItemCategoryCamera(struct Unk020b89fc *camera) {
+    s32 category;
 
-    v1 = GetItemCategory(data_02159e94->mUnk_7c);
-    switch (v1) {
+    category = GetItemCategory(data_02159e94->mUnk_7c);
+    switch (category) {
         default:
             return;
         case 0xb:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            func_020b95d0(a0, 0x15, -1, 0);
+            RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
             return;
         case 0xc:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            func_020b95d0(a0, 3, -1, 0);
+            RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
             return;
     }
 }
 
-void func_020bbab0(struct Unk020b89fc *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateItemCategoryCamera(struct Unk020b89fc *camera) {
+    s32 category;
+    s32 state;
+    s32 otherState;
 
-    v1 = GetItemCategory(data_02159e94->mUnk_7c);
-    switch (v1) {
+    category = GetItemCategory(data_02159e94->mUnk_7c);
+    switch (category) {
         case 4:
-            func_020bc004(a0, 0xc8, 3, 2);
+            UpdateItemStateCamera(camera, 0xc8, CAMERA_BLEND_MEDIUM, 2);
             return;
         case 5:
-            func_020bc004(a0, 0xc8, 3, 3);
+            UpdateItemStateCamera(camera, 0xc8, CAMERA_BLEND_MEDIUM, 3);
             return;
         case 6:
-            func_020bbd7c(a0, 0x5a, 0);
+            UpdateItemCategory6Camera(camera, 0x5a, CAMERA_BLEND_DEFAULT);
             return;
         case 0:
         case 1:
-            func_020b95d0(a0, 3, -1, 0);
+            RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
             return;
         case 0xb:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            if (a0->mUnk_34 == 2) {
-                func_020b95d0(a0, 0x15, -1, 0);
+            if (camera->mUnk_34 == 2) {
+                RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
             }
             if ((u16) (gKeyState.mPressed & 0x200) == 0) {
                 return;
             }
-            v2 = a0->mUnk_34;
-            if (v2 == 0x15) {
-                func_020b95d0(a0, 0x1c, -1, 0);
-                func_020b95c4(a0);
-            } else if (v2 == 0x1c) {
-                func_020b95d0(a0, 0x15, -1, 0);
-                func_020b95c4(a0);
+            state = camera->mUnk_34;
+            if (state == 0x15) {
+                RequestDogCameraState(camera, 0x1c, -1, CAMERA_BLEND_DEFAULT);
+                RequestDogCameraCut(camera);
+            } else if (state == 0x1c) {
+                RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
+                RequestDogCameraCut(camera);
             }
             return;
         case 0xc:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            if (a0->mUnk_34 == 2) {
-                func_020b95d0(a0, 3, -1, 0);
+            if (camera->mUnk_34 == 2) {
+                RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
             }
             if ((u16) (gKeyState.mPressed & 0x200) == 0) {
                 return;
             }
-            v3 = a0->mUnk_34;
-            if (v3 == 3) {
-                func_020b95d0(a0, 0x1b, -1, 0);
-                func_020b95c4(a0);
-            } else if (v3 == 0x1b) {
-                func_020b95d0(a0, 3, -1, 0);
-                func_020b95c4(a0);
+            otherState = camera->mUnk_34;
+            if (otherState == 3) {
+                RequestDogCameraState(camera, 0x1b, -1, CAMERA_BLEND_DEFAULT);
+                RequestDogCameraCut(camera);
+            } else if (otherState == 0x1b) {
+                RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
+                RequestDogCameraCut(camera);
             }
             return;
         case 0xd:
-            func_020bc004(a0, 0x5a, 0, 3);
+            UpdateItemStateCamera(camera, 0x5a, CAMERA_BLEND_DEFAULT, 3);
             return;
         case 2:
         case 3:
@@ -113,7 +113,7 @@ void func_020bbab0(struct Unk020b89fc *a0) {
         case 9:
         case 0xa:
         default:
-            func_020bc004(a0, 0x5a, 0, 3);
+            UpdateItemStateCamera(camera, 0x5a, CAMERA_BLEND_DEFAULT, 3);
             return;
     }
 }

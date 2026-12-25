@@ -8,10 +8,10 @@ struct Unk020b8774B;
 struct Motion;
 struct ItemObject;
 
-extern s32 data_0213eeb4;
-extern s32 data_0213eebc;
+extern s32 gCameraOneDogFov;
+extern s32 gDogsAndItemViewMaxFov;
 
-void func_020b6a24(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, struct ItemObject *a3);
-void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct ItemObject *a5);
-void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
-void func_020b758c(Vec3 *a0, Vec3 *a1, Vec3 *a2, void *a3, void *a4, void *a5);
+void ComputeDogsAndItemView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, struct ItemObject *item);
+void FindViewEdgePoints(Vec3 *minPoint, Vec3 *maxPoint, Vec3 *eye, Vec3 *forward, Vec3 *side, struct ItemObject *item);
+void ComputeAllDogsView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect);
+void ComputeCameraAxes(Vec3 *side, Vec3 *upAxis, Vec3 *forward, Vec3 *eye, Vec3 *target, Vec3 *viewUp);

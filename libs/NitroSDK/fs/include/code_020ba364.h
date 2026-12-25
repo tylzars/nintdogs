@@ -5,27 +5,32 @@
 struct Unk021555f4;
 struct Unk020b8774B;
 struct Unk020bad7c;
-struct Unk0213eee8;
+struct CameraPathKey;
 struct Unk02155638;
 
-void func_020ba364(struct Unk020b8774B *a0, struct Unk021555f4 *a1);
-s32 func_020ba418(void *a0, s32 a1);
-void func_020ba42c(struct Unk02155638 *a0, struct Unk020b8774B *a1);
-void func_020ba460(struct Unk02155638 *a0);
-void func_020ba508(struct Unk02155638 *a0);
-void func_020ba65c(struct Unk02155638 *a0);
-void func_020ba7b0(struct Unk02155638 *a0);
-void func_020baa2c(struct Unk02155638 *a0);
-s32 func_020bac9c(struct Unk02155638 *a0);
-s32 func_020bacbc(struct Unk02155638 *a0);
-s32 func_020bace4(struct Unk02155638 *a0);
-s32 func_020bad18(struct Unk02155638 *a0);
-s32 func_020bad7c(struct Unk02155638 *a0);
-s32 func_020bade4(struct Unk02155638 *a0);
-void func_020badec(struct Unk02155638 *a0, s32 a1);
-void func_020badf4(struct Unk02155638 *a0);
-void func_020bae1c(struct Unk02155638 *a0);
-void func_020bae2c(struct Unk02155638 *a0, struct Unk020bad7c *a1);
-struct Unk02155638 *func_020bae34(struct Unk02155638 *a0);
-s32 func_020bae4c(struct Unk020bad7c *a0, s32 a1);
-s32 func_020baef0(struct Unk020bad7c *a0, s32 a1, struct Unk0213eee8 *a2, s32 a3);
+#define CAMERA_PATH_STEP 0
+#define CAMERA_PATH_LINEAR 1
+#define CAMERA_PATH_HERMITE 2
+#define CAMERA_PATH_BSPLINE 3
+#define CAMERA_PATH_CATMULL_ROM 4
+void ApplyCameraView(struct Unk020b8774B *view, struct Unk021555f4 *fieldCamera);
+s32 PrintCameraPathDebug(void *path, s32 line);
+void GetCameraPathView(struct Unk02155638 *path, struct Unk020b8774B *view);
+void ComputeCameraPathView(struct Unk02155638 *path);
+void ComputeCatmullRomPathView(struct Unk02155638 *path);
+void ComputeBSplinePathView(struct Unk02155638 *path);
+void ComputeHermitePathView(struct Unk02155638 *path);
+void ComputeLinearPathView(struct Unk02155638 *path);
+BOOL IsCameraPathAtEnd(struct Unk02155638 *path);
+BOOL DecrementCameraPathKey(struct Unk02155638 *path);
+BOOL IncrementCameraPathKey(struct Unk02155638 *path);
+BOOL DecrementCameraPathFrame(struct Unk02155638 *path);
+BOOL IncrementCameraPathFrame(struct Unk02155638 *path);
+s32 GetCameraPathMode(struct Unk02155638 *path);
+void SetCameraPathMode(struct Unk02155638 *path, s32 interpolation);
+void SeekCameraPathEnd(struct Unk02155638 *path);
+void RewindCameraPath(struct Unk02155638 *path);
+void SetCameraPathData(struct Unk02155638 *path, struct Unk020bad7c *data);
+struct Unk02155638 *InitCameraPath(struct Unk02155638 *path);
+BOOL RemoveCameraPathKey(struct Unk020bad7c *path, s32 index);
+BOOL InsertCameraPathKeyAfter(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key, s32 limit);

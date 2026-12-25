@@ -15,87 +15,87 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffab98.h"
 
-s32 data_0213eedc = -2;
+s32 gCameraPullBackTimer = -2;
 
-void func_020b96fc(struct Unk020b89fc *a0, Vec3 *a1) {
-    GetCameraOrbitViewPos(a1);
+void GetDogCameraOrbitPos(struct Unk020b89fc *camera, Vec3 *pos) {
+    GetCameraOrbitViewPos(pos);
 }
 
-s32 func_020b96d8(struct Unk020b89fc *a0) {
-    if (a0->mUnk_34 == 0x11 && a0->mUnk_00.mUnk_00.y < 0xa000) {
+BOOL IsDogCameraEyeLow(struct Unk020b89fc *camera) {
+    if (camera->mUnk_34 == 0x11 && camera->mUnk_00.mUnk_00.y < 0xa000) {
         return 1;
     }
     return 0;
 }
 
-s32 func_020b96c4(struct Unk020b89fc *a0) {
-    return a0->mUnk_34 == 0x12;
+BOOL IsDogCameraInState18(struct Unk020b89fc *camera) {
+    return camera->mUnk_34 == 0x12;
 }
 
-void func_020b9644(struct Unk020b89fc *a0, s32 a1) {
-    void *v1;
+void SetDogCameraSelectedDog(struct Unk020b89fc *camera, s32 dogIndex) {
+    void *dog;
 
-    v1 = GetDogObject(a1);
-    if (v1 == 0) {
+    dog = GetDogObject(dogIndex);
+    if (dog == 0) {
         return;
     }
-    if (GetDogCameraSkipBit(v1) != 0) {
+    if (GetDogCameraSkipBit(dog) != 0) {
         return;
     }
-    a0->mUnk_6c = 0;
-    a0->mUnk_30 = 4;
-    a0->mUnk_3c = a1;
-    a0->mUnk_44 = 0;
-    a0->mUnk_50 = 0x3c;
-    a0->mUnk_54 = a0->mUnk_00.mUnk_0c;
-    func_020bb8e0(a0);
+    camera->mUnk_6c = 0;
+    camera->mUnk_30 = 4;
+    camera->mUnk_3c = dogIndex;
+    camera->mUnk_44 = CAMERA_BLEND_DEFAULT;
+    camera->mUnk_50 = CAMERA_EASE_FRAME_COUNT;
+    camera->mUnk_54 = camera->mUnk_00.mUnk_0c;
+    ResetDogCameraIdle(camera);
 }
 
-void func_020b95e0(struct Unk020b89fc *a0) {
-    if (a0->mUnk_6c == 1) {
+void ClearDogCameraSelectedDog(struct Unk020b89fc *camera) {
+    if (camera->mUnk_6c == 1) {
         return;
     }
-    a0->mUnk_30 = 2;
-    a0->mUnk_3c = -1;
-    a0->mUnk_44 = 0;
-    a0->mUnk_50 = 0x3c;
-    a0->mUnk_54 = a0->mUnk_00.mUnk_0c;
-    func_020bb8e0(a0);
+    camera->mUnk_30 = 2;
+    camera->mUnk_3c = -1;
+    camera->mUnk_44 = CAMERA_BLEND_DEFAULT;
+    camera->mUnk_50 = CAMERA_EASE_FRAME_COUNT;
+    camera->mUnk_54 = camera->mUnk_00.mUnk_0c;
+    ResetDogCameraIdle(camera);
 }
 
-void func_020b95d0(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_30 = a1;
-    a0->mUnk_3c = a2;
-    a0->mUnk_44 = a3;
+void RequestDogCameraState(struct Unk020b89fc *camera, s32 state, s32 dogIndex, s32 blend) {
+    camera->mUnk_30 = state;
+    camera->mUnk_3c = dogIndex;
+    camera->mUnk_44 = blend;
 }
 
-struct Unk020b89fc *func_020b95c4(struct Unk020b89fc *a0) {
-    a0->mUnk_4c = 1;
-    return a0;
+struct Unk020b89fc *RequestDogCameraCut(struct Unk020b89fc *camera) {
+    camera->mUnk_4c = 1;
+    return camera;
 }
 
-void func_020b95a8(struct Unk020b89fc *a0) {
-    a0->mUnk_50 = 0x3c;
-    a0->mUnk_54 = a0->mUnk_00.mUnk_0c;
+void StartDogCameraTargetEase(struct Unk020b89fc *camera) {
+    camera->mUnk_50 = CAMERA_EASE_FRAME_COUNT;
+    camera->mUnk_54 = camera->mUnk_00.mUnk_0c;
 }
 
-void func_020b95a0(struct Unk020b89fc *a0, s32 a1) {
-    a0->mUnk_2c = a1;
+void RequestDogCameraMode(struct Unk020b89fc *camera, s32 mode) {
+    camera->mUnk_2c = mode;
 }
 
-s32 func_020b9480(s32 a0) {
-    switch (a0) {
+s32 GetDefaultDogCameraBlend(s32 state) {
+    switch (state) {
         case 0:
         case 1:
-            return 1;
+            return CAMERA_BLEND_CUT;
         case 2:
-            return 4;
+            return CAMERA_BLEND_SLOW;
         case 3:
-            return 4;
+            return CAMERA_BLEND_SLOW;
         case 4:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 5:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 6:
         case 7:
         case 8:
@@ -106,59 +106,59 @@ s32 func_020b9480(s32 a0) {
         case 0xd:
         case 0xe:
         case 0xf:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 0x10:
-            return 4;
+            return CAMERA_BLEND_SLOW;
         case 0x11:
-            return 4;
+            return CAMERA_BLEND_SLOW;
         case 0x12:
-            return 4;
+            return CAMERA_BLEND_SLOW;
         case 0x13:
-            return 4;
+            return CAMERA_BLEND_SLOW;
         case 0x14:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 0x15:
-            return 4;
+            return CAMERA_BLEND_SLOW;
         case 0x16:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 0x17:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 0x18:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 0x19:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 0x1a:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 0x1b:
-            return 3;
+            return CAMERA_BLEND_MEDIUM;
         case 0x1c:
-            return 2;
+            return CAMERA_BLEND_FAST;
         default:
-            return 0;
+            return CAMERA_BLEND_DEFAULT;
     }
 }
 
-void func_020b9384(struct Unk020b8774B *a0, void *a1) {
-    Vec3 b0;
-    s32 v1;
+void ApplyCameraPullBack(struct Unk020b8774B *view, void *result) {
+    Vec3 viewDir;
+    s32 timer;
 
     if (DoesAnyDogSignal1() != 0) {
-        data_0213eedc = -1;
+        gCameraPullBackTimer = -1;
     }
-    if (data_0213eedc == -1) {
-        data_0213eedc = 10;
-    } else if (data_0213eedc == 0) {
-        data_0213eedc = -2;
+    if (gCameraPullBackTimer == -1) {
+        gCameraPullBackTimer = 10;
+    } else if (gCameraPullBackTimer == 0) {
+        gCameraPullBackTimer = -2;
     } else {
-        data_0213eedc--;
+        gCameraPullBackTimer--;
     }
-    if (data_0213eedc <= 0) {
+    if (gCameraPullBackTimer <= 0) {
         return;
     }
-    VEC_Subtract(&a0->mUnk_0c, &a0->mUnk_00, &b0);
-    if (GetVecLengthSquared_inline((Vec3 *) &b0) >= data_02124d24) {
-        func_02006a20(&b0, &b0);
+    VEC_Subtract(&view->mUnk_0c, &view->mUnk_00, &viewDir);
+    if (GetVecLengthSquared_inline((Vec3 *) &viewDir) >= data_02124d24) {
+        func_02006a20(&viewDir, &viewDir);
     }
-    v1 = data_0213eedc;
-    AddScaledVec3(v1 > 5 ? -((10 - v1) << 11) : -(v1 << 11), &b0, &a0->mUnk_00, a1);
+    timer = gCameraPullBackTimer;
+    AddScaledVec3(timer > 5 ? -((10 - timer) << 11) : -(timer << 11), &viewDir, &view->mUnk_00, result);
 }

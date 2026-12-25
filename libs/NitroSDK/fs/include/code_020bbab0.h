@@ -8,12 +8,12 @@ struct Unk020b89fc;
 struct PointChain;
 struct Unk02155638;
 
-extern s32 data_0213ef14;
-extern s32 data_0213ef18[];
-extern char data_0213ef20[];
-extern char data_0213ef38[];
-extern char data_0213ef50[];
-extern char data_0213ef68[];
+extern s32 gItemStateCameraHoldTimer;
+extern s32 gItemCategory6CameraHold[];
+extern char gFrisbeeOpening1DgcName[];
+extern char gAgilityOpening1DgcName[];
+extern char gDogShowOpening1DgcName[];
+extern char gDogShowOpening2DgcName[];
 
-void func_020bbab0(struct Unk020b89fc *a0);
-void func_020bbd00(struct Unk020b89fc *a0);
+void UpdateItemCategoryCamera(struct Unk020b89fc *camera);
+void RequestItemCategoryCamera(struct Unk020b89fc *camera);

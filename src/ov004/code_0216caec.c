@@ -254,7 +254,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
     func_020bcf5c((struct PointChain *) lead->mUnk_88);
     func_020bccdc((struct PointChain *) lead->mUnk_88, 0xfd7, 0x7b);
     func_020bcbb4((struct PointChain *) lead->mUnk_88, 0x19a, 0xccd);
-    func_020bc580((struct PointChain *) lead->mUnk_88);
+    SolveChainConstraints((struct PointChain *) lead->mUnk_88);
     func_020bcdf0((struct PointChain *) lead->mUnk_88, 0xcd);
     UpdateModelAnims(lead);
 }

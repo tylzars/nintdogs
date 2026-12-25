@@ -117,11 +117,11 @@ s32 func_020a5d54(void) {
 }
 
 s32 func_020a5d38(void) {
-    return func_020b96d8(&data_021555f4->mUnk_88);
+    return IsDogCameraEyeLow(&data_021555f4->mUnk_88);
 }
 
 s32 func_020a5d1c(void) {
-    return func_020b96c4(&data_021555f4->mUnk_88);
+    return IsDogCameraInState18(&data_021555f4->mUnk_88);
 }
 
 void func_020a5c2c(Vec3 *a0) {
@@ -135,10 +135,10 @@ void func_020a5c2c(Vec3 *a0) {
         case 0:
         case 4:
         case 7:
-            func_020b96fc(&v1->mUnk_88, a0);
+            GetDogCameraOrbitPos(&v1->mUnk_88, a0);
             return;
         case 5:
-            func_020b89c4(&v1->mUnk_144, a0);
+            GetTitleCameraPos(&v1->mUnk_144, a0);
             return;
         case 1:
         case 2:
@@ -172,11 +172,11 @@ void func_020a5c2c(Vec3 *a0) {
 }
 
 void func_020a5c0c(s32 a0) {
-    func_020b9644(&data_021555f4->mUnk_88, a0);
+    SetDogCameraSelectedDog(&data_021555f4->mUnk_88, a0);
 }
 
 void func_020a5bf0(void) {
-    func_020b95e0(&data_021555f4->mUnk_88);
+    ClearDogCameraSelectedDog(&data_021555f4->mUnk_88);
 }
 
 void func_020a5a1c(s32 a0, s32 a1) {
@@ -240,10 +240,10 @@ void func_020a5a1c(s32 a0, s32 a1) {
                 v3 = 0x13;
                 break;
         }
-        func_020b95d0(&v1->mUnk_88, v3, a1, 0);
+        RequestDogCameraState(&v1->mUnk_88, v3, a1, CAMERA_BLEND_DEFAULT);
         if (v3 == 0x13 && data_021555f4->mUnk_88.mUnk_34 != 0x14) {
             FaceCameraOrbitToMapToolEntry();
-            func_020b95c4(&data_021555f4->mUnk_88);
+            RequestDogCameraCut(&data_021555f4->mUnk_88);
         }
     } else if (v2 == 0xe) {
         switch (a0) {
@@ -272,15 +272,15 @@ void func_020a5a1c(s32 a0, s32 a1) {
 }
 
 void func_020a5a00(void) {
-    func_020b892c(&data_021555f4->mUnk_144);
+    StartSecondTitlePath(&data_021555f4->mUnk_144);
 }
 
 void func_020a59e4(void) {
-    func_020b8968(&data_021555f4->mUnk_144);
+    SeekTitlePathEnd(&data_021555f4->mUnk_144);
 }
 
 s32 func_020a59c8(void) {
-    return func_020b8978(&data_021555f4->mUnk_144);
+    return IsFirstTitlePathAtEnd(&data_021555f4->mUnk_144);
 }
 
 void func_020a5960(s32 a0) {
@@ -349,22 +349,22 @@ void func_020a561c(struct Unk021555f4 *a0) {
         v2 = a0->mUnk_84;
         switch (v2) {
             case 1:
-                func_020b970c(&a0->mUnk_88, a0);
+                InitDogCamera(&a0->mUnk_88, a0);
                 break;
             case 2:
-                func_020b86d8(&a0->mUnk_100, a0);
+                InitFreeCamera(&a0->mUnk_100, a0);
                 break;
             case 3:
-                func_020ba058(a0->mUnk_108, a0);
+                InitCameraEditor(a0->mUnk_108, a0);
                 break;
             case 4:
-                func_020b88b4(&a0->mUnk_144, a0);
+                InitTitleCamera(&a0->mUnk_144, a0);
                 break;
             case 5:
-                func_020bc3a4(&a0->mUnk_1b4, a0);
+                InitOpeningCamera(&a0->mUnk_1b4, a0);
                 break;
             case 6:
-                func_020bc574(&a0->mUnk_1f0, a0);
+                InitItemCamera(&a0->mUnk_1f0, a0);
                 break;
             case 7:
                 func_020bd4d4(&a0->mUnk_21c, a0);
@@ -386,22 +386,22 @@ void func_020a561c(struct Unk021555f4 *a0) {
     v3 = a0->mUnk_84;
     switch (v3) {
         case 1:
-            func_020b89fc(&a0->mUnk_88, a0);
+            UpdateDogCamera(&a0->mUnk_88, a0);
             break;
         case 2:
-            func_020b83ec(&a0->mUnk_100, a0);
+            UpdateFreeCamera(&a0->mUnk_100, a0);
             break;
         case 3:
-            func_020b993c(a0->mUnk_108, a0);
+            UpdateCameraEditor(a0->mUnk_108, a0);
             break;
         case 4:
-            func_020b8774(&a0->mUnk_144, a0);
+            UpdateTitleCamera(&a0->mUnk_144, a0);
             break;
         case 5:
-            func_020bc364(&a0->mUnk_1b4, a0);
+            UpdateOpeningCamera(&a0->mUnk_1b4, a0);
             break;
         case 6:
-            func_020bc45c(&a0->mUnk_1f0, a0);
+            UpdateItemCamera(&a0->mUnk_1f0, a0);
             break;
         case 7:
             func_020bd200(&a0->mUnk_21c, a0);
@@ -430,22 +430,22 @@ void func_020a54c0(void) {
     v2 = v1->mUnk_84;
     switch (v2) {
         case 1:
-            func_020b89d8(&v1->mUnk_88, 4);
+            PrintDogCameraDebug(&v1->mUnk_88, 4);
             return;
         case 2:
-            func_020b83e8(&v1->mUnk_100, 4);
+            NopPrintFreeCameraDebug(&v1->mUnk_100, 4);
             return;
         case 3:
-            func_020b9900(v1->mUnk_108, 4);
+            PrintCameraEditorDebug(v1->mUnk_108, 4);
             return;
         case 4:
-            func_020b8708(&v1->mUnk_144, 4);
+            PrintTitleCameraDebug(&v1->mUnk_144, 4);
             return;
         case 5:
-            func_020bc328(&v1->mUnk_1b4, 4);
+            PrintOpeningCameraDebug(&v1->mUnk_1b4, 4);
             return;
         case 6:
-            func_020bc448(&v1->mUnk_1f0, 4);
+            PrintItemCameraDebug(&v1->mUnk_1f0, 4);
             return;
         case 7:
             func_020bd1d8(&v1->mUnk_21c, 4);

@@ -20,343 +20,345 @@
 #include "code_020bafac.h"
 #include "itcm/code_01ff8058.h"
 #include "scan_text_random.h"
+#include "code_020b9384.h"
 
-s32 data_0213eee0 = -1;
-s32 data_0213eee4 = 1;
-struct Unk0213eee8 data_0213eee8 = {{{0, 0, 0x1000}, {0, 0, 0}, {0, 0x1000, 0}, 0x1e000}, 0x3c};
-s32 data_02155634;
-struct Unk02155638 *data_02155638;
-struct Unk0215563c data_0215563c;
+// Camera path editor: nothing in the game stores its path, or a command other than -1.
+s32 gCameraEditCommand = -1;
+s32 gCameraEditFastMove = 1;
+struct CameraPathKey gCameraEditKey = {{{0, 0, 0x1000}, {0, 0, 0}, {0, 0x1000, 0}, 0x1e000}, 0x3c};
+s32 gCameraEditPlaying;
+struct Unk02155638 *gCameraEditPath;
+struct CameraEditOrbit gCameraEditOrbit;
 
-void func_020ba058(void) {
-    struct Unk02155638 *v1;
-    struct Unk0213eee8 b0;
+void InitCameraEditor(void) {
+    struct Unk02155638 *path;
+    struct CameraPathKey key;
 
-    func_020bae1c(data_02155638);
-    v1 = data_02155638;
-    func_020bb0f0(v1->mUnk_38, v1->mUnk_08, &b0);
-    data_0213eee8.mUnk_28 = b0.mUnk_28;
-    func_020ba0b0(&data_0213eee8.mUnk_00, &data_0215563c);
+    RewindCameraPath(gCameraEditPath);
+    path = gCameraEditPath;
+    GetCameraPathKey(path->mUnk_38, path->mUnk_08, &key);
+    gCameraEditKey.mFrameCount = key.mFrameCount;
+    SetCameraEditOrbitFromView(&gCameraEditKey.mView, &gCameraEditOrbit);
 }
 
-void func_020b9d20(struct Unk02155638 *a0, struct Unk021555f4 *a1) {
-    Vec3 *v1;
-    struct Unk0215563c *v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v5;
-    s32 v7;
-    u32 v8;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void UpdateCameraEditOrbit(struct Unk02155638 *path, struct Unk021555f4 *fieldCamera) {
+    Vec3 *flatForward;
+    struct CameraEditOrbit *orbit;
+    s32 fast;
+    s32 negatedX;
+    s32 distanceStep;
+    s32 angleStep;
+    s32 keys;
+    u32 pitch;
+    Vec3 forward;
+    Vec3 side;
+    Vec3 worldUp;
 
-    v1 = &b0;
-    *v1 = a1->mUnk_00.mForward;
-    b0.y = 0;
-    v2 = &data_0215563c;
-    VEC_Normalize(v1, v1);
-    v4 = -b0.x;
-    b12.x = b0.z;
-    b12.y = 0;
-    b12.z = v4;
-    b24.x = 0;
-    b24.y = 0x1000;
-    b24.z = 0;
-    v3 = data_0213eee4;
-    if (v3 != 0) {
-        if (v3 == 1) {
-            v5 = 0x100;
-            v6 = 0x400;
+    flatForward = &forward;
+    *flatForward = fieldCamera->mUnk_00.mForward;
+    forward.y = 0;
+    orbit = &gCameraEditOrbit;
+    VEC_Normalize(flatForward, flatForward);
+    negatedX = -forward.x;
+    side.x = forward.z;
+    side.y = 0;
+    side.z = negatedX;
+    worldUp.x = 0;
+    worldUp.y = 0x1000;
+    worldUp.z = 0;
+    fast = gCameraEditFastMove;
+    if (fast != 0) {
+        if (fast == 1) {
+            angleStep = 0x100;
+            distanceStep = 0x400;
         }
     } else {
-        v5 = 0x10;
-        v6 = 0x66;
+        angleStep = 0x10;
+        distanceStep = 0x66;
     }
-    v7 = gKeyState.mDown;
-    if ((u16) (v7 & 0x100) != 0) {
-        if ((u16) (v7 & 0x40) != 0) {
-            AddScaledVec3(0x400, &b0, &v2->mUnk_00, &v2->mUnk_00);
+    keys = gKeyState.mDown;
+    if ((u16) (keys & 0x100) != 0) {
+        if ((u16) (keys & 0x40) != 0) {
+            AddScaledVec3(0x400, &forward, &orbit->mTarget, &orbit->mTarget);
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            AddScaledVec3(-0x400, &b0, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(-0x400, &forward, &orbit->mTarget, &orbit->mTarget);
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            AddScaledVec3(0x400, &b12, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(0x400, &side, &orbit->mTarget, &orbit->mTarget);
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            AddScaledVec3(-0x400, &b12, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(-0x400, &side, &orbit->mTarget, &orbit->mTarget);
         }
         if ((u16) (gKeyState.mDown & 0x400) != 0) {
-            AddScaledVec3(0x400, &b24, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(0x400, &worldUp, &orbit->mTarget, &orbit->mTarget);
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
-            AddScaledVec3(-0x400, &b24, &v2->mUnk_00, &v2->mUnk_00);
+            AddScaledVec3(-0x400, &worldUp, &orbit->mTarget, &orbit->mTarget);
         }
     } else {
-        if ((u16) (v7 & 0x20) != 0) {
-            v2->mUnk_18.mUnk_02 -= v5;
+        if ((u16) (keys & 0x20) != 0) {
+            orbit->mPitch.mYaw -= angleStep;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            v2->mUnk_18.mUnk_02 += v5;
+            orbit->mPitch.mYaw += angleStep;
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            v2->mUnk_18.mUnk_00 -= v5;
+            orbit->mPitch.mPitch -= angleStep;
         }
         if ((u16) (gKeyState.mDown & 0x40) != 0) {
-            v2->mUnk_18.mUnk_00 += v5;
+            orbit->mPitch.mPitch += angleStep;
         }
         if ((u16) (gKeyState.mDown & 0x400) != 0) {
-            v2->mUnk_18.mUnk_04 -= v6;
+            orbit->mPitch.mDistance -= distanceStep;
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
-            v2->mUnk_18.mUnk_04 += v6;
+            orbit->mPitch.mDistance += distanceStep;
         }
-        if (v2->mUnk_18.mUnk_04 <= 0x1000) {
-            v2->mUnk_18.mUnk_04 = 0x1000;
+        if (orbit->mPitch.mDistance <= 0x1000) {
+            orbit->mPitch.mDistance = 0x1000;
         }
-        v8 = v2->mUnk_18.mUnk_00;
-        if (v8 > 0x3f00 && v8 <= 0x8000) {
-            v2->mUnk_18.mUnk_00 = 0x3f00;
-        } else if (v8 < 0xc100 && v8 > 0x8000) {
-            v2->mUnk_18.mUnk_00 = 0xc100;
+        pitch = orbit->mPitch.mPitch;
+        if (pitch > 0x3f00 && pitch <= 0x8000) {
+            orbit->mPitch.mPitch = 0x3f00;
+        } else if (pitch < 0xc100 && pitch > 0x8000) {
+            orbit->mPitch.mPitch = 0xc100;
         }
     }
-    if (NormalizeVecUnlessTiny_inline(&v2->mUnk_0c) == 0) {
-        v2->mUnk_0c.x = 0;
-        v2->mUnk_0c.y = 0x1000;
-        v2->mUnk_0c.z = 0;
+    if (NormalizeVecUnlessTiny_inline(&orbit->mUp) == 0) {
+        orbit->mUp.x = 0;
+        orbit->mUp.y = 0x1000;
+        orbit->mUp.z = 0;
     }
-    func_020ba108(v2, &data_0213eee8.mUnk_00);
-    func_020ba364(&data_0213eee8.mUnk_00, a1);
+    GetCameraEditOrbitView(orbit, &gCameraEditKey.mView);
+    ApplyCameraView(&gCameraEditKey.mView, fieldCamera);
 }
 
-void func_020b9954(struct Unk02155638 *a0, struct Unk021555f4 *a1) {
-    s32 v1;
-    s32 v2;
-    struct Unk02155638 *v3;
-    struct Unk02155638 *v4;
-    struct Unk020bad7c *v5;
-    s32 v6;
-    struct Unk02155638 *v7;
-    struct Unk020bad7c *v8;
-    s32 v9;
-    struct Unk02155638 *v10;
-    struct Unk02155638 *v11;
-    struct Unk020bad7c *v12;
-    s32 v13;
-    struct Unk02155638 *v14;
-    struct Unk02155638 *v15;
-    struct Unk02155638 *v16;
-    struct Unk0213eee8 b0;
-    struct Unk0213eee8 b44;
-    struct Unk0213eee8 b88;
+void UpdateCameraPathEditor(struct Unk02155638 *path, struct Unk021555f4 *fieldCamera) {
+    s32 changed;
+    s32 command;
+    struct Unk02155638 *addPath;
+    struct Unk02155638 *afterPath;
+    struct Unk020bad7c *afterData;
+    s32 afterIndex;
+    struct Unk02155638 *beforePath;
+    struct Unk020bad7c *beforeData;
+    s32 beforeIndex;
+    struct Unk02155638 *removePath;
+    struct Unk02155638 *setPath;
+    struct Unk020bad7c *setData;
+    s32 setIndex;
+    struct Unk02155638 *stopPath;
+    struct Unk02155638 *shownPath;
+    struct Unk02155638 *endPath;
+    struct CameraPathKey stopKey;
+    struct CameraPathKey shownKey;
+    struct CameraPathKey endKey;
 
-    v1 = 0;
-    v2 = data_0213eee0 + 1;
-    switch (v2) {
+    changed = 0;
+    command = gCameraEditCommand + 1;
+    switch (command) {
         case 1:
-            if (func_020bb054(data_02155638->mUnk_38, &data_0213eee8, 0x80) != 0) {
-                v3 = data_02155638;
-                v3->mUnk_08 = v3->mUnk_00->mUnk_00 - 1;
+            if (AddCameraPathKey(gCameraEditPath->mUnk_38, &gCameraEditKey, 0x80) != 0) {
+                addPath = gCameraEditPath;
+                addPath->mUnk_08 = addPath->mUnk_00->mUnk_00 - 1;
             }
             break;
         case 2:
-            v4 = data_02155638;
-            v5 = v4->mUnk_38;
-            v6 = v4->mUnk_08;
-            if (v5->mUnk_00 > 0 && func_020baef0(v5, v6, &data_0213eee8, 0x80) != 0) {
-                func_020bace4(data_02155638);
+            afterPath = gCameraEditPath;
+            afterData = afterPath->mUnk_38;
+            afterIndex = afterPath->mUnk_08;
+            if (afterData->mUnk_00 > 0 && InsertCameraPathKeyAfter(afterData, afterIndex, &gCameraEditKey, 0x80) != 0) {
+                IncrementCameraPathKey(gCameraEditPath);
             }
             break;
         case 3:
-            v7 = data_02155638;
-            v8 = v7->mUnk_38;
-            v9 = v7->mUnk_08;
-            if (v8->mUnk_00 > 0) {
-                func_020bafac(v8, v9, &data_0213eee8, 0x80);
+            beforePath = gCameraEditPath;
+            beforeData = beforePath->mUnk_38;
+            beforeIndex = beforePath->mUnk_08;
+            if (beforeData->mUnk_00 > 0) {
+                InsertCameraPathKey(beforeData, beforeIndex, &gCameraEditKey, 0x80);
             }
             break;
         case 4:
-            v10 = data_02155638;
-            if (func_020bae4c(v10->mUnk_38, v10->mUnk_08) != 0) {
-                func_020bacbc(data_02155638);
-                v1 = 1;
+            removePath = gCameraEditPath;
+            if (RemoveCameraPathKey(removePath->mUnk_38, removePath->mUnk_08) != 0) {
+                DecrementCameraPathKey(gCameraEditPath);
+                changed = 1;
             }
             break;
         case 5:
-            v11 = data_02155638;
-            v12 = v11->mUnk_38;
-            v13 = v11->mUnk_08;
-            if (v12->mUnk_00 > 0) {
-                func_020bb0b4(v12, v13, &data_0213eee8);
+            setPath = gCameraEditPath;
+            setData = setPath->mUnk_38;
+            setIndex = setPath->mUnk_08;
+            if (setData->mUnk_00 > 0) {
+                SetCameraPathKey(setData, setIndex, &gCameraEditKey);
             }
             break;
         case 6:
-            if (data_0213eee4 == 1) {
-                data_0213eee4 = v1;
+            if (gCameraEditFastMove == 1) {
+                gCameraEditFastMove = changed;
             } else {
-                data_0213eee4 = 1;
+                gCameraEditFastMove = 1;
             }
             break;
         case 8:
-            if (data_02155634 != 1) {
-                data_02155634 = 1;
+            if (gCameraEditPlaying != 1) {
+                gCameraEditPlaying = 1;
             } else {
-                data_02155634 = v1;
-                v14 = data_02155638;
-                func_020bb0f0(v14->mUnk_38, v14->mUnk_08, &b0);
-                data_0213eee8.mUnk_28 = b0.mUnk_28;
-                func_020ba0b0(&data_0213eee8.mUnk_00, &data_0215563c);
+                gCameraEditPlaying = changed;
+                stopPath = gCameraEditPath;
+                GetCameraPathKey(stopPath->mUnk_38, stopPath->mUnk_08, &stopKey);
+                gCameraEditKey.mFrameCount = stopKey.mFrameCount;
+                SetCameraEditOrbitFromView(&gCameraEditKey.mView, &gCameraEditOrbit);
             }
             break;
         case 9:
-            func_020bae1c(data_02155638);
-            v1 = 1;
+            RewindCameraPath(gCameraEditPath);
+            changed = 1;
             break;
         case 0xa:
-            func_020badf4(data_02155638);
-            v1 = 1;
+            SeekCameraPathEnd(gCameraEditPath);
+            changed = 1;
             break;
         case 0xb:
-            if (func_020bace4(data_02155638) != 0) {
-                v1 = 1;
+            if (IncrementCameraPathKey(gCameraEditPath) != 0) {
+                changed = 1;
             }
             break;
         case 0xc:
-            if (func_020bacbc(data_02155638) != 0) {
-                v1 = 1;
+            if (DecrementCameraPathKey(gCameraEditPath) != 0) {
+                changed = 1;
             }
             break;
         case 0xd:
-            if (func_020bad7c(data_02155638) != 0) {
-                v1 = 1;
+            if (IncrementCameraPathFrame(gCameraEditPath) != 0) {
+                changed = 1;
             }
             break;
         case 0xe:
-            if (func_020bad18(data_02155638) != 0) {
-                v1 = 1;
+            if (DecrementCameraPathFrame(gCameraEditPath) != 0) {
+                changed = 1;
             }
             break;
         case 0xf:
-            if (func_020bade4(data_02155638) == 0) {
-                func_020badec(data_02155638, 3);
+            if (GetCameraPathMode(gCameraEditPath) == CAMERA_PATH_STEP) {
+                SetCameraPathMode(gCameraEditPath, CAMERA_PATH_BSPLINE);
             } else {
-                func_020badec(data_02155638, v1);
+                SetCameraPathMode(gCameraEditPath, changed);
             }
-            v1 = 1;
+            changed = 1;
             break;
     }
-    data_0213eee0 = -1;
-    if (v1 != 0) {
-        func_020ba460(data_02155638);
-        func_020ba42c(data_02155638, &data_0213eee8.mUnk_00);
-        func_020ba364(&data_0213eee8.mUnk_00, a1);
-        v15 = data_02155638;
-        func_020bb0f0(v15->mUnk_38, v15->mUnk_08, &b44);
-        data_0213eee8.mUnk_28 = b44.mUnk_28;
-        func_020ba0b0(&data_0213eee8.mUnk_00, &data_0215563c);
+    gCameraEditCommand = -1;
+    if (changed != 0) {
+        ComputeCameraPathView(gCameraEditPath);
+        GetCameraPathView(gCameraEditPath, &gCameraEditKey.mView);
+        ApplyCameraView(&gCameraEditKey.mView, fieldCamera);
+        shownPath = gCameraEditPath;
+        GetCameraPathKey(shownPath->mUnk_38, shownPath->mUnk_08, &shownKey);
+        gCameraEditKey.mFrameCount = shownKey.mFrameCount;
+        SetCameraEditOrbitFromView(&gCameraEditKey.mView, &gCameraEditOrbit);
     }
-    if (data_02155634 != 0) {
-        if (func_020bad7c(data_02155638) != 0) {
-            func_020ba460(data_02155638);
-            func_020ba42c(data_02155638, &data_0213eee8.mUnk_00);
-            func_020ba364(&data_0213eee8.mUnk_00, a1);
+    if (gCameraEditPlaying != 0) {
+        if (IncrementCameraPathFrame(gCameraEditPath) != 0) {
+            ComputeCameraPathView(gCameraEditPath);
+            GetCameraPathView(gCameraEditPath, &gCameraEditKey.mView);
+            ApplyCameraView(&gCameraEditKey.mView, fieldCamera);
             return;
         }
-        v16 = data_02155638;
-        data_02155634 = 0;
-        func_020bb0f0(v16->mUnk_38, v16->mUnk_08, &b88);
-        data_0213eee8.mUnk_28 = b88.mUnk_28;
-        func_020ba0b0(&data_0213eee8.mUnk_00, &data_0215563c);
+        endPath = gCameraEditPath;
+        gCameraEditPlaying = 0;
+        GetCameraPathKey(endPath->mUnk_38, endPath->mUnk_08, &endKey);
+        gCameraEditKey.mFrameCount = endKey.mFrameCount;
+        SetCameraEditOrbitFromView(&gCameraEditKey.mView, &gCameraEditOrbit);
         return;
     }
-    func_020b9d20(data_02155638, a1);
+    UpdateCameraEditOrbit(gCameraEditPath, fieldCamera);
 }
 
-void func_020b993c(u8 *a0, struct Unk021555f4 *a1) {
-    func_020b9954(data_02155638, a1);
+void UpdateCameraEditor(u8 *unused, struct Unk021555f4 *fieldCamera) {
+    UpdateCameraPathEditor(gCameraEditPath, fieldCamera);
 }
 
-void func_020b9900(u8 *a0, s32 a1) {
-    func_020ba418(data_02155638, func_020ba164(&data_0213eee8, (a1 + 1) & 0xff));
+void PrintCameraEditorDebug(u8 *unused, s32 line) {
+    PrintCameraPathDebug(gCameraEditPath, PrintCameraViewDebug(&gCameraEditKey, (line + 1) & 0xff));
 }
 
-void func_020b970c(struct Unk020b89fc *a0) {
-    s32 v1;
-    s32 v2;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
-    Vec3 b60;
+void InitDogCamera(struct Unk020b89fc *camera) {
+    s32 fieldMode;
+    s32 random;
+    Vec3 startPos;
+    Vec3 startPos2;
+    Vec3 startPos3;
+    Vec3 startPos4;
+    Vec3 startPos5;
+    Vec3 startPos6;
 
-    a0->mUnk_2c = 1;
-    a0->mUnk_28 = 0;
-    a0->mUnk_30 = 2;
-    a0->mUnk_34 = 0;
-    a0->mUnk_38 = 0;
-    a0->mUnk_3c = -1;
-    a0->mUnk_3e = -1;
-    a0->mUnk_40 = -1;
-    a0->mUnk_44 = 0;
-    a0->mUnk_48 = 0;
-    a0->mUnk_4c = 1;
-    a0->mUnk_50 = 0;
-    a0->mUnk_54 = a0->mUnk_00.mUnk_0c;
+    camera->mUnk_2c = 1;
+    camera->mUnk_28 = 0;
+    camera->mUnk_30 = 2;
+    camera->mUnk_34 = 0;
+    camera->mUnk_38 = 0;
+    camera->mUnk_3c = -1;
+    camera->mUnk_3e = -1;
+    camera->mUnk_40 = -1;
+    camera->mUnk_44 = CAMERA_BLEND_DEFAULT;
+    camera->mUnk_48 = CAMERA_BLEND_DEFAULT;
+    camera->mUnk_4c = 1;
+    camera->mUnk_50 = 0;
+    camera->mUnk_54 = camera->mUnk_00.mUnk_0c;
     if (DoesAnyDogHaveSetupBit2() != 0) {
-        a0->mUnk_70 = 1;
+        camera->mUnk_70 = 1;
     } else {
-        a0->mUnk_70 = 0;
+        camera->mUnk_70 = 0;
     }
-    a0->mUnk_76 = -1;
-    v1 = func_020a5dcc();
-    switch (v1) {
+    camera->mUnk_76 = -1;
+    fieldMode = func_020a5dcc();
+    switch (fieldMode) {
         case 0:
-            b0.x = 0;
-            b0.y = 0;
-            b0.z = 0x1000;
-            a0->mUnk_2c = 1;
-            SetCameraOrbitFromPos(&b0);
-            v2 = rand();
-            SetCameraOrbitYaw((u16) (v2 % 8 * 0x1fff));
+            startPos.x = 0;
+            startPos.y = 0;
+            startPos.z = 0x1000;
+            camera->mUnk_2c = 1;
+            SetCameraOrbitFromPos(&startPos);
+            random = rand();
+            SetCameraOrbitYaw((u16) (random % 8 * 0x1fff));
             return;
         case 1:
-            b12.x = 0;
-            b12.y = 0;
-            b12.z = 0x1000;
-            a0->mUnk_2c = 4;
-            SetCameraOrbitFromPos(&b12);
+            startPos2.x = 0;
+            startPos2.y = 0;
+            startPos2.z = 0x1000;
+            camera->mUnk_2c = 4;
+            SetCameraOrbitFromPos(&startPos2);
             return;
         case 2:
-            b24.x = 0x1000;
-            b24.y = 0;
-            b24.z = 0x1000;
-            a0->mUnk_2c = 5;
-            SetCameraOrbitFromPos(&b24);
+            startPos3.x = 0x1000;
+            startPos3.y = 0;
+            startPos3.z = 0x1000;
+            camera->mUnk_2c = 5;
+            SetCameraOrbitFromPos(&startPos3);
             return;
         case 3:
-            b36.x = 0;
-            b36.y = 0;
-            b36.z = 0x1000;
-            a0->mUnk_2c = 6;
-            SetCameraOrbitFromPos(&b36);
+            startPos4.x = 0;
+            startPos4.y = 0;
+            startPos4.z = 0x1000;
+            camera->mUnk_2c = 6;
+            SetCameraOrbitFromPos(&startPos4);
             return;
         case 4:
-            b48.x = 0;
-            b48.y = 0;
-            b48.z = 0x1000;
-            a0->mUnk_2c = 7;
-            SetCameraOrbitFromPos(&b48);
+            startPos5.x = 0;
+            startPos5.y = 0;
+            startPos5.z = 0x1000;
+            camera->mUnk_2c = 7;
+            SetCameraOrbitFromPos(&startPos5);
             return;
         case 7:
-            b60.x = 0;
-            b60.y = 0;
-            b60.z = 0x1000;
-            a0->mUnk_2c = 8;
-            SetCameraOrbitFromPos(&b60);
+            startPos6.x = 0;
+            startPos6.y = 0;
+            startPos6.z = 0x1000;
+            camera->mUnk_2c = 8;
+            SetCameraOrbitFromPos(&startPos6);
             return;
         case 5:
         case 6:

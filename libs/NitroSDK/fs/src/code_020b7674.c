@@ -16,211 +16,218 @@
 #include "fixed_divide_and_square_root.h"
 #include "sin_cos_table.h"
 
-void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, Vec3 *a9) {
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
+void InterpolateHermiteVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *point3, s32 time0, s32 time1, s32 time2,
+                            s32 time3, s32 time, Vec3 *result) {
+    s32 endX;
+    s32 endY;
+    s32 endZ;
+    s32 startX;
+    s32 startY;
+    s32 startZ;
+    s32 endX2;
+    s32 startX2;
+    s32 endY2;
+    s32 startY2;
+    s32 endZ2;
+    s32 startZ2;
 
-    if (a5 == a4) {
-        if (a6 == a7) {
-            v9 = a2->x;
-            v10 = a1->x;
-            a9->x = func_020b81d8(v10, v10, v9, v9, a5, a5, a6, a6, a8);
-            v11 = a2->y;
-            v12 = a1->y;
-            a9->y = func_020b81d8(v12, v12, v11, v11, a5, a5, a6, a6, a8);
-            v13 = a2->z;
-            v14 = a1->z;
-            a9->z = func_020b81d8(v14, v14, v13, v13, a5, a5, a6, a6, a8);
+    if (time1 == time0) {
+        if (time2 == time3) {
+            endX2 = point2->x;
+            startX2 = point1->x;
+            result->x = InterpolateHermite(startX2, startX2, endX2, endX2, time1, time1, time2, time2, time);
+            endY2 = point2->y;
+            startY2 = point1->y;
+            result->y = InterpolateHermite(startY2, startY2, endY2, endY2, time1, time1, time2, time2, time);
+            endZ2 = point2->z;
+            startZ2 = point1->z;
+            result->z = InterpolateHermite(startZ2, startZ2, endZ2, endZ2, time1, time1, time2, time2, time);
             return;
         }
-        v6 = a1->x;
-        a9->x = func_020b81d8(v6, v6, a2->x, a3->x, a5, a5, a6, a7, a8);
-        v7 = a1->y;
-        a9->y = func_020b81d8(v7, v7, a2->y, a3->y, a5, a5, a6, a7, a8);
-        v8 = a1->z;
-        a9->z = func_020b81d8(v8, v8, a2->z, a3->z, a5, a5, a6, a7, a8);
+        startX = point1->x;
+        result->x = InterpolateHermite(startX, startX, point2->x, point3->x, time1, time1, time2, time3, time);
+        startY = point1->y;
+        result->y = InterpolateHermite(startY, startY, point2->y, point3->y, time1, time1, time2, time3, time);
+        startZ = point1->z;
+        result->z = InterpolateHermite(startZ, startZ, point2->z, point3->z, time1, time1, time2, time3, time);
         return;
     }
-    if (a6 == a7) {
-        v3 = a2->x;
-        a9->x = func_020b81d8(a0->x, a1->x, v3, v3, a4, a5, a6, a6, a8);
-        v4 = a2->y;
-        a9->y = func_020b81d8(a0->y, a1->y, v4, v4, a4, a5, a6, a6, a8);
-        v5 = a2->z;
-        a9->z = func_020b81d8(a0->z, a1->z, v5, v5, a4, a5, a6, a6, a8);
+    if (time2 == time3) {
+        endX = point2->x;
+        result->x = InterpolateHermite(point0->x, point1->x, endX, endX, time0, time1, time2, time2, time);
+        endY = point2->y;
+        result->y = InterpolateHermite(point0->y, point1->y, endY, endY, time0, time1, time2, time2, time);
+        endZ = point2->z;
+        result->z = InterpolateHermite(point0->z, point1->z, endZ, endZ, time0, time1, time2, time2, time);
         return;
     }
-    a9->x = func_020b81d8(a0->x, a1->x, a2->x, a3->x, a4, a5, a6, a7, a8);
-    a9->y = func_020b81d8(a0->y, a1->y, a2->y, a3->y, a4, a5, a6, a7, a8);
-    a9->z = func_020b81d8(a0->z, a1->z, a2->z, a3->z, a4, a5, a6, a7, a8);
+    result->x = InterpolateHermite(point0->x, point1->x, point2->x, point3->x, time0, time1, time2, time3, time);
+    result->y = InterpolateHermite(point0->y, point1->y, point2->y, point3->y, time0, time1, time2, time3, time);
+    result->z = InterpolateHermite(point0->z, point1->z, point2->z, point3->z, time0, time1, time2, time3, time);
 }
 
-s32 func_020b7e28(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+s32 InterpolateBSpline(s32 point0, s32 point1, s32 point2, s32 point3, s32 ratio) {
+    s32 square;
+    s32 cube;
+    s32 negatedCube;
+    s32 inverseCube;
+    s32 weight3;
+    s32 weight2;
+    s32 weight1;
+    s32 weight0;
 
-    v1 = MUL_FIXED12_ROUNDED(a4, a4);
-    v2 = MUL_FIXED12_ROUNDED(v1, a4);
-    v3 = -v2;
-    v4 = (a4 - v1) * -3 + 0x1000 - v2;
-    v5 = v2 / 6;
-    v6 = v3 / 2 + v1 / 2 + a4 / 2 + 0x2aa;
-    v7 = v2 / 2 - v1 + 0xaaa;
-    v8 = v4 / 6;
-    return MUL_FIXED12_ROUNDED(v5, a3) +
-           (MUL_FIXED12_ROUNDED(v6, a2) + (MUL_FIXED12_ROUNDED(v8, a0) + MUL_FIXED12_ROUNDED(v7, a1)));
+    square = MUL_FIXED12_ROUNDED(ratio, ratio);
+    cube = MUL_FIXED12_ROUNDED(square, ratio);
+    negatedCube = -cube;
+    inverseCube = (ratio - square) * -3 + 0x1000 - cube;
+    weight3 = cube / 6;
+    weight2 = negatedCube / 2 + square / 2 + ratio / 2 + 0x2aa;
+    weight1 = cube / 2 - square + 0xaaa;
+    weight0 = inverseCube / 6;
+    return MUL_FIXED12_ROUNDED(weight3, point3) +
+           (MUL_FIXED12_ROUNDED(weight2, point2) +
+            (MUL_FIXED12_ROUNDED(weight0, point0) + MUL_FIXED12_ROUNDED(weight1, point1)));
 }
 
-void func_020b7bc8(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void InterpolateBSplineVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *point3, s32 ratio, Vec3 *result) {
+    s32 square;
+    s32 cube;
+    s32 negatedCube;
+    s32 inverseCube;
+    s32 weight3;
+    s32 weight2;
+    s32 weight1;
+    s32 weight0;
 
-    v1 = MUL_FIXED12_ROUNDED_S64(a4, a4);
-    v2 = MUL_FIXED12_ROUNDED_S64(v1, a4);
-    v3 = -v2;
-    v4 = (a4 - v1) * -3 + 0x1000 - v2;
-    v5 = v2 / 6;
-    v6 = v3 / 2 + v1 / 2 + a4 / 2 + 0x2aa;
-    v7 = v2 / 2 - v1 + 0xaaa;
-    v8 = v4 / 6;
-    a5->x = MUL_FIXED12_ROUNDED_S64(v5, a3->x) +
-            (MUL_FIXED12_ROUNDED_S64(v6, a2->x) +
-             (MUL_FIXED12_ROUNDED_S64(v8, a0->x) + MUL_FIXED12_ROUNDED_S64(v7, a1->x)));
-    a5->y = MUL_FIXED12_ROUNDED_S64(v5, a3->y) +
-            (MUL_FIXED12_ROUNDED_S64(v6, a2->y) +
-             (MUL_FIXED12_ROUNDED_S64(v8, a0->y) + MUL_FIXED12_ROUNDED_S64(v7, a1->y)));
-    a5->z = MUL_FIXED12_ROUNDED_S64(v5, a3->z) +
-            (MUL_FIXED12_ROUNDED_S64(v6, a2->z) +
-             (MUL_FIXED12_ROUNDED_S64(v8, a0->z) + MUL_FIXED12_ROUNDED_S64(v7, a1->z)));
+    square = MUL_FIXED12_ROUNDED_S64(ratio, ratio);
+    cube = MUL_FIXED12_ROUNDED_S64(square, ratio);
+    negatedCube = -cube;
+    inverseCube = (ratio - square) * -3 + 0x1000 - cube;
+    weight3 = cube / 6;
+    weight2 = negatedCube / 2 + square / 2 + ratio / 2 + 0x2aa;
+    weight1 = cube / 2 - square + 0xaaa;
+    weight0 = inverseCube / 6;
+    result->x = MUL_FIXED12_ROUNDED_S64(weight3, point3->x) +
+                (MUL_FIXED12_ROUNDED_S64(weight2, point2->x) +
+                 (MUL_FIXED12_ROUNDED_S64(weight0, point0->x) + MUL_FIXED12_ROUNDED_S64(weight1, point1->x)));
+    result->y = MUL_FIXED12_ROUNDED_S64(weight3, point3->y) +
+                (MUL_FIXED12_ROUNDED_S64(weight2, point2->y) +
+                 (MUL_FIXED12_ROUNDED_S64(weight0, point0->y) + MUL_FIXED12_ROUNDED_S64(weight1, point1->y)));
+    result->z = MUL_FIXED12_ROUNDED_S64(weight3, point3->z) +
+                (MUL_FIXED12_ROUNDED_S64(weight2, point2->z) +
+                 (MUL_FIXED12_ROUNDED_S64(weight0, point0->z) + MUL_FIXED12_ROUNDED_S64(weight1, point1->z)));
 }
 
-s32 func_020b7ad4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+s32 InterpolateCatmullRom(s32 point0, s32 point1, s32 point2, s32 point3, s32 ratio) {
+    s32 square;
+    s32 cube;
+    s32 cubic3;
+    s32 cubic2;
+    s32 cubic0;
+    s32 cubic1;
+    s32 weight3;
+    s32 weight2;
+    s32 weight0;
+    s32 weight1;
 
-    v1 = MUL_FIXED12_ROUNDED(a4, a4);
-    v2 = MUL_FIXED12_ROUNDED(v1, a4);
-    v3 = v2 - v1;
-    v4 = a4 + (v2 * -3 + (v1 << 2));
-    v5 = (v1 << 1) - v2 - a4;
-    v6 = v2 * 3 + v1 * -5 + 0x2000;
-    v7 = v3 / 2;
-    v8 = v4 / 2;
-    v9 = v5 / 2;
-    v10 = v6 / 2;
-    return MUL_FIXED12_ROUNDED(v7, a3) +
-           (MUL_FIXED12_ROUNDED(v8, a2) + (MUL_FIXED12_ROUNDED(v9, a0) + MUL_FIXED12_ROUNDED(v10, a1)));
+    square = MUL_FIXED12_ROUNDED(ratio, ratio);
+    cube = MUL_FIXED12_ROUNDED(square, ratio);
+    cubic3 = cube - square;
+    cubic2 = ratio + (cube * -3 + (square << 2));
+    cubic0 = (square << 1) - cube - ratio;
+    cubic1 = cube * 3 + square * -5 + 0x2000;
+    weight3 = cubic3 / 2;
+    weight2 = cubic2 / 2;
+    weight0 = cubic0 / 2;
+    weight1 = cubic1 / 2;
+    return MUL_FIXED12_ROUNDED(weight3, point3) +
+           (MUL_FIXED12_ROUNDED(weight2, point2) +
+            (MUL_FIXED12_ROUNDED(weight0, point0) + MUL_FIXED12_ROUNDED(weight1, point1)));
 }
 
-void func_020b78d4(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void InterpolateCatmullRomVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *point3, s32 ratio, Vec3 *result) {
+    s32 square;
+    s32 cube;
+    s32 cubic3;
+    s32 cubic2;
+    s32 cubic0;
+    s32 cubic1;
+    s32 weight3;
+    s32 weight2;
+    s32 weight0;
+    s32 weight1;
 
-    v1 = MUL_FIXED12_ROUNDED(a4, a4);
-    v2 = MUL_FIXED12_ROUNDED(v1, a4);
-    v3 = v2 - v1;
-    v4 = a4 + (v2 * -3 + (v1 << 2));
-    v5 = (v1 << 1) - v2 - a4;
-    v6 = v2 * 3 + v1 * -5 + 0x2000;
-    v7 = v3 / 2;
-    v8 = v4 / 2;
-    v9 = v5 / 2;
-    v10 = v6 / 2;
-    a5->x = MUL_FIXED12_ROUNDED(v7, a3->x) +
-            (MUL_FIXED12_ROUNDED(v8, a2->x) + (MUL_FIXED12_ROUNDED(v9, a0->x) + MUL_FIXED12_ROUNDED(v10, a1->x)));
-    a5->y = MUL_FIXED12_ROUNDED(v7, a3->y) +
-            (MUL_FIXED12_ROUNDED(v8, a2->y) + (MUL_FIXED12_ROUNDED(v9, a0->y) + MUL_FIXED12_ROUNDED(v10, a1->y)));
-    a5->z = MUL_FIXED12_ROUNDED(v7, a3->z) +
-            (MUL_FIXED12_ROUNDED(v8, a2->z) + (MUL_FIXED12_ROUNDED(v9, a0->z) + MUL_FIXED12_ROUNDED(v10, a1->z)));
+    square = MUL_FIXED12_ROUNDED(ratio, ratio);
+    cube = MUL_FIXED12_ROUNDED(square, ratio);
+    cubic3 = cube - square;
+    cubic2 = ratio + (cube * -3 + (square << 2));
+    cubic0 = (square << 1) - cube - ratio;
+    cubic1 = cube * 3 + square * -5 + 0x2000;
+    weight3 = cubic3 / 2;
+    weight2 = cubic2 / 2;
+    weight0 = cubic0 / 2;
+    weight1 = cubic1 / 2;
+    result->x = MUL_FIXED12_ROUNDED(weight3, point3->x) +
+                (MUL_FIXED12_ROUNDED(weight2, point2->x) +
+                 (MUL_FIXED12_ROUNDED(weight0, point0->x) + MUL_FIXED12_ROUNDED(weight1, point1->x)));
+    result->y = MUL_FIXED12_ROUNDED(weight3, point3->y) +
+                (MUL_FIXED12_ROUNDED(weight2, point2->y) +
+                 (MUL_FIXED12_ROUNDED(weight0, point0->y) + MUL_FIXED12_ROUNDED(weight1, point1->y)));
+    result->z = MUL_FIXED12_ROUNDED(weight3, point3->z) +
+                (MUL_FIXED12_ROUNDED(weight2, point2->z) +
+                 (MUL_FIXED12_ROUNDED(weight0, point0->z) + MUL_FIXED12_ROUNDED(weight1, point1->z)));
 }
 
-void func_020b780c(Vec3 *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
-    const s16 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void ComputeOrbitPos(Vec3 *view, Vec3 *target, s32 distance, s32 pitch, u16 yaw) {
+    const s16 *table;
+    s32 pitchCos;
+    s32 planar;
+    s32 yawSin;
+    s32 pitchSin;
+    s32 yawCos;
 
-    v1 = FX_SinCosTable_;
-    v2 = v1[(a3 >> 4 << 1) + 1];
-    v3 = MUL_FIXED12_ROUNDED(a2, v2);
-    v4 = v1[a4 >> 4 << 1];
-    a0->x = a1->x + MUL_FIXED12_ROUNDED(v3, v4);
-    v5 = v1[a3 >> 4 << 1];
-    a0->y = a1->y + MUL_FIXED12_ROUNDED(a2, v5);
-    v6 = v1[(a4 >> 4 << 1) + 1];
-    a0->z = a1->z + MUL_FIXED12_ROUNDED(v3, v6);
+    table = FX_SinCosTable_;
+    pitchCos = table[(pitch >> 4 << 1) + 1];
+    planar = MUL_FIXED12_ROUNDED(distance, pitchCos);
+    yawSin = table[yaw >> 4 << 1];
+    view->x = target->x + MUL_FIXED12_ROUNDED(planar, yawSin);
+    pitchSin = table[pitch >> 4 << 1];
+    view->y = target->y + MUL_FIXED12_ROUNDED(distance, pitchSin);
+    yawCos = table[(yaw >> 4 << 1) + 1];
+    view->z = target->z + MUL_FIXED12_ROUNDED(planar, yawCos);
 }
 
-void func_020b777c(Vec3 *a0, Vec3 *a1, s32 *a2, struct Unk020b777cB *a3, u16 *a4) {
-    s32 v1;
-    s32 v2;
-    Vec3 b0;
+void ComputeOrbitAngles(Vec3 *point, Vec3 *target, s32 *distance, struct CameraOrbitAngles *angles, u16 *yaw) {
+    s32 deltaZ;
+    s32 deltaX;
+    Vec3 delta;
 
-    VEC_Subtract(a0, a1, &b0);
-    *a2 = VEC_Mag(&b0);
-    v1 = b0.z;
-    v2 = b0.x;
-    a3->mUnk_00 = FX_Atan2Idx(b0.y, FX_Sqrt(MUL_FIXED12_ROUNDED_S64(v2, v2) + MUL_FIXED12_ROUNDED_S64(v1, v1)));
-    *a4 = FX_Atan2Idx(b0.x, b0.z);
+    VEC_Subtract(point, target, &delta);
+    *distance = VEC_Mag(&delta);
+    deltaZ = delta.z;
+    deltaX = delta.x;
+    angles->mPitch = FX_Atan2Idx(
+        delta.y, FX_Sqrt(MUL_FIXED12_ROUNDED_S64(deltaX, deltaX) + MUL_FIXED12_ROUNDED_S64(deltaZ, deltaZ)));
+    *yaw = FX_Atan2Idx(delta.x, delta.z);
 }
 
-void func_020b7674(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
-    Vec3 b0;
+void ComputeLevelCameraAxes(Vec3 *side, Vec3 *upAxis, Vec3 *forward, Vec3 *eye, Vec3 *target) {
+    Vec3 worldUp;
 
-    b0.x = 0;
-    b0.y = 0x1000;
-    b0.z = 0;
-    VEC_Subtract(a4, a3, a2);
-    if (LENGTH_SQUARED(*a2) >= data_02124d24) {
-        func_02006a20(a2, a2);
+    worldUp.x = 0;
+    worldUp.y = 0x1000;
+    worldUp.z = 0;
+    VEC_Subtract(target, eye, forward);
+    if (LENGTH_SQUARED(*forward) >= data_02124d24) {
+        func_02006a20(forward, forward);
     }
-    VEC_CrossProduct(&b0, a2, a0);
-    if (LENGTH_SQUARED(*a0) >= data_02124d24) {
-        func_02006a20(a0, a0);
+    VEC_CrossProduct(&worldUp, forward, side);
+    if (LENGTH_SQUARED(*side) >= data_02124d24) {
+        func_02006a20(side, side);
     }
-    VEC_CrossProduct(a2, a0, a1);
-    if (LENGTH_SQUARED(*a1) < data_02124d24) {
+    VEC_CrossProduct(forward, side, upAxis);
+    if (LENGTH_SQUARED(*upAxis) < data_02124d24) {
         return;
     }
-    func_02006a20(a1, a1);
+    func_02006a20(upAxis, upAxis);
 }

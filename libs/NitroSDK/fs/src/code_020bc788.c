@@ -46,7 +46,7 @@ void func_020bd200(struct Unk020bd200 *a0, struct Unk021555f4 *a1) {
             func_020bd278(a0, &b0);
             break;
     }
-    func_020ba364(&b0, a1);
+    ApplyCameraView(&b0, a1);
 }
 
 void func_020bd1d8(struct Unk020bd200 *a0, s32 a1) {
@@ -56,7 +56,7 @@ void func_020bd1d8(struct Unk020bd200 *a0, s32 a1) {
     if (a0->mUnk_00 == 2) {
         v1 = (v1 + 1) & 0xff;
     }
-    func_020ba164(&a0->mUnk_08, v1);
+    PrintCameraViewDebug(&a0->mUnk_08, v1);
 }
 
 void func_020bd108(struct PointChain *a0, NNSFndHeapHandle a1, s32 a2, s32 a3) {

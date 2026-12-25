@@ -53,13 +53,13 @@ void func_020bd278(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
         v6 = data_021402cc;
     }
     v8 = &a0->mUnk_08;
-    func_020ba16c(v8, v8, &b8, v6, v6, 0x400);
+    BlendCameraView(v8, v8, &b8, v6, v6, 0x400);
     if (a0->mUnk_58 == 0) {
         *a1 = a0->mUnk_08;
     } else if (a0->mUnk_58 == 1) {
         ComputeAgilityCloseView(&b60, a0->mUnk_5c);
         v10 = &a0->mUnk_30;
-        func_020ba16c(v10, v10, &b60, 0x1000, 0x1000, 0x20);
+        BlendCameraView(v10, v10, &b60, 0x1000, 0x1000, 0x20);
         *a1 = a0->mUnk_30;
     }
 }

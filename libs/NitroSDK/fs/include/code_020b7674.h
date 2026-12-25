@@ -3,13 +3,14 @@
 #include "types.h"
 
 struct Unk020b8774B;
-struct Unk020b777cB;
+struct CameraOrbitAngles;
 
-void func_020b7674(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4);
-void func_020b777c(Vec3 *a0, Vec3 *a1, s32 *a2, struct Unk020b777cB *a3, u16 *a4);
-void func_020b780c(Vec3 *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4);
-void func_020b78d4(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5);
-s32 func_020b7ad4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_020b7bc8(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5);
-s32 func_020b7e28(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, Vec3 *a9);
+void ComputeLevelCameraAxes(Vec3 *side, Vec3 *upAxis, Vec3 *forward, Vec3 *eye, Vec3 *target);
+void ComputeOrbitAngles(Vec3 *point, Vec3 *target, s32 *distance, struct CameraOrbitAngles *angles, u16 *yaw);
+void ComputeOrbitPos(Vec3 *view, Vec3 *target, s32 distance, s32 pitch, u16 yaw);
+void InterpolateCatmullRomVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *point3, s32 ratio, Vec3 *result);
+s32 InterpolateCatmullRom(s32 point0, s32 point1, s32 point2, s32 point3, s32 ratio);
+void InterpolateBSplineVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *point3, s32 ratio, Vec3 *result);
+s32 InterpolateBSpline(s32 point0, s32 point1, s32 point2, s32 point3, s32 ratio);
+void InterpolateHermiteVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *point3, s32 time0, s32 time1, s32 time2,
+                            s32 time3, s32 time, Vec3 *result);

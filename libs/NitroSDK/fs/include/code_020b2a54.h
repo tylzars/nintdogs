@@ -93,7 +93,7 @@ extern s32 gOneDogViewHeightBase;
 extern s32 gAllDogsSizedViewMaxFov;
 extern s32 gAllDogsSizedViewMinFov;
 extern s32 gFieldViewFov;
-extern s32 data_0213eeb8;
+extern s32 gCameraGroundTargetDistance;
 extern u16 gRandomItemViewYaw;
 extern u16 gRandomDogViewYaw;
 extern s32 gRandomItemViewHeight;

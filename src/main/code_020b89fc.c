@@ -26,124 +26,124 @@
 #include "code_020c4038.h"
 #include "code_020c4be4.h"
 
-static inline struct ItemObject *func_020b89fc_inline(s32 a0) {
-    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
+static inline struct ItemObject *GetDogCameraItem_inline(s32 index) {
+    return index < 0 || gItemManager->mItemCount <= index ? 0 : gItemManager->mItems[index];
 }
 
-void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v8;
-    struct ItemObject *v11;
-    s32 v12;
-    struct ItemObject *v15;
-    struct ItemObject *v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    struct ItemObject *v24;
-    struct ItemObject *v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    s32 v38;
-    struct Unk020b8774B b8;
-    struct Unk020b8774B b48;
-    Vec3 b88;
-    Vec3 b100;
-    Vec3 b112;
-    Vec3 b124;
-    Vec3 b136;
-    Vec3 b148;
-    Vec3 b160;
-    Vec3 b172;
-    Vec3 b184;
-    Vec3 b196;
-    Vec3 b208;
-    Vec3 b220;
-    Vec3 b232;
-    Vec3 b244;
-    Vec3 b256;
-    Vec3 b268;
-    Vec3 b280;
-    Vec3 b292;
-    Vec3 b304;
-    Vec3 b316;
-    Vec3 b328;
-    Vec3 b340;
-    enum { func_020b89fc_enum } v1;
+void UpdateDogCamera(struct Unk020b89fc *camera, struct Unk021555f4 *fieldCamera) {
+    s32 newMode;
+    s32 curMode;
+    s32 state;
+    s32 newState;
+    s32 dogIndex;
+    s32 viewState;
+    struct ItemObject *item;
+    s32 aspect18;
+    struct ItemObject *item21;
+    struct ItemObject *item22;
+    s32 aspect22;
+    s32 aspect25;
+    s32 aspect26;
+    struct ItemObject *item27;
+    struct ItemObject *item28;
+    s32 easeTimer;
+    s32 elapsed;
+    s32 ratio;
+    s32 blend;
+    struct Unk020b8774B pulled;
+    struct Unk020b8774B goal;
+    Vec3 orbitPos2;
+    Vec3 orbitPos3;
+    Vec3 orbitPos4;
+    Vec3 orbitPos5;
+    Vec3 orbitPos6;
+    Vec3 orbitPos7;
+    Vec3 orbitPos8;
+    Vec3 orbitPos9;
+    Vec3 orbitPos10;
+    Vec3 orbitPos11;
+    Vec3 orbitPos12;
+    Vec3 orbitPos13;
+    Vec3 orbitPos14;
+    Vec3 orbitPos15;
+    Vec3 orbitPos16;
+    Vec3 orbitPos17;
+    Vec3 orbitPos18;
+    Vec3 orbitPos19;
+    Vec3 orbitPos20;
+    Vec3 orbitPos21;
+    Vec3 orbitPos25;
+    Vec3 orbitPos26;
+    enum { func_020b89fc_enum } mode;
 
-    v1 = a0->mUnk_28;
-    if (v1 != a0->mUnk_2c) {
-        a0->mUnk_28 = a0->mUnk_2c;
-        v2 = a0->mUnk_28;
-        switch (v2) {
+    mode = camera->mUnk_28;
+    if (mode != camera->mUnk_2c) {
+        camera->mUnk_28 = camera->mUnk_2c;
+        newMode = camera->mUnk_28;
+        switch (newMode) {
             case 1:
-                func_020bb490(a0);
+                SetupDogCameraMode1(camera);
                 break;
             case 2:
-                func_020c4c88(a0);
+                func_020c4c88(camera);
                 break;
             case 3:
-                func_020bc2ec(a0);
+                SetupDogCameraMode3(camera);
                 break;
             case 4:
-                func_020c20fc(a0);
+                func_020c20fc(camera);
                 break;
             case 5:
-                func_020c20c8(a0);
+                func_020c20c8(camera);
                 break;
             case 6:
-                func_020c1fe4(a0);
+                func_020c1fe4(camera);
                 break;
             case 7:
-                func_020c1fa4(a0);
+                func_020c1fa4(camera);
                 break;
             case 8:
-                func_020c2550(a0);
+                func_020c2550(camera);
                 break;
         }
     }
-    v3 = a0->mUnk_28;
-    switch (v3) {
+    curMode = camera->mUnk_28;
+    switch (curMode) {
         case 1:
-            func_020bb12c(a0);
+            UpdateDogCameraMode1(camera);
             break;
         case 2:
-            func_020c4be4(a0);
+            func_020c4be4(camera);
             break;
         case 3:
-            func_020bc1c8(a0);
+            UpdateDogCameraMode3(camera);
             break;
         case 4:
-            func_020c20f8(a0);
+            func_020c20f8(camera);
             break;
         case 5:
-            func_020c2028(a0);
+            func_020c2028(camera);
             break;
         case 6:
-            func_020c1fe0(a0);
+            func_020c1fe0(camera);
             break;
         case 7:
-            func_020c1ea0(a0);
+            func_020c1ea0(camera);
             break;
         case 8:
-            func_020c2124(a0);
+            func_020c2124(camera);
             break;
     }
     UpdateCameraOrbit();
-    v4 = a0->mUnk_34;
-    if (v4 != a0->mUnk_30) {
-        a0->mUnk_38 = v4;
-        a0->mUnk_34 = a0->mUnk_30;
-        a0->mUnk_40 = a0->mUnk_3e;
-        a0->mUnk_3e = a0->mUnk_3c;
-        a0->mUnk_48 = a0->mUnk_44;
-        v5 = a0->mUnk_34;
-        switch (v5) {
+    state = camera->mUnk_34;
+    if (state != camera->mUnk_30) {
+        camera->mUnk_38 = state;
+        camera->mUnk_34 = camera->mUnk_30;
+        camera->mUnk_40 = camera->mUnk_3e;
+        camera->mUnk_3e = camera->mUnk_3c;
+        camera->mUnk_48 = camera->mUnk_44;
+        newState = camera->mUnk_34;
+        switch (newState) {
             case 0x16:
                 RandomizeItemView();
                 break;
@@ -151,7 +151,7 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
                 RandomizeDogView();
                 break;
             case 0x18:
-                a0->mUnk_74 = 0;
+                camera->mUnk_74 = 0;
                 break;
             case 0:
             case 1:
@@ -182,172 +182,172 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
                 break;
         }
     }
-    if (a0->mUnk_34 == 4) {
-        v6 = a0->mUnk_3e;
-        if (a0->mUnk_3c != v6) {
-            a0->mUnk_40 = v6;
-            a0->mUnk_3e = a0->mUnk_3c;
-            a0->mUnk_48 = a0->mUnk_44;
+    if (camera->mUnk_34 == 4) {
+        dogIndex = camera->mUnk_3e;
+        if (camera->mUnk_3c != dogIndex) {
+            camera->mUnk_40 = dogIndex;
+            camera->mUnk_3e = camera->mUnk_3c;
+            camera->mUnk_48 = camera->mUnk_44;
         }
     }
-    b48 = a0->mUnk_00;
-    v8 = a0->mUnk_34;
-    switch (v8) {
+    goal = camera->mUnk_00;
+    viewState = camera->mUnk_34;
+    switch (viewState) {
         case 2:
-            GetCameraOrbitViewPos(&b88);
-            func_020b70e0(&b48, &b88, func_020a5fcc()->mUnk_00.mAspect);
+            GetCameraOrbitViewPos(&orbitPos2);
+            ComputeAllDogsView(&goal, &orbitPos2, func_020a5fcc()->mUnk_00.mAspect);
             break;
         case 3:
-            v11 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            GetCameraOrbitViewPos(&b100);
-            func_020b6a24(&b48, &b100, func_020a5fcc()->mUnk_00.mAspect, v11);
+            item = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            GetCameraOrbitViewPos(&orbitPos3);
+            ComputeDogsAndItemView(&goal, &orbitPos3, func_020a5fcc()->mUnk_00.mAspect, item);
             break;
         case 4:
-            GetCameraOrbitViewPos(&b112);
-            ComputeDogView4(&b48, &b112, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos4);
+            ComputeDogView4(&goal, &orbitPos4, func_020a5d54());
             break;
         case 5:
-            GetCameraOrbitViewPos(&b124);
-            ComputeDogView5(&b48, &b124, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos5);
+            ComputeDogView5(&goal, &orbitPos5, func_020a5d54());
             break;
         case 6:
-            GetCameraOrbitViewPos(&b136);
-            ComputeDogView6(&b48, &b136, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos6);
+            ComputeDogView6(&goal, &orbitPos6, func_020a5d54());
             break;
         case 7:
-            GetCameraOrbitViewPos(&b148);
-            ComputeDogView7(&b48, &b148, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos7);
+            ComputeDogView7(&goal, &orbitPos7, func_020a5d54());
             break;
         case 8:
-            GetCameraOrbitViewPos(&b160);
-            ComputeDogView8(&b48, &b160, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos8);
+            ComputeDogView8(&goal, &orbitPos8, func_020a5d54());
             break;
         case 9:
-            GetCameraOrbitViewPos(&b172);
-            ComputeDogView9(&b48, &b172, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos9);
+            ComputeDogView9(&goal, &orbitPos9, func_020a5d54());
             break;
         case 0xa:
-            GetCameraOrbitViewPos(&b184);
-            ComputeDogView10(&b48, &b184, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos10);
+            ComputeDogView10(&goal, &orbitPos10, func_020a5d54());
             break;
         case 0xb:
-            GetCameraOrbitViewPos(&b196);
-            ComputeDogView11(&b48, &b196, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos11);
+            ComputeDogView11(&goal, &orbitPos11, func_020a5d54());
             break;
         case 0xc:
-            GetCameraOrbitViewPos(&b208);
-            ComputeDogView12(&b48, &b208, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos12);
+            ComputeDogView12(&goal, &orbitPos12, func_020a5d54());
             break;
         case 0xd:
-            GetCameraOrbitViewPos(&b220);
-            ComputeDogView13(&b48, &b220, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos13);
+            ComputeDogView13(&goal, &orbitPos13, func_020a5d54());
             break;
         case 0xe:
-            GetCameraOrbitViewPos(&b232);
-            ComputeDogView14(&b48, &b232, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos14);
+            ComputeDogView14(&goal, &orbitPos14, func_020a5d54());
             break;
         case 0xf:
-            GetCameraOrbitViewPos(&b244);
-            ComputeDogView15(&b48, &b244, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos15);
+            ComputeDogView15(&goal, &orbitPos15, func_020a5d54());
             break;
         case 0x10:
-            GetCameraOrbitViewPos(&b256);
-            ComputeFieldView(&b48, &b256);
+            GetCameraOrbitViewPos(&orbitPos16);
+            ComputeFieldView(&goal, &orbitPos16);
             break;
         case 0x11:
-            GetCameraOrbitViewPos(&b268);
-            ComputeAllDogsSizedView(&b48, &b268, func_020a5fcc()->mUnk_00.mAspect);
+            GetCameraOrbitViewPos(&orbitPos17);
+            ComputeAllDogsSizedView(&goal, &orbitPos17, func_020a5fcc()->mUnk_00.mAspect);
             break;
         case 0x12:
-            GetCameraOrbitViewPos(&b280);
-            v12 = func_020a5fcc()->mUnk_00.mAspect;
-            ComputeDogSizedView(&b48, &b280, v12, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos18);
+            aspect18 = func_020a5fcc()->mUnk_00.mAspect;
+            ComputeDogSizedView(&goal, &orbitPos18, aspect18, func_020a5d54());
             break;
         case 0x13:
-            GetCameraOrbitViewPos(&b292);
-            ComputeDogView19(&b48, &b292, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos19);
+            ComputeDogView19(&goal, &orbitPos19, func_020a5d54());
             break;
         case 0x14:
-            GetCameraOrbitViewPos(&b304);
-            ComputeFieldView(&b48, &b304);
+            GetCameraOrbitViewPos(&orbitPos20);
+            ComputeFieldView(&goal, &orbitPos20);
             break;
         case 0x15:
             GetFieldControl(0);
-            v15 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            GetCameraOrbitViewPos(&b316);
-            ComputeItemView(&b48, &b316, v15);
+            item21 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            GetCameraOrbitViewPos(&orbitPos21);
+            ComputeItemView(&goal, &orbitPos21, item21);
             break;
         case 0x16:
             GetFieldControl(0);
-            v18 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            v19 = func_020a5fcc()->mUnk_00.mAspect;
-            ComputeRandomItemView(&b48, func_020a5d54(), v18, v19);
+            item22 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            aspect22 = func_020a5fcc()->mUnk_00.mAspect;
+            ComputeRandomItemView(&goal, func_020a5d54(), item22, aspect22);
             break;
         case 0x17:
-            ComputeRandomDogView(&b48, func_020a5d54());
+            ComputeRandomDogView(&goal, func_020a5d54());
             break;
         case 0x18:
-            a0->mUnk_74 += 0x20;
-            ComputeCircleAcrossView(&b48, a0->mUnk_74);
+            camera->mUnk_74 += 0x20;
+            ComputeCircleAcrossView(&goal, camera->mUnk_74);
             break;
         case 0x19:
-            GetCameraOrbitViewPos(&b328);
-            v20 = func_020a5fcc()->mUnk_00.mAspect;
-            ComputeDogSizedView2(&b48, &b328, v20, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos25);
+            aspect25 = func_020a5fcc()->mUnk_00.mAspect;
+            ComputeDogSizedView2(&goal, &orbitPos25, aspect25, func_020a5d54());
             break;
         case 0x1a:
-            GetCameraOrbitViewPos(&b340);
-            v21 = func_020a5fcc()->mUnk_00.mAspect;
-            ComputeDogSizedNearView(&b48, &b340, v21, func_020a5d54());
+            GetCameraOrbitViewPos(&orbitPos26);
+            aspect26 = func_020a5fcc()->mUnk_00.mAspect;
+            ComputeDogSizedNearView(&goal, &orbitPos26, aspect26, func_020a5d54());
             break;
         case 0x1b:
-            v24 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            ComputeItemHeadingView(&b48, v24);
+            item27 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            ComputeItemHeadingView(&goal, item27);
             break;
         case 0x1c:
-            v27 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            ComputeItemFollowView(&b48, v27);
+            item28 = GetDogCameraItem_inline(data_02159e94->mUnk_7a);
+            ComputeItemFollowView(&goal, item28);
             break;
     }
-    a0->mUnk_50--;
-    v28 = a0->mUnk_50;
-    if (v28 <= 0) {
-        a0->mUnk_50 = 0;
+    camera->mUnk_50--;
+    easeTimer = camera->mUnk_50;
+    if (easeTimer <= 0) {
+        camera->mUnk_50 = 0;
     } else {
-        v29 = 0x3c - v28;
-        v30 = data_02134f84.mUnk_08((v29 << 0xc) / 0x3c);
-        b48.mUnk_0c.x = LerpFixed_inline(a0->mUnk_54.x, b48.mUnk_0c.x, v30);
-        b48.mUnk_0c.y = LerpFixed_inline(a0->mUnk_54.y, b48.mUnk_0c.y, v30);
-        b48.mUnk_0c.z = LerpFixed_inline(a0->mUnk_54.z, b48.mUnk_0c.z, v30);
+        elapsed = CAMERA_EASE_FRAME_COUNT - easeTimer;
+        ratio = data_02134f84.mSineOut((elapsed << 0xc) / CAMERA_EASE_FRAME_COUNT);
+        goal.mUnk_0c.x = LerpFixed_inline(camera->mUnk_54.x, goal.mUnk_0c.x, ratio);
+        goal.mUnk_0c.y = LerpFixed_inline(camera->mUnk_54.y, goal.mUnk_0c.y, ratio);
+        goal.mUnk_0c.z = LerpFixed_inline(camera->mUnk_54.z, goal.mUnk_0c.z, ratio);
     }
-    if (a0->mUnk_48 == 0) {
-        a0->mUnk_48 = func_020b9480(a0->mUnk_34);
+    if (camera->mUnk_48 == CAMERA_BLEND_DEFAULT) {
+        camera->mUnk_48 = GetDefaultDogCameraBlend(camera->mUnk_34);
     }
-    if (a0->mUnk_4c == 1) {
-        a0->mUnk_00 = b48;
-        a0->mUnk_4c = 0;
+    if (camera->mUnk_4c == 1) {
+        camera->mUnk_00 = goal;
+        camera->mUnk_4c = 0;
     } else {
-        v38 = a0->mUnk_48;
-        switch (v38) {
-            case 1:
-                a0->mUnk_00 = b48;
+        blend = camera->mUnk_48;
+        switch (blend) {
+            case CAMERA_BLEND_CUT:
+                camera->mUnk_00 = goal;
                 break;
-            case 2:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48, 0x400, 0x400, 0x100);
+            case CAMERA_BLEND_FAST:
+                BlendCameraView(&camera->mUnk_00, &camera->mUnk_00, &goal, 0x400, 0x400, 0x100);
                 break;
-            case 3:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48, 0x200, 0x200, 0x100);
+            case CAMERA_BLEND_MEDIUM:
+                BlendCameraView(&camera->mUnk_00, &camera->mUnk_00, &goal, 0x200, 0x200, 0x100);
                 break;
-            case 4:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48, 0x80, 0x80, 0x40);
+            case CAMERA_BLEND_SLOW:
+                BlendCameraView(&camera->mUnk_00, &camera->mUnk_00, &goal, 0x80, 0x80, 0x40);
                 break;
-            case 5:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48, 0x40, 0x40, 0x20);
+            case CAMERA_BLEND_SLOWEST:
+                BlendCameraView(&camera->mUnk_00, &camera->mUnk_00, &goal, 0x40, 0x40, 0x20);
                 break;
         }
     }
-    b8 = a0->mUnk_00;
-    func_020b9384(&a0->mUnk_00, &b8);
-    func_020ba364(&b8, a1);
-    a0->mUnk_76 = data_02159e94->mUnk_7c;
+    pulled = camera->mUnk_00;
+    ApplyCameraPullBack(&camera->mUnk_00, &pulled);
+    ApplyCameraView(&pulled, fieldCamera);
+    camera->mUnk_76 = data_02159e94->mUnk_7c;
 }

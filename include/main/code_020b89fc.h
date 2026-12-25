@@ -6,21 +6,21 @@
 #include "code_020142a4.h"
 
 struct Unk021555f4;
-struct Unk020b89fcU;
+struct EaseFunctions;
 struct Unk020b89fc;
 struct Unk020b8774B;
-struct Unk020b89fcU {
-    /* 0 */ s32 (*mUnk_00)(s32);
-    /* 4 */ s32 (*mUnk_04)(s32);
-    /* 8 */ s32 (*mUnk_08)(s32);
-    /* c */ s32 (*mUnk_0c)(s32);
-    /* 10 */ s32 (*mUnk_10)(s32);
-    /* 14 */ s32 (*mUnk_14)(s32);
-    /* 18 */ s32 (*mUnk_18)(s32);
-    /* 1c */ s32 (*mUnk_1c)(s32);
-    /* 20 */ s32 (*mUnk_20)(s32);
+struct EaseFunctions {
+    /* 0 */ s32 (*mLinear)(s32);
+    /* 4 */ s32 (*mSineIn)(s32);
+    /* 8 */ s32 (*mSineOut)(s32);
+    /* c */ s32 (*mSquare)(s32);
+    /* 10 */ s32 (*mSquareRoot)(s32);
+    /* 14 */ s32 (*mCube)(s32);
+    /* 18 */ s32 (*mSineInOut)(s32);
+    /* 1c */ s32 (*mSineInOutByCos)(s32);
+    /* 20 */ s32 (*mCubeOutIn)(s32);
 };
 
-extern struct Unk020b89fcU data_02134f84;
+extern struct EaseFunctions data_02134f84;
 
-void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1);
+void UpdateDogCamera(struct Unk020b89fc *camera, struct Unk021555f4 *fieldCamera);

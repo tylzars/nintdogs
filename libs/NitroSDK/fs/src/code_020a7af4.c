@@ -351,15 +351,15 @@ void SetCameraOrbitHeight(s32 height) {
 
 s32 SetCameraOrbitFromPos(Vec3 *pos) {
     struct CameraOrbit *orbit;
-    struct Unk020b777cB angles;
+    struct CameraOrbitAngles angles;
     Vec3 origin;
 
     orbit = gCameraOrbit;
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    func_020b777c(pos, &origin, &angles.mUnk_04, &angles, &angles.mUnk_02);
-    orbit->mYaw = angles.mUnk_02;
+    ComputeOrbitAngles(pos, &origin, &angles.mDistance, &angles, &angles.mYaw);
+    orbit->mYaw = angles.mYaw;
     orbit->mHeight = pos->y;
     orbit->mMode = CAMERA_ORBIT_MODE_INPUT;
     return 0;
@@ -368,7 +368,7 @@ s32 SetCameraOrbitFromPos(Vec3 *pos) {
 void FaceCameraOrbitToMapToolEntry(void) {
     struct Unkov006_0215e870 *entry;
     struct CameraOrbit *orbit;
-    struct Unk020b777cB angles;
+    struct CameraOrbitAngles angles;
     Vec3 eye;
     Vec3 origin;
 
@@ -381,8 +381,8 @@ void FaceCameraOrbitToMapToolEntry(void) {
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    func_020b777c(&eye, &origin, &angles.mUnk_04, &angles, &angles.mUnk_02);
-    orbit->mYaw = angles.mUnk_02;
+    ComputeOrbitAngles(&eye, &origin, &angles.mDistance, &angles, &angles.mYaw);
+    orbit->mYaw = angles.mYaw;
     orbit->mHeight = eye.y;
 }
 
@@ -438,6 +438,6 @@ void UpdateCameraOrbit(void) {
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    func_020b780c(&gCameraOrbit->mView.mUnk_00, &origin, gCameraOrbitBaseRadius + gField->mUnk_0c, 0, orbit->mYaw);
+    ComputeOrbitPos(&gCameraOrbit->mView.mUnk_00, &origin, gCameraOrbitBaseRadius + gField->mUnk_0c, 0, orbit->mYaw);
     gCameraOrbit->mView.mUnk_00.y = orbit->mHeight;
 }

@@ -32,98 +32,99 @@
 #include "main/code_020c78f4.h"
 #include "registers.h"
 
-void func_020bc5e8(struct PointChain *a0) {
+// From the far end, keeps each free point 99..100 percent of a link from the next.
+void ConstrainChainFromEnd(struct PointChain *rope) {
     s32 i;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    Vec3 *v4;
-    Vec3 *v5;
-    Vec3 v6;
+    s32 maxLength;
+    s32 minLength;
+    s32 length;
+    Vec3 *point;
+    Vec3 *nextPoint;
+    Vec3 link;
 
-    for (i = a0->mPointCount - 2; i >= 0; i--) {
-        if (a0->mPinned[i] == 1) {
+    for (i = rope->mPointCount - 2; i >= 0; i--) {
+        if (rope->mPinned[i] == 1) {
             continue;
         }
-        v1 = a0->mSegmentLength;
-        v2 = a0->mSegmentLength * 99 / 100;
-        v4 = (Vec3 *) ((u8 *) a0->mPositions + i * (s32) sizeof(Vec3));
-        v5 = (Vec3 *) ((u8 *) a0->mPositions + (i + 1) * (s32) sizeof(Vec3));
-        VEC_Subtract(v4, v5, &v6);
-        v3 = VEC_Mag(&v6);
-        if (v3 > v1) {
-            v3 = FX_Div(v1, v3);
-            v6.x = MUL_FIXED12_ROUNDED(v6.x, v3);
-            v6.y = MUL_FIXED12_ROUNDED(v6.y, v3);
-            v6.z = MUL_FIXED12_ROUNDED(v6.z, v3);
-            VEC_Add(v5, &v6, v4);
-        } else if (v3 < v2) {
-            v3 = FX_Div(v2, v3);
-            v6.x = MUL_FIXED12_ROUNDED(v6.x, v3);
-            v6.y = MUL_FIXED12_ROUNDED(v6.y, v3);
-            v6.z = MUL_FIXED12_ROUNDED(v6.z, v3);
-            VEC_Add(v5, &v6, v4);
+        maxLength = rope->mSegmentLength;
+        minLength = rope->mSegmentLength * 99 / 100;
+        point = (Vec3 *) ((u8 *) rope->mPositions + i * (s32) sizeof(Vec3));
+        nextPoint = (Vec3 *) ((u8 *) rope->mPositions + (i + 1) * (s32) sizeof(Vec3));
+        VEC_Subtract(point, nextPoint, &link);
+        length = VEC_Mag(&link);
+        if (length > maxLength) {
+            length = FX_Div(maxLength, length);
+            link.x = MUL_FIXED12_ROUNDED(link.x, length);
+            link.y = MUL_FIXED12_ROUNDED(link.y, length);
+            link.z = MUL_FIXED12_ROUNDED(link.z, length);
+            VEC_Add(nextPoint, &link, point);
+        } else if (length < minLength) {
+            length = FX_Div(minLength, length);
+            link.x = MUL_FIXED12_ROUNDED(link.x, length);
+            link.y = MUL_FIXED12_ROUNDED(link.y, length);
+            link.z = MUL_FIXED12_ROUNDED(link.z, length);
+            VEC_Add(nextPoint, &link, point);
         }
     }
 }
 
-void func_020bc580(struct PointChain *a0) {
-    s32 v1;
+void SolveChainConstraints(struct PointChain *rope) {
+    s32 order;
 
-    v1 = a0->mAnchorMode;
-    switch (v1) {
+    order = rope->mAnchorMode;
+    switch (order) {
         case 0:
-            func_020bc788(a0);
+            func_020bc788(rope);
             return;
         case 1:
-            func_020bc5e8(a0);
+            ConstrainChainFromEnd(rope);
             return;
         case 2:
-            func_020bc788(a0);
-            func_020bc5e8(a0);
+            func_020bc788(rope);
+            ConstrainChainFromEnd(rope);
             return;
         case 3:
-            func_020bc5e8(a0);
-            func_020bc788(a0);
+            ConstrainChainFromEnd(rope);
+            func_020bc788(rope);
             return;
         default:
             return;
     }
 }
 
-void func_020bc574(struct Unk020b3b60 *a0) {
-    a0->mUnk_28 = 0;
+void InitItemCamera(struct Unk020b3b60 *itemCamera) {
+    itemCamera->mUnk_28 = 0;
 }
 
-void func_020bc45c(struct Unk020b3b60 *a0, struct Unk021555f4 *a1) {
-    struct ItemObject *v3;
-    s32 v4;
-    struct Unk020b8774B b8;
+void UpdateItemCamera(struct Unk020b3b60 *itemCamera, struct Unk021555f4 *fieldCamera) {
+    struct ItemObject *item;
+    s32 state;
+    struct Unk020b8774B goal;
 
     GetFieldControl(0);
-    v3 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-    v4 = a0->mUnk_28;
-    switch (v4) {
+    item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+    state = itemCamera->mUnk_28;
+    switch (state) {
         default:
             return;
         case 0:
-            ComputeMapToolView(&a0->mUnk_00, 0, 0xa000);
-            func_020ba364(&a0->mUnk_00, a1);
-            if (!v3) {
+            ComputeMapToolView(&itemCamera->mUnk_00, 0, 0xa000);
+            ApplyCameraView(&itemCamera->mUnk_00, fieldCamera);
+            if (!item) {
                 return;
             }
-            a0->mUnk_28 = 1;
-            ComputeMapToolView(&a0->mUnk_00, 1, 0xa000);
+            itemCamera->mUnk_28 = 1;
+            ComputeMapToolView(&itemCamera->mUnk_00, 1, 0xa000);
             return;
         case 1:
             FindNextCameraDog(-1);
-            ComputeMapToolView(&b8, 2, 0xa000);
-            func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x80, 0x20, 0x40);
-            func_020ba364(&a0->mUnk_00, a1);
+            ComputeMapToolView(&goal, 2, 0xa000);
+            BlendCameraView(&itemCamera->mUnk_00, &itemCamera->mUnk_00, &goal, 0x80, 0x20, 0x40);
+            ApplyCameraView(&itemCamera->mUnk_00, fieldCamera);
             return;
     }
 }
 
-void func_020bc448(void *a0, s32 a1) {
-    func_020ba164(a0, (a1 + 2) & 0xff);
+void PrintItemCameraDebug(void *itemCamera, s32 line) {
+    PrintCameraViewDebug(itemCamera, (line + 2) & 0xff);
 }

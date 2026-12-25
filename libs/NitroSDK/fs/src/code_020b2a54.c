@@ -407,7 +407,7 @@ void ComputeFieldView(struct Unk020b8774B *view, Vec3 *orbit) {
     inward.x = negX;
     inwardPtr = &inward;
     inward.z = -view->mUnk_00.z;
-    reach = data_0213eeb8;
+    reach = gCameraGroundTargetDistance;
     func_02006a20(inwardPtr, inwardPtr);
     eyeFlat.x = view->mUnk_00.x;
     eyeFlat.y = 0;
@@ -452,7 +452,7 @@ void ComputeAllDogsSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect)
     inward.x = negX;
     inwardPtr = &inward;
     inward.z = -view->mUnk_00.z;
-    reach = data_0213eeb8;
+    reach = gCameraGroundTargetDistance;
     func_02006a20(inwardPtr, inwardPtr);
     eyeFlat.x = view->mUnk_00.x;
     eyeFlat.y = 0;
@@ -527,7 +527,7 @@ void ComputeDogSizedView(struct Unk020b8774B *view, Vec3 *orbit, s32 aspect, s32
     inward.x = negX;
     inwardPtr = &inward;
     inward.z = -view->mUnk_00.z;
-    reach = data_0213eeb8;
+    reach = gCameraGroundTargetDistance;
     func_02006a20(inwardPtr, inwardPtr);
     eyeX = view->mUnk_00.x;
     eyeFlat.y = 0;
@@ -602,7 +602,7 @@ void ComputeRandomDogView(struct Unk020b8774B *view, s32 dogIndex) {
     GetDogCameraTarget(dog, &view->mUnk_0c);
     radiusScale = gRandomDogViewRadiusScale;
     size = GetDogScale(dog);
-    func_020b780c(&view->mUnk_00, &view->mUnk_0c, MUL_FIXED12_ROUNDED(size, radiusScale), 0, gRandomDogViewYaw);
+    ComputeOrbitPos(&view->mUnk_00, &view->mUnk_0c, MUL_FIXED12_ROUNDED(size, radiusScale), 0, gRandomDogViewYaw);
     view->mUnk_00.y = gRandomDogViewHeight;
     eyeZ = view->mUnk_00.z;
     eyeX = view->mUnk_00.x;
@@ -665,7 +665,7 @@ void ComputeTwoSphereView(struct Unk020b8774B *view, void *pointA, s32 radiusA, 
     middle.z = MUL_FIXED12_ROUNDED_S64(middle.z, 0x800);
     VEC_Subtract(pointA, &eyeView->mUnk_00, &relA);
     VEC_Subtract(pointB, &eyeView->mUnk_00, &relB);
-    func_020b7674(&side, &upVector, &forward, &eyeView->mUnk_00, &middle);
+    ComputeLevelCameraAxes(&side, &upVector, &forward, &eyeView->mUnk_00, &middle);
     depthA = VEC_DotProduct(&relA, &forward);
     offsetA = VEC_DotProduct(&relA, &side);
     if (offsetA <= 0) {
@@ -749,7 +749,7 @@ void ComputeRandomItemView(void *view, s32 dogIndex, struct ItemObject *item, s3
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    func_020b780c(&eyeView, &origin, gField->mUnk_0c, 0, yaw);
+    ComputeOrbitPos(&eyeView, &origin, gField->mUnk_0c, 0, yaw);
     eyeView.y = gRandomItemViewHeight;
     GetDogPos(dog, &dogPos);
     itemPosPtr = &itemPos;
@@ -1189,7 +1189,7 @@ void ComputeCircleAcrossView(struct Unk020b8774B *view, u16 yaw) {
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    func_020b780c(&view->mUnk_00, &origin, gField->mUnk_0c, 0, yaw);
+    ComputeOrbitPos(&view->mUnk_00, &origin, gField->mUnk_0c, 0, yaw);
     view->mUnk_00.y = 0x14000;
     eyeZ = view->mUnk_00.z;
     view->mUnk_0c.x = -view->mUnk_00.x;
@@ -1208,7 +1208,7 @@ void ComputeFieldCircleView(struct Unk020b8774B *view, u16 yaw) {
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    func_020b780c(&view->mUnk_00, &origin, gField->mUnk_0c, 0, yaw);
+    ComputeOrbitPos(&view->mUnk_00, &origin, gField->mUnk_0c, 0, yaw);
     view->mUnk_00.y = 0x1e000;
     view->mUnk_0c.x = 0;
     view->mUnk_0c.y = 0;
@@ -1225,7 +1225,7 @@ void ComputeOrbitView(struct Unk020b8774B *view, s32 radius, u16 yaw, s32 eyeHei
     origin.x = 0;
     origin.y = 0;
     origin.z = 0;
-    func_020b780c(&view->mUnk_00, &origin, radius, 0, yaw);
+    ComputeOrbitPos(&view->mUnk_00, &origin, radius, 0, yaw);
     view->mUnk_00.y = eyeHeight;
     view->mUnk_0c.x = 0;
     view->mUnk_0c.y = 0;

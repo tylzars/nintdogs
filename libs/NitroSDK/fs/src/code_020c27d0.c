@@ -185,7 +185,7 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
                     ComputeDogShowView4(&b12, &b0, a0->mUnk_42);
                     break;
             }
-            func_020ba16c(&a0->mUnk_04, &a0->mUnk_04, &b12, 0x200, 0x200, 0x100);
+            BlendCameraView(&a0->mUnk_04, &a0->mUnk_04, &b12, 0x200, 0x200, 0x100);
             break;
         case 2:
             if (gField->mUnk_06 != 0x12) {
@@ -202,22 +202,22 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
             a0->mUnk_04.mUnk_0c.z += 0x14000;
             break;
     }
-    func_020ba364(&a0->mUnk_04, a1);
+    ApplyCameraView(&a0->mUnk_04, a1);
 }
 
 void func_020c2d14(struct Unk020c2d2c *a0, s32 a1) {
-    func_020ba164(&a0->mUnk_04, (a1 + 3) & 0xff);
+    PrintCameraViewDebug(&a0->mUnk_04, (a1 + 3) & 0xff);
 }
 
 void func_020c2d10(void) {}
 
 void func_020c2ce4(void *a0, struct Unk021555f4 *a1) {
     ComputeFixedView(a0);
-    func_020ba364(a0, a1);
+    ApplyCameraView(a0, a1);
 }
 
 void func_020c2cd0(void *a0, s32 a1) {
-    func_020ba164(a0, (a1 + 1) & 0xff);
+    PrintCameraViewDebug(a0, (a1 + 1) & 0xff);
 }
 
 void func_020c2c3c(Vec3 *a0, s32 a1) {

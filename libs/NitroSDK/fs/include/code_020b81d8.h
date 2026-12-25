@@ -6,26 +6,27 @@
 
 struct Motion;
 struct Unk021555f4;
-struct Unk020b777cB;
+struct CameraOrbitAngles;
 struct Unk020b8774;
 struct Unk020b89fc;
 struct Unk020b8774B;
 struct Unk02155638;
 
-extern s32 data_0213eec0;
-extern char data_0213eec4[];
-extern char data_0213eed0[];
+extern s32 gTitleCameraBlendFrameCount;
+extern char gTitle1DgcName[];
+extern char gTitle2DgcName[];
 
-s32 func_020b81d8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-s32 func_020b8384(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_020b83e8();
-void func_020b83ec(struct Unk020b777cB *a0, struct Unk021555f4 *a1);
-void func_020b86d8(struct Unk020b777cB *a0, struct Unk021555f4 *a1);
-s32 func_020b8708(struct Unk020b8774 *a0, s32 a1);
-void func_020b8774(struct Unk020b8774 *a0, struct Unk021555f4 *a1);
-void func_020b88b4(struct Unk020b8774 *a0, struct Unk021555f4 *a1);
-void func_020b892c(struct Unk020b8774 *a0);
-void func_020b8968(struct Unk020b8774 *a0);
-s32 func_020b8978(struct Unk020b8774 *a0);
-void func_020b89c4(struct Unk020b8774 *a0, Vec3 *a1);
-void func_020b89d8(struct Unk020b89fc *a0, s32 a1);
+s32 InterpolateHermite(s32 value0, s32 value1, s32 value2, s32 value3, s32 time0, s32 time1, s32 time2, s32 time3,
+                       s32 time);
+s32 EaseValueWithMinStep(s32 value, s32 goal, s32 ratio, s32 minStep);
+void NopPrintFreeCameraDebug();
+void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fieldCamera);
+void InitFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fieldCamera);
+s32 PrintTitleCameraDebug(struct Unk020b8774 *titleCamera, s32 line);
+void UpdateTitleCamera(struct Unk020b8774 *titleCamera, struct Unk021555f4 *fieldCamera);
+void InitTitleCamera(struct Unk020b8774 *titleCamera, struct Unk021555f4 *fieldCamera);
+void StartSecondTitlePath(struct Unk020b8774 *titleCamera);
+void SeekTitlePathEnd(struct Unk020b8774 *titleCamera);
+BOOL IsFirstTitlePathAtEnd(struct Unk020b8774 *titleCamera);
+void GetTitleCameraPos(struct Unk020b8774 *titleCamera, Vec3 *pos);
+void PrintDogCameraDebug(struct Unk020b89fc *camera, s32 line);

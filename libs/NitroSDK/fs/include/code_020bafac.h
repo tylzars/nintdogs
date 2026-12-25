@@ -4,18 +4,18 @@
 
 struct Unk020b89fc;
 struct Unk020bad7c;
-struct Unk0213eee8;
+struct CameraPathKey;
 
-s32 func_020bafac(struct Unk020bad7c *a0, s32 a1, struct Unk0213eee8 *a2, s32 a3);
-s32 func_020bb054(struct Unk020bad7c *a0, struct Unk0213eee8 *a1, s32 a2);
-void func_020bb0b4(struct Unk020bad7c *a0, s32 a1, struct Unk0213eee8 *a2);
-void func_020bb0f0(struct Unk020bad7c *a0, s32 a1, struct Unk0213eee8 *a2);
-void func_020bb12c(struct Unk020b89fc *a0);
-void func_020bb490(struct Unk020b89fc *a0);
-void func_020bb590(struct Unk020b89fc *a0);
-void func_020bb734(struct Unk020b89fc *a0);
-void func_020bb8e0(struct Unk020b89fc *a0);
-void func_020bb8f8(struct Unk020b89fc *a0);
-void func_020bb9a8(struct Unk020b89fc *a0);
-void func_020bb9d4(struct Unk020b89fc *a0);
-void func_020bba84(struct Unk020b89fc *a0);
+BOOL InsertCameraPathKey(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key, s32 limit);
+BOOL AddCameraPathKey(struct Unk020bad7c *path, struct CameraPathKey *key, s32 limit);
+void SetCameraPathKey(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key);
+void GetCameraPathKey(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key);
+void UpdateDogCameraMode1(struct Unk020b89fc *camera);
+void SetupDogCameraMode1(struct Unk020b89fc *camera);
+void UpdateDogCameraIdle(struct Unk020b89fc *camera);
+void UpdateDogCameraActive(struct Unk020b89fc *camera);
+void ResetDogCameraIdle(struct Unk020b89fc *camera);
+void UpdateItemCategory11Camera(struct Unk020b89fc *camera);
+void RequestItemCategory11Camera(struct Unk020b89fc *camera);
+void UpdateItemCategory12Camera(struct Unk020b89fc *camera);
+void RequestItemCategory12Camera(struct Unk020b89fc *camera);

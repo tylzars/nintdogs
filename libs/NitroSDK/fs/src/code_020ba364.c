@@ -15,400 +15,402 @@
 #include "code_02067c84.h"
 #include "sin_cos_table.h"
 
-s32 func_020baef0(struct Unk020bad7c *a0, s32 a1, struct Unk0213eee8 *a2, s32 a3) {
-    s32 v1;
-    struct Unk0213eee8 *v2;
-    s32 v4;
-    struct Unk0213eee8 *v5;
+BOOL InsertCameraPathKeyAfter(struct Unk020bad7c *path, s32 index, struct CameraPathKey *key, s32 limit) {
+    s32 count;
+    struct CameraPathKey *keys;
+    s32 i;
+    struct CameraPathKey *source;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_20;
-    if (v1 - 1 < a3) {
-        a0->mUnk_00 = v1 + 1;
-        for (v4 = a0->mUnk_00 - 2; v4 >= a1 + 1; v4--) {
-            v5 = &v2[v4];
-            v5[1] = *v5;
+    count = path->mUnk_00;
+    keys = path->mUnk_20;
+    if (count - 1 < limit) {
+        path->mUnk_00 = count + 1;
+        for (i = path->mUnk_00 - 2; i >= index + 1; i--) {
+            source = &keys[i];
+            source[1] = *source;
         }
-        *(v2 + a1 + 1) = *a2;
+        *(keys + index + 1) = *key;
         return 1;
     }
     return 0;
 }
 
-s32 func_020bae4c(struct Unk020bad7c *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct Unk0213eee8 *v3;
-    struct Unk0213eee8 *v4;
+BOOL RemoveCameraPathKey(struct Unk020bad7c *path, s32 index) {
+    s32 count;
+    s32 i;
+    struct CameraPathKey *keys;
+    struct CameraPathKey *dest;
 
-    v1 = a0->mUnk_00;
-    v2 = a1;
-    v3 = a0->mUnk_20;
-    if (v1 <= 1) {
+    count = path->mUnk_00;
+    i = index;
+    keys = path->mUnk_20;
+    if (count <= 1) {
         return 0;
     }
-    if (v2 < 0 && v1 - 1 < v2) {
+    if (i < 0 && count - 1 < i) {
         return 0;
     }
-    for (; v2 <= a0->mUnk_00 - 2; v2++) {
-        v4 = &v3[v2];
-        v4[0] = v4[1];
+    for (; i <= path->mUnk_00 - 2; i++) {
+        dest = &keys[i];
+        dest[0] = dest[1];
     }
-    a0->mUnk_00--;
+    path->mUnk_00--;
     return 1;
 }
 
-struct Unk02155638 *func_020bae34(struct Unk02155638 *a0) {
-    a0->mUnk_0c = 3;
-    a0->mUnk_08 = 0;
-    a0->mUnk_04 = 0;
-    return a0;
+struct Unk02155638 *InitCameraPath(struct Unk02155638 *path) {
+    path->mUnk_0c = CAMERA_PATH_BSPLINE;
+    path->mUnk_08 = 0;
+    path->mUnk_04 = 0;
+    return path;
 }
 
-void func_020bae2c(struct Unk02155638 *a0, struct Unk020bad7c *a1) {
-    a0->mUnk_00 = a1;
+void SetCameraPathData(struct Unk02155638 *path, struct Unk020bad7c *data) {
+    path->mUnk_00 = data;
 }
 
-void func_020bae1c(struct Unk02155638 *a0) {
-    a0->mUnk_08 = 0;
-    a0->mUnk_04 = 0;
+void RewindCameraPath(struct Unk02155638 *path) {
+    path->mUnk_08 = 0;
+    path->mUnk_04 = 0;
 }
 
-void func_020badf4(struct Unk02155638 *a0) {
-    struct Unk020bad7c *v1;
+void SeekCameraPathEnd(struct Unk02155638 *path) {
+    struct Unk020bad7c *data;
 
-    v1 = a0->mUnk_00;
-    if (v1) {
-        a0->mUnk_08 = v1->mUnk_00 - 1;
+    data = path->mUnk_00;
+    if (data) {
+        path->mUnk_08 = data->mUnk_00 - 1;
     } else {
-        a0->mUnk_08 = 0;
+        path->mUnk_08 = 0;
     }
-    a0->mUnk_04 = 0;
+    path->mUnk_04 = 0;
 }
 
-void func_020badec(struct Unk02155638 *a0, s32 a1) {
-    a0->mUnk_0c = a1;
+void SetCameraPathMode(struct Unk02155638 *path, s32 interpolation) {
+    path->mUnk_0c = interpolation;
 }
 
-s32 func_020bade4(struct Unk02155638 *a0) {
-    return a0->mUnk_0c;
+s32 GetCameraPathMode(struct Unk02155638 *path) {
+    return path->mUnk_0c;
 }
 
-s32 func_020bad7c(struct Unk02155638 *a0) {
-    struct Unk020bad7c *v2;
-    s32 v3;
-    struct Unk0213eee8 *v4;
-    s32 v5;
-    s32 v6;
+BOOL IncrementCameraPathFrame(struct Unk02155638 *path) {
+    struct Unk020bad7c *data;
+    s32 count;
+    struct CameraPathKey *keys;
+    s32 lastIndex;
+    s32 frame;
 
-    v2 = a0->mUnk_00;
-    v3 = v2->mUnk_00;
-    v4 = v2->mUnk_20;
-    v5 = v3 - 1;
-    if (a0->mUnk_08 < v5) {
-        v6 = a0->mUnk_04;
-        if (v6 < v4[a0->mUnk_08].mUnk_28 - 1) {
-            a0->mUnk_04 = v6 + 1;
+    data = path->mUnk_00;
+    count = data->mUnk_00;
+    keys = data->mUnk_20;
+    lastIndex = count - 1;
+    if (path->mUnk_08 < lastIndex) {
+        frame = path->mUnk_04;
+        if (frame < keys[path->mUnk_08].mFrameCount - 1) {
+            path->mUnk_04 = frame + 1;
         } else {
-            a0->mUnk_04 = 0;
-            a0->mUnk_08++;
+            path->mUnk_04 = 0;
+            path->mUnk_08++;
         }
         return 1;
     }
-    a0->mUnk_08 = v5;
-    a0->mUnk_04 = 0;
+    path->mUnk_08 = lastIndex;
+    path->mUnk_04 = 0;
     return 0;
 }
 
-s32 func_020bad18(struct Unk02155638 *a0) {
-    struct Unk020bad7c *v1;
-    struct Unk0213eee8 *v2;
-    s32 v3;
+BOOL DecrementCameraPathFrame(struct Unk02155638 *path) {
+    struct Unk020bad7c *data;
+    struct CameraPathKey *keys;
+    s32 index;
 
-    v1 = a0->mUnk_00;
-    a0->mUnk_04--;
-    v2 = v1->mUnk_20;
-    if (a0->mUnk_04 < 0) {
-        v3 = a0->mUnk_08;
-        if (v3 == 0) {
-            a0->mUnk_08 = 0;
-            a0->mUnk_04 = 0;
+    data = path->mUnk_00;
+    path->mUnk_04--;
+    keys = data->mUnk_20;
+    if (path->mUnk_04 < 0) {
+        index = path->mUnk_08;
+        if (index == 0) {
+            path->mUnk_08 = 0;
+            path->mUnk_04 = 0;
             return 0;
         }
-        a0->mUnk_08 = v3 - 1;
-        a0->mUnk_04 = v2[a0->mUnk_08].mUnk_28 - 1;
+        path->mUnk_08 = index - 1;
+        path->mUnk_04 = keys[path->mUnk_08].mFrameCount - 1;
     }
     return 1;
 }
 
-s32 func_020bace4(struct Unk02155638 *a0) {
-    s32 v1;
+BOOL IncrementCameraPathKey(struct Unk02155638 *path) {
+    s32 index;
 
-    v1 = a0->mUnk_08;
-    if (v1 < a0->mUnk_00->mUnk_00 - 1) {
-        a0->mUnk_08 = v1 + 1;
-        a0->mUnk_04 = 0;
+    index = path->mUnk_08;
+    if (index < path->mUnk_00->mUnk_00 - 1) {
+        path->mUnk_08 = index + 1;
+        path->mUnk_04 = 0;
         return 1;
     }
     return 0;
 }
 
-s32 func_020bacbc(struct Unk02155638 *a0) {
-    if (a0->mUnk_08 > 0) {
-        a0->mUnk_08--;
-        a0->mUnk_04 = 0;
+BOOL DecrementCameraPathKey(struct Unk02155638 *path) {
+    if (path->mUnk_08 > 0) {
+        path->mUnk_08--;
+        path->mUnk_04 = 0;
         return 1;
     }
     return 0;
 }
 
-s32 func_020bac9c(struct Unk02155638 *a0) {
-    return a0->mUnk_08 >= a0->mUnk_00->mUnk_00 - 1;
+BOOL IsCameraPathAtEnd(struct Unk02155638 *path) {
+    return path->mUnk_08 >= path->mUnk_00->mUnk_00 - 1;
 }
 
-static inline s32 func_020baa2c_inline(s32 a0, s32 a1, s32 a2) {
-    return a0 + MUL_FIXED12_ROUNDED_S64(a2, a1 - a0);
+static inline s32 LerpCameraFx32_inline(s32 from, s32 target, s32 ratio) {
+    return from + MUL_FIXED12_ROUNDED_S64(ratio, target - from);
 }
 
-void func_020baa2c(struct Unk02155638 *a0) {
-    struct Unk020bad7c *v1;
-    struct Unk020b8774B *v3;
-    struct Unk020b8774B *v4;
-    s32 v5;
-    struct Unk0213eee8 *v2;
-    s32 v6;
+void ComputeLinearPathView(struct Unk02155638 *path) {
+    struct Unk020bad7c *data;
+    struct Unk020b8774B *view;
+    struct Unk020b8774B *nextView;
+    s32 index;
+    struct CameraPathKey *keys;
+    s32 ratio;
 
-    v5 = a0->mUnk_08;
-    v1 = a0->mUnk_00;
-    v2 = v1->mUnk_20;
-    v6 = (a0->mUnk_04 << 12) / v2[v5].mUnk_28;
-    if (v5 >= v1->mUnk_00 - 1) {
-        a0->mUnk_10 = v2[v5].mUnk_00;
+    index = path->mUnk_08;
+    data = path->mUnk_00;
+    keys = data->mUnk_20;
+    ratio = (path->mUnk_04 << 12) / keys[index].mFrameCount;
+    if (index >= data->mUnk_00 - 1) {
+        path->mUnk_10 = keys[index].mView;
         return;
     }
-    v3 = &v2[v5].mUnk_00;
-    v4 = &v2[v5 + 1].mUnk_00;
-    a0->mUnk_10.mUnk_00.x = func_020baa2c_inline(v3->mUnk_00.x, v4->mUnk_00.x, v6);
-    a0->mUnk_10.mUnk_00.y = func_020baa2c_inline(v3->mUnk_00.y, v4->mUnk_00.y, v6);
-    a0->mUnk_10.mUnk_00.z = func_020baa2c_inline(v3->mUnk_00.z, v4->mUnk_00.z, v6);
-    a0->mUnk_10.mUnk_0c.x = func_020baa2c_inline(v3->mUnk_0c.x, v4->mUnk_0c.x, v6);
-    a0->mUnk_10.mUnk_0c.y = func_020baa2c_inline(v3->mUnk_0c.y, v4->mUnk_0c.y, v6);
-    a0->mUnk_10.mUnk_0c.z = func_020baa2c_inline(v3->mUnk_0c.z, v4->mUnk_0c.z, v6);
-    a0->mUnk_10.mUnk_18.x = func_020baa2c_inline(v3->mUnk_18.x, v4->mUnk_18.x, v6);
-    a0->mUnk_10.mUnk_18.y = func_020baa2c_inline(v3->mUnk_18.y, v4->mUnk_18.y, v6);
-    a0->mUnk_10.mUnk_18.z = func_020baa2c_inline(v3->mUnk_18.z, v4->mUnk_18.z, v6);
-    if (LENGTH_SQUARED(a0->mUnk_10.mUnk_18) >= data_02124d24) {
-        func_02006a20(&a0->mUnk_10.mUnk_18, &a0->mUnk_10.mUnk_18);
+    view = &keys[index].mView;
+    nextView = &keys[index + 1].mView;
+    path->mUnk_10.mUnk_00.x = LerpCameraFx32_inline(view->mUnk_00.x, nextView->mUnk_00.x, ratio);
+    path->mUnk_10.mUnk_00.y = LerpCameraFx32_inline(view->mUnk_00.y, nextView->mUnk_00.y, ratio);
+    path->mUnk_10.mUnk_00.z = LerpCameraFx32_inline(view->mUnk_00.z, nextView->mUnk_00.z, ratio);
+    path->mUnk_10.mUnk_0c.x = LerpCameraFx32_inline(view->mUnk_0c.x, nextView->mUnk_0c.x, ratio);
+    path->mUnk_10.mUnk_0c.y = LerpCameraFx32_inline(view->mUnk_0c.y, nextView->mUnk_0c.y, ratio);
+    path->mUnk_10.mUnk_0c.z = LerpCameraFx32_inline(view->mUnk_0c.z, nextView->mUnk_0c.z, ratio);
+    path->mUnk_10.mUnk_18.x = LerpCameraFx32_inline(view->mUnk_18.x, nextView->mUnk_18.x, ratio);
+    path->mUnk_10.mUnk_18.y = LerpCameraFx32_inline(view->mUnk_18.y, nextView->mUnk_18.y, ratio);
+    path->mUnk_10.mUnk_18.z = LerpCameraFx32_inline(view->mUnk_18.z, nextView->mUnk_18.z, ratio);
+    if (LENGTH_SQUARED(path->mUnk_10.mUnk_18) >= data_02124d24) {
+        func_02006a20(&path->mUnk_10.mUnk_18, &path->mUnk_10.mUnk_18);
     }
-    a0->mUnk_10.mUnk_24 = func_020baa2c_inline(v3->mUnk_24, v4->mUnk_24, v6);
+    path->mUnk_10.mUnk_24 = LerpCameraFx32_inline(view->mUnk_24, nextView->mUnk_24, ratio);
 }
 
-void func_020ba7b0(struct Unk02155638 *a0) {
-    s32 v12;
-    Vec3 *v6;
-    Vec3 *v15;
-    Vec3 *v16;
-    struct Unk020bad7c *v1;
-    struct Unk020b8774B *v14;
-    s32 v8;
-    s32 v10;
-    s32 v11;
-    struct Unk0213eee8 *v4;
-    struct Unk0213eee8 *v3;
-    Vec3 *v7;
-    struct Unk0213eee8 *v2;
-    s32 v9;
-    s32 v13;
-    struct Unk0213eee8 *v5;
-    struct Unk0213eee8 *v17;
+void ComputeHermitePathView(struct Unk02155638 *path) {
+    s32 prevTime;
+    Vec3 *prevTarget;
+    Vec3 *target;
+    Vec3 *nextTarget;
+    struct Unk020bad7c *data;
+    struct Unk020b8774B *view;
+    s32 index;
+    s32 frame;
+    s32 ratio;
+    struct CameraPathKey *key;
+    struct CameraPathKey *nextKey;
+    Vec3 *afterTarget;
+    struct CameraPathKey *keys;
+    s32 length;
+    s32 afterTime;
+    struct CameraPathKey *prevKey;
+    struct CameraPathKey *afterKey;
 
-    v8 = a0->mUnk_08;
-    v1 = a0->mUnk_00;
-    v2 = v1->mUnk_20;
-    v9 = v2[v8].mUnk_28;
-    v10 = a0->mUnk_04;
-    v14 = &a0->mUnk_10;
-    v11 = (v10 << 12) / v9;
-    if (v8 >= v1->mUnk_00 - 1) {
-        a0->mUnk_10 = v2[v8].mUnk_00;
+    index = path->mUnk_08;
+    data = path->mUnk_00;
+    keys = data->mUnk_20;
+    length = keys[index].mFrameCount;
+    frame = path->mUnk_04;
+    view = &path->mUnk_10;
+    ratio = (frame << 12) / length;
+    if (index >= data->mUnk_00 - 1) {
+        path->mUnk_10 = keys[index].mView;
         return;
     }
-    v3 = &v2[v8 + 1];
-    v4 = &v2[v8];
-    v15 = &v4->mUnk_00.mUnk_0c;
-    v16 = &v3->mUnk_00.mUnk_0c;
-    if (v8 == 0) {
-        v12 = 0;
-        v5 = 0;
-        v6 = 0;
+    nextKey = &keys[index + 1];
+    key = &keys[index];
+    target = &key->mView.mUnk_0c;
+    nextTarget = &nextKey->mView.mUnk_0c;
+    if (index == 0) {
+        prevTime = 0;
+        prevKey = 0;
+        prevTarget = 0;
     } else {
-        v5 = &v2[v8 - 1];
-        v12 = -v4[-1].mUnk_28;
-        v6 = &v5->mUnk_00.mUnk_0c;
+        prevKey = &keys[index - 1];
+        prevTime = -key[-1].mFrameCount;
+        prevTarget = &prevKey->mView.mUnk_0c;
     }
-    if (v8 + 1 >= v1->mUnk_00 - 1) {
-        v17 = 0;
-        v13 = v9;
-        v7 = 0;
+    if (index + 1 >= data->mUnk_00 - 1) {
+        afterKey = 0;
+        afterTime = length;
+        afterTarget = 0;
     } else {
-        v17 = &v2[v8 + 2];
-        v13 = v9 + (v2 + v8)[1].mUnk_28;
-        v7 = &v17->mUnk_00.mUnk_0c;
+        afterKey = &keys[index + 2];
+        afterTime = length + (keys + index)[1].mFrameCount;
+        afterTarget = &afterKey->mView.mUnk_0c;
     }
-    func_020b7f2c(&v5->mUnk_00.mUnk_00, &v4->mUnk_00.mUnk_00, &v3->mUnk_00.mUnk_00, &v17->mUnk_00.mUnk_00, v12, 0, v9,
-                  v13, v10, &v14->mUnk_00);
-    func_020b7f2c(v6, v15, v16, v7, v12, 0, v9, v13, v10, &v14->mUnk_0c);
-    v14->mUnk_18.x = func_020baa2c_inline(v4->mUnk_00.mUnk_18.x, v3->mUnk_00.mUnk_18.x, v11);
-    v14->mUnk_18.y = func_020baa2c_inline(v4->mUnk_00.mUnk_18.y, v3->mUnk_00.mUnk_18.y, v11);
-    v14->mUnk_18.z = func_020baa2c_inline(v4->mUnk_00.mUnk_18.z, v3->mUnk_00.mUnk_18.z, v11);
-    if (LENGTH_SQUARED(v14->mUnk_18) >= data_02124d24) {
-        func_02006a20(&v14->mUnk_18, &v14->mUnk_18);
+    InterpolateHermiteVec3(&prevKey->mView.mUnk_00, &key->mView.mUnk_00, &nextKey->mView.mUnk_00,
+                           &afterKey->mView.mUnk_00, prevTime, 0, length, afterTime, frame, &view->mUnk_00);
+    InterpolateHermiteVec3(prevTarget, target, nextTarget, afterTarget, prevTime, 0, length, afterTime, frame,
+                           &view->mUnk_0c);
+    view->mUnk_18.x = LerpCameraFx32_inline(key->mView.mUnk_18.x, nextKey->mView.mUnk_18.x, ratio);
+    view->mUnk_18.y = LerpCameraFx32_inline(key->mView.mUnk_18.y, nextKey->mView.mUnk_18.y, ratio);
+    view->mUnk_18.z = LerpCameraFx32_inline(key->mView.mUnk_18.z, nextKey->mView.mUnk_18.z, ratio);
+    if (LENGTH_SQUARED(view->mUnk_18) >= data_02124d24) {
+        func_02006a20(&view->mUnk_18, &view->mUnk_18);
     }
-    v14->mUnk_24 = func_020baa2c_inline(v4->mUnk_00.mUnk_24, v3->mUnk_00.mUnk_24, v11);
+    view->mUnk_24 = LerpCameraFx32_inline(key->mView.mUnk_24, nextKey->mView.mUnk_24, ratio);
 }
 
-void func_020ba65c(struct Unk02155638 *a0) {
-    struct Unk020bad7c *v1;
-    struct Unk020b8774B *v3;
-    s32 v8;
-    struct Unk0213eee8 *v4;
-    struct Unk0213eee8 *v5;
-    struct Unk0213eee8 *v6;
-    s32 v10;
-    struct Unk0213eee8 *v7;
-    s32 v9;
-    struct Unk0213eee8 *v2;
+void ComputeBSplinePathView(struct Unk02155638 *path) {
+    struct Unk020bad7c *data;
+    struct Unk020b8774B *view;
+    s32 index;
+    struct CameraPathKey *key;
+    struct CameraPathKey *nextKey;
+    struct CameraPathKey *afterKey;
+    s32 ratio;
+    struct CameraPathKey *prevKey;
+    s32 frame;
+    struct CameraPathKey *keys;
 
-    v1 = a0->mUnk_00;
-    v8 = a0->mUnk_08;
-    v2 = v1->mUnk_20;
-    v3 = &a0->mUnk_10;
-    if (v8 >= v1->mUnk_00 - 1) {
-        v8 = v1->mUnk_00 - 2;
-        v9 = v2[v8].mUnk_28 - 1;
+    data = path->mUnk_00;
+    index = path->mUnk_08;
+    keys = data->mUnk_20;
+    view = &path->mUnk_10;
+    if (index >= data->mUnk_00 - 1) {
+        index = data->mUnk_00 - 2;
+        frame = keys[index].mFrameCount - 1;
     } else {
-        v9 = a0->mUnk_04;
+        frame = path->mUnk_04;
     }
-    v4 = &v2[v8];
-    v5 = &v2[v8 + 1];
-    v10 = FX_Div(v9, v4->mUnk_28);
-    if (v8 == v1->mUnk_00 - 2) {
-        v6 = &v2[v1->mUnk_00 - 1];
+    key = &keys[index];
+    nextKey = &keys[index + 1];
+    ratio = FX_Div(frame, key->mFrameCount);
+    if (index == data->mUnk_00 - 2) {
+        afterKey = &keys[data->mUnk_00 - 1];
     } else {
-        v6 = &v2[v8 + 2];
+        afterKey = &keys[index + 2];
     }
-    v7 = v2;
-    if (v8 != 0) {
-        v7 = &v2[v8 - 1];
+    prevKey = keys;
+    if (index != 0) {
+        prevKey = &keys[index - 1];
     }
-    func_020b7bc8(&v7->mUnk_00.mUnk_00, &v4->mUnk_00.mUnk_00, &v5->mUnk_00.mUnk_00, &v6->mUnk_00.mUnk_00, v10,
-                  &v3->mUnk_00);
-    func_020b7bc8(&v7->mUnk_00.mUnk_0c, &v4->mUnk_00.mUnk_0c, &v5->mUnk_00.mUnk_0c, &v6->mUnk_00.mUnk_0c, v10,
-                  &v3->mUnk_0c);
-    func_020b7bc8(&v7->mUnk_00.mUnk_18, &v4->mUnk_00.mUnk_18, &v5->mUnk_00.mUnk_18, &v6->mUnk_00.mUnk_18, v10,
-                  &v3->mUnk_18);
-    if (LENGTH_SQUARED(v3->mUnk_18) >= data_02124d24) {
-        func_02006a20(&v3->mUnk_18, &v3->mUnk_18);
+    InterpolateBSplineVec3(&prevKey->mView.mUnk_00, &key->mView.mUnk_00, &nextKey->mView.mUnk_00,
+                           &afterKey->mView.mUnk_00, ratio, &view->mUnk_00);
+    InterpolateBSplineVec3(&prevKey->mView.mUnk_0c, &key->mView.mUnk_0c, &nextKey->mView.mUnk_0c,
+                           &afterKey->mView.mUnk_0c, ratio, &view->mUnk_0c);
+    InterpolateBSplineVec3(&prevKey->mView.mUnk_18, &key->mView.mUnk_18, &nextKey->mView.mUnk_18,
+                           &afterKey->mView.mUnk_18, ratio, &view->mUnk_18);
+    if (LENGTH_SQUARED(view->mUnk_18) >= data_02124d24) {
+        func_02006a20(&view->mUnk_18, &view->mUnk_18);
     }
-    v3->mUnk_24 =
-        func_020b7e28(v7->mUnk_00.mUnk_24, v4->mUnk_00.mUnk_24, v5->mUnk_00.mUnk_24, v6->mUnk_00.mUnk_24, v10);
+    view->mUnk_24 = InterpolateBSpline(prevKey->mView.mUnk_24, key->mView.mUnk_24, nextKey->mView.mUnk_24,
+                                       afterKey->mView.mUnk_24, ratio);
 }
 
-void func_020ba508(struct Unk02155638 *a0) {
-    struct Unk020bad7c *v1;
-    struct Unk020b8774B *v3;
-    s32 v8;
-    struct Unk0213eee8 *v4;
-    struct Unk0213eee8 *v5;
-    struct Unk0213eee8 *v6;
-    s32 v10;
-    struct Unk0213eee8 *v7;
-    s32 v9;
-    struct Unk0213eee8 *v2;
+void ComputeCatmullRomPathView(struct Unk02155638 *path) {
+    struct Unk020bad7c *data;
+    struct Unk020b8774B *view;
+    s32 index;
+    struct CameraPathKey *key;
+    struct CameraPathKey *nextKey;
+    struct CameraPathKey *afterKey;
+    s32 ratio;
+    struct CameraPathKey *prevKey;
+    s32 frame;
+    struct CameraPathKey *keys;
 
-    v1 = a0->mUnk_00;
-    v8 = a0->mUnk_08;
-    v2 = v1->mUnk_20;
-    v3 = &a0->mUnk_10;
-    if (v8 >= v1->mUnk_00 - 1) {
-        v8 = v1->mUnk_00 - 2;
-        v9 = v2[v8].mUnk_28 - 1;
+    data = path->mUnk_00;
+    index = path->mUnk_08;
+    keys = data->mUnk_20;
+    view = &path->mUnk_10;
+    if (index >= data->mUnk_00 - 1) {
+        index = data->mUnk_00 - 2;
+        frame = keys[index].mFrameCount - 1;
     } else {
-        v9 = a0->mUnk_04;
+        frame = path->mUnk_04;
     }
-    v4 = &v2[v8];
-    v5 = &v2[v8 + 1];
-    v10 = FX_Div(v9, v4->mUnk_28);
-    if (v8 == v1->mUnk_00 - 2) {
-        v6 = &v2[v1->mUnk_00 - 1];
+    key = &keys[index];
+    nextKey = &keys[index + 1];
+    ratio = FX_Div(frame, key->mFrameCount);
+    if (index == data->mUnk_00 - 2) {
+        afterKey = &keys[data->mUnk_00 - 1];
     } else {
-        v6 = &v2[v8 + 2];
+        afterKey = &keys[index + 2];
     }
-    v7 = v2;
-    if (v8 != 0) {
-        v7 = &v2[v8 - 1];
+    prevKey = keys;
+    if (index != 0) {
+        prevKey = &keys[index - 1];
     }
-    func_020b78d4(&v7->mUnk_00.mUnk_00, &v4->mUnk_00.mUnk_00, &v5->mUnk_00.mUnk_00, &v6->mUnk_00.mUnk_00, v10,
-                  &v3->mUnk_00);
-    func_020b78d4(&v7->mUnk_00.mUnk_0c, &v4->mUnk_00.mUnk_0c, &v5->mUnk_00.mUnk_0c, &v6->mUnk_00.mUnk_0c, v10,
-                  &v3->mUnk_0c);
-    func_020b78d4(&v7->mUnk_00.mUnk_18, &v4->mUnk_00.mUnk_18, &v5->mUnk_00.mUnk_18, &v6->mUnk_00.mUnk_18, v10,
-                  &v3->mUnk_18);
-    if (LENGTH_SQUARED(v3->mUnk_18) >= data_02124d24) {
-        func_02006a20(&v3->mUnk_18, &v3->mUnk_18);
+    InterpolateCatmullRomVec3(&prevKey->mView.mUnk_00, &key->mView.mUnk_00, &nextKey->mView.mUnk_00,
+                              &afterKey->mView.mUnk_00, ratio, &view->mUnk_00);
+    InterpolateCatmullRomVec3(&prevKey->mView.mUnk_0c, &key->mView.mUnk_0c, &nextKey->mView.mUnk_0c,
+                              &afterKey->mView.mUnk_0c, ratio, &view->mUnk_0c);
+    InterpolateCatmullRomVec3(&prevKey->mView.mUnk_18, &key->mView.mUnk_18, &nextKey->mView.mUnk_18,
+                              &afterKey->mView.mUnk_18, ratio, &view->mUnk_18);
+    if (LENGTH_SQUARED(view->mUnk_18) >= data_02124d24) {
+        func_02006a20(&view->mUnk_18, &view->mUnk_18);
     }
-    v3->mUnk_24 =
-        func_020b7ad4(v7->mUnk_00.mUnk_24, v4->mUnk_00.mUnk_24, v5->mUnk_00.mUnk_24, v6->mUnk_00.mUnk_24, v10);
+    view->mUnk_24 = InterpolateCatmullRom(prevKey->mView.mUnk_24, key->mView.mUnk_24, nextKey->mView.mUnk_24,
+                                          afterKey->mView.mUnk_24, ratio);
 }
 
-void func_020ba460(struct Unk02155638 *a0) {
-    s32 v1;
+void ComputeCameraPathView(struct Unk02155638 *path) {
+    s32 interpolation;
 
-    v1 = a0->mUnk_0c;
-    switch (v1) {
-        case 0:
-            a0->mUnk_10 = a0->mUnk_00->mUnk_20[a0->mUnk_08].mUnk_00;
+    interpolation = path->mUnk_0c;
+    switch (interpolation) {
+        case CAMERA_PATH_STEP:
+            path->mUnk_10 = path->mUnk_00->mUnk_20[path->mUnk_08].mView;
             return;
-        case 1:
-            func_020baa2c(a0);
+        case CAMERA_PATH_LINEAR:
+            ComputeLinearPathView(path);
             return;
-        case 2:
-            func_020ba7b0(a0);
+        case CAMERA_PATH_HERMITE:
+            ComputeHermitePathView(path);
             return;
-        case 3:
-            func_020ba65c(a0);
+        case CAMERA_PATH_BSPLINE:
+            ComputeBSplinePathView(path);
             return;
-        case 4:
-            func_020ba508(a0);
+        case CAMERA_PATH_CATMULL_ROM:
+            ComputeCatmullRomPathView(path);
             return;
         default:
             return;
     }
 }
 
-void func_020ba42c(struct Unk02155638 *a0, struct Unk020b8774B *a1) {
-    *a1 = a0->mUnk_10;
+void GetCameraPathView(struct Unk02155638 *path, struct Unk020b8774B *view) {
+    *view = path->mUnk_10;
 }
 
-s32 func_020ba418(void *a0, s32 a1) {
-    return ((a1 + 1) & 0xff) + 3 & 0xff;
+s32 PrintCameraPathDebug(void *path, s32 line) {
+    return ((line + 1) & 0xff) + 3 & 0xff;
 }
 
-void func_020ba364(struct Unk020b8774B *a0, struct Unk021555f4 *a1) {
-    Vec3 *v1;
-    Vec3 *v2;
-    s32 v3;
-    u16 v4;
-    const s16 *v5;
+void ApplyCameraView(struct Unk020b8774B *view, struct Unk021555f4 *fieldCamera) {
+    Vec3 *applied;
+    Vec3 *target;
+    s32 degrees;
+    u16 angle;
+    const s16 *table;
 
-    v1 = &a1->mUnk_00.mPos;
-    *v1 = a0->mUnk_00;
-    v2 = &a1->mUnk_00.mTarget;
-    *v2 = a0->mUnk_0c;
-    func_020b758c(&a1->mUnk_00.mSide, &a1->mUnk_00.mUp, &a1->mUnk_00.mForward, v1, v2, &a0->mUnk_18);
-    v3 = a0->mUnk_24;
-    v4 = DEG_TO_ANGLE(v3);
-    v5 = FX_SinCosTable_;
-    a1->mUnk_00.mFovSin = v5[v4 >> 4 << 1];
-    a1->mUnk_00.mFovCos = v5[(v4 >> 4 << 1) + 1];
+    applied = &fieldCamera->mUnk_00.mPos;
+    *applied = view->mUnk_00;
+    target = &fieldCamera->mUnk_00.mTarget;
+    *target = view->mUnk_0c;
+    ComputeCameraAxes(&fieldCamera->mUnk_00.mSide, &fieldCamera->mUnk_00.mUp, &fieldCamera->mUnk_00.mForward, applied,
+                      target, &view->mUnk_18);
+    degrees = view->mUnk_24;
+    angle = DEG_TO_ANGLE(degrees);
+    table = FX_SinCosTable_;
+    fieldCamera->mUnk_00.mFovSin = table[angle >> 4 << 1];
+    fieldCamera->mUnk_00.mFovCos = table[(angle >> 4 << 1) + 1];
 }

@@ -10,13 +10,13 @@
 struct Motion;
 struct Unk020b8774B;
 struct Unk020b3b60;
-struct Unk020b777cB;
+struct CameraOrbitAngles;
 struct Unk020b8774;
 struct Unk020b89fc;
 struct Unk020ba16cB;
 struct Unk02155638;
 struct Unk020bad7c;
-struct Unk0213eee8;
+struct CameraPathKey;
 struct Unk020bd200;
 struct Unk020c2d2c;
 struct Unk021555f4;
@@ -79,7 +79,7 @@ struct Unk020ba16cB {
 struct Unk020bad7c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x1c];
-    /* 20 */ struct Unk0213eee8 mUnk_20[1];
+    /* 20 */ struct CameraPathKey mUnk_20[1];
 };
 
 struct Unk021555f4 {
@@ -90,7 +90,7 @@ struct Unk021555f4 {
     /* 084 */ s16 mUnk_84;
     /* 086 */ u16 mUnk_86;
     /* 088 */ struct Unk020b89fc mUnk_88;
-    /* 100 */ struct Unk020b777cB mUnk_100;
+    /* 100 */ struct CameraOrbitAngles mUnk_100;
     /* 108 */ u8 mUnk_108[0x3c];
     /* 144 */ struct Unk020b8774 mUnk_144;
     /* 1b4 */ struct Unk02155638 mUnk_1b4;

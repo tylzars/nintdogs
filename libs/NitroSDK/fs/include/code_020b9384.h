@@ -10,16 +10,23 @@ struct Unk020b95e0Z;
 struct Unk020b9644Y;
 struct Unk020b9644Z;
 
-extern s32 data_0213eedc;
+extern s32 gCameraPullBackTimer;
 
-void func_020b9384(struct Unk020b8774B *a0, void *a1);
-s32 func_020b9480(s32 a0);
-void func_020b95a0(struct Unk020b89fc *a0, s32 a1);
-void func_020b95a8(struct Unk020b89fc *a0);
-struct Unk020b89fc *func_020b95c4(struct Unk020b89fc *a0);
-void func_020b95d0(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3);
-void func_020b95e0(struct Unk020b89fc *a0);
-void func_020b9644(struct Unk020b89fc *a0, s32 a1);
-s32 func_020b96c4(struct Unk020b89fc *a0);
-s32 func_020b96d8(struct Unk020b89fc *a0);
-void func_020b96fc(struct Unk020b89fc *a0, Vec3 *a1);
+#define CAMERA_BLEND_DEFAULT 0
+#define CAMERA_BLEND_CUT 1
+#define CAMERA_BLEND_FAST 2
+#define CAMERA_BLEND_MEDIUM 3
+#define CAMERA_BLEND_SLOW 4
+#define CAMERA_BLEND_SLOWEST 5
+#define CAMERA_EASE_FRAME_COUNT 0x3c
+void ApplyCameraPullBack(struct Unk020b8774B *view, void *result);
+s32 GetDefaultDogCameraBlend(s32 state);
+void RequestDogCameraMode(struct Unk020b89fc *camera, s32 mode);
+void StartDogCameraTargetEase(struct Unk020b89fc *camera);
+struct Unk020b89fc *RequestDogCameraCut(struct Unk020b89fc *camera);
+void RequestDogCameraState(struct Unk020b89fc *camera, s32 state, s32 dogIndex, s32 blend);
+void ClearDogCameraSelectedDog(struct Unk020b89fc *camera);
+void SetDogCameraSelectedDog(struct Unk020b89fc *camera, s32 dogIndex);
+BOOL IsDogCameraInState18(struct Unk020b89fc *camera);
+BOOL IsDogCameraEyeLow(struct Unk020b89fc *camera);
+void GetDogCameraOrbitPos(struct Unk020b89fc *camera, Vec3 *pos);

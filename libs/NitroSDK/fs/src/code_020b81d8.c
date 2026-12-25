@@ -25,263 +25,269 @@
 #include "main/code_020c78f4.h"
 #include "sin_cos_table.h"
 
-s32 data_0213eec0 = 0x3c;
-char data_0213eec4[12] = "/title1.dgc";
-char data_0213eed0[12] = "/title2.dgc";
+s32 gTitleCameraBlendFrameCount = 0x3c;
+char gTitle1DgcName[12] = "/title1.dgc";
+char gTitle2DgcName[12] = "/title2.dgc";
 
-void func_020b89d8(struct Unk020b89fc *a0, s32 a1) {
+void PrintDogCameraDebug(struct Unk020b89fc *camera, s32 line) {
     GetFieldControl(0);
-    NopItem((a1 + 6) & 0xff);
+    NopItem((line + 6) & 0xff);
 }
 
-void func_020b89c4(struct Unk020b8774 *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_04.mUnk_00;
+void GetTitleCameraPos(struct Unk020b8774 *titleCamera, Vec3 *pos) {
+    *pos = titleCamera->mUnk_04.mUnk_00;
 }
 
-s32 func_020b8978(struct Unk020b8774 *a0) {
-    if (!a0->mUnk_2c.mUnk_00) {
+BOOL IsFirstTitlePathAtEnd(struct Unk020b8774 *titleCamera) {
+    if (!titleCamera->mUnk_2c.mUnk_00) {
         return 0;
     }
-    if (a0->mUnk_00 != 1) {
+    if (titleCamera->mUnk_00 != 1) {
         return 0;
     }
-    return func_020bac9c(&a0->mUnk_2c);
+    return IsCameraPathAtEnd(&titleCamera->mUnk_2c);
 }
 
-void func_020b8968(struct Unk020b8774 *a0) {
-    func_020badf4(&a0->mUnk_2c);
+void SeekTitlePathEnd(struct Unk020b8774 *titleCamera) {
+    SeekCameraPathEnd(&titleCamera->mUnk_2c);
 }
 
-void func_020b892c(struct Unk020b8774 *a0) {
-    a0->mUnk_00 = 2;
-    func_020bae2c(&a0->mUnk_2c, a0->mUnk_68);
-    func_020bae1c(&a0->mUnk_2c);
-    a0->mUnk_6c = data_0213eec0;
+void StartSecondTitlePath(struct Unk020b8774 *titleCamera) {
+    titleCamera->mUnk_00 = 2;
+    SetCameraPathData(&titleCamera->mUnk_2c, titleCamera->mUnk_68);
+    RewindCameraPath(&titleCamera->mUnk_2c);
+    titleCamera->mUnk_6c = gTitleCameraBlendFrameCount;
 }
 
-void func_020b88b4(struct Unk020b8774 *a0, struct Unk021555f4 *a1) {
-    a1->mUnk_00.mDualScreen = 1;
-    a0->mUnk_00 = 0;
-    func_020bae34(&a0->mUnk_2c);
-    a0->mUnk_2c.mUnk_38 = FindSceneDirFile(data_0213eec4);
-    a0->mUnk_68 = FindSceneDirFile(data_0213eed0);
-    func_020bae2c(&a0->mUnk_2c, a0->mUnk_2c.mUnk_38);
-    func_020bae1c(&a0->mUnk_2c);
-    func_020ba460(&a0->mUnk_2c);
-    func_020ba42c(&a0->mUnk_2c, &a0->mUnk_04);
-    a0->mUnk_6c = 0;
+void InitTitleCamera(struct Unk020b8774 *titleCamera, struct Unk021555f4 *fieldCamera) {
+    fieldCamera->mUnk_00.mDualScreen = 1;
+    titleCamera->mUnk_00 = 0;
+    InitCameraPath(&titleCamera->mUnk_2c);
+    titleCamera->mUnk_2c.mUnk_38 = FindSceneDirFile(gTitle1DgcName);
+    titleCamera->mUnk_68 = FindSceneDirFile(gTitle2DgcName);
+    SetCameraPathData(&titleCamera->mUnk_2c, titleCamera->mUnk_2c.mUnk_38);
+    RewindCameraPath(&titleCamera->mUnk_2c);
+    ComputeCameraPathView(&titleCamera->mUnk_2c);
+    GetCameraPathView(&titleCamera->mUnk_2c, &titleCamera->mUnk_04);
+    titleCamera->mUnk_6c = 0;
 }
 
-void func_020b8774(struct Unk020b8774 *a0, struct Unk021555f4 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unk020b8774B *v5;
-    struct Unk020b8774B b8;
+void UpdateTitleCamera(struct Unk020b8774 *titleCamera, struct Unk021555f4 *fieldCamera) {
+    s32 state;
+    s32 timer;
+    s32 length;
+    s32 ratio;
+    struct Unk020b8774B *view;
+    struct Unk020b8774B pathView;
 
-    v1 = a0->mUnk_00;
-    switch (v1) {
+    state = titleCamera->mUnk_00;
+    switch (state) {
         default:
             return;
         case 0:
-            a0->mUnk_6c--;
-            if (a0->mUnk_6c <= 0) {
-                a0->mUnk_00 = 1;
+            titleCamera->mUnk_6c--;
+            if (titleCamera->mUnk_6c <= 0) {
+                titleCamera->mUnk_00 = 1;
             }
-            func_020ba364(&a0->mUnk_04, a1);
+            ApplyCameraView(&titleCamera->mUnk_04, fieldCamera);
             return;
         case 1:
-            func_020bad7c(&a0->mUnk_2c);
-            func_020ba460(&a0->mUnk_2c);
-            func_020ba42c(&a0->mUnk_2c, &a0->mUnk_04);
-            func_020ba364(&a0->mUnk_04, a1);
+            IncrementCameraPathFrame(&titleCamera->mUnk_2c);
+            ComputeCameraPathView(&titleCamera->mUnk_2c);
+            GetCameraPathView(&titleCamera->mUnk_2c, &titleCamera->mUnk_04);
+            ApplyCameraView(&titleCamera->mUnk_04, fieldCamera);
             return;
         case 2:
-            func_020bad7c(&a0->mUnk_2c);
-            func_020ba460(&a0->mUnk_2c);
-            func_020ba42c(&a0->mUnk_2c, &b8);
-            v2 = a0->mUnk_6c;
-            if (v2 > 0) {
-                a0->mUnk_6c = v2 - 1;
-                v3 = data_0213eec0;
-                v4 = FX_Div(v3 - a0->mUnk_6c, v3);
-                v5 = &a0->mUnk_04;
-                func_020ba16c(v5, v5, &b8, v4, v4, v4);
+            IncrementCameraPathFrame(&titleCamera->mUnk_2c);
+            ComputeCameraPathView(&titleCamera->mUnk_2c);
+            GetCameraPathView(&titleCamera->mUnk_2c, &pathView);
+            timer = titleCamera->mUnk_6c;
+            if (timer > 0) {
+                titleCamera->mUnk_6c = timer - 1;
+                length = gTitleCameraBlendFrameCount;
+                ratio = FX_Div(length - titleCamera->mUnk_6c, length);
+                view = &titleCamera->mUnk_04;
+                BlendCameraView(view, view, &pathView, ratio, ratio, ratio);
             } else {
-                a0->mUnk_04 = b8;
+                titleCamera->mUnk_04 = pathView;
             }
-            func_020ba364(&a0->mUnk_04, a1);
+            ApplyCameraView(&titleCamera->mUnk_04, fieldCamera);
             return;
     }
 }
 
-s32 func_020b8708(struct Unk020b8774 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 PrintTitleCameraDebug(struct Unk020b8774 *titleCamera, s32 line) {
+    s32 data;
+    s32 state;
 
-    func_020ba418(&a0->mUnk_2c, func_020ba164(&a0->mUnk_2c.mUnk_10, a1));
-    if (a0->mUnk_2c.mUnk_00 != 0 && a0->mUnk_00 == 1) {
-        func_020bac9c(&a0->mUnk_2c);
+    PrintCameraPathDebug(&titleCamera->mUnk_2c, PrintCameraViewDebug(&titleCamera->mUnk_2c.mUnk_10, line));
+    if (titleCamera->mUnk_2c.mUnk_00 != 0 && titleCamera->mUnk_00 == 1) {
+        IsCameraPathAtEnd(&titleCamera->mUnk_2c);
     }
-    v1 = (s32) a0->mUnk_2c.mUnk_00;
-    if (v1 == 0) {
-        return v1;
+    data = (s32) titleCamera->mUnk_2c.mUnk_00;
+    if (data == 0) {
+        return data;
     }
-    v2 = a0->mUnk_00;
-    if (v2 != 2) {
-        return v2;
+    state = titleCamera->mUnk_00;
+    if (state != 2) {
+        return state;
     }
-    return func_020bac9c(&a0->mUnk_2c);
+    return IsCameraPathAtEnd(&titleCamera->mUnk_2c);
 }
 
-void func_020b86d8(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
-    func_020b777c(&a1->mUnk_00.mPos, &a1->mUnk_00.mTarget, &a0->mUnk_04, a0, &a0->mUnk_02);
+void InitFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fieldCamera) {
+    ComputeOrbitAngles(&fieldCamera->mUnk_00.mPos, &fieldCamera->mUnk_00.mTarget, &angles->mDistance, angles,
+                       &angles->mYaw);
 }
 
-void func_020b83ec(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
-    s32 v1;
-    Vec3 *v2;
-    s32 v3;
-    u32 v4;
-    Vec3 *v5;
-    Vec3 *v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    Vec3 *v9;
-    Vec3 *v10;
-    u32 v11;
-    Vec3 b4;
-    Vec3 b16;
-    Vec3 b28;
+void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct Unk021555f4 *fieldCamera) {
+    s32 keys;
+    Vec3 *flatForward;
+    s32 negatedX;
+    u32 forwardHeld;
+    Vec3 *targetForward;
+    Vec3 *targetBackward;
+    Vec3 *targetSidePlus;
+    Vec3 *targetSideMinus;
+    Vec3 *targetRaise;
+    Vec3 *targetLower;
+    u32 pitch;
+    Vec3 forward;
+    Vec3 side;
+    Vec3 worldUp;
 
-    v1 = gKeyState.mDown;
-    if ((u16) (v1 & 0x100) != 0) {
-        VEC_Subtract(&a1->mUnk_00.mTarget, &a1->mUnk_00.mPos, &b4);
-        v2 = &b4;
-        b4.y = 0;
-        VEC_Normalize(v2, v2);
-        v3 = -b4.x;
-        v4 = (gKeyState.mDown & 0x40) << 0x10;
-        b16.x = b4.z;
-        b16.y = 0;
-        b16.z = v3;
-        b28.x = 0;
-        b28.y = 0x1000;
-        b28.z = 0;
-        if (v4 >> 0x10 != 0) {
-            v5 = &a1->mUnk_00.mTarget;
-            AddScaledVec3(0x400, &b4, v5, v5);
+    keys = gKeyState.mDown;
+    if ((u16) (keys & 0x100) != 0) {
+        VEC_Subtract(&fieldCamera->mUnk_00.mTarget, &fieldCamera->mUnk_00.mPos, &forward);
+        flatForward = &forward;
+        forward.y = 0;
+        VEC_Normalize(flatForward, flatForward);
+        negatedX = -forward.x;
+        forwardHeld = (gKeyState.mDown & 0x40) << 0x10;
+        side.x = forward.z;
+        side.y = 0;
+        side.z = negatedX;
+        worldUp.x = 0;
+        worldUp.y = 0x1000;
+        worldUp.z = 0;
+        if (forwardHeld >> 0x10 != 0) {
+            targetForward = &fieldCamera->mUnk_00.mTarget;
+            AddScaledVec3(0x400, &forward, targetForward, targetForward);
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            v6 = &a1->mUnk_00.mTarget;
-            AddScaledVec3(-0x400, &b4, v6, v6);
+            targetBackward = &fieldCamera->mUnk_00.mTarget;
+            AddScaledVec3(-0x400, &forward, targetBackward, targetBackward);
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            v7 = &a1->mUnk_00.mTarget;
-            AddScaledVec3(0x400, &b16, v7, v7);
+            targetSidePlus = &fieldCamera->mUnk_00.mTarget;
+            AddScaledVec3(0x400, &side, targetSidePlus, targetSidePlus);
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            v8 = &a1->mUnk_00.mTarget;
-            AddScaledVec3(-0x400, &b16, v8, v8);
+            targetSideMinus = &fieldCamera->mUnk_00.mTarget;
+            AddScaledVec3(-0x400, &side, targetSideMinus, targetSideMinus);
         }
         if ((u16) (gKeyState.mDown & 0x400) != 0) {
-            v9 = &a1->mUnk_00.mTarget;
-            AddScaledVec3(0x400, &b28, v9, v9);
+            targetRaise = &fieldCamera->mUnk_00.mTarget;
+            AddScaledVec3(0x400, &worldUp, targetRaise, targetRaise);
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
-            v10 = &a1->mUnk_00.mTarget;
-            AddScaledVec3(-0x400, &b28, v10, v10);
+            targetLower = &fieldCamera->mUnk_00.mTarget;
+            AddScaledVec3(-0x400, &worldUp, targetLower, targetLower);
         }
     } else {
-        if ((u16) (v1 & 0x20) != 0) {
-            a0->mUnk_02 -= 0x100;
+        if ((u16) (keys & 0x20) != 0) {
+            angles->mYaw -= 0x100;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            a0->mUnk_02 += 0x100;
+            angles->mYaw += 0x100;
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            a0->mUnk_00 -= 0x100;
+            angles->mPitch -= 0x100;
         }
         if ((u16) (gKeyState.mDown & 0x40) != 0) {
-            a0->mUnk_00 += 0x100;
+            angles->mPitch += 0x100;
         }
-        if ((u16) (gKeyState.mDown & 0x400) != 0 && (a0->mUnk_04 = a0->mUnk_04 - 0x400) <= 0x1000) {
-            a0->mUnk_04 = 0x1000;
+        if ((u16) (gKeyState.mDown & 0x400) != 0 && (angles->mDistance = angles->mDistance - 0x400) <= 0x1000) {
+            angles->mDistance = 0x1000;
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
-            a0->mUnk_04 += 0x400;
+            angles->mDistance += 0x400;
         }
-        v11 = a0->mUnk_00;
-        if (v11 > 0x3f00 && v11 <= ANGLE_HALF_TURN) {
-            a0->mUnk_00 = 0x3f00;
-        } else if (v11 < 0xc100 && v11 > ANGLE_HALF_TURN) {
-            a0->mUnk_00 = 0xc100;
+        pitch = angles->mPitch;
+        if (pitch > 0x3f00 && pitch <= ANGLE_HALF_TURN) {
+            angles->mPitch = 0x3f00;
+        } else if (pitch < 0xc100 && pitch > ANGLE_HALF_TURN) {
+            angles->mPitch = 0xc100;
         }
     }
-    func_020b780c(&a1->mUnk_00.mPos, &a1->mUnk_00.mTarget, a0->mUnk_04, a0->mUnk_00, a0->mUnk_02);
-    func_020b7674(&a1->mUnk_00.mSide, &a1->mUnk_00.mUp, &a1->mUnk_00.mForward, &a1->mUnk_00.mPos, &a1->mUnk_00.mTarget);
-    a1->mUnk_00.mFovSin = FX_SinCosTable_[0x2aa];
-    a1->mUnk_00.mFovCos = FX_SinCosTable_[0x2ab];
+    ComputeOrbitPos(&fieldCamera->mUnk_00.mPos, &fieldCamera->mUnk_00.mTarget, angles->mDistance, angles->mPitch,
+                    angles->mYaw);
+    ComputeLevelCameraAxes(&fieldCamera->mUnk_00.mSide, &fieldCamera->mUnk_00.mUp, &fieldCamera->mUnk_00.mForward,
+                           &fieldCamera->mUnk_00.mPos, &fieldCamera->mUnk_00.mTarget);
+    fieldCamera->mUnk_00.mFovSin = FX_SinCosTable_[0x2aa];
+    fieldCamera->mUnk_00.mFovCos = FX_SinCosTable_[0x2ab];
 }
 
-void func_020b83e8(void) {}
+void NopPrintFreeCameraDebug(void) {}
 
-s32 func_020b8384(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 EaseValueWithMinStep(s32 value, s32 goal, s32 ratio, s32 minStep) {
+    s32 difference;
+    s32 change;
+    s32 magnitude;
+    s32 distance;
 
-    v1 = a1 - a0;
-    v2 = MUL_FIXED12_ROUNDED_S64(a2, v1);
-    v3 = v2 > 0 ? v2 : -v2;
-    if (v3 <= a3) {
-        v4 = v1 > 0 ? v1 : -v1;
-        if (v4 < a3) {
-            v2 = v1;
+    difference = goal - value;
+    change = MUL_FIXED12_ROUNDED_S64(ratio, difference);
+    magnitude = change > 0 ? change : -change;
+    if (magnitude <= minStep) {
+        distance = difference > 0 ? difference : -difference;
+        if (distance < minStep) {
+            change = difference;
         } else {
-            if (v1 <= 0) {
-                a3 = -a3;
+            if (difference <= 0) {
+                minStep = -minStep;
             }
-            v2 = a3;
+            change = minStep;
         }
     }
-    return a0 + v2;
+    return value + change;
 }
 
-s32 func_020b81d8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    enum { func_020b81d8_enum } v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
+// Value at time on the cubic from value1 to value2, its slopes taken from the outer points.
+s32 InterpolateHermite(s32 value0, s32 value1, s32 value2, s32 value3, s32 time0, s32 time1, s32 time2, s32 time3,
+                       s32 time) {
+    s32 length;
+    s32 ratio;
+    s32 slope1;
+    s32 slope2;
+    enum { func_020b81d8_enum } scale;
+    s32 square;
+    s32 inverseSquare;
+    s32 endFactor;
+    s32 endWeight;
+    s32 startFactor;
+    s32 endTangent;
+    s32 endBasis;
+    s32 startWeight;
+    s32 startTangent;
+    s32 startBasis;
 
-    v1 = a6 - a5;
-    v2 = (a8 - a5 << 0xc) / v1;
-    v3 = a5 == a4 ? 0 : FX_Div(a2 - a0, a6 - a4 << 0xc);
-    v4 = a6 == a7 ? 0 : FX_Div(a3 - a1, a7 - a5 << 0xc);
-    v5 = v1 << 0xc;
-    v6 = MUL_FIXED12_ROUNDED_S64(v2, v2);
-    v7 = MUL_FIXED12_ROUNDED_S64(0x1000 - v2, 0x1000 - v2);
-    v8 = 0x3000 - (v2 << 1);
-    v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
-    v10 = (v2 << 1) + 0x1000;
-    v11 = MUL_FIXED12_ROUNDED_S64(v4, v5);
-    v12 = -MUL_FIXED12_ROUNDED_S64(v6, 0x1000 - v2);
-    v13 = MUL_FIXED12_ROUNDED_S64(v10, v7);
-    v14 = MUL_FIXED12_ROUNDED_S64(v3, v5);
-    v15 = MUL_FIXED12_ROUNDED_S64(v2, v7);
-    return MUL_FIXED12_ROUNDED_S64(a2, v9) +
-           (MUL_FIXED12_ROUNDED_S64(v11, v12) + (MUL_FIXED12_ROUNDED_S64(a1, v13) + MUL_FIXED12_ROUNDED_S64(v14, v15)));
+    length = time2 - time1;
+    ratio = (time - time1 << 0xc) / length;
+    slope1 = time1 == time0 ? 0 : FX_Div(value2 - value0, time2 - time0 << 0xc);
+    slope2 = time2 == time3 ? 0 : FX_Div(value3 - value1, time3 - time1 << 0xc);
+    scale = length << 0xc;
+    square = MUL_FIXED12_ROUNDED_S64(ratio, ratio);
+    inverseSquare = MUL_FIXED12_ROUNDED_S64(0x1000 - ratio, 0x1000 - ratio);
+    endFactor = 0x3000 - (ratio << 1);
+    endWeight = MUL_FIXED12_ROUNDED_S64(square, endFactor);
+    startFactor = (ratio << 1) + 0x1000;
+    endTangent = MUL_FIXED12_ROUNDED_S64(slope2, scale);
+    endBasis = -MUL_FIXED12_ROUNDED_S64(square, 0x1000 - ratio);
+    startWeight = MUL_FIXED12_ROUNDED_S64(startFactor, inverseSquare);
+    startTangent = MUL_FIXED12_ROUNDED_S64(slope1, scale);
+    startBasis = MUL_FIXED12_ROUNDED_S64(ratio, inverseSquare);
+    return MUL_FIXED12_ROUNDED_S64(value2, endWeight) +
+           (MUL_FIXED12_ROUNDED_S64(endTangent, endBasis) +
+            (MUL_FIXED12_ROUNDED_S64(value1, startWeight) + MUL_FIXED12_ROUNDED_S64(startTangent, startBasis)));
 }
