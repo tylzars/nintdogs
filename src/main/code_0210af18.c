@@ -8,7 +8,7 @@
 #include "main/code_020ed8a0.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 void InitMessageTestScene(struct MessageTestScene *scene) {
     scene->mFadeFrames = 0;

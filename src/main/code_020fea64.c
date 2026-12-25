@@ -7,7 +7,7 @@
 #include "main/code_020f48ec.h"
 #include "main/code_020f94a4.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_02101448.h"
 
 BOOL IsConsoleHeapRecorded(void) {

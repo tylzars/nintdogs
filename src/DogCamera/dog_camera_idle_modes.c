@@ -5,7 +5,7 @@
 #include "main/code_02113334.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "DogCamera/camera_dog_search.h"
 
 #define DOG_CAMERA_IDLE_FRAME_COUNT 0x4b0

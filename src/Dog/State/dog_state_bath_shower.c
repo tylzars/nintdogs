@@ -1,5 +1,5 @@
 #include "Dog/State/dog_state_bath_shower.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "vector_add_subtract_dot.h"
 #include "fixed_divide_and_inverse.h"
 #include "itcm/code_01ff8058.h"
@@ -7,7 +7,7 @@
 #include "Dog/Choice/dog_bath_state_choice.h"
 #include "Camera/field_camera_control.h"
 #include "global_camera_base_transform.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "code_02006fd8.h"
 
 static inline void SetDogLookTargetOffset_inline(struct DogObject *dog, s32 factor, Vec3 *axis, Vec3 *base) {

@@ -2,12 +2,12 @@
 #include "Dog/Choice/dog_item_state_choice.h"
 #include "Dog/State/dog_state_at_item.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "Camera/field_camera_control.h"
 #include "code_02006fd8.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 
 static inline void FollowDogCatchItem_inline(struct DogObject *dog, s32 walkFlags) {
     struct ItemObject *item;

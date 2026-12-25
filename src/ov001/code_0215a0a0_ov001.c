@@ -17,7 +17,7 @@
 #include "ov001/code_0215ae1c.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "vram_bank_assign.h"
 #include "background_character_loading.h"
 #include "main/code_020fbde0.h"

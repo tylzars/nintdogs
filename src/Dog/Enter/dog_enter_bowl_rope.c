@@ -1,10 +1,10 @@
 #include "Dog/Enter/dog_enter_bowl_rope.h"
 #include "Dog/Enter/dog_enter_item_play.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
 #include "code_02006fd8.h"
 

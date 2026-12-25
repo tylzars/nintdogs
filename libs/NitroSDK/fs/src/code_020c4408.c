@@ -16,7 +16,7 @@
 #include "main/code_020a8df4.h"
 #include "main/code_020c9180.h"
 #include "main/code_0211a140.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_02118a30.h"
 #include "code_020a60fc.h"
 

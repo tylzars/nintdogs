@@ -10,7 +10,7 @@
 #include "Camera/show_and_meet_cameras.h"
 #include "code_020c4038.h"
 #include "main/code_020d8594.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_02118a30.h"
 
 void BouncePotOffWall(struct ItemObject *item, Vec3 *normal) {

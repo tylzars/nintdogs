@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Dog/State/dog_state_pose_changes.h"
 
 struct DogObject;

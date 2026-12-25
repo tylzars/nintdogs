@@ -24,12 +24,12 @@
 #include "fixed_arctangent_radians.h"
 #include "sin_cos_table.h"
 #include "itcm/code_01ffe698.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 #include "Camera/field_camera_control.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020a60fc.h"
 #include "vector_add_subtract_dot.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "Camera/show_and_meet_cameras.h"
 
 // flight modes of a disc: DiscWork.mFlightMode

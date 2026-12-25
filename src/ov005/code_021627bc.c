@@ -1,7 +1,7 @@
 #include "ov005/code_021627bc.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Camera/show_and_meet_cameras.h"
 #include "bounded_string_print.h"

@@ -1,4 +1,4 @@
-#include "main/data_02130fb0.h"
+#include "Field/field_table.h"
 
 const struct FieldTableEntry gFieldTable[32] = {
     {0x5aa, "Fld_Room1", "Fld_Room1_vr", "Fld_Room1", NULL, 0x13000, 0, 0, 0},

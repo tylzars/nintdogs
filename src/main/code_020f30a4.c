@@ -7,9 +7,9 @@
 #include "main/code_020f3ca0.h"
 #include "main/code_020f48ec.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_0208e824.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 
 // Frames the wireless cell keeps showing after a signal
 #define KEEP_WIRELESS_CELL_FRAMES 0x258

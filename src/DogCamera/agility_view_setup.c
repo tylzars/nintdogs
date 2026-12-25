@@ -1,5 +1,5 @@
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "vector_multiply_add.h"
 #include "Camera/field_camera_control.h"
 #include "DogCamera/camera_dog_search.h"

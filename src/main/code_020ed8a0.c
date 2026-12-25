@@ -9,8 +9,8 @@
 #include "registers.h"
 #include "tick_counter_timer_reservation.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_020ec610.h"
+#include "Field/field_state_control.h"
+#include "Field/field_info_states.h"
 #include "main/code_020fbde0.h"
 #include "main/code_02101448.h"
 

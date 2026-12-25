@@ -1,7 +1,7 @@
 #pragma once
 
 #include "main/code_020d8594.h"
-#include "main/code_020dbb00.h"
+#include "Field/field_mode_work.h"
 
 struct DogObject;
 struct ItemObject;

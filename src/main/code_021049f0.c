@@ -2,7 +2,7 @@
 #include "main/code_02104ec4.h"
 #include "registers.h"
 #include "main/code_020ee564.h"
-#include "main/code_020ec610.h"
+#include "Field/field_info_states.h"
 #include "main/code_020fbde0.h"
 
 struct PanelHandlers gShowerModePanelHandlers = {

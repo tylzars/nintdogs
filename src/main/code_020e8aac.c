@@ -1,10 +1,10 @@
 #include "main/code_020e8aac.h"
 #include "code_02002e40.h"
 #include "code_020033f8.h"
-#include "main/code_020d5bfc.h"
+#include "Field/field_frame_loop.h"
 #include "main/code_020d8594.h"
 #include "main/code_020e5504.h"
-#include "main/code_020ec610.h"
+#include "Field/field_info_states.h"
 #include "main/code_020c8c80.h"
 #include "main/code_020cf19c.h"
 

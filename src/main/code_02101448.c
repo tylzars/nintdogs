@@ -13,7 +13,7 @@
 #include "main/code_020ed8a0.h"
 #include "main/code_020f48ec.h"
 #include "Dog/dog_anim_buffer_pool.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020ee564.h"
 #include "layout_label_position.h"
 #include "main/code_020ff42c.h"

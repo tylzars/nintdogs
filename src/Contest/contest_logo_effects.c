@@ -4,7 +4,7 @@
 #include "Contest/contest_logo_and_end.h"
 #include "tick_counter_timer_reservation.h"
 #include "sin_cos_table.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 
 void NopCompeLogoTaskCallback(void) {}
 

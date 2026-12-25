@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020ec1ec.h"
+#include "Field/tutorial_start_states.h"
 
 struct DigitalClock {
     /* 00 */ s32 mUnk_00;

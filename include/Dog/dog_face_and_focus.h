@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_020dc074.h"
+#include "Field/field_state_control.h"
+#include "Field/field_items_and_touch.h"
 
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps);
 BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 mouthRange, u16 mouthBase);

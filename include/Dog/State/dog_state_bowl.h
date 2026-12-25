@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 
 void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altDrift);
 void UpdateDogBowlEatA(struct DogObject *dog);

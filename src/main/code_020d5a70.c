@@ -1,5 +1,5 @@
 #include "main/code_020d5a70.h"
-#include "main/code_020d5bfc.h"
+#include "Field/field_frame_loop.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 #include "code_020039b8.h"

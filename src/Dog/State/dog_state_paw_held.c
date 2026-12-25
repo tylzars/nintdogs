@@ -1,5 +1,5 @@
 #include "Dog/State/dog_state_paw_held.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "vector_add_subtract_dot.h"
 #include "Dog/State/dog_state_settle_sitting.h"
 #include "Dog/State/dog_state_give_paw.h"

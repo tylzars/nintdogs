@@ -5,8 +5,8 @@
 #include "code_020a7924.h"
 #include "code_020a7ea0.h"
 #include "code_020af930.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_020dc074.h"
+#include "Field/field_state_control.h"
+#include "Field/field_items_and_touch.h"
 
 static inline BOOL PushOutOfSphere_inline(Vec3 *center, Vec3 *point, s32 radius, Vec3 *push) {
     s32 diffY;

@@ -2,7 +2,7 @@
 #include "DogCamera/camera_orbit.h"
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_requests.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020a60fc.h"
 #include "Camera/camera_editor.h"
 

@@ -3,13 +3,13 @@
 #include "Dog/State/dog_state_rope_item.h"
 #include "registers.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_02111ea4.h"
-#include "main/code_020dc7dc.h"
+#include "Field/time_of_day_light.h"
+#include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
 #include "Camera/field_camera_control.h"
 #include "code_02080f80.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 
 static inline void CreateDogBowlEmitter_inline(struct DogObject *dog, s32 resource) {
     CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, resource,

@@ -6,9 +6,9 @@
 #include "code_020bc788.h"
 #include "code_020a6ff8.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020a60fc.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 
 void UpdateCaughtStringToy(struct ItemObject *item) {
     struct PointChain *chain;

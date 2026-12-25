@@ -2,7 +2,7 @@
 #include "DogCamera/item_state_camera.h"
 #include "DogCamera/dog_camera_idle_modes.h"
 #include "code_020a60fc.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 void RequestItemCategoryCamera(struct DogCamera *camera) {
     s32 category;

@@ -1,9 +1,9 @@
 #include "Dog/Choice/dog_bath_state_choice.h"
 #include "Dog/dog_shower_touch_track.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "ov005/code_02164100.h"
 #include "global_camera_base_transform.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 
 BOOL SetDogStateByTouchPoint(struct DogObject *dog, BOOL testHeld) {
     s32 side;

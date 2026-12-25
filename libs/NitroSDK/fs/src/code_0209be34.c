@@ -12,7 +12,7 @@
 #include "main/code_0211a420.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 // which held quantity repeat is running
 #define SHOP_REPEAT_NONE 0
 #define SHOP_REPEAT_ADD_TEN 2

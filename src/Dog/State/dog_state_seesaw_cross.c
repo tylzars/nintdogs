@@ -6,7 +6,7 @@
 #include "Contest/agility_run_control.h"
 #include "Contest/agility_seesaw.h"
 #include "sin_cos_table.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_02006fd8.h"
 
 static inline void StartSeesawPace_inline(struct DogObject *dog, s32 pace) {

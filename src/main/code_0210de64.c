@@ -7,8 +7,8 @@
 #include "code_020b1bec.h"
 #include "main/code_0210e47c.h"
 #include "main/code_0210e4ac.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_02111ea4.h"
+#include "Field/field_state_control.h"
+#include "Field/time_of_day_light.h"
 #include "code_020a60fc.h"
 #include "code_02080f80.h"
 

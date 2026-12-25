@@ -1,10 +1,10 @@
 #include "Dog/dog_shower_touch_track.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "itcm/code_01ff8058.h"
 #include "Dog/Choice/dog_bath_state_choice.h"
 #include "ov005/code_02164100.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 
 void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     struct ItemObject *item;

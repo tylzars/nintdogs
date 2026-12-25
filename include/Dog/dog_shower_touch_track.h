@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020a60fc.h"
 
 void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale);

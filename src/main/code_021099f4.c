@@ -4,7 +4,7 @@
 #include "main/code_020ff0dc.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
-#include "main/code_020ec610.h"
+#include "Field/field_info_states.h"
 
 #define TITLE_STATE_SLIDE 0
 #define TITLE_STATE_BLEND 1

@@ -8,9 +8,9 @@
 #include "tick_counter_timer_reservation.h"
 #include "fixed_divide_and_inverse.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_02111ea4.h"
-#include "main/code_020dc074.h"
+#include "Field/field_state_control.h"
+#include "Field/time_of_day_light.h"
+#include "Field/field_items_and_touch.h"
 #include "code_02080f80.h"
 
 const s32 gRoadSceneryScrollRates[3] = {0x19a, 0x214, 0};

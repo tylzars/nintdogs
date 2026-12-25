@@ -9,11 +9,11 @@
 #include "Contest/contest_panel_cues.h"
 #include "sin_cos_table.h"
 #include "particle_child_scale_anim.h"
-#include "main/code_020d6808.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_02111ea4.h"
+#include "Field/field_loading.h"
+#include "Field/field_state_control.h"
+#include "Field/time_of_day_light.h"
 #include "code_02006fd8.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "code_02080f80.h"
 
 s8 gAgilityObstacleSkills[8] = {0, 0, 0, 1, 2, 3, 0, 0};

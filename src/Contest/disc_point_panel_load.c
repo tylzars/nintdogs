@@ -1,12 +1,12 @@
 #include "Contest/disc_point_panel_load.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "Contest/disc_point_panel.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_02103240.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020d8594.h"
-#include "main/code_020dbb00.h"
-#include "main/code_020ec610.h"
+#include "Field/field_mode_work.h"
+#include "Field/field_info_states.h"
 
 void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint) {
     NNSG2dBinaryFileHeader *rects;

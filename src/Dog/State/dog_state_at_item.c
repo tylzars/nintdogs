@@ -3,12 +3,12 @@
 #include "Dog/State/dog_state_bowl.h"
 #include "itcm/code_01ff8058.h"
 #include "Dog/Choice/dog_pose_end_choice.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
 #include "Camera/field_camera_control.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Dog/State/dog_state_spot_bring.h"
 
 void UpdateDogEatTreat(struct DogObject *dog) {

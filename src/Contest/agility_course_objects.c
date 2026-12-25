@@ -6,7 +6,7 @@
 #include "Contest/agility_tunnel_obstacle.h"
 #include "code_020033f8.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Dog/State/dog_state_pose_changes.h"
 #include "Dog/dog_archive_streaming.h"
 

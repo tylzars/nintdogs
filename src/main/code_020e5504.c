@@ -2,8 +2,8 @@
 #include "code_020033f8.h"
 #include "mac_address_getter.h"
 #include "main/code_020e8aac.h"
-#include "main/code_020dbb00.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_mode_work.h"
+#include "Field/field_state_control.h"
 #include "main/code_020e4f5c.h"
 
 #define NET_PLAY_WORK_RUNNING 0xe00

@@ -5,7 +5,7 @@
 #include "code_020a7924.h"
 #include "code_020b1bec.h"
 #include "fixed_divide_and_inverse.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020af390.h"
 
 s32 gRopeMinSpeed = 0x19a;

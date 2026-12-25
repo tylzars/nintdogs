@@ -15,7 +15,7 @@
 #include "main/code_020f94a4.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "vram_bank_assign.h"
 #include "code_02006a20.h"
 

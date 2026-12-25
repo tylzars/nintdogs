@@ -20,7 +20,7 @@
 #include "registers.h"
 #include "main/code_02097cdc.h"
 #include "Dog/dog_animation_sound_tracks.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 struct WaveData *gVoiceWave;
 struct ItemSoundWork gItemSoundWork;

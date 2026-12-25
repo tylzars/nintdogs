@@ -1,10 +1,10 @@
 #include "Dog/State/dog_state_piano_queue.h"
 #include "registers.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "Camera/field_camera_control.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 
 u16 gDogKindHoldFrameCounts[10] = {0xb4, 0xb4, 0x3c, 0x78, 0x3c, 0xf0, 0xf0, 0xb4, 0xb4, 0};
 u16 gDogItemWaitDelayFrames[10] = {0xf0, 0x12c, 0x3c, 0xb4, 0x78, 0xf0, 0xf0, 0xb4, 0xb4, 0};

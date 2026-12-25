@@ -9,11 +9,11 @@
 #include "main/code_020f3ca0.h"
 #include "main/code_0211a420.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020d8594.h"
-#include "main/code_020dbb00.h"
+#include "Field/field_mode_work.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_02101448.h"
 
 void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {

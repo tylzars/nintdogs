@@ -5,7 +5,7 @@
 #include "Dog/dog_music_cue_actions.h"
 #include "code_02094d9c.h"
 #include "Camera/field_camera_control.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 static inline void RequestAllDogsEvent_inline(s32 eventKind) {
     s16 dogIndex;

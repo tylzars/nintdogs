@@ -1,9 +1,9 @@
 #include "Dog/State/dog_state_idle_anims.h"
 #include "Dog/Choice/dog_pose_end_choice.h"
 #include "Dog/State/dog_state_piano_queue.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 #include "code_02080f80.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 
 static inline BOOL TryDogSubPoseAction_inline(struct DogObject *dog, s32 subPose) {
     BOOL isDoingTrick;

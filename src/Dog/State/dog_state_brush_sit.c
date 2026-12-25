@@ -4,7 +4,7 @@
 #include "Dog/Choice/dog_brush_state_choice.h"
 #include "ov005/code_02164b18.h"
 #include "Camera/field_camera_control.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "code_02006fd8.h"
 
 void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale, Vec3 *point2, s32 radiusScale2) {

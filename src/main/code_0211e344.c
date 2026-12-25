@@ -17,7 +17,7 @@
 #include "main/code_020ee564.h"
 #include "vram_transfer_queue.h"
 #include "Dog/dog_anim_buffer_pool.h"
-#include "main/code_020ec610.h"
+#include "Field/field_info_states.h"
 #include "main/code_020ff42c.h"
 
 #define OWNER_INFO_CHOICE_ICON 0

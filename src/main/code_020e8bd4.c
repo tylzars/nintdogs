@@ -2,7 +2,7 @@
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d2aa8.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_020e8aac.h"
 #include "main/code_020f94a4.h"
 #include "main/code_0210a4f4.h"

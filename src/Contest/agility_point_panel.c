@@ -3,9 +3,9 @@
 #include "main/code_020ff0dc.h"
 #include "Contest/agility_point_panel_close.h"
 #include "Contest/agility_obstacle_lookups.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_020ee564.h"
-#include "main/code_020ec610.h"
+#include "Field/field_info_states.h"
 
 struct PanelHandlers gAgPointHandlers = {InitAgPoint,      AdvanceAgPoint,     SetupAgPointMain,  AdvanceAgPointMain,
                                          SetupAgPointOpen, AdvanceAgPointOpen, SetupAgPointClose, AdvanceAgPointClose};

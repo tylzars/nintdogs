@@ -13,7 +13,7 @@
 #include "main/code_02102e30.h"
 #include "main/code_0211fdb4.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_0211b514.h"
 #include "main/code_020ff42c.h"
 

@@ -1,6 +1,6 @@
 #include "ov004/code_0216caec.h"
 #include "code_02007344.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
@@ -11,11 +11,11 @@
 #include "itcm/code_01ffde40.h"
 #include "main/code_02115084.h"
 #include "ov004/code_0216c22c.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "ov004/code_0216d79c.h"
 #include "global_camera_base_transform.h"
 #include "code_020a6ff8.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "code_02006a20.h"
 
 static inline BOOL TryNormalizeLeadVec3(Vec3 *vec) {

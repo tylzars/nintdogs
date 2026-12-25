@@ -13,10 +13,10 @@
 #include "main/code_020c8354.h"
 #include "main/code_0210d5dc.h"
 #include "main/code_0210f100.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_02111ea4.h"
+#include "Field/field_state_control.h"
+#include "Field/time_of_day_light.h"
 #include "global_camera_base_transform.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "code_02080f80.h"
 
 s16 gBubbleBurstScale;

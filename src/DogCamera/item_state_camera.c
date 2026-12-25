@@ -9,7 +9,7 @@
 #include "Camera/camera_editor_view.h"
 #include "main/code_020c6858.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_02006fd8.h"
 
 s32 gItemStateCameraHoldTimer = -2;

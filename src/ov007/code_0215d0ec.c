@@ -24,7 +24,7 @@
 #include "ov007/code_0215c0c0.h"
 #include "ov007/code_0215da98.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "vram_bank_assign.h"
 #include "code_02002e40.h"
 #include "main/code_020c8c80.h"

@@ -2,7 +2,7 @@
 #include "Dog/State/dog_state_piano_queue.h"
 #include "code_020aa218.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
 #include "Camera/field_camera_control.h"

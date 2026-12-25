@@ -2,7 +2,7 @@
 #include "code_020033f8.h"
 #include "code_0200615c.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Camera/camera_spline_math.h"
 #include "main/code_020d8594.h"
 #include "Camera/title_and_free_camera.h"

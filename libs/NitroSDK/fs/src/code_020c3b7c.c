@@ -6,9 +6,9 @@
 #include "code_020b0e44.h"
 #include "code_020c4038.h"
 #include "main/code_020ce6d0.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 #include "main/code_02118a30.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 
 s32 gPotBreakVelocity;
 

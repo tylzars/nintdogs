@@ -7,10 +7,10 @@
 #include "ov005/code_02165944.h"
 #include "DogCamera/camera_dog_search.h"
 #include "vector_distance.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 #include "Camera/field_camera_control.h"
 #include "ov005/code_02164b18.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "Camera/show_and_meet_cameras.h"
 #include "code_02080f80.h"
 

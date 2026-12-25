@@ -11,7 +11,7 @@
 #include "main/data_021317a8.h"
 #include "sin_cos_table.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_020ee564.h"
 #include "main/code_02117310.h"
 #include "code_020a7924.h"

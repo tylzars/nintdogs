@@ -7,7 +7,7 @@
 #include "DogCamera/item_state_camera.h"
 #include "DogCamera/disc_contest_camera.h"
 #include "Camera/item_holder_camera.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020a60fc.h"
 
 void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) {

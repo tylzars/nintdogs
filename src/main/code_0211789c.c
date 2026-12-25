@@ -9,7 +9,7 @@
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_0211800c.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "Camera/field_camera_control.h"
 #include "global_camera_base_transform.h"
 

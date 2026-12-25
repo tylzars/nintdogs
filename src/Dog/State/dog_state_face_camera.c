@@ -8,7 +8,7 @@
 #include "fixed_arctangent.h"
 #include "sin_cos_table.h"
 #include "Dog/State/dog_state_idle_anims.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Camera/field_camera_control.h"
 
 void UpdateDogWatchFocusDogState(struct DogObject *dog, s32 watchMode) {

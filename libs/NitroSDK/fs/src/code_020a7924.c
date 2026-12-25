@@ -1,6 +1,6 @@
 #include "code_020a60fc.h"
 #include "code_020a6ff8.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 
 void NopItem(void) {}
 

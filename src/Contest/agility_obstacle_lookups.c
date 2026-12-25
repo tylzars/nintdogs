@@ -1,6 +1,6 @@
 #include "Contest/agility_obstacle_lookups.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "particle_child_scale_anim.h"
 #include "code_02080f80.h"

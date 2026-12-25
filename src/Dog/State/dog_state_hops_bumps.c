@@ -4,7 +4,7 @@
 #include "Dog/Enter/dog_enter_pair_action.h"
 #include "Dog/Choice/dog_touch_state_choice.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 
 static inline void LookAtOtherDog_inline(struct DogObject *dog) {
     struct DogObject *otherDog;

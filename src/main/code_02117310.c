@@ -14,7 +14,7 @@
 #include "main/code_020d44f4.h"
 #include "Contest/disc_end_panel.h"
 #include "code_0208cc84.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_0208c3e0.h"
 
 static inline s32 GetRecordSliderX(const struct RecordPlayer *player) {

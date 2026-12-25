@@ -7,7 +7,7 @@
 #include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_02101448.h"
 
 u16 gMapButtonCells4[2] = {4, 0xffff};

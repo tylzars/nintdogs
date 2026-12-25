@@ -1,7 +1,7 @@
 #include "Contest/dog_show_cues.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020d8594.h"
 
 void StartDogShowHoldRound(s32 trick, s32 seconds) {

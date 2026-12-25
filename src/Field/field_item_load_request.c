@@ -1,4 +1,4 @@
-#include "main/code_020df848.h"
+#include "Field/field_item_load_request.h"
 #include "Dog/dog_manager_and_behavior.h"
 
 u16 *GetFieldDogNameInsert(s32 tag, s32 variant) {

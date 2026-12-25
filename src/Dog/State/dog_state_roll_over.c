@@ -3,7 +3,7 @@
 #include "itcm/code_01ff8058.h"
 #include "Dog/Choice/dog_pose_end_choice.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
 
 // Runs one frame of a pose state and says whether it changed the state.

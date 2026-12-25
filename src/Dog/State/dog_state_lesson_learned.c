@@ -2,8 +2,8 @@
 #include "Camera/field_camera_creation.h"
 #include "main/code_020ea53c.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_020dc074.h"
+#include "Field/field_state_control.h"
+#include "Field/field_items_and_touch.h"
 
 BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 twistAngle) {
     BOOL done;

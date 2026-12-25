@@ -1,5 +1,5 @@
 #include "Dog/State/dog_state_step_call.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Dog/State/dog_state_beside_start.h"
 #include "Dog/Choice/dog_step_call_choice.h"
 

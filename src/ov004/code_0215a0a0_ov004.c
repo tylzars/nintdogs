@@ -8,7 +8,7 @@
 #include "character_data_unpack.h"
 #include "palette_block_lookup.h"
 #include "Dog/dog_archive_streaming.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 #include "tick_counter_timer_reservation.h"
@@ -23,7 +23,7 @@
 #include "main/code_0211a140.h"
 #include "Dog/Enter/dog_enter_walk_meet.h"
 #include "main/code_020fbde0.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_020e5984.h"
 #define WALK_MAP_STATE_DRAW 0
 #define WALK_MAP_STATE_PAGE_SCROLL 1

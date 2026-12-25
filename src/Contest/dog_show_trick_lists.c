@@ -6,7 +6,7 @@
 #include "Contest/dog_show_cues.h"
 #include "Contest/contest_panel_cues.h"
 #include "tick_counter_timer_reservation.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "code_02002e40.h"
 
 const struct RoundInfo gDogShowRounds[5] = {

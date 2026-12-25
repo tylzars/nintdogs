@@ -8,11 +8,11 @@
 #include "main/code_020ff0dc.h"
 #include "registers.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020d8594.h"
-#include "main/code_020dbb00.h"
+#include "Field/field_mode_work.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_02101448.h"
 
 #define KENNEL_TOP_STATE_FADE_CELL_2 0

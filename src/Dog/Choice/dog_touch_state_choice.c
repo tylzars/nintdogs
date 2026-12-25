@@ -1,10 +1,10 @@
 #include "Dog/Choice/dog_touch_state_choice.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "vector_add_subtract_dot.h"
 #include "Camera/field_camera_control.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 static inline s32 GetDogTouchSide_inline(struct DogObject *dog) {
     Vec3 touchPos = gFieldControl->mTouchPos;

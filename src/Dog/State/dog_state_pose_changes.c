@@ -1,5 +1,5 @@
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_02115084.h"
 #include "Dog/State/dog_state_piano_queue.h"
@@ -9,11 +9,11 @@
 #include "matrix_3x3_concat.h"
 #include "sin_cos_table.h"
 #include "itcm/code_01ffe698.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_020ee564.h"
 #include "code_020a60fc.h"
 #include "code_020a6ff8.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 
 static inline s32 PickDogHeadShakeOrWaitSubAnim_inline(struct DogObject *dog) {
     switch (dog->mAnimIds[1]) {

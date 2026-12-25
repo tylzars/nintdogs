@@ -3,7 +3,7 @@
 #include "code_020aa218.h"
 #include "Dog/Enter/dog_enter_idle_circling.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"
 #include "code_02006fd8.h"
 

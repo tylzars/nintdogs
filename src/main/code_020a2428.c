@@ -12,13 +12,13 @@
 #include "code_0208e824.h"
 #include "main/code_020d0928.h"
 #include "main/code_020d2aa8.h"
-#include "main/code_020d5bfc.h"
+#include "Field/field_frame_loop.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020d8594.h"
-#include "main/code_020dbb00.h"
+#include "Field/field_mode_work.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 struct SceneHandlers gHotelSelectSceneHandlers = {0,
                                                   'lSct',

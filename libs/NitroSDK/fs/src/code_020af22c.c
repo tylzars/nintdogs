@@ -5,7 +5,7 @@
 #include "code_020a7924.h"
 #include "code_020a7ea0.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020af390.h"
 #include "global_camera_base_transform.h"
 

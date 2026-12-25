@@ -13,7 +13,7 @@
 #include "main/code_020d4d94.h"
 #include "main/code_020ee564.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_020c8c80.h"
 
 #define OPTION_SYSTEM_EXIT_SAVE 0

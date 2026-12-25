@@ -17,7 +17,7 @@
 #include "card_rom_backup_access.h"
 #include "sound_capture_reverb.h"
 #include "sound_heap_load_state.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_0208c3e0.h"
 
 NNSSndArc gSoundArc;

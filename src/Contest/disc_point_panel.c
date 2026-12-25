@@ -1,11 +1,11 @@
 #include "Contest/disc_point_panel.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "Contest/disc_point_panel_load.h"
 #include "main/code_02102570.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020d8594.h"
-#include "main/code_020dbb00.h"
-#include "main/code_020ec610.h"
+#include "Field/field_mode_work.h"
+#include "Field/field_info_states.h"
 
 struct PanelHandlers gDcPointPanelHandlers = {
     InitDcPointPanel,         NopAdvanceDcPointPanel,  NopSetupDcPointPanelMain,  AdvanceDcPointPanelMain,

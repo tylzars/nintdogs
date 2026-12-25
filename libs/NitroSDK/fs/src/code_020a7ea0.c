@@ -10,7 +10,7 @@
 #include "code_020a8a94.h"
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 struct UpAxis gUpAxis = {{0, 0x1000, 0}};
 

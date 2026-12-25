@@ -6,10 +6,10 @@
 #include "main/code_020f94a4.h"
 #include "Contest/dog_show_trick_result.h"
 #include "main/code_020ee564.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020e5be4.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020a60fc.h"
 #include "Contest/dog_show_cues.h"
 

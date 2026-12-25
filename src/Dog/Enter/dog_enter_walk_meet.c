@@ -2,7 +2,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_021247cc.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020a60fc.h"
 #include "code_02006fd8.h"
 

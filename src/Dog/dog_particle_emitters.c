@@ -3,8 +3,8 @@
 #include "Camera/field_camera_creation.h"
 #include "fixed_divide_and_inverse.h"
 #include "particle_draw_vram_alloc.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_02111ea4.h"
+#include "Field/field_state_control.h"
+#include "Field/time_of_day_light.h"
 #include "global_camera_base_transform.h"
 #include "code_02080f80.h"
 #define DOG_EMITTER_SLOT_COUNT 7

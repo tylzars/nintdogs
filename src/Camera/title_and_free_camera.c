@@ -10,7 +10,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c6858.h"
 #include "sin_cos_table.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 #define TITLE_CAMERA_STATE_WAIT 0
 #define TITLE_CAMERA_STATE_FIRST_PATH 1

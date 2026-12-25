@@ -3,7 +3,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_02114674.h"
 #include "main/data_02132260.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 #include "code_020a7924.h"
 #include "code_020a6ff8.h"
 #define WORN_ACCE_NONE 0

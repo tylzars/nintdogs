@@ -9,7 +9,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020ee564.h"
 #include "layout_label_position.h"
-#include "main/code_020ec610.h"
+#include "Field/field_info_states.h"
 #include "main/code_020fbde0.h"
 
 u16 gClockThirdNoDogCells[2] = {2, 0xffff};

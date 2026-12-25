@@ -3,7 +3,7 @@
 #include "main/code_02101448.h"
 #include "main/code_020a2428.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 void NopHotelSelectSceneBeforeTransfer(void) {}
 

@@ -8,7 +8,7 @@
 #include "code_020af930.h"
 #include "code_020b182c.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020a60fc.h"
 
 static inline s32 NormalizeBounceAxis_inline(Vec3 *vec, Vec3 *out) {

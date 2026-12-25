@@ -17,14 +17,14 @@
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02163980.h"
 #include "particle_child_scale_anim.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_02111ea4.h"
+#include "Field/field_state_control.h"
+#include "Field/time_of_day_light.h"
 #include "Camera/field_camera_control.h"
 #include "model_draw_single_shape.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "Camera/show_and_meet_cameras.h"
 #include "code_02080f80.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 
 const u8 gShowerWaterInName[16] = "shwater_in";
 const u8 gShowerWaterOutName[16] = "shwater_out";

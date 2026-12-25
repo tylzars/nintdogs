@@ -4,10 +4,10 @@
 #include "code_020a60fc.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_020c9180.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 #include "main/code_02112af0.h"
 #include "main/data_0212c05c.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 #define ITEM_FREE_FRAMES_MAX 0xea60
 #define ITEM_CONTACT_FRAMES 0x32

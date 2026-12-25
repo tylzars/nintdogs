@@ -5,7 +5,7 @@
 #include "main/code_020ff0dc.h"
 #include "code_0209f674.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     s32 group;

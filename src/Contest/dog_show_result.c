@@ -11,7 +11,7 @@
 #include "main/code_020f83fc.h"
 #include "Contest/dog_show_cues.h"
 #include "Contest/contest_panel_cues.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_020fadd4.h"
 
 static inline s16 SumJudgePoints_inline(struct DogShowModeWork *work, s16 judge) {

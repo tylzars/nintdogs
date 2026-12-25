@@ -6,7 +6,7 @@
 #include "Dog/dog_music_cue_reactions.h"
 #include "card_rom_backup_access.h"
 #include "data_0213cf48.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_02089c24.h"
 #include "code_02090d30.h"
 

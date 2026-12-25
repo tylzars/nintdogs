@@ -12,7 +12,7 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 #define TRICK_LIST_NO_ROW (-1)
 

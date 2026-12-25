@@ -7,7 +7,7 @@
 #include "Dog/State/dog_state_idle_anims.h"
 #include "Dog/State/dog_state_spot_bring.h"
 #include "global_camera_base_transform.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 s8 gDogLookModesByCondition[8] = {7, 7, 7, 7, 4, 4, 0, 0};
 

@@ -8,7 +8,7 @@
 #include "main/code_020fe530.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 u16 gKeyboardText[28] = {
     0xff1f, 0xff1f, 0xff1f, 0xff1f, 0xff1f, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,

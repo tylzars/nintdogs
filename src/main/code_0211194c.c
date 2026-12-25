@@ -11,7 +11,7 @@
 #include "code_020c4038.h"
 #include "main/code_0211a140.h"
 #include "main/code_02118a30.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 
 void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct ItemPhysicsWork *work;

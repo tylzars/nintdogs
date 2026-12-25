@@ -8,7 +8,7 @@
 #include "main/code_0210e4ac.h"
 #include "tick_counter_timer_reservation.h"
 #include "main/data_021479ec.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_020a60fc.h"
 
 #define ITEM_LOAD_IDLE 0

@@ -15,10 +15,10 @@
 #include "registers.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "main/code_020c8c80.h"
 #include "main/code_020cd9f0.h"
-#include "main/code_020ec610.h"
+#include "Field/field_info_states.h"
 #include "main/code_020ff42c.h"
 
 struct SceneHandlers gFriendInfoSceneHandlers = {0,

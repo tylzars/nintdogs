@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_agility.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "code_02006fd8.h"
 

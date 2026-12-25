@@ -3,12 +3,12 @@
 #include "Dog/dog_chase_start_end.h"
 #include "itcm/code_01ff8058.h"
 #include "code_020af390.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 #include "Camera/field_camera_control.h"
 #include "code_02006fd8.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 
 void UpdateDogCatchBringRun(struct DogObject *dog) {
     struct ItemObject *item;

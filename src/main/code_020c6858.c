@@ -9,7 +9,7 @@
 #include "file_read_calls.h"
 #include "file_open_read_and_seek.h"
 #include "rom_archive_init_and_callbacks.h"
-#include "main/data_02130fb0.h"
+#include "Field/field_table.h"
 #include "Dog/dog_breed_table.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"

@@ -6,13 +6,13 @@
 #include "Camera/field_camera_creation.h"
 #include "fixed_arctangent.h"
 #include "sin_cos_table.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
 #include "code_0208e824.h"
 #include "code_020a7924.h"
 #include "code_02006fd8.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 
 #define PATH_POINT_CAMERA_MAP_TOOL 1
 #define PATH_POINT_CAMERA_ALL_DOGS 2

@@ -2,7 +2,7 @@
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "code_02006a20.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "matrix_4x3_translate.h"
 #include "vector_length_and_normalize.h"

@@ -1,14 +1,14 @@
 #include "Dog/State/dog_state_head_touch.h"
-#include "code_02009bc0.h"
+#include "Field/wander_box_geometry.h"
 #include "vector_add_subtract_dot.h"
 #include "itcm/code_01ff8058.h"
 #include "Dog/State/dog_state_settle_sitting.h"
 #include "Dog/State/dog_state_untouched.h"
 #include "Camera/field_camera_control.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
 #include "Dog/State/dog_state_piano_queue.h"
-#include "main/code_020dc074.h"
+#include "Field/field_items_and_touch.h"
 
 void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
     BOOL mirrored;

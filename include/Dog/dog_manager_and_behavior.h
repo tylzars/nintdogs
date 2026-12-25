@@ -6,7 +6,7 @@
 #include "code_02089c24.h"
 #include "code_02093754.h"
 #include "code_02090d30.h"
-#include "main/code_020dbb00.h"
+#include "Field/field_mode_work.h"
 #include "Dog/State/dog_state_lesson_learned.h"
 
 struct DogLoader;

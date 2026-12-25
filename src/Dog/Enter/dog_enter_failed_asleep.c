@@ -1,5 +1,5 @@
 #include "Dog/Enter/dog_enter_failed_asleep.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 #include "code_02006fd8.h"
 
 void EnterDogLessonFailedSleepLeftB(struct DogObject *dog) {

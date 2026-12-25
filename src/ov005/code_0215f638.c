@@ -7,7 +7,7 @@
 #include "ov005/code_02160250.h"
 #include "ov005/code_02160ecc.h"
 #include "particle_child_scale_anim.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 #include "code_02080f80.h"
 
 s32 gBathParticleScale = 0x1800;

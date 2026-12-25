@@ -1,7 +1,7 @@
 #pragma once
 
 #include "main/code_020ce6d0.h"
-#include "main/code_020ec1ec.h"
+#include "Field/tutorial_start_states.h"
 #include "main/code_02107b64.h"
 
 #define OPTION_BIRTH_ARROW_MONTH_NEXT 0

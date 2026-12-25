@@ -7,7 +7,7 @@
 #include "DogCamera/camera_dog_search.h"
 #include "Camera/camera_editor_view.h"
 #include "code_020bc788.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 // From the far end, keeps each free point 99..100 percent of a link from the next.
 void ConstrainChainFromEnd(struct PointChain *chain) {

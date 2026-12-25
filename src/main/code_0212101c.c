@@ -7,7 +7,7 @@
 #include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_02102e30.h"
-#include "main/code_020ec610.h"
+#include "Field/field_info_states.h"
 
 const u8 gOptionBirthLabelIds[4] = {0, 1, 0, 0};
 const u8 gOptionBirthBoxIds[4] = {0x1c, 0x1d, 0, 0};

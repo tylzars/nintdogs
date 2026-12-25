@@ -1,7 +1,7 @@
 #include "main/code_02109f60.h"
 #include "registers.h"
 #include "main/code_020ee564.h"
-#include "main/code_020ec610.h"
+#include "Field/field_info_states.h"
 
 struct PanelHandlers gDigitalClockPanelHandlers = {
     InitDigitalClock,      AdvanceDigitalClock,     NopDigitalClockSetupMain,  AdvanceDigitalClockMain,

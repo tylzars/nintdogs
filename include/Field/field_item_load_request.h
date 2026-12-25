@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/code_020dc074.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_items_and_touch.h"
+#include "Field/field_state_control.h"
 
 u16 *GetFieldDogNameInsert(s32 tag, s32 variant);
 void RequestFieldItemLoad(struct FieldControl *control);

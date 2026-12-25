@@ -2,13 +2,13 @@
 #include "main/code_020f18dc.h"
 #include "main/code_020f48ec.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020d8594.h"
-#include "main/code_020dbb00.h"
+#include "Field/field_mode_work.h"
 #include "main/code_020ee564.h"
 #include "layout_label_position.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_020ec610.h"
+#include "Field/field_state_control.h"
+#include "Field/field_info_states.h"
 #include "Contest/dog_show_cues.h"
 
 struct PanelHandlers gDogShowPointHandlers = {

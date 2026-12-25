@@ -1,7 +1,7 @@
 #include "Dog/State/dog_state_up_poses.h"
 #include "Dog/State/dog_state_face_camera.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_02006fd8.h"
 
 void UpdateDogUpF(struct DogObject *dog) {

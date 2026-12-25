@@ -4,7 +4,7 @@
 #include "main/code_020f9db8.h"
 #include "main/code_02102570.h"
 #include "main/code_020d8594.h"
-#include "main/code_020dbb00.h"
+#include "Field/field_mode_work.h"
 #include "main/code_021081f0.h"
 
 static inline void StartScriptLineMessage(struct ScriptScene *scene, s32 fileIndex, s32 messageId, s32 variantIndex) {

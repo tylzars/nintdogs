@@ -3,7 +3,7 @@
 #include "Camera/field_camera_control.h"
 #include "Dog/Choice/dog_random_state_choice.h"
 #include "registers.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 
 // 0 above twice the head height, else 4, 5 or 6 by how high the look target is
 static inline s32 GetDogLookBand_inline(struct DogObject *dog) {

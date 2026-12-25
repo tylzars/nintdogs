@@ -4,9 +4,9 @@
 #include "main/code_020f3ca0.h"
 #include "Contest/contest_select_scene.h"
 #include "main/code_02104ec4.h"
-#include "main/code_020d6808.h"
+#include "Field/field_loading.h"
 #include "main/code_020d8594.h"
-#include "main/code_020dbb00.h"
+#include "Field/field_mode_work.h"
 #include "ov000/code_0215a0a0_ov000.h"
 
 BOOL IsScriptEndCue(void) {

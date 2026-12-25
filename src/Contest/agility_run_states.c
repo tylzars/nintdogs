@@ -3,9 +3,9 @@
 #include "code_020033f8.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "code_0208e824.h"
-#include "main/code_020d5bfc.h"
-#include "main/code_020d6808.h"
-#include "main/code_020dedf8.h"
+#include "Field/field_frame_loop.h"
+#include "Field/field_loading.h"
+#include "Field/field_state_entry.h"
 #include "Contest/disc_contest_results.h"
 #include "Contest/dog_show_result.h"
 #include "Contest/dog_show_trick_lists.h"
@@ -15,7 +15,7 @@
 #include "tick_counter_timer_reservation.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_0208cc84.h"
 
 #pragma explicit_zero_data off

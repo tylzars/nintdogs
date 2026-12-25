@@ -1,7 +1,7 @@
 #pragma once
 
 #include "code_0208cc84.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 
 struct DogEmitterPos {
     /* 0 */ Vec3 mPos;

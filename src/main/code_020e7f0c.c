@@ -12,7 +12,7 @@
 #include "main/code_020d44f4.h"
 #include "Contest/dog_show_trick_lists.h"
 #include "main/code_020e7b6c.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_state_control.h"
 #include "code_02002e40.h"
 
 void InitSaveScreen(void) {

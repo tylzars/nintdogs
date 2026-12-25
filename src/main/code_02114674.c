@@ -17,7 +17,7 @@
 #include "texture_vram_load.h"
 #include "main/data_02132260.h"
 #include "file_command_dispatch.h"
-#include "main/code_02111ea4.h"
+#include "Field/time_of_day_light.h"
 #include "reset_texture_matrix_translate.h"
 #include "code_020a6ff8.h"
 #define DOG_ACCE_LOAD_ARCHIVE 0

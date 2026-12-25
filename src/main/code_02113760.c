@@ -17,8 +17,8 @@
 #include "main/code_02113334.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "main/code_020d6808.h"
-#include "main/code_020dc7dc.h"
+#include "Field/field_loading.h"
+#include "Field/field_state_control.h"
 #include "Camera/field_camera_control.h"
 #define PIANO_CELL_COUNT 0x28
 
