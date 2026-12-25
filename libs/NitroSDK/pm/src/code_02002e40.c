@@ -26,7 +26,7 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "system_startup_init_calls.h"
 
-enum DisplayRegisterField { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
+enum DisplayRegisterField { DISPLAY_REGISTER_FIELD_0, DISPLAY_REGISTER_FIELD_1 };
 
 #define HEAP_CALL_NO_OVERLAY -1
 const u16 gExceptionScreenKeys[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200, 0x100};

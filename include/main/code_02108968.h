@@ -3,7 +3,7 @@
 #include "main/code_020ec1ec.h"
 #include "main/code_021081f0.h"
 
-struct DsJudgeScreen {
+struct DogShowJudgeScreen {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mStateFrames;
     /* 008 */ struct NumberDisplay mFirstJudgeDigits;
@@ -18,17 +18,17 @@ struct DsJudgeScreen {
     /* 174 */ struct Unk020f8ca0 mScores;
 };
 
-extern struct PanelHandlers gDsJudgeHandlers;
-extern u16 gDsJudgeThirdSlideCells[];
-extern u16 gDsJudgeFirstSlideCells[];
-extern u16 gDsJudgeSecondSlideCells[];
-extern u16 gDsJudgeScoreSlideCells[];
+extern struct PanelHandlers gDogShowJudgeHandlers;
+extern u16 gDogShowJudgeThirdSlideCells[];
+extern u16 gDogShowJudgeFirstSlideCells[];
+extern u16 gDogShowJudgeSecondSlideCells[];
+extern u16 gDogShowJudgeScoreSlideCells[];
 
-void InitDsJudge(struct DsJudgeScreen *screen);
-void AdvanceDsJudge(struct DsJudgeScreen *screen);
-void NopSetupDsJudgeMain(void);
-void NopAdvanceDsJudgeMain(void);
-void SetupDsJudgeOpen(struct DsJudgeScreen *screen);
-void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1);
-void NopSetupDsJudgeClose(void);
-void AdvanceDsJudgeClose(void);
+void InitDogShowJudge(struct DogShowJudgeScreen *screen);
+void AdvanceDogShowJudge(struct DogShowJudgeScreen *screen);
+void NopSetupDogShowJudgeMain(void);
+void NopAdvanceDogShowJudgeMain(void);
+void SetupDogShowJudgeOpen(struct DogShowJudgeScreen *screen);
+void AdvanceDogShowJudgeOpen(struct DogShowJudgeScreen *screen, s32 a1);
+void NopSetupDogShowJudgeClose(void);
+void AdvanceDogShowJudgeClose(void);

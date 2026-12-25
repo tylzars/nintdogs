@@ -168,43 +168,43 @@ void PlayAgPointBg3Sound(void) {
     PlaySound(0x37, 2);
 }
 
-void PlayDsPointBg1Sound(void) {
+void PlayDogShowPointBg1Sound(void) {
     PlayAreaSound(9);
 }
 
-void PlayDsPointBg2Sound(void) {
+void PlayDogShowPointBg2Sound(void) {
     PlayAreaSound(0xa);
 }
 
-void PlayDsPointBg3Sound(void) {
+void PlayDogShowPointBg3Sound(void) {
     PlayAreaSound(0xc);
 }
 
-void PlayDsPointBg3Music(void) {
+void PlayDogShowPointBg3Music(void) {
     PlayMusic(0x36);
 }
 
-void PlayDsRoundMusic(void) {
+void PlayDogShowRoundMusic(void) {
     PlayMusic(0x28);
 }
 
-BOOL PlayDsFreeRoundEndMusic(void) {
+BOOL PlayDogShowFreeRoundEndMusic(void) {
     return PlayMusic(0x37);
 }
 
-void PlayDsJudgeRow0Music(void) {
+void PlayDogShowJudgeRow0Music(void) {
     PlayMusic(0x2e);
 }
 
-void PlayDsJudgeRow1Music(void) {
+void PlayDogShowJudgeRow1Music(void) {
     PlayMusic(0x2f);
 }
 
-void PlayDsJudgeRow2Music(void) {
+void PlayDogShowJudgeRow2Music(void) {
     PlayMusic(0x30);
 }
 
-void PlayDsJudgeScoreSound(s32 score) {
+void PlayDogShowJudgeScoreSound(s32 score) {
     PlayMusic(0x31);
     if (score < 3) {
         PlayAreaSound(0x10);
@@ -217,11 +217,11 @@ void PlayDsJudgeScoreSound(s32 score) {
     PlayAreaSound(0xf);
 }
 
-void PlayDsFreeTimeUpMusic(void) {
+void PlayDogShowFreeTimeUpMusic(void) {
     PlayMusic(0x2d);
 }
 
-void PlayDsHoldStartSound(void) {
+void PlayDogShowHoldStartSound(void) {
     PlayAreaSound(6);
 }
 

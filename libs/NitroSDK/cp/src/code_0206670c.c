@@ -3,10 +3,10 @@
 #pragma thumb on
 
 void MTX_Rot22_(struct MtxFx22 *dst, s32 sinVal, s32 cosVal) {
-    dst->mUnk_00 = cosVal;
-    dst->mUnk_04 = sinVal;
-    dst->mUnk_08 = -sinVal;
-    dst->mUnk_0c = cosVal;
+    dst->mElements[0] = cosVal;
+    dst->mElements[1] = sinVal;
+    dst->mElements[2] = -sinVal;
+    dst->mElements[3] = cosVal;
 }
 
 #pragma thumb off

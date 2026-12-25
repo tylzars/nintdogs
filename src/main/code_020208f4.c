@@ -12548,9 +12548,9 @@ s32 PickDogReaction(struct DogObject *dog, struct DogObject *other) {
     s16 level;
     struct DogSaveData *saveData;
     struct DogSaveData *otherSaveData;
-    s32 breedRelation;
+    s32 breedLiking;
     s32 kind;
-    s32 kindRelation;
+    s32 kindLiking;
     s32 condition;
     s32 sexLiking;
     s32 weightIndex;
@@ -12559,9 +12559,9 @@ s32 PickDogReaction(struct DogObject *dog, struct DogObject *other) {
 
     saveData = dog->mSaveData;
     otherSaveData = other->mSaveData;
-    breedRelation = gDogBreedRelations[saveData->mBreed].mLikings[otherSaveData->mBreed];
+    breedLiking = gDogBreedRelations[saveData->mBreed].mLikings[otherSaveData->mBreed];
     level = dog->mDogReactionLevels[other->mDogIndex];
-    switch (breedRelation) {
+    switch (breedLiking) {
         case 3:
             level += 0x7d0;
             break;
@@ -12575,12 +12575,12 @@ s32 PickDogReaction(struct DogObject *dog, struct DogObject *other) {
             break;
     }
     kind = dog->mKind;
-    kindRelation = gDogKindRelations[kind].mLikings[other->mKind];
-    switch (kindRelation) {
+    kindLiking = gDogKindRelations[kind].mLikings[other->mKind];
+    switch (kindLiking) {
         case 1:
             break;
         default:
-            if (kindRelation == 2) {
+            if (kindLiking == 2) {
                 level += 0x3e8;
             }
             break;
@@ -16603,7 +16603,7 @@ void UpdateDog(void *object) {
     s32 prevWinkKind;
     s16 i;
     s16 prevPoseKinds[2];
-    s16 prevChainModes[2];
+    s16 prevAimModes[2];
     char fileName[0x80];
     struct DogManager *manager;
     s16 j;
@@ -16628,7 +16628,7 @@ void UpdateDog(void *object) {
     prevWinkKind = dog->mWinkKind;
     for (i = 0; i < 2; i++) {
         prevPoseKinds[i] = dog->mEarDragModes[i];
-        prevChainModes[i] = dog->mAimModes[i];
+        prevAimModes[i] = dog->mAimModes[i];
     }
     dog->mPrevPos = dog->mPos;
     dog->mPointsCopy = dog->mSaveData->mPoints;
@@ -16776,8 +16776,8 @@ void UpdateDog(void *object) {
                 goal = blendRow->mBlendLimit;
                 firstStep = blendRow->mBlendPerFrame;
                 secondStep = blendRow->mFirstBlendPerFrame;
-                if ((dog->mAimModes[j] != 0 || (prevChainModes[j] != 8 && prevChainModes[j] != 8)) &&
-                    dog->mAimModes[j] != prevChainModes[j]) {
+                if ((dog->mAimModes[j] != 0 || (prevAimModes[j] != 8 && prevAimModes[j] != 8)) &&
+                    dog->mAimModes[j] != prevAimModes[j]) {
                     dog->mAimBlends[j] = 0;
                     dog->mAimFirstBlends[j] = 0;
                 }
@@ -17410,9 +17410,9 @@ void UpdateDog(void *object) {
     UpdateModelAnims(object);
 }
 
-void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 chain) {
+void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 side) {
     struct DogObject *dog;
-    s8 *chainModes;
+    s8 *aimModes;
     s32 mode;
     s8 *modePtr;
     s32 posX;
@@ -17444,9 +17444,9 @@ void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 cha
     Vec3 toTarget;
 
     dog = (struct DogObject *) gCurrentModelObject;
-    chainModes = dog->mAimModes;
-    mode = chainModes[chain];
-    modePtr = &chainModes[chain];
+    aimModes = dog->mAimModes;
+    mode = aimModes[side];
+    modePtr = &aimModes[side];
     posZ = jointMtx->mRows[3].z;
     posY = jointMtx->mRows[3].y;
     posX = jointMtx->mRows[3].x;
@@ -17462,7 +17462,7 @@ void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 cha
         axisX.x = jointMtx->mRows[0].x;
         axisX.y = axisY;
         axisX.z = axisZ;
-        VEC_Subtract(&dog->mAimPoints[chain], &worldPos, &toTarget);
+        VEC_Subtract(&dog->mAimPoints[side], &worldPos, &toTarget);
         axisPtr = &axisX;
         AddScaledVec3(0x400, &toTarget, axisPtr, axisPtr);
         curMode = *modePtr;
@@ -17474,7 +17474,7 @@ void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 cha
                 commonPtr = &axisX;
                 AddScaledVec3(commonLimit - commonDot, &dog->mAimLimitAxis, commonPtr, commonPtr);
             }
-            if (chain == 0) {
+            if (side == 0) {
                 firstDot = VEC_DotProduct(&dog->mAimSideAxis, &axisX);
                 firstScale = GetDogScale(dog);
                 firstLimit = MUL_FIXED12_ROUNDED(firstScale, 0x19a);
@@ -17507,14 +17507,14 @@ void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 cha
         jointMtx->mRows[2].z = binormal.z;
         ConcatMtx43(jointMtx, &dog->mInverseModelMtx, jointMtx);
     }
-    blend = dog->mAimFirstBlends[chain];
+    blend = dog->mAimFirstBlends[side];
     if (blend < 0x1000) {
-        BlendRotation(&dog->mAimJointMtxs[chain], jointMtx, jointMtx, blend);
+        BlendRotation(&dog->mAimJointMtxs[side], jointMtx, jointMtx, blend);
     }
     jointMtx->mRows[3].x = posX;
     jointMtx->mRows[3].y = posY;
     jointMtx->mRows[3].z = posZ;
-    MI_Copy48B(jointMtx, &dog->mAimJointMtxs[chain]);
+    MI_Copy48B(jointMtx, &dog->mAimJointMtxs[side]);
 }
 
 void PoseDogLeftFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
@@ -17525,7 +17525,7 @@ void PoseDogRightFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
     PoseDogFrontLegBaseJoint(model, jointMtx, 1);
 }
 
-void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 chain) {
+void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 side) {
     struct DogObject *dog;
     s32 mode;
     s32 posX;
@@ -17550,7 +17550,7 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
     Vec3 worldPos;
 
     dog = (struct DogObject *) gCurrentModelObject;
-    mode = dog->mAimModes[chain];
+    mode = dog->mAimModes[side];
     posZ = jointMtx->mRows[3].z;
     posY = jointMtx->mRows[3].y;
     posX = jointMtx->mRows[3].x;
@@ -17577,11 +17577,11 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
         upperBase = gDogAimBoneLengths[GetDogBreedBodyType(dog)].mUpperLength;
         upperScale = upperSize;
         lowerProduct = (s64) lowerBase * lowerSize + 0x800;
-        ComputeMiddleJointPos(&dog->mAimBendPoints[chain], worldPos.x, worldPos.y, worldPos.z, dog->mAimPoints[chain].x,
-                              dog->mAimPoints[chain].y, dog->mAimPoints[chain].z,
+        ComputeMiddleJointPos(&dog->mAimBendPoints[side], worldPos.x, worldPos.y, worldPos.z, dog->mAimPoints[side].x,
+                              dog->mAimPoints[side].y, dog->mAimPoints[side].z,
                               MUL_FIXED12_ROUNDED(upperBase, upperScale), lowerProduct >> 12, -yAxis.x, -yAxis.y,
                               -yAxis.z);
-        VEC_Subtract(&dog->mAimBendPoints[chain], &worldPos, &boneDir);
+        VEC_Subtract(&dog->mAimBendPoints[side], &worldPos, &boneDir);
         TryNormalizeVec3(&boneDir);
         VEC_CrossProduct(&zAxis, &boneDir, &yAxis);
         TryNormalizeVec3(&yAxis);
@@ -17597,14 +17597,14 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
         jointMtx->mRows[2].z = zAxis.z;
         ConcatMtx43(jointMtx, &dog->mInverseModelMtx, jointMtx);
     }
-    blend = dog->mAimBlends[chain];
+    blend = dog->mAimBlends[side];
     if (blend < 0x1000) {
-        BlendRotation(&dog->mAimMidJointMtxs[chain], jointMtx, jointMtx, blend);
+        BlendRotation(&dog->mAimMidJointMtxs[side], jointMtx, jointMtx, blend);
     }
     jointMtx->mRows[3].x = posX;
     jointMtx->mRows[3].y = posY;
     jointMtx->mRows[3].z = posZ;
-    MI_Copy48B(jointMtx, &dog->mAimMidJointMtxs[chain]);
+    MI_Copy48B(jointMtx, &dog->mAimMidJointMtxs[side]);
 }
 
 void PoseDogLeftFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
@@ -17615,7 +17615,7 @@ void PoseDogRightFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
     PoseDogFrontLegUpperJoint(model, jointMtx, 1);
 }
 
-void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 chain) {
+void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 side) {
     struct DogObject *dog;
     s32 mode;
     s32 posX;
@@ -17629,7 +17629,7 @@ void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
     Vec3 zAxis;
 
     dog = (struct DogObject *) gCurrentModelObject;
-    mode = dog->mAimModes[chain];
+    mode = dog->mAimModes[side];
     posZ = jointMtx->mRows[3].z;
     posY = jointMtx->mRows[3].y;
     posX = jointMtx->mRows[3].x;
@@ -17640,7 +17640,7 @@ void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
         zAxis.x = jointMtx->mRows[2].x;
         zAxis.y = zAxisY;
         zAxis.z = zAxisZ;
-        VEC_Subtract(&dog->mAimPoints[chain], &dog->mAimBendPoints[chain], &boneDir);
+        VEC_Subtract(&dog->mAimPoints[side], &dog->mAimBendPoints[side], &boneDir);
         TryNormalizeVec3(&boneDir);
         VEC_CrossProduct(&zAxis, &boneDir, &yAxis);
         TryNormalizeVec3(&yAxis);
@@ -17656,14 +17656,14 @@ void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
         jointMtx->mRows[2].z = zAxis.z;
         ConcatMtx43(jointMtx, &dog->mInverseModelMtx, jointMtx);
     }
-    blend = dog->mAimBlends[chain];
+    blend = dog->mAimBlends[side];
     if (blend < 0x1000) {
-        BlendRotation(&dog->mAimEndJointMtxs[chain], jointMtx, jointMtx, blend);
+        BlendRotation(&dog->mAimEndJointMtxs[side], jointMtx, jointMtx, blend);
     }
     jointMtx->mRows[3].x = posX;
     jointMtx->mRows[3].y = posY;
     jointMtx->mRows[3].z = posZ;
-    MI_Copy48B(jointMtx, &dog->mAimEndJointMtxs[chain]);
+    MI_Copy48B(jointMtx, &dog->mAimEndJointMtxs[side]);
 }
 
 void PoseDogLeftFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
@@ -17683,11 +17683,11 @@ void StoreDogLeftHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
 
 void StoreDogRightHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx) {
     struct DogObject *dog;
-    s32 chain;
+    s32 side;
 
     dog = (struct DogObject *) gCurrentModelObject;
-    chain = 1;
-    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mHandPos[chain]);
+    side = 1;
+    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mHandPos[side]);
 }
 
 #pragma section ITCM end

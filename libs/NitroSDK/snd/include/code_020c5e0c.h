@@ -29,7 +29,7 @@ typedef struct InstKeyAndEnvelope {
     /* 02 */ u16 mUnk_02;
 } InstKeyAndEnvelope;
 
-// A simple instrument: mWave, then the pair mSecondPair and the halfword mLastHalfword, copied unchanged.
+// A simple instrument: mWave, then the pair mKeyAndEnvelope and the halfword mReleaseAndPan, copied unchanged.
 typedef struct InstSimple {
     /* 00 */ UnsignedHalfwordPair mWave;
     /* 04 */ InstKeyAndEnvelope mKeyAndEnvelope;

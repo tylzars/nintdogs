@@ -40,7 +40,7 @@ s32 DrawCellImage(NceData *nceData, struct OamBuffer *oamBuffer, LayoutAxis base
     s32 width;
     s32 objIndex;
     s32 objCount;
-    struct LayoutImageSize *size;
+    struct NceImage *size;
     struct OamEntry entry;
     s32 screenX;
     s32 height;

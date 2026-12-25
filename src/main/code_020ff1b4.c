@@ -102,7 +102,7 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     s32 image;
     u8 *objData;
     struct ObjRecord *record;
-    struct LayoutImageSize *imageRange;
+    struct NceImage *imageRange;
     struct LayoutCell *destination;
 
     screenWork = &gConsole->mLayers[screen];
@@ -126,11 +126,11 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     freeSlot->mPalette = palette->mRawData + (paletteIndex << 5);
     gLastLayoutCell = source;
     imageRange = GetLayoutEntry(nceData, source->mImage);
-    objCount = imageRange->mUnk_04;
+    objCount = imageRange->mObjCount;
     objs = (struct ImageObj *) ((u8 *) nceData + nceData->mObjsOffset);
     unitCount = 0;
     for (index = 0; index < objCount; index++) {
-        unitCount += objs[imageRange->mUnk_02 + index].mUnitCount;
+        unitCount += objs[imageRange->mFirstObj + index].mUnitCount;
     }
     freeSlot->mCharSize = unitCount << 7;
     freeSlot->mPaletteIndex = cellPalette;

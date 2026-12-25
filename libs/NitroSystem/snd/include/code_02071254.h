@@ -7,8 +7,8 @@ struct EffectInfo {
     /* 00 */ CaptureParam *mCap;
     /* 04 */ s32 mBlockSize;
     /* 08 */ s32 mOffset;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
+    /* 0c */ void *mBufferL;
+    /* 10 */ void *mBufferR;
 };
 
 extern s32 sCurEffectInfo;

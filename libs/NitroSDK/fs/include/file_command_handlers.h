@@ -52,7 +52,7 @@ typedef union FileCommandData {
 } FileCommandData;
 
 struct FSDirEntry {
-    /* 00 */ FileCommandData mUnk_00;
+    /* 00 */ FileCommandData mId;
     /* 0c */ u32 mIsDirectory;
     /* 10 */ u32 mNameLength;
     /* 14 */ u8 mName[0x80];

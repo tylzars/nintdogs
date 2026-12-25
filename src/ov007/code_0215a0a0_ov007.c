@@ -255,7 +255,7 @@ u8 PrintP2pStatus(u8 line) {
     }
     if (WM_ReadStatus(&wmStatus) == 0) {
         PrintDebugText(0, line, "WM_STAT = %d, %s\n", wmStatus.mState, GetWirelessEventName(wmStatus.mState));
-        PrintDebugText(1, line + 1, "API = %d, %s\n", wmStatus.mUnk_02, GetWirelessApiName(wmStatus.mUnk_02));
+        PrintDebugText(1, line + 1, "API = %d, %s\n", wmStatus.mBusyApiid, GetWirelessApiName(wmStatus.mBusyApiid));
         line += 2;
     } else {
         PrintDebugText(0, line, "WM not Initialized\n");

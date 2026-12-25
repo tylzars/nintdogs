@@ -40,10 +40,10 @@ void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY,
     record = &gConsole->mLayers[layer];
     attr = GetLayoutEntryFirstRecord(record->mImages, record->mCellLayout->mCells[cell].mImage);
     attr->mAttr01 = (attr->mAttr01 & 0xfe00ff00) | (y & 0xff) | (x & 0x1ff) << 0x10;
-    affine->mMtx00 = matrix.mUnk_00 >> 4;
-    affine->mMtx01 = matrix.mUnk_04 >> 4;
-    affine->mMtx10 = matrix.mUnk_08 >> 4;
-    affine->mMtx11 = matrix.mUnk_0c >> 4;
+    affine->mMtx00 = matrix.mElements[0] >> 4;
+    affine->mMtx01 = matrix.mElements[1] >> 4;
+    affine->mMtx10 = matrix.mElements[2] >> 4;
+    affine->mMtx11 = matrix.mElements[3] >> 4;
     attr->mAttr01 = (attr->mAttr01 & 0xc1fffcff) | 0x300 | (affineIndex << 0x19);
     attr->mAttr2Halfword = (attr->mAttr2Halfword & ~0xc00) | (attrBits << 0xa);
 }
@@ -58,7 +58,7 @@ s32 GetCellLayoutY(s32 layer, s32 cell) {
 
 s32 GetCellWidth(s32 layer, s32 cell) {
     struct CellLayer *record;
-    struct LayoutImageSize *size;
+    struct NceImage *size;
 
     record = &gConsole->mLayers[layer];
     size = GetLayoutEntry(record->mImages, record->mCellLayout->mCells[cell].mImage);
@@ -67,7 +67,7 @@ s32 GetCellWidth(s32 layer, s32 cell) {
 
 s32 GetCellHeight(s32 layer, s32 cell) {
     struct CellLayer *record;
-    struct LayoutImageSize *size;
+    struct NceImage *size;
 
     record = &gConsole->mLayers[layer];
     size = GetLayoutEntry(record->mImages, record->mCellLayout->mCells[cell].mImage);

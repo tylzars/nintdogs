@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-void ProcessDsTrickResult(void);
+void ProcessDogShowTrickResult(void);
 BOOL Is2DItemScene(void);
 void RequestTitleScene(void);
 void SetScriptNextOpen(BOOL open);

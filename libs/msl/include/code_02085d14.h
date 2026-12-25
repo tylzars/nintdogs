@@ -15,11 +15,11 @@
         }                                                                                                              \
     } while (0)
 
-struct LayoutImageSize {
+struct NceImage {
     /* 0 */ u8 mWidth;
     /* 1 */ u8 mHeight;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+    /* 2 */ u16 mFirstObj;
+    /* 4 */ u16 mObjCount;
 };
 
 typedef struct NceData {
@@ -55,4 +55,4 @@ u16 GetLayoutEntryRecordCount(NceData *a, s32 b);
 void *GetLayoutEntryFirstRecord(NceData *a, s32 b);
 void *GetLayoutObjData(NceData *a);
 u32 GetLayoutObjDataSize(NceData *a);
-struct LayoutImageSize *GetLayoutEntry(NceData *a, s32 b);
+struct NceImage *GetLayoutEntry(NceData *a, s32 b);

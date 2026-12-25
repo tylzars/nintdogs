@@ -160,21 +160,21 @@ void StartDogShowRound(struct DogShowModeWork *work) {
     switch (roundIndex) {
         case 0:
             PickDogShowTrickList(work, 2, gFieldWork->mCompeClass);
-            StartDsListRound(&work->mTrickList, work->mListCount);
+            StartDogShowListRound(&work->mTrickList, work->mListCount);
             break;
         case 1:
             PickDogShowHoldTrick(work, 0, gFieldWork->mCompeClass);
             frames = work->mHoldFrameCount;
-            StartDsHoldRound(work->mHoldTrick, (s16) (frames / 0x3c));
+            StartDogShowHoldRound(work->mHoldTrick, (s16) (frames / 0x3c));
             break;
         case 2:
             PickDogShowTrickList(work, 3, gFieldWork->mCompeClass);
-            StartDsListRound(&work->mTrickList, work->mListCount);
+            StartDogShowListRound(&work->mTrickList, work->mListCount);
             break;
         case 3:
             PickDogShowHoldTrick(work, 1, gFieldWork->mCompeClass);
             holdFrames = work->mHoldFrameCount;
-            StartDsHoldRound(work->mHoldTrick, (s16) (holdFrames / 0x3c));
+            StartDogShowHoldRound(work->mHoldTrick, (s16) (holdFrames / 0x3c));
             break;
         case 4:
             dogClass = gFieldWork->mCompeClass;
@@ -195,7 +195,7 @@ void StartDogShowRound(struct DogShowModeWork *work) {
                     work->mValueLimit = 0xd;
                     break;
             }
-            StartDsFreeRound();
+            StartDogShowFreeRound();
             break;
     }
     SetScriptLine(0x14);
@@ -211,7 +211,7 @@ void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s3
     s32 replaceSlot;
     s32 lowValue;
     s16 i;
-    struct DsFreeTrick *find;
+    struct DogShowFreeTrick *find;
     s32 findAction;
     s32 trickValue;
     s32 replaceValue;
@@ -229,33 +229,33 @@ void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s3
                 if (work->mMatchCount > listCount) {
                     work->mMatchCount = listCount;
                 }
-                RequestDsTrickResult(0, trick->mValue, text);
+                RequestDogShowTrickResult(0, trick->mValue, text);
                 return;
             }
             work->mMissCount++;
             if (work->mMissCount > 0x64) {
                 work->mMissCount = 0x64;
             }
-            ShowDsMiss(text);
+            ShowDogShowMiss(text);
             return;
         case 1:
             if (trick->mShowTrickCode == work->mHoldTrick) {
                 work->mMatchCount++;
-                RequestDsTrickResult(1, trick->mValue, text);
+                RequestDogShowTrickResult(1, trick->mValue, text);
                 return;
             }
             work->mMissCount++;
             if (work->mMissCount > 0x64) {
                 work->mMissCount = 0x64;
             }
-            ShowDsMiss(text);
+            ShowDogShowMiss(text);
             return;
         case 2:
             sameSlot = -1;
             freeSlot = -1;
             replaceSlot = -1;
             lowValue = 0x3e8;
-            RequestDsTrickResult(2, trick->mValue, text);
+            RequestDogShowTrickResult(2, trick->mValue, text);
             find = &work->mFreeTricks[0];
             for (i = 0; i < 3; i++) {
                 findAction = find->mTrickId;
@@ -304,7 +304,7 @@ void ScoreDogShowListRound(struct DogShowModeWork *work, s32 frames) {
     s16 allowance;
     s16 *points;
     s32 thirdDoneCount;
-    struct DsJudge *judgePoints;
+    struct DogShowJudge *judgePoints;
     s32 scaledFrames;
 
     scaledFrames = frames << 1;

@@ -28,12 +28,12 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     s32 cellIndex;
     enum { SLIDER_KNOB_CELL_UNUSED } knobCell;
     struct CellLayout *cellLayout;
-    struct LayoutImageSize *knobImage;
+    struct NceImage *knobImage;
     struct CellLayout *minLayout;
-    struct LayoutImageSize *minImage;
+    struct NceImage *minImage;
     s32 minHeight;
     struct CellLayout *maxLayout;
-    struct LayoutImageSize *maxImage;
+    struct NceImage *maxImage;
     struct LayoutCell *minCells;
     struct LayoutCell *maxCells;
     enum { SLIDER_MIN_CELL_UNUSED } minCell;

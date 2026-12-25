@@ -280,7 +280,7 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
     event = message->mEvent;
     switch (event) {
         case 0xa:
-            userData = message->mUnk_14.c.mUnk_14[0];
+            userData = message->mData.mUserData.mData[0];
             switch (userData) {
                 case 1:
                     gRelayP2pWork->mUnk_124 = 1;
@@ -291,7 +291,7 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
             }
             return;
         case 8:
-            if (message->mUnk_14.a.mUnk_14 < 0x3e8) {
+            if (message->mData.mPrepareSendData.mBlockId < 0x3e8) {
                 return;
             }
             gRelayP2pWork->mBtState = BT_STATE_READY;

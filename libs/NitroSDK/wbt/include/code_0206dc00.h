@@ -50,27 +50,27 @@ typedef struct WBTCommand {
     } mCallback;
     /* 14 */ union {
         struct {
-            u32 mUnk_14;
-            u32 mUnk_18;
-            void *mUnk_1c;
+            u32 mBlockId;
+            u32 mBlockSeqNo;
+            void *mDataPtr;
             s16 mOwnPacketSize;
-        } a;
+        } mPrepareSendData;
         struct {
-            s16 mUnk_14;
+            s16 mNumOfList;
             s16 mPeerPacketSize;
-            s16 mUnk_18;
-        } b;
+            s16 mMyPacketSize;
+        } mSync;
         struct {
-            u8 mUnk_14[9];
+            u8 mData[9];
             u8 mSize;
-        } c;
+        } mUserData;
         struct {
-            u32 mUnk_14;
-            u32 mUnk_18;
-            u8 *mUnk_1c[16];
+            u32 mBlockId;
+            u32 mRecvDataSize;
+            u8 *mRecvBuf[16];
             void *mPacketBitmap[16];
-        } d;
-    } mUnk_14;
+        } mGet;
+    } mData;
 } WBTCommand;
 
 typedef struct BlockTransfer {

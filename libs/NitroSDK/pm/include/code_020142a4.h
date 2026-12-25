@@ -408,6 +408,6 @@ void StoreDogMouthJointMtx(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
 void PoseDogWaistJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
 void StoreDogLeftFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
 void StoreDogRightFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
-void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 chainIndex);
+void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 jointIndex);
 void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
 void PoseDogTail2Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);

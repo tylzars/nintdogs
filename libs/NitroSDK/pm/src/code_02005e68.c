@@ -109,4 +109,4 @@ void PrintDebugText(u8 x, u8 y, const char *format, ...) {
     PutDebugString(x, y, gDebugTextBuffer);
 }
 
-enum DisplayRegisterField { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
+enum DisplayRegisterField { DISPLAY_REGISTER_FIELD_0, DISPLAY_REGISTER_FIELD_1 };

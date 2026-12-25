@@ -33,7 +33,7 @@ static inline void DrawConsoleLayer3Cells(struct Console *console) {
     oam = console->mSubOamBuffer;
     if (IsConsoleHeapRecorded() && (cells = part->mImages) != NULL && (layout = part->mCellLayout) != NULL) {
         state = gConsole;
-        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[3], state->mLayer3CharOffset >> 7);
+        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[3], state->mObjCharOffsets[3] >> 7);
     }
 }
 
@@ -50,7 +50,7 @@ static inline void DrawConsoleLayer2Cells(struct Console *console) {
     oam = console->mSubOamBuffer;
     if (IsConsoleHeapRecorded() && (cells = part->mImages) != NULL && (layout = part->mCellLayout) != NULL) {
         state = gConsole;
-        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mLayer2CharOffset >> 7);
+        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mObjCharOffsets[2] >> 7);
     }
 }
 
@@ -117,7 +117,7 @@ void UpdateConsoleSceneAndSubLayers(void) {
         for (i = 0; i < 0x12; i++) {
             if (icon->mTransferPending) {
                 icon->mTransferPending = FALSE;
-                NNS_GfdRegisterNewVramTransferTask(0x23, (icon->mCharIndex << 7) + gConsole->mLayer2CharOffset,
+                NNS_GfdRegisterNewVramTransferTask(0x23, (icon->mCharIndex << 7) + gConsole->mObjCharOffsets[2],
                                                    icon->mChars, icon->mCharSize);
                 NNS_GfdRegisterNewVramTransferTask(0x1e, icon->mPaletteIndex << 5, icon->mPalette, 0x20);
             }

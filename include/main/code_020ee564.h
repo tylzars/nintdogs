@@ -84,10 +84,7 @@ struct Console {
     /* 01de8 */ struct OamBuffer *mSubOamBuffer;
     /* 01dec */ struct CellLayer mLayers[4];
     /* 0283c */ struct CellState mCellStates[4][0x80];
-    /* 0483c */ u32 mLayer0CharOffset;
-    /* 04840 */ u32 mLayer1CharOffset;
-    /* 04844 */ u32 mLayer2CharOffset;
-    /* 04848 */ u32 mLayer3CharOffset;
+    /* 0483c */ u32 mObjCharOffsets[4];
     /* 0484c */ s64 mLastTick;
     /* 04854 */ s32 mElapsedTime;
     /* 04858 */ BOOL mTouchBlocked;
@@ -133,9 +130,9 @@ struct Console {
     /* 1115c */ BOOL mFadeEnabled;
     /* 11160 */ u16 mFadeLevel;
     /* 11162 */ u16 mFadePerFrame;
-    /* 11164 */ u8 mDsTrickValue;
+    /* 11164 */ u8 mDogShowTrickValue;
     /* 11165 */ u8 pad_11165[0x3];
-    /* 11168 */ u16 *mDsTrickText;
+    /* 11168 */ u16 *mDogShowTrickText;
 };
 
 BOOL IsKeepTrickButtonAllowed(void);

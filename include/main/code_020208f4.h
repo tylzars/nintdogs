@@ -431,6 +431,7 @@ struct DogManager {
     /* 0074 */ Vec3 mTouchPos;
     /* 0080 */ Vec3 mTouchNearPos;
     /* 008c */ Vec3 mTouchFloorPos;
+    // raised by a touch and faded otherwise; nothing outside the agility touch update reads it
     /* 0098 */ s32 mTouchStrength;
     /* 009c */ void *mTouchNearEmitter;
     /* 00a0 */ void *mTouchFloorEmitter;
@@ -1068,13 +1069,13 @@ struct DogObject *GetDogObject(s32 dogIndex);
 void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 resourceId, s32 startFrame, s16 frameStep,
                      s32 loopMode, s16 startMode, s16 blendFrames);
 void UpdateDog(void *object);
-void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 chain);
+void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 side);
 void PoseDogLeftFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void PoseDogRightFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
-void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 chain);
+void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 side);
 void PoseDogLeftFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void PoseDogRightFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
-void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 chain);
+void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 side);
 void PoseDogLeftFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void PoseDogRightFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void StoreDogLeftHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);

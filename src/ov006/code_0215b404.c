@@ -3,5 +3,5 @@
 #include "main/code_020208f4.h"
 
 void UpdateDogState1261(struct DogObject *dog) {
-    func_ov006_0215dc14(dog, 2, 0x4ec, 0, 1, 1);
+    func_ov006_0215dc14(dog, 2, 0x4ec, 0, TRUE, TRUE);
 }

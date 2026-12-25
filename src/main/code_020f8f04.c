@@ -476,7 +476,7 @@ void ShowAgCourseDone(void) {
     RequestPanel(4);
 }
 
-void OpenDsPoint(void) {
+void OpenDogShowPoint(void) {
     if (gConsole->mMode != 6) {
         return;
     }
@@ -486,7 +486,7 @@ void OpenDsPoint(void) {
     RequestPanel(9);
 }
 
-BOOL IsDsScriptCountCue(void) {
+BOOL IsDogShowScriptCountCue(void) {
     BOOL cue;
     struct Console *manager;
 
@@ -501,25 +501,25 @@ BOOL IsDsScriptCountCue(void) {
     return cue;
 }
 
-void OpenDsCountNumber(void) {
+void OpenDogShowCountNumber(void) {
     if (gConsole->mMode != 6) {
         return;
     }
     RequestPanel(1);
 }
 
-void StartDsListRound(struct DsTrickList *tricks, s32 count) {
+void StartDogShowListRound(struct DogShowTrickList *tricks, s32 count) {
     struct Console *manager;
     s32 kind;
     struct ScriptData *kindState;
     struct PanelState *windows;
-    struct DsPointText *roundParams;
+    struct DogShowPointText *roundParams;
 
     if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
         RequestPanel(9);
     }
     gConsole->mScriptData.mState = 8;
-    SetDsListCount(count);
+    SetDogShowListCount(count);
     RequestPanel(9);
     manager = gConsole;
     if (manager->mScene == 2) {
@@ -530,10 +530,10 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
             kindState->mLastRoundKind = kind;
         }
     }
-    PlayDsRoundMusic();
+    PlayDogShowRoundMusic();
     windows = gPanel;
-    windows->mDsPointText.mUnk_00 = TRUE;
-    roundParams = &windows->mDsPointText;
+    windows->mDogShowPointText.mUnk_00 = TRUE;
+    roundParams = &windows->mDogShowPointText;
     roundParams->mUnk_04 = tricks->mTricks[0];
     roundParams->mUnk_08 = tricks->mTricks[0];
     roundParams->mUnk_0c = tricks->mTricks[1];

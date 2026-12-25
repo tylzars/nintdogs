@@ -13,7 +13,7 @@
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
 
-s32 GetDsRoundKind(void) {
+s32 GetDogShowRoundKind(void) {
     s32 kind;
     struct Console *manager;
 
@@ -25,7 +25,7 @@ s32 GetDsRoundKind(void) {
     return kind;
 }
 
-s32 GetDsLastRoundKind(void) {
+s32 GetDogShowLastRoundKind(void) {
     s32 kind;
     struct Console *manager;
 
@@ -124,11 +124,11 @@ void UpdateDcScript(struct ScriptScene *script) {
     }
 }
 
-s32 GetDsListIndex(void) {
+s32 GetDogShowListIndex(void) {
     return (s16) (GetScriptSceneWork(gConsole)->mListNumber - 1);
 }
 
-void SetDsListCount(s32 count) {
+void SetDogShowListCount(s32 count) {
     struct Console *manager;
     struct ScriptScene *script;
 
@@ -140,15 +140,15 @@ void SetDsListCount(s32 count) {
     }
 }
 
-void UpdateDsScript(struct ScriptScene *script) {
+void UpdateDogShowScript(struct ScriptScene *script) {
     struct PanelState *windows;
     s32 endTimer;
     s32 waitFrames;
     s32 endRoundKind;
     s32 idleFrames;
     s32 step;
-    struct DsTrickResultRequest *trickRequest;
-    struct DsRoundDoneRequest *doneRequest;
+    struct DogShowTrickResultRequest *trickRequest;
+    struct DogShowRoundDoneRequest *doneRequest;
     s32 roundKind;
     s32 roundedFrames;
     struct ScriptData *params;
@@ -170,12 +170,12 @@ void UpdateDsScript(struct ScriptScene *script) {
     }
     doneRequest = &script->mRoundDoneRequest;
     if (script->mRoundDoneRequest.mEnabled && (doneRequest->mTimer = doneRequest->mTimer - 1) <= 0) {
-        SetDsPointBg(3);
+        SetDogShowPointBg(3);
         doneRequest->mEnabled = FALSE;
     }
     trickRequest = &script->mTrickResultRequest;
     if (script->mTrickResultRequest.mEnabled && (trickRequest->mTimer = trickRequest->mTimer - 1) <= 0) {
-        ProcessDsTrickResult();
+        ProcessDogShowTrickResult();
         trickRequest->mEnabled = FALSE;
     }
     step = params->mState;
@@ -259,7 +259,7 @@ void UpdateDsScript(struct ScriptScene *script) {
             StartScriptLine(script, 0x1b);
             params->mState = 0xb;
             if (script->mListNumber < script->mListCount) {
-                SetDsPointBg(2);
+                SetDogShowPointBg(2);
             }
             script->mListNumber++;
             return;
@@ -304,7 +304,7 @@ void UpdateDsScript(struct ScriptScene *script) {
         case 0x10:
             waitFrames = script->mHoldFrames;
             script->mHoldFrames = waitFrames + 1;
-            if (waitFrames >= (u32) (gPanel->mDsPointText.mUnk_18 * 0x3c)) {
+            if (waitFrames >= (u32) (gPanel->mDogShowPointText.mUnk_18 * 0x3c)) {
                 return;
             }
             if (waitFrames < 0x136) {
@@ -356,7 +356,7 @@ void UpdateDsScript(struct ScriptScene *script) {
             script->mWatchTimeLimit = FALSE;
             StartScriptLine(script, 0x26);
             RequestPanel(3);
-            PlayDsFreeTimeUpMusic();
+            PlayDogShowFreeTimeUpMusic();
             params->mState = 0x18;
             return;
         case 0x18:
@@ -365,7 +365,7 @@ void UpdateDsScript(struct ScriptScene *script) {
             }
             params->mState = 0x19;
             script->mJudgeTimer = 0x5a;
-            PlayDsFreeRoundEndMusic();
+            PlayDogShowFreeRoundEndMusic();
             ClosePanel();
             return;
         case 0x19:
@@ -375,7 +375,7 @@ void UpdateDsScript(struct ScriptScene *script) {
                 return;
             }
             params->mState = 0x1a;
-            OpenDsJudge();
+            OpenDogShowJudge();
             return;
         case 0x1a:
             windows = gPanel;
@@ -455,7 +455,7 @@ void InitScriptScene(struct ScriptScene *state) {
     manager = gConsole;
     params = &state->mScriptData;
     if (manager->mMode == 6) {
-        manager->mLayer0CharOffset = 0x2000;
+        manager->mObjCharOffsets[0] = 0x2000;
     }
     LoadConsoleArchive(9);
     state->mSlideLevel = 0;
@@ -540,7 +540,7 @@ void InitScriptScene(struct ScriptScene *state) {
             SetConsoleMessageFile(2, 2, 5);
             break;
         case 0x14:
-            OpenDsPoint();
+            OpenDogShowPoint();
             break;
     }
     InitScriptMessage(&state->mScript);
@@ -580,7 +580,7 @@ void UpdateScriptSceneMain(struct ScriptScene *script) {
             UpdateDcScript(script);
             return;
         case 6:
-            UpdateDsScript(script);
+            UpdateDogShowScript(script);
             return;
         case 0:
         case 1:

@@ -7,7 +7,7 @@ s32 WBT_GetCurrentDownloadProgress(s32 blockId, s32 entryIndex, s32 *receivedChu
 
     v1 = GetBlockTransfer();
     v2 = &v1->mEntries[entryIndex].mReceive.mUnk_00;
-    if (v1->mCurrentRequest.mCommand == 4 && v1->mCurrentRequest.mUnk_14.a.mUnk_14 == blockId) {
+    if (v1->mCurrentRequest.mCommand == 4 && v1->mCurrentRequest.mData.mPrepareSendData.mBlockId == blockId) {
         *chunkCountOut = v2->mTotal;
         *receivedChunkCountOut = v2->mCount;
         return 1;

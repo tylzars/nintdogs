@@ -236,8 +236,8 @@ s32 ReturnItemServings(struct FieldControl *field) {
     return servings;
 }
 
-static inline void SetFieldItemKey(struct ItemKey *key, s32 category, s32 itemId) {
-    key->mKind = category;
+static inline void SetFieldItemKey(struct ItemKey *key, s32 kind, s32 itemId) {
+    key->mKind = kind;
     key->mItemId = itemId;
 }
 

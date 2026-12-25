@@ -9,11 +9,11 @@
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
 
-void StartDsHoldRound(s32 trick, s32 seconds) {
+void StartDogShowHoldRound(s32 trick, s32 seconds) {
     struct Console *manager;
     s32 kind;
     struct ScriptData *kindState;
-    struct DsPointText *roundParams;
+    struct DogShowPointText *roundParams;
 
     if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
         RequestPanel(9);
@@ -29,19 +29,19 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
             kindState->mLastRoundKind = kind;
         }
     }
-    PlayDsRoundMusic();
-    roundParams = &gPanel->mDsPointText;
+    PlayDogShowRoundMusic();
+    roundParams = &gPanel->mDogShowPointText;
     roundParams->mUnk_04 = trick;
     roundParams->mUnk_18 = seconds;
     roundParams->mText = GetConsoleMessage(0, 0, 0x1af6, 0);
     roundParams->mTextRequested = TRUE;
 }
 
-void StartDsFreeRound(void) {
+void StartDogShowFreeRound(void) {
     struct Console *manager;
     s32 kind;
     struct ScriptData *kindState;
-    struct DsPointText *roundParams;
+    struct DogShowPointText *roundParams;
 
     if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
         RequestPanel(9);
@@ -57,8 +57,8 @@ void StartDsFreeRound(void) {
             kindState->mLastRoundKind = kind;
         }
     }
-    PlayDsRoundMusic();
-    roundParams = &gPanel->mDsPointText;
+    PlayDogShowRoundMusic();
+    roundParams = &gPanel->mDogShowPointText;
     roundParams->mText = GetConsoleMessage(0, 0, 0x1af7, 0);
     roundParams->mTextRequested = TRUE;
 }
@@ -91,7 +91,7 @@ static inline s16 GetJudgeAverage(struct CompeFieldArgs *result) {
     return 0;
 }
 
-void OpenDsJudge(void) {
+void OpenDogShowJudge(void) {
     struct Unk020f8ca0 *scores;
     struct PanelState *windows;
     s32 overall;
@@ -109,25 +109,25 @@ void OpenDsJudge(void) {
         return;
     }
     windows = gPanel;
-    windows->mDsJudgeScores.mUnk_00 = firstScore / 0xa;
-    scores = &windows->mDsJudgeScores;
+    windows->mDogShowJudgeScores.mUnk_00 = firstScore / 0xa;
+    scores = &windows->mDogShowJudgeScores;
     scores->mUnk_04 = secondScore / 0xa;
     scores->mUnk_08 = thirdScore / 0xa;
     scores->mUnk_0c = overall;
     RequestPanel(0xa);
 }
 
-s32 GetDsTrickValue(void) {
-    return gConsole->mDsTrickValue;
+s32 GetDogShowTrickValue(void) {
+    return gConsole->mDogShowTrickValue;
 }
 
-u16 *GetDsTrickText(void) {
-    return gConsole->mDsTrickText;
+u16 *GetDogShowTrickText(void) {
+    return gConsole->mDogShowTrickText;
 }
 
-void RequestDsTrickResult(s32 kind, s32 value, u16 *text) {
+void RequestDogShowTrickResult(s32 kind, s32 value, u16 *text) {
     struct ScriptScene *script;
-    struct DsTrickResultRequest *request;
+    struct DogShowTrickResultRequest *request;
 
     script = GetScriptSceneWork(gConsole);
     request = &script->mTrickResultRequest;
@@ -141,9 +141,9 @@ void RequestDsTrickResult(s32 kind, s32 value, u16 *text) {
     request->mTrickText = text;
 }
 
-void RequestDsRoundDone(void) {
+void RequestDogShowRoundDone(void) {
     struct ScriptScene *script;
-    struct DsRoundDoneRequest *request;
+    struct DogShowRoundDoneRequest *request;
 
     script = GetScriptSceneWork(gConsole);
     request = &script->mRoundDoneRequest;
@@ -151,15 +151,15 @@ void RequestDsRoundDone(void) {
     request->mTimer = 0x1e;
 }
 
-void ShowDsMiss(u16 *text) {
+void ShowDogShowMiss(u16 *text) {
     gConsole->mScriptData.mState = 2;
     if (gConsole->mScene == 2) {
-        gPanel->mDsNextBg = 1;
+        gPanel->mDogShowNextBg = 1;
     }
-    gConsole->mDsTrickText = text;
+    gConsole->mDogShowTrickText = text;
 }
 
-void ClearDsRequests(void) {
+void ClearDogShowRequests(void) {
     struct ScriptScene *script;
 
     script = GetScriptSceneWork(gConsole);
@@ -167,16 +167,16 @@ void ClearDsRequests(void) {
     script->mRoundDoneRequest.mEnabled = FALSE;
 }
 
-void SetDsPointBg(s32 pointBg) {
+void SetDogShowPointBg(s32 pointBg) {
     if (gConsole->mScene == 2) {
-        gPanel->mDsNextBg = pointBg;
+        gPanel->mDogShowNextBg = pointBg;
     }
 }
 
-void ShowDsRoundEnd(void) {
+void ShowDogShowRoundEnd(void) {
     s32 kind;
 
-    kind = GetDsRoundKind();
+    kind = GetDogShowRoundKind();
     switch (kind) {
         default:
             return;

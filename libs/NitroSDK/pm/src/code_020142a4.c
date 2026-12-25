@@ -5580,12 +5580,12 @@ void StoreDogRightFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mFootPos[pointIndex]);
 }
 
-void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 chainIndex) {
+void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 jointIndex) {
     s32 yAxisZ;
     s32 yAxisY;
     s32 zAxisZ;
     s32 zAxisY;
-    u16 chainAngle;
+    u16 jointAngle;
     s32 swingAngle;
     const s16 *sinCosY;
     const s16 *sinCosZ;
@@ -5605,14 +5605,14 @@ void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 chainIndex)
     zAxis.y = zAxisY;
     zAxis.z = zAxisZ;
     swingAngle = (u16) dog->mSwingAngle;
-    chainAngle = dog->mTailAngles[chainIndex];
-    if (chainIndex == 0) {
+    jointAngle = dog->mTailAngles[jointIndex];
+    if (jointIndex == 0) {
         swingAngle = (u32) (swingAngle << 0x10 >> 1) >> 0x10;
     }
     sinCosY = FX_SinCosTable_;
     MTX_RotAxis33(&swingRot, &yAxis, sinCosY[swingAngle >> 4 << 1], sinCosY[(swingAngle >> 4 << 1) + 1]);
     sinCosZ = FX_SinCosTable_;
-    MTX_RotAxis33(&chainRot, &zAxis, sinCosZ[chainAngle >> 4 << 1], sinCosZ[(chainAngle >> 4 << 1) + 1]);
+    MTX_RotAxis33(&chainRot, &zAxis, sinCosZ[jointAngle >> 4 << 1], sinCosZ[(jointAngle >> 4 << 1) + 1]);
     MTX_Concat33(&jointMtx->mAxes, &chainRot, &jointMtx->mAxes);
     MTX_Concat33(&jointMtx->mAxes, &swingRot, &jointMtx->mAxes);
 }

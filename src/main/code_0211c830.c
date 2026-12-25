@@ -640,7 +640,7 @@ s32 GetRoadEdgeX(void) {
     return 0x1e000;
 }
 
-void CreateRoadEffect(Vec3 *position, s32 angle) {
+void CreateRoadEffect(Vec3 *position, s32 scale) {
     struct EffectSystem *manager;
     struct SPLManager *particles;
     struct ParticleEmitter *first;
@@ -649,7 +649,7 @@ void CreateRoadEffect(Vec3 *position, s32 angle) {
     struct ParticleEmitter *fourth;
     struct ParticleEmitter *fifth;
     struct ParticleEmitter *effect;
-    s16 emitterAngle;
+    s16 emitterScale;
 
     manager = gEffects;
     particles = manager ? manager->mManager : NULL;
@@ -681,12 +681,12 @@ void CreateRoadEffect(Vec3 *position, s32 angle) {
     gRoad->mEffectEmitter = SPLManager_CreateEmitter(particles, 0x3d, position);
     effect = gRoad->mEffectEmitter;
     if (effect) {
-        emitterAngle = angle;
-        effect->mSizeScale = emitterAngle;
+        emitterScale = scale;
+        effect->mSizeScale = emitterScale;
         gRoad->mEffectEmitter->mLife = 0xffff;
         gRoad->mEffectPos = *position;
         gRoad->mEffectPos.y = 0x19a;
-        gRoad->mParticleScale = emitterAngle;
+        gRoad->mParticleScale = emitterScale;
         gRoad->mTouchDelayTimer = 0x28;
         gRoad->mEffectTouched = FALSE;
     }

@@ -288,7 +288,7 @@ void ReceiveBlockP2pMessage(WBTCommand *message) {
     aid = WBT_AidbitmapToAid(message->mPeerBmp);
     switch (message->mEvent) {
         case BLOCK_EVENT_USER_BYTE:
-            switch (message->mUnk_14.c.mUnk_14[0]) {
+            switch (message->mData.mUserData.mData[0]) {
                 case 1:
                     gBlockP2p->mUnk_124 = 1;
                     break;
@@ -298,7 +298,7 @@ void ReceiveBlockP2pMessage(WBTCommand *message) {
             }
             return;
         case BLOCK_EVENT_SEND_DONE:
-            if (message->mUnk_14.a.mUnk_14 < BLOCK_SEND_DONE_ID_MIN) {
+            if (message->mData.mPrepareSendData.mBlockId < BLOCK_SEND_DONE_ID_MIN) {
                 return;
             }
             gBlockP2p->mRequestState = BLOCK_BT_READY;
@@ -306,7 +306,7 @@ void ReceiveBlockP2pMessage(WBTCommand *message) {
             return;
         case BLOCK_EVENT_BLOCK_COUNT:
             if (IsWirelessListedParent() != 0) {
-                gBlockP2p->mBlockCount = message->mUnk_14.b.mUnk_14;
+                gBlockP2p->mBlockCount = message->mData.mSync.mNumOfList;
                 gBlockP2p->mBlockIndex = 0;
             }
             if (message->mTargetBmp != 0) {

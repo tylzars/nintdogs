@@ -4916,18 +4916,18 @@ PlayMapEnterSound kind:function(arm,size=0x10) addr:0x020f4b0c
 PlayShowerDonePulseSound kind:function(arm,size=0x10) addr:0x020f4b1c
 PlayShowerModeSound kind:function(arm,size=0x10) addr:0x020f4b2c
 PlayScriptNextSound kind:function(arm,size=0x10) addr:0x020f4b3c
-PlayDsHoldStartSound kind:function(arm,size=0x10) addr:0x020f4b4c
-PlayDsFreeTimeUpMusic kind:function(arm,size=0x10) addr:0x020f4b5c
-PlayDsJudgeScoreSound kind:function(arm,size=0x50) addr:0x020f4b6c
-PlayDsJudgeRow2Music kind:function(arm,size=0x10) addr:0x020f4bbc
-PlayDsJudgeRow1Music kind:function(arm,size=0x10) addr:0x020f4bcc
-PlayDsJudgeRow0Music kind:function(arm,size=0x10) addr:0x020f4bdc
-PlayDsFreeRoundEndMusic kind:function(arm,size=0x10) addr:0x020f4bec
-PlayDsRoundMusic kind:function(arm,size=0x10) addr:0x020f4bfc
-PlayDsPointBg3Music kind:function(arm,size=0x10) addr:0x020f4c0c
-PlayDsPointBg3Sound kind:function(arm,size=0x10) addr:0x020f4c1c
-PlayDsPointBg2Sound kind:function(arm,size=0x10) addr:0x020f4c2c
-PlayDsPointBg1Sound kind:function(arm,size=0x10) addr:0x020f4c3c
+PlayDogShowHoldStartSound kind:function(arm,size=0x10) addr:0x020f4b4c
+PlayDogShowFreeTimeUpMusic kind:function(arm,size=0x10) addr:0x020f4b5c
+PlayDogShowJudgeScoreSound kind:function(arm,size=0x50) addr:0x020f4b6c
+PlayDogShowJudgeRow2Music kind:function(arm,size=0x10) addr:0x020f4bbc
+PlayDogShowJudgeRow1Music kind:function(arm,size=0x10) addr:0x020f4bcc
+PlayDogShowJudgeRow0Music kind:function(arm,size=0x10) addr:0x020f4bdc
+PlayDogShowFreeRoundEndMusic kind:function(arm,size=0x10) addr:0x020f4bec
+PlayDogShowRoundMusic kind:function(arm,size=0x10) addr:0x020f4bfc
+PlayDogShowPointBg3Music kind:function(arm,size=0x10) addr:0x020f4c0c
+PlayDogShowPointBg3Sound kind:function(arm,size=0x10) addr:0x020f4c1c
+PlayDogShowPointBg2Sound kind:function(arm,size=0x10) addr:0x020f4c2c
+PlayDogShowPointBg1Sound kind:function(arm,size=0x10) addr:0x020f4c3c
 PlayAgPointBg3Sound kind:function(arm,size=0x4c) addr:0x020f4c4c
 PlayAgPointBg2Sound kind:function(arm,size=0x4c) addr:0x020f4c98
 PlayAgPointBg1Or4Sound kind:function(arm,size=0x4c) addr:0x020f4ce4
@@ -4979,7 +4979,7 @@ InitScriptWindow kind:function(arm,size=0x5c) addr:0x020f6cd8
 GetScriptTagText kind:function(arm,size=0x444) addr:0x020f6d34
 GetCompeWinStreakText kind:function(arm,size=0x80) addr:0x020f7178
 GetCompeClassText kind:function(arm,size=0xf4) addr:0x020f71f8
-GetDsRoundTrickText kind:function(arm,size=0x100) addr:0x020f72ec
+GetDogShowRoundTrickText kind:function(arm,size=0x100) addr:0x020f72ec
 GetCompeScoreText kind:function(arm,size=0x1c4) addr:0x020f73ec
 GetTrickNameText kind:function(arm,size=0xe4) addr:0x020f75b0
 GetScriptBranchIndex kind:function(arm,size=0x480) addr:0x020f7694
@@ -5042,21 +5042,21 @@ RequestItemGroupScene kind:function(arm,size=0x10) addr:0x020f8ab8
 Request2DItemScene kind:function(arm,size=0x10) addr:0x020f8ac8
 RequestHomeClockScene kind:function(arm,size=0x10) addr:0x020f8ad8
 IsScriptEndCue kind:function(arm,size=0x20) addr:0x020f8ae8
-ShowDsRoundEnd kind:function(arm,size=0x68) addr:0x020f8b08
-SetDsPointBg kind:function(arm,size=0x28) addr:0x020f8b70
-ClearDsRequests kind:function(arm,size=0x20) addr:0x020f8b98
-ShowDsMiss kind:function(arm,size=0x4c) addr:0x020f8bb8
-RequestDsRoundDone kind:function(arm,size=0x28) addr:0x020f8c04
-RequestDsTrickResult kind:function(arm,size=0x44) addr:0x020f8c2c
-GetDsTrickText kind:function(arm,size=0x18) addr:0x020f8c70
-GetDsTrickValue kind:function(arm,size=0x18) addr:0x020f8c88
-OpenDsJudge kind:function(arm,size=0xbc) addr:0x020f8ca0
-StartDsFreeRound kind:function(arm,size=0xcc) addr:0x020f8d5c
-StartDsHoldRound kind:function(arm,size=0xdc) addr:0x020f8e28
-StartDsListRound kind:function(arm,size=0x130) addr:0x020f8f04
-OpenDsCountNumber kind:function(arm,size=0x3c) addr:0x020f9034
-IsDsScriptCountCue kind:function(arm,size=0x2c) addr:0x020f9070
-OpenDsPoint kind:function(arm,size=0x5c) addr:0x020f909c
+ShowDogShowRoundEnd kind:function(arm,size=0x68) addr:0x020f8b08
+SetDogShowPointBg kind:function(arm,size=0x28) addr:0x020f8b70
+ClearDogShowRequests kind:function(arm,size=0x20) addr:0x020f8b98
+ShowDogShowMiss kind:function(arm,size=0x4c) addr:0x020f8bb8
+RequestDogShowRoundDone kind:function(arm,size=0x28) addr:0x020f8c04
+RequestDogShowTrickResult kind:function(arm,size=0x44) addr:0x020f8c2c
+GetDogShowTrickText kind:function(arm,size=0x18) addr:0x020f8c70
+GetDogShowTrickValue kind:function(arm,size=0x18) addr:0x020f8c88
+OpenDogShowJudge kind:function(arm,size=0xbc) addr:0x020f8ca0
+StartDogShowFreeRound kind:function(arm,size=0xcc) addr:0x020f8d5c
+StartDogShowHoldRound kind:function(arm,size=0xdc) addr:0x020f8e28
+StartDogShowListRound kind:function(arm,size=0x130) addr:0x020f8f04
+OpenDogShowCountNumber kind:function(arm,size=0x3c) addr:0x020f9034
+IsDogShowScriptCountCue kind:function(arm,size=0x2c) addr:0x020f9070
+OpenDogShowPoint kind:function(arm,size=0x5c) addr:0x020f909c
 ShowAgCourseDone kind:function(arm,size=0x58) addr:0x020f90f8
 ShowAgTimeOut kind:function(arm,size=0x58) addr:0x020f9150
 SetAgPointBg kind:function(arm,size=0x28) addr:0x020f91a8
@@ -5096,7 +5096,7 @@ IsScriptNextPressed kind:function(arm,size=0x2c) addr:0x020f9ba8
 SetScriptNextOpen kind:function(arm,size=0x98) addr:0x020f9bd4
 RequestTitleScene kind:function(arm,size=0x10) addr:0x020f9c6c
 Is2DItemScene kind:function(arm,size=0x20) addr:0x020f9c7c
-ProcessDsTrickResult kind:function(arm,size=0x11c) addr:0x020f9c9c
+ProcessDogShowTrickResult kind:function(arm,size=0x11c) addr:0x020f9c9c
 UpdateScriptSceneLeave kind:function(arm,size=0x60) addr:0x020f9db8
 SetupScriptSceneLeave kind:function(arm,size=0xc) addr:0x020f9e18
 UpdateScriptSceneEnter kind:function(arm,size=0x4c) addr:0x020f9e24
@@ -5109,13 +5109,13 @@ UpdateScriptScene kind:function(arm,size=0x20) addr:0x020f9f34
 InitScriptScene kind:function(arm,size=0x35c) addr:0x020f9f54
 ShowScriptTalkKindCell kind:function(arm,size=0x90) addr:0x020fa2b0
 ClearScriptText kind:function(arm,size=0x34) addr:0x020fa340
-UpdateDsScript kind:function(arm,size=0x71c) addr:0x020fa374
-SetDsListCount kind:function(arm,size=0x2c) addr:0x020faa90
-GetDsListIndex kind:function(arm,size=0x24) addr:0x020faabc
+UpdateDogShowScript kind:function(arm,size=0x71c) addr:0x020fa374
+SetDogShowListCount kind:function(arm,size=0x2c) addr:0x020faa90
+GetDogShowListIndex kind:function(arm,size=0x24) addr:0x020faabc
 UpdateDcScript kind:function(arm,size=0x194) addr:0x020faae0
 InitScriptSlide kind:function(arm,size=0xac) addr:0x020fac74
-GetDsLastRoundKind kind:function(arm,size=0x24) addr:0x020fad20
-GetDsRoundKind kind:function(arm,size=0x24) addr:0x020fad44
+GetDogShowLastRoundKind kind:function(arm,size=0x24) addr:0x020fad20
+GetDogShowRoundKind kind:function(arm,size=0x24) addr:0x020fad44
 AdvanceEmptyPanelClose kind:function(arm,size=0x18) addr:0x020fad68
 NopSetupEmptyPanelClose kind:function(arm,size=0x4) addr:0x020fad80
 NopAdvanceEmptyPanelMain kind:function(arm,size=0x4) addr:0x020fad84
@@ -5425,24 +5425,24 @@ StartSlideOut kind:function(arm,size=0xc0) addr:0x021081f0
 StartSlideIn kind:function(arm,size=0xc8) addr:0x021082b0
 InitSlideByOffset kind:function(arm,size=0x84) addr:0x02108378
 InitSlide kind:function(arm,size=0x74) addr:0x021083fc
-AdvanceDsPointClose kind:function(arm,size=0x58) addr:0x02108470
-SetupDsPointClose kind:function(arm,size=0x28) addr:0x021084c8
-AdvanceDsPointOpen kind:function(arm,size=0x18) addr:0x021084f0
-NopSetupDsPointOpen kind:function(arm,size=0x4) addr:0x02108508
-NopAdvanceDsPointMain kind:function(arm,size=0x4) addr:0x0210850c
-NopSetupDsPointMain kind:function(arm,size=0x4) addr:0x02108510
-AdvanceDsPoint kind:function(arm,size=0x168) addr:0x02108514
-FinishDsHoldRound kind:function(arm,size=0x28) addr:0x0210867c
-InitDsPoint kind:function(arm,size=0x1b8) addr:0x021086a4
-LoadNextDsPointBg kind:function(arm,size=0x10c) addr:0x0210885c
-AdvanceDsJudgeClose kind:function(arm,size=0x18) addr:0x02108968
-NopSetupDsJudgeClose kind:function(arm,size=0x4) addr:0x02108980
-AdvanceDsJudgeOpen kind:function(arm,size=0xcc) addr:0x02108984
-SetupDsJudgeOpen kind:function(arm,size=0xc) addr:0x02108a50
-NopAdvanceDsJudgeMain kind:function(arm,size=0x4) addr:0x02108a5c
-NopSetupDsJudgeMain kind:function(arm,size=0x4) addr:0x02108a60
-AdvanceDsJudge kind:function(arm,size=0x34) addr:0x02108a64
-InitDsJudge kind:function(arm,size=0x224) addr:0x02108a98
+AdvanceDogShowPointClose kind:function(arm,size=0x58) addr:0x02108470
+SetupDogShowPointClose kind:function(arm,size=0x28) addr:0x021084c8
+AdvanceDogShowPointOpen kind:function(arm,size=0x18) addr:0x021084f0
+NopSetupDogShowPointOpen kind:function(arm,size=0x4) addr:0x02108508
+NopAdvanceDogShowPointMain kind:function(arm,size=0x4) addr:0x0210850c
+NopSetupDogShowPointMain kind:function(arm,size=0x4) addr:0x02108510
+AdvanceDogShowPoint kind:function(arm,size=0x168) addr:0x02108514
+FinishDogShowHoldRound kind:function(arm,size=0x28) addr:0x0210867c
+InitDogShowPoint kind:function(arm,size=0x1b8) addr:0x021086a4
+LoadNextDogShowPointBg kind:function(arm,size=0x10c) addr:0x0210885c
+AdvanceDogShowJudgeClose kind:function(arm,size=0x18) addr:0x02108968
+NopSetupDogShowJudgeClose kind:function(arm,size=0x4) addr:0x02108980
+AdvanceDogShowJudgeOpen kind:function(arm,size=0xcc) addr:0x02108984
+SetupDogShowJudgeOpen kind:function(arm,size=0xc) addr:0x02108a50
+NopAdvanceDogShowJudgeMain kind:function(arm,size=0x4) addr:0x02108a5c
+NopSetupDogShowJudgeMain kind:function(arm,size=0x4) addr:0x02108a60
+AdvanceDogShowJudge kind:function(arm,size=0x34) addr:0x02108a64
+InitDogShowJudge kind:function(arm,size=0x224) addr:0x02108a98
 AdvanceAgCountClose kind:function(arm,size=0x18) addr:0x02108cbc
 NopSetupAgCountClose kind:function(arm,size=0x4) addr:0x02108cd4
 AdvanceAgCountOpen kind:function(arm,size=0x18) addr:0x02108cd8
@@ -9467,9 +9467,9 @@ gHomeClockSceneHandlers kind:data(any) addr:0x02147000
 @5630 kind:data(any) addr:0x021470a0 local
 @5631 kind:data(any) addr:0x021470b4 local
 @5632 kind:data(any) addr:0x021470b8 local
-gDsPointTopSlideCells kind:data(any) addr:0x021470cc
-gDsPointLeftSlideCells kind:data(any) addr:0x021470d4
-gDsPointHandlers kind:data(any) addr:0x021470dc
+gDogShowPointTopSlideCells kind:data(any) addr:0x021470cc
+gDogShowPointLeftSlideCells kind:data(any) addr:0x021470d4
+gDogShowPointHandlers kind:data(any) addr:0x021470dc
 @4376 kind:data(any) addr:0x021470fc local
 @4377 kind:data(any) addr:0x0214710c local
 @4378 kind:data(any) addr:0x0214711c local
@@ -9487,11 +9487,11 @@ gDsPointHandlers kind:data(any) addr:0x021470dc
 @4401 kind:data(any) addr:0x0214721c local
 @4402 kind:data(any) addr:0x02147230 local
 @4403 kind:data(any) addr:0x02147248 local
-gDsJudgeThirdSlideCells kind:data(any) addr:0x02147260
-gDsJudgeFirstSlideCells kind:data(any) addr:0x0214726c
-gDsJudgeSecondSlideCells kind:data(any) addr:0x02147278
-gDsJudgeScoreSlideCells kind:data(any) addr:0x02147284
-gDsJudgeHandlers kind:data(any) addr:0x02147294
+gDogShowJudgeThirdSlideCells kind:data(any) addr:0x02147260
+gDogShowJudgeFirstSlideCells kind:data(any) addr:0x0214726c
+gDogShowJudgeSecondSlideCells kind:data(any) addr:0x02147278
+gDogShowJudgeScoreSlideCells kind:data(any) addr:0x02147284
+gDogShowJudgeHandlers kind:data(any) addr:0x02147294
 @4389 kind:data(any) addr:0x021472b4 local
 @4390 kind:data(any) addr:0x021472c4 local
 @4391 kind:data(any) addr:0x021472d4 local

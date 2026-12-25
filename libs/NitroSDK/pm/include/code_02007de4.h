@@ -13,6 +13,7 @@ struct MapToolEntry {
     /* 06 */ u16 mRotZ;
     /* 08 */ Vec3 mPos;
     /* 14 */ Vec3 mScale;
+    // mUnk_20 to mUnk_28 differ by group (9: course order; 0x11: time limits); collision groups use mScale as a size.
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;

@@ -13,17 +13,17 @@ struct ShopParams {
     /* 18 */ BOOL mExitRequested;
 };
 
-void StartDsHoldRound(s32 trick, s32 seconds);
-void StartDsFreeRound(void);
-void OpenDsJudge(void);
-s32 GetDsTrickValue(void);
-u16 *GetDsTrickText(void);
-void RequestDsTrickResult(s32 kind, s32 value, u16 *text);
-void RequestDsRoundDone(void);
-void ShowDsMiss(u16 *text);
-void ClearDsRequests(void);
-void SetDsPointBg(s32 pointBg);
-void ShowDsRoundEnd(void);
+void StartDogShowHoldRound(s32 trick, s32 seconds);
+void StartDogShowFreeRound(void);
+void OpenDogShowJudge(void);
+s32 GetDogShowTrickValue(void);
+u16 *GetDogShowTrickText(void);
+void RequestDogShowTrickResult(s32 kind, s32 value, u16 *text);
+void RequestDogShowRoundDone(void);
+void ShowDogShowMiss(u16 *text);
+void ClearDogShowRequests(void);
+void SetDogShowPointBg(s32 pointBg);
+void ShowDogShowRoundEnd(void);
 BOOL IsScriptEndCue(void);
 void RequestHomeClockScene(void);
 void Request2DItemScene(void);

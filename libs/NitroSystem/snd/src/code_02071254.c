@@ -43,7 +43,7 @@ void func_020718b8(void) {
     v1->mVolume = v3;
 }
 
-enum CaptureWaveFormat { func_02071560_enum0, func_02071560_enum1 };
+enum CaptureWaveFormat { CAPTURE_WAVE_FORMAT_PCM8, CAPTURE_WAVE_FORMAT_PCM16 };
 
 s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 a7, s32 a8, u32 a9, s32 a10, s32 a11,
                   u32 a12, NNSSndCaptureCallback a13, void *a14) {
@@ -80,7 +80,7 @@ s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u3
         }
         v8 *= v6;
     }
-    v9 = v4 ? func_02071560_enum0 : func_02071560_enum1;
+    v9 = v4 ? CAPTURE_WAVE_FORMAT_PCM8 : CAPTURE_WAVE_FORMAT_PCM16;
     v10 = v4 ? 1 : 0;
     if (a0 != 2) {
         v2 = 10;
@@ -222,8 +222,8 @@ void func_02071254(void *v8) {
         v6->mCap = a0;
         v6->mBlockSize = v1;
         v6->mOffset = v2;
-        v6->mUnk_0c = v3;
-        v6->mUnk_10 = v4;
+        v6->mBufferL = v3;
+        v6->mBufferR = v4;
         SendMessage(&sMesgQ, (OSMessage) v6, 0);
         v7 = sCurEffectInfo + 1;
         sCurEffectInfo = v7;

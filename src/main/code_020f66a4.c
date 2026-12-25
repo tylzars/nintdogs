@@ -37,7 +37,7 @@ void InitOpeningScene(struct OpeningScene *opening) {
     void *cells;
     NNSG2dBinaryFileHeader *palette;
 
-    gConsole->mLayer0CharOffset = 0;
+    gConsole->mObjCharOffsets[0] = 0;
     rects = FindConsoleFile(0, "/opening_d.bnbl");
     cellLayout = FindConsoleFile(0, "/opening_d.bncl");
     cells = FindConsoleFile(0, "/opening_d.nce.bncd");

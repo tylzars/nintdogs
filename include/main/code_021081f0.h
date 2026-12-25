@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct DsPointText {
+struct DogShowPointText {
     /* 00 */ BOOL mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

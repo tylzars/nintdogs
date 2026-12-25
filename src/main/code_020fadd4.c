@@ -15,7 +15,7 @@
 struct PanelHandlers *gPanels[14] = {&gEmptyPanelHandlers,       &gCountNumberPanelHandlers, &gDcPointPanelHandlers,
                                      &gCountTxtPanelHandlers,    &gCountTextFuncs,           &gDcEndPanelHandlers,
                                      &gAnalogClockPanelHandlers, &gDigitalClockFuncs,        &gShowerModePanelHandlers,
-                                     &gDsPointHandlers,          &gDsJudgeHandlers,          &gAgCountHandlers,
+                                     &gDogShowPointHandlers,     &gDogShowJudgeHandlers,     &gAgCountHandlers,
                                      &gAgPointHandlers,          &gScriptNextHandlers};
 
 struct PanelState *gPanel;

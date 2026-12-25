@@ -13,7 +13,7 @@ struct Console *gConsole;
 s32 UpdateConsoleAfterTransfer(void) {
     s32 gate;
     s32 sceneId;
-    enum { func_020ed7b8_enum } mask;
+    enum { TRANSFER_MASK_NONE } mask;
 
     if (gConsole == NULL) {
         return (s32) &gConsole;

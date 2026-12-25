@@ -4,7 +4,7 @@
 #include "ov006/code_0215c4a4.h"
 
 void UpdateDogState1263(struct DogObject *dog) {
-    func_ov006_0215dc14(dog, 3, 0x4ee, 1, 0, 1);
+    func_ov006_0215dc14(dog, 3, 0x4ee, 1, FALSE, TRUE);
 }
 
 void UpdateAgilityDogWander(struct DogObject *dog) {

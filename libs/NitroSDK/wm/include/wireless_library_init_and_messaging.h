@@ -9,7 +9,7 @@ typedef void (*WirelessMessageCallback)(WirelessMessage *);
 
 typedef struct WMStatus {
     /* 00 */ u16 mState;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mBusyApiid;
     /* 04 */ u8 mUnk_04[8];
     /* 0c */ u32 mMpFlag;
     /* 10 */ u8 mUnk_10[0x2c];

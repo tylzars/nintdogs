@@ -40,18 +40,19 @@ struct PanelState {
     /* 004 */ s32 mNextPanelId;
     /* 008 */ s32 mState;
     /* 00c */ struct PanelHandlers *mHandlers;
+    // The first two words of the open panel's work area; the panels read the area as structs of their own.
     /* 010 */ struct DcEndPanel mWork;
     /* 018 */ u8 pad_18[0x4];
     /* 01c */ s32 mAgNextBg;
     /* 020 */ u8 pad_20[0x28];
-    /* 048 */ s32 mDsNextBg;
+    /* 048 */ s32 mDogShowNextBg;
     /* 04c */ u8 pad_4c[0x8];
     /* 054 */ s32 mScriptNextPressed;
     /* 058 */ s32 mScriptNextRequested;
     /* 05c */ u8 pad_5c[0xf8];
     /* 154 */ struct PointNotice mDcPointNotice;
-    /* 160 */ struct DsPointText mDsPointText;
-    /* 184 */ struct Unk020f8ca0 mDsJudgeScores;
+    /* 160 */ struct DogShowPointText mDogShowPointText;
+    /* 184 */ struct Unk020f8ca0 mDogShowJudgeScores;
     /* 194 */ u8 pad_194[0x4];
     /* 198 */ BOOL mOpenDone;
     /* 19c */ BOOL mCloseDone;

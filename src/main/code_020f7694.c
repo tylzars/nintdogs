@@ -433,12 +433,12 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = (u16) v19;
             break;
         case 0x1771:
-            branch = GetDsTrickValue();
+            branch = GetDogShowTrickValue();
             break;
         case 0x1772:
             v20 = gPanel;
-            v21 = &v20->mDsJudgeScores;
-            v22 = v20->mDsJudgeScores.mUnk_00;
+            v21 = &v20->mDogShowJudgeScores;
+            v22 = v20->mDogShowJudgeScores.mUnk_00;
             v23 = v21->mUnk_04;
             v24 = v21->mUnk_08;
             branch = (v22 > v23 && v22 > v24) ? 0 : v23 > v24 ? 1 : 2;

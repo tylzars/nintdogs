@@ -71,12 +71,12 @@ s32 TryRequestBlockCount(s32 targetBitmap, u32 messageHandler) {
 s32 TryRequestBlockNode(s32 targetBitmap, s32 blockId, void *bufferTable, u32 messageHandler) {
     WBTCommand request;
 
-    request.mUnk_14.d.mUnk_14 = blockId;
+    request.mData.mGet.mBlockId = blockId;
     request.mTargetBmp = targetBitmap;
     request.mCommand = 6;
     request.mCallback.mUnk_w = messageHandler;
-    request.mUnk_14.d.mUnk_18 = 40;
-    MIi_CpuCopy32(bufferTable, request.mUnk_14.d.mUnk_1c, 64);
+    request.mData.mGet.mRecvDataSize = 40;
+    MIi_CpuCopy32(bufferTable, request.mData.mGet.mRecvBuf, 64);
     return TrySetNextRequest(&request);
 }
 
@@ -84,12 +84,12 @@ s32 TryRequestBlockData(s32 targetBitmap, s32 blockId, void *bufferTable, s32 bl
                         u32 messageHandler) {
     WBTCommand request;
 
-    request.mUnk_14.d.mUnk_14 = blockId;
+    request.mData.mGet.mBlockId = blockId;
     request.mTargetBmp = targetBitmap;
     request.mCommand = 4;
     request.mCallback.mUnk_w = messageHandler;
-    request.mUnk_14.d.mUnk_18 = blockSize;
-    MIi_CpuCopy32(bufferTable, request.mUnk_14.d.mUnk_1c, 64);
-    MIi_CpuCopy32(bitmapTable, request.mUnk_14.d.mPacketBitmap, 64);
+    request.mData.mGet.mRecvDataSize = blockSize;
+    MIi_CpuCopy32(bufferTable, request.mData.mGet.mRecvBuf, 64);
+    MIi_CpuCopy32(bitmapTable, request.mData.mGet.mPacketBitmap, 64);
     return TrySetNextRequest(&request);
 }

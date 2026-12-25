@@ -166,11 +166,11 @@ s32 WBT_CallPacketRecvHook(BlockTransfer *transfer, s32 entryIndex, u8 *cursor, 
                         return n;
                     case 9:
                         if (transfer->mCurrentRequest.mCommand == 4) {
-                            if (transfer->mCurrentRequest.mUnk_14.a.mUnk_14 == s->mBlockId) {
+                            if (transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId == s->mBlockId) {
                                 WBTi_NotifyCompletionCallback(transfer, 5, entryIndex);
                             }
                         } else if (transfer->mCurrentRequest.mCommand == 6) {
-                            if (transfer->mCurrentRequest.mUnk_14.a.mUnk_14 == s->mBlockId) {
+                            if (transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId == s->mBlockId) {
                                 WBTi_NotifyCompletionCallback(transfer, 7, entryIndex);
                             }
                         }
@@ -199,7 +199,7 @@ s32 WBT_CallPacketRecvHook(BlockTransfer *transfer, s32 entryIndex, u8 *cursor, 
                     case 7:
                         s->mPayload = cursor;
                         if (transfer->mCurrentRequest.mCommand == 4 || transfer->mCurrentRequest.mCommand == 6) {
-                            if (s->mBlockId == transfer->mCurrentRequest.mUnk_14.a.mUnk_14) {
+                            if (s->mBlockId == transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId) {
                                 if (transfer->mCurrentRequest.mTargetBmp & (u16) (1 << entryIndex)) {
                                     if (IsChunkReceived(q, s->mChunkIndex) == 0) {
                                         if (StoreReceivedChunk(q, s->mChunkIndex, s->mPayload) == 1) {
@@ -308,14 +308,16 @@ s32 ReplyToBlockDataRequest(BlockTransfer *a, s32 b, u8 *c, s32 d) {
                         p = WBTi_GetPacketBuffer(s->mBlockId, i);
                         r = WriteBlockDataPacket(c, m, s->mRequestId, s->mBlockId, i, p, WBT_GetOwnPacketLength());
                     } else if (n->mBlockType == 1) {
-                        e->mUnk_14.a.mUnk_14 = s->mBlockId;
-                        e->mUnk_14.a.mUnk_18 = i;
-                        e->mUnk_14.a.mOwnPacketSize = WBT_GetOwnPacketLength();
-                        e->mUnk_14.a.mUnk_1c = 0;
+                        e->mData.mPrepareSendData.mBlockId = s->mBlockId;
+                        e->mData.mPrepareSendData.mBlockSeqNo = i;
+                        e->mData.mPrepareSendData.mOwnPacketSize = WBT_GetOwnPacketLength();
+                        e->mData.mPrepareSendData.mDataPtr = 0;
                         WBTi_NotifySystemCallback(a, 13, b, 0);
-                        if (e->mUnk_14.a.mUnk_1c != 0) {
-                            r = WriteBlockDataPacket(c, m, s->mRequestId, e->mUnk_14.a.mUnk_14, e->mUnk_14.a.mUnk_18,
-                                                     e->mUnk_14.a.mUnk_1c, e->mUnk_14.a.mOwnPacketSize);
+                        if (e->mData.mPrepareSendData.mDataPtr != 0) {
+                            r = WriteBlockDataPacket(c, m, s->mRequestId, e->mData.mPrepareSendData.mBlockId,
+                                                     e->mData.mPrepareSendData.mBlockSeqNo,
+                                                     e->mData.mPrepareSendData.mDataPtr,
+                                                     e->mData.mPrepareSendData.mOwnPacketSize);
                         }
                     }
                 }
@@ -397,15 +399,17 @@ s32 WBTi_CheckRequest(BlockTransfer *transfer, u8 *buffer, s32 bufferSize) {
                     d = transfer->mCurrentRequest.mTargetBmp;
                     if (t == -1) {
                         r = WriteNoMissingChunkPacket(buffer, (u16) (1 << i), transfer->mCurrentRequest.mMyCmdCounter,
-                                                      transfer->mCurrentRequest.mUnk_14.a.mUnk_14);
+                                                      transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId);
                     } else {
                         d = transfer->mCurrentRequest.mTargetBmp;
                         if (transfer->mCurrentRequest.mCommand == 4) {
                             r = WriteBlockDataRequestPacket(buffer, d, transfer->mCurrentRequest.mMyCmdCounter,
-                                                            transfer->mCurrentRequest.mUnk_14.a.mUnk_14, t);
+                                                            transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId,
+                                                            t);
                         } else {
                             r = WriteBlockNodeRequestPacket(buffer, d, transfer->mCurrentRequest.mMyCmdCounter,
-                                                            transfer->mCurrentRequest.mUnk_14.a.mUnk_14, t);
+                                                            transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId,
+                                                            t);
                         }
                     }
                     if (r != 0) {
@@ -419,7 +423,7 @@ s32 WBTi_CheckRequest(BlockTransfer *transfer, u8 *buffer, s32 bufferSize) {
         case 10:
             return WriteBytesPacket(
                 buffer, transfer->mCurrentRequest.mTargetBmp, transfer->mCurrentRequest.mMyCmdCounter,
-                transfer->mCurrentRequest.mUnk_14.c.mUnk_14, transfer->mCurrentRequest.mUnk_14.c.mSize);
+                transfer->mCurrentRequest.mData.mUserData.mData, transfer->mCurrentRequest.mData.mUserData.mSize);
     }
 
     return r;
@@ -455,18 +459,18 @@ s32 WBTi_SwitchNextCommand(BlockTransfer *transfer, void *buffer, s32 unused) {
             transfer->mCurrentRequest.mMyCmdCounter = t;
             for (i = 0, p = &transfer->mEntries[0].mReceive; i < 16; i++, p = &transfer->mEntries[i].mReceive) {
                 if ((transfer->mCurrentRequest.mTargetBmp >> i & 1) != 0) {
-                    WBTi_InitBitmap(&p->mUnk_00, transfer->mCurrentRequest.mUnk_14.a.mUnk_18, p->mUnk_1c,
-                                    transfer->mCurrentRequest.mUnk_14.d.mUnk_1c[i]);
+                    WBTi_InitBitmap(&p->mUnk_00, transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo,
+                                    p->mUnk_1c, transfer->mCurrentRequest.mData.mGet.mRecvBuf[i]);
                 }
             }
             if (*q == 4) {
                 r = WriteBlockDataRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
                                                 transfer->mCurrentRequest.mMyCmdCounter,
-                                                transfer->mCurrentRequest.mUnk_14.a.mUnk_14, 0);
+                                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
             } else {
                 r = WriteBlockNodeRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
                                                 transfer->mCurrentRequest.mMyCmdCounter,
-                                                transfer->mCurrentRequest.mUnk_14.a.mUnk_14, 0);
+                                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
             }
             break;
         case 4:
@@ -474,27 +478,27 @@ s32 WBTi_SwitchNextCommand(BlockTransfer *transfer, void *buffer, s32 unused) {
             transfer->mCurrentRequest.mMyCmdCounter = t;
             for (i = 0, p = &transfer->mEntries[0].mReceive; i < 16; i++, p = &transfer->mEntries[i].mReceive) {
                 if ((transfer->mCurrentRequest.mTargetBmp >> i & 1) != 0) {
-                    WBTi_InitBitmap(&p->mUnk_00, transfer->mCurrentRequest.mUnk_14.a.mUnk_18,
-                                    transfer->mCurrentRequest.mUnk_14.d.mPacketBitmap[i],
-                                    transfer->mCurrentRequest.mUnk_14.d.mUnk_1c[i]);
+                    WBTi_InitBitmap(&p->mUnk_00, transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo,
+                                    transfer->mCurrentRequest.mData.mGet.mPacketBitmap[i],
+                                    transfer->mCurrentRequest.mData.mGet.mRecvBuf[i]);
                 }
             }
             if (*q == 4) {
                 r = WriteBlockDataRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
                                                 transfer->mCurrentRequest.mMyCmdCounter,
-                                                transfer->mCurrentRequest.mUnk_14.a.mUnk_14, 0);
+                                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
             } else {
                 r = WriteBlockNodeRequestPacket(buffer, transfer->mCurrentRequest.mTargetBmp,
                                                 transfer->mCurrentRequest.mMyCmdCounter,
-                                                transfer->mCurrentRequest.mUnk_14.a.mUnk_14, 0);
+                                                transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId, 0);
             }
             break;
         case 10:
             MIi_CpuCopy32(q, transfer, 0x9c);
             transfer->mCurrentRequest.mMyCmdCounter = t;
             r = WriteBytesPacket(buffer, transfer->mCurrentRequest.mTargetBmp, transfer->mCurrentRequest.mMyCmdCounter,
-                                 transfer->mCurrentRequest.mUnk_14.c.mUnk_14,
-                                 transfer->mCurrentRequest.mUnk_14.c.mSize);
+                                 transfer->mCurrentRequest.mData.mUserData.mData,
+                                 transfer->mCurrentRequest.mData.mUserData.mSize);
             break;
     }
     *q = 0;

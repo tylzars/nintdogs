@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct DsTrickList;
+struct DogShowTrickList;
 
 BOOL IsScriptNextPressed(void);
 void *GetDogName(s32 slot);
@@ -40,7 +40,7 @@ void OpenAgPoint(void);
 void SetAgPointBg(s32 pointBg);
 void ShowAgTimeOut(void);
 void ShowAgCourseDone(void);
-void OpenDsPoint(void);
-BOOL IsDsScriptCountCue(void);
-void OpenDsCountNumber(void);
-void StartDsListRound(struct DsTrickList *tricks, s32 count);
+void OpenDogShowPoint(void);
+BOOL IsDogShowScriptCountCue(void);
+void OpenDogShowCountNumber(void);
+void StartDogShowListRound(struct DogShowTrickList *tricks, s32 count);

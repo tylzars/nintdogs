@@ -205,7 +205,7 @@ void UpdateDogState1262(struct DogObject *dog) {
     }
     ClearDogAction(dog);
     if (isDone != 0 || isOutside != 0) {
-        switch (func_ov006_0215e870(dog, obstacle, 1, 1)) {
+        switch (func_ov006_0215e870(dog, obstacle, TRUE, TRUE)) {
             case 0:
                 break;
             case 1:
@@ -237,7 +237,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                 SetAgPointBg(1);
                 break;
         }
-        func_ov006_0215e870(dog, obstacle, 0, 0);
+        func_ov006_0215e870(dog, obstacle, FALSE, FALSE);
         func_ov006_0215f3e4(dog);
     }
 }

@@ -6,8 +6,14 @@
 #define CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD 0x96
 
 typedef struct CTRDGLockByProc {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    union {
+        /* 00 */ u32 mCycle1;
+        /* 00 */ u32 mOwnerFlag;
+    };
+    union {
+        /* 04 */ u32 mCycle2;
+        /* 04 */ u32 mSavedIrq;
+    };
 } CTRDGLockByProc;
 
 void CTRDG_TerminateForPulledOut(void);

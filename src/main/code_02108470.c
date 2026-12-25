@@ -8,14 +8,14 @@
 #include "main/code_020ee564.h"
 #include "code_02085c58.h"
 
-struct PanelHandlers gDsPointHandlers = {InitDsPoint,           AdvanceDsPoint,      NopSetupDsPointMain,
-                                         NopAdvanceDsPointMain, NopSetupDsPointOpen, AdvanceDsPointOpen,
-                                         SetupDsPointClose,     AdvanceDsPointClose};
+struct PanelHandlers gDogShowPointHandlers = {
+    InitDogShowPoint,         AdvanceDogShowPoint,     NopSetupDogShowPointMain, NopAdvanceDogShowPointMain,
+    NopSetupDogShowPointOpen, AdvanceDogShowPointOpen, SetupDogShowPointClose,   AdvanceDogShowPointClose};
 
-u16 gDsPointTopSlideCells[4] = {3, 4, 0xffff, 0};
-u16 gDsPointLeftSlideCells[4] = {0, 1, 2, 0xffff};
+u16 gDogShowPointTopSlideCells[4] = {3, 4, 0xffff, 0};
+u16 gDogShowPointLeftSlideCells[4] = {0, 1, 2, 0xffff};
 
-void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen) {
+void LoadNextDogShowPointBg(s32 archive, struct DogShowPointScreen *screen) {
     s32 background;
     s32 lastRequestKind;
 
@@ -24,26 +24,26 @@ void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen) {
         case 1:
             LoadConsoleMainBg(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_01.NSCR",
                               "/ds_point_bg_01.NSCR");
-            PlayDsPointBg1Sound();
+            PlayDogShowPointBg1Sound();
             screen->mBgTimer = 0x78;
             break;
         case 2:
             LoadConsoleMainBg(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_02.NSCR",
                               "/ds_point_bg_02.NSCR");
-            PlayDsPointBg2Sound();
+            PlayDogShowPointBg2Sound();
             screen->mBgTimer = 0x78;
             break;
         case 3:
             LoadConsoleMainBg(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_03.NSCR",
                               "/ds_point_bg_03.NSCR");
-            lastRequestKind = GetDsLastRoundKind();
+            lastRequestKind = GetDogShowLastRoundKind();
             switch (lastRequestKind) {
                 case 1:
                 case 2:
-                    PlayDsPointBg3Sound();
+                    PlayDogShowPointBg3Sound();
                     break;
                 case 3:
-                    PlayDsPointBg3Music();
+                    PlayDogShowPointBg3Music();
                     break;
             }
             screen->mBgTimer = 0x78;
@@ -54,7 +54,7 @@ void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen) {
     screen->mNextBg = 0;
 }
 
-void InitDsPoint(struct DsPointScreen *screen) {
+void InitDogShowPoint(struct DogShowPointScreen *screen) {
     NNSG2dBinaryFileHeader *rects;
     void *layout;
     NNSG2dBinaryFileHeader *labels;
@@ -79,22 +79,22 @@ void InitDsPoint(struct DsPointScreen *screen) {
     SetLayerPalette(0, palette);
     SetConsoleMessageFile(0, 0, 5);
     InitNumberDisplay(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, FALSE, 0xc);
-    screen->mTextBox = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mLayer0CharOffset);
+    screen->mTextBox = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mObjCharOffsets[0]);
     FillObjTextBox(screen->mTextBox, 0);
-    InitSlideByOffset(&screen->mLeftSlide, 0, gDsPointLeftSlideCells, 0, -0x40, 0, 0x10);
-    InitSlideByOffset(&screen->mTopSlide, 0, gDsPointTopSlideCells, 4, 0, -0x40, 0x10);
+    InitSlideByOffset(&screen->mLeftSlide, 0, gDogShowPointLeftSlideCells, 0, -0x40, 0, 0x10);
+    InitSlideByOffset(&screen->mTopSlide, 0, gDogShowPointTopSlideCells, 4, 0, -0x40, 0x10);
     PlaceSlideOut(&screen->mLeftSlide);
     PlaceSlideOut(&screen->mTopSlide);
 }
 
 // Ends the hold round once the dog stops doing the named trick.
-void FinishDsHoldRound(void) {
+void FinishDogShowHoldRound(void) {
     gConsole->mScriptData.mState = 0x11;
-    SetDsPointBg(1);
+    SetDogShowPointBg(1);
 }
 
-void AdvanceDsPoint(struct DsPointScreen *screen) {
-    struct DsPointText *text;
+void AdvanceDogShowPoint(struct DogShowPointScreen *screen) {
+    struct DogShowPointText *text;
     s32 frames;
     struct LabelLayout *font;
     s32 timer;
@@ -106,7 +106,7 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
     SetNumberDisplayValue(&screen->mSecondsDigits, screen->mSeconds);
     UpdateSlide(&screen->mLeftSlide, TRUE);
     UpdateSlide(&screen->mTopSlide, TRUE);
-    if (GetDsRoundKind() == 4) {
+    if (GetDogShowRoundKind() == 4) {
         StartSlideOut(&screen->mLeftSlide);
         StartSlideOut(&screen->mTopSlide);
     } else if (text->mTextRequested) {
@@ -117,7 +117,7 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
         StartSlideIn(&screen->mLeftSlide);
         StartSlideIn(&screen->mTopSlide);
     }
-    LoadNextDsPointBg(0, screen);
+    LoadNextDogShowPointBg(0, screen);
     timer = screen->mBgTimer;
     if (timer <= 0) {
         return;
@@ -134,23 +134,23 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
     SetConsolePlanesVisible(0, 4, FALSE);
 }
 
-void NopSetupDsPointMain(void) {}
+void NopSetupDogShowPointMain(void) {}
 
-void NopAdvanceDsPointMain(void) {}
+void NopAdvanceDogShowPointMain(void) {}
 
-void NopSetupDsPointOpen(void) {}
+void NopSetupDogShowPointOpen(void) {}
 
-void AdvanceDsPointOpen(void) {
+void AdvanceDogShowPointOpen(void) {
     gPanel->mOpenDone = TRUE;
 }
 
-void SetupDsPointClose(struct DsPointScreen *screen) {
+void SetupDogShowPointClose(struct DogShowPointScreen *screen) {
     StartSlideOut(&screen->mLeftSlide);
     StartSlideOut(&screen->mTopSlide);
     screen->mStateFrames = 0;
 }
 
-void AdvanceDsPointClose(struct DsPointScreen *screen) {
+void AdvanceDogShowPointClose(struct DogShowPointScreen *screen) {
     screen->mStateFrames++;
     if (screen->mStateFrames <= 2) {
         return;

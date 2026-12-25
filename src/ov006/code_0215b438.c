@@ -403,7 +403,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     if (dog->mStep <= 1) {
         return;
     }
-    judgement = func_ov006_0215e870(dog, obstacle, 1, 1);
+    judgement = func_ov006_0215e870(dog, obstacle, TRUE, TRUE);
     switch (judgement) {
         case 0:
         case 3:
@@ -435,7 +435,7 @@ void UpdateDogState1260(struct DogObject *dog) {
             SetAgPointBg(1);
             break;
     }
-    func_ov006_0215e870(dog, obstacle, 0, 0);
+    func_ov006_0215e870(dog, obstacle, FALSE, FALSE);
     dogFlags = &dog->mCollisionMask;
     *dogFlags = dog->mCollisionMask | 1;
     *dogFlags = dog->mCollisionMask & ~8;

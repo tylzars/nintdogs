@@ -104,7 +104,7 @@ void InitBubbleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mModelObject.mScale.y = 0x6000;
     item->mModelObject.mScale.z = 0x6000;
     work = item->mWork;
-    work->mPresent = 0;
+    work->mPresent = FALSE;
     work->mLifeTimer = 0;
     work->mRising = TRUE;
     work->mLaunchRequested = FALSE;
@@ -239,7 +239,7 @@ void BurstBubble(struct ItemObject *item) {
         particles = burstSystem->mManager;
     }
     CreateEmitterAtOrigin(particles, 0x14, PlaceBubbleBurstEmitter);
-    work->mPresent = 0;
+    work->mPresent = FALSE;
     ComputeViewPos(GetFieldCamera(), &item->mMotion.mPos, &viewPos);
     PlayItemSoundAt(&item->mSound, 7, &viewPos);
     RequestItemAwaitTouch(item);
@@ -272,7 +272,7 @@ void BlowBubble(struct ItemObject *item) {
     leastLife = 0x12c0;
     for (i = 1; i < count; i = (s16) (i + 1)) {
         bubble = GetItemOrNull_inline2(i);
-        if (GetBubbleWork(bubble)->mPresent == 0) {
+        if (GetBubbleWork(bubble)->mPresent == FALSE) {
             found = i;
             i = count;
         }
@@ -316,7 +316,7 @@ void UpdateBubbleState2(struct ItemObject *item) {
     }
     RequestItemDrag(item);
     work->mLaunchRequested = FALSE;
-    work->mPresent = 1;
+    work->mPresent = TRUE;
 }
 
 static inline u16 NextBubbleRandom(void) {

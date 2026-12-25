@@ -80,11 +80,11 @@ void UpdateRecordDisplay(struct ItemObject *item) {
     MTX_Rot22_(&armMtx, armTable[armEntry], armTable[armEntry + 1]);
     discOffsets = &gRecordBgOffsets;
     discPivots = &gRecordPivots;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, &discMtx.mUnk_00, discPivots->mDiscCenterX, discPivots->mDiscCenterY,
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, discMtx.mElements, discPivots->mDiscCenterX, discPivots->mDiscCenterY,
                       discOffsets->mDiscX, discOffsets->mDiscY);
     armOffsets = &gRecordBgOffsets;
     armPivots = &gRecordPivots;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, &armMtx.mUnk_00, armPivots->mArmCenterX, armPivots->mArmCenterY,
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, armMtx.mElements, armPivots->mArmCenterX, armPivots->mArmCenterY,
                       armOffsets->mArmX, armOffsets->mArmY);
     bg1Offsets = &gRecordBgOffsets;
     *(volatile s32 *) 0x4001014 = (bg1Offsets->mBg1X & 0x1ff) | (0x1ff0000 & (bg1Offsets->mBg1Y << 0x10));

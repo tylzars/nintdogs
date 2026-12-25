@@ -107,8 +107,8 @@ void RunMessageWindowDisplayCallback(void) {
 
 enum EndWaitTimer { END_WAIT_TIMER_NONE };
 
-struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 insertArg,
-                                        u16 *(*insertCallback)(s32, s32), BOOL isMainScreen) {
+struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 variant, u16 *(*insertCallback)(s32, s32),
+                                        BOOL isMainScreen) {
     struct MessageWindow *window;
     enum EndWaitTimer zero;
 
@@ -122,7 +122,7 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 ins
     gMessageWindow->mNextIsMainScreen = (u16) isMainScreen;
     gMessageWindow->mFileIndex = fileIndex;
     gMessageWindow->mMessageId = messageIndex;
-    gMessageWindow->mMessageVariant = insertArg;
+    gMessageWindow->mMessageVariant = variant;
     gMessageWindow->mInsertCallback = insertCallback;
     gMessageWindow->mMessages = NULL;
     gMessageWindow->mPromptKind = -1;

@@ -40,7 +40,7 @@ static inline void UpdateDogUntilAnimEnd569(struct DogObject *dog, s32 nextState
     SetDogState(dog, nextState);
 }
 
-static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
+static inline void UpdateDogBodyTouch(struct DogObject *dog) {
     if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,
                         MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x1004)) != 0 ||
         IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos,

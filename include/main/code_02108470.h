@@ -3,7 +3,7 @@
 #include "main/code_020ec1ec.h"
 #include "main/code_021081f0.h"
 
-struct DsPointScreen {
+struct DogShowPointScreen {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mStateFrames;
     /* 008 */ struct NumberDisplay mSecondsDigits;
@@ -14,20 +14,20 @@ struct DsPointScreen {
     /* 040 */ struct CellSlide mLeftSlide;
     /* 060 */ struct CellSlide mTopSlide;
     /* 080 */ u8 pad_80[0xd0];
-    /* 150 */ struct DsPointText mText;
+    /* 150 */ struct DogShowPointText mText;
 };
 
-extern struct PanelHandlers gDsPointHandlers;
-extern u16 gDsPointTopSlideCells[];
-extern u16 gDsPointLeftSlideCells[];
+extern struct PanelHandlers gDogShowPointHandlers;
+extern u16 gDogShowPointTopSlideCells[];
+extern u16 gDogShowPointLeftSlideCells[];
 
-void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen);
-void InitDsPoint(struct DsPointScreen *screen);
-void FinishDsHoldRound(void);
-void AdvanceDsPoint(struct DsPointScreen *screen);
-void NopSetupDsPointMain(void);
-void NopAdvanceDsPointMain(void);
-void NopSetupDsPointOpen(void);
-void AdvanceDsPointOpen(void);
-void SetupDsPointClose(struct DsPointScreen *screen);
-void AdvanceDsPointClose(struct DsPointScreen *screen);
+void LoadNextDogShowPointBg(s32 archive, struct DogShowPointScreen *screen);
+void InitDogShowPoint(struct DogShowPointScreen *screen);
+void FinishDogShowHoldRound(void);
+void AdvanceDogShowPoint(struct DogShowPointScreen *screen);
+void NopSetupDogShowPointMain(void);
+void NopAdvanceDogShowPointMain(void);
+void NopSetupDogShowPointOpen(void);
+void AdvanceDogShowPointOpen(void);
+void SetupDogShowPointClose(struct DogShowPointScreen *screen);
+void AdvanceDogShowPointClose(struct DogShowPointScreen *screen);

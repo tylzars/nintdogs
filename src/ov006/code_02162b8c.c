@@ -188,7 +188,7 @@ void func_ov006_02163050(void) {
     s32 v3;
     s32 v4;
     s32 v8;
-    s32 v7;
+    BOOL v7;
     struct FieldControl *v9;
     void *v15;
     struct Field *v16;
@@ -196,10 +196,10 @@ void func_ov006_02163050(void) {
     s32 v18;
     s32 v19;
     s32 v20;
-    s32 v23;
+    BOOL v23;
     struct AgiMap *v24;
     s32 v28;
-    s32 v30;
+    BOOL v30;
     struct AgiMap *v31;
     struct CellState b16;
     Vec3 b32;
@@ -212,14 +212,14 @@ void func_ov006_02163050(void) {
     }
     if (gFieldWork->mCompeClass != 0) {
         for (v4 = 0; v4 < gAgiMap->mMarkCount; v4++) {
-            v7 = 1;
+            v7 = TRUE;
             for (v8 = 0; v8 < 2; v8++) {
                 v9 = gFieldControl;
                 if (v9->mCourseResult != 1) {
                     if (gAgiMap->mMarkOrders[v4][v8] == func_ov006_02163050_inline(v9)) {
                         v2 = v4;
                         v3 = v8;
-                        v7 = 0;
+                        v7 = FALSE;
                         gAgiMap->mBlinkFrames[v4]++;
                     }
                 }
@@ -321,7 +321,7 @@ void func_ov006_02162b8c(void) {
     s32 v4;
     s32 v13;
     struct MapToolEntry *v14;
-    s32 v15;
+    BOOL v15;
     s32 v16;
     s32 v17;
     s32 v18;
@@ -340,7 +340,7 @@ void func_ov006_02162b8c(void) {
     for (v4 = 0; v4 < v5; v4++) {
         v14 = GetMapToolEntry(9, (s16) v4);
         for (v13 = 0; v13 < 2; v13++) {
-            v15 = 0;
+            v15 = FALSE;
             v16 = 0;
             if (v13 == 1) {
                 v16 = 1;
@@ -384,7 +384,7 @@ void func_ov006_02162b8c(void) {
                 gAgiMap->mIconCells[gAgiMap->mMarkCount] =
                     data_ov006_02163d5c[v21][gAgiMap->mMarkDirections[gAgiMap->mMarkCount]];
                 gAgiMap->mMarkKinds[gAgiMap->mMarkCount] = v21;
-                v15 = 1;
+                v15 = TRUE;
             }
             if (v15 != 0) {
                 gAgiMap->mMarkCount++;

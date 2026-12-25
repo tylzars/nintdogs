@@ -118,7 +118,7 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     }
     UpdateConsoleSceneChange();
     if (console->mMode == 0xf) {
-        gConsole->mLayer3CharOffset = 0x2400;
+        gConsole->mObjCharOffsets[3] = 0x2400;
         gConsole->mKeep.mBackButtonBlocked = TRUE;
     }
     return console;
@@ -159,10 +159,10 @@ void InitConsole(struct Console *console) {
     console->mFadeLevel = 0;
     console->mFadePerFrame = 2;
     console->mTouchBlocked = FALSE;
-    gConsole->mLayer1CharOffset = 0x6400;
-    gConsole->mLayer3CharOffset = 0x1e400;
-    gConsole->mLayer0CharOffset = 0;
-    gConsole->mLayer2CharOffset = 0;
+    gConsole->mObjCharOffsets[1] = 0x6400;
+    gConsole->mObjCharOffsets[3] = 0x1e400;
+    gConsole->mObjCharOffsets[0] = 0;
+    gConsole->mObjCharOffsets[2] = 0;
     ClearCircleWipe(&console->mTextBoxPool.mUnk_7358);
     console->mClockLoaded = FALSE;
     state = gConsole;
@@ -227,8 +227,8 @@ void ChangeConsoleScene(s32 sceneId) {
     u16 b0;
 
     handlers = gConsoleSceneHandlers[sceneId];
-    gConsole->mLayer0CharOffset = 0;
-    gConsole->mLayer2CharOffset = 0;
+    gConsole->mObjCharOffsets[0] = 0;
+    gConsole->mObjCharOffsets[2] = 0;
     console = gConsole;
     ClearSubCellStates();
     console->mItemKind = -1;
@@ -371,7 +371,7 @@ static inline void DrawConsoleLayerCells(struct Console *console, s32 layer) {
     cells = record->mImages;
     oam = console->mMainOamBuffer;
     if (cells != NULL && (layout = record->mCellLayout) != NULL) {
-        DrawCellLayout(cells, layout, oam, console->mCellStates[layer], (&console->mLayer0CharOffset)[layer] >> 7);
+        DrawCellLayout(cells, layout, oam, console->mCellStates[layer], console->mObjCharOffsets[layer] >> 7);
     }
 }
 
@@ -385,7 +385,7 @@ static inline void QueueConsoleIconUploads(struct CellLayer *layers, s32 layer) 
         if (icon->mTransferPending) {
             icon->mTransferPending = FALSE;
             NNS_GfdRegisterNewVramTransferTask(0x13,
-                                               (charTask = 0xe, gConsole->mLayer1CharOffset) + (icon->mCharIndex << 7),
+                                               (charTask = 0xe, gConsole->mObjCharOffsets[1]) + (icon->mCharIndex << 7),
                                                icon->mChars, icon->mCharSize);
             NNS_GfdRegisterNewVramTransferTask(charTask, icon->mPaletteIndex << 5, icon->mPalette, 0x20);
         }

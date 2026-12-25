@@ -5,16 +5,16 @@
 #include "main/code_02103240.h"
 #include "main/code_02107b64.h"
 
-struct PanelHandlers gDsJudgeHandlers = {InitDsJudge,           AdvanceDsJudge,     NopSetupDsJudgeMain,
-                                         NopAdvanceDsJudgeMain, SetupDsJudgeOpen,   AdvanceDsJudgeOpen,
-                                         NopSetupDsJudgeClose,  AdvanceDsJudgeClose};
+struct PanelHandlers gDogShowJudgeHandlers = {
+    InitDogShowJudge,      AdvanceDogShowJudge,     NopSetupDogShowJudgeMain,  NopAdvanceDogShowJudgeMain,
+    SetupDogShowJudgeOpen, AdvanceDogShowJudgeOpen, NopSetupDogShowJudgeClose, AdvanceDogShowJudgeClose};
 
-u16 gDsJudgeSecondSlideCells[6] = {1, 8, 9, 0xa, 0xb, 0xffff};
-u16 gDsJudgeFirstSlideCells[6] = {0, 4, 5, 6, 7, 0xffff};
-u16 gDsJudgeThirdSlideCells[6] = {2, 0xc, 0xd, 0xe, 0xf, 0xffff};
-u16 gDsJudgeScoreSlideCells[8] = {3, 0x10, 0x11, 0x12, 0x13, 0x14, 0xffff, 0};
+u16 gDogShowJudgeSecondSlideCells[6] = {1, 8, 9, 0xa, 0xb, 0xffff};
+u16 gDogShowJudgeFirstSlideCells[6] = {0, 4, 5, 6, 7, 0xffff};
+u16 gDogShowJudgeThirdSlideCells[6] = {2, 0xc, 0xd, 0xe, 0xf, 0xffff};
+u16 gDogShowJudgeScoreSlideCells[8] = {3, 0x10, 0x11, 0x12, 0x13, 0x14, 0xffff, 0};
 
-void InitDsJudge(struct DsJudgeScreen *screen) {
+void InitDogShowJudge(struct DogShowJudgeScreen *screen) {
     s32 index;
     struct CellSlide *slide;
     NNSG2dBinaryFileHeader *palette;
@@ -38,10 +38,10 @@ void InitDsJudge(struct DsJudgeScreen *screen) {
     InitNumberDisplay(&screen->mSecondJudgeDigits, 0, 0x15, 8, 3, values->mUnk_04, FALSE, 0);
     InitNumberDisplay(&screen->mThirdJudgeDigits, 0, 0x15, 0xc, 3, values->mUnk_08, FALSE, 0);
     InitNumberDisplay(&screen->mScoreDigits, 0, 0x1f, 0x10, 4, values->mUnk_0c, FALSE, 0);
-    InitSlideByOffset(&screen->mFirstJudgeSlide, 0, gDsJudgeFirstSlideCells, 0, 0, -0x40, 8);
-    InitSlideByOffset(&screen->mSecondJudgeSlide, 0, gDsJudgeSecondSlideCells, 1, 0, -0x40, 8);
-    InitSlideByOffset(&screen->mThirdJudgeSlide, 0, gDsJudgeThirdSlideCells, 2, 0, -0x40, 8);
-    InitSlideByOffset(&screen->mScoreSlide, 0, gDsJudgeScoreSlideCells, 3, 0x80, 0, 8);
+    InitSlideByOffset(&screen->mFirstJudgeSlide, 0, gDogShowJudgeFirstSlideCells, 0, 0, -0x40, 8);
+    InitSlideByOffset(&screen->mSecondJudgeSlide, 0, gDogShowJudgeSecondSlideCells, 1, 0, -0x40, 8);
+    InitSlideByOffset(&screen->mThirdJudgeSlide, 0, gDogShowJudgeThirdSlideCells, 2, 0, -0x40, 8);
+    InitSlideByOffset(&screen->mScoreSlide, 0, gDogShowJudgeScoreSlideCells, 3, 0x80, 0, 8);
     slide = &screen->mFirstJudgeSlide;
     for (index = 0; index < 4; index++) {
         PlaceSlideOut(slide);
@@ -49,7 +49,7 @@ void InitDsJudge(struct DsJudgeScreen *screen) {
     }
 }
 
-void AdvanceDsJudge(struct DsJudgeScreen *screen) {
+void AdvanceDogShowJudge(struct DogShowJudgeScreen *screen) {
     s32 index;
     struct CellSlide *slide;
 
@@ -60,15 +60,15 @@ void AdvanceDsJudge(struct DsJudgeScreen *screen) {
     }
 }
 
-void NopSetupDsJudgeMain(void) {}
+void NopSetupDogShowJudgeMain(void) {}
 
-void NopAdvanceDsJudgeMain(void) {}
+void NopAdvanceDogShowJudgeMain(void) {}
 
-void SetupDsJudgeOpen(struct DsJudgeScreen *screen) {
+void SetupDogShowJudgeOpen(struct DogShowJudgeScreen *screen) {
     screen->mStateFrames = 0;
 }
 
-void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
+void AdvanceDogShowJudgeOpen(struct DogShowJudgeScreen *screen, s32 a1) {
     s32 row;
     struct Unk020f8ca0 *values;
     u32 fourthValue;
@@ -79,13 +79,13 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
             StartSlideIn((&(&screen->mFirstJudgeSlide)[row]));
             switch (row) {
                 case 0:
-                    PlayDsJudgeRow0Music();
+                    PlayDogShowJudgeRow0Music();
                     break;
                 case 1:
-                    PlayDsJudgeRow1Music();
+                    PlayDogShowJudgeRow1Music();
                     break;
                 case 2:
-                    PlayDsJudgeRow2Music();
+                    PlayDogShowJudgeRow2Music();
                     break;
             }
         }
@@ -93,7 +93,7 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
     if (screen->mStateFrames == 0x8c) {
         StartSlideIn(&screen->mScoreSlide);
         fourthValue = values->mUnk_0c;
-        PlayDsJudgeScoreSound(fourthValue / 0x64);
+        PlayDogShowJudgeScoreSound(fourthValue / 0x64);
     }
     screen->mStateFrames++;
     if (screen->mStateFrames > 0xbe) {
@@ -101,8 +101,8 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
     }
 }
 
-void NopSetupDsJudgeClose(void) {}
+void NopSetupDogShowJudgeClose(void) {}
 
-void AdvanceDsJudgeClose(void) {
+void AdvanceDogShowJudgeClose(void) {
     gPanel->mCloseDone = TRUE;
 }

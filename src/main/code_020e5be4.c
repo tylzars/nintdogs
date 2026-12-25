@@ -90,7 +90,7 @@ void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass) {
     }
 }
 
-static inline void ResetDogShowFreeTricks_inline(struct DsFreeTrick *finds) {
+static inline void ResetDogShowFreeTricks_inline(struct DogShowFreeTrick *finds) {
     s16 i;
 
     for (i = 0; i < 3; i++) {

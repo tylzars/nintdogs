@@ -5,7 +5,7 @@ void UpdateDogTimedSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextSt
                                  s32 sideSpeed) {
 
     AddDogSideVelocityBetweenFrames(dog, startFrame, endFrame, sideSpeed);
-    UpdateSideMoveDogTouch(dog);
+    UpdateDogBodyTouch(dog);
     TurnDogCameraRelative_inline(dog, faceKind);
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
@@ -19,7 +19,7 @@ void UpdateDogTwoSideMovesState(struct DogObject *dog, s32 faceKind, s32 nextSta
     if (AddDogSideVelocityBetweenFrames(dog, startFrame, endFrame, sideSpeed) == 0) {
         AddDogSideVelocityBetweenFrames(dog, secondStartFrame, secondEndFrame, secondSideSpeed);
     }
-    UpdateSideMoveDogTouch(dog);
+    UpdateDogBodyTouch(dog);
     TurnDogCameraRelative_inline(dog, faceKind);
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
@@ -28,7 +28,7 @@ void UpdateDogTwoSideMovesState(struct DogObject *dog, s32 faceKind, s32 nextSta
 }
 
 void UpdateDogState551(struct DogObject *dog) {
-    UpdateSideMoveDogTouch(dog);
+    UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog) != 0) {
         SetDogState(dog, 0xed);
@@ -39,7 +39,7 @@ void UpdateDogState552(struct DogObject *dog) {
     if (AddDogFrontVelocityUpToFrame(dog, 0x17, MulFixedRoundedWide_inline(GetDogBodySize(dog), -249)) == 0) {
         AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, MulFixedRoundedWide_inline(GetDogBodySize(dog), 0x4a));
     }
-    UpdateSideMoveDogTouch(dog);
+    UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog) != 0) {
         SetDogState(dog, 0xee);
@@ -47,7 +47,7 @@ void UpdateDogState552(struct DogObject *dog) {
 }
 
 void UpdateDogState553(struct DogObject *dog) {
-    UpdateSideMoveDogTouch(dog);
+    UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog) != 0) {
         SetDogState(dog, 0xef);

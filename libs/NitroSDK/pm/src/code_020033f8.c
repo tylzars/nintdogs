@@ -801,7 +801,7 @@ static inline void ClearBgPalettes(void) {
     DisplayFillMemoryFast(0, (void *) HW_DB_BG_PLTT, 0x400);
 }
 
-enum DisplayRegisterField { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
+enum DisplayRegisterField { DISPLAY_REGISTER_FIELD_0, DISPLAY_REGISTER_FIELD_1 };
 
 static inline void SetBg01Control(vu16 *cntReg, enum DisplayRegisterField cntVal14, enum DisplayRegisterField colorMode,
                                   enum DisplayRegisterField screenBase, enum DisplayRegisterField charBase,

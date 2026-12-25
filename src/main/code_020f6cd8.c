@@ -141,28 +141,28 @@ void *GetCompeScoreText(s32 place) {
     return gScriptScoreText;
 }
 
-u16 *GetDsRoundTrickText(s32 entry) {
-    struct DsPointText *roundParams;
+u16 *GetDogShowRoundTrickText(s32 entry) {
+    struct DogShowPointText *roundParams;
     s32 roundKind;
 
-    roundParams = &gPanel->mDsPointText;
-    roundKind = GetDsRoundKind();
+    roundParams = &gPanel->mDogShowPointText;
+    roundKind = GetDogShowRoundKind();
     switch (roundKind) {
         case 1:
             if (entry == 0) {
-                return GetTrickNameText((&roundParams->mUnk_04)[GetDsListIndex()]);
+                return GetTrickNameText((&roundParams->mUnk_04)[GetDogShowListIndex()]);
             }
             if (entry == 0xa) {
-                return GetDsTrickText();
+                return GetDogShowTrickText();
             }
-            return GetTrickNameText((&gPanel->mDsPointText.mUnk_04)[entry]);
+            return GetTrickNameText((&gPanel->mDogShowPointText.mUnk_04)[entry]);
         case 2:
             if (entry == 0xa) {
-                return GetDsTrickText();
+                return GetDogShowTrickText();
             }
             return GetTrickNameText(roundParams->mUnk_04);
         case 3:
-            return GetDsTrickText();
+            return GetDogShowTrickText();
         case 4:
             return L"[\x30a4\x30f3\x30bf\x30fc\x30d0\x30eb]";
         case 0:
@@ -295,7 +295,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
         case 0x30008:
             return GetCompeScoreText(entry);
         case 0x3000d:
-            return GetDsRoundTrickText(entry);
+            return GetDogShowRoundTrickText(entry);
         case 0x3000e:
             value = gFieldSetup->mCompeKind;
             messageId = 0;
@@ -342,7 +342,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                           gScriptPrizeText);
             return gScriptPrizeText;
         case 0x30011:
-            FormatDecimal(gPanel->mDsPointText.mUnk_18, gScriptNumberText);
+            FormatDecimal(gPanel->mDogShowPointText.mUnk_18, gScriptNumberText);
             return gScriptNumberText;
         case 0x3000b:
             FormatDecimal(GetScriptSceneWork(gConsole)->mThrowCount, gScriptNumberText);

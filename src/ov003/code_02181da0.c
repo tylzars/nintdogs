@@ -4,7 +4,7 @@
 #include "main/code_020dc7dc.h"
 
 void UpdateDogMoveAsideState(struct DogObject *dog) {
-    UpdateSideMoveDogTouch(dog);
+    UpdateDogBodyTouch(dog);
     dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
     if (dog->mMoveState == 0) {
         SetDogMoveTargetToPos(dog);
@@ -27,7 +27,7 @@ void UpdateDogState550(struct DogObject *dog) {
 
 void UpdateDogSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 sideSpeed) {
     AddDogSideVelocity(dog, sideSpeed);
-    UpdateSideMoveDogTouch(dog);
+    UpdateDogBodyTouch(dog);
     TurnDogCameraRelative_inline(dog, faceKind);
     if (IsDogAnimAtEnd(dog) == 0) {
         return;

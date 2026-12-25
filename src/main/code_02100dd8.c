@@ -288,7 +288,7 @@ void PrintDogSelectText(void) {
     nceData = GetLayerNceData(2);
     cellLayout = GetLayerCellLayout(2);
     labelLayout = GetLayerLabelLayout(2);
-    charNo = gConsole->mLayer2CharOffset;
+    charNo = gConsole->mObjCharOffsets[2];
     for (i = 0; i < 3; i++) {
         textSlot = FindOrCreateObjTextBox(0, nceData, cellLayout, i + 7, charNo);
         FillObjTextBox(textSlot, 0);

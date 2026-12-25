@@ -278,7 +278,7 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     }
     nceData = GetLayerNceData(2);
     cellLayout = GetLayerCellLayout(2);
-    textColor = gConsole->mLayer2CharOffset;
+    textColor = gConsole->mObjCharOffsets[2];
     keyboard->mConfirmTextBox = FindOrCreateObjTextBox(0, nceData, cellLayout, keyboard->mConfirmCell, textColor);
     FillObjTextBox(keyboard->mConfirmTextBox, 0);
     SetObjTextBoxPalette(0, keyboard->mConfirmTextBox, 0xe);

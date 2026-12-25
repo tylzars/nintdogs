@@ -13,7 +13,7 @@ struct BubbleBurstPos {
 struct BubbleWork {
     /* 00 */ s16 mSpawnTimer;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mPresent;
+    /* 04 */ BOOL mPresent;
     /* 08 */ BOOL mLaunchRequested;
     /* 0c */ s32 mSize;
     /* 10 */ u8 pad_10[0x4];

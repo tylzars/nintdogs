@@ -189,7 +189,7 @@ void ResetDog(s32 dogSlot) {
     block->mDirtyFlags |= 1;
 }
 
-enum WornItemId { func_020d03b4_inline_enum_0, func_020d03b4_inline_enum_1 };
+enum WornItemId { WORN_ITEM_ID_0, WORN_ITEM_ID_1 };
 
 void RemoveDogAccessory(s32 dogSlot) {
     struct HotelDogData *none;

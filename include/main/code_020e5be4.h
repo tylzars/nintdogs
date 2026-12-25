@@ -5,15 +5,15 @@
 struct CompeFieldArgs;
 struct FieldControl;
 
-struct DsTrickList {
+struct DogShowTrickList {
     /* 0 */ s32 mTricks[3];
 };
 
-struct DsJudge {
+struct DogShowJudge {
     /* 0 */ s16 mRoundPoints[5];
 };
 
-struct DsFreeTrick {
+struct DogShowFreeTrick {
     /* 0 */ u16 mTrickId;
     /* 2 */ u8 mTrickVariant;
     /* 3 */ u8 mValue;
@@ -38,13 +38,13 @@ struct DogShowModeWork {
     /* 2a */ s16 mMissCount;
     /* 2c */ s16 mListCount;
     /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ struct DsTrickList mTrickList;
+    /* 30 */ struct DogShowTrickList mTrickList;
     /* 3c */ s16 mHoldFrameCount;
     /* 3e */ s16 mHoldTrick;
     /* 40 */ s16 mValueLimit;
-    /* 42 */ struct DsJudge mJudges[3];
+    /* 42 */ struct DogShowJudge mJudges[3];
     /* 60 */ s16 mJudgePenalties[3];
-    /* 66 */ struct DsFreeTrick mFreeTricks[3];
+    /* 66 */ struct DogShowFreeTrick mFreeTricks[3];
 };
 
 extern u16 gEmptyWalkReturnText[];

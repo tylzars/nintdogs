@@ -4,12 +4,12 @@
 #include "main/code_020f66a4.h"
 #include "code_02002e40.h"
 
-struct DsRoundDoneRequest {
+struct DogShowRoundDoneRequest {
     /* 0 */ BOOL mEnabled;
     /* 4 */ s32 mTimer;
 };
 
-struct DsTrickResultRequest {
+struct DogShowTrickResultRequest {
     /* 00 */ BOOL mEnabled;
     /* 04 */ s32 mTimer;
     /* 08 */ s32 mRoundType;
@@ -35,8 +35,8 @@ struct ScriptScene {
     /* 0248 */ s32 mHoldFrames;
     /* 024c */ s32 mUnk_24c;
     /* 0250 */ s32 mJudgeTimer;
-    /* 0254 */ struct DsTrickResultRequest mTrickResultRequest;
-    /* 0268 */ struct DsRoundDoneRequest mRoundDoneRequest;
+    /* 0254 */ struct DogShowTrickResultRequest mTrickResultRequest;
+    /* 0268 */ struct DogShowRoundDoneRequest mRoundDoneRequest;
     /* 0270 */ s16 mListNumber;
     /* 0272 */ s16 mListCount;
     /* 0274 */ s16 mSecondsRemaining;
@@ -47,13 +47,13 @@ struct ScriptScene {
 extern u16 gScriptSlideObjectIds[6];
 extern struct SceneHandlers gScriptScene;
 
-s32 GetDsRoundKind(void);
-s32 GetDsLastRoundKind(void);
+s32 GetDogShowRoundKind(void);
+s32 GetDogShowLastRoundKind(void);
 void InitScriptSlide(struct ScriptScene *script);
 void UpdateDcScript(struct ScriptScene *script);
-s32 GetDsListIndex(void);
-void SetDsListCount(s32 count);
-void UpdateDsScript(struct ScriptScene *script);
+s32 GetDogShowListIndex(void);
+void SetDogShowListCount(s32 count);
+void UpdateDogShowScript(struct ScriptScene *script);
 void ClearScriptText(void);
 void ShowScriptTalkKindCell(s32 soundKind);
 void InitScriptScene(struct ScriptScene *state);

@@ -16,7 +16,7 @@ void ScoreDogShowHoldRound(struct DogShowModeWork *work, s32 frames) {
     s16 *points;
     s32 zero;
     s16 allowance;
-    struct DsJudge *judgePoints;
+    struct DogShowJudge *judgePoints;
     s32 scaledFrames;
 
     scaledFrames = frames << 2;
@@ -79,11 +79,11 @@ void ScoreDogShowHoldRound(struct DogShowModeWork *work, s32 frames) {
 void ScoreDogShowFreeRound(struct DogShowModeWork *work) {
     s16 i;
     s16 missing;
-    struct DsFreeTrick *find;
+    struct DogShowFreeTrick *find;
     s16 judge;
     s16 total;
     s16 *points;
-    struct DsJudge *judgePoints;
+    struct DogShowJudge *judgePoints;
 
     total = 0;
     find = work->mFreeTricks;
@@ -159,11 +159,11 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
             roundType = round->mKind;
             switch (roundType) {
                 case 0:
-                    ClearDsRequests();
+                    ClearDogShowRequests();
                     break;
                 case 1:
                     if (lastTrick->mShowTrickCode == work->mHoldTrick) {
-                        FinishDsHoldRound();
+                        FinishDogShowHoldRound();
                     }
                     break;
             }
@@ -196,7 +196,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
         return;
     }
     if (finished) {
-        RequestDsRoundDone();
+        RequestDogShowRoundDone();
     }
     endRoundType = round->mKind;
     switch (endRoundType) {

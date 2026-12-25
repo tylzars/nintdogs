@@ -41,6 +41,7 @@ struct MessageWindow {
     /* 96 */ s16 mBlendColorIndex;
     /* 98 */ s16 mEndWaitTimer;
     /* 9a */ s16 mChoice;
+    // only ever set to -1 in this build
     /* 9c */ s16 mForcedChoice;
     /* 9e */ u8 pad_9e[0x2];
     /* a0 */ u16 *mNextPageText;

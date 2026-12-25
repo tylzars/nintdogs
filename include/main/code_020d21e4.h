@@ -20,8 +20,8 @@ extern struct Font *gFont;
 extern BOOL gIsSleeping;
 
 void RunMessageWindowDisplayCallback(void);
-struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 insertArg,
-                                        u16 *(*insertCallback)(s32, s32), BOOL isMainScreen);
+struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 variant, u16 *(*insertCallback)(s32, s32),
+                                        BOOL isMainScreen);
 void CloseMessageWindow(void);
 void ResetMessageWindow(void);
 void LoadFont(NNSFndHeapHandle heap);

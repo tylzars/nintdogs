@@ -23,7 +23,7 @@ static inline void RecreateBubbleEmitter_inline(struct ItemObject *item, s32 res
     gBubbleBurstScale = bubble->mSize >> 5;
     manager = gEffects ? gEffects->mManager : NULL;
     CreateEmitterAtOrigin(manager, resourceId, callback);
-    bubble->mPresent = 0;
+    bubble->mPresent = FALSE;
 }
 
 static inline s16 NextItemRandom_inline(void) {

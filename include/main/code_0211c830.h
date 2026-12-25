@@ -78,4 +78,4 @@ void StopRoadProgress(void);
 struct Road *StartRoadProgress(void);
 s32 GetRoadScrollPerFrame(void);
 s32 GetRoadEdgeX(void);
-void CreateRoadEffect(Vec3 *position, s32 angle);
+void CreateRoadEffect(Vec3 *position, s32 scale);

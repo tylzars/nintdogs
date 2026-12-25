@@ -2,10 +2,10 @@
 #include "main/code_020ee564.h"
 #include "main/code_020f48ec.h"
 
-void ProcessDsTrickResult(void) {
+void ProcessDogShowTrickResult(void) {
     struct Console *manager;
     struct ScriptScene *script;
-    struct DsTrickResultRequest *request;
+    struct DogShowTrickResultRequest *request;
     u16 *text;
     s32 kind;
 
@@ -16,8 +16,8 @@ void ProcessDsTrickResult(void) {
         return;
     }
     text = request->mTrickText;
-    manager->mDsTrickValue = request->mTrickValue;
-    gConsole->mDsTrickText = text;
+    manager->mDogShowTrickValue = request->mTrickValue;
+    gConsole->mDogShowTrickText = text;
     kind = request->mRoundType;
     switch (kind) {
         default:
@@ -29,16 +29,16 @@ void ProcessDsTrickResult(void) {
         case 1:
             SetScriptLine(0x1f);
             gConsole->mScriptData.mState = 0xf;
-            PlayDsHoldStartSound();
+            PlayDogShowHoldStartSound();
             return;
         case 2:
             SetScriptLine(0x25);
             gConsole->mScriptData.mState = 0x14;
-            if ((u32) GetDsTrickValue() < 4) {
-                SetDsPointBg(2);
+            if ((u32) GetDogShowTrickValue() < 4) {
+                SetDogShowPointBg(2);
                 return;
             }
-            SetDsPointBg(3);
+            SetDogShowPointBg(3);
             return;
     }
 }

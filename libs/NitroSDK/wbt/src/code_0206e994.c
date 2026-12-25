@@ -19,20 +19,20 @@ void WBTi_NotifySystemCallback(BlockTransfer *transfer, s32 event, s32 entryInde
     v2->mResult = result;
     switch (event) {
         case 8:
-            v2->mUnk_14.a.mUnk_14 = v1->mBlockId;
+            v2->mData.mPrepareSendData.mBlockId = v1->mBlockId;
             break;
         case 2:
-            v2->mUnk_14.b.mUnk_14 = v1->mBlockCount;
-            v2->mUnk_14.b.mPeerPacketSize = v1->mPacketSendChunkSize;
-            v2->mUnk_14.b.mUnk_18 = v1->mPacketReceiveChunkSize;
+            v2->mData.mSync.mNumOfList = v1->mBlockCount;
+            v2->mData.mSync.mPeerPacketSize = v1->mPacketSendChunkSize;
+            v2->mData.mSync.mMyPacketSize = v1->mPacketReceiveChunkSize;
             break;
         case 0xa:
             v3 = v1->mByteCount;
             if (v3 > 9) {
-                v2->mUnk_14.c.mSize = 0;
+                v2->mData.mUserData.mSize = 0;
             } else {
-                v2->mUnk_14.c.mSize = v3;
-                MI_CpuCopy8(v1->mPayload, v2->mUnk_14.c.mUnk_14, v2->mUnk_14.c.mSize);
+                v2->mData.mUserData.mSize = v3;
+                MI_CpuCopy8(v1->mPayload, v2->mData.mUserData.mData, v2->mData.mUserData.mSize);
             }
             break;
         case 12:
@@ -67,9 +67,9 @@ void WBTi_NotifyCompletionCallback(BlockTransfer *transfer, s32 event, s32 entry
         transfer->mCurrentRequest.mTargetBmp = v4 & ~v1;
         switch (event) {
             case 3:
-                transfer->mCurrentRequest.mUnk_14.b.mUnk_14 = v2->mBlockCount;
-                transfer->mCurrentRequest.mUnk_14.b.mPeerPacketSize = v2->mPacketSendChunkSize;
-                transfer->mCurrentRequest.mUnk_14.b.mUnk_18 = v2->mPacketReceiveChunkSize;
+                transfer->mCurrentRequest.mData.mSync.mNumOfList = v2->mBlockCount;
+                transfer->mCurrentRequest.mData.mSync.mPeerPacketSize = v2->mPacketSendChunkSize;
+                transfer->mCurrentRequest.mData.mSync.mMyPacketSize = v2->mPacketReceiveChunkSize;
                 break;
             case 0:
             case 1:

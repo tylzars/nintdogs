@@ -140,12 +140,12 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             }
             return;
         case 0x800:
-            if (!IsDsScriptCountCue()) {
+            if (!IsDogShowScriptCountCue()) {
                 return;
             }
             work->mState = 0x801;
             work->mStateFrames = 0;
-            OpenDsCountNumber();
+            OpenDogShowCountNumber();
             StopMusic(0x78);
             MoveAreaSoundVolume(0, 0x3c, 0x78);
             return;
@@ -178,7 +178,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             dog = GetDogObject(gFieldSetup->mDogIndex);
             work->mState = 0x805;
             work->mStateFrames = 0;
-            ShowDsRoundEnd();
+            ShowDogShowRoundEnd();
             RequestDogActionIfFree(dog, 0x4c, 1);
             return;
         case 0x805:

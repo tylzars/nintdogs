@@ -174,7 +174,7 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
     command = message->mEvent;
     switch (command) {
         case 8:
-            if (message->mUnk_14.a.mUnk_14 < 0x3e8) {
+            if (message->mData.mPrepareSendData.mBlockId < 0x3e8) {
                 return;
             }
             gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
