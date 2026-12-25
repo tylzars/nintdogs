@@ -289,7 +289,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         TryStartDogTouchState(dog, pose, pressMask, holdMask) != 0) {
         return;
     }
-    if (func_0202df7c(dog) != 0) {
+    if (IsMode11Settle4Dog(dog) != 0) {
         isTimedOut = FALSE;
     } else {
         poseFrames = dog->mStateCounter;

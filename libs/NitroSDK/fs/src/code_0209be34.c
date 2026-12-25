@@ -612,7 +612,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
             {{0x23be, 0x23c8}, {0x23bf, 0x23c9}, {0x23c0, 0x23ca}, {0x23c1, 0x23cb}, {0x23c2, 0x23cc}}};
 
         dog = GetDogObject(*dogIndex);
-        v30 = func_02027554(dog);
+        v30 = GetDogKind(dog);
         infoText = GetMessageTextById(
             gMessageFiles->mUnk_04[8], messageIds.mUnk_00[v30][GetDogSex(dog)],
             (((struct DogMessageVariants *) dogIndex)->mVariants[((struct DogMessageVariants *) dogIndex)->mDogIndex]));

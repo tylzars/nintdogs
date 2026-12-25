@@ -42,7 +42,7 @@ void EnterDogState896(struct DogObject *dog) {
     dog->mWinkKind = 1;
     dog->mSwingKind = 1;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
     dog->mNextSignal = 1;
 }
 
@@ -78,7 +78,7 @@ void EnterDogState901(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x113;
     dog->mWinkKind = 1;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
     dog->mNextSignal = 1;
 }
 
@@ -86,36 +86,36 @@ void EnterDogState858(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     dog->mLookMode = 5;
     SetDogTrotMotion(dog);
-    func_020255f0(dog);
+    SetDogCollision180Priority0(dog);
 }
 
 void EnterDogState859(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 6;
     dog->mLookMode = 5;
     SetDogTurnMotion(dog);
-    func_020255f0(dog);
+    SetDogCollision180Priority0(dog);
 }
 
 void EnterDogState860(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x8d;
     dog->mLookMode = 5;
     SetDogTurnMotion(dog);
-    func_020255f0(dog);
+    SetDogCollision180Priority0(dog);
 }
 
 void EnterDogState861(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickDogHopSideAnim();
     dog->mLookMode = 5;
     SetDogTurnMotion(dog);
-    func_020255f0(dog);
+    SetDogCollision180Priority0(dog);
 }
 
 void EnterDogState862(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mLookMode = 5;
     dog->mWinkKind = 2;
-    func_02026484(dog);
-    func_02025538(dog);
+    SetDogTurnMotion1C0DecayCD0(dog);
+    SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
     dog->mStep = 1;
 }
@@ -125,7 +125,7 @@ void EnterDogState863(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
     dog->mStep = 1;
 }
@@ -133,8 +133,8 @@ void EnterDogState863(struct DogObject *dog) {
 void EnterDogState864(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x97;
     dog->mLookMode = 0x13;
-    func_02026484(dog);
-    func_02025850(dog);
+    SetDogTurnMotion1C0DecayCD0(dog);
+    SetDogCollision100Priority2(dog);
     AddDogToFrontRow(dog);
 }
 
@@ -143,7 +143,7 @@ void EnterDogState865(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x92;
     dog->mLookMode = 0x13;
-    func_02026484(dog);
+    SetDogTurnMotion1C0DecayCD0(dog);
     scale = GetDogScale(dog);
     dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(scale, 0x1338);
     dog->mPushPriority = 2;
@@ -153,47 +153,47 @@ void EnterDogState865(struct DogObject *dog) {
 void EnterDogState866(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x99;
     dog->mLookMode = 0x13;
-    func_02026484(dog);
-    func_020257f4(dog);
+    SetDogTurnMotion1C0DecayCD0(dog);
+    SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
 }
 
 void EnterDogState867(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x93;
     dog->mLookMode = 0x13;
-    func_02026484(dog);
-    func_020257f4(dog);
+    SetDogTurnMotion1C0DecayCD0(dog);
+    SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
 }
 
 void EnterDogState868(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x95;
     dog->mLookMode = 0x13;
-    func_02026484(dog);
-    func_02025850(dog);
+    SetDogTurnMotion1C0DecayCD0(dog);
+    SetDogCollision100Priority2(dog);
     AddDogToFrontRow(dog);
 }
 
 void EnterDogState869(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xa0;
     dog->mLookMode = 0x13;
-    func_02026484(dog);
-    func_020257f4(dog);
+    SetDogTurnMotion1C0DecayCD0(dog);
+    SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
 }
 
 void EnterDogState870(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x91;
     dog->mLookMode = 0x13;
-    func_02026484(dog);
-    func_020257f4(dog);
+    SetDogTurnMotion1C0DecayCD0(dog);
+    SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
 }
 
 void EnterDogState871(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x98;
     dog->mLookMode = 0x13;
-    func_02026484(dog);
-    func_020257f4(dog);
+    SetDogTurnMotion1C0DecayCD0(dog);
+    SetDogCollision100Priority1(dog);
     AddDogToFrontRow(dog);
 }

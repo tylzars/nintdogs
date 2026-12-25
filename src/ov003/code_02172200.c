@@ -110,7 +110,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
         DeleteDogEmitterByResource(dog, 0x12, 3);
     }
     if (done != 0) {
-        if (stateChanged == 0 && func_0202df7c(dog) != 0) {
+        if (stateChanged == 0 && IsMode11Settle4Dog(dog) != 0) {
             SetTutorialDogAction(1);
         }
     }
@@ -139,7 +139,7 @@ BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 ent
             done = TRUE;
         }
     }
-    if (done != 0 && func_0202df7c(dog) != 0) {
+    if (done != 0 && IsMode11Settle4Dog(dog) != 0) {
         SetTutorialDogAction(2);
     }
     return done;

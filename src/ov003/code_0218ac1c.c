@@ -155,7 +155,7 @@ BOOL PickDogNextState(struct DogObject *dog) {
         SetDogState(dog, 0x35e);
         return TRUE;
     }
-    if (func_0202dfe4(dog) != 0) {
+    if (IsDogKindReplaced(dog) != 0) {
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             SetDogState(dog, 0x35f);
             return TRUE;

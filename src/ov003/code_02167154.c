@@ -289,7 +289,7 @@ void EnterDogState456(struct DogObject *dog) {
         return;
     }
     RequestCameraView(0xa, dog->mDogIndex);
-    func_02039948(dog);
+    SetDogCameraHoldByFocus(dog);
 }
 
 void EnterDogState457(struct DogObject *dog) {
@@ -301,7 +301,7 @@ void EnterDogState457(struct DogObject *dog) {
         return;
     }
     RequestCameraView(0xa, dog->mDogIndex);
-    func_02039948(dog);
+    SetDogCameraHoldByFocus(dog);
 }
 
 void EnterDogState458(struct DogObject *dog) {

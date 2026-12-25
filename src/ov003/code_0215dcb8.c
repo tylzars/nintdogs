@@ -16,8 +16,8 @@ void EnterDogState57(struct DogObject *dog) {
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x51;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[11]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[11]);
     StartDogSurroundEffect_inline(dog);
 }
 
@@ -26,8 +26,8 @@ void EnterDogState58(struct DogObject *dog) {
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x55;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[12]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[12]);
     StartDogSurroundEffect_inline(dog);
 }
 
@@ -35,8 +35,8 @@ void EnterDogState59(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f6;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[13]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[13]);
     StartDogSurroundEffect_inline(dog);
 }
 
@@ -44,8 +44,8 @@ void EnterDogState60(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f8;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[14]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[14]);
     StartDogSurroundEffect_inline(dog);
 }
 
@@ -61,8 +61,8 @@ void EnterDogState61(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1ee;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[0]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[0]);
     EnterDogState61Common_inline(dog);
 }
 
@@ -70,8 +70,8 @@ void EnterDogState62(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f0;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025a74(dog);
-    RequestDogActionCamera(dog, data_02139dd0[1]);
+    SetDogCollision160Priority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[1]);
     EnterDogState61Common_inline(dog);
 }
 
@@ -80,7 +80,7 @@ void EnterDogState63(struct DogObject *dog) {
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + 0x4d;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025a74(dog);
-    RequestDogActionCamera(dog, data_02139dd0[2]);
+    SetDogCollision160Priority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[2]);
     EnterDogState61Common_inline(dog);
 }

@@ -502,7 +502,7 @@ s32 GetTrickDogIndex(void) {
     return gDogManager->mTrickDogIndex;
 }
 
-BOOL func_02044878(void) {
+BOOL IsDogTrickTeachable(void) {
     return gDogManager->mTeachableTrickKind != 0;
 }
 
@@ -542,14 +542,14 @@ s32 GetBreedTailAngle(s32 breed, s32 row, s32 col) {
     return data_0213aa1c[(s16) breed].mUnk_16[(s16) row][col];
 }
 
-struct Unk0204474c *GetDogTrickPatternEntry(s32 dogIndex, s32 trickIndex) {
+struct TuneNote *GetDogTrickPatternEntry(s32 dogIndex, s32 trickIndex) {
     struct DogManager *manager;
 
     manager = gDogManager;
     if (!manager->mHasSaveData[dogIndex]) {
         return NULL;
     }
-    return (struct Unk0204474c *) manager->mTrickPatterns[dogIndex].mPatterns[trickIndex];
+    return (struct TuneNote *) manager->mTrickPatterns[dogIndex].mPatterns[trickIndex];
 }
 
 void SetDogSaveData(s16 dogIndex, struct DogSaveData *saveData) {
@@ -706,17 +706,17 @@ void PickDogDriftStatsAndBedtime(s32 *seed, s32 breed, s32 randomBit, s16 *statB
         statBases[i] = 0;
     }
     for (j = 0; j < 5; j = (s16) (j + 1)) {
-        statBases[j] =
-            ((struct Unk02043bbcB(*)[5]) data_02135464)[randomBit][j].mUnk_00[breed] +
-            PickNewDogRandom_inline(seed, ((struct Unk02043bbcB(*)[5]) data_02135464)[randomBit][j].mUnk_2c[breed]);
+        statBases[j] = ((struct BreedStatRange(*)[5]) data_02135464)[randomBit][j].mBreedBases[breed] +
+                       PickNewDogRandom_inline(
+                           seed, ((struct BreedStatRange(*)[5]) data_02135464)[randomBit][j].mBreedSpreads[breed]);
         if (statBases[j] > topStat) {
             topStat = statBases[j];
             topIndex = j;
         }
     }
     for (i = 5; i < 9; i++) {
-        statBases[i] = data_02134fc4[topIndex].mUnk_00[i - 5] +
-                       PickNewDogRandom_inline(seed, ((struct Unk02043bbcC *) data_02134fc4)[topIndex].mUnk_08[i - 5]);
+        statBases[i] = data_02134fc4[topIndex].mBases[i - 5] +
+                       PickNewDogRandom_inline(seed, ((struct TopStatRange *) data_02134fc4)[topIndex].mSpreads[i - 5]);
     }
     switch (topIndex) {
         case 0:
@@ -4039,7 +4039,7 @@ void EnterChangedDogState(struct DogObject *dog) {
             dog->mActionVariant = 0;
             dog->mIsTrickCommanded = 0;
             if (dog->mDogIndex == gDogManager->mFocusDogIndex && entry->mIsNinePose == 0) {
-                variant = (s16) data_02139dd0[data_0213b3e0[dog->mNextAnimIds[0]].mSubPose];
+                variant = (s16) gDogSubPosePoses[data_0213b3e0[dog->mNextAnimIds[0]].mSubPose];
                 if (IsDogFreeForEvent_inline(dog)) {
                     dog->mActionPending = 0;
                     dog->mCounters.mActionDelayTimer = 0;
@@ -4141,7 +4141,7 @@ struct DogLayerAnim data_0213a7d0[98] = {
     {428, 10, 1, 0},  {430, 10, 1, 0}, {430, 10, 1, 0}, {427, 10, 1, 0},  {427, 10, 1, 0},  {429, 10, 1, 0},
     {429, 10, 1, 0},  {32, 10, 1, 0},
 };
-s32 data_02139dd0[15] = {0, 3, 3, 3, 4, 4, 4, 5, 6, 5, 6, 5, 6, 7, 8};
+s32 gDogSubPosePoses[15] = {0, 3, 3, 3, 4, 4, 4, 5, 6, 5, 6, 5, 6, 7, 8};
 s32 data_02139a48 = 1;
 struct DogLookBlendParams data_0213a47c[25] = {
     {0x1000, 0x40, 0x1000, 0x40}, {0x1000, 0x10, 0x1000, 0x10}, {0x200, 0x80, 0x200, 0x80},
@@ -4744,7 +4744,7 @@ static inline void SetDogCameraHold_inline(struct DogCamera *a0, s32 a1) {
     a0->mIsHeld = a1;
 }
 
-void func_02039948(struct DogObject *dog) {
+void SetDogCameraHoldByFocus(struct DogObject *dog) {
     if (dog->mDogIndex == gDogManager->mFocusDogIndex) {
         SetDogCameraHold_inline(&GetFieldCamera()->mDogCamera, 1);
         return;
@@ -4942,7 +4942,7 @@ static inline u16 AdvanceDodgeRandom(s32 *seed, u16 limit) {
 }
 
 static inline u8 GetDodgeKindBias(struct DogObject *dog) {
-    return data_02139e0c[0][dog->mCurrentKind];
+    return gDogKindLevels[0][dog->mCurrentKind];
 }
 
 BOOL SetDogDodgeState(void *dogObject, void *otherVec, s32 otherDogIndex) {
@@ -6534,7 +6534,7 @@ void UpdateDogTarget(struct DogObject *dog, BOOL setLook) {
         PickDogTargetSpot(dog, &bestScore, TRUE, setLook);
         point = gDogManager->mWanderPoint;
         if (point != 0 && IsWanderPointActive(point) == 1) {
-            bias = data_02139e0c[6][dog->mCurrentKind];
+            bias = gDogKindLevels[6][dog->mCurrentKind];
             GetWanderPointPos(point, &pointPos);
             score = MeasureSquaredFloorDistance(&pointPos, &dog->mPos) - bias * (bias << 0xe);
             if (score < bestScore) {
@@ -6612,7 +6612,7 @@ void UpdateDogLookTarget(struct DogObject *dog) {
         PickDogTargetSpot(dog, &bestScore, FALSE, TRUE);
         point = gDogManager->mWanderPoint;
         if (point != 0 && IsWanderPointActive(point) == 1) {
-            bias = data_02139e0c[6][dog->mCurrentKind];
+            bias = gDogKindLevels[6][dog->mCurrentKind];
             GetWanderPointPos(point, &pointPos);
             score = MeasureSquaredFloorDistance(&pointPos, &dog->mPos) - bias * (bias << 0xe);
             if (score < bestScore) {
@@ -6924,7 +6924,7 @@ void ShiftDogsAndEndStates(void) {
     }
 }
 
-BOOL func_02034e8c(struct DogObject *dog) {
+BOOL IsDogReacting(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
@@ -7284,11 +7284,11 @@ s32 GetDogKeepsGripBit(struct DogObject *dog) {
     return dog->mItemGripFlags & 1;
 }
 
-s32 func_02033eb8(struct DogObject *dog) {
+s32 GetDogTakesHoldBit(struct DogObject *dog) {
     return dog->mItemGripFlags & 2;
 }
 
-s32 func_02033eac(struct DogObject *dog) {
+s32 GetDogTugsToyBit(struct DogObject *dog) {
     return dog->mItemGripFlags & 4;
 }
 
@@ -7296,7 +7296,7 @@ s32 GetDogKeepsSharedGripBit(struct DogObject *dog) {
     return dog->mItemGripFlags & 8;
 }
 
-s32 func_02033e94(struct DogObject *dog) {
+s32 GetDogBlocksItemDragBit(struct DogObject *dog) {
     return dog->mItemGripFlags & 0x10;
 }
 
@@ -9380,7 +9380,7 @@ BOOL PickDogTargetState(struct DogObject *dog) {
     }
 }
 
-BOOL func_0202f6e8(struct DogObject *dog) {
+BOOL PickDogState1136To1139(struct DogObject *dog) {
     s32 command;
     u16 roll;
 
@@ -10008,18 +10008,18 @@ s32 GetSwipeSector(s32 pose, u32 angle) {
     }
 }
 
-BOOL func_0202dfe4(struct DogObject *dog) {
+BOOL IsDogKindReplaced(struct DogObject *dog) {
     return dog->mCurrentKind >= 5;
 }
 
-BOOL func_0202dfb0(struct DogObject *dog) {
+BOOL IsMode11Settle2Dog(struct DogObject *dog) {
     if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 2) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL func_0202df7c(void *dogArg) {
+BOOL IsMode11Settle4Dog(void *dogArg) {
     struct DogObject *dog = dogArg;
 
     if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
@@ -10127,7 +10127,7 @@ s32 GetDogAnimSubPose(struct DogObject *dog) {
 }
 
 s32 GetDogAnimPose(struct DogObject *dog) {
-    return (s16) data_02139dd0[data_0213b3e0[dog->mNextAnimIds[0]].mSubPose];
+    return (s16) gDogSubPosePoses[data_0213b3e0[dog->mNextAnimIds[0]].mSubPose];
 }
 
 static inline BOOL IsSubPoseCameraDog(s32 dogIndex) {
@@ -10362,7 +10362,7 @@ void RequestDogActionCamera(struct DogObject *dog, s32 pose) {
     }
 }
 
-BOOL func_0202d6c0(struct DogObject *dog) {
+BOOL IsDogPatternTrickAction(struct DogObject *dog) {
     s32 command;
 
     command = dog->mAction;
@@ -10438,7 +10438,7 @@ BOOL SetDogActionState(struct DogObject *dogArg, s32 subPose, struct ItemObject 
             return TRUE;
         case 4:
             if (apply) {
-                RequestSubPoseCamera(dog, data_02139dd0[subPose]);
+                RequestSubPoseCamera(dog, gDogSubPosePoses[subPose]);
                 dog->mState = 0x224;
             }
             return TRUE;
@@ -10513,7 +10513,7 @@ BOOL SetDogSubPoseActionState(struct DogObject *dogArg, s32 subPose) {
         case 111:
             return FALSE;
         case 4:
-            RequestSubPoseCamera(dog, data_02139dd0[subPose]);
+            RequestSubPoseCamera(dog, gDogSubPosePoses[subPose]);
             dog->mTargetId = 0xa;
             SetDogStateByFacing(dogArg, subPose);
             return TRUE;
@@ -11147,7 +11147,7 @@ void ProcessDogEvent6(struct DogObject *dog) {
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(0);
     }
-    switch (data_02154330.mMode) {
+    switch (gMusicMode.mMode) {
         case 3:
         case 4:
             SetMusicMode(1);
@@ -12147,7 +12147,7 @@ BOOL TryStartDogAction(void *object, s32 subPose, s32 canStart) {
         dog->mTargetId = 0xa;
         SetDogStateByFacing(object, subPose);
         if (dog->mAction == 4) {
-            RequestAction4PoseCamera_inline(dog, data_02139dd0[subPose]);
+            RequestAction4PoseCamera_inline(dog, gDogSubPosePoses[subPose]);
         }
         dog->mActionPending = FALSE;
         return TRUE;
@@ -12280,7 +12280,7 @@ struct DogSaveData *GetDogSaveData(struct DogObject *dog) {
     return dog->mSaveData;
 }
 
-void func_0202812c(struct DogObject *dog) {
+void ShiftDogBedtime12Hours(struct DogObject *dog) {
     struct DogSaveData *saveData;
     u8 *bytes;
     u8 *counter;
@@ -12493,7 +12493,7 @@ void AddDogAgilitySkill(struct DogObject *dog, s32 index, s32 delta) {
     dog->mSaveData->mStats[entry] = value;
 }
 
-s32 func_02027dcc(struct DogObject *dog) {
+s32 GetDogSettleProgress(struct DogObject *dog) {
     return dog->mSaveData->mSettleProgress;
 }
 
@@ -12501,7 +12501,7 @@ static inline s32 GetDogDriftStat_inline(struct DogSaveData *saveData, s32 index
     return saveData->mDriftStats[(s16) index];
 }
 
-void func_02027cbc(struct DogObject *dog, s32 kind) {
+void SetDogSettleProgress(struct DogObject *dog, s32 kind) {
     struct DogSaveData *saveData;
     s32 value;
     s8 index;
@@ -12547,7 +12547,7 @@ BOOL DoesDogPassChance(void *object, s32 row) {
     struct DogObject *dog;
 
     dog = object;
-    return data_02139e0c[(s16) row][dog->mCurrentKind] - 1 > PickRandomBelow_inline(4);
+    return gDogKindLevels[(s16) row][dog->mCurrentKind] - 1 > PickRandomBelow_inline(4);
 }
 
 s32 GetDogPoints(struct DogObject *dog) {
@@ -12572,7 +12572,7 @@ void AddDogAndTrainerPoints(struct DogObject *dog, s32 points) {
     AddTrainerPoints(points);
 }
 
-void func_02027b28(struct DogObject *dog, s32 delta) {
+void AddDogCondition2Level(struct DogObject *dog, s32 delta) {
     struct DogSaveData *saveData;
     s16 value;
     s32 lowValue;
@@ -12780,7 +12780,7 @@ s32 GetDogIndex(struct DogObject *dog) {
     return dog->mDogIndex;
 }
 
-void func_020276a4(struct DogObject *dog, s32 isSet) {
+void SetDogSubAnim3Held(struct DogObject *dog, s32 isSet) {
     s32 breedKind;
 
     dog->mIsSubAnim3Held = isSet;
@@ -12794,7 +12794,7 @@ void func_020276a4(struct DogObject *dog, s32 isSet) {
     dog->mNextAnimIds[3] = 0x10;
 }
 
-void func_02027694(struct DogObject *dog) {
+void RequestDogSubAnim3(struct DogObject *dog) {
     dog->mSubAnim3Requested = TRUE;
 }
 
@@ -12814,7 +12814,7 @@ void GetDogHeadPos(struct DogObject *dog, Vec3 *outPos) {
     *outPos = dog->mHeadPos;
 }
 
-void func_02027630(struct DogObject *dog, Vec3 *outPos) {
+void GetDogMouthPos(struct DogObject *dog, Vec3 *outPos) {
     *outPos = dog->mMouthPos;
 }
 
@@ -12854,7 +12854,7 @@ void GetDogModelMtx(struct DogObject *dog, MtxFx43 *outMtx) {
     *outMtx = dog->mModelObject.mModelMtx;
 }
 
-s32 func_02027554(struct DogObject *dog) {
+s32 GetDogKind(struct DogObject *dog) {
     return dog->mKind;
 }
 
@@ -12870,7 +12870,7 @@ s32 GetDogCollisionRadius(struct DogObject *dog) {
     return dog->mCollisionRadius;
 }
 
-s32 func_020274f0(struct DogObject *dog) {
+s32 GetDogFrontRadius(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -12905,7 +12905,7 @@ void SetDogPartnerIndex(struct DogObject *dog, s32 dogIndex) {
     dog->mPartnerDogIndex = dogIndex;
 }
 
-s32 func_02027494(struct DogObject *dog) {
+s32 GetDogSignal(struct DogObject *dog) {
     return dog->mSignal;
 }
 
@@ -12913,15 +12913,15 @@ void SetDogEventPos2(struct DogObject *dog, Vec3 *pos) {
     dog->mEventVector = *pos;
 }
 
-s32 func_02027478(struct DogObject *dog) {
+s32 GetDogTrickHeldFrames(struct DogObject *dog) {
     return dog->mTrickHeldFrames;
 }
 
-s32 func_02027458(struct DogObject *dog) {
+s32 GetDogBreedBodyType(struct DogObject *dog) {
     return data_0213aa1c[dog->mSaveData->mBreed].mUnk_10;
 }
 
-s32 func_02027438(struct DogObject *dog) {
+s32 GetDogBreedMouthSize(struct DogObject *dog) {
     return data_0213aa1c[dog->mSaveData->mBreed].mUnk_54;
 }
 
@@ -13063,7 +13063,7 @@ void RequestDogEvent(struct DogObject *dog, s32 event) {
     }
 }
 
-BOOL func_02027050(struct DogObject *dog) {
+BOOL IsDogInPatternTrickState(struct DogObject *dog) {
     return dog->mState == 0x438;
 }
 
@@ -13079,7 +13079,7 @@ BOOL DoesDogTargetOrHoldItem(struct DogObject *dog) {
     return dog->mHeldItem != 0;
 }
 
-BOOL func_02026fd0(struct DogObject *dog) {
+BOOL IsDogStayFrontAction(struct DogObject *dog) {
     s32 code;
 
     code = dog->mAction;
@@ -13093,7 +13093,7 @@ s32 func_02026fc8(void) {
     return 0;
 }
 
-void func_02026fb8(struct DogObject *dog) {
+void ClearDogReaction(struct DogObject *dog) {
     dog->mUnk_aa = 0;
 }
 
@@ -13120,7 +13120,7 @@ s32 GetDogTouchedSpot(void *object) {
                : 0;
 }
 
-BOOL func_02026de0(struct DogObject *dog) {
+BOOL ShouldDogStopAttending(struct DogObject *dog) {
     s32 mode;
 
     mode = gFieldSetup->mMode;
@@ -13142,14 +13142,14 @@ BOOL func_02026de0(struct DogObject *dog) {
     return gDogManager->mItemPlayState == 2;
 }
 
-BOOL func_02026db0(struct DogObject *dog, s32 value) {
+BOOL IsDogOnSeesaw(struct DogObject *dog, s32 value) {
     if (dog->mState == 0x4ec && value == (s16) dog->mEventValue) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 func_02026da8(struct DogObject *dog) {
+s32 GetDogCursorKind(struct DogObject *dog) {
     return dog->mCursorKind;
 }
 
@@ -13216,7 +13216,7 @@ void StopDogMotionQuick(struct DogObject *dog) {
     dog->mDecayFactor = 0x334;
 }
 
-void func_02026bdc(struct DogObject *dog) {
+void SetDogTurnMotion1C0(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x1c0;
     dog->mDecayFactor = 0x99c;
@@ -13234,13 +13234,13 @@ void SetDogTurnMotion(struct DogObject *dog) {
     dog->mDecayFactor = 0x99c;
 }
 
-void func_02026b78(struct DogObject *dog) {
+void WalkSetDogTurnMotion111Decay668(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0x668;
 }
 
-void func_02026b58(struct DogObject *dog) {
+void SetDogTurnMotion200Decay668(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x200;
     dog->mDecayFactor = 0x668;
@@ -13325,19 +13325,19 @@ void SetDogSlowRunBMotion(struct DogObject *dog) {
     dog->mDecayFactor = 0xcd0;
 }
 
-void func_020267f0(struct DogObject *dog) {
+void SetDogFixedSpeed180Motion(struct DogObject *dog) {
     dog->mSpeed = 0x180;
     dog->mTurnSpeed = 0x300;
     dog->mDecayFactor = 0x668;
 }
 
-void func_020267cc(struct DogObject *dog) {
+void WalkSetDogFixedSpeed80Motion(struct DogObject *dog) {
     dog->mSpeed = 0x80;
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0x668;
 }
 
-void func_020267a8(struct DogObject *dog) {
+void SetDogFixedSpeed80Motion(struct DogObject *dog) {
     dog->mSpeed = 0x80;
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0x668;
@@ -13361,7 +13361,7 @@ void SetDogWalkMotion(struct DogObject *dog) {
     dog->mDecayFactor = 0xb36;
 }
 
-void func_02026688(struct DogObject *dog) {
+void SetDogSpeed56Motion(struct DogObject *dog) {
     s32 speedScale;
 
     speedScale = dog->mSaveData->mBodySize;
@@ -13370,7 +13370,7 @@ void func_02026688(struct DogObject *dog) {
     dog->mDecayFactor = 0xb36;
 }
 
-void func_02026628(struct DogObject *dog) {
+void SetDogSpeed39Motion(struct DogObject *dog) {
     s32 speedScale;
 
     speedScale = dog->mSaveData->mBodySize;
@@ -13379,7 +13379,7 @@ void func_02026628(struct DogObject *dog) {
     dog->mDecayFactor = 0xb36;
 }
 
-void func_020265c8(struct DogObject *dog) {
+void SetDogSpeed72Motion(struct DogObject *dog) {
     s32 speedScale;
 
     speedScale = dog->mSaveData->mBodySize;
@@ -13418,25 +13418,25 @@ void SetDogTurnMotion120(struct DogObject *dog) {
     dog->mDecayFactor = 0x99c;
 }
 
-void func_020264a0(struct DogObject *dog) {
+void SetDogTurnMotion111DecayB36(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0xb36;
 }
 
-void func_02026484(struct DogObject *dog) {
+void SetDogTurnMotion1C0DecayCD0(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x1c0;
     dog->mDecayFactor = 0xcd0;
 }
 
-void func_02026468(struct DogObject *dog) {
+void SetDogTurnMotion180DecayCD0(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x180;
     dog->mDecayFactor = 0xcd0;
 }
 
-void func_0202644c(struct DogObject *dog) {
+void SetDogTurnMotion200DecayCD0(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x200;
     dog->mDecayFactor = 0xcd0;
@@ -13577,7 +13577,7 @@ static inline BOOL IsDogAnimFromFrame2_inline(struct DogObject *dog, s32 frame) 
     return FALSE;
 }
 
-void func_02025ec4(struct DogObject *dog) {
+void SetDogSpeed20Motion(struct DogObject *dog) {
     s32 speedScale;
 
     speedScale = dog->mSaveData->mBodySize;
@@ -13604,13 +13604,13 @@ void SetDogLongLeapMotion(struct DogObject *dog) {
     dog->mDecayFactor = 0x99c;
 }
 
-void func_02025e44(struct DogObject *dog) {
+void SetDogTurnMotion200(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x200;
     dog->mDecayFactor = 0x99c;
 }
 
-void func_02025e24(struct DogObject *dog) {
+void SetDogTurnMotion111DecayCD0(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0xcd0;
@@ -13622,37 +13622,37 @@ void StopDogMotion2(struct DogObject *dog) {
     dog->mDecayFactor = 0x99c;
 }
 
-void func_02025de4(struct DogObject *dog) {
+void SetDogTurnMotion2(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0x99c;
 }
 
-void func_02025dc4(struct DogObject *dog) {
+void SetDogTurnMotion180(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x180;
     dog->mDecayFactor = 0x99c;
 }
 
-void func_02025da0(struct DogObject *dog) {
+void SetDogTurnMotion111Decay668(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x111;
     dog->mDecayFactor = 0x668;
 }
 
-void func_02025d80(struct DogObject *dog) {
+void SetDogTurnMotion280(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0x280;
     dog->mDecayFactor = 0x99c;
 }
 
-void func_02025d60(struct DogObject *dog) {
+void SetDogTurnMotionA0(struct DogObject *dog) {
     dog->mSpeed = 0;
     dog->mTurnSpeed = 0xa0;
     dog->mDecayFactor = 0x99c;
 }
 
-void func_02025d04(struct DogObject *dog) {
+void SetDogCollision180Priority3(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13660,7 +13660,7 @@ void func_02025d04(struct DogObject *dog) {
     dog->mPushPriority = 3;
 }
 
-void func_02025ca8(struct DogObject *dog) {
+void SetDogCollision180Priority2(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13668,7 +13668,7 @@ void func_02025ca8(struct DogObject *dog) {
     dog->mPushPriority = 2;
 }
 
-void func_02025c4c(struct DogObject *dog) {
+void SetDogCollision180Priority1(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13676,7 +13676,7 @@ void func_02025c4c(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void func_02025bfc(struct DogObject *dog) {
+void SetDogCollision100Priority0(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13684,7 +13684,7 @@ void func_02025bfc(struct DogObject *dog) {
     dog->mPushPriority = 0;
 }
 
-void func_02025ba0(struct DogObject *dog) {
+void SetDogWideCollisionPriority1(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13692,7 +13692,7 @@ void func_02025ba0(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void func_02025b20(struct DogObject *dog) {
+void SetDogState960To966Collision(struct DogObject *dog) {
     s32 dogSize;
     s32 prevState;
 
@@ -13705,14 +13705,14 @@ void func_02025b20(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void func_02025ad0(struct DogObject *dog) {
+void SetDogCollisionRadius190(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
     dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1e6e);
 }
 
-void func_02025a74(struct DogObject *dog) {
+void SetDogCollision160Priority2(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13720,7 +13720,7 @@ void func_02025a74(struct DogObject *dog) {
     dog->mPushPriority = 2;
 }
 
-void func_02025a18(struct DogObject *dog) {
+void SetDogCollision160Priority1(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13728,7 +13728,7 @@ void func_02025a18(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void func_020259c0(struct DogObject *dog) {
+void SetDogCollision80Priority1(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13736,7 +13736,7 @@ void func_020259c0(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void func_02025964(struct DogObject *dog) {
+void SetDogCollision200Priority1(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13744,7 +13744,7 @@ void func_02025964(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void func_02025908(struct DogObject *dog) {
+void SetDogCollision200Priority2(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13752,7 +13752,7 @@ void func_02025908(struct DogObject *dog) {
     dog->mPushPriority = 2;
 }
 
-void func_020258ac(struct DogObject *dog) {
+void SetDogCollision250Priority2(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13760,7 +13760,7 @@ void func_020258ac(struct DogObject *dog) {
     dog->mPushPriority = 2;
 }
 
-void func_02025850(struct DogObject *dog) {
+void SetDogCollision100Priority2(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13768,7 +13768,7 @@ void func_02025850(struct DogObject *dog) {
     dog->mPushPriority = 2;
 }
 
-void func_020257f4(struct DogObject *dog) {
+void SetDogCollision100Priority1(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13776,7 +13776,7 @@ void func_020257f4(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void func_020257a4(struct DogObject *dog) {
+void SetDogCollision90Priority0(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13784,7 +13784,7 @@ void func_020257a4(struct DogObject *dog) {
     dog->mPushPriority = 0;
 }
 
-void func_02025748(struct DogObject *dog) {
+void SetDogCollision90Priority3(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13792,7 +13792,7 @@ void func_02025748(struct DogObject *dog) {
     dog->mPushPriority = 3;
 }
 
-void func_020256ec(struct DogObject *dog) {
+void SetDogCollision90Priority5(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13800,7 +13800,7 @@ void func_020256ec(struct DogObject *dog) {
     dog->mPushPriority = 5;
 }
 
-void func_02025690(struct DogObject *dog) {
+void SetDogCollision120Priority1(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13808,7 +13808,7 @@ void func_02025690(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void func_02025640(struct DogObject *dog) {
+void SetDogWideCollisionPriority0(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13816,7 +13816,7 @@ void func_02025640(struct DogObject *dog) {
     dog->mPushPriority = 0;
 }
 
-void func_020255f0(struct DogObject *dog) {
+void SetDogCollision180Priority0(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13832,7 +13832,7 @@ void SetDogWideCollisionPriority3(struct DogObject *dog) {
     dog->mPushPriority = 3;
 }
 
-void func_02025538(struct DogObject *dog) {
+void SetDogWideCollisionPriority2(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13848,7 +13848,7 @@ void func_020254dc(struct DogObject *dog) {
     dog->mPushPriority = 2;
 }
 
-void func_02025480(struct DogObject *dog) {
+void SetDogCollision100Priority3(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13856,7 +13856,7 @@ void func_02025480(struct DogObject *dog) {
     dog->mPushPriority = 3;
 }
 
-void func_02025424(struct DogObject *dog) {
+void SetDogCollision66Priority1(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -13864,7 +13864,7 @@ void func_02025424(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void func_020253c8(struct DogObject *dog) {
+void AgilitySetDogCollision100Priority1(struct DogObject *dog) {
     s32 dogSize;
 
     dogSize = dog->mSaveData->mScale;
@@ -14256,7 +14256,7 @@ void WriteNewTrickRecord(struct DogObject *dog) {
     struct RTCDate *date;
     struct RTCTime *time;
     s32 dogIndex;
-    struct Unk0204474c *pattern;
+    struct TuneNote *pattern;
 
     slot = dog->mLessonTrickIndex;
     trickId = dog->mLessonTrickId;
@@ -14380,7 +14380,7 @@ void PassTrickLesson(struct DogObject *dog, s32 fromVoice) {
     struct Trick *record;
     u32 count;
     s32 dogIndex;
-    struct Unk0204474c *pattern;
+    struct TuneNote *pattern;
     u32 bestVariant;
     u8 vote;
     u32 bestVotes;
@@ -14548,7 +14548,7 @@ void SetSettledDogTrickCandidate(struct DogObject *dog, s32 trickId, s32 variant
     SetDogTrickCandidate(dog, trickId, variant, saveValue);
 }
 
-void func_020235f4(struct DogObject *dog, s32 trickId, s32 variant) {
+void SetMode11Settle2DogTrickCandidate(struct DogObject *dog, s32 trickId, s32 variant) {
     s32 saveValue;
 
     if (gFieldSetup->mMode != 0x11) {
@@ -16208,7 +16208,7 @@ void (*data_0213a1a4[46])() = {
 };
 u16 data_02139acc[5] = {0x1f40, 0x1b58, 0x1770, 0x1388, 0xfa0};
 Vec3 data_02139ae4 = {0, 0xe66, 0x1800};
-u8 data_02139e0c[7][9] = {
+u8 gDogKindLevels[7][9] = {
     {5, 4, 3, 2, 1, 3, 1, 0, 0}, {5, 4, 3, 2, 1, 3, 1, 0, 0}, {4, 5, 1, 3, 2, 3, 1, 0, 0}, {4, 5, 2, 3, 1, 3, 1, 0, 0},
     {5, 4, 3, 2, 1, 3, 1, 0, 0}, {5, 4, 3, 2, 1, 3, 1, 0, 0}, {3, 3, 3, 3, 3, 3, 3, 0, 0},
 };
@@ -17699,9 +17699,9 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
         zAxis.y = zAxisY;
         zAxis.z = zAxisZ;
         lowerSize = GetDogScale(dog);
-        lowerBase = data_02139b98[func_02027458(dog)].mLowerLength;
+        lowerBase = data_02139b98[GetDogBreedBodyType(dog)].mLowerLength;
         upperSize = GetDogScale(dog);
-        upperBase = data_02139b98[func_02027458(dog)].mUpperLength;
+        upperBase = data_02139b98[GetDogBreedBodyType(dog)].mUpperLength;
         upperScale = upperSize;
         lowerProduct = (s64) lowerBase * lowerSize + 0x800;
         ComputeMiddleJointPos(&dog->mAimBendPoints[chain], worldPos.x, worldPos.y, worldPos.z, dog->mAimPoints[chain].x,

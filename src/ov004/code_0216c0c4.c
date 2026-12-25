@@ -239,26 +239,26 @@ void UpdateCollar(struct Unkov004_0216c680 *collar) {
 void EnterDogState1152(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12c;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogState1153(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12d;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogState1154(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x132;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogState1155(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x12e;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
     dog->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
 }
 
@@ -266,6 +266,6 @@ void EnterDogState1156(struct DogObject *dog) {
 
     dog->mNextAnimIds[0] = 0x12f;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
     dog->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
 }

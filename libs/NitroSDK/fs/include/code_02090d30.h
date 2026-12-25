@@ -17,7 +17,7 @@
 struct TuneRecorder;
 struct DogObject;
 struct DogSoundEmitter;
-struct Unk0204474c;
+struct TuneNote;
 struct TuneRecorder *InitTuneRecorder(void);
 void RequestRecordDogAction(void);
 void RequestDogNoteEvent(struct DogObject *dog, s32 note);
@@ -30,7 +30,7 @@ void DiscardTune(s16 unused);
 void RecordTuneNote(s32 note, s32 dog);
 void UpdateTuneRecording(void);
 s32 MatchPlayedTune(s32 trickMask, s32 dog);
-struct Unk0204474c *GetLastTune(void);
+struct TuneNote *GetLastTune(void);
 BOOL IsUnrecognizedTunePlayed(struct DogObject *dog);
 
 #include "data_02129424.h"

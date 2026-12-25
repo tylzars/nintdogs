@@ -60,7 +60,7 @@ void EnterDogState1088(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x113;
     dog->mWinkKind = 1;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
     dog->mNextSignal = 1;
 }
 

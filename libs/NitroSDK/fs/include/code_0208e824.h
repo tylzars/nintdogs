@@ -58,13 +58,13 @@ s32 PlayAmbientEffect(s32 index);
 #include "main/code_020208f4.h"
 
 struct DogObject;
-struct Unk0204474c;
+struct TuneNote;
 struct DogSoundEmitter;
 struct TuneRecorder;
 
 extern s16 gNotePitchStep;
 extern s16 gCenterNote;
-extern struct Unk0204474c *gDogTrickPattern;
+extern struct TuneNote *gDogTrickPattern;
 extern struct TuneRecorder gTuneRecorder;
 
 void PlayRandomSequence(void);

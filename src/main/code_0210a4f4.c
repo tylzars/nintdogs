@@ -295,7 +295,7 @@ void SetNpcMessageKindVariant(struct NpcMessage *message) {
     s32 value;
 
     variant = 0;
-    value = func_02027554(message->mDog);
+    value = GetDogKind(message->mDog);
     switch (value) {
         case 2:
             variant = 0;

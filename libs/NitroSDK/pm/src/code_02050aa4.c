@@ -75,7 +75,7 @@ BOOL PickDogEvent16State(struct DogObject *dog) {
     if (!target) {
         return FALSE;
     }
-    if (func_0202dfe4(dog) != 0) {
+    if (IsDogKindReplaced(dog) != 0) {
         dog->mEventValue = 1;
         return PickDogEvent16LowState(dog, target);
     }
@@ -98,7 +98,7 @@ BOOL PickDogState662To665At250(struct DogObject *dog, struct DogObject *otherDog
     s32 highPairReaction;
     s32 pairReaction;
 
-    if (PickDogReaction(otherDog, dog) >= 1 && func_0202dfe4(otherDog) == 0) {
+    if (PickDogReaction(otherDog, dog) >= 1 && IsDogKindReplaced(otherDog) == 0) {
         isOtherHighReaction = TRUE;
     } else {
         isOtherHighReaction = FALSE;

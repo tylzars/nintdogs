@@ -88,7 +88,7 @@ void UpdateKeepTrickButton(struct KeepState *keep) {
     onMain = keep->mTouchOnMain;
     if (IsKeepTrickButtonAllowed() != 0) {
         selected = GetSelectedDogIndex() != -1;
-        managerFlag = func_02044878();
+        managerFlag = IsDogTrickTeachable();
         console = gConsole;
         if (console->mMode != 4) {
             if (onMain != 0) {

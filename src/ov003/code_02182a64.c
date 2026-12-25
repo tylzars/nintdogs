@@ -23,7 +23,7 @@ static inline void UpdateDogState469Common_inline(struct DogObject *dog, s32 fra
     }
     if (IsSelectedOrFocusDog(dog) != 0) {
         RequestCameraView(4, dog->mDogIndex);
-        func_02039948(dog);
+        SetDogCameraHoldByFocus(dog);
     }
     dog->mStateCounter2 = 0;
     SetDogState(dog, 0x3a8);

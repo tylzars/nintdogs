@@ -956,7 +956,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                         return;
                     }
                     SetDogNextAnim(a0, 0, 0x167);
-                    func_02025e24(a0);
+                    SetDogTurnMotion111DecayCD0(a0);
                     a0->mLookMode = 0;
                     a0->mWinkKind = 0;
                     a0->mStateValue2 = 2;

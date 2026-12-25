@@ -14,47 +14,47 @@ void SetDogRandomGesture(struct DogObject *dog) {
     switch (roll) {
         case 0:
             SetDogNextAnim(dog, 0, 0x17f);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 1;
             return;
         case 1:
             SetDogNextAnim(dog, 0, 0x180);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 2;
             return;
         case 2:
             SetDogNextAnim(dog, 0, 0x182);
-            func_02025e44(dog);
+            SetDogTurnMotion200(dog);
             dog->mStateValue2 = 3;
             return;
         case 3:
             SetDogNextAnim(dog, 0, 0x183);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 4;
             return;
         case 4:
             SetDogNextAnim(dog, 0, 0x184);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 5;
             return;
         case 5:
             SetDogNextAnim(dog, 0, 0x165);
-            func_02025e44(dog);
+            SetDogTurnMotion200(dog);
             dog->mStateValue2 = 6;
             return;
         case 6:
             SetDogNextAnim(dog, 0, 0x168);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 7;
             return;
         case 7:
             SetDogNextAnim(dog, 0, 0x169);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 8;
             return;
         case 8:
             SetDogNextAnim(dog, 0, 0x181);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 9;
             return;
         default:

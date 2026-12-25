@@ -122,8 +122,8 @@ struct TuneRecorder;
 struct TuneRecorder {
     /* 00 */ s16 mDogIndex;
     /* 02 */ s16 mPrevDogIndex;
-    /* 04 */ struct Unk0204474c mNotes[16];
-    /* 44 */ struct Unk0204474c mLastNotes[16];
+    /* 04 */ struct TuneNote mNotes[16];
+    /* 44 */ struct TuneNote mLastNotes[16];
     /* 84 */ s32 mGapFrames;
     /* 88 */ s16 mNoteCount;
     /* 8a */ s16 mShortGapCount;

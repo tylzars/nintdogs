@@ -154,7 +154,7 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
         }
     }
     if (dog != NULL) {
-        func_02027630(dog, &rope->mPoints[10]);
+        GetDogMouthPos(dog, &rope->mPoints[10]);
         rope->mVelocities[10].x = 0;
         rope->mVelocities[10].y = 0;
         rope->mVelocities[10].z = 0;

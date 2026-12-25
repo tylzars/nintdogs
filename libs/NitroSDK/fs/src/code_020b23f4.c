@@ -35,7 +35,7 @@ BOOL DoesAnyDogReact(void) {
 
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject(dogSlot);
-        if (dog != NULL && func_02034e8c(dog) != 0) {
+        if (dog != NULL && IsDogReacting(dog) != 0) {
             return TRUE;
         }
     }
@@ -63,7 +63,7 @@ BOOL DoesAnyDogSignal1(void) {
 
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject(dogSlot);
-        if (dog != NULL && func_02027494(dog) == 1) {
+        if (dog != NULL && GetDogSignal(dog) == 1) {
             return TRUE;
         }
     }
@@ -76,7 +76,7 @@ s32 GetDogIndexWithSignal2(void) {
 
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject(dogSlot);
-        if (dog != NULL && func_02027494(dog) == 2) {
+        if (dog != NULL && GetDogSignal(dog) == 2) {
             return dogSlot;
         }
     }
@@ -222,7 +222,7 @@ void UpdateCaughtItem(struct ItemObject *item, void (*step)(struct ItemObject *)
     if (GetDogKeepsGripBit(holder) != 0) {
         return;
     }
-    if (func_02033eb8(holder) != 0) {
+    if (GetDogTakesHoldBit(holder) != 0) {
         RequestItemDogHold(item);
         return;
     }

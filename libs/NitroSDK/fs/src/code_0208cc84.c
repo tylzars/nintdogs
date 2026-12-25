@@ -488,7 +488,7 @@ void InitMusic(void) {
     s16 track;
 
     music = &data_02154350;
-    mode = &data_02154330;
+    mode = &gMusicMode;
     jingle = &data_0215433c;
     func_02070efc(&music->mUnk_00);
     func_02070efc(&data_02154350.mUnk_04);
@@ -540,7 +540,7 @@ void InitMusic(void) {
     jingle->mUnk_10 = 0;
 }
 
-struct MusicModeState data_02154330;
+struct MusicModeState gMusicMode;
 
 static inline s32 MoveMusicVolume_inline(s32 volume, s32 frames) {
     struct Unk02154350 *music;
@@ -610,7 +610,7 @@ static inline s32 StopMusic_inline(s32 frames) {
     music = &data_02154350;
     stoppedRecord = StopRecordSound(frames);
     handle = music->mUnk_00;
-    data_02154330.mMode = -1;
+    gMusicMode.mMode = -1;
     if (handle && stoppedRecord == 0) {
         func_02070f88(&music->mUnk_00, frames);
         music->mUnk_100 = 0;
@@ -639,7 +639,7 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
     struct MusicModeState *mode;
 
     music = &data_02154350;
-    mode = &data_02154330;
+    mode = &gMusicMode;
     if (seqNo == 5 && gSoundWork.mUnk_40 != 0) {
         return FALSE;
     }
@@ -737,7 +737,7 @@ BOOL SetMusicMode(s16 mode) {
     struct Unk02154350 *music;
     s32 isTrack3On;
 
-    state = &data_02154330;
+    state = &gMusicMode;
     music = &data_02154350;
     if (mode == state->mMode) {
         return FALSE;
@@ -745,7 +745,7 @@ BOOL SetMusicMode(s16 mode) {
     if (music->mUnk_00) {
         switch (mode) {
             case 1:
-                data_02154330.mMode = mode;
+                gMusicMode.mMode = mode;
                 gSoundWork.mUnk_40 = 1;
                 isTrack3On = state->mIsTrack3On;
                 if (isTrack3On != 0 || state->mIsTrack5On != 0) {

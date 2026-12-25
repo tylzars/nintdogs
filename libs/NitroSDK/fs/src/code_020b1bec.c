@@ -70,7 +70,7 @@ void UpdateDogHeldItem(struct ItemObject *item, s32 grabArg) {
         RequestItemPenGrab(item, grabArg);
         return;
     }
-    if (func_02033eb8(holder) != 0) {
+    if (GetDogTakesHoldBit(holder) != 0) {
         return;
     }
     RequestItemFree(item);
@@ -96,7 +96,7 @@ void UpdatePenGrabbedItem(struct ItemObject *item) {
         RequestItemDogHold(item);
         return;
     }
-    if (func_02033e94(holder) != 0) {
+    if (GetDogBlocksItemDragBit(holder) != 0) {
         return;
     }
     RequestItemDrag(item);
@@ -152,8 +152,8 @@ BOOL PushOutOfDogBody(void *dog, void *point, s32 radius, void *push) {
 BOOL PushOutOfDogFront(void *dog, void *point, s32 radius, void *push) {
     Vec3 center;
 
-    func_02027630(dog, &center);
-    return PushOutOfSphere_inline(&center, point, radius + func_020274f0(dog), push);
+    GetDogMouthPos(dog, &center);
+    return PushOutOfSphere_inline(&center, point, radius + GetDogFrontRadius(dog), push);
 }
 
 BOOL AddFloorPush(Vec3 *pos, s32 floorY, Vec3 *push) {

@@ -210,7 +210,7 @@ void func_02091ce4(void) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {
-            func_02027694(dog);
+            RequestDogSubAnim3(dog);
         }
     }
 }

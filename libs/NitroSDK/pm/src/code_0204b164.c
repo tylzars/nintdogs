@@ -134,7 +134,7 @@ void UpdateDogState641(struct DogObject *dog) {
             dog->mLookMode = 5;
             dog->mSwingKind = 7;
             SetDogSlowRunBMotion(dog);
-            func_02025ba0(dog);
+            SetDogWideCollisionPriority1(dog);
         }
     } else {
         dog->mLookTargetPos = dog->mTailTipPos;

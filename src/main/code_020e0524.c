@@ -300,7 +300,7 @@ static inline void ResetFieldDogReactions(void) {
     for (slot = 0; slot < 3; slot++) {
         dog = GetDogObject(slot);
         if (dog != NULL) {
-            func_02026fb8(dog);
+            ClearDogReaction(dog);
         }
     }
 }
@@ -449,7 +449,7 @@ void UpdateItemUseButtons(struct FieldControl *field) {
             for (slot = 0; slot < 3; slot++) {
                 dog = GetDogObject(slot);
                 if (dog != NULL) {
-                    func_02026fb8(dog);
+                    ClearDogReaction(dog);
                 }
             }
             return;

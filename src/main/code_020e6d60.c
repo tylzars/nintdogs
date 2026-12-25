@@ -171,7 +171,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     action = GetDogTrickId(dog);
     sub = GetDogTrickVariant(dog);
     trick = LookupActionTrick(action, sub);
-    if ((action != work->mUnk_24 || sub != work->mUnk_26) && (u32) func_02027478(dog) > 1) {
+    if ((action != work->mUnk_24 || sub != work->mUnk_26) && (u32) GetDogTrickHeldFrames(dog) > 1) {
         work->mHoldFrames = 0;
         if (action != 0) {
             textVariant = GetDogCommandedSlot(dog);
@@ -196,7 +196,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     } else if (trick->mShowTrickCode != work->mHoldTrick) {
         work->mHoldFrames = 0;
     } else {
-        work->mHoldFrames = func_02027478(dog);
+        work->mHoldFrames = GetDogTrickHeldFrames(dog);
     }
     goalRoundType = round->mKind;
     finished = 0;

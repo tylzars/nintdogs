@@ -71,7 +71,7 @@ void ComputeDogView5(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     s32 angle0;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         fovScale0 = gDogView5FovScaleKind0;
         targetScale0 = gDogView5TargetHeightScaleKind0;
         eyeHeight0 = gDogView5EyeHeightKind0;
@@ -90,7 +90,7 @@ void ComputeDogView5(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
         view->mFov = ((s64) angle0 * 0x1680000 + 0x80000) >> 20;
         return;
     }
-    if (func_02027458(dog) != 1) {
+    if (GetDogBreedBodyType(dog) != 1) {
         return;
     }
     fovScale1 = gDogView5FovScaleKind1;
@@ -129,7 +129,7 @@ void ComputeDogView6(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     s32 angle0;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         fovScale0 = gDogView6FovScaleKind0;
         targetScale0 = gDogView6TargetHeightScaleKind0;
         eyeHeight0 = gDogView6EyeHeightKind0;
@@ -148,7 +148,7 @@ void ComputeDogView6(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
         view->mFov = ((s64) angle0 * 0x1680000 + 0x80000) >> 20;
         return;
     }
-    if (func_02027458(dog) != 1) {
+    if (GetDogBreedBodyType(dog) != 1) {
         return;
     }
     fovScale1 = gDogView6FovScaleKind1;
@@ -187,7 +187,7 @@ void ComputeDogView7(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     s32 angle0;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         fovScale0 = gDogView7FovScaleKind0;
         targetScale0 = gDogView7TargetHeightScaleKind0;
         eyeHeight0 = gDogView7EyeHeightKind0;
@@ -206,7 +206,7 @@ void ComputeDogView7(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
         view->mFov = ((s64) angle0 * 0x1680000 + 0x80000) >> 20;
         return;
     }
-    if (func_02027458(dog) != 1) {
+    if (GetDogBreedBodyType(dog) != 1) {
         return;
     }
     fovScale1 = gDogView7FovScaleKind1;
@@ -245,7 +245,7 @@ void ComputeDogView8(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     s32 angle0;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         fovScale0 = gDogView8FovScaleKind0;
         targetScale0 = gDogView8TargetHeightScaleKind0;
         eyeHeight0 = gDogView8EyeHeightKind0;
@@ -264,7 +264,7 @@ void ComputeDogView8(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
         view->mFov = ((s64) angle0 * 0x1680000 + 0x80000) >> 20;
         return;
     }
-    if (func_02027458(dog) != 1) {
+    if (GetDogBreedBodyType(dog) != 1) {
         return;
     }
     fovScale1 = gDogView8FovScaleKind1;

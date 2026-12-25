@@ -33,7 +33,7 @@ BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isD
         return TRUE;
     }
     if (isDone != 0) {
-        if (func_0202df7c(dog) != 0) {
+        if (IsMode11Settle4Dog(dog) != 0) {
             SetDogState(dog, (s16) (pose + 0xec));
             return TRUE;
         }

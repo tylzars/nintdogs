@@ -810,31 +810,31 @@ void SetDogState1228RandomMotion(struct DogObject *dog) {
         case 0:
             SetDogNextAnim(dog, 0, 0x111);
             SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 1;
             return;
         case 1:
             SetDogNextAnim(dog, 0, 0x180);
             SetDogNextAnim(dog, 3, 0);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 2;
             return;
         case 5:
             SetDogNextAnim(dog, 0, 0x165);
             SetDogNextAnim(dog, 3, 0);
-            func_02025e44(dog);
+            SetDogTurnMotion200(dog);
             dog->mStateValue2 = 6;
             return;
         case 6:
             SetDogNextAnim(dog, 0, 0x168);
             SetDogNextAnim(dog, 3, 0);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 7;
             return;
         case 7:
             SetDogNextAnim(dog, 0, 0x169);
             SetDogNextAnim(dog, 3, 0);
-            func_02026468(dog);
+            SetDogTurnMotion180DecayCD0(dog);
             dog->mStateValue2 = 8;
             return;
         case 2:
@@ -2220,7 +2220,7 @@ void UpdateDogState1219(struct DogObject *dog) {
                 }
                 dog->mLookMode = 5;
                 SetDogNextAnim(dog, 0, 0x8e);
-                func_02025dc4(dog);
+                SetDogTurnMotion180(dog);
             }
             break;
         case 2:

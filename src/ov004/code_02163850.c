@@ -225,7 +225,7 @@ void UpdateDogState1164(struct DogObject *dog) {
                 }
                 dog->mLookMode = 5;
                 SetDogNextAnim(dog, 0, 0x8e);
-                func_02025dc4(dog);
+                SetDogTurnMotion180(dog);
             }
             break;
         case 2:

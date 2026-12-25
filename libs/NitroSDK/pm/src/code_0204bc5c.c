@@ -242,7 +242,7 @@ void UpdateDogSmellInvite(struct DogObject *dog, struct DogObject *other, s32 us
     s32 eventKind;
 
     if (other && other->mState == 0x27f) {
-        func_02025850(dog);
+        SetDogCollision100Priority2(dog);
         moveKind = DOG_OTE_STAY;
         picksSmellBySide = TRUE;
     } else {

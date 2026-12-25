@@ -95,7 +95,7 @@ static inline BOOL TryEndDogState719To727_inline(struct DogObject *dog) {
         return SetDogState599(dog);
     }
     if (PickRandomBelow_inline(0x64) == 0) {
-        if (func_0202dfe4(dog) != 0) {
+        if (IsDogKindReplaced(dog) != 0) {
             return FALSE;
         }
         switch (PickDogPairReaction(dog, targetDog)) {

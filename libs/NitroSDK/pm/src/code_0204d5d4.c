@@ -68,8 +68,8 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
                 SetDogNextAnim(dog, 0, 0x11e);
             }
             dog->mLookMode = 0;
-            func_0202644c(dog);
-            func_02025538(dog);
+            SetDogTurnMotion200DecayCD0(dog);
+            SetDogWideCollisionPriority2(dog);
             if (dog->mConditionKind == 2) {
                 condition2Seed = &gDogManager->mRandomSeed;
                 condition2Next = *condition2Seed * 0x10dcd + 1;
@@ -137,7 +137,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
                 SetDogNextAnim(dog, 0, 0x13);
                 SetDogNextAnim(dog, 1, 0);
                 SetDogRunAMotion(dog);
-                func_02025ba0(dog);
+                SetDogWideCollisionPriority1(dog);
                 dog->mLookMode = 7;
                 dog->mStep = 0;
             }

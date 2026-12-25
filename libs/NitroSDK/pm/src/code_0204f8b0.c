@@ -116,7 +116,7 @@ BOOL PickDogEvent18State(struct DogObject *dog) {
     if (!target) {
         return FALSE;
     }
-    if (func_0202dfe4(dog)) {
+    if (IsDogKindReplaced(dog)) {
         if (!IsEvent18SelfOnMinusSide(dog, target)) {
             SetDogState(dog, 0x2e5);
             return TRUE;

@@ -18,7 +18,7 @@
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     struct DogCamera *camera;
 
-    if ((gFieldControl->mTouch.mFlags & 2) != 0 && func_02044878() == 0 && GetTrickLessonResult() == 0 &&
+    if ((gFieldControl->mTouch.mFlags & 2) != 0 && IsDogTrickTeachable() == 0 && GetTrickLessonResult() == 0 &&
         skipTaps == 0) {
         dog->mTapCount++;
     }
@@ -33,13 +33,13 @@ void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     if (dog->mTapCount < 4) {
         return;
     }
-    if (func_0202dfb0(dog) != 0) {
+    if (IsMode11Settle2Dog(dog) != 0) {
         return;
     }
-    if (func_0202df7c(dog) != 0) {
+    if (IsMode11Settle4Dog(dog) != 0) {
         return;
     }
-    if (func_02044878() != 0) {
+    if (IsDogTrickTeachable() != 0) {
         return;
     }
     if (GetTrickLessonResult() != 0) {
@@ -308,7 +308,7 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
         PickDogNextState(dog);
         return;
     }
-    if (func_02026de0(dog) != 0) {
+    if (ShouldDogStopAttending(dog) != 0) {
         CancelFocusDogReservation(dog->mDogIndex);
         level = PickDogRandomLevel(dog);
         switch (level) {

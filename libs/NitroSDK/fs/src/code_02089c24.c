@@ -808,7 +808,7 @@ s32 PlayItemSoundLoop(struct SoundEmitter *emitter, s32 soundIndex) {
                 if (dog != NULL) {
                     if (singingDog == -1) {
                         RequestDogNoteEvent(dog, soundIndex);
-                    } else if (func_02027050(dog) != 0 && singingDog == dogIndex) {
+                    } else if (IsDogInPatternTrickState(dog) != 0 && singingDog == dogIndex) {
                         RequestDogNoteEvent(dog, soundIndex);
                         RecordTuneNote(soundIndex, dogIndex);
                     }
@@ -1165,7 +1165,7 @@ void SetPianoInstrument(s32 instrument) {
     StopTuneRecording();
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && IsDogInCondition5(dog) == 0 && func_02027050(dog) == 0) {
+        if (dog != NULL && IsDogInCondition5(dog) == 0 && IsDogInPatternTrickState(dog) == 0) {
             RequestDogSoundReaction(dog);
         }
     }

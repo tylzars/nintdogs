@@ -70,7 +70,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 return;
             }
             if (GetTutorialStage() == 1) {
-                func_02027cbc(GetDogObject(control->mTutorialDogIndex), 1);
+                SetDogSettleProgress(GetDogObject(control->mTutorialDogIndex), 1);
                 control->mTutorialStep = 0x1f;
                 control->mTutorialDogIndex = -1;
                 RequestFieldState(control, 2);
@@ -102,7 +102,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 return;
             }
             RaiseHomeUnlockLevel(1);
-            func_02027cbc(GetDogObject(control->mTutorialDogIndex), 1);
+            SetDogSettleProgress(GetDogObject(control->mTutorialDogIndex), 1);
             control->mTutorialStep = 0x1f;
             control->mTutorialDogIndex = -1;
             RequestFieldState(control, 2);
@@ -255,9 +255,9 @@ void UpdateTutorialStep(struct FieldControl *control) {
                     OpenMessageWindow(0, 0x4b0, NULL, GetFieldTagText, NULL);
                     SetDogName(dogData, GetKeyboardText());
                     if (GetTutorialStage() == 1) {
-                        func_02027cbc(namedDog, 5);
+                        SetDogSettleProgress(namedDog, 5);
                     } else {
-                        func_02027cbc(namedDog, 3);
+                        SetDogSettleProgress(namedDog, 3);
                     }
                     SetDogSavePending(namedDog);
                     return;
@@ -310,7 +310,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mStateFrames = 0;
             return;
         case 0x11:
-            if (func_02044878() == 0) {
+            if (IsDogTrickTeachable() == 0) {
                 return;
             }
             control->mTutorialStep = 0x12;
@@ -397,7 +397,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             return;
         case 0x17:
             control->mStateFrames++;
-            if (func_02044878() != 0) {
+            if (IsDogTrickTeachable() != 0) {
                 control->mTutorialStep = 0x16;
                 control->mStateFrames = 0;
                 OpenMessageWindow(2, 0xc52, NULL, GetFieldTagText, NULL);
@@ -442,7 +442,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             action = GetDogTrickId(actionDog);
             sub = GetDogTrickVariant(actionDog);
             if (action != 0 && LookupActionTrick(action, sub)->mShowTrickCode == 1 &&
-                (u32) func_02027478(actionDog) > 0x3c) {
+                (u32) GetDogTrickHeldFrames(actionDog) > 0x3c) {
                 RequestFieldState(control, 0x12);
                 StartFieldLeave(control, 1);
                 control->mTutorialStep = 0x1c;
@@ -488,7 +488,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             trainedDog = GetDogObject(control->mTutorialDogIndex);
             RaiseHomeUnlockLevel(2);
             RaiseTutorialStage(1);
-            func_02027cbc(trainedDog, 5);
+            SetDogSettleProgress(trainedDog, 5);
             SetDogSavePending(trainedDog);
             WriteBackDog((s8) gFieldControl->mTutorialDogIndex);
             AddStarterItems();

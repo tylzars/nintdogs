@@ -10,7 +10,7 @@ void EnterDogState232(struct DogObject *dog) {
     dog->mLookMode = 9;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
-    func_02025850(dog);
+    SetDogCollision100Priority2(dog);
 }
 
 void EnterDogState233(struct DogObject *dog) {
@@ -26,7 +26,7 @@ void EnterDogState233(struct DogObject *dog) {
     dog->mLookMode = 9;
     *winkKind = 4;
     SetDogSlowTurnMotion(dog);
-    func_02025850(dog);
+    SetDogCollision100Priority2(dog);
 }
 
 void EnterDogState234(struct DogObject *dog) {
@@ -34,14 +34,14 @@ void EnterDogState234(struct DogObject *dog) {
     dog->mNextAnimIds[1] = PickDogFungOrUpSubAnim(dog);
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
-    func_02025850(dog);
+    SetDogCollision100Priority2(dog);
 }
 
 void EnterDogState235(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x9f;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
-    func_02025850(dog);
+    SetDogCollision100Priority2(dog);
 }
 
 void EnterDogState236(struct DogObject *dog) {

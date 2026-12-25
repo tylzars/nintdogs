@@ -1153,7 +1153,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
     if (TryStartDogAction(object, 0, 1) != 0) {
         return;
     }
-    if (gFieldSetup->mMode == 0 && func_0202dfe4(object) == 0 && dog->mCounters.mBringDelayTimer == 0 &&
+    if (gFieldSetup->mMode == 0 && IsDogKindReplaced(object) == 0 && dog->mCounters.mBringDelayTimer == 0 &&
         TryStartDogBringing(dog->mDogIndex) != 0) {
         return;
     }
@@ -2022,7 +2022,7 @@ void UpdateDogState1131(struct DogObject *dog) {
         }
     }
     if (GetDogTargetSpot(dog) != NULL) {
-        func_0202f6e8(dog);
+        PickDogState1136To1139(dog);
         return;
     }
     SetDogState599(dog);
@@ -2082,7 +2082,7 @@ void UpdateDogState1132To1135(struct DogObject *dog) {
         return;
     }
     if (dog->mMoveState == 0) {
-        func_0202f6e8(dog);
+        PickDogState1136To1139(dog);
         return;
     }
     if (dog->mStateFrames <= 0x190) {
@@ -2120,7 +2120,7 @@ void UpdateDogState1136To1142(struct DogObject *dog, BOOL mayStartState, BOOL ma
         return;
     }
     if (mayStartState != 0 && dog->mStateFrames > 0x3c) {
-        func_0202f6e8(dog);
+        PickDogState1136To1139(dog);
         return;
     }
     if (mayDropTarget == 0) {
@@ -2194,7 +2194,7 @@ void UpdateDogState1143(struct DogObject *dog) {
     s32 seedZ;
     s16 randomZ;
 
-    func_020235f4(dog, 1, 3);
+    SetMode11Settle2DogTrickCandidate(dog, 1, 3);
     UpdateDogTarget(dog, 1);
     if (PickRandomBelow_inline(0x1f4) == 0) {
         managerX = gDogManager;

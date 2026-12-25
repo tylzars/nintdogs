@@ -46,7 +46,7 @@ static inline s32 UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state) 
         SetDogNextAnim(dog, 1, 0);
     }
     if (dog->mStateFrames > 0x64) {
-        if (func_0202df7c(dog) != 0) {
+        if (IsMode11Settle4Dog(dog) != 0) {
             SetTutorialDogAction(3);
         }
         SetLearnedTrick(dog->mDogIndex, dog->mLessonTrickIndex);

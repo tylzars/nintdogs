@@ -17,7 +17,7 @@ void UpdateDogMoveAsideState(struct DogObject *dog) {
     if (dog->mMoveState == 0) {
         SetDogMoveTargetToPos(dog);
         SetDogNextAnim(dog, 0, 0);
-        func_02025d60(dog);
+        SetDogTurnMotionA0(dog);
     }
     UpdateDogWalkToTarget(dog, 0x300);
     if (TryStartDogTouchState(dog, 0, 0x1ff, 0) == 0 && dog->mTurnKind == 0) {

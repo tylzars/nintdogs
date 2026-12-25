@@ -91,7 +91,7 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
     if (GetDogAnimSubPose(dog) >= 0xd) {
         return FALSE;
     }
-    if (func_0202dfe4(dog) != 0) {
+    if (IsDogKindReplaced(dog) != 0) {
         return PickEvent8State636Or637(dog, target);
     } else {
         reaction = PickDogReaction(dog, target);

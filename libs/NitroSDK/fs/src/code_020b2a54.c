@@ -207,10 +207,10 @@ void ComputeDogView9(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView9FovScaleKind0, &gDogView9TargetHeightScaleKind0,
                                   &gDogView9EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView9FovScaleKind1, &gDogView9TargetHeightScaleKind1,
                                   &gDogView9EyeHeightKind1);
     }
@@ -220,10 +220,10 @@ void ComputeDogView10(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView10FovScaleKind0, &gDogView10TargetHeightScaleKind0,
                                   &gDogView10EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView10FovScaleKind1, &gDogView10TargetHeightScaleKind1,
                                   &gDogView10EyeHeightKind1);
     }
@@ -233,10 +233,10 @@ void ComputeDogView11(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView11FovScaleKind0, &gDogView11TargetHeightScaleKind0,
                                   &gDogView11EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView11FovScaleKind1, &gDogView11TargetHeightScaleKind1,
                                   &gDogView11EyeHeightKind1);
     }
@@ -246,10 +246,10 @@ void ComputeDogView12(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView12FovScaleKind0, &gDogView12TargetHeightScaleKind0,
                                   &gDogView12EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView12FovScaleKind1, &gDogView12TargetHeightScaleKind1,
                                   &gDogView12EyeHeightKind1);
     }
@@ -259,10 +259,10 @@ void ComputeDogView13(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView13FovScaleKind0, &gDogView13TargetHeightScaleKind0,
                                   &gDogView13EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView13FovScaleKind1, &gDogView13TargetHeightScaleKind1,
                                   &gDogView13EyeHeightKind1);
     }
@@ -272,10 +272,10 @@ void ComputeDogView14(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView14FovScaleKind0, &gDogView14TargetHeightScaleKind0,
                                   &gDogView14EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogView14FovScaleKind1, &gDogView14TargetHeightScaleKind1,
                                   &gDogView14EyeHeightKind1);
     }
@@ -312,10 +312,10 @@ void ComputeDogShowView0(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView0FovScaleKind0,
                                   &gDogShowView0TargetHeightScaleKind0, &gDogShowView0EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView0FovScaleKind1,
                                   &gDogShowView0TargetHeightScaleKind1, &gDogShowView0EyeHeightKind1);
     }
@@ -325,10 +325,10 @@ void ComputeDogShowView2(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView2FovScaleKind0,
                                   &gDogShowView2TargetHeightScaleKind0, &gDogShowView2EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView2FovScaleKind1,
                                   &gDogShowView2TargetHeightScaleKind1, &gDogShowView2EyeHeightKind1);
     }
@@ -338,10 +338,10 @@ void ComputeDogShowView3(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView3FovScaleKind0,
                                   &gDogShowView3TargetHeightScaleKind0, &gDogShowView3EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView3FovScaleKind1,
                                   &gDogShowView3TargetHeightScaleKind1, &gDogShowView3EyeHeightKind1);
     }
@@ -351,10 +351,10 @@ void ComputeDogShowView4(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView4FovScaleKind0,
                                   &gDogShowView4TargetHeightScaleKind0, &gDogShowView4EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView4FovScaleKind1,
                                   &gDogShowView4TargetHeightScaleKind1, &gDogShowView4EyeHeightKind1);
     }
@@ -364,10 +364,10 @@ void ComputeDogShowView1(struct CameraView *view, Vec3 *eyePos, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (func_02027458(dog) == 0) {
+    if (GetDogBreedBodyType(dog) == 0) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView1FovScaleKind0,
                                   &gDogShowView1TargetHeightScaleKind0, &gDogShowView1EyeHeightKind0);
-    } else if (func_02027458(dog) == 1) {
+    } else if (GetDogBreedBodyType(dog) == 1) {
         ComputeDogShowView_inline(view, eyePos, dogIndex, &gDogShowView1FovScaleKind1,
                                   &gDogShowView1TargetHeightScaleKind1, &gDogShowView1EyeHeightKind1);
     }

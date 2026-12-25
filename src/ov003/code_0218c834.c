@@ -572,7 +572,7 @@ BOOL TryStartDogRandomItemState(struct DogObject *dog, s32 distanceSq, s32 radiu
         if ((u16) category <= 1) {
             return FALSE;
         }
-        roll = PickRandomBelow_inline((u16) (6 - data_02139e0c[0][dog->mCurrentKind]) * 0x32);
+        roll = PickRandomBelow_inline((u16) (6 - gDogKindLevels[0][dog->mCurrentKind]) * 0x32);
         if (dog->mState == 0x3f8) {
             roll++;
         }
@@ -1233,7 +1233,7 @@ void UpdateDogPushPriority(struct DogObject *dog, struct ItemObject *item) {
     if (noOtherChaser == FALSE) {
         return;
     }
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
 }
 
 void UpdateDogState960To965(struct DogObject *dog) {
@@ -1607,7 +1607,7 @@ void UpdateDogState977To980(struct DogObject *dog) {
             return;
         }
     }
-    frameLimit = data_02139e0c[3][dog->mCurrentKind] * 0x3c;
+    frameLimit = gDogKindLevels[3][dog->mCurrentKind] * 0x3c;
     stateFrames = dog->mStateFrames;
     if (stateFrames > frameLimit) {
         SetDogPartnerIndex(dog, -1);
@@ -1683,7 +1683,7 @@ void UpdateDogState981(struct DogObject *dog) {
             case 0x17f:
                 if (PickRandomBelow_inline(0x14) == 0) {
                     SetDogNextAnim(dog, 0, 0x182);
-                    func_02025e44(dog);
+                    SetDogTurnMotion200(dog);
                 }
                 break;
             case 0x182:
@@ -1694,7 +1694,7 @@ void UpdateDogState981(struct DogObject *dog) {
                 }
                 if (IsDogAnimAtEnd(dog) != 0) {
                     SetDogNextAnim(dog, 0, 0x17f);
-                    func_02026484(dog);
+                    SetDogTurnMotion1C0DecayCD0(dog);
                 }
                 break;
         }
@@ -1841,7 +1841,7 @@ void UpdateDogState990(struct DogObject *dog) {
     if (otherDog && item) {
         if (IsItemUnavailable_inline(item) == FALSE) {
             SetDogMoveTargetToPos(dog);
-            func_02027630(otherDog, &dog->mFaceTargetPos);
+            GetDogMouthPos(otherDog, &dog->mFaceTargetPos);
             UpdateDogWalkToTarget(dog, 0x300);
             lookTarget = &dog->mLookTargetPos;
             *lookTarget = dog->mFaceTargetPos;
@@ -1905,7 +1905,7 @@ void UpdateDogState990(struct DogObject *dog) {
             SetDogPartnerIndex(dog, -1);
             return;
         case 0:
-            if (PickRandomBelow_inline(0x69 - data_02139e0c[2][dog->mCurrentKind] * 0x14) != 0) {
+            if (PickRandomBelow_inline(0x69 - gDogKindLevels[2][dog->mCurrentKind] * 0x14) != 0) {
                 return;
             }
             if (PickRandomBelow_inline(5) == 0) {
@@ -1928,7 +1928,7 @@ void UpdateDogState991And992(struct DogObject *dog) {
     if (item) {
         if (IsItemUnavailable_inline(item) == FALSE) {
             SetDogMoveTargetToPos(dog);
-            func_02027630(otherDog, &dog->mFaceTargetPos);
+            GetDogMouthPos(otherDog, &dog->mFaceTargetPos);
             dog->mLookTargetPos = item->mMotion.mPos;
             UpdateDogWalkToTarget(dog, 0x300);
         }
@@ -3714,7 +3714,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         AddDogStat(dog, 1, -0x32);
                         AddDogStat(dog, 2, 0x32);
                         AddDogStat(dog, 5, -0x64);
-                        func_02027b28(dog, -0x3c);
+                        AddDogCondition2Level(dog, -0x3c);
                         if (isCycleDone != 0) {
                             if (altDrift != 0) {
                                 AddDogDriftStat(dog, 1, -2);
@@ -3739,7 +3739,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         AddDogStat(dog, 1, -0x32);
                         AddDogStat(dog, 2, 0x32);
                         AddDogStat(dog, 5, -0x96);
-                        func_02027b28(dog, -0x50);
+                        AddDogCondition2Level(dog, -0x50);
                         if (isCycleDone != 0) {
                             if (altDrift != 0) {
                                 AddDogDriftStat(dog, 1, -4);
@@ -3764,7 +3764,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         AddDogStat(dog, 1, -0x32);
                         AddDogStat(dog, 2, 0x32);
                         AddDogStat(dog, 5, -0xc8);
-                        func_02027b28(dog, -0x64);
+                        AddDogCondition2Level(dog, -0x64);
                         if (isCycleDone != 0) {
                             if (altDrift != 0) {
                                 AddDogDriftStat(dog, 1, -6);
@@ -3786,7 +3786,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         AddDogStat(dog, 4, -0x14);
                         AddDogStat(dog, 1, -0x32);
                         AddDogStat(dog, 5, -0x32);
-                        func_02027b28(dog, -0x14);
+                        AddDogCondition2Level(dog, -0x14);
                         if (isCycleDone != 0) {
                             if (altDrift != 0) {
                                 AddDogDriftStat(dog, 1, -1);
@@ -3810,7 +3810,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         AddDogStat(dog, 4, -0x14);
                         AddDogStat(dog, 1, -0x32);
                         AddDogStat(dog, 5, -0x96);
-                        func_02027b28(dog, -0x28);
+                        AddDogCondition2Level(dog, -0x28);
                         if (isCycleDone != 0) {
                             if (altDrift != 0) {
                                 AddDogDriftStat(dog, 1, -2);
@@ -4467,7 +4467,7 @@ void UpdateDogState1080(struct DogObject *dog) {
             }
             break;
     }
-    if (dog->mStateFrames > 0xa && func_0202d6c0(dog) != 0) {
+    if (dog->mStateFrames > 0xa && IsDogPatternTrickAction(dog) != 0) {
         variant = dog->mActionVariant;
         switch (variant) {
             case 1:
@@ -4496,7 +4496,7 @@ void UpdateDogState1080(struct DogObject *dog) {
     if (TryStartDogAction(dog, 1, 0) != 0) {
         return;
     }
-    if (func_0202d6c0(dog) == 0 && SetDogSubPoseActionState(dog, 1) != 0) {
+    if (IsDogPatternTrickAction(dog) == 0 && SetDogSubPoseActionState(dog, 1) != 0) {
         return;
     }
     dog->mStateValue2--;

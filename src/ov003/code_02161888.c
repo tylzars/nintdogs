@@ -17,7 +17,7 @@
 void EnterDogState15(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 8;
     StopDogMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogState16(struct DogObject *dog) {
@@ -26,8 +26,8 @@ void EnterDogState16(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[0]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[0]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -40,8 +40,8 @@ void EnterDogState17(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025a74(dog);
-    RequestDogActionCamera(dog, data_02139dd0[1]);
+    SetDogCollision160Priority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[1]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -54,8 +54,8 @@ void EnterDogState18(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025a74(dog);
-    RequestDogActionCamera(dog, data_02139dd0[2]);
+    SetDogCollision160Priority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[2]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -68,8 +68,8 @@ void EnterDogState19(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025a74(dog);
-    RequestDogActionCamera(dog, data_02139dd0[3]);
+    SetDogCollision160Priority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[3]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -82,8 +82,8 @@ void EnterDogState20(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[4]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[4]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -96,8 +96,8 @@ void EnterDogState21(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[5]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[5]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -110,8 +110,8 @@ void EnterDogState22(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[6]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[6]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -124,8 +124,8 @@ void EnterDogState23(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[7]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[7]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -138,8 +138,8 @@ void EnterDogState24(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[8]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[8]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -152,8 +152,8 @@ void EnterDogState25(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[9]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[9]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -166,8 +166,8 @@ void EnterDogState26(struct DogObject *dog) {
     dog->mNextAnimIds[1] = 7;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
-    func_02025538(dog);
-    RequestDogActionCamera(dog, data_02139dd0[10]);
+    SetDogWideCollisionPriority2(dog);
+    RequestDogActionCamera(dog, gDogSubPosePoses[10]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);

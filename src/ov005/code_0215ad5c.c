@@ -115,7 +115,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
                 dog->mTouchStillFrames++;
                 if (dog->mTouchStillFrames >= 0x3c) {
                     dog->mTouchStillFrames = 0;
-                    func_02027b28(dog, -0x14);
+                    AddDogCondition2Level(dog, -0x14);
                 }
                 AddDogStat(dog, 1, -0xa);
                 AddDogStat(dog, 5, -0xa);

@@ -34,7 +34,7 @@ void SetupWornAccessory(struct WornAccessory *accessory, s32 row, s32 dogIndex) 
     accessory->mDogIndex = dogIndex;
     SetNodeUpdateCallback(&accessory->mModelObject.mNode, PlaceWornAccessory);
     dog = GetDogObject(dogIndex);
-    func_020276a4(dog, 0);
+    SetDogSubAnim3Held(dog, 0);
     flagRow = accessory->mKind - 0x23;
     switch (flagRow) {
         case 0:
@@ -56,7 +56,7 @@ void SetupWornAccessory(struct WornAccessory *accessory, s32 row, s32 dogIndex) 
         case 0x18:
         case 0x19:
         case 0x1a:
-            func_020276a4(dog, 1);
+            SetDogSubAnim3Held(dog, 1);
             break;
     }
 }
@@ -68,7 +68,7 @@ void ClearWornAccessoryDogFlag(struct WornAccessory *accessory) {
     if (dog == NULL) {
         return;
     }
-    func_020276a4(dog, 0);
+    SetDogSubAnim3Held(dog, 0);
 }
 
 static inline void SetAccessoryEmission(struct WornAccessory *accessory, struct ColorBytes *color) {

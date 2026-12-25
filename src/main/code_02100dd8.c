@@ -179,14 +179,14 @@ void UpdateTouchCursor(s32 visible) {
             dog = GetDogObject(dogSlot);
             if (dog != NULL) {
                 isState1 = FALSE;
-                if (func_02026da8(dog) == 1) {
+                if (GetDogCursorKind(dog) == 1) {
                     isState1 = TRUE;
                 }
                 if (isState1 != 0) {
                     sourceCell = 0x1f;
                 } else {
                     isState2 = FALSE;
-                    if (func_02026da8(dog) == 2) {
+                    if (GetDogCursorKind(dog) == 2) {
                         isState2 = TRUE;
                     }
                     if (isState2 != 0) {

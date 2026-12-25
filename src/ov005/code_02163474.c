@@ -340,7 +340,7 @@ void EnterDogState1111(struct DogObject *dog) {
 void EnterDogState1112(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x123;
     StopDogMotion(dog);
-    func_020256ec(dog);
+    SetDogCollision90Priority5(dog);
 }
 
 void EnterDogState1113(struct DogObject *dog) {
@@ -359,58 +359,58 @@ void EnterDogState1114(struct DogObject *dog) {
 void EnterDogState1115(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x44;
     StopDogMotion(dog);
-    func_02025a74(dog);
+    SetDogCollision160Priority2(dog);
 }
 
 void EnterDogState1116(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x40;
     StopDogMotion(dog);
-    func_02025a74(dog);
+    SetDogCollision160Priority2(dog);
 }
 
 void EnterDogState1117(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x48;
     StopDogMotion(dog);
-    func_02025a74(dog);
+    SetDogCollision160Priority2(dog);
 }
 
 void EnterDogState1118(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x47;
     StopDogMotion(dog);
-    func_02025a74(dog);
+    SetDogCollision160Priority2(dog);
 }
 
 void EnterDogState1119(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x43;
     StopDogMotion(dog);
-    func_02025a74(dog);
+    SetDogCollision160Priority2(dog);
 }
 
 void EnterDogState1120(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4b;
     StopDogMotion(dog);
-    func_02025a74(dog);
+    SetDogCollision160Priority2(dog);
 }
 
 void EnterDogState1121(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x3b;
     dog->mWinkKind = 1;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogState1122(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x3d;
     dog->mWinkKind = 1;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogState1123(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x3f;
     dog->mWinkKind = 1;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogState1126(struct DogObject *dog) {

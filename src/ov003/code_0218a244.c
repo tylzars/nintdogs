@@ -267,7 +267,7 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
     dog->mTouchStillFrames++;
     if (dog->mTouchStillFrames >= 0x3c) {
         dog->mTouchStillFrames = 0;
-        func_02027b28(dog, -0x14);
+        AddDogCondition2Level(dog, -0x14);
     }
     dog->mTouchStillLongFrames++;
     if (dog->mTouchStillLongFrames >= 0x258) {

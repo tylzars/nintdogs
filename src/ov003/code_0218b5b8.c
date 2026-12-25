@@ -6,7 +6,7 @@
 #include "ov003/code_0218bd5c.h"
 
 static inline BOOL PickDogCondition4Or5State(struct DogObject *dog) {
-    if (func_0202dfe4(dog) == 0) {
+    if (IsDogKindReplaced(dog) == 0) {
         switch (PickRandomBelow_inline(2)) {
             case 0:
                 SetDogState(dog, 0x38c);
@@ -39,7 +39,7 @@ BOOL PickDogRandomState(struct DogObject *dog) {
         case 0:
             return PickDogCurrentKindState(dog);
         case 1:
-            if (func_0202dfe4(dog) == 0) {
+            if (IsDogKindReplaced(dog) == 0) {
                 switch (PickRandomBelow_inline(4)) {
                     case 0:
                         SetDogState(dog, 0x388);
@@ -59,7 +59,7 @@ BOOL PickDogRandomState(struct DogObject *dog) {
             }
             return FALSE;
         case 2:
-            if (func_0202dfe4(dog) == 0) {
+            if (IsDogKindReplaced(dog) == 0) {
                 switch (PickRandomBelow_inline(3)) {
                     case 0:
                         SetDogState(dog, 0x392);
@@ -76,7 +76,7 @@ BOOL PickDogRandomState(struct DogObject *dog) {
             }
             return FALSE;
         case 3:
-            if (func_0202dfe4(dog) == 0) {
+            if (IsDogKindReplaced(dog) == 0) {
                 SetDogState(dog, 0x38c);
                 return TRUE;
             }

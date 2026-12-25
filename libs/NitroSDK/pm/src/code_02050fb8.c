@@ -20,7 +20,7 @@ BOOL PickDogState656Next(struct DogObject *dog) {
         return SetDogState599(dog);
     }
     if (IsDogCollidingWithDog(dog, GetDogIndex(target)) != 0) {
-        if (func_0202dfe4(target) != 0) {
+        if (IsDogKindReplaced(target) != 0) {
             highKindReaction = PickDogPairReaction(dog, target);
             switch (highKindReaction) {
                 case 1:

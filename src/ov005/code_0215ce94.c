@@ -106,7 +106,7 @@ void UpdateDogState1126(struct DogObject *dog) {
             dog->mTouchStillFrames++;
             if (dog->mTouchStillFrames >= 0x3c) {
                 dog->mTouchStillFrames = 0;
-                func_02027b28(dog, -0x14);
+                AddDogCondition2Level(dog, -0x14);
             }
             AddDogStat(dog, 1, -0xa);
         }
@@ -191,7 +191,7 @@ void UpdateDogState1127(struct DogObject *dog) {
             dog->mTouchStillFrames++;
             if (dog->mTouchStillFrames >= 0x3c) {
                 dog->mTouchStillFrames = 0;
-                func_02027b28(dog, -0x14);
+                AddDogCondition2Level(dog, -0x14);
             }
             AddDogStat(dog, 1, -0xa);
         }
@@ -341,7 +341,7 @@ void UpdateDogState1130(struct DogObject *dog) {
             dog->mTouchStillFrames++;
             if (dog->mTouchStillFrames >= 0x3c) {
                 dog->mTouchStillFrames = 0;
-                func_02027b28(dog, -0x14);
+                AddDogCondition2Level(dog, -0x14);
             }
             AddDogStat(dog, 1, -0xa);
         }

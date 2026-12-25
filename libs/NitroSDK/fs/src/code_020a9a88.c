@@ -44,7 +44,7 @@ void UpdateCaughtStringToy(struct ItemObject *item) {
     if (GetDogKeepsGripBit(dog) != 0) {
         return;
     }
-    if (func_02033eb8(dog) != 0) {
+    if (GetDogTakesHoldBit(dog) != 0) {
         RequestItemDogHold(item);
         return;
     }
@@ -83,7 +83,7 @@ void UpdateStringToyDogHeld(struct ItemObject *item) {
         RequestStringToyPenGrab(item, 0x2ccc);
         return;
     }
-    if (func_02033eb8(dog) != 0) {
+    if (GetDogTakesHoldBit(dog) != 0) {
         return;
     }
     RequestItemFree(item);
@@ -112,7 +112,7 @@ s32 UpdateStringToyPulled(struct ItemObject *item) {
     if ((gFieldControl->mTouch.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested != 0) {
         return 1;
     }
-    if (func_02033eac(dog) == 0 && func_02033e94(dog) == 0) {
+    if (GetDogTugsToyBit(dog) == 0 && GetDogBlocksItemDragBit(dog) == 0) {
         return 2;
     }
     return 0;

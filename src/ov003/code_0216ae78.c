@@ -8,7 +8,7 @@
 static inline void EnterDogState585Common_inline(struct DogObject *dog, s32 animId) {
     dog->mNextAnimIds[0] = animId;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
     RequestDogPoseCamera(dog, 0);
 }
 

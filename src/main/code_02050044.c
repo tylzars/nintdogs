@@ -39,7 +39,7 @@ BOOL PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog,
     Vec3 lowOtherPos1;
     Vec3 lowOtherPos4;
 
-    if (PickDogReaction(dog, otherDog) >= 1 && func_0202dfe4(dog) == 0) {
+    if (PickDogReaction(dog, otherDog) >= 1 && IsDogKindReplaced(dog) == 0) {
         isHighReaction = TRUE;
     } else {
         isHighReaction = FALSE;

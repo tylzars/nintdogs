@@ -120,7 +120,7 @@ BOOL PickDogState632To633At800(struct DogObject *dog, struct DogObject *otherDog
     otherState = otherDog->mState;
     switch (otherState) {
         default:
-            if (func_0202dfe4(otherDog) != 0) {
+            if (IsDogKindReplaced(otherDog) != 0) {
                 FinishDogTarget(dog);
                 return SetDogState599(dog);
             }

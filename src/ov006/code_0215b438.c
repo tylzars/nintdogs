@@ -399,7 +399,7 @@ void UpdateDogState1260(struct DogObject *dog) {
             dog->mStateValue2 = 6;
         }
     }
-    if (func_02026db0(dog, seesawIndex) != 0) {
+    if (IsDogOnSeesaw(dog, seesawIndex) != 0) {
         return;
     }
     if (IsDogOnFloor(dog) == 0) {

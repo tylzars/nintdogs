@@ -99,7 +99,7 @@ BOOL PickDogEvent10State(struct DogObject *dog) {
     if (GetDogAnimSubPose(dog) >= 0xd) {
         return FALSE;
     }
-    if (func_0202dfe4(dog) != 0) {
+    if (IsDogKindReplaced(dog) != 0) {
         SetDogState(dog, 0x286);
         return TRUE;
     }

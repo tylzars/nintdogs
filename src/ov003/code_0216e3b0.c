@@ -16,13 +16,13 @@
 void EnterDogState952(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogState953(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     SetDogTurnMotion(dog);
-    func_02025538(dog);
+    SetDogWideCollisionPriority2(dog);
     dog->mItemGripFlags |= 1;
 }
 
@@ -139,7 +139,7 @@ void EnterDogState960(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogWalkMotion(dog);
-    func_02025b20(dog);
+    SetDogState960To966Collision(dog);
     RemoveDogFromFrontRow(dog);
 }
 
@@ -148,7 +148,7 @@ void EnterDogState961(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogTrotMotion(dog);
-    func_02025b20(dog);
+    SetDogState960To966Collision(dog);
     RemoveDogFromFrontRow(dog);
 }
 
@@ -157,7 +157,7 @@ void EnterDogState962(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);
-    func_02025b20(dog);
+    SetDogState960To966Collision(dog);
     RemoveDogFromFrontRow(dog);
 }
 
@@ -166,6 +166,6 @@ void EnterDogState963(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunDMotion(dog);
-    func_02025b20(dog);
+    SetDogState960To966Collision(dog);
     RemoveDogFromFrontRow(dog);
 }

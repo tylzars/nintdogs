@@ -212,7 +212,7 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
     if (dog != NULL) {
         seesaw->mDogFrames++;
         if ((seesaw->mDogFrames & 7) == 0) {
-            if (func_02026db0(dog, (s16) seesaw->mIndex) == 0) {
+            if (IsDogOnSeesaw(dog, (s16) seesaw->mIndex) == 0) {
                 seesaw->mTiltPerFrame += 6;
             } else {
                 GetDogPos(dog, &dogPos);

@@ -67,7 +67,7 @@ void EnterDogState522(struct DogObject *dog) {
 void EnterDogState523(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xf6;
     dog->mWinkKind = 1;
-    func_02026468(dog);
+    SetDogTurnMotion180DecayCD0(dog);
     SetDogWideCollisionPriority3(dog);
     dog->mEventValue = 0;
     ResetDogLook(dog);
@@ -76,7 +76,7 @@ void EnterDogState523(struct DogObject *dog) {
 void EnterDogState524(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xf5;
     dog->mWinkKind = 1;
-    func_02026468(dog);
+    SetDogTurnMotion180DecayCD0(dog);
     SetDogWideCollisionPriority3(dog);
     dog->mEventValue = 1;
     ResetDogLook(dog);

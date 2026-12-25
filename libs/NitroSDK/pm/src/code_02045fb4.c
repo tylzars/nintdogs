@@ -26,7 +26,7 @@ void UpdateDogState729To738(struct DogObject *dog, s32 turnAngle, s32 turnLastFr
         targetDog = GetDogTargetDog(dog);
         isAtEnd = 0;
         if (IsDogAnimFrame(dog, 6) != 0) {
-            func_02025538(dog);
+            SetDogWideCollisionPriority2(dog);
         }
         if (targetDog && IsDogAnimFrameAtLeast(dog, 0x12) != 0 && IsDogAnimFrameAtMost(dog, 0x1c) != 0 &&
             IsDogCollidingWithDog(dog, GetDogIndex(targetDog)) != 0 && dog->mStep == 0) {

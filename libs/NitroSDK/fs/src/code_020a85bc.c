@@ -51,8 +51,8 @@ void GetHeldItemPos(struct ItemObject *item, Vec3 *pos) {
             return;
         case 1:
             GetDogScale(dog);
-            func_02027438(dog);
-            func_02027630(dog, &anchor);
+            GetDogBreedMouthSize(dog);
+            GetDogMouthPos(dog, &anchor);
             GetDogJointRotation(dog, &tipRot, 0xc);
             axisX.x = tipRot.mRows[0].x;
             axisX.y = tipRot.mRows[0].y;

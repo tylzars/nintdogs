@@ -50,19 +50,19 @@ s32 GetMusicBoxFileSize(s32 boxNo) {
 
 BOOL DoesDogTrickPatternMatch(s32 dog, s32 trick) {
     s32 difference;
-    struct Unk0204474c *lastTune;
+    struct TuneNote *lastTune;
     s32 heard;
     s16 note;
     s32 wanted;
-    struct Unk0204474c *pattern;
+    struct TuneNote *pattern;
     s16 nearCount;
 
     lastTune = gTuneRecorder.mLastNotes;
     nearCount = 0;
     pattern = GetDogTrickPatternEntry(dog, trick);
     for (note = 0; note < TUNE_NOTE_COUNT; note++) {
-        wanted = pattern[note].mUnk_02;
-        heard = lastTune[note].mUnk_02;
+        wanted = pattern[note].mNote;
+        heard = lastTune[note].mNote;
         if (heard != wanted) {
             if (wanted == -1 && heard != -1) {
                 nearCount++;
@@ -90,7 +90,7 @@ struct TuneRecorder *InitTuneRecorder(void) {
     return &gTuneRecorder;
 }
 
-struct Unk0204474c *gDogTrickPattern;
+struct TuneNote *gDogTrickPattern;
 struct TuneRecorder gTuneRecorder;
 
 void RequestRecordDogAction(void) {
@@ -188,7 +188,7 @@ static inline void RequestDogNoteEvent_inline(struct DogObject *dog, s32 note) {
 
 void UpdateDogTrickPattern(struct DogSoundEmitter *emitter) {
     u32 index;
-    struct Unk0204474c *pattern;
+    struct TuneNote *pattern;
     struct DogObject *dog;
 
     if (emitter->mPatternTrick == -1) {
@@ -196,16 +196,16 @@ void UpdateDogTrickPattern(struct DogSoundEmitter *emitter) {
     }
     index = emitter->mPatternIndex;
     pattern = gDogTrickPattern;
-    if (index >= emitter->mPatternLimit || pattern[index].mUnk_00 == 0xffff) {
+    if (index >= emitter->mPatternLimit || pattern[index].mGapFrameCount == 0xffff) {
         StopDogTrickPattern_inline(emitter);
         return;
     }
-    if (emitter->mPatternFrames == pattern[index].mUnk_00) {
-        if (pattern[index].mUnk_02 == -1) {
+    if (emitter->mPatternFrames == pattern[index].mGapFrameCount) {
+        if (pattern[index].mNote == -1) {
             StopDogTrickPattern_inline(emitter);
         } else {
             dog = GetDogObject(emitter->mDogIndex);
-            RequestDogNoteEvent_inline(dog, pattern[emitter->mPatternIndex].mUnk_02);
+            RequestDogNoteEvent_inline(dog, pattern[emitter->mPatternIndex].mNote);
             emitter->mPatternIndex++;
             emitter->mPatternFrames = 0;
         }
@@ -216,7 +216,7 @@ void UpdateDogTrickPattern(struct DogSoundEmitter *emitter) {
 
 void ClearTuneRecording(void) {
     struct TuneRecorder *recorder;
-    struct Unk0204474c *notes;
+    struct TuneNote *notes;
     s16 slot;
 
     recorder = &gTuneRecorder;
@@ -225,8 +225,8 @@ void ClearTuneRecording(void) {
     recorder->mNoteCount = 0;
     recorder->mShortGapCount = 0;
     for (slot = 0; slot < TUNE_NOTE_COUNT; slot++) {
-        notes[slot].mUnk_00 = 0xffff;
-        notes[slot].mUnk_02 = -1;
+        notes[slot].mGapFrameCount = 0xffff;
+        notes[slot].mNote = -1;
     }
     recorder->mIsRecording = 0;
     recorder->mPendingFrames = 0;
@@ -252,7 +252,7 @@ void DiscardTune(s16 unused) {
 void RecordTuneNote(s32 note, s32 dog) {
     struct TuneRecorder *recorder;
     s32 prevDog;
-    struct Unk0204474c *notes;
+    struct TuneNote *notes;
     struct TuneRecorder *startedRecorder;
     s32 gap;
     s32 count;
@@ -279,22 +279,22 @@ void RecordTuneNote(s32 note, s32 dog) {
             count = recorder->mNoteCount;
             if (count < TUNE_NOTE_COUNT) {
                 if (count == 0) {
-                    notes[count].mUnk_00 = 0x1e;
-                    notes[recorder->mNoteCount].mUnk_02 = note;
+                    notes[count].mGapFrameCount = 0x1e;
+                    notes[recorder->mNoteCount].mNote = note;
                     recorder->mGapFrames = 0;
                     recorder->mNoteCount++;
                     recorder->mIsTunePending = 1;
                 } else if (gap < 0xf) {
-                    notes[count - 1].mUnk_00 = gap;
-                    notes[recorder->mNoteCount].mUnk_02 = note;
+                    notes[count - 1].mGapFrameCount = gap;
+                    notes[recorder->mNoteCount].mNote = note;
                     recorder->mGapFrames = 0;
                     recorder->mShortGapCount++;
                     if (recorder->mShortGapCount > 1) {
                         recorder->mIsTunePending = 0;
                     }
                 } else {
-                    notes[count].mUnk_00 = gap;
-                    notes[recorder->mNoteCount].mUnk_02 = note;
+                    notes[count].mGapFrameCount = gap;
+                    notes[recorder->mNoteCount].mNote = note;
                     recorder->mGapFrames = 0;
                     recorder->mNoteCount++;
                 }
@@ -373,7 +373,7 @@ void UpdateTuneRecording(void) {
 s32 MatchPlayedTune(s32 trickMask, s32 dog) {
     struct TuneRecorder *recorder;
     s16 trick;
-    struct Unk0204474c *lastTune;
+    struct TuneNote *lastTune;
 
     recorder = &gTuneRecorder;
     StopTuneRecording_inline();
@@ -382,7 +382,7 @@ s32 MatchPlayedTune(s32 trickMask, s32 dog) {
         return TUNE_MATCH_NONE;
     }
     recorder->mIsTunePending = 0;
-    if (lastTune->mUnk_02 != -1 && recorder->mShortGapCount <= 1) {
+    if (lastTune->mNote != -1 && recorder->mShortGapCount <= 1) {
         trick = FindDogTrickPattern_inline(trickMask, dog);
         if (trick == -1) {
             return TUNE_MATCH_UNKNOWN;
@@ -392,7 +392,7 @@ s32 MatchPlayedTune(s32 trickMask, s32 dog) {
     return TUNE_MATCH_INVALID;
 }
 
-struct Unk0204474c *GetLastTune(void) {
+struct TuneNote *GetLastTune(void) {
     return gTuneRecorder.mLastNotes;
 }
 
@@ -400,7 +400,7 @@ BOOL IsUnrecognizedTunePlayed(struct DogObject *dog) {
     struct TuneRecorder *recorder;
 
     recorder = &gTuneRecorder;
-    if (recorder->mIsTunePending != 0 && recorder->mIsUnrecognizedTune != 0 && func_02027050(dog) != 0 &&
+    if (recorder->mIsTunePending != 0 && recorder->mIsUnrecognizedTune != 0 && IsDogInPatternTrickState(dog) != 0 &&
         gItemSoundWork.mUnk_06 == 0x4f) {
         return TRUE;
     }

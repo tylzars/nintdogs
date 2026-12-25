@@ -390,7 +390,7 @@ BOOL TryStartTutorial(struct FieldControl *control) {
     }
     if (stage < 1) {
         firstDog = GetDogObject(started);
-        dogState = func_02027dcc(firstDog);
+        dogState = GetDogSettleProgress(firstDog);
         if (dogState == 0) {
             control->mTutorialStep = 0;
             control->mTutorialEventKind = 0;
@@ -419,7 +419,7 @@ BOOL TryStartTutorial(struct FieldControl *control) {
                 control->mStateFrames = 0;
                 control->mExitCode = 0x13;
                 started = 1;
-                func_02027cbc(firstDog, 2);
+                SetDogSettleProgress(firstDog, 2);
                 ClearDogTrickSlot(firstDog, 0);
                 SetDogSavePending(firstDog);
             } else if (dogState == 4) {
@@ -438,7 +438,7 @@ BOOL TryStartTutorial(struct FieldControl *control) {
             dog = GetDogObject(i);
             if (dog != NULL) {
                 GetDogSaveData(dog);
-                if (func_02027dcc(dog) == 0) {
+                if (GetDogSettleProgress(dog) == 0) {
                     newDog = i;
                     break;
                 }
@@ -457,7 +457,7 @@ BOOL TryStartTutorial(struct FieldControl *control) {
                 otherDog = GetDogObject(j);
                 if (otherDog != NULL) {
                     GetDogSaveData(otherDog);
-                    if (func_02027dcc(otherDog) == 2) {
+                    if (GetDogSettleProgress(otherDog) == 2) {
                         stateTwoDog = j;
                         break;
                     }

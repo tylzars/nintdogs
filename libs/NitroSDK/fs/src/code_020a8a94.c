@@ -38,7 +38,7 @@ void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
     Vec3 axisX;
     Vec3 axisY;
 
-    func_02027630(dog, &anchor);
+    GetDogMouthPos(dog, &anchor);
     GetDogJointRotation(dog, &jointRot, 0xc);
     xAxisY = jointRot.mRows[0].y;
     xAxisZ = jointRot.mRows[0].z;
@@ -52,7 +52,7 @@ void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
     axisY.y = yAxisY;
     axisY.z = yAxisZ;
     dogScale = GetDogScale(dog);
-    breedValue = func_02027438(dog);
+    breedValue = GetDogBreedMouthSize(dog);
     scaledValue = MUL_FIXED12_ROUNDED(breedValue, dogScale);
     halfValue = MUL_FIXED12_ROUNDED(scaledValue, 0x800);
     offsetKind = item->mGripOffsetKind;

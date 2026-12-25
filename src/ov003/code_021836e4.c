@@ -233,7 +233,7 @@ void UpdateDogState454(struct DogObject *dog) {
         SetDogState(dog, 0xec);
         return;
     }
-    if (func_0202df7c(dog) != 0) {
+    if (IsMode11Settle4Dog(dog) != 0) {
         return;
     }
     if (TryStartDogCondition2State(dog, 0) != 0) {
