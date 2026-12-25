@@ -11,106 +11,106 @@
 #include "ov003/code_0215b7e4.h"
 #include "ov003/code_0215c368.h"
 
-static inline void func_ov003_021617c8_inline(struct DogObject *a0) {
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
+static inline void EnterDogState27Common_inline(struct DogObject *dog) {
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
-    ClearDogTrickCandidate(a0);
+    ClearDogTrickCandidate(dog);
 }
 
-void func_ov003_021617c8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x6c;
-    a0->mNextAnimIds[1] = 7;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025538(a0);
-    RequestDogActionCamera(a0, data_02139dd0[11]);
-    func_ov003_021617c8_inline(a0);
+void EnterDogState27(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x6c;
+    dog->mNextAnimIds[1] = 7;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025538(dog);
+    RequestDogActionCamera(dog, data_02139dd0[11]);
+    EnterDogState27Common_inline(dog);
 }
 
-void func_ov003_02161708(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x6d;
-    a0->mNextAnimIds[1] = 7;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025538(a0);
-    RequestDogActionCamera(a0, data_02139dd0[12]);
-    func_ov003_021617c8_inline(a0);
+void EnterDogState28(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x6d;
+    dog->mNextAnimIds[1] = 7;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025538(dog);
+    RequestDogActionCamera(dog, data_02139dd0[12]);
+    EnterDogState27Common_inline(dog);
 }
 
-void func_ov003_0216164c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x1e7;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025538(a0);
-    RequestDogActionCamera(a0, data_02139dd0[13]);
-    func_ov003_021617c8_inline(a0);
+void EnterDogState29(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x1e7;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025538(dog);
+    RequestDogActionCamera(dog, data_02139dd0[13]);
+    EnterDogState27Common_inline(dog);
 }
 
-void func_ov003_02161594(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x1e8;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025538(a0);
-    RequestDogActionCamera(a0, data_02139dd0[14]);
-    func_ov003_021617c8_inline(a0);
+void EnterDogState30(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x1e8;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025538(dog);
+    RequestDogActionCamera(dog, data_02139dd0[14]);
+    EnterDogState27Common_inline(dog);
 }
 
-void func_ov003_02161408(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[1] = 0x43;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025538(a0);
-    RequestDogActionCamera(a0, data_02139dd0[0]);
-    StartDogOverheadEffect_inline(a0);
+void EnterDogState31(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[1] = 0x43;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025538(dog);
+    RequestDogActionCamera(dog, data_02139dd0[0]);
+    StartDogOverheadEffect_inline(dog);
 }
 
-void func_ov003_02161280(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x1e9;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025a74(a0);
-    RequestDogActionCamera(a0, data_02139dd0[1]);
-    StartDogOverheadEffect_inline(a0);
+void EnterDogState32(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x1e9;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025a74(dog);
+    RequestDogActionCamera(dog, data_02139dd0[1]);
+    StartDogOverheadEffect_inline(dog);
 }
 
-void func_ov003_021610f4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x28;
-    a0->mNextAnimIds[1] = 0x44;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025a74(a0);
-    RequestDogActionCamera(a0, data_02139dd0[2]);
-    StartDogOverheadEffect_inline(a0);
+void EnterDogState33(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x28;
+    dog->mNextAnimIds[1] = 0x44;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025a74(dog);
+    RequestDogActionCamera(dog, data_02139dd0[2]);
+    StartDogOverheadEffect_inline(dog);
 }
 
-void func_ov003_02160f68(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x29;
-    a0->mNextAnimIds[1] = 0x44;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025a74(a0);
-    RequestDogActionCamera(a0, data_02139dd0[3]);
-    StartDogOverheadEffect_inline(a0);
+void EnterDogState34(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x29;
+    dog->mNextAnimIds[1] = 0x44;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025a74(dog);
+    RequestDogActionCamera(dog, data_02139dd0[3]);
+    StartDogOverheadEffect_inline(dog);
 }
 
-void func_ov003_02160ddc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x4c;
-    a0->mNextAnimIds[1] = 0x43;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025538(a0);
-    RequestDogActionCamera(a0, data_02139dd0[4]);
-    StartDogOverheadEffect_inline(a0);
+void EnterDogState35(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x4c;
+    dog->mNextAnimIds[1] = 0x43;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025538(dog);
+    RequestDogActionCamera(dog, data_02139dd0[4]);
+    StartDogOverheadEffect_inline(dog);
 }
 
-void func_ov003_02160c50(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x4d;
-    a0->mNextAnimIds[1] = 0x43;
-    a0->mWinkKind = 4;
-    StopDogMotion(a0);
-    func_02025538(a0);
-    RequestDogActionCamera(a0, data_02139dd0[5]);
-    StartDogOverheadEffect_inline(a0);
+void EnterDogState36(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x4d;
+    dog->mNextAnimIds[1] = 0x43;
+    dog->mWinkKind = 4;
+    StopDogMotion(dog);
+    func_02025538(dog);
+    RequestDogActionCamera(dog, data_02139dd0[5]);
+    StartDogOverheadEffect_inline(dog);
 }

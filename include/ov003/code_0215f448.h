@@ -6,9 +6,9 @@
 
 struct DogObject;
 
-void func_ov003_0215f448(struct DogObject *a0);
-void func_ov003_0215f654(struct DogObject *a0);
-void func_ov003_0215f860(struct DogObject *a0);
-void func_ov003_0215fa6c(struct DogObject *a0);
-void func_ov003_0215fc70(struct DogObject *a0);
-void func_ov003_0215fe78(struct DogObject *a0);
+void EnterDogState50(struct DogObject *dog);
+void EnterDogState49(struct DogObject *dog);
+void EnterDogState48(struct DogObject *dog);
+void EnterDogState47(struct DogObject *dog);
+void EnterDogState46(struct DogObject *dog);
+void EnterDogState45(struct DogObject *dog);

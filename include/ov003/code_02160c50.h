@@ -6,13 +6,13 @@
 
 struct DogObject;
 
-void func_ov003_02160c50(struct DogObject *a0);
-void func_ov003_02160ddc(struct DogObject *a0);
-void func_ov003_02160f68(struct DogObject *a0);
-void func_ov003_021610f4(struct DogObject *a0);
-void func_ov003_02161280(struct DogObject *a0);
-void func_ov003_02161408(struct DogObject *a0);
-void func_ov003_02161594(struct DogObject *a0);
-void func_ov003_0216164c(struct DogObject *a0);
-void func_ov003_02161708(struct DogObject *a0);
-void func_ov003_021617c8(struct DogObject *a0);
+void EnterDogState36(struct DogObject *dog);
+void EnterDogState35(struct DogObject *dog);
+void EnterDogState34(struct DogObject *dog);
+void EnterDogState33(struct DogObject *dog);
+void EnterDogState32(struct DogObject *dog);
+void EnterDogState31(struct DogObject *dog);
+void EnterDogState30(struct DogObject *dog);
+void EnterDogState29(struct DogObject *dog);
+void EnterDogState28(struct DogObject *dog);
+void EnterDogState27(struct DogObject *dog);

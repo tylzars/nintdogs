@@ -5,34 +5,34 @@
 #include "code_02007de4.h"
 
 struct DogObject;
-struct Unkov003_0215bbe8Z;
+struct DogEmitterPos;
 
-struct Unkov003_0215bbe8Z {
-    /* 0 */ Vec3 mUnk_00;
+struct DogEmitterPos {
+    /* 0 */ Vec3 mPos;
     /* c */ s32 pad_0c[1];
 };
 
-void func_ov003_0215b7e4(struct DogObject *a0);
-void func_ov003_0215b9e8(struct DogObject *a0);
-void func_ov003_0215bbe8(struct DogObject *a0);
-void func_ov003_0215bd68(struct DogObject *a0);
-void func_ov003_0215bee4(struct DogObject *a0);
-void func_ov003_0215c064(struct DogObject *a0);
-void func_ov003_0215c1e4(struct DogObject *a0);
+void EnterDogState300(struct DogObject *dog);
+void EnterDogState299(struct DogObject *dog);
+void EnterDogState298(struct DogObject *dog);
+void EnterDogState297(struct DogObject *dog);
+void EnterDogState296(struct DogObject *dog);
+void EnterDogState295(struct DogObject *dog);
+void EnterDogState294(struct DogObject *dog);
 
 #include "main/code_020208f4.h"
 #include "code_0208e824.h"
 
 static inline void StartDogOverheadEffect_inline(struct DogObject *dog) {
     s32 scale;
-    struct Unkov003_0215bbe8Z *emitPos;
-    struct Unkov003_0215bbe8Z above;
+    struct DogEmitterPos *emitPos;
+    struct DogEmitterPos above;
 
-    above.mUnk_00 = dog->mHeadPos;
+    above.mPos = dog->mHeadPos;
     scale = GetDogScale(dog);
     emitPos = &above;
-    above.mUnk_00.y = above.mUnk_00.y + MUL_FIXED12_ROUNDED_S64(scale, 0x1ccd);
-    dog->mEventVector = emitPos->mUnk_00;
+    above.mPos.y = above.mPos.y + MUL_FIXED12_ROUNDED_S64(scale, 0x1ccd);
+    dog->mEventVector = emitPos->mPos;
     CreateDogSizedEmitter(dog, 0x4f, 0, emitPos, 1);
     CreateDogSizedEmitter(dog, 0x49, 0, &above, 1);
     CreateDogSizedEmitter(dog, 0x4a, 0, &above, 1);
