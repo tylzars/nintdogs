@@ -1,8 +1,12 @@
 #include "ov019/code_0215aa54.h"
 #include "code_020033f8.h"
+#include "code_02005928.h"
+#include "code_02004270.h"
+#include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "code_0200658c.h"
-#include "code_02007de4.h"
+#include "code_02006a20.h"
+#include "code_02009bc0.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
 #include "frame_heap_create_allocate_and_free.h"
@@ -18,6 +22,7 @@
 #include "code_020a6ff8.h"
 #include "code_0206906c.h"
 #include "code_02002e40.h"
+#include "main/code_020c8c80.h"
 
 #define TEST_HOOP_RIM_POINT_COUNT 0x10
 #define TEST_HOOP_RIM_RADIUS 0x1405

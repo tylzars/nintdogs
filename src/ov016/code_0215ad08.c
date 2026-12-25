@@ -1,5 +1,7 @@
 #include "ov016/code_0215ad08.h"
 #include "code_020033f8.h"
+#include "code_02005928.h"
+#include "code_02004270.h"
 #include "code_0206906c.h"
 
 void NopGridEditorCallback(void) {}

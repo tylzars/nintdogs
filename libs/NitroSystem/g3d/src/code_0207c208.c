@@ -1,6 +1,6 @@
 #include "code_0207c208.h"
+#include "code_0207c53c.h"
 #include "fixed_divide_and_square_root.h"
-#include "frame_texture_vram_alloc.h"
 
 s32 (*NNS_GfdDefaultFuncAllocPlttVram)() = AllocPlttVram_;
 
@@ -9,36 +9,6 @@ s32 (*NNS_GfdDefaultFuncFreeTexVram)() = FreeTexVram_;
 s32 (*NNS_GfdDefaultFuncAllocTexVram)() = AllocTexVram_;
 
 s32 (*NNS_GfdDefaultFuncFreePlttVram)() = FreePlttVram_;
-
-s32 NNS_GfdFreeFrmTexVram(void) {
-    return 0;
-}
-
-s32 *GetTexVramRegions(s32 *ranges) {
-    s32 i;
-
-    for (i = 0; i < 5; i++) {
-        ranges[i * 2] = vramRegions_[i].mHead;
-        ranges[i * 2 + 1] = vramRegions_[i].mTail;
-    }
-    return ranges;
-}
-
-s32 AllocPlttVram_(void) {
-    return 0;
-}
-
-s32 FreePlttVram_(void) {
-    return -1;
-}
-
-s32 AllocTexVram_(void) {
-    return 0;
-}
-
-s32 FreeTexVram_(void) {
-    return -1;
-}
 
 static inline s32 GetTexMtxScaleT(NNSG3dMatAnmResult *matAnm) {
     return matAnm->mScaleST[1];

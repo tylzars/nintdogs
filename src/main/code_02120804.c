@@ -1,5 +1,5 @@
 #include "main/code_02120804.h"
-#include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"

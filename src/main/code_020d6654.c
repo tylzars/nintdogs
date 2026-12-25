@@ -4,7 +4,7 @@
 #include "code_020a60fc.h"
 #include "geometry_matrix_commands.h"
 #include "main/code_020e2a94.h"
-#include "main/code_020e3708.h"
+#include "main/code_020e3c30.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_02111ea4.h"
 #include "main/code_02115084.h"
@@ -15,6 +15,7 @@
 #include "registers.h"
 #include "main/code_020d6808.h"
 #include "main/code_020ed274.h"
+#include "code_0200658c.h"
 
 static inline void HideOamEntries(void *entries, u32 size) {
     vu32 fill;

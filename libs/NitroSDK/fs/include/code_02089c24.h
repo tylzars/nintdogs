@@ -177,16 +177,6 @@ extern u16 gItemTrackMask;
 extern const s32 gKeepSoundAreaMask;
 extern u8 gPitchCentPath[];
 
-BOOL StartRecordSound(s32 kind, s32 position, s32 volume);
-void StartVoiceRecordSound(s32 position);
-void StopRecordSoundNow(void);
-BOOL StopRecordSound(s32 fadeFrames);
-void UpdateRecordSound(void);
-void SetRecordModulation(s32 penDelta);
-s32 GetRecordLength(s32 kind);
-void PauseRecordSound(BOOL pause);
-void PlayRecordEndNoise(void);
-void PlayRecordScratchSound(s32 delta, BOOL isOnRecord);
 void SetMusicTrackMix(s32 statValue);
 s32 ComputeSoundVolume(s32 kind, s32 soundIndex, s32 value);
 s32 ComputeSoundPitch(s32 kind, s32 soundIndex, s32 value);

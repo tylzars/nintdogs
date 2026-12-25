@@ -1,4 +1,5 @@
 #include "code_0200658c.h"
+#include "code_02006d24.h"
 #include "code_02006fd8.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -12,18 +13,13 @@
 #include "code_02068cf0.h"
 #include "code_02068d00.h"
 #include "code_02068d10.h"
-#include "code_02073968.h"
-#include "code_02073acc.h"
-#include "code_0207c208.h"
-#include "fixed_divide_and_square_root.h"
+#include "code_0207c53c.h"
 #include "hblank_interrupt_and_texture_palette_size.h"
 #include "heap_expanded_allocator.h"
 #include "texture_vram_key_and_range_save.h"
 #include "vram_bank_assign_reset_and_disable.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "registers.h"
-#include "sin_cos_table.h"
 #include "code_02002e40.h"
 
 #define HEAP_GROUP_TAG_COUNT 8
@@ -37,217 +33,6 @@ NNSFndHeapHandle gTaggedHeap;
 struct NoneTagEntry gNoneTagTable[NONE_TAG_COUNT];
 
 struct TouchState gTouchState;
-
-#define EASE_ONE 0x1000
-#define EASE_HALF 0x800
-// Ease curves: each maps a progress of 0..EASE_ONE to a clamped value of the same range.
-s32 EaseLinear(s32 progress) {
-    if (progress <= 0) {
-        return 0;
-    }
-    if (progress >= EASE_ONE) {
-        progress = EASE_ONE;
-    }
-    return progress;
-}
-
-s32 EaseSineOut(s32 progress) {
-    if (progress <= 0) {
-        return 0;
-    }
-    if (progress >= EASE_ONE) {
-        return EASE_ONE;
-    }
-    return SIN_OF_ANGLE((u16) (progress << 2));
-}
-
-s32 EaseSineIn(s32 progress) {
-    if (progress <= 0) {
-        return 0;
-    }
-    if (progress >= EASE_ONE) {
-        return EASE_ONE;
-    }
-    return EASE_ONE - COS_OF_ANGLE((u16) (progress << 2));
-}
-
-s32 EaseSineInOut(s32 progress) {
-    s32 sine;
-
-    if (progress <= 0) {
-        return 0;
-    }
-    if (progress >= EASE_ONE) {
-        return EASE_ONE;
-    }
-    sine = SIN_OF_ANGLE((u16) ((progress << 0xf >> 0xc) - 0x4000));
-    return MUL_FIXED12_ROUNDED(sine, EASE_HALF) + EASE_HALF;
-}
-
-s32 EaseSineInOutByCos(s32 progress) {
-    s32 cosine;
-
-    if (progress <= 0) {
-        return 0;
-    }
-    if (progress >= EASE_ONE) {
-        return EASE_ONE;
-    }
-    cosine = COS_OF_ANGLE((u16) (progress << 3));
-    return EASE_HALF - MUL_FIXED12_ROUNDED(cosine, EASE_HALF);
-}
-
-s32 EaseSquare(s32 progress) {
-    if (progress <= 0) {
-        return 0;
-    }
-    if (progress >= EASE_ONE) {
-        return EASE_ONE;
-    }
-    return MUL_FIXED12_ROUNDED(progress, progress);
-}
-
-s32 EaseSquareRoot(s32 progress) {
-    if (progress <= 0) {
-        return 0;
-    }
-    if (progress >= EASE_ONE) {
-        return EASE_ONE;
-    }
-    return FX_Sqrt(progress);
-}
-
-s32 EaseCube(s32 progress) {
-    s32 squared;
-
-    if (progress <= 0) {
-        return 0;
-    }
-    if (progress >= EASE_ONE) {
-        return EASE_ONE;
-    }
-    squared = MUL_FIXED12_ROUNDED(progress, progress);
-    return MUL_FIXED12_ROUNDED(progress, squared);
-}
-
-s32 EaseCubeOutIn(s32 progress) {
-    s32 fromMiddle;
-    s32 scaled;
-    s32 squared;
-    s32 cubed;
-
-    if (progress <= 0) {
-        return 0;
-    }
-    if (progress >= EASE_ONE) {
-        return EASE_ONE;
-    }
-    fromMiddle = progress - EASE_HALF;
-    scaled = MUL_FIXED12_ROUNDED(fromMiddle, 0x2000);
-    squared = MUL_FIXED12_ROUNDED(scaled, scaled);
-    cubed = MUL_FIXED12_ROUNDED(squared, scaled);
-    return MUL_FIXED12_ROUNDED(cubed, EASE_HALF) + EASE_HALF;
-}
-
-// An OAM buffer: entries are collected here and copied to OAM later.
-struct OamBuffer *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries) {
-    struct OamBuffer *buffer;
-    vu32 fill;
-
-    buffer = HeapAlloc(heap, sizeof(struct OamBuffer));
-    if (buffer != NULL) {
-        buffer->mMaxEntries = maxEntries;
-        buffer->mEntryCount = 0;
-        buffer->mEntries = HeapAlloc(heap, (maxEntries << 3));
-        buffer->mEntryCount = 0;
-        fill = OAM_BUFFER_CLEAR_VALUE;
-        MIi_CpuClear32(fill, buffer->mEntries, buffer->mMaxEntries << 3);
-    }
-    return buffer;
-}
-
-void AddOamBufferEntry(struct OamBuffer *buffer, struct OamEntry *source) {
-    u32 used;
-    struct OamEntry *entries;
-    struct OamEntry *entry;
-
-    used = buffer->mEntryCount;
-    if (used >= buffer->mMaxEntries) {
-        return;
-    }
-    entries = buffer->mEntries;
-    entry = &entries[used];
-    entry->mAttr01 = source->mAttr01;
-    entry->mCharAttr = source->mCharAttr;
-    buffer->mEntryCount++;
-}
-
-void AddOamBufferCell(struct OamBuffer *buffer, void *cell, s32 *mtx, void *trans, u16 affineIndex, s32 doubleAffine) {
-    s32 used;
-
-    used = buffer->mEntryCount;
-    buffer->mEntryCount += NNS_G2dMakeCellToOams(buffer->mEntries + used, (u16) (buffer->mMaxEntries - used), cell, mtx,
-                                                 trans, affineIndex, doubleAffine);
-}
-
-NNSG2dCellDataBank *LoadNcerData(NNSG2dBinaryFileHeader *file) {
-    NNSG2dCellDataBank *bank;
-
-    bank = (NNSG2dCellDataBank *) &((struct TaggedPart *) FindPartByTag(file, 0x4345424b))->mData;
-    if ((bank->mPCellDataArrayHead & 0xf000000) == 0) {
-        NNS_G2dUnpackNCE(bank);
-    }
-    return bank;
-}
-
-struct NNSG2dCharacterData *LoadNcgrData(NNSG2dBinaryFileHeader *file) {
-    struct NNSG2dCharacterData *charData;
-
-    charData = &((struct TaggedPart *) FindPartByTag(file, 0x43484152))->mData;
-    if (((s32) charData->mRawData & 0xf000000) == 0) {
-        NNS_G2dUnpackBGNCG(charData);
-    }
-    return charData;
-}
-
-NNSG2dPaletteData *LoadNclrData(NNSG2dBinaryFileHeader *file) {
-    NNSG2dPaletteData *paletteData;
-
-    paletteData = (NNSG2dPaletteData *) &((struct TaggedPart *) FindPartByTag(file, 0x504c5454))->mData;
-    if (((s32) paletteData->mRawData & 0xf000000) == 0) {
-        NNS_G2dUnpackNCL(paletteData);
-    }
-    return paletteData;
-}
-
-// Writes the unit vector of the source and returns the source length. The divider gives 2^56 / length^2 and
-// the square root twice the length, so their product times a component, over 2^45, is that component of the unit.
-s32 NormalizeAndGetLength(void *src, void *dst) {
-    const Vec3 *source = src;
-    Vec3 *dest = dst;
-    s64 wide;
-    s32 root;
-
-    wide = (s64) source->x * source->x;
-    wide += (s64) source->y * source->y;
-    wide += (s64) source->z * source->z;
-    reg_CP_DIVCNT = 2;
-    reg_CP_DIV_NUMER = (u64) 1 << 56;
-    reg_CP_DIV_DENOM = wide;
-    reg_CP_SQRTCNT = 1;
-    reg_CP_SQRT_PARAM = wide << 2;
-    while (reg_CP_SQRTCNT & 0x8000) {
-    }
-    root = reg_CP_SQRT_RESULT;
-    while (reg_CP_DIVCNT & 0x8000) {
-    }
-    wide = reg_CP_DIV_RESULT;
-    wide *= root;
-    dest->x = (s32) ((wide * source->x + ((s64) 1 << 44)) >> 45);
-    dest->y = (s32) ((wide * source->y + ((s64) 1 << 44)) >> 45);
-    dest->z = (s32) ((wide * source->z + ((s64) 1 << 44)) >> 45);
-    return (root + 1) >> 1;
-}
 
 void InitHeapGroupTags(void *heap) {
     s32 index;

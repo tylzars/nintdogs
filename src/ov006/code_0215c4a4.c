@@ -3,6 +3,7 @@
 #include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
 #include "ov006/code_02160088.h"
+#include "ov006/code_02160264.h"
 #include "ov006/code_021612f0.h"
 #include "ov006/code_021609f4.h"
 #include "main/code_020f8f04.h"
@@ -12,6 +13,8 @@
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
 #include "code_02006fd8.h"
+#include "main/code_020dc074.h"
+#include "code_02080f80.h"
 
 s8 gAgilityObstacleSkills[8] = {0, 0, 0, 1, 2, 3, 0, 0};
 Vec3 gAgilityTouchPlanePoint = {0, 0x2000, 0};

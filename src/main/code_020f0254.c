@@ -4,13 +4,15 @@
 #include "code_0209a5a0.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
 #include "code_0208e824.h"
 #include "registers.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020ff42c.h"
+#include "main/code_02101448.h"
 
 #define ITEM_LIST_ROW_NONE (-1)
 

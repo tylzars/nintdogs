@@ -1,5 +1,5 @@
 #include "ov005/code_0215ad5c.h"
-#include "code_02007de4.h"
+#include "code_02009bc0.h"
 #include "code_020681f8.h"
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_0215b870_ov005.h"
@@ -7,6 +7,8 @@
 #include "registers.h"
 #include "code_020a54c0.h"
 #include "code_020748c0.h"
+#include "main/code_020dc074.h"
+#include "code_02006fd8.h"
 
 void UpdateDogBathWaitA(struct DogObject *dog) {
     u16 roll;

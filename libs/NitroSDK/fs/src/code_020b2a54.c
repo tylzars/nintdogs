@@ -1,16 +1,18 @@
 #include "code_02007de4.h"
+#include "code_02009bc0.h"
 #include "code_020681f8.h"
 #include "code_020a7924.h"
 #include "code_020a7af4.h"
 #include "code_020b7674.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020c27d0.h"
+#include "code_020c2b08.h"
 #include "main/code_0210e4ac.h"
 #include "ov006/code_02160088.h"
 #include "sin_cos_table.h"
 #include "code_020b6a24.h"
 #include "code_020b60d4.h"
+#include "scan_text_random.h"
 
 s32 gDogView9EyeHeightKind0 = 0x5000;
 s32 gDogView9TargetHeightScaleKind0 = 0x2800;

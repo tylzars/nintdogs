@@ -1,7 +1,7 @@
 #include "main/code_020f18dc.h"
 #include "code_02085c58.h"
 #include "main/code_020cba04.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020f240c.h"
 #include "vram_transfer_queue.h"
 #include "main/code_020ee564.h"

@@ -1,9 +1,9 @@
 #include "main/code_02121b98.h"
 #include "main/code_02121e38.h"
-#include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "code_0200658c.h"
 #include "code_0208e824.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020ee564.h"
 
 #define DOG_INFO_STATE_BUTTON_PRESS 1

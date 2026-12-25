@@ -6,7 +6,7 @@
 #include "code_020682a4.h"
 #include "code_020bc788.h"
 #include "itcm/code_01ff8058.h"
-#include "ov004/code_0216c0c4.h"
+#include "ov004/code_0216c22c.h"
 #include "ov004/code_0216caec.h"
 #include "sin_cos_table.h"
 #include "itcm/code_01ffe698.h"

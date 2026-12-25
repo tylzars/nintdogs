@@ -2,12 +2,12 @@
 #include "main/code_020208f4.h"
 #include "code_02099c68.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_02100c38.h"
 #include "code_0208e824.h"
 #include "main/code_020d0928.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020f130c.h"
 #include "main/code_020ed8a0.h"
 #include "registers.h"
@@ -15,6 +15,8 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020ff42c.h"
+#include "main/code_02101448.h"
 
 #define ACCESSORY_BUTTON_NONE (-1)
 

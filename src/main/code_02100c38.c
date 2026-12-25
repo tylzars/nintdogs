@@ -2,6 +2,7 @@
 #include "code_02099c68.h"
 #include "main/code_020ff908.h"
 #include "main/code_020ee564.h"
+#include "main/code_020ff42c.h"
 
 // Fills one row of the accessory list
 void SetupAccessoryRow(s32 row, s32 itemIndex) {

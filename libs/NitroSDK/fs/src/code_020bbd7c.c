@@ -10,6 +10,7 @@
 #include "main/code_020c6858.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
+#include "code_02006fd8.h"
 
 s32 gItemStateCameraHoldTimer = -2;
 // [CATEGORY6_CAMERA_PULLED] is set by a long downward drag while the item is held.

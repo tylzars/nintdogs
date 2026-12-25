@@ -1,8 +1,8 @@
 #include "main/code_020d5bfc.h"
-#include "code_0207e670.h"
+#include "code_0207eb80.h"
 #include "card_removal_handling.h"
 #include "file_archive_access.h"
-#include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "main/code_020208f4.h"
 #include "code_02066568.h"
 #include "code_0206b9f4.h"
@@ -13,9 +13,10 @@
 #include "main/code_020c665c.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c7e18.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020d2d84.h"
 #include "main/code_020d4d94.h"
+#include "main/code_020d5698.h"
 #include "main/code_020d6654.h"
 #include "main/code_020d6808.h"
 #include "main/code_020ed274.h"
@@ -25,6 +26,9 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "tick_counter_and_alarm_init.h"
 #include "vram_transfer_queue.h"
+#include "code_0200658c.h"
+#include "code_02006fd8.h"
+#include "code_020075e4.h"
 
 static inline void UploadFieldFrame_inline(void) {
     struct OamBuffer *mainOam;

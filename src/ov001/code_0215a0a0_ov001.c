@@ -1,6 +1,9 @@
 #include "ov001/code_0215a0a0_ov001.h"
 #include "code_020033f8.h"
-#include "code_02006fd8.h"
+#include "code_02005928.h"
+#include "code_02004270.h"
+#include "code_020039b8.h"
+#include "code_02007344.h"
 #include "code_020652a4.h"
 #include "code_0206b9f4.h"
 #include "color_blend_and_background_affine.h"
@@ -9,7 +12,7 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "ov001/code_0215a99c.h"
 #include "ov001/code_0215ae1c.h"
 #include "vram_transfer_queue.h"
@@ -17,6 +20,8 @@
 #include "main/code_020dc7dc.h"
 #include "code_0206906c.h"
 #include "code_0206b374.h"
+#include "main/code_020fbde0.h"
+#include "code_02006a20.h"
 
 void UpdateTrainingPicture(void) {
     s32 nextFrame;

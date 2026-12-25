@@ -3,7 +3,7 @@
 #include "fixed_arctangent.h"
 #include "code_0204e4c4.h"
 #include "code_020a54c0.h"
-#include "ov004/code_0216c0c4.h"
+#include "ov004/code_0216c22c.h"
 #include "itcm/code_01ff8058.h"
 #include "code_0204c904.h"
 #include "code_02050fb8.h"
@@ -14,6 +14,10 @@
 #include "code_020a60fc.h"
 #include "main/code_020dc7dc.h"
 #include "code_020681f8.h"
+#include "code_02080f80.h"
+#include "code_02009bc0.h"
+#include "code_0200c564.h"
+#include "code_0200f8d0.h"
 
 u16 gRoadWaitOrSitOddsByDogKind[5] = {100, 5, 100, 10, 5};
 u16 gRoadLookModeOddsByDogKind[5] = {0x50, 0x64, 0xa, 0xa, 0x3c};

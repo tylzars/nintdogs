@@ -8,6 +8,7 @@
 #include "main/code_020ce1d4.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020fbc5c.h"
+#include "main/code_020fbde0.h"
 #include "ov007/code_0215d0ec.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"

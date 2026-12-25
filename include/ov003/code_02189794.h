@@ -2,6 +2,7 @@
 
 #include "main/code_020208f4.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020dc074.h"
 
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps);
 BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 mouthRange, u16 mouthBase);

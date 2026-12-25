@@ -7,6 +7,7 @@
 #include "code_020c2124.h"
 #include "code_020c348c.h"
 #include "main/code_020b89fc.h"
+#include "code_020c2b08.h"
 
 struct FieldCamera *gFieldCamera;
 

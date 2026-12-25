@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct CompeFieldArgs;
 struct FieldControl;
 
 #define DOG_SHOW_STATE_FADE_IN 0
@@ -60,13 +59,6 @@ struct DogShowModeWork {
 
 extern u16 gEmptyWalkReturnText[];
 
-void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass);
-void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *args);
-void StartAgilityRun(void);
-void UpdateAgilityWaitFieldState(struct FieldControl *control);
-void UpdateAgilityEndFieldState(struct FieldControl *control);
-void UpdateAgilityRunCourse(struct FieldControl *control);
-void UpdateAgilityRunFieldState(struct FieldControl *control);
 u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant);
 void UpdateWalkRouteFieldState(struct FieldControl *control);
 void UpdateWalkRouteConfirmFieldState(struct FieldControl *control);

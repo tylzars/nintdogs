@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020dbb00.h"
+#include "main/code_020dc074.h"
 #include "main/code_020dc7dc.h"
 
 u16 *GetFieldDogNameInsert(s32 tag, s32 variant);

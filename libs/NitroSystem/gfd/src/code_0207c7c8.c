@@ -1,5 +1,6 @@
 #include "code_0207c7c8.h"
 #include "code_0207c208.h"
+#include "code_0207c53c.h"
 #include "code_0207c870.h"
 #include "frame_texture_vram_alloc.h"
 

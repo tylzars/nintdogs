@@ -3,9 +3,10 @@
 #include "code_02067c84.h"
 #include "code_020681f8.h"
 #include "code_020a7924.h"
-#include "code_020a7af4.h"
-#include "code_020af390.h"
+#include "code_020a7ea0.h"
+#include "code_020af930.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020dc074.h"
 
 static inline BOOL PushOutOfSphere_inline(Vec3 *center, Vec3 *point, s32 radius, Vec3 *push) {
     s32 diffY;

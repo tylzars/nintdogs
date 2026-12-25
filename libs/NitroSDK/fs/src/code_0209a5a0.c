@@ -4,6 +4,7 @@
 #include "main/data_021479ec.h"
 #include "main/code_020ee564.h"
 #include "main/code_020fe530.h"
+#include "main/code_020ff42c.h"
 
 void NopSetupKennelTopSceneLeave(void) {}
 

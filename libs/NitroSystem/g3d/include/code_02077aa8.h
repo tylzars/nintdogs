@@ -13,10 +13,5 @@ struct SbcCommand {
     /* 2 */ u8 mParentId;
 };
 
-extern const s8 gSbcCommandSizes[];
-
-s32 GetSbcCommandSize(struct SbcCommand *command);
-struct SbcCommand *FindSbcCommand(struct SbcCommand *sbc, s32 opcode);
-s32 GetSbcChildNodeIds(u8 *childIds, void *sbc, s32 parentId);
 BOOL NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file);
 void NNS_G3dGeSetBuffer(s32 *commandBuffer);

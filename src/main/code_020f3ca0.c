@@ -1,13 +1,14 @@
 #include "main/code_020f3ca0.h"
 #include "code_0209a5a0.h"
-#include "main/code_020dbb00.h"
-#include "main/code_020fe530.h"
+#include "main/code_020dc074.h"
+#include "main/code_020fea64.h"
 #include "main/code_02102e30.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020ee564.h"
 #include "main/data_021479ec.h"
 #include "code_020a60fc.h"
+#include "main/code_020ff42c.h"
 
 u16 gKeepBackButtonCells[4] = {0x17, 0x18, 0xffff, 0};
 u16 gKeepItemCells[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};

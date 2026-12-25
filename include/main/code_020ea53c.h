@@ -2,6 +2,7 @@
 
 #include "main/code_020208f4.h"
 #include "code_02006fd8.h"
+#include "main/code_020eae58.h"
 
 struct FieldControl;
 
@@ -25,14 +26,6 @@ struct DogHotelModeWork {
 
 extern u16 gEmptyTrickText[];
 
-void UpdateTutorialFieldState(struct FieldControl *control);
-void UpdateTutorialKeyboardFieldState(struct FieldControl *control);
-void UpdateTutorialPracticeFieldState(struct FieldControl *control);
-void SetTutorialDogAction(s32 action);
-void NopDogHotelModeWork(void);
-void UpdateDogHotelModeWork(struct DogHotelModeWork *work);
-struct DogHotelModeWork *CreateDogHotelModeWork(NNSFndHeapHandle heap);
-s32 RunKennel(BOOL withIntro);
 u16 *GetTrickMessageInsert(s32 tag, s32 variant);
 s16 *SetLearnedTrick(s32 dogIndex, s32 trickIndex);
 void UpdateTrickLearnedFieldState(struct FieldControl *control);

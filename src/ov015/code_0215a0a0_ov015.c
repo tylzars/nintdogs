@@ -1,8 +1,12 @@
 #include "ov015/code_0215a0a0_ov015.h"
 #include "animation_lookup.h"
 #include "code_020033f8.h"
+#include "code_02005928.h"
+#include "code_02004270.h"
+#include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "code_0200658c.h"
+#include "code_02006a20.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_02067ef8.h"
@@ -15,6 +19,8 @@
 #include "sin_cos_table.h"
 #include "code_0206906c.h"
 #include "code_02002e40.h"
+#include "main/code_020c8c80.h"
+#include "code_02080f80.h"
 
 const u8 gSkyMaterialName[16] = "VRsky_a";
 Vec3s16 gFieldViewerAxisNegX = {-4096, 0, 0};

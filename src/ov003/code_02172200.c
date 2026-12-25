@@ -3,6 +3,7 @@
 #include "main/code_020ea53c.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020dc074.h"
 
 BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 twistAngle) {
     BOOL done;

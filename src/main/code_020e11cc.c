@@ -1,13 +1,14 @@
 #include "main/code_020e11cc.h"
 #include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "code_02006fd8.h"
 #include "code_02067c84.h"
 #include "code_02067d44.h"
 #include "code_0208e824.h"
 #include "code_020a5ee4.h"
-#include "main/code_020cd01c.h"
+#include "main/code_020cd76c.h"
 #include "main/code_020d5bfc.h"
-#include "main/code_020e0524.h"
+#include "main/code_020e0cd8.h"
 #include "main/code_020e1dbc.h"
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
@@ -16,6 +17,8 @@
 #include "main/code_020d6808.h"
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
+#include "main/code_020ce6d0.h"
+#include "code_0208cc84.h"
 
 const u16 gCompePlacePoints[4] = {0x64, 0x46, 0x32, 0x1e};
 const struct CompePrizeTable gDiscDogPrizes = {gDiscDogClass1Prizes, gDiscDogClass2Prizes, gDiscDogClass3Prizes,

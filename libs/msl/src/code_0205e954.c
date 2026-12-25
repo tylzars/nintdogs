@@ -1,7 +1,7 @@
 #include "code_0205e954.h"
 #include "code_0205e884.h"
 #include "code_0205eb38.h"
-#include "code_02061db0.h"
+#include "code_02061f00.h"
 #include "print_memory_multibyte_write.h"
 
 s32 wcstombs(char *dest, u16 *source, u32 limit) {

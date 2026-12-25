@@ -2,14 +2,15 @@
 #include "code_020a5334.h"
 #include "code_0200658c.h"
 #include "code_0208e824.h"
-#include "main/code_020cd01c.h"
+#include "main/code_020cd76c.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020ed8a0.h"
 #include "registers.h"
 #include "main/code_020ee564.h"
+#include "main/code_020cd9f0.h"
 
 #define FRIEND_LIST_NO_ROW (-1)
 

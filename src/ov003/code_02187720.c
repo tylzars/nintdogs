@@ -10,6 +10,7 @@
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
 #include "code_02006fd8.h"
+#include "main/code_020dc074.h"
 
 void UpdateDogTouchWaistStandBToStand(struct DogObject *dog) {
     UpdateDogStandBToUntouchedStand(dog);

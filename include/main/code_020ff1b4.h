@@ -1,9 +1,6 @@
 #pragma once
 
 #include "code_02071e20.h"
-#include "graphic_resource_unpack.h"
-#include "code_02085d14.h"
-#include "screen_data_unpack.h"
 
 struct Console;
 
@@ -28,19 +25,8 @@ struct ArchiveSlot {
     /* c */ FSArchive *mArchive;
 };
 
-extern struct LayoutCell *gLastLayoutCell;
 extern struct Console *gConsoleArchives;
 
-s32 GetItemIconArchiveId(s32 category);
-char *GetItemStem(s32 kind, s32 itemId);
-BOOL LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette, s32 sourceCell,
-                     s32 paletteIndex);
-BOOL LoadCellImage(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette);
-struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NNSG2dBinaryFileHeader *layout,
-                                       NceData *nceData, NNSG2dPaletteData *palette, u16 sourceIndex, s32 paletteIndex);
-struct ItemEntry *FindItem(s32 kind, s32 itemId);
-void RefreshItemCounts(void);
-s32 CopyOwnedItems(s32 category, void *output, u16 capacity);
 void InitConsoleArchives(struct Console *archives, NNSFndHeapHandle heap);
 s32 RecordConsoleHeapState(void);
 void ReleaseConsoleArchives(void);

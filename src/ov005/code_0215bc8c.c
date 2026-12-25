@@ -1,8 +1,9 @@
 #include "ov005/code_0215bc8c.h"
 #include "ov005/code_0215b870_ov005.h"
-#include "code_02007de4.h"
+#include "code_02009bc0.h"
 #include "ov005/code_02164100.h"
 #include "code_020748c0.h"
+#include "main/code_020dc074.h"
 
 BOOL SetDogStateByTouchPoint(struct DogObject *dog, BOOL testHeld) {
     s32 side;

@@ -1,6 +1,9 @@
 #include "ov009/code_0215a0a0_ov009.h"
 #include "animation_lookup.h"
 #include "code_020033f8.h"
+#include "code_02005928.h"
+#include "code_02004270.h"
+#include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "code_0205ece8.h"
 #include "code_0206b7ec.h"
@@ -8,6 +11,7 @@
 #include "code_020743d8.h"
 #include "code_020745a8.h"
 #include "code_02077aa8.h"
+#include "code_02077d30.h"
 #include "code_02077f1c.h"
 #include "code_0207c7c8.h"
 #include "code_0207ca44.h"
@@ -21,6 +25,7 @@
 #include "code_0206906c.h"
 #include "code_0206b374.h"
 #include "code_02002e40.h"
+#include "code_0200658c.h"
 
 struct NinlogoWork *gNinlogoWork;
 

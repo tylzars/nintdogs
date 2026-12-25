@@ -3,8 +3,10 @@
 #include "code_020033f8.h"
 #include "main/code_020d5bfc.h"
 #include "main/code_020d8594.h"
-#include "main/code_020e4f5c.h"
-#include "main/code_020ec1ec.h"
+#include "main/code_020e5504.h"
+#include "main/code_020ec610.h"
+#include "main/code_020c8c80.h"
+#include "main/code_020cf19c.h"
 
 struct NetPartnerData *gNetPartnerData;
 

@@ -1,33 +1,9 @@
 #include "itcm/code_01ff8058.h"
-#include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_0206810c.h"
 #include "code_020a7924.h"
 #include "fixed_arctangent.h"
 #include "sin_cos_table.h"
-#include "itcm/code_01ffe698.h"
-
-void PoseDogTail3Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
-    struct DogObject *dog;
-    s32 x;
-    s32 y;
-    s32 z;
-
-    dog = (struct DogObject *) gCurrentModelObject;
-    if (!dog->mTailMode) {
-        z = jointMtx->mRows[3].z;
-        y = jointMtx->mRows[3].y;
-        x = jointMtx->mRows[3].x;
-        SwingDogTailJoint(dog, jointMtx, 2);
-        jointMtx->mRows[3].x = x;
-        jointMtx->mRows[3].y = y;
-        jointMtx->mRows[3].z = z;
-    }
-    if (GetDogBreedTailKind(dog) != 2) {
-        return;
-    }
-    TransformMtxTranslation(jointMtx, &dog->mWorldMtx, &dog->mTailTipPos);
-}
 
 BOOL TryNormalizeVec3(Vec3 *vec) {
     return TryNormalizeVec3_inline(vec) != 0;

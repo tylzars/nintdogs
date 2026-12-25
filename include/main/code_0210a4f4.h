@@ -36,16 +36,6 @@ extern s32 gRecordCount;
 extern s32 gRecordIndex;
 extern u16 gRecordCountText[];
 
-void InitMessageTestScene(struct MessageTestScene *scene);
-void NopMessageTestUpdate(void);
-void NopMessageTestSetupMain(void);
-void UpdateMessageTestMain(struct MessageTestScene *scene);
-void NopMessageTestSceneBeforeTransfer(void);
-void NopMessageTestSceneAfterTransfer(void);
-void NopSetupMessageTestSceneEnter(void);
-void UpdateMessageTestSceneEnter(struct MessageTestScene *scene);
-void SetupMessageTestSceneLeave(struct MessageTestScene *scene);
-void UpdateMessageTestSceneLeave(struct MessageTestScene *scene);
 s32 ResetNpcMessages(void);
 void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObject *dog);
 void SetNpcMessageKindVariant(struct NpcMessage *message);

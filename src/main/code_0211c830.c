@@ -10,6 +10,8 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
+#include "main/code_020dc074.h"
+#include "code_02080f80.h"
 
 const s32 gRoadSceneryScrollRates[3] = {0x19a, 0x214, 0};
 const s32 gRoadModelSpacings[3] = {0x28000, 0x50000, 0x50000};

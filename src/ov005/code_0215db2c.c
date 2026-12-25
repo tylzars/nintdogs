@@ -4,6 +4,8 @@
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
+#include "main/code_020dc074.h"
+#include "code_02006fd8.h"
 
 void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale, Vec3 *point2, s32 radiusScale2) {
     struct FieldControl *control;

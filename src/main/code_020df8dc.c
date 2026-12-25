@@ -4,15 +4,17 @@
 #include "code_020a60fc.h"
 #include "code_020a6ff8.h"
 #include "main/code_020cf19c.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020dedf8.h"
 #include "main/code_020df848.h"
 #include "main/code_020e0524.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f017c.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020cd9f0.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020c8c80.h"
+#include "main/code_020cab80.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyMessageInsert[2] = {0, 0};

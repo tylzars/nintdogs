@@ -8,6 +8,7 @@
 #include "main/code_020cd01c.h"
 #include "main/code_020d0928.h"
 #include "main/code_020d21e4.h"
+#include "main/code_020d25ac.h"
 #include "reset_interrupts_halt_5.h"
 #include "main/data_021314d4.h"
 

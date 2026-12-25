@@ -1,6 +1,7 @@
 #include "main/code_0211a420.h"
 #include "main/code_0211ae24.h"
 #include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
@@ -12,6 +13,7 @@
 #include "code_020a7924.h"
 #include "code_020a6ff8.h"
 #include "main/code_0211194c.h"
+#include "main/code_020ff42c.h"
 
 // no item is waiting to be loaded
 #define ITEM_VIEW_ITEM_NONE 0xffff

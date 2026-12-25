@@ -1,6 +1,7 @@
 #include "main/code_021247cc.h"
 #include "code_020a7924.h"
 #include "main/code_020cd01c.h"
+#include "main/code_020cd76c.h"
 #include "main/code_020e0524.h"
 #include "main/code_02102e30.h"
 #include "main/code_0211c830.h"

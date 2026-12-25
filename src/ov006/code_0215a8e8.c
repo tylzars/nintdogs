@@ -7,6 +7,7 @@
 #include "sin_cos_table.h"
 #include "main/code_020dc7dc.h"
 #include "code_02006fd8.h"
+#include "main/code_020dc074.h"
 
 static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *path, struct MapToolEntry *obstacle,
                                                            s16 index) {

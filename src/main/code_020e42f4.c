@@ -6,16 +6,20 @@
 #include "code_020c0ec0.h"
 #include "main/code_020ce1d4.h"
 #include "main/code_020d0928.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020d4d94.h"
+#include "main/code_020d5698.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020dedf8.h"
 #include "main/code_020e4f5c.h"
+#include "main/code_020e5504.h"
 #include "main/code_020e8bd4.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020d6808.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
+#include "main/code_020c8c80.h"
+#include "main/code_020cab80.h"
 
 #define NET_CONNECT_STEP_WAIT_HW_OFF 0
 #define NET_CONNECT_STEP_ASK 1
@@ -26,99 +30,8 @@
 
 #pragma explicit_zero_data on
 u16 gEmptyNetConnectText[2] = L"";
+
 #pragma explicit_zero_data reset
-
-#define NET_CONNECT_WORK_SEARCH 0x900
-#define NET_CONNECT_WORK_RECEIVED 0x901
-#define NET_CONNECT_WORK_GO_HOME 0x902
-#define NET_CONNECT_WORK_SAVING 0x903
-#define NET_CONNECT_WORK_FINISH 0x904
-#define BATH_OR_BRUSHING_WORK_RUNNING 0xb00
-#define WALK_WORK_RUNNING 0xc00
-
-void UpdateWalkModeWork(struct WalkModeWork *work) {
-    s32 state;
-
-    state = work->mState;
-    switch (state) {
-        default:
-            return;
-        case 0:
-            work->mState = WALK_WORK_RUNNING;
-            work->mStateFrames = 0;
-            return;
-        case WALK_WORK_RUNNING:
-            UpdateWalkModeWorkRunning(work);
-            return;
-    }
-}
-
-struct FieldModeWork *CreateWalkModeWork(NNSFndHeapHandle heap) {
-    struct FieldModeWork *work;
-
-    work = HeapAlloc(heap, 0x20);
-    InitFieldModeWork(work);
-    work->mKind = FIELD_WORK_KIND_WALK;
-    work->mCallback = NopWalkModeWork;
-    work->mUpdate = UpdateWalkModeWork;
-    return work;
-}
-
-void NopBathOrBrushingModeWork(void) {}
-
-void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work) {
-    struct DogObject *dog;
-    s32 stat7;
-
-    if (work->mStartStat7 < 0) {
-        work->mStartStat7 = GetDogStat(GetDogObject(gFieldSetup->mDogIndex), DOG_STAT_CLEANLINESS);
-    }
-    if (gFieldControl->mExitCode != FIELD_EXIT_HOME) {
-        return;
-    }
-    dog = GetDogObject(gFieldSetup->mDogIndex);
-    if (work->mArgs) {
-        stat7 = GetDogStat(dog, DOG_STAT_CLEANLINESS);
-        if ((s16) (stat7 - work->mStartStat7) > 0) {
-            work->mArgs->mRaisedStat7 = stat7;
-        } else {
-            work->mArgs->mRaisedStat7 = 0;
-        }
-    }
-    work->mState = 1;
-    work->mDone = TRUE;
-    work->mNextActivity = 9;
-}
-
-void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work) {
-    s32 state;
-
-    state = work->mState;
-    switch (state) {
-        default:
-            return;
-        case 0:
-            work->mState = BATH_OR_BRUSHING_WORK_RUNNING;
-            work->mStateFrames = 0;
-            return;
-        case BATH_OR_BRUSHING_WORK_RUNNING:
-            UpdateBathOrBrushingWorkRunning(work);
-            return;
-    }
-}
-
-struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle heap, void *args) {
-    struct BathOrBrushingModeWork *work;
-
-    work = HeapAlloc(heap, sizeof(struct BathOrBrushingModeWork));
-    InitFieldModeWork(work);
-    work->mKind = 9;
-    work->mCallback = NopBathOrBrushingModeWork;
-    work->mUpdate = UpdateBathOrBrushingModeWork;
-    work->mArgs = args;
-    work->mStartStat7 = -1;
-    return work;
-}
 
 void UpdateNetConnectFieldState(struct FieldControl *control) {
     s32 phase;

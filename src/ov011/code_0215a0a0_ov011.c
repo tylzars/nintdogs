@@ -1,6 +1,9 @@
 #include "ov011/code_0215a0a0_ov011.h"
 #include "animation_lookup.h"
 #include "code_020033f8.h"
+#include "code_02005928.h"
+#include "code_02004270.h"
+#include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "main/code_020208f4.h"
@@ -18,6 +21,7 @@
 #include "code_020a6ff8.h"
 #include "code_0206906c.h"
 #include "code_02002e40.h"
+#include "main/code_020c8c80.h"
 
 const u8 gTail2NodeName[16] = "tail2";
 const u8 gTail3NodeName[16] = "tail3";

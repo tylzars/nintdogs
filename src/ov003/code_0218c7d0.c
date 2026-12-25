@@ -1,5 +1,6 @@
 #include "ov003/code_0218c7d0.h"
-#include "ov003/code_0218c834.h"
+#include "ov003/code_02195e78.h"
+#include "main/code_020208f4.h"
 
 void UpdateDogCarryTrophyToSpot(struct DogObject *dog) {
     if (IsDogAtBoundary(dog)) {

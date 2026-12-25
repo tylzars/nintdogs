@@ -1,6 +1,7 @@
 #include "ov006/code_02162b8c.h"
 #include "code_020033f8.h"
 #include "code_02007de4.h"
+#include "code_02009bc0.h"
 #include "main/code_020208f4.h"
 #include "code_0205ece8.h"
 #include "code_02068744.h"
@@ -15,7 +16,7 @@
 #include "registers.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020ee564.h"
-#include "code_02006fd8.h"
+#include "main/code_020fbde0.h"
 
 const s8 gAgiMapNumberOffsets[5][8][2][2] = {{{{0, -10}, {0, 10}},
                                               {{0, -10}, {0, 10}},
@@ -63,77 +64,6 @@ const u8 gAgiMapObstacleCells[5][8] = {{0, 1, 2, 3, 0, 1, 2, 3},
                                        {6, 6, 5, 4, 4, 6, 5, 4},
                                        {0xa, 0xa, 0xa, 0xb, 0xb, 0xa, 0xb, 0xb}};
 void *gAgiMapPrefix = "NAM";
-
-void EnterDogAgilityHurdleWait(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
-    dog->mWinkKind = DOG_WINK_C;
-    SetDogTurnMotion(dog);
-    SetDogWideCollisionPriority1(dog);
-}
-
-void EnterDogAgilityTunnelApproach(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
-    dog->mIsDecayForced = TRUE;
-    SetDogTrotMotion(dog);
-    SetDogWideCollisionPriority1(dog);
-}
-
-void EnterDogAgilityTunnelInside(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
-    dog->mSwingKind = DOG_SWING_CHAIN_MINUS;
-    SetDogWalkMotion(dog);
-    SetDogWideCollisionPriority1(dog);
-    dog->mCollisionMask &= ~DOG_COLLIDE_BOXES;
-    dog->mStep = 1;
-}
-
-void EnterDogAgilityTunnelWait(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
-    dog->mWinkKind = DOG_WINK_C;
-    SetDogTurnMotion(dog);
-    SetDogWideCollisionPriority1(dog);
-}
-
-void EnterDogAgilitySeesawApproach(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
-    dog->mIsDecayForced = TRUE;
-    SetDogTrotMotion(dog);
-    SetDogWideCollisionPriority1(dog);
-}
-
-void EnterDogAgilitySeesawCross(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
-    dog->mIsDecayForced = TRUE;
-    dog->mGravity = -0x290;
-    SetDogWalkMotion(dog);
-    SetDogCollision66Priority1(dog);
-    dog->mCollisionMask |= DOG_COLLIDE_SEESAWS;
-    dog->mCollisionMask &= ~DOG_COLLIDE_BOXES;
-}
-
-void EnterDogAgilitySeesawWait(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
-    dog->mWinkKind = DOG_WINK_C;
-    dog->mIsDecayForced = TRUE;
-    SetDogTurnMotion(dog);
-    SetDogCollision66Priority1(dog);
-}
-
-void EnterDogAgilityBarBWeave(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
-    dog->mLookMode = DOG_LOOK_AT_POINT;
-    SetDogWalkMotion(dog);
-    AgilitySetDogCollision100Priority1(dog);
-    dog->mStep = 1;
-    dog->mStateValue4 = -1;
-}
-
-void EnterDogAgilityBarBWait(struct DogObject *dog) {
-    dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
-    dog->mWinkKind = DOG_WINK_C;
-    SetDogTurnMotion(dog);
-    SetDogWideCollisionPriority1(dog);
-}
 
 void InitAgiMap(s32 *heap) {
     FSArchive *archive;

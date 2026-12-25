@@ -1,11 +1,11 @@
 #include "ov001/code_0215ae1c.h"
 #include "code_02085c58.h"
 #include "code_020861e0.h"
-#include "main/code_020ca670.h"
+#include "main/code_020cab80.h"
 #include "main/code_020cad58.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020ece5c.h"
 #include "vram_transfer_queue.h"
 #include "code_020033f8.h"
@@ -15,7 +15,7 @@
 #include "code_02085d14.h"
 #include "frame_heap_create_allocate_and_free.h"
 #include "main/code_020c78f4.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "uncompress_to_halfwords.h"
 
 #define TRAINING_BOOK_DISC 0x65

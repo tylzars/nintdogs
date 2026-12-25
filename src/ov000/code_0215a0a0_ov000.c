@@ -1,6 +1,11 @@
 #include "ov000/code_0215a0a0_ov000.h"
 #include "code_020033f8.h"
+#include "code_02005928.h"
+#include "code_02004270.h"
+#include "code_020039b8.h"
 #include "code_02006fd8.h"
+#include "code_020075e4.h"
+#include "code_02007344.h"
 #include "code_020681f8.h"
 #include "code_0206b9f4.h"
 #include "code_02088dd0.h"
@@ -10,13 +15,15 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_02111ea4.h"
 #include "main/code_0211a420.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
 #include "code_0206906c.h"
+#include "main/code_020c8c80.h"
+#include "code_02006a20.h"
 
 struct DualOamBuffers *gShopOamBuffers;
 struct View3d *gShopScene;

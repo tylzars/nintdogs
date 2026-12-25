@@ -1,10 +1,12 @@
 #include "ov003/code_0216bda8.h"
 #include "ov003/code_0216ca10.h"
 #include "code_02007de4.h"
+#include "code_02009bc0.h"
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
+#include "code_02006fd8.h"
 
 void EnterDogBowlEatB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_EAT_B;

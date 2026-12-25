@@ -8,6 +8,8 @@
 #include "main/code_020ee564.h"
 #include "code_02085c58.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020ec610.h"
+#include "main/code_020f8b08.h"
 
 struct PanelHandlers gDogShowPointHandlers = {
     InitDogShowPoint,         AdvanceDogShowPoint,     NopSetupDogShowPointMain, NopAdvanceDogShowPointMain,

@@ -1,4 +1,5 @@
 #include "code_02007de4.h"
+#include "code_02009bc0.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_02115084.h"
 #include "ov003/code_0218c834.h"
@@ -12,6 +13,7 @@
 #include "main/code_020ee564.h"
 #include "code_020a60fc.h"
 #include "code_020a6ff8.h"
+#include "main/code_020dc074.h"
 
 static inline s32 PickDogHeadShakeOrWaitSubAnim_inline(struct DogObject *dog) {
     switch (dog->mAnimIds[1]) {

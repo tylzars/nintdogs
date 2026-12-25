@@ -1,14 +1,19 @@
 #include "ov020/code_0215a0a0_ov020.h"
 #include "code_020033f8.h"
+#include "code_02005928.h"
+#include "code_02004270.h"
+#include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c9180.h"
-#include "ov004/code_0216c0c4.h"
+#include "ov004/code_0216c22c.h"
 #include "code_0206906c.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c8c80.h"
 #include "code_02002e40.h"
+#include "main/code_020ca670.h"
 
 char gAccessoryViewerWinkNsbtpName[32] = "wink_a.nsbtp";
 struct AccessoryViewer *gAccessoryViewer;

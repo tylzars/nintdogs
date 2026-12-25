@@ -1,6 +1,7 @@
 #include "main/code_020f9bd4.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f48ec.h"
+#include "main/code_020f8b08.h"
 
 void ProcessDogShowTrickResult(void) {
     struct Console *console;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "code_020bd3bc.h"
+#include "code_020bd6c4.h"
 #include "code_020bde30.h"
 
 static inline u16 StartNextWirelessMeasure_inline(u16 channel) {

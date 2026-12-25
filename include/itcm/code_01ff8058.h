@@ -2,9 +2,6 @@
 
 #include "matrix_4x3_basic_2.h"
 
-struct NNSG3dRS;
-
-void PoseDogTail3Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
 BOOL TryNormalizeVec3(Vec3 *vec);
 void FlattenDirection(Vec3 *vec);
 s32 DivideUnlessZero(s32 dividend, s32 divisor);

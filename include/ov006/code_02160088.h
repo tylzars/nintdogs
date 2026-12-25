@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct AgilityObstacle;
-struct MapToolEntry;
 struct ParticleEmitter;
 
 // field row kinds of the agility obstacles
@@ -24,12 +22,6 @@ struct AgilityHurdleA {
     /* 2c */ struct ModelObject *mBar;
 };
 
-extern char *gAgilityHurdleAPrefix;
-
-void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement);
-void CollideAgilityHurdleA(struct AgilityObstacle *obstacle);
-void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle);
-BOOL IsAgilityHurdleAKnockedDown(s32 index);
 s32 GetAgilityObstacleRadius(s32 kind, BOOL isWide);
 s32 GetAgilityObstacleResult(void);
 s32 GetAgilityObstacleCount(void);

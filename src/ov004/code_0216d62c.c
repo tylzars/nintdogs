@@ -1,6 +1,6 @@
 #include "ov004/code_0216d62c.h"
 #include "main/code_020208f4.h"
-#include "ov004/code_0216c0c4.h"
+#include "ov004/code_0216c22c.h"
 #include "ov004/code_0216d79c.h"
 
 void ResetLoneDogLead(struct LeadObject *lead) {

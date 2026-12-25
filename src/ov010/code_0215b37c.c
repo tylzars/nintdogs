@@ -1,5 +1,7 @@
 #include "ov010/code_0215b37c.h"
 #include "code_020033f8.h"
+#include "code_02005928.h"
+#include "code_02004270.h"
 #include "code_0200658c.h"
 #include "code_0206b7ec.h"
 #include "code_0206b9f4.h"

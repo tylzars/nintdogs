@@ -1,7 +1,7 @@
 #include "code_020852e0.h"
 #include "code_020033f8.h"
 #include "code_020a6ff8.h"
-#include "code_020a7af4.h"
+#include "code_020a7ea0.h"
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02165944.h"
@@ -10,6 +10,9 @@
 #include "main/code_02111ea4.h"
 #include "code_020a54c0.h"
 #include "ov005/code_02164b18.h"
+#include "main/code_020dc074.h"
+#include "code_020c2b08.h"
+#include "code_02080f80.h"
 
 s32 gBrushBMinHeight = 0x4cd;
 s32 gBrushAMinHeight = 0x1c3;

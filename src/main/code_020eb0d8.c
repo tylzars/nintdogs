@@ -6,15 +6,17 @@
 #include "main/code_020ce1d4.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020d0928.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020ec1ec.h"
+#include "main/code_020ec610.h"
 #include "main/code_020f30a4.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020fc540.h"
 #include "main/code_020fe530.h"
 #include "main/code_020fc67c.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020cab80.h"
 
 // Runs the new puppy tutorial: naming the dog and teaching it its first trick.
 void UpdateTutorialStep(struct FieldControl *control) {

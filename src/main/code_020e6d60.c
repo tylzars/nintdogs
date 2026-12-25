@@ -3,7 +3,7 @@
 #include "main/code_020208f4.h"
 #include "main/code_020e5be4.h"
 #include "main/code_020e7324.h"
-#include "main/code_020f83fc.h"
+#include "main/code_020f8b08.h"
 #include "main/code_02108470.h"
 
 void ScoreDogShowHoldRound(struct DogShowModeWork *work, s32 frames) {

@@ -2,7 +2,7 @@
 #include "main/code_020208f4.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020e11cc.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020cce14.h"
@@ -12,6 +12,8 @@
 #include "main/data_02131330.h"
 #include "main/code_020d6808.h"
 #include "main/code_020ee564.h"
+#include "main/code_020cab80.h"
+#include "main/code_020f8b08.h"
 
 #define SCRIPT_TAG_OWNER_NAME 0x30000
 #define SCRIPT_TAG_DOG_NAME 0x30002

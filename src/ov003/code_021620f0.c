@@ -5,6 +5,7 @@
 #include "main/code_020208f4.h"
 #include "main/code_020dc7dc.h"
 #include "code_020681f8.h"
+#include "code_02006fd8.h"
 
 void EnterDogScatteredViewSpotTrot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;

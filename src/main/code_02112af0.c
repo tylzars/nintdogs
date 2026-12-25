@@ -4,129 +4,23 @@
 #include "code_0206a6b4.h"
 #include "code_020a6ff8.h"
 #include "code_020a7924.h"
-#include "code_020a7af4.h"
+#include "code_020a7ea0.h"
 #include "code_020a85bc.h"
-#include "code_020af390.h"
+#include "code_020af930.h"
 #include "code_020aff08.h"
 #include "code_020b0e44.h"
 #include "code_020b182c.h"
 #include "code_020b1bec.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020a8df4.h"
-#include "main/code_021143e8.h"
 #include "code_020852e0.h"
-#include "main/code_02113760.h"
 #include "main/code_02111ea4.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_0211194c.h"
+#include "code_02080f80.h"
+#include "code_02006fd8.h"
 
 struct TrophyHeldParams gTrophyHeldParams = {{-1, 0, 0x19a, 0, 0, 0x334}};
-
-void UpdatePianoItemSound(struct ItemObject *item) {
-    UpdateItemSound(&item->mSound, NULL);
-}
-
-s32 GetPianoCameraDog(struct ItemObject *item) {
-    struct PianoWork *work;
-
-    work = item->mWork;
-    return work->mCameraDogIndex;
-}
-
-void InitBallCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, ITEM_KIND_SOCCER_BALL);
-    item->mEnterStateCallback = EnterBallState;
-    item->mUpdateStateCallback = UpdateBallCState;
-    item->mRemoveCallback = RemoveBallItem;
-    item->mWork = HeapAlloc(heap, 2);
-    item->mStatus.mShadowScale = 0x6a4;
-    ShowItem(item);
-    MTX_Identity43_(&item->mMotion.mRotation);
-    item->mRadius = 0xe6a;
-    item->mHitRadius = 0xe6a;
-    item->mGripLength = 0xe6a;
-    item->mModelObject.mModelFlags |= MODEL_FLAG_SINGLE_SHAPE;
-    item->mModelObject.mMatId = 0;
-    item->mModelObject.mShpId = 0;
-}
-
-void PushBallCOffDog(struct ItemObject *item, Vec3 *push) {
-    s32 lift;
-    s32 speedX;
-    s32 speedZ;
-
-    PushItemOffDog(item, push, 0);
-    speedZ = item->mMotion.mVelocity.z;
-    speedX = item->mMotion.mVelocity.x;
-    if (speedZ <= 0) {
-        speedZ = -speedZ;
-    }
-    if (speedX <= 0) {
-        speedX = -speedX;
-    }
-    lift = (speedX + speedZ << 3) + 0x666;
-    item->mMotion.mVelocity.y += MUL_FIXED12_ROUNDED(lift, 0xcd);
-    if (item->mMotion.mVelocity.y > 0x666) {
-        item->mMotion.mVelocity.y = 0x666;
-    }
-}
-
-void BounceBallCOnFloor(struct ItemObject *item, Vec3 *push) {
-    s32 velY;
-
-    velY = item->mMotion.mVelocity.y;
-    if (velY < 0xa4 && velY > -0xa4) {
-        BounceItemOnFloor(item, push, 0xa40, 0xfb2, 0);
-        return;
-    }
-    BounceItemOnFloor(item, push, 0xa40, 0xe6a, 0);
-}
-
-void BounceBallCOffWall(struct ItemObject *item, Vec3 *push) {
-    BounceItemOffWall(item, push, 0xa40, 0);
-    item->mMotion.mVelocity.y += 0x19a;
-    if (item->mMotion.mVelocity.y > 0x666) {
-        item->mMotion.mVelocity.y = 0x666;
-    }
-}
-
-void NopCatchBallC(void) {}
-
-void UpdateBallCFlight(struct ItemObject *item) {
-    Vec3 *pos;
-
-    pos = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y -= 0x52;
-    VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    RollItem(item, 0x11c2);
-    OrthonormalizeRotation_inline(&item->mMotion.mRotation);
-    CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
-                PushBallCOffDog, BounceBallCOnFloor, NULL, (s32(*)()) BounceBallCOffWall, NopCatchBallC);
-}
-
-void UpdateBallCState(struct ItemObject *item) {
-    switch (item->mStatus.mState) {
-        case ITEM_STATE_FREE:
-            UpdateBallCFlight(item);
-            break;
-        case ITEM_STATE_AWAIT_TOUCH:
-            HoldItemAheadOfCamera(item);
-            break;
-        case ITEM_STATE_DRAG:
-            DragOrThrowItem(item, 0x40, 0x40, 0x60, 0x1ec, 0x802, 4);
-            CollideItem(item, item->mRadius, NULL, NULL,
-                        ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), PushBallCOffDog,
-                        BounceBallCOnFloor, NULL, (s32(*)()) BounceBallCOffWall, NopCatchBallC);
-            break;
-        case ITEM_STATE_HIDDEN:
-        case ITEM_STATE_DOG_CATCH:
-        case ITEM_STATE_DOG_HOLD:
-        case ITEM_STATE_DRAG_GRAB:
-        case ITEM_STATE_DOGS_GRAB:
-        default:
-            break;
-    }
-}
 
 void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
     struct TrophyWork *work;

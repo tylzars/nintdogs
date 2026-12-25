@@ -37,12 +37,6 @@ struct AgilityCamera {
     /* 5e */ u8 pad_5e[0x2];
 };
 
-void ReceiveWirelessEndScanReply(WirelessMessage *result);
-void ReceiveWirelessConnectEvent(WirelessMessage *result);
-void ReceiveWirelessMpReply(WirelessMessage *result);
-void ReceiveWirelessSendReply(s32 record);
-void ReceiveWirelessPortEvent(WirelessMessage *event);
-u8 PrintWirelessLinkStatus(u8 line);
 void SetAgilityCameraState(struct AgilityCamera *camera, s32 state);
 void GetAgilityCameraPos(struct AgilityCamera *camera, Vec3 *out);
 void StartAgilityDogView();

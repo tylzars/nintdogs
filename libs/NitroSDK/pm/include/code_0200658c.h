@@ -1,11 +1,6 @@
 #pragma once
 
-#include "cell_data_unpack.h"
-#include "screen_data_unpack.h"
-#include "graphic_resource_unpack.h"
 #include "code_02071e20.h"
-
-struct OamEntry;
 
 #define TOUCH_STATE_DOWN 1
 #define TOUCH_STATE_PRESSED 2
@@ -101,22 +96,6 @@ extern NNSFndHeapHandle gTaggedHeap;
 extern struct HeapGroupTag gHeapGroupTags[];
 extern struct NoneTagEntry gNoneTagTable[];
 
-s32 EaseLinear(s32 progress);
-s32 EaseSineOut(s32 progress);
-s32 EaseSineIn(s32 progress);
-s32 EaseSineInOut(s32 progress);
-s32 EaseSineInOutByCos(s32 progress);
-s32 EaseSquare(s32 progress);
-s32 EaseSquareRoot(s32 progress);
-s32 EaseCube(s32 progress);
-s32 EaseCubeOutIn(s32 progress);
-struct OamBuffer *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries);
-void AddOamBufferEntry(struct OamBuffer *buffer, struct OamEntry *source);
-void AddOamBufferCell(struct OamBuffer *buffer, void *cell, s32 *mtx, void *trans, u16 affineIndex, s32 doubleAffine);
-NNSG2dCellDataBank *LoadNcerData(NNSG2dBinaryFileHeader *file);
-struct NNSG2dCharacterData *LoadNcgrData(NNSG2dBinaryFileHeader *file);
-NNSG2dPaletteData *LoadNclrData(NNSG2dBinaryFileHeader *file);
-s32 NormalizeAndGetLength(void *src, void *dst);
 void InitHeapGroupTags();
 struct DebugMonitor *CreateDebugMonitor(void *heap, struct DebugMonitorParams *params);
 void NopInitDebugMonitorCallbacks();

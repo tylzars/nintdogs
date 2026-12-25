@@ -1,9 +1,9 @@
 #pragma once
 
-#include "code_02006fd8.h"
+#include "code_02007344.h"
 #include "main/code_020ca670.h"
 #include "code_02089c24.h"
-#include "code_0200658c.h"
+#include "code_02006a20.h"
 
 #define ITEM_STATE_HIDDEN 0
 #define ITEM_STATE_FREE 1

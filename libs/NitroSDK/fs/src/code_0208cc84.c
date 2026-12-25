@@ -9,6 +9,7 @@
 #include "code_02073034.h"
 #include "code_02091bb8.h"
 #include "sound_heap_allocation_and_levels.h"
+#include "code_0208c3e0.h"
 
 struct JingleWork gJingle;
 struct MusicWork gMusic;

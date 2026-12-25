@@ -1,6 +1,5 @@
 #pragma once
 
-#include "code_02071e20.h"
 #include "code_020b23f4.h"
 
 struct ItemObject;
@@ -17,15 +16,6 @@ struct TrophyHeldParams {
 
 extern struct TrophyHeldParams gTrophyHeldParams;
 
-void UpdatePianoItemSound(struct ItemObject *item);
-s32 GetPianoCameraDog(struct ItemObject *item);
-void InitBallCItem(struct ItemObject *item, NNSFndHeapHandle heap);
-void PushBallCOffDog(struct ItemObject *item, Vec3 *push);
-void BounceBallCOnFloor(struct ItemObject *item, Vec3 *push);
-void BounceBallCOffWall(struct ItemObject *item, Vec3 *push);
-void NopCatchBallC(void);
-void UpdateBallCFlight(struct ItemObject *item);
-void UpdateBallCState(struct ItemObject *item);
 void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind);
 void InitTrophyGDItem(struct ItemObject *item, s32 *heap);
 void InitTrophySVItem(struct ItemObject *item, s32 *heap);

@@ -1,15 +1,18 @@
 #include "main/code_020ed8a0.h"
-#include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "main/code_020208f4.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020fe530.h"
+#include "main/code_020fea64.h"
 #include "main/code_02103da8.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "tick_counter_and_alarm_init.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020ec610.h"
+#include "main/code_020fbde0.h"
+#include "main/code_02101448.h"
 
 static inline void UpdateConsoleTouchMarker(void) {
     if ((gTouchState.mFlags & TOUCH_STATE_DOWN) != 0) {

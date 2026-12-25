@@ -1,5 +1,5 @@
 #include "ov003/code_02187f9c.h"
-#include "code_02007de4.h"
+#include "code_02009bc0.h"
 #include "code_020681f8.h"
 #include "itcm/code_01ff8058.h"
 #include "ov003/code_0217fa7c.h"
@@ -8,6 +8,7 @@
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
 #include "ov003/code_0218c834.h"
+#include "main/code_020dc074.h"
 
 void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
     BOOL mirrored;

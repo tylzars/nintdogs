@@ -4,10 +4,11 @@
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020cd01c.h"
+#include "main/code_020cd76c.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020fe530.h"
-#include "main/code_020ff1b4.h"
+#include "main/code_020fea64.h"
+#include "main/code_020ff42c.h"
 #include "main/code_02124520.h"
 #include "ov001/code_0215ae1c.h"
 

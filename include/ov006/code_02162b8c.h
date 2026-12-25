@@ -3,8 +3,6 @@
 #include "graphic_resource_unpack.h"
 #include "code_02085d14.h"
 
-struct DogObject;
-
 struct AgiMap {
     /* 000 */ u8 mMarkCount;
     /* 001 */ u8 mUnk_01[20][2];
@@ -36,15 +34,6 @@ extern const u8 gAgiMapObstacleCells[][8];
 extern const s8 gAgiMapNumberOffsets[][8][2][2];
 extern void *gAgiMapPrefix;
 
-void EnterDogAgilityHurdleWait(struct DogObject *dog);
-void EnterDogAgilityTunnelApproach(struct DogObject *dog);
-void EnterDogAgilityTunnelInside(struct DogObject *dog);
-void EnterDogAgilityTunnelWait(struct DogObject *dog);
-void EnterDogAgilitySeesawApproach(struct DogObject *dog);
-void EnterDogAgilitySeesawCross(struct DogObject *dog);
-void EnterDogAgilitySeesawWait(struct DogObject *dog);
-void EnterDogAgilityBarBWeave(struct DogObject *dog);
-void EnterDogAgilityBarBWait(struct DogObject *dog);
 void InitAgiMap(s32 *heap);
 struct AgiMap **ClearAgiMapPointer(void);
 void DrawAgiMap(void);

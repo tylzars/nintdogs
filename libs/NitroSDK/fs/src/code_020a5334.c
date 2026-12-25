@@ -1,11 +1,12 @@
 #include "code_020a5334.h"
 #include "code_020a479c.h"
 #include "code_02099c68.h"
-#include "main/code_020cd01c.h"
+#include "main/code_020cd76c.h"
 #include "main/code_020f130c.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020ee564.h"
 #include "code_02085c58.h"
+#include "main/code_020cd9f0.h"
 
 static inline struct FriendListScene *GetFriendListScene_inline(struct Console *console) {
     return (struct FriendListScene *) console->mSceneWork;

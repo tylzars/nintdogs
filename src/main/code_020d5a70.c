@@ -2,6 +2,7 @@
 #include "main/code_020d5bfc.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
 #include "code_02065194.h"
@@ -13,10 +14,11 @@
 #include "main/code_020c6858.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d0928.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
 #include "code_02002e40.h"
+#include "main/code_020c8c80.h"
 
 u8 gFilesysTagName[8] = "FILESYS";
 u8 gMsgwinTagName[8] = "MSGWIN ";

@@ -9,7 +9,12 @@ libs/itcm/src/matrix_4x3_rotation.s:
 // provisional: file name and boundaries
 src/itcm/code_01ff8058.c:
     complete
-    .text       start:0x01ff8058 end:0x01ff8aa0
+    .text       start:0x01ff8058 end:0x01ff8a30
+
+// provisional: file name and boundaries
+src/itcm/code_01ff8a30.c:
+    complete
+    .text       start:0x01ff8a30 end:0x01ff8aa0
 
 // provisional: file name and boundaries
 libs/itcm/src/dma_transfer_start_and_card_reboot.c:

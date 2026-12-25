@@ -9,10 +9,10 @@ CreateNinlogoWork kind:function(arm,size=0xc0) addr:0x0215ab00
 ComputeNinlogoCameraVectors kind:function(arm,size=0x124) addr:0x0215abc0
 NopNinlogoCallback3 kind:function(arm,size=0x2c) addr:0x0215ace4
 NopNinlogoCallback4 kind:function(arm,size=0x4) addr:0x0215ad10
-@1284 kind:data(any) addr:0x0215ad20 local
-@1477 kind:data(any) addr:0x0215ad2c local
-@1478 kind:data(any) addr:0x0215ad3c local
-@1479 kind:data(any) addr:0x0215ad4c local
-@1480 kind:data(any) addr:0x0215ad60 local
-@1481 kind:data(any) addr:0x0215ad70 local
+@1129 kind:data(any) addr:0x0215ad20 local
+@1322 kind:data(any) addr:0x0215ad2c local
+@1323 kind:data(any) addr:0x0215ad3c local
+@1324 kind:data(any) addr:0x0215ad4c local
+@1325 kind:data(any) addr:0x0215ad60 local
+@1326 kind:data(any) addr:0x0215ad70 local
 gNinlogoWork kind:bss addr:0x0215ad80

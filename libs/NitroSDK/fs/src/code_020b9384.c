@@ -1,5 +1,5 @@
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
+#include "code_02007344.h"
+#include "code_02006a20.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
 #include "code_020b23f4.h"

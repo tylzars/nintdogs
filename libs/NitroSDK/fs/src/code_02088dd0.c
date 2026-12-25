@@ -18,6 +18,7 @@
 #include "code_02071988.h"
 #include "code_02072190.h"
 #include "main/code_020dc7dc.h"
+#include "code_0208c3e0.h"
 
 NNSSndArc gSoundArc;
 

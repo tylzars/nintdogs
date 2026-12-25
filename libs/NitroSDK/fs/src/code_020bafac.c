@@ -2,10 +2,11 @@
 #include "code_020a54c0.h"
 #include "code_020a60fc.h"
 #include "code_0208e824.h"
-#include "main/code_02112af0.h"
+#include "main/code_02113334.h"
 #include "main/code_020208f4.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
+#include "code_020b23f4.h"
 
 #define DOG_CAMERA_IDLE_FRAME_COUNT 0x4b0
 static inline void ResetDogCameraIdle_inline(struct DogCamera *camera) {

@@ -1,8 +1,8 @@
 #include "main/code_02121b24.h"
-#include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 
 void NopDogInfoSceneBeforeTransfer(void) {}
 

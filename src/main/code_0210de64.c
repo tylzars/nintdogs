@@ -3,13 +3,14 @@
 #include "code_020033f8.h"
 #include "code_020681f8.h"
 #include "code_020a5ee4.h"
-#include "code_020af390.h"
+#include "code_020af930.h"
 #include "code_020b1bec.h"
 #include "main/code_0210e47c.h"
 #include "main/code_0210e4ac.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
 #include "code_020a60fc.h"
+#include "code_02080f80.h"
 
 static inline void RecreateBubbleEmitter_inline(struct ItemObject *item, s32 resourceId,
                                                 void (*callback)(struct ParticleEmitter *)) {
@@ -62,7 +63,8 @@ static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWo
             }
         }
     }
-    if (item->mStatus.mState != ITEM_STATE_HIDDEN && item->mStatus.mState != ITEM_STATE_AWAIT_TOUCH && item->mStatus.mState != ITEM_STATE_DRAG) {
+    if (item->mStatus.mState != ITEM_STATE_HIDDEN && item->mStatus.mState != ITEM_STATE_AWAIT_TOUCH &&
+        item->mStatus.mState != ITEM_STATE_DRAG) {
         bottom = item->mMotion.mPos.y - radius;
         if (bottom < 0) {
             BurstBubble(item);
@@ -72,7 +74,8 @@ static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWo
             item->mMotion.mPos.y = 0xef80 - radius;
         }
     }
-    if (item->mStatus.mState != ITEM_STATE_HIDDEN && item->mStatus.mState != ITEM_STATE_AWAIT_TOUCH && item->mStatus.mState != ITEM_STATE_DRAG) {
+    if (item->mStatus.mState != ITEM_STATE_HIDDEN && item->mStatus.mState != ITEM_STATE_AWAIT_TOUCH &&
+        item->mStatus.mState != ITEM_STATE_DRAG) {
         wallVec = (Vec3 *) &wallBuf.x;
         wallVec->x = 0;
         wallVec->y = 0;

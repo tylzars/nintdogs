@@ -1,13 +1,13 @@
 #include "code_0209ea14.h"
-#include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "main/code_020208f4.h"
 #include "code_0208e824.h"
 #include "code_020a54c0.h"
 #include "code_0209d0ac.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
 #include "code_02099c68.h"
 #include "code_0209a5a0.h"
@@ -16,6 +16,8 @@
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"
 #include "ov000/code_0215a0a0_ov000.h"
+#include "main/code_020ff42c.h"
+#include "main/code_02101448.h"
 
 static inline void ShowDogColorSelectDogs(void) {
     struct CellTriple cells = {{9, 0xa, 0xb}};

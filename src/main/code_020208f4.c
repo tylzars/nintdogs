@@ -1,6 +1,7 @@
 #include "code_020852e0.h"
 #include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
+#include "itcm/code_01ff8a30.h"
 #include "data_02134fa8.h"
 #include "code_020033f8.h"
 #include "registers.h"
@@ -11,7 +12,7 @@
 #include "main/code_020c78f4.h"
 #include "main/code_020c9180.h"
 #include "main/code_020d6808.h"
-#include "ov004/code_0216c0c4.h"
+#include "ov004/code_0216c22c.h"
 #include "ov006/code_0215c4a4.h"
 #include "code_02066fe4.h"
 #include "code_02094d9c.h"
@@ -56,6 +57,9 @@
 #include "code_020a60fc.h"
 #include "code_020681f8.h"
 #include "code_020748c0.h"
+#include "main/code_020dc074.h"
+#include "code_02080f80.h"
+#include "code_0200f8d0.h"
 
 #define DOG_EFFECT_NONE 0
 #define DOG_EFFECT_LESSON 1

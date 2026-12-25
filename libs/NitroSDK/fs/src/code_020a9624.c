@@ -4,7 +4,8 @@
 #include "main/code_020dc7dc.h"
 #include "code_020a54c0.h"
 #include "code_020748c0.h"
-#include "code_02006fd8.h"
+#include "code_02007344.h"
+#include "code_02006a20.h"
 
 s32 GetItemCameraDistance(void) {
     return 0x5000;

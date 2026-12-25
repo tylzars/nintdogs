@@ -1,9 +1,9 @@
 #include "main/code_0211ae24.h"
-#include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "code_0200658c.h"
 #include "code_0208e824.h"
 #include "main/code_020ee564.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_02102e30.h"
 #include "registers.h"
@@ -58,7 +58,8 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     SetLayerPalette(2, buttonPalette);
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_OPTION_GROUP, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "", "/optionTop_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OPTION_GROUP, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "",
+                     "/optionTop_bg.NSCR");
     scene->mUnk_04 = 0;
     scene->mState = OPTION_TOP_STATE_SLIDE_IN;
     scene->mTargetY = GetCellLayoutY(2, 4);
@@ -80,7 +81,8 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
             scene->mButtonVelocities[i].mX = 0x10;
             scene->mButtonVelocities[i].mY = 0;
         }
-        SetCellOffset(CELL_LAYER_SUB, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX, (s16) scene->mButtonOffsets[i].mY);
+        SetCellOffset(CELL_LAYER_SUB, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
+                      (s16) scene->mButtonOffsets[i].mY);
     }
     *savedChoice = -2;
     scene->mChoice = OPTION_TOP_CHOICE_NONE;
@@ -167,7 +169,8 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             }
             i = (s8) scene->mChoice;
             button = &scene->mButtons[i];
-            InitButton(button, CELL_LAYER_SUB, gOptionTopButtonCellIds[i], TRUE, i * 2 + 1, i * 2 + 2, FALSE, 0, 0, 0xa, 0xa);
+            InitButton(button, CELL_LAYER_SUB, gOptionTopButtonCellIds[i], TRUE, i * 2 + 1, i * 2 + 2, FALSE, 0, 0, 0xa,
+                       0xa);
             PressButton(button, touchX, touchY);
             scene->mState = OPTION_TOP_STATE_BUTTON_PRESS;
             SetKeepTouchEnabled(FALSE);

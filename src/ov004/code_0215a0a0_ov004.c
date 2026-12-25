@@ -15,15 +15,16 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "main/data_02131330.h"
-#include "code_0206906c.h"
+#include "code_02069e9c.h"
 #include "code_0208e824.h"
 #include "code_02085d7c.h"
 #include "code_02067c84.h"
 #include "main/code_0210b39c.h"
 #include "main/code_0211a140.h"
 #include "ov004/code_0216ae44.h"
-#include "main/code_020fbc5c.h"
+#include "main/code_020fbde0.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020e5984.h"
 #define WALK_MAP_STATE_DRAW 0
 #define WALK_MAP_STATE_PAGE_SCROLL 1
 #define WALK_MAP_STATE_CONFIRM 2

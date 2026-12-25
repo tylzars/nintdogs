@@ -25,15 +25,6 @@ extern struct PanelHandlers gAnalogClockPanelHandlers;
 extern u16 gAnalogClockFaceCells[];
 extern u16 gAnalogClockDateCells[];
 
-void InitShowerModePanel(struct ShowerModePanel *panel);
-void AdvanceShowerModePanel(struct ShowerModePanel *panel);
-void NopSetupShowerModePanelMain(void);
-void AdvanceShowerModePanelMain(struct ShowerModePanel *panel);
-void NopSetupShowerModePanelOpen(void);
-void AdvanceShowerModePanelOpen(void);
-void NopSetupShowerModePanelClose(void);
-void AdvanceShowerModePanelClose(void);
-s32 GetShowerModeButton(void);
 void InitAnalogClockPanel(struct AnalogClockPanel *panel);
 void AdvanceAnalogClockPanel(struct AnalogClockPanel *panel);
 void NopSetupAnalogClockPanelMain(void);

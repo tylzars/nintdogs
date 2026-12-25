@@ -4,6 +4,7 @@
 #include "code_0200658c.h"
 #include "code_0206f6c4.h"
 #include "ov007/code_0215b578.h"
+#include "ov007/code_0215c0c0.h"
 
 static inline u32 ComputeRelayBitmapSize(s32 blockSize) {
     u32 size;

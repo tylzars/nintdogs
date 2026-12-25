@@ -4,7 +4,7 @@
 #include "code_02065134.h"
 #include "code_02065508.h"
 #include "main/code_020cd01c.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d25ac.h"
 
 struct RTCTime gBootTime;
 struct RTCDate gBootDate;

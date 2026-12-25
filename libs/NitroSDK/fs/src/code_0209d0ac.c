@@ -1,12 +1,12 @@
 #include "code_0209d0ac.h"
-#include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "code_02099c68.h"
 #include "code_0209be34.h"
 #include "code_0209ea14.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f8f04.h"
-#include "main/code_020fe530.h"
+#include "main/code_020f94a4.h"
+#include "main/code_020fea64.h"
 #include "main/code_020ff0dc.h"
 #include "code_02088dd0.h"
 #include "code_0208e824.h"
@@ -20,6 +20,8 @@
 #include "main/code_020ee564.h"
 #include "code_02085c58.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020cab80.h"
+#include "main/code_02101448.h"
 
 #define CONSOLE_ARCHIVE_SHOP_NORMAL 0x1d
 #define CONSOLE_ARCHIVE_SHOP_DISCOUNT 0x1e

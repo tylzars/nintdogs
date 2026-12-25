@@ -7,7 +7,7 @@
 #include "code_020745a8.h"
 #include "code_02075030.h"
 #include "code_02077aa8.h"
-#include "code_0207c208.h"
+#include "code_0207c53c.h"
 #include "code_0207c7c8.h"
 #include "code_0207ca44.h"
 #include "hblank_interrupt_and_texture_palette_size.h"

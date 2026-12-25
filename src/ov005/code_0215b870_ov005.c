@@ -1,8 +1,10 @@
 #include "ov005/code_0215b870_ov005.h"
 #include "code_02007de4.h"
+#include "code_02009bc0.h"
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_0215bc8c.h"
 #include "ov005/code_02164100.h"
+#include "main/code_020dc074.h"
 
 void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     struct ItemObject *item;

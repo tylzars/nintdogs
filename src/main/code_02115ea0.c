@@ -4,8 +4,8 @@
 #include "code_02088dd0.h"
 #include "code_020a54c0.h"
 #include "fixed_arctangent.h"
-#include "main/code_020d21e4.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020d2aa8.h"
+#include "main/code_020f94a4.h"
 #include "main/code_02115c1c.h"
 #include "main/code_02116be0.h"
 #include "main/data_021317a8.h"
@@ -15,6 +15,7 @@
 #include "main/code_020ee564.h"
 #include "main/code_02117310.h"
 #include "code_020a7924.h"
+#include "code_0208c3e0.h"
 
 static inline BOOL IsRecordMessageReady(void) {
     return gMessageWindow->mState != MESSAGE_WINDOW_STATE_CLOSED && gMessageWindow->mIsMainScreen != FALSE;

@@ -104,10 +104,6 @@ extern s32 gStringToyThrowUpScale;
 extern s32 gStringToyThrowSideScale;
 extern s32 gStringToyDogRadius;
 
-void UpdateHeldRopeItem(struct ItemObject *item);
-void UpdateRopeItemState(struct ItemObject *item);
-void PlaceRopeItem(struct ItemObject *item);
-void UpdateRopeMoveLevel(struct ItemObject *item);
 void SetDiscShape(s32 shapeIndex, struct ItemObject *item);
 BOOL IsItemStillHigh(struct ItemObject *item);
 s32 GetRopeItemPoint1Height(struct ItemObject *item);

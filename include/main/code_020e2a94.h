@@ -4,7 +4,6 @@
 #include "cell_data_unpack.h"
 #include "graphic_resource_unpack.h"
 
-struct CompeFieldArgs;
 struct FieldModeWork;
 struct FieldControl;
 
@@ -29,9 +28,6 @@ struct CompeLogo {
 
 extern struct CompeLogo *gCompeLogo;
 
-s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival);
-void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass);
-struct FieldModeWork *CreateAgilityCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe);
 struct CompeLogo *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass);
 void UploadCompeLogo(void);
 void UpdateCompeLogo(void);

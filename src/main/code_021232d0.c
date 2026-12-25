@@ -1,9 +1,10 @@
 #include "main/code_021232d0.h"
-#include "main/code_020cd01c.h"
+#include "main/code_020cd76c.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "main/code_021228f4.h"
 #include "main/code_021081f0.h"
+#include "main/code_020cd9f0.h"
 
 const u8 gFriendInfoButtonCellId[4] = {0x37, 0, 0, 0};
 const u8 gFriendDogCellIds[4] = {6, 7, 8, 0};

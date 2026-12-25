@@ -1,6 +1,6 @@
 #include "ov004/code_02163850.h"
 #include "ov004/dog_walk_road.h"
-#include "code_02007de4.h"
+#include "code_0200f8d0.h"
 #include "ov004/code_021643d4.h"
 
 void UpdateDogWalkPoopRightEndB(struct DogObject *dog) {

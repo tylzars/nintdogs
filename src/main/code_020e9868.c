@@ -8,16 +8,18 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020cd9f0.h"
 #include "main/code_020ce1d4.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020dedf8.h"
 #include "main/code_020e0524.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_0210531c.h"
 #include "main/data_02130fb0.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "main/data_021479ec.h"
+#include "main/code_020cab80.h"
+#include "main/code_020ff42c.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyNewItemText[2] = L"";

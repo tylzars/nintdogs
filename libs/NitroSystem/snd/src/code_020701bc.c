@@ -4,7 +4,7 @@
 #include "code_020c4fd4.h"
 #include "code_020c531c.h"
 #include "sound_lock_init_and_command_channel.h"
-#include "code_020701a0.h"
+#include "code_020701b0.h"
 #include "code_02070430.h"
 #include "code_02073674.h"
 

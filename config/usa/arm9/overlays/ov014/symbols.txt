@@ -5,5 +5,5 @@ InitEventMessageScreen kind:function(arm,size=0x258) addr:0x0215a4c4
 CreateEventMessageView3d kind:function(arm,size=0xd0) addr:0x0215a71c
 NopEventMessageCallback kind:function(arm,size=0x4) addr:0x0215a7ec
 gEventMessagePalette kind:data(any) addr:0x0215a800
-@1237 kind:data(any) addr:0x0215a820 local
+@1176 kind:data(any) addr:0x0215a820 local
 gEventMessageScreen kind:bss addr:0x0215a840

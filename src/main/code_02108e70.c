@@ -5,6 +5,7 @@
 #include "ov006/code_02160088.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020ee564.h"
+#include "main/code_020ec610.h"
 
 struct PanelHandlers gAgPointHandlers = {InitAgPoint,      AdvanceAgPoint,     SetupAgPointMain,  AdvanceAgPointMain,
                                          SetupAgPointOpen, AdvanceAgPointOpen, SetupAgPointClose, AdvanceAgPointClose};

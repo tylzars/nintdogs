@@ -3,6 +3,23 @@
 #include "code_02071e20.h"
 #include "model_set_and_texture_getters.h"
 
+#define DISPLAY_BG0_DEFAULT_PRIORITY 0
+#define DISPLAY_BG1_DEFAULT_PRIORITY 1
+#define DISPLAY_BG23_DEFAULT_PRIORITY 2
+#define BG23_MODE_TEXT 1
+#define BG23_MODE_AFFINE 2
+#define BG23_MODE_AFFINE_NO_CHAR_BASE 3
+#define BG23_MODE_256_BMP 4
+#define BG23_MODE_DC_BMP 5
+#define BG23_MODE_NONE 6
+#define BRIGHTNESS_FADE_FADED 0
+#define BRIGHTNESS_FADE_TO_CLEAR 1
+#define BRIGHTNESS_FADE_CLEAR 2
+#define BRIGHTNESS_FADE_TO_FADED 3
+#define BRIGHTNESS_LEVEL_CLEAR 0
+#define BRIGHTNESS_LEVEL_FADED 0x10
+#define DISPLAY_3D_CLEAR_COLOR 0x5000
+
 #define FRAME_CALLBACK_PREPARE 0
 #define FRAME_CALLBACK_FINISH 1
 #define FRAME_CALLBACK_AFTER_WAIT 2
@@ -123,71 +140,11 @@ struct G3xParams {
     /* 4 */ u8 pad_04[0x4];
 };
 
-extern struct FrameCallbacks gFrameCallbacks;
 extern NNSFndHeapHandle gFieldHeapCopy;
 extern struct DisplaySettings *gDisplaySettings;
 extern struct BrightnessFade gSubBrightnessFade;
 extern struct BrightnessFade gMainBrightnessFade;
 
-void NopFrameCallback(void);
-void InitDisplaySettingsDesc(struct DisplaySettingsDesc *desc);
-void SetMainLineBrightness(struct BrightnessFade *fade, s32 line);
-void SetSubLineBrightness(struct BrightnessFade *fade, s32 line);
-struct BrightnessFade *InitBrightnessFade(struct BrightnessFade *fade, s32 screen);
-void UpdateBrightnessFade(struct BrightnessFade *fade);
-void UpdateBrightnessWipe(struct BrightnessFade *fade);
-void StartBrightnessWipeToClear(struct BrightnessFade *fade);
-void StartBrightnessWipeToFaded(struct BrightnessFade *fade);
-void InitBrightnessFades(void);
-s32 WaitIrqAndTurnOnDisplays(void);
-void InitDisplayBgRecords(struct DisplayBgRecords *records, s32 bgMode);
-void InitDisplaySettings(struct DisplaySettings *settings, struct DisplaySettingsDesc *desc);
-struct DisplaySettings *CreateDisplaySettings(NNSFndHeapHandle heap, struct DisplaySettingsDesc *desc);
-void SetBg0Record(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize, s32 colorMode,
-                  s32 screenBase, s32 charBase, s32 extPaletteSlot);
-void SetBg1Record(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize, s32 colorMode,
-                  s32 screenBase, s32 charBase, s32 extPaletteSlot);
-void SetBg2RecordParams(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
-                        s32 colorModeOrOverflowMode, s32 screenBase, s32 charBase);
-void SetBg3RecordParams(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
-                        s32 colorModeOrOverflowMode, s32 screenBase, s32 charBase);
-void SetBg2RecordMode4(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
-                       s32 colorModeOrOverflowMode, s32 screenBase);
-void SetBg3RecordMode4(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
-                       s32 colorModeOrOverflowMode, s32 screenBase);
-void SetBg3RecordMode5(struct DisplayBgRecords *records, s32 priority, s32 mosaic, s32 screenSize,
-                       s32 colorModeOrOverflowMode, s32 screenBase);
-void SetG3xClearColor(struct DisplaySettings *settings, s32 clearColor);
-void SetG3xSwapBits(struct DisplaySettings *settings, s32 sortMode, s32 bufferMode);
-void SetSubObjVRamModeBmp(struct DisplaySettings *settings, s32 value);
-void SetMainObjVRamModeChar(struct DisplaySettings *settings, s32 value);
-void SetSubObjVRamModeChar(struct DisplaySettings *settings, s32 value);
-void ApplyBg2Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen);
-void ApplyBg3Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen);
-s32 InitDisplayFromSettings(struct DisplaySettings *settings);
-struct DisplaySettings **DisableAllBanksAndNullDisplaySettings(void);
-s32 RunFrames(s32 frameCount);
-s32 PrepareDisplayFrame(void);
-s32 FinishDisplayFrame(void);
-s32 RecordFrameTimes(void);
-s32 RecordFrameTimesNoCallback(void);
-s32 StartFadeToClear(s16 frameCount);
-s32 StartMainFadeToClear(s16 frameCount);
-s32 StartSubFadeToClear(s16 frameCount);
-void StartWipeToClear(void);
-void StartFadeToFadedNegative(s16 frameCount);
-void StartFadeToFadedPositive(s16 frameCount);
-void StartMainFadeToFadedPositive(s16 frameCount);
-void StartSubFadeToFadedPositive(s16 frameCount);
-void StartWipeToFaded(void);
-s32 RunFramesUntilFaded(void (*updateFunc)(), void (*afterFunc)());
-BOOL AreBrightnessFadesFaded(void);
-BOOL IsMainBrightnessFadeFaded(void);
-BOOL IsSubBrightnessFadeFaded(void);
-BOOL AreBrightnessFadesClear(void);
-BOOL IsMainBrightnessFadeClear(void);
-BOOL IsSubBrightnessFadeClear(void);
-void SetFrameCallback(s32 phase, void (*callback)());
 void AddBlockSizeIfInGroup(NNSFndList *block, s32 heap, struct HeapGroupSize *groupSize);
 NNSFndHeapHandle CreateExpHeapOverBlock(void *start, u32 size);
 void InitHeapAllocator(void *allocator, void *heap, s32 alignment);

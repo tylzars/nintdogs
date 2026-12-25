@@ -5,8 +5,6 @@
 #include "main/data_021314d4.h"
 
 struct FieldControl;
-struct DogSelectArgs;
-struct NetPartnerData;
 struct WalkModeWork;
 
 struct NetPlayModeWork {
@@ -88,22 +86,6 @@ struct WalkRun {
     /* 0008 */ struct WalkRoute mRoute;
 };
 
-extern struct WalkRun *gWalkRun;
-
-void UpdateWalkReturnFieldState(struct FieldControl *control);
-s32 RunWalk(struct DogSelectArgs *args);
-void ResetNetData(struct NetData *data);
-void BuildJoyTestNetData(struct NetData *data, s32 dogIndex);
-void BuildNetData(struct NetData *data, s32 dogIndex, struct ItemKey *item);
-struct DogSaveData *GetNetDataDog(struct NetData *data);
-struct ItemKey *GetNetDataItem(struct NetData *data);
-struct FriendProfile *GetNetDataOwnerProfile(struct NetData *data);
-u8 *GetNetDataMacAddress(struct NetData *data);
-void CopyNetDataVoice(struct VoiceClip *voice, struct NetData *data);
-void ResetNetPartnerData(struct NetPartnerData *partner);
-void NopNetPlayModeWork(void);
-void UpdateNetPlayModeWork(struct NetPlayModeWork *work);
-struct FieldModeWork *CreateNetPlayModeWork(NNSFndHeapHandle heap);
 u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 variant);
 void UpdateBathFieldState(struct FieldControl *control);
 void UpdateBrushingFieldState(struct FieldControl *control);

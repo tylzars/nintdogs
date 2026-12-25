@@ -6,15 +6,16 @@
 #include "code_02067ef8.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
-#include "code_020a7af4.h"
+#include "code_020a7ea0.h"
 #include "code_020a9624.h"
-#include "code_020af390.h"
+#include "code_020af930.h"
 #include "code_020aff08.h"
 #include "code_020b1bec.h"
 #include "main/code_0210d5dc.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a54c0.h"
 #include "code_020a60fc.h"
+#include "main/code_020dc074.h"
 
 struct BalloonBurstChances gBalloonBurstChances = {{0, 0x334, 0x802}};
 

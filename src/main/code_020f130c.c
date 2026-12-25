@@ -1,9 +1,9 @@
 #include "main/code_020f130c.h"
 #include "main/code_020f11f4.h"
 #include "code_02085c58.h"
-#include "main/code_020ca670.h"
+#include "main/code_020cab80.h"
 #include "main/code_020cad58.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f2664.h"
 

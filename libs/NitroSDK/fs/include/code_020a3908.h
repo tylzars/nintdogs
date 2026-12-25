@@ -36,22 +36,6 @@ struct TrickListConsoleView {
     /* 1dd4 */ s32 mDogIndex;
 };
 
-extern struct SceneHandlers gTrickListSceneHandlers;
-
-extern u16 gTrickListRowCellIds[];
-
-u16 *GetTrickListTagText(s32 tag, s32 occurrence);
-void PrintTrickListRow(s32 row, s32 entry);
-void InitTrickListScene(struct TrickListScene *scene);
-void NopUpdateTrickListScene(void);
-void SetupTrickListSceneMain(struct TrickListScene *scene);
-void UpdateTrickListSceneMain(struct TrickListScene *scene);
-void TrickListSceneBeforeTransfer(struct TrickListScene *scene);
-void NopTrickListSceneAfterTransfer(void);
-void SetupTrickListSceneEnter(void);
-void UpdateTrickListSceneEnter(void);
-void SetupTrickListSceneLeave(void);
-void UpdateTrickListSceneLeave(void);
 u16 *GetHotelSelectTagText(s32 tag, s32 occurrence);
 u16 *GetHotelSwapTagText(s32 tag, s32 occurrence);
 BOOL TryPickHomeDog(struct HotelSelectScene *scene, s32 rect);

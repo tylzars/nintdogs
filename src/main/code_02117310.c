@@ -6,7 +6,7 @@
 #include "code_0207e0d0.h"
 #include "code_02085c58.h"
 #include "code_020a7924.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d2aa8.h"
 #include "main/code_02115084.h"
 #include "main/code_02115c1c.h"
 #include "main/code_02116be0.h"
@@ -15,6 +15,7 @@
 #include "main/code_020fbc5c.h"
 #include "code_0208cc84.h"
 #include "main/code_020dc7dc.h"
+#include "code_0208c3e0.h"
 
 static inline s32 GetRecordSliderX(const struct RecordPlayer *player) {
     return player->mSpeedSliderX;

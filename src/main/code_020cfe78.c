@@ -1,7 +1,7 @@
 #include "code_02065134.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020d0928.h"
-#include "main/code_020d21e4.h"
+#include "main/code_020d25ac.h"
 #include "tick_counter_and_alarm_init.h"
 
 #define WIN_STREAK_MAX 0x63

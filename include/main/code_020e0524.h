@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "types.h"
 
 struct FieldControl;
 
@@ -22,12 +22,6 @@ struct KennelIntroTask {
     /* 24 */ s32 mUnk_24;
 };
 
-void UpdateKennelIntroTaps(struct KennelIntroTask *task);
-void UpdateKennelIntroTask(struct KennelIntroTask *task);
-struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap);
-void InitDiscDogCompeState(struct FieldControl *control);
-void RequestCurrentItemLoad(void);
-void UpdateDiscDogCompeState(struct FieldControl *control);
 void AddItemById(s32 itemId, s32 count);
 s32 ResetFieldItem(struct FieldControl *control);
 s32 ReturnItemServings(struct FieldControl *control);

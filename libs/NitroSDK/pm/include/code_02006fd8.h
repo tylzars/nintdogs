@@ -3,9 +3,11 @@
 #include "code_02071e20.h"
 #include "touch_panel_calibration_and_sampling.h"
 #include "real_time_clock_requests.h"
-#include "render_object_resources_2.h"
-#include "code_0207cf7c.h"
 #include "code_020861e0.h"
+
+#define CIRCLE_WIPE_LINE_COUNT 0xc0
+#define CIRCLE_WIPE_MAX_RADIUS 0xff000
+#define VRAM_TRANSFER_TASK_COUNT 0x30
 
 #define DOG_CAMERA_MODE3_HOLD 0
 #define DOG_CAMERA_MODE3_ITEM 1
@@ -785,32 +787,8 @@ struct ClockAndTouch {
     /* 3c */ TPData mTouch;
 };
 
-extern const s16 gDogEffectFrames7[8];
-extern const s16 gDogEffectFrames11[12];
-
-extern NNSGfdVramTransferTask *gVramTransferQueue;
-extern const s64 gMinNormalizeLengthSquared;
-extern struct CircleWipeState gSubCircleWipe;
-extern void (*const gLoadBgCharFunctions[])(void *, s32, u32);
 extern struct ClockAndTouch *gClockAndTouch;
 
-void SetGrowingWipeBrightness(struct CircleWipeState *wipe);
-void SetShrinkingWipeBrightness(struct CircleWipeState *wipe);
-void SetCircleWipeWindowLine(struct CircleWipeState *wipe, s32 line);
-void InitCircleWipe(struct CircleWipeState *wipe, BOOL useWindows);
-void InitSubCircleWipe(void);
-void UpdateGrowingCircleWipe(struct CircleWipeState *wipe);
-void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe);
-void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount);
-void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount);
-void StartGrowingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
-void StartShrinkingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
-NNSGfdVramTransferTask **CreateVramTransferQueue(NNSFndHeapHandle heap);
-NNSGfdVramTransferTask **ClearVramTransferQueuePointer(void);
-BOOL QueueResTexTransfer(NNSG3dResTex *tex);
-BOOL QueueResPlttTransfer(NNSG3dResTex *tex);
-struct SizedTextCanvas *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 heightTiles, s32 colorMode);
-s32 UploadTextCanvas(struct SizedTextCanvas *canvas, s32 tileX, s32 tileY);
 BOOL IsRtcDateValid(struct RTCDate *date);
 BOOL IsRtcTimeValid(struct RTCTime *time);
 void StoreRtcReading(RTCResult result, void *arg);

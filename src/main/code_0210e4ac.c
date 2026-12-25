@@ -8,14 +8,16 @@
 #include "code_020a5ee4.h"
 #include "code_020a60fc.h"
 #include "code_020a6ff8.h"
-#include "code_020a7af4.h"
-#include "code_020af390.h"
+#include "code_020a7ea0.h"
+#include "code_020af930.h"
 #include "main/code_020c8354.h"
 #include "main/code_0210d5dc.h"
 #include "main/code_0210f100.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
 #include "code_020748c0.h"
+#include "main/code_020dc074.h"
+#include "code_02080f80.h"
 
 s16 gBubbleBurstScale;
 struct BubbleBurstPos gBubbleBurstPos;

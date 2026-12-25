@@ -4,6 +4,14 @@
 
 struct FieldControl;
 
+#define NET_CONNECT_WORK_SEARCH 0x900
+#define NET_CONNECT_WORK_RECEIVED 0x901
+#define NET_CONNECT_WORK_GO_HOME 0x902
+#define NET_CONNECT_WORK_SAVING 0x903
+#define NET_CONNECT_WORK_FINISH 0x904
+#define BATH_OR_BRUSHING_WORK_RUNNING 0xb00
+#define WALK_WORK_RUNNING 0xc00
+
 struct BathOrBrushingModeWork {
     /* 00 */ u16 mKind;
     /* 02 */ u8 pad_02[0x2];
@@ -42,12 +50,6 @@ struct NetConnectModeWork {
 
 extern u16 gEmptyNetConnectText[];
 
-void UpdateWalkModeWork(struct WalkModeWork *work);
-struct FieldModeWork *CreateWalkModeWork(NNSFndHeapHandle heap);
-void NopBathOrBrushingModeWork(void);
-void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work);
-void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work);
-struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle heap, void *args);
 void UpdateNetConnectFieldState(struct FieldControl *control);
 void NopNetConnectModeWork(void);
 u16 *GetNetConnectMessageInsert(s32 tag, s32 variant);

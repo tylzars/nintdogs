@@ -1,5 +1,5 @@
 #include "code_02045fb4.h"
-#include "code_02007de4.h"
+#include "code_0200f8d0.h"
 #include "code_02006fd8.h"
 
 void UpdateDogStepBackOff(struct DogObject *dog) {

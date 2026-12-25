@@ -3,6 +3,7 @@
 #include "main/code_020208f4.h"
 #include "main/code_020e5be4.h"
 #include "main/code_020f83fc.h"
+#include "main/code_020f8b08.h"
 #include "main/code_020f8f04.h"
 #include "tick_counter_and_alarm_init.h"
 #include "main/code_020d6808.h"

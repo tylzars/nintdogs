@@ -10,7 +10,7 @@ gSkyMaterialName kind:data(any) addr:0x0215ab28
 gFieldViewerAxisNegY kind:data(any) addr:0x0215ab40
 gFieldViewerAxisNegX kind:data(any) addr:0x0215ab48
 gSkyAmbientColor kind:data(any) addr:0x0215ab50
-@3035 kind:data(any) addr:0x0215ab5c local
+@2741 kind:data(any) addr:0x0215ab5c local
 gFieldViewerFollowOffset kind:data(any) addr:0x0215ab68
 gFieldViewerEffectId kind:bss addr:0x0215ab80
 gFieldViewerFollowTarget kind:bss addr:0x0215ab84

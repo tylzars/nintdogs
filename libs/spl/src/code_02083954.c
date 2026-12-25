@@ -63,7 +63,8 @@ void SPLDraw_Billboard(struct SPLManager *mgr, ParticleInstance *ptcl) {
     G3_MultMtx43(&billboardMtx);
     particleColor = ptcl->mColor;
     emitterColor = mgr->mRenderStateEmitter->mColor;
-    reg_G3_COLOR = (u16) ((((particleColor & 0x1f) * (emitterColor & 0x1f)) >> 5) | ((((particleColor & 0x3e0) * (emitterColor & 0x3e0)) >> 15) << 5) |
+    reg_G3_COLOR = (u16) ((((particleColor & 0x1f) * (emitterColor & 0x1f)) >> 5) |
+                          ((((particleColor & 0x3e0) * (emitterColor & 0x3e0)) >> 15) << 5) |
                           ((((particleColor & 0x7c00) * (emitterColor & 0x7c00)) >> 25) << 10));
     SPLUtil_DrawXYPlane((u8) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mTexCoordUShift,
                         (u8) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mTexCoordVShift);

@@ -25,10 +25,6 @@ struct DogSelectRefusalMessage {
 
 extern struct DogSelectRefusalMessage gDogSelectRefusalMessages[];
 
-void NopCompeLogoTaskCallback(void);
-void EmitCompeLogoEffects(void);
-void UpdateCompeLogoTask(struct CompeLogoTask *task);
-struct CompeLogoTask *CreateCompeLogoTask(NNSFndHeapHandle heap);
 u16 *GetPickedDogNameInsert(s32 tag, s32 variant);
 s32 GetDogSelectRefusal(s32 dogSlot);
 void UpdateDogSelectPrompt(struct FieldControl *control);

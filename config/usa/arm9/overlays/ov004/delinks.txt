@@ -46,7 +46,12 @@ src/ov004/code_0216b424.c:
 // provisional: file name and boundaries
 src/ov004/code_0216c0c4.c:
     complete
-    .text       start:0x0216c0c4 end:0x0216caec
+    .text       start:0x0216c0c4 end:0x0216c22c
+
+// provisional: file name and boundaries
+src/ov004/code_0216c22c.c:
+    complete
+    .text       start:0x0216c22c end:0x0216caec
     .data       start:0x0216e32c end:0x0216e3a0
     .bss        start:0x0216e3c4 end:0x0216e3e0
 

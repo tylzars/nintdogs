@@ -10,6 +10,7 @@
 #include "data_0212941c.h"
 #include "data_0213cf48.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_0208c3e0.h"
 
 #define AMBIENT_STATUS_ON 0
 #define AMBIENT_STATUS_SANPO 1

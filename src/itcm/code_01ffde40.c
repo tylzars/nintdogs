@@ -1,6 +1,6 @@
 #include "itcm/code_01ffde40.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
+#include "code_02007344.h"
+#include "code_02006a20.h"
 #include "code_020676f4.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"

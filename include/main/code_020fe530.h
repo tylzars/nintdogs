@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "types.h"
 
 struct KeyboardScene;
 
@@ -25,18 +25,6 @@ struct ItemGroupScene {
 
 extern struct SceneHandlers gItemGroupSceneHandlers;
 
-BOOL IsConsoleHeapRecorded(void);
-NNSFndHeapHandle GetConsoleArchiveHeap(void);
-void InitItemGroupScene(struct ItemGroupScene *scene);
-void NopUpdateItemGroupScene(void);
-void SetupItemGroupSceneMain(struct ItemGroupScene *work);
-void UpdateItemGroupSceneMain(struct ItemGroupScene *work);
-void NopItemGroupSceneBeforeTransfer(void);
-void NopItemGroupSceneAfterTransfer(void);
-void SetupItemGroupSceneEnter(struct ItemGroupScene *work);
-void UpdateItemGroupSceneEnter(struct ItemGroupScene *work);
-void SetupItemGroupSceneLeave(struct ItemGroupScene *work);
-void UpdateItemGroupSceneLeave(void);
 void ResetKeyboardInput(void);
 s32 GetKeyboardResult(void);
 void SetKeyboardSizeKind(s32 sizeKind);

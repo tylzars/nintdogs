@@ -1,13 +1,13 @@
 #include "main/code_0211e344.h"
-#include "code_020033f8.h"
+#include "code_020039b8.h"
 #include "code_0200658c.h"
 #include "main/code_020208f4.h"
 #include "code_0208e824.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f8f04.h"
-#include "main/code_020fe530.h"
+#include "main/code_020f94a4.h"
+#include "main/code_020fea64.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_02102e30.h"
 #include "main/code_0211fa88.h"
@@ -17,6 +17,8 @@
 #include "main/code_020ee564.h"
 #include "vram_transfer_queue.h"
 #include "main/code_020c7e18.h"
+#include "main/code_020ec610.h"
+#include "main/code_020ff42c.h"
 
 #define OWNER_INFO_CHOICE_ICON 0
 #define OWNER_INFO_CHOICE_BIRTH 2

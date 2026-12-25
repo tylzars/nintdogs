@@ -2,11 +2,12 @@
 #include "main/code_020208f4.h"
 #include "code_02067ef8.h"
 #include "code_020a54c0.h"
-#include "code_020a7af4.h"
+#include "code_020a7ea0.h"
 #include "code_020a9624.h"
-#include "code_020af390.h"
+#include "code_020af930.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
+#include "main/code_020dc074.h"
 
 BOOL DoesAnyDogReact(void) {
     s16 dogSlot;

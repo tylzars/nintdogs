@@ -42,14 +42,6 @@ extern s32 gBacklightAtStart;
 extern struct SleepState *gSleepState;
 extern struct BlockExchange *gBlockExchange;
 
-void RunGame(void);
-void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size);
-s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange);
-void RequestBlockExchangeCancel(void);
-void UpdateBlockExchange(void);
-void ReleaseBlockExchange(void);
-void StartBlockExchange(void *data, s32 size);
-void NopFieldCallback(void);
 void CreateSleepState(NNSFndHeapHandle heap);
 void RunScreenOffLoop(void);
 void UpdateSleep(void);

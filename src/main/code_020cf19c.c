@@ -3,13 +3,14 @@
 #include "code_020a60fc.h"
 #include "main/code_020cce14.h"
 #include "main/code_020cd01c.h"
-#include "main/code_020ff1b4.h"
+#include "main/code_020ff42c.h"
 #include "reset_interrupts_halt_5.h"
 #include "tick_counter_and_alarm_init.h"
 #include "main/code_020d0928.h"
 #include "main/data_021479ec.h"
 #include "main/code_020208f4.h"
 #include "main/code_020fe530.h"
+#include "real_time_clock_requests.h"
 #define WALK_REST_SECONDS 0x708
 
 void KeepOnlyTrick(struct DogSaveData *dog, s32 keepIndex) {

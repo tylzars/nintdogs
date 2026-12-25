@@ -6,6 +6,7 @@
 #include "main/code_020d6808.h"
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020ec610.h"
 
 void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint) {
     NNSG2dBinaryFileHeader *rects;

@@ -3,8 +3,6 @@
 #include "code_020649cc.h"
 #include "code_0206dc00.h"
 
-struct WirelessLinkEvent;
-
 #define BT_STATE_READY 0
 #define BT_STATE_RUN 1
 #define BT_STATE_ERROR 2
@@ -51,32 +49,7 @@ struct RelayP2pWork {
 };
 
 extern const struct P2pParentPattern gP2pParentPatterns[];
-extern char *gBtStateNames[3];
-extern char *gRelayP2pStatusNames[6];
-extern struct RelayP2pWork *gRelayP2pWork;
-extern UserGameInfo gRelayUserGameInfo;
 
-extern u8 gRelayBlockUserId[32];
-extern s64 gRelayBlockRequestTick;
-extern BOOL gRelayAidReceiving[];
-
-void StopRelayP2p(void);
-void UpdateRelayP2p(void);
-BOOL IsRelayP2pHardwareOn(void);
-BOOL IsRelayP2pHardwareOff(void);
-s32 GetRelayP2pStatus(void);
-BOOL IsRelayPictActive(void);
-BOOL IsRelayP2pChild(void);
-BOOL StartRelayBlockTransfer(void);
-BOOL IsRelayTransferDone(void);
-void ReceiveRelayData(s32 aid, u8 *data, s32 size);
-void ReceiveRelayEvent(struct WirelessLinkEvent *event);
-BOOL ShouldAcceptRelayParent(void);
-void StartRelayPictTimer(void);
-void ReceiveRelayBlockMessage(WBTCommand *message);
-u8 PrintRelayParentData(u8 line);
-u8 PrintRelayChildData(u8 line);
-s32 PrintRelayP2pStatus(u8 line);
 void InitP2p(s32 *heap, ParentParameter *parentParam);
 void UpdateP2p(void);
 BOOL StartP2pHardware(void);

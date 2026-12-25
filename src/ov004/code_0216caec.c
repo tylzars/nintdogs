@@ -1,6 +1,6 @@
 #include "ov004/code_0216caec.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
+#include "code_02007344.h"
+#include "code_02009bc0.h"
 #include "code_02067c84.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
@@ -10,11 +10,13 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_02115084.h"
-#include "ov004/code_0216c0c4.h"
+#include "ov004/code_0216c22c.h"
 #include "main/code_020dc7dc.h"
 #include "ov004/code_0216d79c.h"
 #include "code_020748c0.h"
 #include "code_020a6ff8.h"
+#include "main/code_020dc074.h"
+#include "code_02006a20.h"
 
 static inline BOOL TryNormalizeLeadVec3(Vec3 *vec) {
     if (LENGTH_SQUARED(*vec) < gMinNormalizeLengthSquared) {

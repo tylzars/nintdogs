@@ -1,6 +1,7 @@
 #pragma once
 
 #include "code_02007de4.h"
+#include "code_02009bc0.h"
 #include "code_020142a4.h"
 
 struct DogObject;

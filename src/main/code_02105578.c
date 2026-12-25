@@ -1,5 +1,5 @@
 #include "main/code_02105578.h"
-#include "main/code_020f8f04.h"
+#include "main/code_020f94a4.h"
 #include "main/code_020ee564.h"
 
 void SetupHomeSceneLeave(struct HomeScene *home) {

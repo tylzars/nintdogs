@@ -5,6 +5,7 @@
 #include "main/code_02103240.h"
 #include "main/code_02107b64.h"
 #include "main/code_020ed274.h"
+#include "main/code_020ec610.h"
 
 struct PanelHandlers gDogShowJudgeHandlers = {
     InitDogShowJudge,      AdvanceDogShowJudge,     NopSetupDogShowJudgeMain,  NopAdvanceDogShowJudgeMain,
