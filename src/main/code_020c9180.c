@@ -1,6 +1,6 @@
 #include "main/code_020c9180.h"
 #include "code_020033f8.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "texture_ext_palette_sizes.h"
 #include "render_object_remove_anim.h"
 #include "render_object_add_anim.h"

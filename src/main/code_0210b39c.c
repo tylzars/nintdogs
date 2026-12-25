@@ -1,7 +1,7 @@
 #include "main/code_0210b39c.h"
 #include "resource_name_lookup.h"
 #include "code_020033f8.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "bounded_string_print.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_length_and_normalize.h"

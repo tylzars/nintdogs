@@ -1,7 +1,7 @@
 #include "particle_polygon_draw.h"
 #include "geometry_matrix_commands.h"
 #include "matrix_4x3_concat_multiply.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "particle_rotate_xyz.h"
 #include "particle_child_emission.h"
 #include "particle_rotate_y.h"

@@ -1,6 +1,6 @@
 #include "ov004/code_0216d79c.h"
 #include "resource_name_lookup.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "vector_length_and_normalize.h"
 #include "vector_add_subtract_dot.h"
 #include "fixed_arctangent_radians.h"

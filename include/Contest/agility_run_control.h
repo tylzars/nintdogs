@@ -1,8 +1,8 @@
 #pragma once
 
-#include "code_02007de4.h"
+#include "Dog/dog_particle_emitters.h"
 #include "code_02009bc0.h"
-#include "code_020142a4.h"
+#include "Dog/State/dog_state_pose_changes.h"
 
 struct DogObject;
 

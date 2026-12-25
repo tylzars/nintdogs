@@ -2,7 +2,7 @@
 #include "main/code_020cba04.h"
 #include "code_020033f8.h"
 #include "bounded_string_print.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 
 struct MessageFiles *gMessageFiles = NULL;
 // Message file names, by message file index.

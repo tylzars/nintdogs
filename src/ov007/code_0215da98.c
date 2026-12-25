@@ -4,7 +4,7 @@
 #include "character_data_unpack.h"
 #include "palette_block_lookup.h"
 #include "archive_file_address.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 #include "main/code_020ce1d4.h"
 #include "main/code_020ce6d0.h"
 #include "Contest/disc_end_panel.h"

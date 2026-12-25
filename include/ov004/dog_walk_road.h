@@ -1,10 +1,10 @@
 #pragma once
 
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "ov004/code_0216ae44.h"
+#include "Dog/Enter/dog_enter_walk_meet.h"
 #include "code_02006fd8.h"
 
 // Scrolls the road by the dog's walking speed (mEventValue) and moves the dog and its aim points with it

@@ -1,5 +1,5 @@
 #include "code_020039b8.h"
-#include "code_02099c68.h"
+#include "Dog/dog_slot_lookup.h"
 #include "code_020a3908.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"

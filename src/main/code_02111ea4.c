@@ -1,7 +1,7 @@
 #include "main/code_02111ea4.h"
 #include "code_020033f8.h"
 #include "code_02006fd8.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 #include "reset_texture_matrix_translate.h"
 
 const struct ColorBytes gEmissionColors[4] = {{15, 9, 18}, {22, 22, 21}, {15, 10, 10}, {23, 23, 21}};

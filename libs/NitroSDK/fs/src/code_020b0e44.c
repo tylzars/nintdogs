@@ -1,5 +1,5 @@
 #include "code_020b0e44.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "vector_length_and_normalize.h"
 #include "vector_add_subtract_dot.h"
 #include "code_020a6ff8.h"

@@ -1,7 +1,7 @@
 #include "code_020a7af4.h"
 #include "code_020033f8.h"
 #include "code_0200615c.h"
-#include "code_02007de4.h"
+#include "Dog/dog_particle_emitters.h"
 #include "code_02009bc0.h"
 #include "Camera/camera_spline_math.h"
 #include "main/code_020d8594.h"

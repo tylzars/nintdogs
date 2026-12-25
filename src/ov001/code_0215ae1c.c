@@ -14,7 +14,7 @@
 #include "palette_block_lookup.h"
 #include "layout_entry_getters.h"
 #include "frame_heap_state_record.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 #include "main/code_020f94a4.h"
 #include "uncompress_to_halfwords.h"
 

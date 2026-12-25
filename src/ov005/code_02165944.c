@@ -2,7 +2,7 @@
 #include "particle_child_scale_anim.h"
 #include "code_02080f80.h"
 #include "particle_draw_vram_alloc.h"
-#include "ov005/code_0215eb94.h"
+#include "Dog/dog_brush_rub_test.h"
 #include "ov005/code_02164b18.h"
 
 // Brushing raises the coat stat, twice as fast with the brush that suits the dog.

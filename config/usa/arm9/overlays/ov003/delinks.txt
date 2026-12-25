@@ -5,445 +5,445 @@
     .bss        start:0x02198860 end:0x02198860 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov003/code_0215a0a0_ov003.c:
+src/Dog/Enter/dog_enter_turning_mistake.c:
     complete
     .text       start:0x0215a0a0 end:0x0215abe4
 
 // provisional: file name and boundaries
-src/ov003/code_0215abe4.c:
+src/Dog/Enter/dog_enter_turning_failed.c:
     complete
     .text       start:0x0215abe4 end:0x0215b7e4
 
 // provisional: file name and boundaries
-src/ov003/code_0215b7e4.c:
+src/Dog/Enter/dog_enter_turning_unlearned.c:
     complete
     .text       start:0x0215b7e4 end:0x0215c368
 
 // provisional: file name and boundaries
-src/ov003/code_0215c368.c:
+src/Dog/Enter/dog_enter_turning_learned.c:
     complete
     .text       start:0x0215c368 end:0x0215cfe0
 
 // provisional: file name and boundaries
-src/ov003/code_0215cfe0.c:
+src/Dog/Enter/dog_enter_mistake_lying.c:
     complete
     .text       start:0x0215cfe0 end:0x0215dcb8
 
 // provisional: file name and boundaries
-src/ov003/code_0215dcb8.c:
+src/Dog/Enter/dog_enter_failed_asleep.c:
     complete
     .text       start:0x0215dcb8 end:0x0215e80c
 
 // provisional: file name and boundaries
-src/ov003/code_0215e80c.c:
+src/Dog/Enter/dog_enter_failed_lying.c:
     complete
     .text       start:0x0215e80c end:0x0215f448
 
 // provisional: file name and boundaries
-src/ov003/code_0215f448.c:
+src/Dog/Enter/dog_enter_failed_sitting.c:
     complete
     .text       start:0x0215f448 end:0x02160000
 
 // provisional: file name and boundaries
-src/ov003/code_02160000.c:
+src/Dog/Enter/dog_enter_unlearned_lying.c:
     complete
     .text       start:0x02160000 end:0x02160c50
 
 // provisional: file name and boundaries
-src/ov003/code_02160c50.c:
+src/Dog/Enter/dog_enter_unlearned_sitting.c:
     complete
     .text       start:0x02160c50 end:0x02161888
 
 // provisional: file name and boundaries
-src/ov003/code_02161888.c:
+src/Dog/Enter/dog_enter_lesson_learned.c:
     complete
     .text       start:0x02161888 end:0x021620f0
 
 // provisional: file name and boundaries
-src/ov003/code_021620f0.c:
+src/Dog/Enter/dog_enter_follow_item.c:
     complete
     .text       start:0x021620f0 end:0x02162568
 
 // provisional: file name and boundaries
-src/ov003/code_02162568.c:
+src/Dog/Enter/dog_enter_idle_circling.c:
     complete
     .text       start:0x02162568 end:0x021631ac
 
 // provisional: file name and boundaries
-src/ov003/code_021631ac.c:
+src/Dog/Enter/dog_enter_idle_acts.c:
     complete
     .text       start:0x021631ac end:0x021638fc
 
 // provisional: file name and boundaries
-src/ov003/code_021638fc.c:
+src/Dog/Enter/dog_enter_up_poses.c:
     complete
     .text       start:0x021638fc end:0x02163e74
 
 // provisional: file name and boundaries
-src/ov003/code_02163e74.c:
+src/Dog/Enter/dog_enter_watch_rise.c:
     complete
     .text       start:0x02163e74 end:0x0216446c
 
 // provisional: file name and boundaries
-src/ov003/code_0216446c.c:
+src/Dog/Enter/dog_enter_attend_return.c:
     complete
     .text       start:0x0216446c end:0x02164b34
 
 // provisional: file name and boundaries
-src/ov003/code_02164b34.c:
+src/Dog/Enter/dog_enter_attend_camera.c:
     complete
     .text       start:0x02164b34 end:0x0216579c
 
 // provisional: file name and boundaries
-src/ov003/code_0216579c.c:
+src/Dog/Enter/dog_enter_view_gait.c:
     complete
     .text       start:0x0216579c end:0x02165cd8
 
 // provisional: file name and boundaries
-src/ov003/code_02165cd8.c:
+src/Dog/Enter/dog_enter_roll_over.c:
     complete
     .text       start:0x02165cd8 end:0x0216647c
 
 // provisional: file name and boundaries
-src/ov003/code_0216647c.c:
+src/Dog/Enter/dog_enter_refusals.c:
     complete
     .text       start:0x0216647c end:0x02167154
 
 // provisional: file name and boundaries
-src/ov003/code_02167154.c:
+src/Dog/Enter/dog_enter_bow_tricks.c:
     complete
     .text       start:0x02167154 end:0x021678d0
 
 // provisional: file name and boundaries
-src/ov003/code_021678d0.c:
+src/Dog/Enter/dog_enter_foot_touch.c:
     complete
     .text       start:0x021678d0 end:0x02167dfc
 
 // provisional: file name and boundaries
-src/ov003/code_02167dfc.c:
+src/Dog/Enter/dog_enter_paw_touch.c:
     complete
     .text       start:0x02167dfc end:0x02168ad4
 
 // provisional: file name and boundaries
-src/ov003/code_02168ad4.c:
+src/Dog/Enter/dog_enter_necomane.c:
     complete
     .text       start:0x02168ad4 end:0x02169088
 
 // provisional: file name and boundaries
-src/ov003/code_02169088.c:
+src/Dog/Enter/dog_enter_ear_drag.c:
     complete
     .text       start:0x02169088 end:0x0216979c
 
 // provisional: file name and boundaries
-src/ov003/code_0216979c.c:
+src/Dog/Enter/dog_enter_head_shake.c:
     complete
     .text       start:0x0216979c end:0x02169cd8
 
 // provisional: file name and boundaries
-src/ov003/code_02169cd8.c:
+src/Dog/Enter/dog_enter_waist_touch.c:
     complete
     .text       start:0x02169cd8 end:0x0216a460
 
 // provisional: file name and boundaries
-src/ov003/code_0216a460.c:
+src/Dog/Enter/dog_enter_head_touch.c:
     complete
     .text       start:0x0216a460 end:0x0216ae78
 
 // provisional: file name and boundaries
-src/ov003/code_0216ae78.c:
+src/Dog/Enter/dog_enter_spot_return.c:
     complete
     .text       start:0x0216ae78 end:0x0216b108
 
 // provisional: file name and boundaries
-src/ov003/code_0216b108.c:
+src/Dog/Enter/dog_enter_settle_untouched.c:
     complete
     .text       start:0x0216b108 end:0x0216bcb0
 
 // provisional: file name and boundaries
-src/ov003/code_0216bcb0.c:
+src/Dog/dog_far_face_target.c:
     complete
     .text       start:0x0216bcb0 end:0x0216bda8
 
 // provisional: file name and boundaries
-src/ov003/code_0216bda8.c:
+src/Dog/Enter/dog_enter_bowl_rope.c:
     complete
     .text       start:0x0216bda8 end:0x0216ca10
 
 // provisional: file name and boundaries
-src/ov003/code_0216ca10.c:
+src/Dog/Enter/dog_enter_item_play.c:
     complete
     .text       start:0x0216ca10 end:0x0216d6cc
 
 // provisional: file name and boundaries
-src/ov003/code_0216d6cc.c:
+src/Dog/Enter/dog_enter_item_chase.c:
     complete
     .text       start:0x0216d6cc end:0x0216e3b0
 
 // provisional: file name and boundaries
-src/ov003/code_0216e3b0.c:
+src/Dog/Enter/dog_enter_item_fetch.c:
     complete
     .text       start:0x0216e3b0 end:0x0216e7fc
 
 // provisional: file name and boundaries
-src/ov003/code_0216e7fc.c:
+src/Dog/State/dog_state_turning_mistake.c:
     complete
     .text       start:0x0216e7fc end:0x0216f020
 
 // provisional: file name and boundaries
-src/ov003/code_0216f020.c:
+src/Dog/State/dog_state_turning_lesson.c:
     complete
     .text       start:0x0216f020 end:0x0216fc78
 
 // provisional: file name and boundaries
-src/ov003/code_0216fc78.c:
+src/Dog/State/dog_state_lesson_mistake.c:
     complete
     .text       start:0x0216fc78 end:0x02170938
 
 // provisional: file name and boundaries
-src/ov003/code_02170938.c:
+src/Dog/State/dog_state_lesson_failed.c:
     complete
     .text       start:0x02170938 end:0x02171588
 
 // provisional: file name and boundaries
-src/ov003/code_02171588.c:
+src/Dog/State/dog_state_lesson_unlearned.c:
     complete
     .text       start:0x02171588 end:0x02172200
 
 // provisional: file name and boundaries
-src/ov003/code_02172200.c:
+src/Dog/State/dog_state_lesson_learned.c:
     complete
     .text       start:0x02172200 end:0x02172e74
 
 // provisional: file name and boundaries
-src/ov003/code_02172e74.c:
+src/Dog/State/dog_state_after_lesson.c:
     complete
     .text       start:0x02172e74 end:0x02172ffc
 
 // provisional: file name and boundaries
-src/ov003/code_02172ffc.c:
+src/Dog/State/dog_state_follow_item.c:
     complete
     .text       start:0x02172ffc end:0x021734f8
 
 // provisional: file name and boundaries
-src/ov003/code_021734f8.c:
+src/Dog/dog_item_follow_walk.c:
     complete
     .text       start:0x021734f8 end:0x021742f0
     .data       start:0x021987e0 end:0x021987f0
 
 // provisional: file name and boundaries
-src/ov003/code_021742f0.c:
+src/Dog/State/dog_state_close_up.c:
     complete
     .text       start:0x021742f0 end:0x02175094
 
 // provisional: file name and boundaries
-src/ov003/code_02175094.c:
+src/Dog/State/dog_state_circling.c:
     complete
     .text       start:0x02175094 end:0x021756c4
 
 // provisional: file name and boundaries
-src/ov003/code_021756c4.c:
+src/Dog/State/dog_state_idle_acts.c:
     complete
     .text       start:0x021756c4 end:0x021783bc
 
 // provisional: file name and boundaries
-src/ov003/code_021783bc.c:
+src/Dog/State/dog_state_up_poses.c:
     complete
     .text       start:0x021783bc end:0x021794dc
 
 // provisional: file name and boundaries
-src/ov003/code_021794dc.c:
+src/Dog/State/dog_state_face_camera.c:
     complete
     .text       start:0x021794dc end:0x0217a190
 
 // provisional: file name and boundaries
-src/ov003/code_0217a190.c:
+src/Dog/State/dog_state_attend_camera.c:
     complete
     .text       start:0x0217a190 end:0x0217c158
 
 // provisional: file name and boundaries
-src/ov003/code_0217c158.c:
+src/Dog/State/dog_state_view_spot.c:
     complete
     .text       start:0x0217c158 end:0x0217cd3c
 
 // provisional: file name and boundaries
-src/ov003/code_0217cd3c.c:
+src/Dog/State/dog_state_view_gait.c:
     complete
     .text       start:0x0217cd3c end:0x0217cf38
 
 // provisional: file name and boundaries
-src/ov003/code_0217cf38.c:
+src/Dog/State/dog_state_roll_touch.c:
     complete
     .text       start:0x0217cf38 end:0x0217d608
 
 // provisional: file name and boundaries
-src/ov003/code_0217d608.c:
+src/Dog/State/dog_state_roll_over.c:
     complete
     .text       start:0x0217d608 end:0x0217e1b4
 
 // provisional: file name and boundaries
-src/ov003/code_0217e1b4.c:
+src/Dog/State/dog_state_spot_return.c:
     complete
     .text       start:0x0217e1b4 end:0x0217eddc
 
 // provisional: file name and boundaries
-src/ov003/code_0217eddc.c:
+src/Dog/State/dog_state_settle_lying.c:
     complete
     .text       start:0x0217eddc end:0x0217fa7c
 
 // provisional: file name and boundaries
-src/ov003/code_0217fa7c.c:
+src/Dog/State/dog_state_settle_sitting.c:
     complete
     .text       start:0x0217fa7c end:0x021805a8
 
 // provisional: file name and boundaries
-src/ov003/code_021805a8.c:
+src/Dog/State/dog_state_settle_down.c:
     complete
     .text       start:0x021805a8 end:0x02181254
 
 // provisional: file name and boundaries
-src/ov003/code_02181254.c:
+src/Dog/State/dog_state_settle_upright.c:
     complete
     .text       start:0x02181254 end:0x02181da0
 
 // provisional: file name and boundaries
-src/ov003/code_02181da0.c:
+src/Dog/State/dog_state_move_aside.c:
     complete
     .text       start:0x02181da0 end:0x0218227c
 
 // provisional: file name and boundaries
-src/ov003/code_0218227c.c:
+src/Dog/State/dog_state_refusals.c:
     complete
     .text       start:0x0218227c end:0x02182a64
 
 // provisional: file name and boundaries
-src/ov003/code_02182a64.c:
+src/Dog/State/dog_state_bite_refusal.c:
     complete
     .text       start:0x02182a64 end:0x021836e4
 
 // provisional: file name and boundaries
-src/ov003/code_021836e4.c:
+src/Dog/State/dog_state_handstand_turns.c:
     complete
     .text       start:0x021836e4 end:0x021843a8
 
 // provisional: file name and boundaries
-src/ov003/code_021843a8.c:
+src/Dog/State/dog_state_paw_held.c:
     complete
     .text       start:0x021843a8 end:0x02184f9c
 
 // provisional: file name and boundaries
-src/ov003/code_02184f9c.c:
+src/Dog/State/dog_state_give_paw.c:
     complete
     .text       start:0x02184f9c end:0x02185a20
 
 // provisional: file name and boundaries
-src/ov003/code_02185a20.c:
+src/Dog/State/dog_state_paw_tapped.c:
     complete
     .text       start:0x02185a20 end:0x02186680
 
 // provisional: file name and boundaries
-src/ov003/code_02186680.c:
+src/Dog/State/dog_state_ear_drag.c:
     complete
     .text       start:0x02186680 end:0x02187360
 
 // provisional: file name and boundaries
-src/ov003/code_02187360.c:
+src/Dog/State/dog_state_head_shake.c:
     complete
     .text       start:0x02187360 end:0x02187720
 
 // provisional: file name and boundaries
-src/ov003/code_02187720.c:
+src/Dog/State/dog_state_waist_touch.c:
     complete
     .text       start:0x02187720 end:0x02187f9c
 
 // provisional: file name and boundaries
-src/ov003/code_02187f9c.c:
+src/Dog/State/dog_state_head_touch.c:
     complete
     .text       start:0x02187f9c end:0x02188bb0
 
 // provisional: file name and boundaries
-src/ov003/code_02188bb0.c:
+src/Dog/State/dog_state_untouched.c:
     complete
     .text       start:0x02188bb0 end:0x02189794
     .data       start:0x021987f0 end:0x02198808
 
 // provisional: file name and boundaries
-src/ov003/code_02189794.c:
+src/Dog/dog_face_and_focus.c:
     complete
     .text       start:0x02189794 end:0x0218a244
 
 // provisional: file name and boundaries
-src/ov003/code_0218a244.c:
+src/Dog/Choice/dog_touch_state_choice.c:
     complete
     .text       start:0x0218a244 end:0x0218ac1c
 
 // provisional: file name and boundaries
-src/ov003/code_0218ac1c.c:
+src/Dog/Choice/dog_next_state_choice.c:
     complete
     .text       start:0x0218ac1c end:0x0218b5b8
 
 // provisional: file name and boundaries
-src/ov003/code_0218b5b8.c:
+src/Dog/Choice/dog_random_state_choice.c:
     complete
     .text       start:0x0218b5b8 end:0x0218bd5c
 
 // provisional: file name and boundaries
-src/ov003/code_0218bd5c.c:
+src/Dog/Choice/dog_kind_state_choice.c:
     complete
     .text       start:0x0218bd5c end:0x0218c400
 
 // provisional: file name and boundaries
-src/ov003/code_0218c400.c:
+src/Dog/Choice/dog_pose_end_choice.c:
     complete
     .text       start:0x0218c400 end:0x0218c7d0
 
 // provisional: file name and boundaries
-src/ov003/code_0218c7d0.c:
+src/Dog/State/dog_state_carry_trophy.c:
     complete
     .text       start:0x0218c7d0 end:0x0218c834
 
 // provisional: file name and boundaries
-src/ov003/code_0218c834.c:
+src/Dog/State/dog_state_piano_queue.c:
     complete
     .text       start:0x0218c834 end:0x0218d07c
     .data       start:0x02198808 end:0x02198860
 
 // provisional: file name and boundaries
-src/ov003/code_0218d07c.c:
+src/Dog/State/dog_state_rope_item.c:
     complete
     .text       start:0x0218d07c end:0x0218db30
 
 // provisional: file name and boundaries
-src/ov003/code_0218db30.c:
+src/Dog/State/dog_state_bowl.c:
     complete
     .text       start:0x0218db30 end:0x0218ebbc
 
 // provisional: file name and boundaries
-src/ov003/code_0218ebbc.c:
+src/Dog/State/dog_state_hold_item.c:
     complete
     .text       start:0x0218ebbc end:0x0218f848
 
 // provisional: file name and boundaries
-src/ov003/code_0218f848.c:
+src/Dog/State/dog_state_at_item.c:
     complete
     .text       start:0x0218f848 end:0x02191844
 
 // provisional: file name and boundaries
-src/ov003/code_02191844.c:
+src/Dog/State/dog_state_item_catch.c:
     complete
     .text       start:0x02191844 end:0x02193490
 
 // provisional: file name and boundaries
-src/ov003/code_02193490.c:
+src/Dog/State/dog_state_partner_tug.c:
     complete
     .text       start:0x02193490 end:0x02194774
 
 // provisional: file name and boundaries
-src/ov003/code_02194774.c:
+src/Dog/State/dog_state_item_chase.c:
     complete
     .text       start:0x02194774 end:0x02195e78
     .rodata     start:0x021987c0 end:0x021987d0
 
 // provisional: file name and boundaries
-src/ov003/code_02195e78.c:
+src/Dog/Choice/dog_item_state_choice.c:
     complete
     .text       start:0x02195e78 end:0x021987c0

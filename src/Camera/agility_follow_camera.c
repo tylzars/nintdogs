@@ -1,5 +1,5 @@
 #include "Camera/agility_follow_camera.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "vector_length_and_normalize.h"
 #include "code_020b23f4.h"
 #include "Camera/camera_editor_view.h"

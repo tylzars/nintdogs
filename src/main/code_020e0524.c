@@ -5,7 +5,7 @@
 #include "main/code_020df8dc.h"
 #include "main/code_020f94a4.h"
 #include "main/code_020ee564.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "code_020a60fc.h"
 
 void AddItemById(s32 itemId, s32 count) {

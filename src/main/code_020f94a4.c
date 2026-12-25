@@ -1,5 +1,5 @@
 #include "main/code_020f94a4.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f3ca0.h"
 #include "main/code_020fe530.h"

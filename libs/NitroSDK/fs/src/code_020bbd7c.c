@@ -1,6 +1,6 @@
 #include "code_020bbd7c.h"
 #include "code_020bbab0.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "Camera/field_camera_control.h"
 #include "code_020a60fc.h"
 #include "code_020a7af4.h"

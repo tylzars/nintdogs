@@ -1,7 +1,7 @@
 #include "code_0209b8b4.h"
 #include "code_020039b8.h"
 #include "code_02088dd0.h"
-#include "code_02099c68.h"
+#include "Dog/dog_slot_lookup.h"
 #include "code_0209be34.h"
 #include "code_0209d0ac.h"
 #include "main/code_020d2aa8.h"

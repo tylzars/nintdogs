@@ -1,7 +1,7 @@
 #include "main/code_0211789c.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "fixed_divide_and_inverse.h"
 #include "code_020a6ff8.h"
 #include "code_020a7924.h"

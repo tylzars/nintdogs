@@ -1,9 +1,9 @@
 #include "main/code_02106ae0.h"
 #include "code_02006a20.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020ce1d4.h"
 #include "main/code_020f94a4.h"
-#include "main/code_020c7e18.h"
+#include "Dog/dog_anim_buffer_pool.h"
 #include "main/code_020ee564.h"
 #include "main/code_020ff42c.h"
 

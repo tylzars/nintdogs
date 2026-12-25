@@ -1,5 +1,5 @@
 #include "ov005/code_02160250.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "particle_draw_vram_alloc.h"
 #include "ov005/code_0215ee78.h"
 #include "ov005/code_02160ecc.h"

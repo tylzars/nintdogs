@@ -1,6 +1,6 @@
 #include "main/code_020ed8a0.h"
 #include "code_020039b8.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020fea64.h"

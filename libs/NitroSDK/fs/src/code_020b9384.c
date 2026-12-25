@@ -1,6 +1,6 @@
 #include "code_02007344.h"
 #include "code_02006a20.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "vector_add_subtract_dot.h"
 #include "code_020b23f4.h"
 #include "code_020bafac.h"

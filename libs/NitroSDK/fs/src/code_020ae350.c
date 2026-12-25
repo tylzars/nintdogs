@@ -9,7 +9,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dc7dc.h"
 #include "global_camera_base_transform.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020dc074.h"
 #include "code_020a7924.h"
 

@@ -6,7 +6,7 @@
 #include "Camera/camera_editor.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 
 #define DISC_CAMERA_TIMER_UNSET -1
 #define DISC_CAMERA_TIMER_OFF -2

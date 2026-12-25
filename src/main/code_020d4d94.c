@@ -19,7 +19,7 @@
 #include "main/code_020d2aa8.h"
 #include "registers.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "code_02006fd8.h"
 
 struct BlockExchange *gBlockExchange;

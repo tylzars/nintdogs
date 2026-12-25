@@ -1,7 +1,7 @@
 #include "bounded_string_print.h"
 #include "archive_file_address.h"
 #include "mounted_archive_unmount.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 #include "main/code_020ee564.h"
 
 struct ClockStyle gClockStyles[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};

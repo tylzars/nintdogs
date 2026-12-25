@@ -5,10 +5,10 @@
 #include "Contest/agility_double_bar_hurdle.h"
 #include "Contest/agility_tunnel_obstacle.h"
 #include "code_020033f8.h"
-#include "code_02007de4.h"
+#include "Dog/dog_particle_emitters.h"
 #include "code_02009bc0.h"
-#include "code_020142a4.h"
-#include "main/code_020c78f4.h"
+#include "Dog/State/dog_state_pose_changes.h"
+#include "Dog/dog_archive_streaming.h"
 
 char *gAgilityArchiveName = "NAG";
 

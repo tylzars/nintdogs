@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Camera/field_camera_control.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 
 extern u16 gFieldCameraDebugSlot;
 

@@ -1,6 +1,6 @@
 #include "Contest/dog_show_trick_lists.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_particle_emitters.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020e5be4.h"
 #include "main/code_020f83fc.h"
 #include "Contest/dog_show_cues.h"

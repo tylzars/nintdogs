@@ -1,4 +1,4 @@
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020dc7dc.h"

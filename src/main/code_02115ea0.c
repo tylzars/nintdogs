@@ -1,5 +1,5 @@
 #include "main/code_02115ea0.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "layout_rect_hit_test.h"
 #include "code_02088dd0.h"
 #include "Camera/field_camera_control.h"

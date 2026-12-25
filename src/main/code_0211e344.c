@@ -1,7 +1,7 @@
 #include "main/code_0211e344.h"
 #include "code_020039b8.h"
 #include "code_0200658c.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "code_0208e824.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
@@ -16,7 +16,7 @@
 #include "layout_label_position.h"
 #include "main/code_020ee564.h"
 #include "vram_transfer_queue.h"
-#include "main/code_020c7e18.h"
+#include "Dog/dog_anim_buffer_pool.h"
 #include "main/code_020ec610.h"
 #include "main/code_020ff42c.h"
 

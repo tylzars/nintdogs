@@ -13,7 +13,7 @@
 #include "card_enable_and_result.h"
 #include "vector_add_subtract_dot.h"
 #include "file_archive_access.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 #include "main/code_020c9180.h"
 #include "main/code_020ce1d4.h"
 #include "main/code_020ce6d0.h"

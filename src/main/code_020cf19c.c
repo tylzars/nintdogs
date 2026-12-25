@@ -8,7 +8,7 @@
 #include "tick_counter_timer_reservation.h"
 #include "main/code_020d0928.h"
 #include "main/data_021479ec.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020fe530.h"
 #include "real_time_clock_requests.h"
 #define WALK_REST_SECONDS 0x708

@@ -4,7 +4,7 @@
 #include "code_02004270.h"
 #include "code_020039b8.h"
 #include "code_0200615c.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "code_020c089c.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020ce6d0.h"

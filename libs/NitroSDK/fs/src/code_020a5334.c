@@ -1,6 +1,6 @@
 #include "code_020a5334.h"
 #include "code_020a479c.h"
-#include "code_02099c68.h"
+#include "Dog/dog_slot_lookup.h"
 #include "main/code_020cd76c.h"
 #include "main/code_020f130c.h"
 #include "main/code_020f18dc.h"

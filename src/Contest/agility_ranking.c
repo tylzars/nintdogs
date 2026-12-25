@@ -1,6 +1,6 @@
 #include "Contest/agility_ranking.h"
 #include "code_020039b8.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
 #include "main/code_020d6808.h"

@@ -4,7 +4,7 @@
 #include "arctangent_index_of_ratio.h"
 #include "Camera/camera_view_compositions.h"
 #include "vector_distance.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 
 extern s32 gDogView8FovScaleKind1;
 extern s32 gDogView8TargetHeightScaleKind1;

@@ -1,7 +1,7 @@
 #include "Contest/agility_run_states.h"
 #include "main/code_020e5be4.h"
 #include "code_020033f8.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "code_0208e824.h"
 #include "main/code_020d5bfc.h"
 #include "main/code_020d6808.h"

@@ -1,5 +1,5 @@
 #include "ov005/code_02163980.h"
-#include "ov005/code_02163474.h"
+#include "Dog/Enter/dog_enter_brushing.h"
 #include "code_020033f8.h"
 #include "code_020a6ff8.h"
 #include "code_020a7ea0.h"

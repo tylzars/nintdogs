@@ -1,5 +1,5 @@
-#include "code_02091bb8.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_sound_reactions.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "bounded_string_print.h"
 #include "file_open_read_and_seek.h"
 #include "code_02094d9c.h"

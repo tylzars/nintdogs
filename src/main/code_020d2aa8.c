@@ -2,7 +2,7 @@
 #include "code_020033f8.h"
 #include "bounded_string_print.h"
 #include "archive_file_address.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 #include "ov000/code_0215a0a0_ov000.h"
 #include "ov001/code_0215a0a0_ov001.h"
 #include "ov002/code_0215a0a0_ov002.h"

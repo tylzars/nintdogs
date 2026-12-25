@@ -4,7 +4,7 @@
 #include "code_0200658c.h"
 #include "code_02097004.h"
 #include "code_02094d9c.h"
-#include "code_02099c68.h"
+#include "Dog/dog_slot_lookup.h"
 
 #define MIC_RECOGNIZER_WORK_SIZE 0xe800
 #define MIC_INPUT_TIMER_FRAMES 0xa

@@ -4,8 +4,8 @@
 #include "vector_add_subtract_dot.h"
 #include "fixed_divide_and_inverse.h"
 #include "sin_cos_table.h"
-#include "main/code_020208f4.h"
-#include "code_02007de4.h"
+#include "Dog/dog_manager_and_behavior.h"
+#include "Dog/dog_particle_emitters.h"
 
 // The pointers are still offsets from the start of the data when first loaded.
 void SetMapToolData(void *data) {

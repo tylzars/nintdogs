@@ -1,8 +1,8 @@
 #include "main/code_020d21e4.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "mac_address_getter.h"
 #include "owner_info_getter.h"
-#include "main/data_02130384.h"
+#include "Dog/dog_breed_table.h"
 #include "main/code_020ce6d0.h"
 #include "code_02006fd8.h"
 

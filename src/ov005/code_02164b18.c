@@ -3,7 +3,7 @@
 #include "code_020a6ff8.h"
 #include "code_020a7ea0.h"
 #include "itcm/code_01ff8058.h"
-#include "ov005/code_0215eb94.h"
+#include "Dog/dog_brush_rub_test.h"
 #include "ov005/code_02165944.h"
 #include "code_020b23f4.h"
 #include "vector_distance.h"

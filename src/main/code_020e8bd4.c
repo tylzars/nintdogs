@@ -7,10 +7,10 @@
 #include "main/code_020f94a4.h"
 #include "main/code_0210a4f4.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "main/data_02131330.h"
+#include "Dog/npc_dog_table.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 
 u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
     u16 *text;

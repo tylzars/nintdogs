@@ -3,7 +3,7 @@
 #include "code_0200658c.h"
 #include "code_02006a20.h"
 #include "code_02009bc0.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "matrix_4x3_translate.h"
 #include "vector_length_and_normalize.h"
 #include "vector_cross_product.h"

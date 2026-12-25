@@ -1,13 +1,13 @@
 #include "ov011/code_0215ad84.h"
 #include "code_0200615c.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "matrix_4x3_concat_multiply.h"
 #include "itcm/code_01ffde40.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 #include "ov011/code_0215a0a0_ov011.h"
 #include "sin_cos_table.h"
 #include "itcm/code_01ffe698.h"
-#include "main/code_020c7e18.h"
+#include "Dog/dog_anim_buffer_pool.h"
 
 struct DogViewer *gDogViewer;
 

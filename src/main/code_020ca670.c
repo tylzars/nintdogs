@@ -1,5 +1,5 @@
 #include "code_020033f8.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "draw_command_search.h"
 #include "all_materials_set.h"
 #include "material_poly_attr_mask.h"

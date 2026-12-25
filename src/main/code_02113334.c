@@ -11,7 +11,7 @@
 #include "main/code_021143e8.h"
 #include "main/code_02113760.h"
 #include "main/code_0211194c.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "code_020b23f4.h"
 
 void UpdatePianoItemSound(struct ItemObject *item) {

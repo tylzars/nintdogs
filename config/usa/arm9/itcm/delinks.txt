@@ -12,7 +12,7 @@ src/itcm/code_01ff8058.c:
     .text       start:0x01ff8058 end:0x01ff8a30
 
 // provisional: file name and boundaries
-src/itcm/code_01ff8a30.c:
+src/Dog/dog_tail_tip_joint.c:
     complete
     .text       start:0x01ff8a30 end:0x01ff8aa0
 

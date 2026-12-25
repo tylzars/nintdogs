@@ -10,7 +10,7 @@
 #include "archive_file_address.h"
 #include "mounted_archive_unmount.h"
 #include "main/code_020c6858.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "character_data_unpack.h"

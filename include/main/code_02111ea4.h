@@ -1,9 +1,9 @@
 #pragma once
 
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "code_0208e824.h"
 #include "particle_manager.h"
-#include "code_02007de4.h"
+#include "Dog/dog_particle_emitters.h"
 
 #define TIME_OF_DAY_MORNING 0
 #define TIME_OF_DAY_DAY 1

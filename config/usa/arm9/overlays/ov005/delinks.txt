@@ -5,47 +5,47 @@
     .bss        start:0x02165fa0 end:0x02165fc0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov005/code_0215a0a0_ov005.c:
+src/Dog/State/dog_state_bath_shower.c:
     complete
     .text       start:0x0215a0a0 end:0x0215ad5c
 
 // provisional: file name and boundaries
-src/ov005/code_0215ad5c.c:
+src/Dog/State/dog_state_bath_wait.c:
     complete
     .text       start:0x0215ad5c end:0x0215b870
 
 // provisional: file name and boundaries
-src/ov005/code_0215b870_ov005.c:
+src/Dog/dog_shower_touch_track.c:
     complete
     .text       start:0x0215b870 end:0x0215bc8c
 
 // provisional: file name and boundaries
-src/ov005/code_0215bc8c.c:
+src/Dog/Choice/dog_bath_state_choice.c:
     complete
     .text       start:0x0215bc8c end:0x0215c670
 
 // provisional: file name and boundaries
-src/ov005/code_0215c670.c:
+src/Dog/State/dog_state_brush_ear.c:
     complete
     .text       start:0x0215c670 end:0x0215ce94
 
 // provisional: file name and boundaries
-src/ov005/code_0215ce94.c:
+src/Dog/State/dog_state_brush_strokes.c:
     complete
     .text       start:0x0215ce94 end:0x0215db2c
 
 // provisional: file name and boundaries
-src/ov005/code_0215db2c.c:
+src/Dog/State/dog_state_brush_sit.c:
     complete
     .text       start:0x0215db2c end:0x0215e51c
 
 // provisional: file name and boundaries
-src/ov005/code_0215e51c.c:
+src/Dog/Choice/dog_brush_state_choice.c:
     complete
     .text       start:0x0215e51c end:0x0215eb94
 
 // provisional: file name and boundaries
-src/ov005/code_0215eb94.c:
+src/Dog/dog_brush_rub_test.c:
     complete
     .text       start:0x0215eb94 end:0x0215ee78
 
@@ -86,12 +86,12 @@ src/ov005/code_021627bc.c:
     .data       start:0x02165ec4 end:0x02165f10
 
 // provisional: file name and boundaries
-src/ov005/code_02162f74.c:
+src/Dog/Enter/dog_enter_bath_wash.c:
     complete
     .text       start:0x02162f74 end:0x02163474
 
 // provisional: file name and boundaries
-src/ov005/code_02163474.c:
+src/Dog/Enter/dog_enter_brushing.c:
     complete
     .text       start:0x02163474 end:0x02163980
 

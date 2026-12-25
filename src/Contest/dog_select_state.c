@@ -8,7 +8,7 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020d6808.h"
 #include "main/code_020ee564.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 
 struct DogSelectRefusalMessage gDogSelectRefusalMessages[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x453, 0},
                                                                {0x451, 1}, {0x451, 2}, {0x451, 3}};

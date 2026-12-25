@@ -5,22 +5,22 @@
     .bss        start:0x021640c0 end:0x02164280 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov006/code_0215a0a0_ov006.c:
+src/Dog/State/dog_state_agility_wander.c:
     complete
     .text       start:0x0215a0a0 end:0x0215a8e8
 
 // provisional: file name and boundaries
-src/ov006/code_0215a8e8.c:
+src/Dog/State/dog_state_agility_weave.c:
     complete
     .text       start:0x0215a8e8 end:0x0215b404
 
 // provisional: file name and boundaries
-src/ov006/code_0215b404.c:
+src/Dog/State/dog_state_seesaw_wait.c:
     complete
     .text       start:0x0215b404 end:0x0215b438
 
 // provisional: file name and boundaries
-src/ov006/code_0215b438.c:
+src/Dog/State/dog_state_seesaw_cross.c:
     complete
     .text       start:0x0215b438 end:0x0215c4a4
 
@@ -87,11 +87,11 @@ src/Contest/agility_course_map.c:
     .data       start:0x02164024 end:0x021640c0
 
 // provisional: file name and boundaries
-src/ov006/code_02163600.c:
+src/Dog/Enter/dog_enter_agility_run.c:
     complete
     .text       start:0x02163600 end:0x02163830
 
 // provisional: file name and boundaries
-src/ov006/code_02163830.c:
+src/Dog/Enter/dog_enter_agility.c:
     complete
     .text       start:0x02163830 end:0x02163d5c

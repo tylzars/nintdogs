@@ -3,7 +3,7 @@
 #include "code_02088dd0.h"
 #include "code_0208e824.h"
 #include "code_02098c60.h"
-#include "main/code_020920d4.h"
+#include "Dog/dog_music_cue_reactions.h"
 #include "card_rom_backup_access.h"
 #include "data_0213cf48.h"
 #include "main/code_020dc7dc.h"

@@ -3,7 +3,7 @@
 #include "Contest/disc_contest_results.h"
 #include "Contest/agility_ranking.h"
 #include "tick_counter_timer_reservation.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 
 static inline s32 PickRandomBit(s32 *seed) {
     s32 next;

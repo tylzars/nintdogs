@@ -24,7 +24,7 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020d44f4.h"
 #include "code_020c089c.h"
-#include "main/code_020c7e18.h"
+#include "Dog/dog_anim_buffer_pool.h"
 #include "main/code_020e5984.h"
 #include "main/code_020e7b6c.h"
 #include "main/code_020e8aac.h"

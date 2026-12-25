@@ -10,7 +10,7 @@
 #include "character_data_unpack.h"
 #include "archive_file_address.h"
 #include "blend_brightness_change.h"
-#include "main/code_020c78f4.h"
+#include "Dog/dog_archive_streaming.h"
 #include "main/code_020d2d84.h"
 #include "registers.h"
 #include "background_character_loading.h"

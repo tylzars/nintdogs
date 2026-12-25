@@ -2,7 +2,7 @@
 #include "main/code_020e807c.h"
 #include "code_020033f8.h"
 #include "code_020039b8.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020cf19c.h"

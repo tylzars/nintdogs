@@ -6,7 +6,7 @@
 #include "main/code_020ff0dc.h"
 #include "main/code_02106ae0.h"
 #include "main/code_021074c4.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020ee564.h"
 #include "layout_label_position.h"
 #include "main/code_020ec610.h"

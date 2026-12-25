@@ -5,7 +5,7 @@
 #include "main/code_020ed8a0.h"
 #include "main/code_0211c830.h"
 #include "main/code_0211e344.h"
-#include "ov004/code_0216279c.h"
+#include "Dog/State/dog_state_pull_kick.h"
 #include "main/code_020ee564.h"
 #include "main/code_020d8594.h"
 #include "main/code_0211b514.h"

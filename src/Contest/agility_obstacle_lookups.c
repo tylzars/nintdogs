@@ -1,7 +1,7 @@
 #include "Contest/agility_obstacle_lookups.h"
-#include "code_02007de4.h"
+#include "Dog/dog_particle_emitters.h"
 #include "code_02009bc0.h"
-#include "main/code_020208f4.h"
+#include "Dog/dog_manager_and_behavior.h"
 #include "particle_child_scale_anim.h"
 #include "code_02080f80.h"
 

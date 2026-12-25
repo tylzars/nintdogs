@@ -6,7 +6,7 @@
 #include "code_0208cc84.h"
 #include "Camera/field_camera_creation.h"
 #include "itcm/code_01ff8058.h"
-#include "ov005/code_0215c670.h"
+#include "Dog/State/dog_state_brush_ear.h"
 #include "ov005/code_0215ee78.h"
 #include "ov005/code_0215ef18.h"
 #include "ov005/code_0215f638.h"
