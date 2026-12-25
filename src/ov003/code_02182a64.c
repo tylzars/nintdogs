@@ -129,7 +129,7 @@ void func_ov003_02183028(struct DogObject *a0) {
 }
 
 void func_ov003_0218301c(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+    UpdateDogState563(a0);
 }
 
 void func_ov003_02182f90(struct DogObject *a0) {
@@ -179,7 +179,7 @@ s32 func_ov003_02182bf8(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (a4 == 0) {
         return 0;
     }
-    func_ov003_0218c400(a0, a1);
+    SetDogPoseEndState(a0, a1);
     return 1;
 }
 

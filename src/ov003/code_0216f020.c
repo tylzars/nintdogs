@@ -16,7 +16,7 @@ static inline void func_ov003_0216fbf8_inline2(struct DogObject *a0, s32 a1) {
         func_0203e5e8(a0, 0x438);
         return;
     }
-    func_ov003_0218c400(a0, a1);
+    SetDogPoseEndState(a0, a1);
 }
 
 static inline void func_ov003_0216f2f4_inline(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {

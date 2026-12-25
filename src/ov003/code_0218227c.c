@@ -16,35 +16,35 @@ void func_ov003_02182a2c(struct DogObject *a0) {
 }
 
 void func_ov003_02182a20(struct DogObject *a0) {
-    func_ov003_02180990(a0);
+    UpdateDogState559(a0);
 }
 
 void func_ov003_02182a14(struct DogObject *a0) {
-    func_ov003_0218079c(a0);
+    UpdateDogState560(a0);
 }
 
 void func_ov003_02182a08(struct DogObject *a0) {
-    func_ov003_021805a8(a0);
+    UpdateDogState561(a0);
 }
 
 void func_ov003_021829fc(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+    UpdateDogState563(a0);
 }
 
 void func_ov003_021829f0(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+    UpdateDogState563(a0);
 }
 
 void func_ov003_021829e4(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+    UpdateDogState563(a0);
 }
 
 void func_ov003_021829d8(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+    UpdateDogState563(a0);
 }
 
 void func_ov003_021829cc(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+    UpdateDogState563(a0);
 }
 
 void func_ov003_02182974(struct DogObject *a0) {

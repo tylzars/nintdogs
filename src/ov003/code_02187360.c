@@ -83,7 +83,7 @@ void func_ov003_02187540(struct DogObject *a0) {
 }
 
 void func_ov003_02187534(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+    UpdateDogState563(a0);
 }
 
 void func_ov003_02187510(struct DogObject *a0) {
@@ -141,7 +141,7 @@ void func_ov003_021873ec(struct DogObject *a0) {
 }
 
 void func_ov003_021873e0(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+    UpdateDogState563(a0);
 }
 
 void func_ov003_021873a0(struct DogObject *a0) {

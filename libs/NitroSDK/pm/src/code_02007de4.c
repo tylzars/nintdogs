@@ -122,7 +122,7 @@ static inline s32 func_02013a6c_inline(struct DogObject *a0) {
     }
     a0->mCounters.mUnk_04 = 0;
     func_02027f30(a0, 2, 0);
-    func_ov003_0218c730(a0);
+    SetDogStateByConditionKind(a0);
     return 1;
 }
 
@@ -1590,7 +1590,7 @@ void func_0200ed1c(struct DogObject *a0) {
     if (v10 && func_0202f818(a0) != 0) {
         return;
     }
-    if (v11 != 0 && func_ov003_0218a5a4(a0, 0) != 0) {
+    if (v11 != 0 && SetDogStateByFacing(a0, 0) != 0) {
         return;
     }
     func_0202fa6c(a0, 0);

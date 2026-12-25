@@ -7,268 +7,280 @@
 #include "code_020a54c0.h"
 #include "registers.h"
 
-s32 func_ov003_0218a6e4(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
-    Vec3 b60;
-    Vec3 b72;
+BOOL SetDogStateByTouchSide(struct DogObject *dog) {
+    s32 conditionKind;
+    s32 kind;
+    s32 offsetXKind2;
+    s32 sideXKind2;
+    s32 offsetZKind2;
+    s32 sideZKind2;
+    s32 offsetXKind0;
+    s32 sideXKind0;
+    s32 offsetZKind0;
+    s32 sideZKind0;
+    s32 offsetXCondition1;
+    s32 sideXCondition1;
+    s32 offsetZCondition1;
+    s32 sideZCondition1;
+    s32 offsetXCondition2;
+    s32 sideXCondition2;
+    s32 offsetZCondition2;
+    s32 sideZCondition2;
+    s32 offsetXCondition3;
+    s32 sideXCondition3;
+    s32 offsetZCondition3;
+    s32 sideZCondition3;
+    s32 offsetXCondition4;
+    s32 sideXCondition4;
+    s32 offsetZCondition4;
+    s32 sideZCondition4;
+    s32 offsetXCondition5;
+    s32 sideXCondition5;
+    s32 offsetZCondition5;
+    s32 sideZCondition5;
+    Vec3 touchPosKind2;
+    Vec3 touchPosKind0;
+    Vec3 touchPosCondition1;
+    Vec3 touchPosCondition2;
+    Vec3 touchPosCondition3;
+    Vec3 touchPosCondition4;
+    Vec3 touchPosCondition5;
 
-    v1 = a0->mConditionKind;
-    switch (v1) {
+    conditionKind = dog->mConditionKind;
+    switch (conditionKind) {
         case 0:
-            v2 = a0->mUnk_8e;
-            switch (v2) {
+            kind = dog->mUnk_8e;
+            switch (kind) {
                 case 2:
                 case 3:
                 case 4:
-                    b0 = data_02159e94->mUnk_9c;
-                    v3 = b0.x - a0->mPos.x;
-                    v4 = a0->mSideAxis.x;
-                    v5 = b0.z - a0->mPos.z;
-                    v6 = a0->mSideAxis.z;
-                    if (MUL_FIXED12_ROUNDED(v3, v4) + MUL_FIXED12_ROUNDED(v5, v6) > 0) {
-                        func_0203e5e8(a0, 0x37a);
-                        return 1;
+                    touchPosKind2 = data_02159e94->mUnk_9c;
+                    offsetXKind2 = touchPosKind2.x - dog->mPos.x;
+                    sideXKind2 = dog->mSideAxis.x;
+                    offsetZKind2 = touchPosKind2.z - dog->mPos.z;
+                    sideZKind2 = dog->mSideAxis.z;
+                    if (MUL_FIXED12_ROUNDED(offsetXKind2, sideXKind2) + MUL_FIXED12_ROUNDED(offsetZKind2, sideZKind2) >
+                        0) {
+                        func_0203e5e8(dog, 0x37a);
+                        return TRUE;
                     }
-                    func_0203e5e8(a0, 0x37b);
-                    return 1;
+                    func_0203e5e8(dog, 0x37b);
+                    return TRUE;
                 case 0:
                 case 1:
-                    b12 = data_02159e94->mUnk_9c;
-                    v7 = b12.x - a0->mPos.x;
-                    v8 = a0->mSideAxis.x;
-                    v9 = b12.z - a0->mPos.z;
-                    v10 = a0->mSideAxis.z;
-                    if (MUL_FIXED12_ROUNDED(v7, v8) + MUL_FIXED12_ROUNDED(v9, v10) > 0) {
-                        func_0203e5e8(a0, 0x378);
-                        return 1;
+                    touchPosKind0 = data_02159e94->mUnk_9c;
+                    offsetXKind0 = touchPosKind0.x - dog->mPos.x;
+                    sideXKind0 = dog->mSideAxis.x;
+                    offsetZKind0 = touchPosKind0.z - dog->mPos.z;
+                    sideZKind0 = dog->mSideAxis.z;
+                    if (MUL_FIXED12_ROUNDED(offsetXKind0, sideXKind0) + MUL_FIXED12_ROUNDED(offsetZKind0, sideZKind0) >
+                        0) {
+                        func_0203e5e8(dog, 0x378);
+                        return TRUE;
                     }
-                    func_0203e5e8(a0, 0x379);
-                    return 1;
+                    func_0203e5e8(dog, 0x379);
+                    return TRUE;
                 default:
-                    return 0;
+                    return FALSE;
             }
         case 1:
-            b24 = data_02159e94->mUnk_9c;
-            v11 = b24.x - a0->mPos.x;
-            v12 = a0->mSideAxis.x;
-            v13 = b24.z - a0->mPos.z;
-            v14 = a0->mSideAxis.z;
-            if (MUL_FIXED12_ROUNDED(v11, v12) + MUL_FIXED12_ROUNDED(v13, v14) > 0) {
-                func_0203e5e8(a0, 0x378);
-                return 1;
+            touchPosCondition1 = data_02159e94->mUnk_9c;
+            offsetXCondition1 = touchPosCondition1.x - dog->mPos.x;
+            sideXCondition1 = dog->mSideAxis.x;
+            offsetZCondition1 = touchPosCondition1.z - dog->mPos.z;
+            sideZCondition1 = dog->mSideAxis.z;
+            if (MUL_FIXED12_ROUNDED(offsetXCondition1, sideXCondition1) +
+                    MUL_FIXED12_ROUNDED(offsetZCondition1, sideZCondition1) >
+                0) {
+                func_0203e5e8(dog, 0x378);
+                return TRUE;
             }
-            func_0203e5e8(a0, 0x379);
-            return 1;
+            func_0203e5e8(dog, 0x379);
+            return TRUE;
         case 2:
-            b36 = data_02159e94->mUnk_9c;
-            v15 = b36.x - a0->mPos.x;
-            v16 = a0->mSideAxis.x;
-            v17 = b36.z - a0->mPos.z;
-            v18 = a0->mSideAxis.z;
-            if (MUL_FIXED12_ROUNDED(v15, v16) + MUL_FIXED12_ROUNDED(v17, v18) > 0) {
-                func_0203e5e8(a0, 0x37a);
-                return 1;
+            touchPosCondition2 = data_02159e94->mUnk_9c;
+            offsetXCondition2 = touchPosCondition2.x - dog->mPos.x;
+            sideXCondition2 = dog->mSideAxis.x;
+            offsetZCondition2 = touchPosCondition2.z - dog->mPos.z;
+            sideZCondition2 = dog->mSideAxis.z;
+            if (MUL_FIXED12_ROUNDED(offsetXCondition2, sideXCondition2) +
+                    MUL_FIXED12_ROUNDED(offsetZCondition2, sideZCondition2) >
+                0) {
+                func_0203e5e8(dog, 0x37a);
+                return TRUE;
             }
-            func_0203e5e8(a0, 0x37b);
-            return 1;
+            func_0203e5e8(dog, 0x37b);
+            return TRUE;
         case 3:
-            b48 = data_02159e94->mUnk_9c;
-            v19 = b48.x - a0->mPos.x;
-            v20 = a0->mSideAxis.x;
-            v21 = b48.z - a0->mPos.z;
-            v22 = a0->mSideAxis.z;
-            if (MUL_FIXED12_ROUNDED(v19, v20) + MUL_FIXED12_ROUNDED(v21, v22) > 0) {
-                func_0203e5e8(a0, 0x37a);
-                return 1;
+            touchPosCondition3 = data_02159e94->mUnk_9c;
+            offsetXCondition3 = touchPosCondition3.x - dog->mPos.x;
+            sideXCondition3 = dog->mSideAxis.x;
+            offsetZCondition3 = touchPosCondition3.z - dog->mPos.z;
+            sideZCondition3 = dog->mSideAxis.z;
+            if (MUL_FIXED12_ROUNDED(offsetXCondition3, sideXCondition3) +
+                    MUL_FIXED12_ROUNDED(offsetZCondition3, sideZCondition3) >
+                0) {
+                func_0203e5e8(dog, 0x37a);
+                return TRUE;
             }
-            func_0203e5e8(a0, 0x37b);
-            return 1;
+            func_0203e5e8(dog, 0x37b);
+            return TRUE;
         case 4:
-            b60 = data_02159e94->mUnk_9c;
-            v23 = b60.x - a0->mPos.x;
-            v24 = a0->mSideAxis.x;
-            v25 = b60.z - a0->mPos.z;
-            v26 = a0->mSideAxis.z;
-            if (MUL_FIXED12_ROUNDED(v23, v24) + MUL_FIXED12_ROUNDED(v25, v26) > 0) {
-                func_0203e5e8(a0, 0x37a);
-                return 1;
+            touchPosCondition4 = data_02159e94->mUnk_9c;
+            offsetXCondition4 = touchPosCondition4.x - dog->mPos.x;
+            sideXCondition4 = dog->mSideAxis.x;
+            offsetZCondition4 = touchPosCondition4.z - dog->mPos.z;
+            sideZCondition4 = dog->mSideAxis.z;
+            if (MUL_FIXED12_ROUNDED(offsetXCondition4, sideXCondition4) +
+                    MUL_FIXED12_ROUNDED(offsetZCondition4, sideZCondition4) >
+                0) {
+                func_0203e5e8(dog, 0x37a);
+                return TRUE;
             }
-            func_0203e5e8(a0, 0x37b);
-            return 1;
+            func_0203e5e8(dog, 0x37b);
+            return TRUE;
         case 5:
-            if (a0->mWinkKind == 4) {
-                return 0;
+            if (dog->mWinkKind == 4) {
+                return FALSE;
             }
-            b72 = data_02159e94->mUnk_9c;
-            v27 = b72.x - a0->mPos.x;
-            v28 = a0->mSideAxis.x;
-            v29 = b72.z - a0->mPos.z;
-            v30 = a0->mSideAxis.z;
-            if (MUL_FIXED12_ROUNDED(v27, v28) + MUL_FIXED12_ROUNDED(v29, v30) > 0) {
-                func_0203e5e8(a0, 0x37a);
-                return 1;
+            touchPosCondition5 = data_02159e94->mUnk_9c;
+            offsetXCondition5 = touchPosCondition5.x - dog->mPos.x;
+            sideXCondition5 = dog->mSideAxis.x;
+            offsetZCondition5 = touchPosCondition5.z - dog->mPos.z;
+            sideZCondition5 = dog->mSideAxis.z;
+            if (MUL_FIXED12_ROUNDED(offsetXCondition5, sideXCondition5) +
+                    MUL_FIXED12_ROUNDED(offsetZCondition5, sideZCondition5) >
+                0) {
+                func_0203e5e8(dog, 0x37a);
+                return TRUE;
             }
-            func_0203e5e8(a0, 0x37b);
-            return 1;
+            func_0203e5e8(dog, 0x37b);
+            return TRUE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-s32 func_ov003_0218a5a4(struct DogObject *a0, s32 a1) {
-    struct Unkov003_0218a5a4Z *v1;
-    s32 v2;
-    struct Unkov003_0218a5a4Z b0;
+BOOL SetDogStateByFacing(struct DogObject *dog, s32 pose) {
+    struct FacingOffsetVec *cameraOffset;
+    s32 facing;
+    struct FacingOffsetVec offsetStorage;
 
-    v1 = &b0;
-    v1->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    VEC_Subtract(&v1->mUnk_00, &a0->mPos, &v1->mUnk_00);
-    v2 = func_02009dec(&b0.mUnk_00, &a0->mFrontAxis, &a0->mSideAxis);
-    a0->mUnk_a9 = a1;
-    if (func_02039268(a0) != 0) {
-        return 1;
+    cameraOffset = &offsetStorage;
+    cameraOffset->mOffset = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    VEC_Subtract(&cameraOffset->mOffset, &dog->mPos, &cameraOffset->mOffset);
+    facing = func_02009dec(&offsetStorage.mOffset, &dog->mFrontAxis, &dog->mSideAxis);
+    dog->mUnk_a9 = pose;
+    if (func_02039268(dog) != 0) {
+        return TRUE;
     }
-    if (a0->mUnk_8d == 7) {
-        switch (a1) {
+    if (dog->mUnk_8d == 7) {
+        switch (pose) {
             case 0:
-                if (v2 == 1) {
-                    func_0203e5e8(a0, 0x314);
+                if (facing == 1) {
+                    func_0203e5e8(dog, 0x314);
                 } else {
-                    func_0203e5e8(a0, 0x315);
+                    func_0203e5e8(dog, 0x315);
                 }
-                return 1;
+                return TRUE;
             case 1:
             case 2:
             case 3:
-                if (v2 == 1) {
-                    func_0203e5e8(a0, 0x316);
+                if (facing == 1) {
+                    func_0203e5e8(dog, 0x316);
                 } else {
-                    func_0203e5e8(a0, 0x317);
+                    func_0203e5e8(dog, 0x317);
                 }
-                return 1;
+                return TRUE;
         }
     }
-    func_0203e5e8(a0, (s16) (v2 + ((a1 << 2) + 0x318)));
-    return 1;
+    func_0203e5e8(dog, (s16) (facing + ((pose << 2) + 0x318)));
+    return TRUE;
 }
 
-s32 func_ov003_0218a480(struct DogObject *a0, s32 a1, s32 a2) {
-    u32 v4;
+BOOL SetDogReturnState(struct DogObject *dog, s32 useFallback, s32 fallbackState) {
+    u32 returnState;
 
-    if (a0->mConditionKind == 2) {
-        if (a1 == 0) {
+    if (dog->mConditionKind == 2) {
+        if (useFallback == 0) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    func_0203e5e8(a0, 0x356);
-                    return 1;
+                    func_0203e5e8(dog, 0x356);
+                    return TRUE;
                 case 1:
-                    func_0203e5e8(a0, 0x357);
-                    return 1;
+                    func_0203e5e8(dog, 0x357);
+                    return TRUE;
                 case 2:
-                    func_0203e5e8(a0, 0x358);
-                    return 1;
+                    func_0203e5e8(dog, 0x358);
+                    return TRUE;
                 case 3:
-                    func_0203e5e8(a0, 0x359);
-                    return 1;
+                    func_0203e5e8(dog, 0x359);
+                    return TRUE;
             }
         } else {
-            func_0203e5e8(a0, a2);
-            return 1;
+            func_0203e5e8(dog, fallbackState);
+            return TRUE;
         }
     }
-    v4 = a0->mUnk_a9;
-    if (v4 >= 0xf) {
-        return 0;
+    returnState = dog->mUnk_a9;
+    if (returnState >= 0xf) {
+        return FALSE;
     }
-    func_0203e5e8(a0, (s16) v4);
-    return 1;
+    func_0203e5e8(dog, (s16) returnState);
+    return TRUE;
 }
 
-void func_ov003_0218a244(struct DogObject *a0, s32 a1) {
-    struct Unk0203b934_108 *v1;
-    s32 v3;
-    s32 v2;
-    s32 v6;
+void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
+    struct Unk0203b934_108 *view;
+    s32 moveX;
+    s32 moveY;
+    BOOL chanceHit;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
         return;
     }
-    v1 = data_02159e94;
-    if ((v1->mUnk_82.mFlags & 1) == 0) {
+    view = data_02159e94;
+    if ((view->mUnk_82.mFlags & 1) == 0) {
         return;
     }
-    v2 = v1->mUnk_98;
-    v3 = v1->mUnk_94;
-    if (v2 <= 0) {
-        v2 = -v2;
+    moveY = view->mUnk_98;
+    moveX = view->mUnk_94;
+    if (moveY <= 0) {
+        moveY = -moveY;
     }
-    if (v3 <= 0) {
-        v3 = -v3;
+    if (moveX <= 0) {
+        moveX = -moveX;
     }
-    if (v3 + v2 > 0xa) {
-        a0->mUnk_124++;
-        if (a0->mUnk_124 >= 0x258) {
-            a0->mUnk_124 = 0;
-            func_0202801c(a0, 0, 0x19);
-            func_0202801c(a0, 1, 0x19);
-            func_0202801c(a0, 3, -0x19);
-            func_0202801c(a0, 4, -0x19);
+    if (moveX + moveY > 0xa) {
+        dog->mUnk_124++;
+        if (dog->mUnk_124 >= 0x258) {
+            dog->mUnk_124 = 0;
+            func_0202801c(dog, 0, 0x19);
+            func_0202801c(dog, 1, 0x19);
+            func_0202801c(dog, 3, -0x19);
+            func_0202801c(dog, 4, -0x19);
         }
-        func_02027ed0(a0, 1, 0x1e);
-        func_02027ed0(a0, 2, -3);
+        func_02027ed0(dog, 1, 0x1e);
+        func_02027ed0(dog, 2, -3);
         return;
     }
-    a0->mUnk_128++;
-    if (a0->mUnk_128 >= 0x3c) {
-        a0->mUnk_128 = 0;
-        func_02027b28(a0, -0x14);
+    dog->mUnk_128++;
+    if (dog->mUnk_128 >= 0x3c) {
+        dog->mUnk_128 = 0;
+        func_02027b28(dog, -0x14);
     }
-    a0->mUnk_126++;
-    if (a0->mUnk_126 >= 0x258) {
-        a0->mUnk_126 = 0;
-        func_0202801c(a0, 0, -0x19);
-        func_0202801c(a0, 1, -0x19);
-        func_0202801c(a0, 2, 0x19);
-        func_0202801c(a0, 3, 0x19);
-        func_0202801c(a0, 4, 0x19);
-        v6 = PickRandomBelow_inline(0xa) == 0;
-        func_02022124(a0, a0->mDogIndex, a1, 0x14, v6);
+    dog->mUnk_126++;
+    if (dog->mUnk_126 >= 0x258) {
+        dog->mUnk_126 = 0;
+        func_0202801c(dog, 0, -0x19);
+        func_0202801c(dog, 1, -0x19);
+        func_0202801c(dog, 2, 0x19);
+        func_0202801c(dog, 3, 0x19);
+        func_0202801c(dog, 4, 0x19);
+        chanceHit = PickRandomBelow_inline(0xa) == 0;
+        func_02022124(dog, dog->mDogIndex, pointIndex, 0x14, chanceHit);
     }
-    func_02027ed0(a0, 1, -0xa);
-    func_02027ed0(a0, 5, -0xa);
-    func_02027ed0(a0, 2, 1);
+    func_02027ed0(dog, 1, -0xa);
+    func_02027ed0(dog, 5, -0xa);
+    func_02027ed0(dog, 2, 1);
 }

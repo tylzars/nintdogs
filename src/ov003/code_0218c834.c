@@ -3341,7 +3341,7 @@ void func_ov003_0218f848(struct DogObject *a0) {
     if (func_020446fc() != 2) {
         func_02029248(a0);
         func_02033dd4(a0);
-        func_ov003_0218c67c(a0);
+        PickDogWeightedState(a0);
         return;
     }
     if (func_0203535c(a0) == 0) {

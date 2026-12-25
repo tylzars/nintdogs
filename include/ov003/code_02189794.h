@@ -36,23 +36,23 @@ static inline void UpdateDogTouch569(struct DogObject *dog) {
     func_ov003_02189ca8(dog, func_0202dabc(dog));
 }
 
-static inline void func_ov003_02181254_inline3(struct DogObject *a0) {
-    if (IsTouchHeldNear(data_0214da80, &a0->mUnk_378,
-                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(a0), 0x1004)) != 0 ||
-        IsTouchHeldNear(data_0214da80, &a0->mUnk_384,
-                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(a0), 0x14d2)) != 0 ||
-        IsTouchHeldNear(data_0214da80, a0->mUnk_348,
-                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(a0), 0x14d2)) != 0) {
-        a0->mCounters.mUnk_1c = 0;
-        a0->mCounters.mUnk_1e = 1;
+static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
+    if (IsTouchHeldNear(data_0214da80, &dog->mUnk_378,
+                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x1004)) != 0 ||
+        IsTouchHeldNear(data_0214da80, &dog->mUnk_384,
+                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0 ||
+        IsTouchHeldNear(data_0214da80, dog->mUnk_348,
+                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0) {
+        dog->mCounters.mUnk_1c = 0;
+        dog->mCounters.mUnk_1e = 1;
     } else {
-        a0->mCounters.mUnk_1c = 1;
-        a0->mCounters.mUnk_1e = 0;
+        dog->mCounters.mUnk_1c = 1;
+        dog->mCounters.mUnk_1e = 0;
     }
-    if (a0->mCounters.mUnk_1c == 0) {
-        a0->mUnk_b9 = 1;
+    if (dog->mCounters.mUnk_1c == 0) {
+        dog->mUnk_b9 = 1;
     } else {
-        a0->mUnk_b9 = 0;
+        dog->mUnk_b9 = 0;
     }
-    func_ov003_02189ca8(a0, func_0202dabc(a0));
+    func_ov003_02189ca8(dog, func_0202dabc(dog));
 }

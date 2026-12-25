@@ -24,7 +24,7 @@ void UpdateDogState304(struct DogObject *dog) {
         func_0203e5e8(dog, 0x438);
         return;
     }
-    func_ov003_0218c400(dog, 5);
+    SetDogPoseEndState(dog, 5);
 }
 
 void UpdateDogState305(struct DogObject *dog) {
@@ -38,7 +38,7 @@ void UpdateDogState305(struct DogObject *dog) {
         func_0203e5e8(dog, 0x438);
         return;
     }
-    func_ov003_0218c400(dog, 6);
+    SetDogPoseEndState(dog, 6);
 }
 
 void UpdateDogState306(struct DogObject *dog) {
@@ -52,7 +52,7 @@ void UpdateDogState306(struct DogObject *dog) {
         func_0203e5e8(dog, 0x438);
         return;
     }
-    func_ov003_0218c400(dog, 7);
+    SetDogPoseEndState(dog, 7);
 }
 
 void UpdateDogState307(struct DogObject *dog) {
@@ -66,7 +66,7 @@ void UpdateDogState307(struct DogObject *dog) {
         func_0203e5e8(dog, 0x438);
         return;
     }
-    func_ov003_0218c400(dog, 8);
+    SetDogPoseEndState(dog, 8);
 }
 
 void UpdateDogState308(struct DogObject *dog) {

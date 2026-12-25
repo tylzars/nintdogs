@@ -6,121 +6,121 @@
 #include "ov003/code_0218c834.h"
 #include "code_020142a4.h"
 
-s32 func_ov003_0218c730(struct DogObject *a0) {
-    s32 v1;
+BOOL SetDogStateByConditionKind(struct DogObject *dog) {
+    s32 choice;
 
-    v1 = func_0203820c(a0);
-    switch (v1) {
+    choice = func_0203820c(dog);
+    switch (choice) {
         case 0:
-            func_0203e5e8(a0, 0x30a);
-            return 1;
+            func_0203e5e8(dog, 0x30a);
+            return TRUE;
         case 1:
-            func_0203e5e8(a0, 0x30c);
-            return 1;
+            func_0203e5e8(dog, 0x30c);
+            return TRUE;
         case 2:
-            func_0203e5e8(a0, 0x30d);
-            return 1;
+            func_0203e5e8(dog, 0x30d);
+            return TRUE;
         case 3:
-            func_0203e5e8(a0, 0x30e);
-            return 1;
+            func_0203e5e8(dog, 0x30e);
+            return TRUE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-s32 func_ov003_0218c67c(struct DogObject *a0) {
-    s32 v1;
+BOOL PickDogWeightedState(struct DogObject *dog) {
+    s32 choice;
 
-    v1 = func_020382c4(a0);
-    switch (v1) {
+    choice = func_020382c4(dog);
+    switch (choice) {
         case 0:
-            func_0203e5e8(a0, 0x30f);
+            func_0203e5e8(dog, 0x30f);
             break;
         case 1:
-            func_0203e5e8(a0, 0x311);
+            func_0203e5e8(dog, 0x311);
             break;
         case 2:
-            func_0203e5e8(a0, 0x312);
+            func_0203e5e8(dog, 0x312);
             break;
         case 3:
-            func_0203e5e8(a0, 0x313);
+            func_0203e5e8(dog, 0x313);
             break;
     }
-    if (a0->mUnk_f0 == 1) {
-        func_02029248(a0);
-    } else if (func_02022e04(a0, 1) != 0) {
-        func_02029248(a0);
+    if (dog->mUnk_f0 == 1) {
+        func_02029248(dog);
+    } else if (func_02022e04(dog, 1) != 0) {
+        func_02029248(dog);
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_ov003_0218c400(struct DogObject *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
+BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
+    s32 mode;
+    s32 choice;
 
-    switch (a1) {
+    switch (pose) {
         case 0:
-            v1 = data_02159e7c->mUnk_00;
-            if (v1 == 1 || v1 == 4) {
-                func_0203e5e8(a0, 0x3ab);
-                return 1;
+            mode = data_02159e7c->mUnk_00;
+            if (mode == 1 || mode == 4) {
+                func_0203e5e8(dog, 0x3ab);
+                return TRUE;
             }
-            v2 = func_020382c4(a0);
-            switch (v2) {
+            choice = func_020382c4(dog);
+            switch (choice) {
                 case 0:
-                    func_0203e5e8(a0, 0x3ab);
-                    return 1;
+                    func_0203e5e8(dog, 0x3ab);
+                    return TRUE;
                 case 1:
-                    func_0203e5e8(a0, 0x3ad);
-                    return 1;
+                    func_0203e5e8(dog, 0x3ad);
+                    return TRUE;
                 case 2:
-                    func_0203e5e8(a0, 0x3ae);
-                    return 1;
+                    func_0203e5e8(dog, 0x3ae);
+                    return TRUE;
                 case 3:
-                    func_0203e5e8(a0, 0x3af);
-                    return 1;
+                    func_0203e5e8(dog, 0x3af);
+                    return TRUE;
                 default:
-                    return 0;
+                    return FALSE;
             }
             break;
         case 1:
-            func_0203e5e8(a0, 0x249);
-            return 1;
+            func_0203e5e8(dog, 0x249);
+            return TRUE;
         case 2:
-            func_0203e5e8(a0, 0x24c);
-            return 1;
+            func_0203e5e8(dog, 0x24c);
+            return TRUE;
         case 3:
-            func_0203e5e8(a0, 0x24d);
-            return 1;
+            func_0203e5e8(dog, 0x24d);
+            return TRUE;
         case 4:
-            func_0203e5e8(a0, 0x24e);
-            return 1;
+            func_0203e5e8(dog, 0x24e);
+            return TRUE;
         case 5:
-            func_0203e5e8(a0, 0x24f);
-            return 1;
+            func_0203e5e8(dog, 0x24f);
+            return TRUE;
         case 6:
-            func_0203e5e8(a0, 0x250);
-            return 1;
+            func_0203e5e8(dog, 0x250);
+            return TRUE;
         case 7:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    func_0203e5e8(a0, 0x251);
-                    return 1;
+                    func_0203e5e8(dog, 0x251);
+                    return TRUE;
                 case 1:
-                    func_0203e5e8(a0, 0x253);
-                    return 1;
+                    func_0203e5e8(dog, 0x253);
+                    return TRUE;
             }
             break;
         case 8:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    func_0203e5e8(a0, 0x252);
-                    return 1;
+                    func_0203e5e8(dog, 0x252);
+                    return TRUE;
                 case 1:
-                    func_0203e5e8(a0, 0x254);
-                    return 1;
+                    func_0203e5e8(dog, 0x254);
+                    return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }

@@ -11,413 +11,415 @@
 #include "code_02074848.h"
 #include "code_020a54c0.h"
 
-void func_ov003_021888ec(struct DogObject *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    void *v7;
-    Vec3 *v8;
-    void *v9;
-    s32 v10;
-    s32 v11;
-    void *v12;
-    void *v13;
-    void *v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    Vec3 *v20;
-    Vec3 *v21;
-    s32 v22;
-    s32 v23;
-    Vec3 b8;
-    Vec3 b20;
-    Vec3 b32;
-    Vec3 b44;
-    Vec3 b56;
-    Vec3 b68;
-    Vec3 b80;
-    Vec3 b92;
-    Vec3 b104;
+void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
+    BOOL mirrored;
+    s32 rightY;
+    s32 rightZ;
+    s32 upX;
+    s32 upY;
+    s32 upZ;
+    void *touchPtr;
+    Vec3 *upOffsetPtr;
+    void *pointPtr;
+    s32 angle;
+    s32 otherAngle;
+    void *thirdTouchPtr;
+    void *thirdOffsetPtr;
+    void *thirdPointPtr;
+    s32 columnY;
+    s32 columnZ;
+    s32 depthX;
+    s32 depthY;
+    s32 depthZ;
+    Vec3 *lookPos;
+    Vec3 *lookPosAgain;
+    s32 thirdAngle;
+    s32 thirdOtherAngle;
+    Vec3 cameraPos;
+    Vec3 touchPos;
+    Vec3 rightAxis;
+    Vec3 offset;
+    Vec3 upAxis;
+    Vec3 upOffset;
+    Vec3 upColumn;
+    Vec3 depthColumn;
+    Vec3 thirdOffset;
 
-    b8 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    GetTouchPointFacingCamera(data_0214da80, &b20, &a0->mUnk_2dc);
-    switch (a1) {
+    cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    GetTouchPointFacingCamera(data_0214da80, &touchPos, &dog->mUnk_2dc);
+    switch (pose) {
         case 0:
         case 1:
         case 2:
         case 3:
         case 4:
         default:
-            v2 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-            v3 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-            b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-            b32.y = v2;
-            b32.z = v3;
-            VEC_Subtract(&b20, &a0->mUnk_2dc, &b44);
-            AddScaledVec3(0x3000, &b44, &b8, &a0->mLookTargetPos);
-            a0->mLookTargetPos.y += (b44.y * 3 - 0x6000);
-            if (VEC_DotProduct(&b44, &b32) > 0) {
-                a0->mUnk_12e = 0xf400;
+            rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+            rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+            rightAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+            rightAxis.y = rightY;
+            rightAxis.z = rightZ;
+            VEC_Subtract(&touchPos, &dog->mUnk_2dc, &offset);
+            AddScaledVec3(0x3000, &offset, &cameraPos, &dog->mLookTargetPos);
+            dog->mLookTargetPos.y += (offset.y * 3 - 0x6000);
+            if (VEC_DotProduct(&offset, &rightAxis) > 0) {
+                dog->mUnk_12e = 0xf400;
             } else {
-                a0->mUnk_12e = 0xc00;
+                dog->mUnk_12e = 0xc00;
             }
             break;
         case 5:
         case 6:
-            v4 = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-            v5 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
-            v6 = NNS_G3dGlb.mCameraMtx.mRows[2].y;
-            v1 = a1 == 6;
-            v7 = &b20;
-            v8 = &b68;
-            v9 = &a0->mUnk_2dc;
-            b56.x = v4;
-            b56.y = v5;
-            b56.z = v6;
-            VEC_Subtract(v7, v9, v8);
-            AddScaledVec3(0x3000, &b68, &b8, &a0->mLookTargetPos);
-            a0->mLookTargetPos.y += (b68.y * 3 - 0x5000);
-            if (VEC_DotProduct(&b68, &b56) > 0) {
-                v10 = v1 ? 0x1400 : -0x1400;
-                a0->mUnk_12e = v10;
+            upX = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+            upY = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+            upZ = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+            mirrored = pose == 6;
+            touchPtr = &touchPos;
+            upOffsetPtr = &upOffset;
+            pointPtr = &dog->mUnk_2dc;
+            upAxis.x = upX;
+            upAxis.y = upY;
+            upAxis.z = upZ;
+            VEC_Subtract(touchPtr, pointPtr, upOffsetPtr);
+            AddScaledVec3(0x3000, &upOffset, &cameraPos, &dog->mLookTargetPos);
+            dog->mLookTargetPos.y += (upOffset.y * 3 - 0x5000);
+            if (VEC_DotProduct(&upOffset, &upAxis) > 0) {
+                angle = mirrored ? 0x1400 : -0x1400;
+                dog->mUnk_12e = angle;
             } else {
-                v11 = v1 ? 0x2c00 : -0x2c00;
-                a0->mUnk_12e = v11;
+                otherAngle = mirrored ? 0x2c00 : -0x2c00;
+                dog->mUnk_12e = otherAngle;
             }
             break;
         case 7:
         case 8:
-            if (a1 == 8) {
-                v1 = 1;
+            if (pose == 8) {
+                mirrored = TRUE;
             } else {
-                v1 = 0;
+                mirrored = FALSE;
             }
-            v12 = &b20;
-            v13 = &b104;
-            v14 = &a0->mUnk_2dc;
-            VEC_Subtract(v12, v14, v13);
-            v15 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
-            v16 = NNS_G3dGlb.mCameraMtx.mRows[2].y;
-            v17 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-            b80.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-            v18 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-            v19 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-            b80.y = v15;
-            b80.z = v16;
-            b92.x = v17;
-            b92.y = v18;
-            b92.z = v19;
-            AddScaledVec3(0x2000, &b104, &b8, &a0->mLookTargetPos);
-            v20 = &a0->mLookTargetPos;
-            AddScaledVec3(0x2000, &b80, v20, v20);
-            v21 = &a0->mLookTargetPos;
-            AddScaledVec3(0x5000, &b92, v21, v21);
-            if (VEC_DotProduct(&b104, &b80) > 0) {
-                v22 = v1 ? 0x4400 : -0x4400;
-                a0->mUnk_12e = v22;
+            thirdTouchPtr = &touchPos;
+            thirdOffsetPtr = &thirdOffset;
+            thirdPointPtr = &dog->mUnk_2dc;
+            VEC_Subtract(thirdTouchPtr, thirdPointPtr, thirdOffsetPtr);
+            columnY = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+            columnZ = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+            depthX = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+            upColumn.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+            depthY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+            depthZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+            upColumn.y = columnY;
+            upColumn.z = columnZ;
+            depthColumn.x = depthX;
+            depthColumn.y = depthY;
+            depthColumn.z = depthZ;
+            AddScaledVec3(0x2000, &thirdOffset, &cameraPos, &dog->mLookTargetPos);
+            lookPos = &dog->mLookTargetPos;
+            AddScaledVec3(0x2000, &upColumn, lookPos, lookPos);
+            lookPosAgain = &dog->mLookTargetPos;
+            AddScaledVec3(0x5000, &depthColumn, lookPosAgain, lookPosAgain);
+            if (VEC_DotProduct(&thirdOffset, &upColumn) > 0) {
+                thirdAngle = mirrored ? 0x4400 : -0x4400;
+                dog->mUnk_12e = thirdAngle;
             } else {
-                v23 = v1 ? 0x5c00 : -0x5c00;
-                a0->mUnk_12e = v23;
+                thirdOtherAngle = mirrored ? 0x5c00 : -0x5c00;
+                dog->mUnk_12e = thirdOtherAngle;
             }
             break;
     }
-    func_ov003_02188bb0(a0, a1, a2, &a0->mUnk_378, 0x1004, 0);
+    func_ov003_02188bb0(dog, pose, checkMask, &dog->mUnk_378, 0x1004, 0);
 }
 
-void func_ov003_021888d4(struct DogObject *a0) {
-    func_ov003_021888ec(a0, 0, 0x1ff);
+void UpdateDogState245(struct DogObject *dog) {
+    UpdateDogTouchPoint0State(dog, 0, 0x1ff);
 }
 
-void func_ov003_021888c0(struct DogObject *a0) {
-    func_ov003_021888ec(a0, 1, 0x1f);
+void UpdateDogState246(struct DogObject *dog) {
+    UpdateDogTouchPoint0State(dog, 1, 0x1f);
 }
 
-void func_ov003_021888b4(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+void UpdateDogState247(struct DogObject *dog) {
+    UpdateDogState563(dog);
 }
 
-void func_ov003_021888a0(struct DogObject *a0) {
-    func_ov003_021888ec(a0, 3, 0x1f);
+void UpdateDogState248(struct DogObject *dog) {
+    UpdateDogTouchPoint0State(dog, 3, 0x1f);
 }
 
-void func_ov003_0218888c(struct DogObject *a0) {
-    func_ov003_021888ec(a0, 4, 0x1f);
+void UpdateDogState249(struct DogObject *dog) {
+    UpdateDogTouchPoint0State(dog, 4, 0x1f);
 }
 
-void func_ov003_02188878(struct DogObject *a0) {
-    func_ov003_021888ec(a0, 5, 0x57);
+void UpdateDogState250(struct DogObject *dog) {
+    UpdateDogTouchPoint0State(dog, 5, 0x57);
 }
 
-void func_ov003_02188864(struct DogObject *a0) {
-    func_ov003_021888ec(a0, 6, 0x2f);
+void UpdateDogState251(struct DogObject *dog) {
+    UpdateDogTouchPoint0State(dog, 6, 0x2f);
 }
 
-void func_ov003_02188850(struct DogObject *a0) {
-    func_ov003_021888ec(a0, 7, 0x7f);
+void UpdateDogState252(struct DogObject *dog) {
+    UpdateDogTouchPoint0State(dog, 7, 0x7f);
 }
 
-void func_ov003_0218883c(struct DogObject *a0) {
-    func_ov003_021888ec(a0, 8, 0x7f);
+void UpdateDogState253(struct DogObject *dog) {
+    UpdateDogTouchPoint0State(dog, 8, 0x7f);
 }
 
-void func_ov003_0218846c(struct DogObject *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    Vec3 b8;
-    Vec3 b20;
-    Vec3 b32;
-    Vec3 b44;
-    Vec3 b56;
-    Vec3 b68;
-    Vec3 b80;
-    Vec3 b92;
-    Vec3 b104;
-    Vec3 b116;
-    Vec3 b128;
-    Vec3 b140;
+void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
+    BOOL mirrored;
+    s32 amount;
+    s32 goalAngle;
+    Vec3 cameraPos;
+    Vec3 rightAxis;
+    Vec3 touchOffset;
+    Vec3 secondCameraPos;
+    Vec3 secondRight;
+    Vec3 secondUp;
+    Vec3 lookOffset;
+    Vec3 secondTouchOffset;
+    Vec3 thirdRight;
+    Vec3 thirdUp;
+    Vec3 thirdDepth;
+    Vec3 thirdTouchOffset;
 
-    switch (a1) {
+    switch (pose) {
         case 0:
         case 1:
         case 2:
         case 3:
         case 4:
         default:
-            b8 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-            SetVec3_inline(&b20, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+            cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            SetVec3_inline(&rightAxis, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
-            GetTouchPointFacingCamera(data_0214da80, &b32, &a0->mUnk_384);
-            VEC_Subtract(&b32, &a0->mUnk_384, &b32);
-            AddScaledVec3(0x7000, &b32, &b8, &a0->mLookTargetPos);
-            a0->mLookTargetPos.y += 0x8000;
-            if (VEC_DotProduct(&b32, &b20) > 0) {
-                a0->mUnk_12e = 0x1000;
+            GetTouchPointFacingCamera(data_0214da80, &touchOffset, &dog->mUnk_384);
+            VEC_Subtract(&touchOffset, &dog->mUnk_384, &touchOffset);
+            AddScaledVec3(0x7000, &touchOffset, &cameraPos, &dog->mLookTargetPos);
+            dog->mLookTargetPos.y += 0x8000;
+            if (VEC_DotProduct(&touchOffset, &rightAxis) > 0) {
+                dog->mUnk_12e = 0x1000;
             } else {
-                a0->mUnk_12e = 0xf000;
+                dog->mUnk_12e = 0xf000;
             }
             break;
         case 5:
         case 6:
-            if (a1 == 6) {
-                v1 = 1;
+            if (pose == 6) {
+                mirrored = TRUE;
             } else {
-                v1 = 0;
+                mirrored = FALSE;
             }
-            b44 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-            SetVec3_inline(&b56, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+            secondCameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+            SetVec3_inline(&secondRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
-            SetVec3_inline(&b68, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+            SetVec3_inline(&secondUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                            NNS_G3dGlb.mCameraMtx.mRows[2].y);
-            GetTouchPointFacingCamera(data_0214da80, &b92, &a0->mUnk_33c);
-            VEC_Subtract(&b92, &a0->mUnk_384, &b92);
-            VEC_Subtract(&a0->mUnk_384, &a0->mUnk_33c, &b80);
-            b80.y += 0x400;
-            if ((v1 != 0 ? -VEC_DotProduct(&b92, &b56) : VEC_DotProduct(&b92, &b56)) > 0) {
-                AddScaledVec3(0x2000, &b80, &b92, &b80);
+            GetTouchPointFacingCamera(data_0214da80, &secondTouchOffset, &dog->mUnk_33c);
+            VEC_Subtract(&secondTouchOffset, &dog->mUnk_384, &secondTouchOffset);
+            VEC_Subtract(&dog->mUnk_384, &dog->mUnk_33c, &lookOffset);
+            lookOffset.y += 0x400;
+            if ((mirrored != 0 ? -VEC_DotProduct(&secondTouchOffset, &secondRight)
+                               : VEC_DotProduct(&secondTouchOffset, &secondRight)) > 0) {
+                AddScaledVec3(0x2000, &lookOffset, &secondTouchOffset, &lookOffset);
             }
-            AddScaledVec3(0x14000, &b80, &b44, &a0->mLookTargetPos);
-            if (VEC_DotProduct(&b92, &b68) > 0) {
-                a0->mUnk_12e = v1 != 0 ? 0x5000 : -0x5000;
+            AddScaledVec3(0x14000, &lookOffset, &secondCameraPos, &dog->mLookTargetPos);
+            if (VEC_DotProduct(&secondTouchOffset, &secondUp) > 0) {
+                dog->mUnk_12e = mirrored != 0 ? 0x5000 : -0x5000;
             } else {
-                a0->mUnk_12e = v1 != 0 ? 0x4000 : -0x4000;
+                dog->mUnk_12e = mirrored != 0 ? 0x4000 : -0x4000;
             }
             break;
         case 7:
         case 8:
-            if (a1 == 8) {
-                v1 = 1;
+            if (pose == 8) {
+                mirrored = TRUE;
             } else {
-                v1 = 0;
+                mirrored = FALSE;
             }
-            SetVec3_inline(&b104, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+            SetVec3_inline(&thirdRight, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
-            SetVec3_inline(&b116, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+            SetVec3_inline(&thirdUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                            NNS_G3dGlb.mCameraMtx.mRows[2].y);
-            SetVec3_inline(&b128, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+            SetVec3_inline(&thirdDepth, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                            NNS_G3dGlb.mCameraMtx.mRows[2].z);
-            GetTouchPointFacingCamera(data_0214da80, &b140, &a0->mUnk_2d0);
-            VEC_Subtract(&b140, &a0->mUnk_2d0, &b140);
-            AddScaledVec3(v1 != 0 ? -0x4000 : 0x4000, &b104, &a0->mUnk_384, &a0->mLookTargetPos);
-            AddScaledVec3(-0x800, &b116, &a0->mLookTargetPos, &a0->mLookTargetPos);
-            v2 = v1 != 0 ? -(VEC_DotProduct(&b140, &b104) >> 3) : VEC_DotProduct(&b140, &b104) >> 3;
-            AddScaledVec3((0x12c - v2) * 0x29, &b128, &a0->mLookTargetPos, &a0->mLookTargetPos);
-            if (VEC_DotProduct(&b140, &b116) > 0) {
-                v2 = (s16) a0->mUnk_12e;
-                a0->mUnk_12e = v2 + (a0->mUnk_450 * -v2 >> 0xc);
+            GetTouchPointFacingCamera(data_0214da80, &thirdTouchOffset, &dog->mUnk_2d0);
+            VEC_Subtract(&thirdTouchOffset, &dog->mUnk_2d0, &thirdTouchOffset);
+            AddScaledVec3(mirrored != 0 ? -0x4000 : 0x4000, &thirdRight, &dog->mUnk_384, &dog->mLookTargetPos);
+            AddScaledVec3(-0x800, &thirdUp, &dog->mLookTargetPos, &dog->mLookTargetPos);
+            amount = mirrored != 0 ? -(VEC_DotProduct(&thirdTouchOffset, &thirdRight) >> 3)
+                                   : VEC_DotProduct(&thirdTouchOffset, &thirdRight) >> 3;
+            AddScaledVec3((0x12c - amount) * 0x29, &thirdDepth, &dog->mLookTargetPos, &dog->mLookTargetPos);
+            if (VEC_DotProduct(&thirdTouchOffset, &thirdUp) > 0) {
+                amount = (s16) dog->mUnk_12e;
+                dog->mUnk_12e = amount + (dog->mUnk_450 * -amount >> 0xc);
             } else {
-                v2 = (s16) a0->mUnk_12e;
-                v3 = v1 != 0 ? -0x1800 : 0x1800;
-                a0->mUnk_12e = v2 + (a0->mUnk_450 * (v3 - v2) >> 0xc);
+                amount = (s16) dog->mUnk_12e;
+                goalAngle = mirrored != 0 ? -0x1800 : 0x1800;
+                dog->mUnk_12e = amount + (dog->mUnk_450 * (goalAngle - amount) >> 0xc);
             }
             break;
     }
-    func_ov003_02188bb0(a0, a1, a2, &a0->mUnk_384, 0x2008, 1);
+    func_ov003_02188bb0(dog, pose, checkMask, &dog->mUnk_384, 0x2008, 1);
 }
 
-void func_ov003_02188454(struct DogObject *a0) {
-    func_ov003_0218846c(a0, 0, 0x1ff);
+void UpdateDogState254(struct DogObject *dog) {
+    UpdateDogTouchPoint1State(dog, 0, 0x1ff);
 }
 
-void func_ov003_02188440(struct DogObject *a0) {
-    func_ov003_0218846c(a0, 1, 0x1f);
+void UpdateDogState255(struct DogObject *dog) {
+    UpdateDogTouchPoint1State(dog, 1, 0x1f);
 }
 
-void func_ov003_02188434(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+void UpdateDogState256(struct DogObject *dog) {
+    UpdateDogState563(dog);
 }
 
-void func_ov003_02188420(struct DogObject *a0) {
-    func_ov003_0218846c(a0, 3, 0x1f);
+void UpdateDogState257(struct DogObject *dog) {
+    UpdateDogTouchPoint1State(dog, 3, 0x1f);
 }
 
-void func_ov003_0218840c(struct DogObject *a0) {
-    func_ov003_0218846c(a0, 4, 0x1f);
+void UpdateDogState258(struct DogObject *dog) {
+    UpdateDogTouchPoint1State(dog, 4, 0x1f);
 }
 
-void func_ov003_021883a8(struct DogObject *a0) {
-    func_ov003_0218846c(a0, 5, 0x57);
-    if (a0->mCounters.mUnk_1e > 0x28) {
-        func_0203e5ac(a0, 0, 0x72);
+void UpdateDogState259(struct DogObject *dog) {
+    UpdateDogTouchPoint1State(dog, 5, 0x57);
+    if (dog->mCounters.mUnk_1e > 0x28) {
+        func_0203e5ac(dog, 0, 0x72);
         return;
     }
-    if (a0->mPrevState != 0x10c) {
+    if (dog->mPrevState != 0x10c) {
         return;
     }
-    func_0203e5ac(a0, 0, 0x74);
+    func_0203e5ac(dog, 0, 0x74);
 }
 
-void func_ov003_0218833c(struct DogObject *a0) {
-    func_ov003_0218846c(a0, 6, 0x2f);
-    if (a0->mCounters.mUnk_1e > 0x28) {
-        func_0203e5ac(a0, 0, 0x73);
+void UpdateDogState260(struct DogObject *dog) {
+    UpdateDogTouchPoint1State(dog, 6, 0x2f);
+    if (dog->mCounters.mUnk_1e > 0x28) {
+        func_0203e5ac(dog, 0, 0x73);
         return;
     }
-    if (a0->mPrevState != 0x10d) {
+    if (dog->mPrevState != 0x10d) {
         return;
     }
-    func_0203e5ac(a0, 0, 0x75);
+    func_0203e5ac(dog, 0, 0x75);
 }
 
-void func_ov003_021882c8(struct DogObject *a0) {
-    func_ov003_0218846c(a0, 7, 0x7f);
-    if (a0->mCounters.mUnk_1e > 0x1e) {
-        func_0203e5ac(a0, 0, 0x18d);
+void UpdateDogState261(struct DogObject *dog) {
+    UpdateDogTouchPoint1State(dog, 7, 0x7f);
+    if (dog->mCounters.mUnk_1e > 0x1e) {
+        func_0203e5ac(dog, 0, 0x18d);
         return;
     }
-    if (a0->mPrevState != 0x10e) {
+    if (dog->mPrevState != 0x10e) {
         return;
     }
-    func_0203e5ac(a0, 0, 0x18f);
+    func_0203e5ac(dog, 0, 0x18f);
 }
 
-void func_ov003_02188258(struct DogObject *a0) {
-    func_ov003_0218846c(a0, 8, 0x7f);
-    if (a0->mCounters.mUnk_1e > 0x1e) {
-        func_0203e5ac(a0, 0, 0x18e);
+void UpdateDogState262(struct DogObject *dog) {
+    UpdateDogTouchPoint1State(dog, 8, 0x7f);
+    if (dog->mCounters.mUnk_1e > 0x1e) {
+        func_0203e5ac(dog, 0, 0x18e);
         return;
     }
-    if (a0->mPrevState != 0x10f) {
+    if (dog->mPrevState != 0x10f) {
         return;
     }
-    func_0203e5ac(a0, 0, 0x190);
+    func_0203e5ac(dog, 0, 0x190);
 }
 
-void func_ov003_0218808c(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk0203b934_108 *v3;
-    void *v4;
-    Vec3 *v5;
-    Vec3 *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    Vec3 b8;
-    Vec3 b20;
-    Vec3 b32;
-    Vec3 b44;
+void UpdateDogState263(struct DogObject *dog) {
+    s32 rightY;
+    s32 rightZ;
+    struct Unk0203b934_108 *view;
+    void *offsetPtr;
+    Vec3 *basePtr;
+    Vec3 *lookPos;
+    s32 depthY;
+    s32 depthZ;
+    s32 facing;
+    Vec3 depthAxis;
+    Vec3 rightAxis;
+    Vec3 offset;
+    Vec3 cameraPos;
 
-    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v3 = data_0214da80;
-    b20.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b20.y = v1;
-    b20.z = v2;
-    GetTouchPointFacingCamera(v3, &b32, &a0->mUnk_2c4);
-    v4 = &b32;
-    VEC_Subtract(v4, &a0->mUnk_2c4, v4);
-    v5 = &b44;
-    v6 = &a0->mLookTargetPos;
-    (*v5) = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    AddScaledVec3(0x3000, &b32, v5, v6);
-    a0->mLookTargetPos.y += 0xa000;
-    if (VEC_DotProduct(&b32, &b20) > 0) {
-        a0->mUnk_12e = 0x1000;
+    rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    view = data_0214da80;
+    rightAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    rightAxis.y = rightY;
+    rightAxis.z = rightZ;
+    GetTouchPointFacingCamera(view, &offset, &dog->mUnk_2c4);
+    offsetPtr = &offset;
+    VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
+    basePtr = &cameraPos;
+    lookPos = &dog->mLookTargetPos;
+    (*basePtr) = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    AddScaledVec3(0x3000, &offset, basePtr, lookPos);
+    dog->mLookTargetPos.y += 0xa000;
+    if (VEC_DotProduct(&offset, &rightAxis) > 0) {
+        dog->mUnk_12e = 0x1000;
     } else {
-        a0->mUnk_12e = 0xf000;
+        dog->mUnk_12e = 0xf000;
     }
-    func_ov003_02188bb0(a0, 0, 0x1ff, a0->mUnk_348, 0x14d2, 2);
-    v7 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    v8 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    b8.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    b8.y = v7;
-    b8.z = v8;
-    v9 = func_02009dec(&b8, &a0->mFrontAxis, &a0->mSideAxis);
-    switch (v9) {
+    func_ov003_02188bb0(dog, 0, 0x1ff, dog->mUnk_348, 0x14d2, 2);
+    depthY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    depthZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    depthAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    depthAxis.y = depthY;
+    depthAxis.z = depthZ;
+    facing = func_02009dec(&depthAxis, &dog->mFrontAxis, &dog->mSideAxis);
+    switch (facing) {
         case 1:
-            func_0203e5ac(a0, 0, 0x1e1);
-            func_0203e5ac(a0, 1, 0);
-            a0->mLookMode = 0;
-            a0->mUnk_12e = 0;
+            func_0203e5ac(dog, 0, 0x1e1);
+            func_0203e5ac(dog, 1, 0);
+            dog->mLookMode = 0;
+            dog->mUnk_12e = 0;
             return;
         case 2:
-            func_0203e5ac(a0, 0, 0x1e2);
-            func_0203e5ac(a0, 1, 0);
-            a0->mLookMode = 0;
-            a0->mUnk_12e = 0;
+            func_0203e5ac(dog, 0, 0x1e2);
+            func_0203e5ac(dog, 1, 0);
+            dog->mLookMode = 0;
+            dog->mUnk_12e = 0;
             return;
         default:
-            func_0203e5ac(a0, 0, 0);
+            func_0203e5ac(dog, 0, 0);
             return;
     }
 }
 
-void func_ov003_02187f9c(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk0203b934_108 *v3;
-    void *v4;
-    struct Unkov003_02187f9cZ *v5;
-    Vec3 *v6;
-    Vec3 b8;
-    Vec3 b20;
-    struct Unkov003_02187f9cZ b32;
+void UpdateDogState264(struct DogObject *dog) {
+    s32 rightY;
+    s32 rightZ;
+    struct Unk0203b934_108 *view;
+    void *offsetPtr;
+    struct LookBaseVec *base;
+    Vec3 *lookPos;
+    Vec3 rightAxis;
+    Vec3 offset;
+    struct LookBaseVec baseStorage;
 
-    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v3 = data_0214da80;
-    b8.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b8.y = v1;
-    b8.z = v2;
-    GetTouchPointFacingCamera(v3, &b20, &a0->mUnk_2c4);
-    v4 = &b20;
-    VEC_Subtract(v4, &a0->mUnk_2c4, v4);
-    v5 = &b32;
-    v6 = &a0->mLookTargetPos;
-    v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    AddScaledVec3(0x3000, &b20, &v5->mUnk_00, v6);
-    a0->mLookTargetPos.y += 0xa000;
-    if (VEC_DotProduct(&b20, &b8) > 0) {
-        a0->mUnk_12e = 0x1000;
+    rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    view = data_0214da80;
+    rightAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    rightAxis.y = rightY;
+    rightAxis.z = rightZ;
+    GetTouchPointFacingCamera(view, &offset, &dog->mUnk_2c4);
+    offsetPtr = &offset;
+    VEC_Subtract(offsetPtr, &dog->mUnk_2c4, offsetPtr);
+    base = &baseStorage;
+    lookPos = &dog->mLookTargetPos;
+    base->mBase = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    AddScaledVec3(0x3000, &offset, &base->mBase, lookPos);
+    dog->mLookTargetPos.y += 0xa000;
+    if (VEC_DotProduct(&offset, &rightAxis) > 0) {
+        dog->mUnk_12e = 0x1000;
     } else {
-        a0->mUnk_12e = 0xf000;
+        dog->mUnk_12e = 0xf000;
     }
-    func_ov003_02188bb0(a0, 1, 0x1f, a0->mUnk_348, 0x14d2, 2);
+    func_ov003_02188bb0(dog, 1, 0x1f, dog->mUnk_348, 0x14d2, 2);
 }

@@ -103,7 +103,7 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         return;
     }
     if (func_0203614c(a0) == 0 || func_0202a520(a0) != 0) {
-        func_ov003_0218c400(a0, a1);
+        SetDogPoseEndState(a0, a1);
         return;
     }
     if (func_02021ff0(a0->mDogIndex) != 0) {
@@ -123,7 +123,7 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         if (data_02159e7c->mUnk_00 == 0x11) {
             return;
         }
-        func_ov003_0218c400(a0, a1);
+        SetDogPoseEndState(a0, a1);
         return;
     }
     v13 = data_02159e7c->mUnk_00;
@@ -154,7 +154,7 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (((const struct DogObject *) a0)->mConditionKind != 1) {
         func_02035fd8(a0);
     }
-    func_ov003_0218c400(a0, a1);
+    SetDogPoseEndState(a0, a1);
     return;
 }
 
@@ -214,7 +214,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     struct Unkov003_021987fc b0;
 
     v1 = 7;
-    func_ov003_0218a244(a0, *(s8 *) &a5);
+    UpdateDogTouchStats(a0, *(s8 *) &a5);
     func_ov003_0218a0f0(a0, 1);
     v2 = func_02028120(a0);
     v3 = func_02028120(a0);
@@ -267,7 +267,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
         return;
     }
     if (func_0203614c(a0) == 0 || func_0202a520(a0) != 0) {
-        func_ov003_0218c400(a0, a1);
+        SetDogPoseEndState(a0, a1);
         return;
     }
     if (func_02021ff0(a0->mDogIndex) != 0) {

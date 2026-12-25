@@ -6,63 +6,63 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
-static inline void func_ov003_021805a8_inline3(struct DogObject *a0, s32 a1) {
-    UpdateDogTouch569(a0);
-    func_0202f694(a0);
-    if (func_0203535c(a0) == 0) {
+static inline void UpdateFastSideMoveDogUntilAnimEnd(struct DogObject *dog, s32 nextState) {
+    UpdateDogTouch569(dog);
+    func_0202f694(dog);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, a1);
+    func_0203e5e8(dog, nextState);
 }
 
-void func_ov003_02181060(struct DogObject *a0) {
-    func_ov003_021805a8_inline3(a0, 0xf0);
+void UpdateDogState554(struct DogObject *dog) {
+    UpdateFastSideMoveDogUntilAnimEnd(dog, 0xf0);
 }
 
-void func_ov003_02180ff4(struct DogObject *a0) {
-    s32 v1;
-    s64 v2;
+void UpdateDogState555(struct DogObject *dog) {
+    s32 moveScale;
+    s64 sideSpeed;
 
-    v1 = func_02028114(a0);
-    v2 = ((s64) v1 * 0x102 + 0x800);
-    func_ov003_02181b3c(a0, 2, 0xf1, 0x1e, 0x31, v2 >> 12);
+    moveScale = func_02028114(dog);
+    sideSpeed = ((s64) moveScale * 0x102 + 0x800);
+    UpdateDogTimedSideMoveState(dog, 2, 0xf1, 0x1e, 0x31, sideSpeed >> 12);
 }
 
-void func_ov003_02180f84(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState556(struct DogObject *dog) {
+    s32 moveScale;
 
-    v1 = func_02028114(a0);
-    func_ov003_02181b3c(a0, 3, 0xf2, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(v1, 0x102));
+    moveScale = func_02028114(dog);
+    UpdateDogTimedSideMoveState(dog, 3, 0xf2, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(moveScale, 0x102));
 }
 
-void func_ov003_02180d84(struct DogObject *a0) {
-    func_0201bc54(a0, -1);
-    UpdateDogTouch569(a0);
-    func_0202f3cc(a0);
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState557(struct DogObject *dog) {
+    func_0201bc54(dog, -1);
+    UpdateDogTouch569(dog);
+    func_0202f3cc(dog);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xf3);
+    func_0203e5e8(dog, 0xf3);
 }
 
-void func_ov003_02180b84(struct DogObject *a0) {
-    func_0201bc54(a0, 1);
-    UpdateDogTouch569(a0);
-    func_0202f2dc(a0);
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState558(struct DogObject *dog) {
+    func_0201bc54(dog, 1);
+    UpdateDogTouch569(dog);
+    func_0202f2dc(dog);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xf4);
+    func_0203e5e8(dog, 0xf4);
 }
 
-void func_ov003_02180990(struct DogObject *a0) {
-    func_ov003_021805a8_inline3(a0, 0xec);
+void UpdateDogState559(struct DogObject *dog) {
+    UpdateFastSideMoveDogUntilAnimEnd(dog, 0xec);
 }
 
-void func_ov003_0218079c(struct DogObject *a0) {
-    func_ov003_021805a8_inline3(a0, 0xec);
+void UpdateDogState560(struct DogObject *dog) {
+    UpdateFastSideMoveDogUntilAnimEnd(dog, 0xec);
 }
 
-void func_ov003_021805a8(struct DogObject *a0) {
-    func_ov003_021805a8_inline3(a0, 0xec);
+void UpdateDogState561(struct DogObject *dog) {
+    UpdateFastSideMoveDogUntilAnimEnd(dog, 0xec);
 }

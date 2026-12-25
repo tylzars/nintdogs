@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 func_ov003_0218bd5c(struct DogObject *a0);
+BOOL PickDogCurrentKindState(struct DogObject *dog);

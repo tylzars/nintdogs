@@ -17,7 +17,7 @@
 #include "code_020a54c0.h"
 
 void func_ov003_02187f90(struct DogObject *a0) {
-    func_ov003_0218012c(a0);
+    UpdateDogState563(a0);
 }
 
 void func_ov003_02187ea0(struct DogObject *a0) {

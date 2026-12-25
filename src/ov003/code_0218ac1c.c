@@ -8,212 +8,212 @@
 #include "ov003/code_0218b5b8.h"
 #include "registers.h"
 
-s32 func_ov003_0218b2f8(struct DogObject *a0) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
+BOOL SetDogStateByLookHeight(struct DogObject *dog) {
+    s32 baseY;
+    s32 band;
+    s32 lookY;
 
-    switch (a0->mUnk_8e) {
+    switch (dog->mUnk_8e) {
         case 2:
-            v2 = a0->mUnk_2dc.y;
-            v3 = 0;
-            v4 = a0->mLookTargetPos.y;
-            if (v4 <= MulFixedRoundedWide_inline(v2, 0x2008)) {
-                v3 = v4 > a0->mUnk_384.y + v2 ? 4 : v4 > a0->mUnk_2c4.y ? 5 : 6;
+            baseY = dog->mUnk_2dc.y;
+            band = 0;
+            lookY = dog->mLookTargetPos.y;
+            if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
+                band = lookY > dog->mUnk_384.y + baseY ? 4 : lookY > dog->mUnk_2c4.y ? 5 : 6;
             }
-            switch (v3) {
+            switch (band) {
                 case 0:
-                    func_0203e5e8(a0, 0x367);
-                    return 1;
+                    func_0203e5e8(dog, 0x367);
+                    return TRUE;
                 case 4:
                 case 5:
-                    func_0203e5e8(a0, 0x362);
-                    return 1;
+                    func_0203e5e8(dog, 0x362);
+                    return TRUE;
                 case 6:
-                    func_0203e5e8(a0, 0x36b);
-                    return 1;
+                    func_0203e5e8(dog, 0x36b);
+                    return TRUE;
             }
             break;
         case 0:
         case 1:
-            v2 = a0->mUnk_2dc.y;
-            v3 = 0;
-            v4 = a0->mLookTargetPos.y;
-            if (v4 <= MulFixedRoundedWide_inline(v2, 0x2008)) {
-                v3 = v4 > a0->mUnk_384.y + v2 ? 4 : v4 > a0->mUnk_2c4.y ? 5 : 6;
+            baseY = dog->mUnk_2dc.y;
+            band = 0;
+            lookY = dog->mLookTargetPos.y;
+            if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
+                band = lookY > dog->mUnk_384.y + baseY ? 4 : lookY > dog->mUnk_2c4.y ? 5 : 6;
             }
-            switch (v3) {
+            switch (band) {
                 case 0:
-                    func_0203e5e8(a0, 0x365);
-                    return 1;
+                    func_0203e5e8(dog, 0x365);
+                    return TRUE;
                 case 4:
                 case 5:
-                    func_0203e5e8(a0, 0x362);
-                    return 1;
+                    func_0203e5e8(dog, 0x362);
+                    return TRUE;
                 case 6:
-                    func_0203e5e8(a0, 0x36b);
-                    return 1;
+                    func_0203e5e8(dog, 0x36b);
+                    return TRUE;
             }
             break;
         case 3:
         case 4:
-            v2 = a0->mUnk_2dc.y;
-            v3 = 0;
-            v4 = a0->mLookTargetPos.y;
-            if (v4 <= MulFixedRoundedWide_inline(v2, 0x2008)) {
-                v3 = v4 > a0->mUnk_384.y + v2 ? 4 : v4 > a0->mUnk_2c4.y ? 5 : 6;
+            baseY = dog->mUnk_2dc.y;
+            band = 0;
+            lookY = dog->mLookTargetPos.y;
+            if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
+                band = lookY > dog->mUnk_384.y + baseY ? 4 : lookY > dog->mUnk_2c4.y ? 5 : 6;
             }
-            switch (v3) {
+            switch (band) {
                 case 0:
-                    func_0203e5e8(a0, 0x36c);
-                    return 1;
+                    func_0203e5e8(dog, 0x36c);
+                    return TRUE;
                 case 4:
                 case 5:
-                    func_0203e5e8(a0, 0x362);
-                    return 1;
+                    func_0203e5e8(dog, 0x362);
+                    return TRUE;
                 case 6:
-                    func_0203e5e8(a0, 0x36b);
-                    return 1;
+                    func_0203e5e8(dog, 0x36b);
+                    return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov003_0218b17c(struct DogObject *a0) {
-    if (func_0203571c(a0) != 0) {
+BOOL PickDogCondition3State(struct DogObject *dog) {
+    if (func_0203571c(dog) != 0) {
         switch (PickRandomBelow_inline(3)) {
             case 0:
-                func_0203e5e8(a0, 0x375);
-                return 1;
+                func_0203e5e8(dog, 0x375);
+                return TRUE;
             case 1:
-                func_0203e5e8(a0, 0x370);
-                return 1;
+                func_0203e5e8(dog, 0x370);
+                return TRUE;
             case 2:
-                func_0203e5e8(a0, 0x371);
-                return 1;
+                func_0203e5e8(dog, 0x371);
+                return TRUE;
         }
     } else {
         switch (PickRandomBelow_inline(4)) {
             case 0:
-                func_0203e5e8(a0, 0x375);
-                return 1;
+                func_0203e5e8(dog, 0x375);
+                return TRUE;
             case 1:
-                func_0203e5e8(a0, 0x376);
-                return 1;
+                func_0203e5e8(dog, 0x376);
+                return TRUE;
             case 2:
-                func_0203e5e8(a0, 0x377);
-                return 1;
+                func_0203e5e8(dog, 0x377);
+                return TRUE;
             case 3:
-                func_0203e5e8(a0, 0x367);
-                return 1;
+                func_0203e5e8(dog, 0x367);
+                return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_ov003_0218ac1c_inline(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+static inline BOOL SetDogCondition1Or3LookState(struct DogObject *dog) {
+    s32 baseY;
+    s32 band;
+    s32 lookY;
 
-    v1 = a0->mUnk_2dc.y;
-    v2 = 0;
-    v3 = a0->mLookTargetPos.y;
-    if (v3 <= MulFixedRoundedWide_inline(v1, 0x2008)) {
-        v2 = v3 > a0->mUnk_384.y + v1 ? 4 : v3 > a0->mUnk_2c4.y ? 5 : 6;
+    baseY = dog->mUnk_2dc.y;
+    band = 0;
+    lookY = dog->mLookTargetPos.y;
+    if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
+        band = lookY > dog->mUnk_384.y + baseY ? 4 : lookY > dog->mUnk_2c4.y ? 5 : 6;
     }
-    switch (v2) {
+    switch (band) {
         case 0:
-            func_0203e5e8(a0, 0x365);
-            return 1;
+            func_0203e5e8(dog, 0x365);
+            return TRUE;
         case 4:
-            func_0203e5e8(a0, 0x362);
-            return 1;
+            func_0203e5e8(dog, 0x362);
+            return TRUE;
         case 5:
-            func_0203e5e8(a0, 0x364);
-            return 1;
+            func_0203e5e8(dog, 0x364);
+            return TRUE;
         case 6:
-            func_0203e5e8(a0, 0x368);
-            return 1;
+            func_0203e5e8(dog, 0x368);
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov003_0218ac1c(struct DogObject *a0) {
-    s32 v1;
+BOOL PickDogNextState(struct DogObject *dog) {
+    s32 mode;
 
-    v1 = data_02159e7c->mUnk_00;
-    if (v1 == 1 || v1 == 4) {
-        return func_ov003_0218b960(a0);
+    mode = data_02159e7c->mUnk_00;
+    if (mode == 1 || mode == 4) {
+        return PickDogRandomState(dog);
     }
-    if (a0->mDogIndex == func_020a5d54() && a0->mDogIndex == func_0204496c()) {
-        func_0203e5e8(a0, 0xec);
-        return 1;
+    if (dog->mDogIndex == func_020a5d54() && dog->mDogIndex == func_0204496c()) {
+        func_0203e5e8(dog, 0xec);
+        return TRUE;
     }
     if (func_020a5d38() == 0) {
-        func_0203e5e8(a0, 0x35e);
-        return 1;
+        func_0203e5e8(dog, 0x35e);
+        return TRUE;
     }
-    if (func_0202dfe4(a0) != 0) {
+    if (func_0202dfe4(dog) != 0) {
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-            func_0203e5e8(a0, 0x35f);
-            return 1;
+            func_0203e5e8(dog, 0x35f);
+            return TRUE;
         }
-        func_0203e5e8(a0, 0x35e);
-        return 1;
+        func_0203e5e8(dog, 0x35e);
+        return TRUE;
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-        switch (a0->mConditionKind) {
+        switch (dog->mConditionKind) {
             case 0:
-                return func_ov003_0218b2f8(a0);
+                return SetDogStateByLookHeight(dog);
             case 1:
-                return func_ov003_0218ac1c_inline(a0);
+                return SetDogCondition1Or3LookState(dog);
             case 2:
-                func_0203e5e8(a0, 0x360);
-                return 1;
+                func_0203e5e8(dog, 0x360);
+                return TRUE;
             case 3:
-                return func_ov003_0218ac1c_inline(a0);
+                return SetDogCondition1Or3LookState(dog);
             case 4:
-                func_0203e5e8(a0, 0x374);
-                return 1;
+                func_0203e5e8(dog, 0x374);
+                return TRUE;
             case 5:
-                func_0203e5e8(a0, 0x373);
-                return 1;
+                func_0203e5e8(dog, 0x373);
+                return TRUE;
         }
     } else {
-        switch (a0->mConditionKind) {
+        switch (dog->mConditionKind) {
             case 0:
-                return func_ov003_0218b5b8(a0);
+                return PickDogCondition0State(dog);
             case 1:
                 switch (PickRandomBelow_inline(4)) {
                     case 0:
-                        func_0203e5e8(a0, 0x363);
-                        return 1;
+                        func_0203e5e8(dog, 0x363);
+                        return TRUE;
                     case 1:
-                        func_0203e5e8(a0, 0x364);
-                        return 1;
+                        func_0203e5e8(dog, 0x364);
+                        return TRUE;
                     case 2:
-                        func_0203e5e8(a0, 0x370);
-                        return 1;
+                        func_0203e5e8(dog, 0x370);
+                        return TRUE;
                     case 3:
-                        func_0203e5e8(a0, 0x371);
-                        return 1;
+                        func_0203e5e8(dog, 0x371);
+                        return TRUE;
                     default:
-                        return 0;
+                        return FALSE;
                 }
             case 2:
-                func_0203e5e8(a0, 0x360);
-                return 1;
+                func_0203e5e8(dog, 0x360);
+                return TRUE;
             case 3:
-                return func_ov003_0218b17c(a0);
+                return PickDogCondition3State(dog);
             case 4:
-                func_0203e5e8(a0, 0x374);
-                return 1;
+                func_0203e5e8(dog, 0x374);
+                return TRUE;
             case 5:
-                func_0203e5e8(a0, 0x373);
-                return 1;
+                func_0203e5e8(dog, 0x373);
+                return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

@@ -90,7 +90,7 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
         return TRUE;
     }
     if (func_0203614c(dog) == 0 || func_0202a520(dog) != 0) {
-        return func_ov003_0218c400(dog, pose);
+        return SetDogPoseEndState(dog, pose);
     }
     if (PickRandomBelow_inline(0x190) != 0) {
         return FALSE;

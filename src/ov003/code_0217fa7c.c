@@ -7,54 +7,54 @@
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
 
-static inline void func_ov003_0217fa7c_inline3(struct DogObject *a0, s32 a1) {
-    UpdateDogTouch569(a0);
-    func_0202f694(a0);
-    if (func_0203535c(a0) == 0) {
+static inline void UpdateSlowSideMoveDogUntilAnimEnd(struct DogObject *dog, s32 nextState) {
+    UpdateDogTouch569(dog);
+    func_0202f694(dog);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, a1);
+    func_0203e5e8(dog, nextState);
 }
 
-void func_ov003_021803b4(struct DogObject *a0) {
-    func_ov003_0217fa7c_inline3(a0, 0xee);
+void UpdateDogState562(struct DogObject *dog) {
+    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xee);
 }
 
-void func_ov003_0218012c(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState563(struct DogObject *dog) {
+    s32 moveScale;
 
-    v1 = func_02028114(a0);
-    if (func_0202517c(a0, 0x17, -MUL_FIXED12_ROUNDED(v1, -0xf9)) == 0) {
-        v1 = func_02028114(a0);
-        func_0202507c(a0, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(v1, 0x4a));
+    moveScale = func_02028114(dog);
+    if (func_0202517c(dog, 0x17, -MUL_FIXED12_ROUNDED(moveScale, -0xf9)) == 0) {
+        moveScale = func_02028114(dog);
+        func_0202507c(dog, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(moveScale, 0x4a));
     }
-    func_ov003_0217fa7c_inline3(a0, 0xec);
+    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xec);
 }
 
-void func_ov003_0217ff38(struct DogObject *a0) {
-    func_ov003_0217fa7c_inline3(a0, 0xed);
+void UpdateDogState564(struct DogObject *dog) {
+    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xed);
 }
 
-void func_ov003_0217fd44(struct DogObject *a0) {
-    func_ov003_0217fa7c_inline3(a0, 0xec);
+void UpdateDogState565(struct DogObject *dog) {
+    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xec);
 }
 
-void func_ov003_0217fb50(struct DogObject *a0) {
-    func_ov003_0217fa7c_inline3(a0, 0xf0);
+void UpdateDogState566(struct DogObject *dog) {
+    UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xf0);
 }
 
-void func_ov003_0217fae8(struct DogObject *a0) {
-    s32 v1;
-    s64 v2;
+void UpdateDogState567(struct DogObject *dog) {
+    s32 moveScale;
+    s64 sideSpeed;
 
-    v1 = func_02028114(a0);
-    v2 = ((s64) v1 * 0xa3 + 0x800);
-    func_ov003_02181b3c(a0, 2, 0xf1, 0x14, 0x32, v2 >> 12);
+    moveScale = func_02028114(dog);
+    sideSpeed = ((s64) moveScale * 0xa3 + 0x800);
+    UpdateDogTimedSideMoveState(dog, 2, 0xf1, 0x14, 0x32, sideSpeed >> 12);
 }
 
-void func_ov003_0217fa7c(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState568(struct DogObject *dog) {
+    s32 moveScale;
 
-    v1 = func_02028114(a0);
-    func_ov003_02181b3c(a0, 3, 0xf2, 0x14, 0x32, -MUL_FIXED12_ROUNDED(v1, 0xa3));
+    moveScale = func_02028114(dog);
+    UpdateDogTimedSideMoveState(dog, 3, 0xf2, 0x14, 0x32, -MUL_FIXED12_ROUNDED(moveScale, 0xa3));
 }

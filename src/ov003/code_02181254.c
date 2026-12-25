@@ -6,53 +6,55 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_02189794.h"
 
-void func_ov003_02181b3c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, s32 a5) {
+void UpdateDogTimedSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 startFrame, s16 endFrame,
+                                 s32 sideSpeed) {
 
-    func_02024d30(a0, a3, a4, a5);
-    func_ov003_02181254_inline3(a0);
-    TurnDogCameraRelative_inline(a0, a1);
-    if (func_0203535c(a0) == 0) {
+    func_02024d30(dog, startFrame, endFrame, sideSpeed);
+    UpdateSideMoveDogTouch(dog);
+    TurnDogCameraRelative_inline(dog, faceKind);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, a2);
+    func_0203e5e8(dog, nextState);
 }
 
-void func_ov003_021818bc(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, s32 a5, s16 a6, s16 a7, s32 a8) {
+void UpdateDogTwoSideMovesState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 startFrame, s16 endFrame,
+                                s32 sideSpeed, s16 secondStartFrame, s16 secondEndFrame, s32 secondSideSpeed) {
 
-    if (func_02024d30(a0, a3, a4, a5) == 0) {
-        func_02024d30(a0, a6, a7, a8);
+    if (func_02024d30(dog, startFrame, endFrame, sideSpeed) == 0) {
+        func_02024d30(dog, secondStartFrame, secondEndFrame, secondSideSpeed);
     }
-    func_ov003_02181254_inline3(a0);
-    TurnDogCameraRelative_inline(a0, a1);
-    if (func_0203535c(a0) == 0) {
+    UpdateSideMoveDogTouch(dog);
+    TurnDogCameraRelative_inline(dog, faceKind);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, a2);
+    func_0203e5e8(dog, nextState);
 }
 
-void func_ov003_021816c8(struct DogObject *a0) {
-    func_ov003_02181254_inline3(a0);
-    func_0202f694(a0);
-    if (func_0203535c(a0) != 0) {
-        func_0203e5e8(a0, 0xed);
+void UpdateDogState551(struct DogObject *dog) {
+    UpdateSideMoveDogTouch(dog);
+    func_0202f694(dog);
+    if (func_0203535c(dog) != 0) {
+        func_0203e5e8(dog, 0xed);
     }
 }
 
-void func_ov003_02181448(struct DogObject *a0) {
-    if (func_0202517c(a0, 0x17, MulFixedRoundedWide_inline(func_02028114(a0), -249)) == 0) {
-        func_0202507c(a0, 0x18, 0x2d, MulFixedRoundedWide_inline(func_02028114(a0), 0x4a));
+void UpdateDogState552(struct DogObject *dog) {
+    if (func_0202517c(dog, 0x17, MulFixedRoundedWide_inline(func_02028114(dog), -249)) == 0) {
+        func_0202507c(dog, 0x18, 0x2d, MulFixedRoundedWide_inline(func_02028114(dog), 0x4a));
     }
-    func_ov003_02181254_inline3(a0);
-    func_0202f694(a0);
-    if (func_0203535c(a0) != 0) {
-        func_0203e5e8(a0, 0xee);
+    UpdateSideMoveDogTouch(dog);
+    func_0202f694(dog);
+    if (func_0203535c(dog) != 0) {
+        func_0203e5e8(dog, 0xee);
     }
 }
 
-void func_ov003_02181254(struct DogObject *a0) {
-    func_ov003_02181254_inline3(a0);
-    func_0202f694(a0);
-    if (func_0203535c(a0) != 0) {
-        func_0203e5e8(a0, 0xef);
+void UpdateDogState553(struct DogObject *dog) {
+    UpdateSideMoveDogTouch(dog);
+    func_0202f694(dog);
+    if (func_0203535c(dog) != 0) {
+        func_0203e5e8(dog, 0xef);
     }
 }

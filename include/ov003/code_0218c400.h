@@ -4,6 +4,6 @@
 
 struct DogObject;
 
-s32 func_ov003_0218c400(struct DogObject *a0, s32 a1);
-s32 func_ov003_0218c67c(struct DogObject *a0);
-s32 func_ov003_0218c730(struct DogObject *a0);
+BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose);
+BOOL PickDogWeightedState(struct DogObject *dog);
+BOOL SetDogStateByConditionKind(struct DogObject *dog);

@@ -6895,11 +6895,11 @@ void func_02034fc0(struct DogObject *a0) {
     a0->mPos.z = (s16) v2[v1 + 1] * (s16) 0xc + a0->mPos.z;
     v3 = a0->mState;
     if (v3 >= 0x35e && v3 <= 0x37b) {
-        func_ov003_0218c730(a0);
+        SetDogStateByConditionKind(a0);
         return;
     }
     if (v3 >= 0x386 && v3 <= 0x39b) {
-        func_ov003_0218c730(a0);
+        SetDogStateByConditionKind(a0);
         return;
     }
     if (v3 < 0x413) {
@@ -10513,7 +10513,7 @@ s32 func_0202c9f0(struct DogObject *a0, s32 a1) {
         case 4:
             func_0202c9f0_inline3(v1, ((s32 *) &data_02139dd0)[a1]);
             v1->mTargetId = 0xa;
-            func_ov003_0218a5a4(a0, a1);
+            SetDogStateByFacing(a0, a1);
             return 1;
         case 5:
             v1->mState = a1 + 0x1f;
@@ -12128,7 +12128,7 @@ s32 func_02028714(void *a0, s32 a1, s32 a2) {
             v1->mTargetId = -1;
         }
         v1->mTargetId = 0xa;
-        func_ov003_0218a5a4(a0, a1);
+        SetDogStateByFacing(a0, a1);
         if (v1->mUnk_f0 == 4) {
             func_02028714_inline3(v1, ((s32 *) &data_02139dd0)[a1]);
         }
