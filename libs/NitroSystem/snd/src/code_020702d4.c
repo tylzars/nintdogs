@@ -7,8 +7,8 @@
 #include "code_02070430.h"
 
 void NNS_SndUnlockChannel(u32 channels);
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0);
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 BOOL SND_FlushCommand(u32 flags);
 s32 SND_GetCurrentCommandTag(void);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);

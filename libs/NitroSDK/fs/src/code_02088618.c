@@ -4,7 +4,7 @@
 #include "code_02065134.h"
 
 void CARD_LockRom(u16 lockId);
-void CARD_UnlockRom(u16 a0);
+void CARD_UnlockRom(u16 lockId);
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command) {
     switch (command) {

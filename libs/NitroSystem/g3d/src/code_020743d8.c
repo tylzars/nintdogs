@@ -3,7 +3,7 @@
 #include "model_draw_state.h"
 #include "code_02074474.h"
 
-void updateHintVec_(u32 *a0, const NNSG3dAnmObj *a1);
+void updateHintVec_(u32 *pVec, const NNSG3dAnmObj *pAnmObj);
 
 void NNS_G3dRenderObjAddAnmObj(NNSG3dRenderObj *pRenderObj, NNSG3dAnmObj *pAnmObj) {
     NNSG3dResAnmHeader *header;

@@ -7,5 +7,5 @@
 extern NNSFndList sStrmCommandList;
 extern OSMutex sStrmMutex;
 
-void func_020735dc(NNSSndStrmPlayer *a0);
-void func_0207353c(NNSSndStrmPlayer *a0);
+void func_020735dc(NNSSndStrmPlayer *player);
+void func_0207353c(NNSSndStrmPlayer *player);

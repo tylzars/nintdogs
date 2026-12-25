@@ -10,15 +10,15 @@
 
 void NNS_SndUnlockChannel(u32 channels);
 void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0);
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 extern NNSSndStrmChannel sStrmChannel[16];
 void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);
 u16 SND_CalcChannelVolume(s32 dB);
 BOOL SND_FlushCommand(u32 flags);
 s32 SND_GetCurrentCommandTag(void);
-void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a0);
-void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a0);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
 void SND_WaitForCommandProc(u32 tag);
 extern NNSFndList sStrmList;

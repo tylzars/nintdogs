@@ -5,7 +5,7 @@
 #include "code_02068744.h"
 #include "code_02002e40.h"
 
-void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 data, void *dest, u32 size);
 
 // Zeroes the edge color table (16 bytes at 0x4000330) and the fog table (96 bytes at 0x4000360), by DMA when
 // GXi_DmaId is not -1 and by CPU otherwise, then writes 0 to the shininess command 32 times.

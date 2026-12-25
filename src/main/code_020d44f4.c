@@ -130,7 +130,7 @@ void InitMessageWindow(void *heap) {
     s16 choiceIndex;
     s32 choiceColor;
     struct SizedTextCanvas *textCanvas;
-    s32 v15;
+    s32 unusedValue;
     u16 *mapEntries;
     s32 column;
     s32 row;

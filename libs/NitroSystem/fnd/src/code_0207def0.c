@@ -2,7 +2,7 @@
 #include "code_02002e40.h"
 
 void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
-void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 data, void *dest, u32 size);
 
 // Sets up a frame heap over startAddress to endAddress with nothing allocated.
 NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag) {

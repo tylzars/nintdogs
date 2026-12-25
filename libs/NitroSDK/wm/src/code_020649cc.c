@@ -10,7 +10,7 @@ s32 GetMPReceiveBufferSize(void);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 s32 GetMPSendBufferSize(void);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-s32 WM_Init(void *a0, u16 a1);
+s32 WM_Init(void *wmSysBuf, u16 dmaNo);
 s32 WMi_CheckIdle(void);
 
 s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, u16 e) {

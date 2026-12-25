@@ -7,7 +7,7 @@
 #include "code_02002e40.h"
 
 void OSi_WaitByLoop(void);
-void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 data, void *dest, u32 size);
 
 s32 gLockInitialized;
 

@@ -7,4 +7,4 @@ struct MtxFx22 {
 };
 
 void MTX_Rot22_(struct MtxFx22 *dst, s32 sinVal, s32 cosVal);
-void SetScaleMtx22(struct MtxFx22 *a0, s32 a1, s32 a2);
+void SetScaleMtx22(struct MtxFx22 *mtx, s32 scaleX, s32 scaleY);

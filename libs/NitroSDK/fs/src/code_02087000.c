@@ -1,7 +1,7 @@
 #include "code_02087000.h"
 #include "code_02087034.h"
 
-s32 TranslateCommand(FSFile *a0, u32 a1);
+s32 TranslateCommand(FSFile *file, u32 command);
 
 s32 SetFileDirectoryByNumber(FSFile *file, u32 dirId) {
     file->mStat |= 4;

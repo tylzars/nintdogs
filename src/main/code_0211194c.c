@@ -30,7 +30,7 @@ void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mStatus.mReactionOverride = 2;
 }
 
-void NopRemoveTreat(struct ItemObject *a0) {}
+void NopRemoveTreat(struct ItemObject *item) {}
 
 void EnterTreatState(struct ItemObject *item) {
     s32 state;

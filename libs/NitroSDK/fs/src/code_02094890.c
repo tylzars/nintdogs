@@ -91,7 +91,7 @@ void ResetVoiceResult(struct VoiceResult *result) {
     ResetVoiceResult_inline(result);
 }
 
-void NopVoiceRecognizer(s32 a0) {}
+void NopVoiceRecognizer(s32 unused) {}
 
 struct VoiceResult *MatchVoiceInput(struct VoiceEntry *input, struct VoiceDictionary *dictionary) {
     s32 matchCount;

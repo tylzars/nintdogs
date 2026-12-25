@@ -1080,13 +1080,13 @@ void PoseDogLeftFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void PoseDogRightFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void StoreDogLeftHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void StoreDogRightHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);
-s32 MIi_CpuCopyFast(void *a0, void *a1, s32 a2);
-void MI_Copy48B(const void *a0, void *a1);
-void MTX_Identity43_(MtxFx43 *a0);
-void MTX_RotY43_(MtxFx43 *a0, s32 a1, s32 a2);
-s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
-s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
-s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
+s32 MIi_CpuCopyFast(void *src, void *dest, s32 size);
+void MI_Copy48B(const void *pSrc, void *pDest);
+void MTX_Identity43_(MtxFx43 *dst);
+void MTX_RotY43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
+s32 MTX_Scale43_(void *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
+s32 MTX_RotX43_(void *dst, s32 sinVal, s32 cosVal);
+s32 MTX_RotZ43_(void *dst, s32 sinVal, s32 cosVal);
 
 static inline s32 TryEndDogPairState_inline(struct DogObject *dog, struct DogObject *otherDog) {
     if (TryStartDogAction(dog, 0, 1) != 0) {

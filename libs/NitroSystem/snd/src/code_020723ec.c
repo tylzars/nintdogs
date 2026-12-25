@@ -21,7 +21,7 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);
 void SND_GetFirstInstDataPos(SNDInstPos *pos);
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
 BOOL InitHeap(NNSSndHeap *heap, void *handle);
-void NNS_FndDestroyFrmHeap(NNSiFndHeapHead *a0);
+void NNS_FndDestroyFrmHeap(NNSiFndHeapHead *heap);
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);

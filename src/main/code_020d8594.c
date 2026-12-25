@@ -220,7 +220,7 @@ BOOL RepairSaveData(struct BootScreen *screen) {
     s16 accessoryDogIndex;
     struct DogSaveData *accessoryDog;
     s16 hotelIndex;
-    s32 v23;
+    s32 unusedZero;
     struct DogSaveData *hotelDog;
     s16 ownedIndex;
     struct DogSaveData *ownedDog;
@@ -292,7 +292,7 @@ BOOL RepairSaveData(struct BootScreen *screen) {
         }
         useCount++;
     }
-    v23 = 0;
+    unusedZero = 0;
     for (hotelIndex = 0; hotelIndex < 5; hotelIndex++) {
         if (LoadSaveBlock(screen->mSaveHeap, 4, (u16) hotelIndex) == 1) {
             intact = FALSE;

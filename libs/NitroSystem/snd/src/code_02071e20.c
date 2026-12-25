@@ -7,7 +7,7 @@
 #include "sound_heap_allocation_and_levels.h"
 
 void NNS_FndInitList(NNSFndList *list, u16 offset);
-void func_02072190(NNSFndList *a0);
+void func_02072190(NNSFndList *list);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
 s32 SND_GetCurrentCommandTag(void);
@@ -20,7 +20,7 @@ void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 BOOL SeekFile(FSFile *file, s32 offset, s32 mode);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
+s32 FS_ReadFile(FSFile *file, void *dst, s32 length);
 
 BOOL InitHeap(NNSSndHeap *heap, void *handle) {
     NNS_FndInitList(&heap->mSectionList, 12);

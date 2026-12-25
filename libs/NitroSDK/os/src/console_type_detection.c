@@ -5,7 +5,7 @@
 #include "code_0207fd10.h"
 
 u32 OS_IsRunOnEmulator(void);
-s32 OS_TryLockCartridge(u16 a0);
+s32 OS_TryLockCartridge(u16 lockID);
 s32 OS_GetLockID(void);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 u32 OS_RestoreInterrupts(u32 a);

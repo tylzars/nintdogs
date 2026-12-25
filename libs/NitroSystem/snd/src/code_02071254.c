@@ -45,8 +45,8 @@ void func_020718b8(void) {
 
 enum CaptureWaveFormat { CAPTURE_WAVE_FORMAT_PCM8, CAPTURE_WAVE_FORMAT_PCM16 };
 
-s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 a7, s32 a8, u32 a9, s32 a10, s32 a11,
-                  u32 a12, NNSSndCaptureCallback a13, void *a14) {
+s32 func_02071560(s32 type, void *left, void *right, u32 length, s32 format, u32 input, u32 output, u32 loop, s32 rate, u32 volume, s32 panLeft, s32 panRight,
+                  u32 parts, NNSSndCaptureCallback callback, void *callbackArg) {
     s32 playChannels;
     u32 alarmPeriod;
     s32 waveFormat;
@@ -62,18 +62,18 @@ s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u3
     playChannels = 0;
     alarm = -1;
     capture = &sCapParam;
-    DC_FlushRange(a1, a3);
-    DC_FlushRange(a2, a3);
-    isByteFormat = a4 == 1;
-    timerPeriod = 0x00ffb0ff / a8;
-    if (a13 != 0) {
-        sampleCount = a3;
+    DC_FlushRange(left, length);
+    DC_FlushRange(right, length);
+    isByteFormat = format == 1;
+    timerPeriod = 0x00ffb0ff / rate;
+    if (callback != 0) {
+        sampleCount = length;
         if (!isByteFormat) {
             sampleCount >>= 1;
         }
         timerPeriod = (timerPeriod + 0x10) & ~0x1f;
         ticksPerSample = timerPeriod >> 5;
-        alarmPeriod = ticksPerSample * (sampleCount / a12);
+        alarmPeriod = ticksPerSample * (sampleCount / parts);
         alarmDelay = 0x20;
         if (!isByteFormat) {
             alarmDelay >>= 1;
@@ -82,10 +82,10 @@ s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u3
     }
     waveFormat = isByteFormat ? CAPTURE_WAVE_FORMAT_PCM8 : CAPTURE_WAVE_FORMAT_PCM16;
     captureFormat = isByteFormat ? 1 : 0;
-    if (a0 != 2) {
+    if (type != 2) {
         playChannels = 10;
     }
-    if (a13 != 0) {
+    if (callback != 0) {
         alarm = NNS_SndAllocAlarm();
         if (alarm < 0) {
             return 0;
@@ -104,34 +104,34 @@ s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u3
         NNS_SndUnlockCapture(3);
         return 0;
     }
-    SND_SetupChannelPcm(1, waveFormat, a1, a7 ? 1 : 2, 0, a3 >> 2, a9, 0, timerPeriod, a10);
-    SND_SetupCapture(0, captureFormat, a1, a3 >> 2, a7, a5, a6);
-    SND_SetupChannelPcm(3, waveFormat, a2, a7 ? 1 : 2, 0, a3 >> 2, a9, 0, timerPeriod, a11);
-    SND_SetupCapture(1, captureFormat, a2, a3 >> 2, a7, a5, a6);
+    SND_SetupChannelPcm(1, waveFormat, left, loop ? 1 : 2, 0, length >> 2, volume, 0, timerPeriod, panLeft);
+    SND_SetupCapture(0, captureFormat, left, length >> 2, loop, input, output);
+    SND_SetupChannelPcm(3, waveFormat, right, loop ? 1 : 2, 0, length >> 2, volume, 0, timerPeriod, panRight);
+    SND_SetupCapture(1, captureFormat, right, length >> 2, loop, input, output);
     if (alarm >= 0) {
         SND_SetupAlarm(alarm, alarmPeriod + alarmDelay, alarmPeriod, func_02071254, capture);
     }
-    if (a0 == 1) {
+    if (type == 1) {
         SND_SetOutputSelector(3, 3, 1, 1);
     }
     SND_StartTimer(playChannels, 3, alarm >= 0 ? 1 << alarm : 0, 0);
     capture->mActiveFlag = 1;
-    capture->mType = a0;
+    capture->mType = type;
     capture->mChBitMask = 10;
     capture->mPlayChBitMask = playChannels;
     capture->mCapBitMask = 3;
     capture->mAlarmNo = alarm;
-    capture->mFormat = a4;
-    capture->mBufferL = a1;
-    capture->mBufferR = a2;
-    capture->mBufLen = a3;
+    capture->mFormat = format;
+    capture->mBufferL = left;
+    capture->mBufferR = right;
+    capture->mBufLen = length;
     capture->mCurBuffer = 0;
-    capture->mInterval = a12;
-    capture->mCallback = a13;
-    capture->mCallbackArg = a14;
-    capture->mVolume = a9;
+    capture->mInterval = parts;
+    capture->mCallback = callback;
+    capture->mCallbackArg = callbackArg;
+    capture->mVolume = volume;
     NNSi_SndFaderInit(&capture->mFader);
-    NNSi_SndFaderSet(&capture->mFader, a9 << 8, 1);
+    NNSi_SndFaderSet(&capture->mFader, volume << 8, 1);
     capture->mFadeOutFlag = 0;
     return 1;
 }
@@ -204,8 +204,8 @@ void func_02071364(void) {
     SND_StartTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
 }
 
-void func_02071254(void *v8) {
-    CaptureParam *capture = v8;
+void func_02071254(void *arg) {
+    CaptureParam *capture = arg;
     s32 chunkSize;
     s32 offset;
     void *left;

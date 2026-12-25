@@ -27,8 +27,8 @@ NNSFndList sPrioList;
 NNSSndSeqPlayer sSeqPlayer[16];
 NNSSndPlayer sPlayer[32];
 
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0);
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 BOOL SND_FlushCommand(u32 flags);
 s32 SND_GetCurrentCommandTag(void);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
@@ -70,8 +70,8 @@ BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size) {
     return TRUE;
 }
 
-void func_02070f88(struct NNSSndSeqPlayer **a0, s32 a1) {
-    NNSi_SndPlayerStopSeq(*a0, a1);
+void func_02070f88(struct NNSSndSeqPlayer **handle, s32 fadeSteps) {
+    NNSi_SndPlayerStopSeq(*handle, fadeSteps);
 }
 
 void func_02070f18(s32 seqArcNo, s32 index, s32 fadeSteps) {
@@ -91,8 +91,8 @@ void func_02070f08(struct NNSSndSeqPlayer **handle, s32 pause) {
     func_02070798(*handle, pause);
 }
 
-void func_02070efc(struct NNSSndSeqPlayer **a0) {
-    *a0 = NULL;
+void func_02070efc(struct NNSSndSeqPlayer **handle) {
+    *handle = NULL;
 }
 
 void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
@@ -137,24 +137,24 @@ void NNS_SndPlayerMoveVolume(NNSSndSeqPlayer **handle, int target, int steps) {
     NNSi_SndFaderSet(&seq->mFader, target << 8, steps);
 }
 
-void func_02070e4c(NNSSndSeqPlayer **a0, int a1) {
+void func_02070e4c(NNSSndSeqPlayer **handle, int priority) {
     NNSSndSeqPlayer *seq;
 
-    seq = *a0;
+    seq = *handle;
     if (!seq) {
         return;
     }
-    SND_SetPlayerChannelPriority(seq->mPlayerNo, a1);
+    SND_SetPlayerChannelPriority(seq->mPlayerNo, priority);
 }
 
-void func_02070e1c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
+void func_02070e1c(struct NNSSndSeqPlayer **handle, s32 tracks, s32 mute) {
     struct NNSSndSeqPlayer *seq;
 
-    seq = *a0;
+    seq = *handle;
     if (!seq) {
         return;
     }
-    SND_SetTrackMuteEx(seq->mPlayerNo, a1, a2);
+    SND_SetTrackMuteEx(seq->mPlayerNo, tracks, mute);
 }
 
 // Sets the volume of the tracks selected by tracks, converted to a decibel value.
@@ -167,24 +167,24 @@ void NNS_SndPlayerSetTrackVolume(NNSSndSeqPlayer **handle, u32 tracks, int volum
     SND_SetTrackVolume(seq->mPlayerNo, tracks, gVolumeDecibelTable[volume]);
 }
 
-void func_02070dac(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
+void func_02070dac(struct NNSSndSeqPlayer **handle, s32 tracks, s32 pitch) {
     struct NNSSndSeqPlayer *seq;
 
-    seq = *a0;
+    seq = *handle;
     if (!seq) {
         return;
     }
-    SND_SetTrackPitch(seq->mPlayerNo, a1, a2);
+    SND_SetTrackPitch(seq->mPlayerNo, tracks, pitch);
 }
 
-void func_02070d7c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
+void func_02070d7c(struct NNSSndSeqPlayer **handle, s32 tracks, s32 pan) {
     struct NNSSndSeqPlayer *seq;
 
-    seq = *a0;
+    seq = *handle;
     if (!seq) {
         return;
     }
-    SND_SetTrackPan(seq->mPlayerNo, a1, a2);
+    SND_SetTrackPan(seq->mPlayerNo, tracks, pan);
 }
 
 void SetSndTrackParam1a(struct NNSSndSeqPlayer **handle, s32 trackBitMask, s32 value) {
@@ -197,24 +197,24 @@ void SetSndTrackParam1a(struct NNSSndSeqPlayer **handle, s32 trackBitMask, s32 v
     SetTrackParam1a(player->mPlayerNo, trackBitMask, value);
 }
 
-void func_02070d1c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
+void func_02070d1c(struct NNSSndSeqPlayer **handle, s32 tracks, s32 speed) {
     struct NNSSndSeqPlayer *seq;
 
-    seq = *a0;
+    seq = *handle;
     if (!seq) {
         return;
     }
-    SND_SetTrackModSpeed(seq->mPlayerNo, a1, a2);
+    SND_SetTrackModSpeed(seq->mPlayerNo, tracks, speed);
 }
 
-void func_02070cec(struct NNSSndSeqPlayer **a0, s32 a1) {
+void func_02070cec(struct NNSSndSeqPlayer **handle, s32 ratio) {
     struct NNSSndSeqPlayer *seq;
 
-    seq = *a0;
+    seq = *handle;
     if (!seq) {
         return;
     }
-    SND_SetPlayerTempoRatio(seq->mPlayerNo, a1);
+    SND_SetPlayerTempoRatio(seq->mPlayerNo, ratio);
 }
 
 // Marks the sequence of handle as a plain sequence number: NNSSndSeqPlayer.mSeqType 1 and NNSSndSeqPlayer.mSeqNo.
@@ -268,7 +268,7 @@ s32 GetSndSeqArcIndex(struct NNSSndSeqPlayer **handle) {
     return player->mSeqType != 2 ? -1 : player->mSeqArcIndex;
 }
 
-s16 SND_GetPlayerLocalVariable(s32 a0, s32 a1);
+s16 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo);
 
 // Reads the sequence variable number variable of the sequence of handle into value; 0 for a handle without a sequence
 // player, -1 until the sequence has started.
@@ -406,26 +406,26 @@ NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndSeqPlayer **handle, int inde
     return seq;
 }
 
-void func_020708bc(NNSSndSeqPlayer *a0) {
-    ShutdownPlayer(a0);
+void func_020708bc(NNSSndSeqPlayer *seq) {
+    ShutdownPlayer(seq);
 }
 
-void func_02070840(NNSSndSeqPlayer *a0, const void *a1, u32 a2, SNDBankData *a3) {
+void func_02070840(NNSSndSeqPlayer *seq, const void *base, u32 offset, SNDBankData *bank) {
     NNSSndPlayer *playerSlot;
     s32 channels;
 
-    playerSlot = a0->mPlayer;
+    playerSlot = seq->mPlayer;
     if (playerSlot->mAllocChBitFlag != 0) {
         WaitForFreeCommands(2);
     }
-    PushStartSeqCommand(a0->mPlayerNo, (s32) a1, a2, (s32) a3);
+    PushStartSeqCommand(seq->mPlayerNo, (s32) base, offset, (s32) bank);
     channels = playerSlot->mAllocChBitFlag;
     if (channels != 0) {
-        SND_SetTrackAllocatableChannel(a0->mPlayerNo, 0xffff, channels);
+        SND_SetTrackAllocatableChannel(seq->mPlayerNo, 0xffff, channels);
     }
-    func_020706f4(a0);
-    a0->mCommandTag = SND_GetCurrentCommandTag();
-    a0->mStatus = 1;
+    func_020706f4(seq);
+    seq->mCommandTag = SND_GetCurrentCommandTag();
+    seq->mStatus = 1;
 }
 
 void SetPlayerPriority(NNSSndSeqPlayer *seq, int priority);
@@ -474,15 +474,15 @@ NNSSndHeap *NNSi_SndPlayerAllocHeap(int index, NNSSndSeqPlayer *seq) {
     return heap->mHandle;
 }
 
-void func_020706f4(NNSSndSeqPlayer *a0) {
-    a0->mPauseFlag = 0;
-    a0->mStartFlag = 0;
-    a0->mSeqType = 0;
-    a0->mVolume = 0;
-    a0->mInitVolume = 0x7f;
-    a0->mExtVolume = 0x7f;
-    NNSi_SndFaderInit(&a0->mFader);
-    NNSi_SndFaderSet(&a0->mFader, 0x7f00, 1);
+void func_020706f4(NNSSndSeqPlayer *seq) {
+    seq->mPauseFlag = 0;
+    seq->mStartFlag = 0;
+    seq->mSeqType = 0;
+    seq->mVolume = 0;
+    seq->mInitVolume = 0x7f;
+    seq->mExtVolume = 0x7f;
+    NNSi_SndFaderInit(&seq->mFader);
+    NNSi_SndFaderSet(&seq->mFader, 0x7f00, 1);
 }
 
 void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);

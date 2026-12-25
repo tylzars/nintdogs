@@ -8,36 +8,36 @@
 NNSFndList sStrmCommandList;
 OSMutex sStrmMutex;
 
-void func_020735dc(NNSSndStrmPlayer *a0) {
+void func_020735dc(NNSSndStrmPlayer *player) {
     LockMutex(&sStrmMutex);
-    if (a0->mPlayFlag != 0) {
-        NNS_SndStrmStop(&a0->mStream);
+    if (player->mPlayFlag != 0) {
+        NNS_SndStrmStop(&player->mStream);
     }
-    if (a0->mActiveFlag != 0) {
-        CancelFile(&a0->mFile);
+    if (player->mActiveFlag != 0) {
+        CancelFile(&player->mFile);
     }
-    func_0207353c(a0);
+    func_0207353c(player);
     UnlockMutex(&sStrmMutex);
 }
 
-void func_0207353c(NNSSndStrmPlayer *a0) {
+void func_0207353c(NNSSndStrmPlayer *player) {
     s32 enabled;
     LoadCommand *command;
     LoadCommand *next;
     void *commandList;
 
-    if (a0->mActiveFlag == 0) {
+    if (player->mActiveFlag == 0) {
         return;
     }
-    FreeChannel(a0);
-    FS_CloseFile(&a0->mFile);
+    FreeChannel(player);
+    FS_CloseFile(&player->mFile);
     enabled = OS_DisableInterrupts();
     command = NNS_FndGetNextListObject(&sStrmCommandList, 0);
     if (command) {
         commandList = &sStrmCommandList;
         do {
             next = NNS_FndGetNextListObject(commandList, command);
-            if (command->mPlayer == a0) {
+            if (command->mPlayer == player) {
                 NNS_FndRemoveListObject(commandList, command);
                 FreeCommandBuffer(command);
             }
@@ -45,5 +45,5 @@ void func_0207353c(NNSSndStrmPlayer *a0) {
         } while (next);
     }
     OS_RestoreInterrupts(enabled);
-    FreePlayer(a0);
+    FreePlayer(player);
 }

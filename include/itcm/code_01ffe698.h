@@ -19,4 +19,4 @@ extern struct JointMtxPacket gJointMtxPacket[];
 extern struct ModelObject *gCurrentModelObject;
 
 void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option);
-void MTX_Copy44To43_(const MtxFx44 *a0, MtxFx43 *a1);
+void MTX_Copy44To43_(const MtxFx44 *src, MtxFx43 *dst);

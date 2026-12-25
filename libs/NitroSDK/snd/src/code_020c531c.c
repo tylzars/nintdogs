@@ -134,7 +134,7 @@ SNDCommand *SND_AllocCommand(u32 flags) {
 }
 
 const SNDCommand *SND_RecvCommandReply(u32 flags);
-void DC_FlushRange(const void *a0, u32 a1);
+void DC_FlushRange(const void *startAddr, u32 nBytes);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 void RequestCommandProc(void);
 extern SNDCommand sCommandArray[256];

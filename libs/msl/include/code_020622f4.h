@@ -15,7 +15,7 @@ void ComputeDoubleDigits(struct DigitFormat *format, double value, struct Decima
 double ldexp(double value, s32 exponentDelta);
 double frexp(double value, s32 *exponentOut);
 double fabs(double value);
-double _dadd(double a0, double a1);
-u64 _ll_ufrom_d(double a0);
-double _dmul(double a0, double a1);
-double _dsub(double a0, double a1);
+double _dadd(double left, double right);
+u64 _ll_ufrom_d(double value);
+double _dmul(double left, double right);
+double _dsub(double left, double right);

@@ -16,10 +16,10 @@ PMSleepCallbackInfo sPreSleepCallback;
 
 void InitCaptureState(void);
 void SND_Init(void);
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
 void NNSi_SndPlayerInit(void);
 void func_020701b0(void);
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 const SNDCommand *SND_RecvCommandReply(u32 flags);
 void func_02070984(void);
 BOOL SND_FlushCommand(u32 flags);

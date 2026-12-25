@@ -1602,8 +1602,8 @@ s32 FrmHeapShrinkInParent(void *heap) {
     return NNS_FndResizeForMBlockExpHeap(NNS_FndFindContainHeap(heap), heap, newSize);
 }
 
-void SetFieldHeapCopy(NNSFndHeapHandle a0) {
-    gFieldHeapCopy = a0;
+void SetFieldHeapCopy(NNSFndHeapHandle heap) {
+    gFieldHeapCopy = heap;
 }
 
 void ClearFieldHeapCopyPointer(void) {

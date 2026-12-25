@@ -16,7 +16,7 @@
 void SetSendChunkSize(s32 a);
 s32 StoreReceivedChunk(WBTPacketBitmap *a, s32 b, void *c);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void WBTi_NotifyCompletionCallback(BlockTransfer *a0, s32 a1, s32 a2);
+void WBTi_NotifyCompletionCallback(BlockTransfer *transfer, s32 event, s32 entryIndex);
 u32 WBT_GetOwnAid(void);
 void MarkChunkReceived(WBTPacketBitmap *a, s32 b);
 void WBTi_NotifySystemCallback(BlockTransfer *a, s32 b, s32 c, u16 d);

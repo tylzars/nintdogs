@@ -61,6 +61,6 @@ struct HeapCall *GetCurrentHeapCall(void);
 void *GetHeap(struct HeapCall *call);
 void *GetArena4Heap(struct HeapCall *call);
 s32 DC_StoreAll(void);
-s32 MIi_CpuClearFast(s32 a0, void *a1, s32 a2);
+s32 MIi_CpuClearFast(s32 data, void *dest, s32 size);
 s32 _ll_udiv();
-void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 data, void *dest, u32 size);

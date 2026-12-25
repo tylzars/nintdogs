@@ -22,9 +22,9 @@ char gRomArchiveLabel[4] = "rom";
 BOOL LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
                  FS_ARCHIVE_WRITE_FUNC write);
 u32 fsi_default_dma_no;
-s32 ReadDummyCallback(FSArchive *a0, void *a1, u32 a2, u32 a3);
+s32 ReadDummyCallback(FSArchive *arc, void *dst, u32 pos, u32 length);
 void CARD_Init(void);
-s32 WriteDummyCallback(FSArchive *a0, const void *a1, u32 a2, u32 a3);
+s32 WriteDummyCallback(FSArchive *arc, const void *src, u32 pos, u32 length);
 u32 fsi_card_lock_id;
 FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 extern char gRomArchiveLabel[4];

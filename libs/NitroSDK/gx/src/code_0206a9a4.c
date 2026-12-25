@@ -8,7 +8,7 @@
 #include "code_0206a5fc.h"
 #include "code_0206a8e8.h"
 
-s32 FX_Div(s32 a0, s32 a1);
+s32 FX_Div(s32 numer, s32 denom);
 void G3X_InitTable(void);
 void G3X_ClearFifo(void);
 

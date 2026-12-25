@@ -251,7 +251,7 @@ void ReleaseItem(struct ItemObject *item) {
     void (*removeItem)(struct ItemObject *);
     struct ItemObject *shadow;
     struct ItemObject *hiddenShadow;
-    struct Unk020a72f0B *v4;
+    struct Unk020a72f0B *attachment;
 
     if (item == NULL) {
         return;
@@ -285,11 +285,11 @@ void ReleaseItem(struct ItemObject *item) {
     item->mPreDrawCallback = NULL;
     item->mWork = NULL;
     ReleaseItemSound(&item->mSound);
-    v4 = item->mUnk_1e0;
-    if (v4 == NULL) {
+    attachment = item->mUnk_1e0;
+    if (attachment == NULL) {
         return;
     }
-    v4->mUnk_1c = 1;
+    attachment->mUnk_1c = 1;
     item->mUnk_1e0 = NULL;
 }
 

@@ -8,4 +8,4 @@ s32 CARDi_TryWaitAsync(void);
 s32 CARD_GetResultCode(void);
 s32 SetCardThreadPriority(s32 priority);
 u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a0);
+u32 OS_RestoreInterrupts(u32 state);

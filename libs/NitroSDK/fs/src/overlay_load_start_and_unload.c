@@ -5,7 +5,7 @@
 void FS_StartOverlay(FSOverlayInfo *info);
 BOOL LoadOverlayImage(FSOverlayInfo *info);
 BOOL LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
-BOOL FS_UnloadOverlayImage(FSOverlayInfo *a0);
+BOOL FS_UnloadOverlayImage(FSOverlayInfo *info);
 
 // Loads an overlay and starts it.
 BOOL FS_LoadOverlay(u32 selector, u32 index) {

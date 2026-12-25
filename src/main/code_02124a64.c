@@ -73,7 +73,7 @@ void InitWalkItem74(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mGripOffsetKind = 1;
 }
 
-void NopRemoveWalkItem(struct ItemObject *a0) {}
+void NopRemoveWalkItem(struct ItemObject *item) {}
 
 void EnterWalkItemState(struct ItemObject *item) {
     s32 state;

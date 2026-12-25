@@ -65,7 +65,7 @@ u32 OS_RestoreInterrupts(u32 a);
 void OS_ExitThread(void);
 u32 OS_DisableInterrupts(void);
 void ThreadInitContext(OSThread *a, void (*b)(void *), u8 *c);
-void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 data, void *dest, u32 size);
 
 void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stackTop, u32 stackSize, u32 priority) {
     u32 enabled = OS_DisableInterrupts();

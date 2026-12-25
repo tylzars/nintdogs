@@ -2,7 +2,7 @@
 #include "code_02067028.h"
 #include "code_020748c0.h"
 
-void MTX_Concat43(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2);
+void MTX_Concat43(const MtxFx43 *lhs, const MtxFx43 *rhs, MtxFx43 *result);
 
 // Returns the inverse of the camera matrix, computing it when it is out of date.
 MtxFx43 *NNS_G3dGlbGetInvV(void) {

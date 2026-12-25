@@ -939,7 +939,7 @@ BOOL PlayDragSound(s32 length, s32 touchX) {
     return FALSE;
 }
 
-void SetupAmbient(s32 areaId, s32 a1) {
+void SetupAmbient(s32 areaId, s32 unused) {
     struct AmbientSound *ambient;
 
     if (GetAmbientSeqArcNo() == 0xff) {

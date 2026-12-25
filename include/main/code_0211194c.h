@@ -10,7 +10,7 @@ struct ItemPhysicsWork {
 };
 
 void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap);
-void NopRemoveTreat(struct ItemObject *a0);
+void NopRemoveTreat(struct ItemObject *item);
 void EnterTreatState(struct ItemObject *item);
 void BounceTreatOffDog(struct ItemObject *item, Vec3 *pushVec);
 void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct RestRotation *rotation);

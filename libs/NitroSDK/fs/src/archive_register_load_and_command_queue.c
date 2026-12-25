@@ -4,8 +4,8 @@
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-FSFile *NextCommand(FSArchive *a0);
-void FSi_ExecuteAsyncCommand(FSFile *a0);
+FSFile *NextCommand(FSArchive *arc);
+void FSi_ExecuteAsyncCommand(FSFile *firstFile);
 
 BOOL ResumeArchive(FSArchive *arc) {
     FSFile *nextFile;

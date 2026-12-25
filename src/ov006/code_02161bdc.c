@@ -208,8 +208,8 @@ void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle) {
     s32 jointIndex;
     MtxFx43 *swayMtx;
     Vec3 *velocity;
-    s32 v6;
-    s32 v7;
+    s32 unusedFirst;
+    s32 unusedSecond;
     s32 axisXz;
     s32 axisXy;
     s32 axisYx;
@@ -236,8 +236,8 @@ void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle) {
     barB = obstacle->mWork;
     swayMtx = gAgilityBarBMtxs;
     velocity = barB->mSwayVelocities;
-    v6 = 0;
-    v7 = 0;
+    unusedFirst = 0;
+    unusedSecond = 0;
     for (jointIndex = 0; jointIndex < 8; jointIndex++) {
         axisXz = swayMtx->mRows[0].z;
         axisXy = swayMtx->mRows[0].y;

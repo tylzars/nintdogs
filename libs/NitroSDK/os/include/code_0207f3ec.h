@@ -24,5 +24,5 @@ void OSi_RescheduleThread(void);
 void OS_SetThreadStackWarningOffset(OSThread *thread, s32 offset);
 s32 SetThreadPriority(OSThread *thread, u32 priority);
 s32 OS_GetProcMode(void);
-void OS_LoadContext(OSThread *a0);
-OSThread *OS_SaveContext(OSThread *a0);
+void OS_LoadContext(OSThread *context);
+OSThread *OS_SaveContext(OSThread *context);

@@ -230,7 +230,7 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
     }
 }
 
-void NopJoyTest(s32 a0) {}
+void NopJoyTest(s32 unused) {}
 
 void InitJoyTest(void) {
     void *heap;

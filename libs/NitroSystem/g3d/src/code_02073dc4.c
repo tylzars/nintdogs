@@ -5,8 +5,8 @@
 #include "animation_lookup.h"
 
 void GX_EndLoadTexPltt(void);
-void GX_LoadTexPltt(const void *a0, u32 a1, u32 a2);
-s32 FX_Div(s32 a0, s32 a1);
+void GX_LoadTexPltt(const void *src, u32 offset, u32 size);
+s32 FX_Div(s32 numer, s32 denom);
 void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
 
 void NNS_G3dPlttLoad(NNSG3dResTex *tex, BOOL execBeginEnd) {

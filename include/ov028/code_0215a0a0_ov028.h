@@ -60,7 +60,7 @@ BOOL IsJoyTestExchangeDone(void);
 void ReceiveJoyTestPacket(s32 aid, u8 *data, s32 size);
 void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event);
 void ReceiveJoyTestBlockReply(WBTCommand *message);
-void NopJoyTest(s32 a0);
+void NopJoyTest(s32 unused);
 void InitJoyTest(void);
 void UpdateJoyTestScreen(void);
 void NopJoyTestUpload(void);

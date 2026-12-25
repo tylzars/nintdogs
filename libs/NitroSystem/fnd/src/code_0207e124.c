@@ -2,7 +2,7 @@
 #include "code_02087530.h"
 #include "code_02087670.h"
 
-void FS_ReleaseArchiveName(FSArchive *a0);
+void FS_ReleaseArchiveName(FSArchive *arc);
 
 u32 ArchiveUnload(FSArchive *archive) {
     if (FS_UnloadArchive(archive) == 0) {

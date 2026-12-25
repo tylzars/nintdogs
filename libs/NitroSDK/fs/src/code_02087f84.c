@@ -7,8 +7,8 @@
 
 extern BOOL is_init;
 void FSi_InitRom(u32 dmaNo);
-BOOL SendArchiveCommand(FSFile *a0, u32 a1);
-BOOL FS_WaitAsync(FSFile *a0);
+BOOL SendArchiveCommand(FSFile *file, u32 command);
+BOOL FS_WaitAsync(FSFile *file);
 
 BOOL is_init;
 

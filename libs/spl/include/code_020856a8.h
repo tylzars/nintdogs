@@ -33,6 +33,6 @@ void SPLBehavior_ApplyMagnet(struct ParticleBehaviorPoint *magnet, ParticleInsta
 void SPLBehavior_ApplySpin(struct ParticleBehaviorSpin *spin, ParticleInstance *ptcl);
 void SPLBehavior_ApplyCollisionPlane(struct ParticleBehaviorCollisionPlane *plane, ParticleInstance *ptcl);
 void SPLBehavior_ApplyConvergence(struct ParticleBehaviorPoint *convergence, ParticleInstance *ptcl);
-void MTX_RotX33_(MtxFx33 *a0, s32 a1, s32 a2);
-void MTX_RotY33_(MtxFx33 *a0, s32 a1, s32 a2);
-void MTX_RotZ33_(MtxFx33 *a0, s32 a1, s32 a2);
+void MTX_RotX33_(MtxFx33 *dst, s32 sinVal, s32 cosVal);
+void MTX_RotY33_(MtxFx33 *dst, s32 sinVal, s32 cosVal);
+void MTX_RotZ33_(MtxFx33 *dst, s32 sinVal, s32 cosVal);

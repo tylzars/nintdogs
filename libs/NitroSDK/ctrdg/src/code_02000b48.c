@@ -12,7 +12,7 @@ void OS_Terminate(void);
 s32 OS_GetLockID(void);
 void CpuSet(void *a, void *b, u32 c);
 u32 OS_DisableInterrupts(void);
-s32 OS_TryLockCartridge(u16 a0);
+s32 OS_TryLockCartridge(u16 lockID);
 u32 OS_RestoreInterrupts(u32 a);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 s32 OS_UnLockCartridge(u16 a);

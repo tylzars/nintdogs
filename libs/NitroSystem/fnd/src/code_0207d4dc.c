@@ -6,7 +6,7 @@
 void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment);
 void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);
 BOOL RecycleRegion(NNSiFndExpHeapHead *expHeap, const NNSiMemRegion *region);
-void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 data, void *dest, u32 size);
 
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.

@@ -9,7 +9,7 @@ void MI_CpuFill8(void *dstp, u32 data, u32 size);
 s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size);
 void InitFile(FSFile *file);
 BOOL OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
-s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
+s32 FS_ReadFile(FSFile *file, void *dst, s32 length);
 
 u32 LoadArchiveTables(FSArchive *arc, u32 mem, u32 size) {
     FSFile file;

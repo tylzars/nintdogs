@@ -12,7 +12,7 @@ void IC_InvalidateRange(void *startAddr, u32 nBytes);
 BOOL FS_CloseFile(FSFile *file);
 void InitFile(FSFile *file);
 BOOL OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
-s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
+s32 FS_ReadFile(FSFile *file, void *dst, s32 length);
 BOOL OpenFileFast(FSFile *file, FSFileID fileId);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 

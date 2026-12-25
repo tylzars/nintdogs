@@ -3,7 +3,7 @@
 
 AlarmCallbackInfo sCallbackTable[8];
 
-void DC_FlushRange(const void *a0, u32 a1);
+void DC_FlushRange(const void *startAddr, u32 nBytes);
 
 // Clears the status words, the tick counters and sets every variable to -1, then writes the area back to memory.
 void SNDi_InitSharedWork(SNDSharedWork *work) {

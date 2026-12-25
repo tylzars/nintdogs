@@ -2,7 +2,7 @@
 #include "code_020c531c.h"
 
 void SND_PushCommand(SNDCommand *command);
-SNDCommand *SND_AllocCommand(u32 a0);
+SNDCommand *SND_AllocCommand(u32 flags);
 
 // Locks the channels in chBitMask.
 void SND_LockChannel(u32 chBitMask, u32 flags) {

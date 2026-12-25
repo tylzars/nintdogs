@@ -56,7 +56,7 @@ void UpdateScrollListDrag(struct ScrollList *list) {
     s32 shiftY;
     s32 scroll;
     s32 goal;
-    s32 v27;
+    s32 unusedZero;
     s32 cellIndex;
     s32 newScroll;
     s32 itemIndex;
@@ -124,7 +124,7 @@ void UpdateScrollListDrag(struct ScrollList *list) {
                 scroll = list->mScroll;
                 goal = list->mScrollGoal;
             }
-            v27 = 0;
+            unusedZero = 0;
             while (list->mScrollGoal < scroll) {
                 list->mScroll--;
                 for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {

@@ -2,7 +2,7 @@
 #include "code_02067c84.h"
 #include "code_02068654.h"
 
-s32 FX_Div(s32 a0, s32 a1);
+s32 FX_Div(s32 numer, s32 denom);
 
 u16 FX_Atan2Idx(s32 y, s32 x) {
     s32 c;

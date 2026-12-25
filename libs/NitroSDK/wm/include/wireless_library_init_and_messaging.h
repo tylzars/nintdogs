@@ -236,5 +236,5 @@ s32 WMi_CheckIdle(void);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error);
 void WmClearFifoRecvFlag(void);
-void DC_InvalidateRange(void *a0, u32 a1);
-void DC_StoreRange(const void *a0, u32 a1);
+void DC_InvalidateRange(void *startAddr, u32 nBytes);
+void DC_StoreRange(const void *startAddr, u32 nBytes);

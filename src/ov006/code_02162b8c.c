@@ -63,111 +63,111 @@ const u8 data_ov006_02163d5c[5][8] = {{0, 1, 2, 3, 0, 1, 2, 3},
                                       {0xa, 0xa, 0xa, 0xb, 0xb, 0xa, 0xb, 0xb}};
 void *data_ov006_02164024 = "NAM";
 
-void func_ov006_021637fc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mWinkKind = 2;
-    SetDogTurnMotion(a0);
-    SetDogWideCollisionPriority1(a0);
+void func_ov006_021637fc(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mWinkKind = 2;
+    SetDogTurnMotion(dog);
+    SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_021637c8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x12;
-    a0->mIsDecayForced = TRUE;
-    SetDogTrotMotion(a0);
-    SetDogWideCollisionPriority1(a0);
+void func_ov006_021637c8(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x12;
+    dog->mIsDecayForced = TRUE;
+    SetDogTrotMotion(dog);
+    SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_0216377c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mSwingKind = 6;
-    SetDogWalkMotion(a0);
-    SetDogWideCollisionPriority1(a0);
-    a0->mCollisionMask &= ~1;
-    a0->mStep = 1;
+void func_ov006_0216377c(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mSwingKind = 6;
+    SetDogWalkMotion(dog);
+    SetDogWideCollisionPriority1(dog);
+    dog->mCollisionMask &= ~1;
+    dog->mStep = 1;
 }
 
-void func_ov006_02163748(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mWinkKind = 2;
-    SetDogTurnMotion(a0);
-    SetDogWideCollisionPriority1(a0);
+void func_ov006_02163748(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mWinkKind = 2;
+    SetDogTurnMotion(dog);
+    SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_02163714(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x12;
-    a0->mIsDecayForced = TRUE;
-    SetDogTrotMotion(a0);
-    SetDogWideCollisionPriority1(a0);
+void func_ov006_02163714(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x12;
+    dog->mIsDecayForced = TRUE;
+    SetDogTrotMotion(dog);
+    SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_021636b8(struct DogObject *a0) {
-    u8 *v1;
+void func_ov006_021636b8(struct DogObject *dog) {
+    u8 *mask;
 
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mIsDecayForced = TRUE;
-    a0->mGravity = -0x290;
-    SetDogWalkMotion(a0);
-    SetDogCollision66Priority1(a0);
-    v1 = &a0->mCollisionMask;
-    *v1 = a0->mCollisionMask | 8;
-    *v1 = a0->mCollisionMask & ~1;
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mIsDecayForced = TRUE;
+    dog->mGravity = -0x290;
+    SetDogWalkMotion(dog);
+    SetDogCollision66Priority1(dog);
+    mask = &dog->mCollisionMask;
+    *mask = dog->mCollisionMask | 8;
+    *mask = dog->mCollisionMask & ~1;
 }
 
-void func_ov006_02163678(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mWinkKind = 2;
-    a0->mIsDecayForced = TRUE;
-    SetDogTurnMotion(a0);
-    SetDogCollision66Priority1(a0);
+void func_ov006_02163678(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mWinkKind = 2;
+    dog->mIsDecayForced = TRUE;
+    SetDogTurnMotion(dog);
+    SetDogCollision66Priority1(dog);
 }
 
-void func_ov006_02163634(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mLookMode = 5;
-    SetDogWalkMotion(a0);
-    AgilitySetDogCollision100Priority1(a0);
-    a0->mStep = 1;
-    a0->mStateValue4 = -1;
+void func_ov006_02163634(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mLookMode = 5;
+    SetDogWalkMotion(dog);
+    AgilitySetDogCollision100Priority1(dog);
+    dog->mStep = 1;
+    dog->mStateValue4 = -1;
 }
 
-void func_ov006_02163600(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mWinkKind = 2;
-    SetDogTurnMotion(a0);
-    SetDogWideCollisionPriority1(a0);
+void func_ov006_02163600(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mWinkKind = 2;
+    SetDogTurnMotion(dog);
+    SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_0216341c(s32 *a0) {
-    FSArchive *v1;
-    struct AgiMap *v2;
-    struct AgiMap *v3;
-    struct AgiMap *v4;
-    struct AgiMap *v5;
-    char b0[64];
+void func_ov006_0216341c(s32 *heap) {
+    FSArchive *archive;
+    struct AgiMap *objPaletteWork;
+    struct AgiMap *charWork;
+    struct AgiMap *bgPaletteWork;
+    struct AgiMap *screenWork;
+    char path[64];
 
-    gAgiMap = HeapAlloc(a0, 0x188);
-    v1 = LoadArchiveToHeap(a0, data_ov006_02164024, "/AgilityObj/map.narc");
-    snprintf(b0, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
-    gAgiMap->mCellLayout = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:ag_map_obj.nce.bncd", data_ov006_02164024);
-    gAgiMap->mObjCellData = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:ag_map_obj.NCLR", data_ov006_02164024);
-    gAgiMap->mObjPaletteFile = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:ag_map_bg.NCGR", data_ov006_02164024);
-    gAgiMap->mBgCharsFile = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:ag_map_bg.NCLR", data_ov006_02164024);
-    gAgiMap->mBgPaletteFile = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:ag_map_bg.NSCR", data_ov006_02164024);
-    gAgiMap->mBgScreenMapFile = ArchiveFileGetAddress(b0);
-    ArchiveUnload(v1);
-    v2 = gAgiMap;
-    GetUnpackedPaletteData(v2->mObjPaletteFile, &v2->mObjPalette);
-    v3 = gAgiMap;
-    GetUnpackedCharData(v3->mBgCharsFile, &v3->mBgChars);
-    v4 = gAgiMap;
-    GetUnpackedPaletteData(v4->mBgPaletteFile, &v4->mBgPalette);
-    v5 = gAgiMap;
-    NNS_G2dGetUnpackedScreenData(v5->mBgScreenMapFile, &v5->mBgScreenMap);
+    gAgiMap = HeapAlloc(heap, 0x188);
+    archive = LoadArchiveToHeap(heap, data_ov006_02164024, "/AgilityObj/map.narc");
+    snprintf(path, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
+    gAgiMap->mCellLayout = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:ag_map_obj.nce.bncd", data_ov006_02164024);
+    gAgiMap->mObjCellData = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:ag_map_obj.NCLR", data_ov006_02164024);
+    gAgiMap->mObjPaletteFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:ag_map_bg.NCGR", data_ov006_02164024);
+    gAgiMap->mBgCharsFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:ag_map_bg.NCLR", data_ov006_02164024);
+    gAgiMap->mBgPaletteFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:ag_map_bg.NSCR", data_ov006_02164024);
+    gAgiMap->mBgScreenMapFile = ArchiveFileGetAddress(path);
+    ArchiveUnload(archive);
+    objPaletteWork = gAgiMap;
+    GetUnpackedPaletteData(objPaletteWork->mObjPaletteFile, &objPaletteWork->mObjPalette);
+    charWork = gAgiMap;
+    GetUnpackedCharData(charWork->mBgCharsFile, &charWork->mBgChars);
+    bgPaletteWork = gAgiMap;
+    GetUnpackedPaletteData(bgPaletteWork->mBgPaletteFile, &bgPaletteWork->mBgPalette);
+    screenWork = gAgiMap;
+    NNS_G2dGetUnpackedScreenData(screenWork->mBgScreenMapFile, &screenWork->mBgScreenMap);
     gAgiMap->mMarkCount = 0;
     gAgiMap->mGraphicsEnabled = FALSE;
     gAgiMap->mVisible = FALSE;
@@ -178,134 +178,134 @@ struct AgiMap **func_ov006_02163408(void) {
     return &gAgiMap;
 }
 
-static inline s32 func_ov006_02163050_inline(const struct FieldControl *a0) {
-    return a0->mNextObstacleOrder;
+static inline s32 func_ov006_02163050_inline(const struct FieldControl *control) {
+    return control->mNextObstacleOrder;
 }
 
 void func_ov006_02163050(void) {
-    struct AgiMap *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v8;
-    BOOL v7;
-    struct FieldControl *v9;
-    void *v15;
-    struct Field *v16;
-    struct AgiMap *v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    BOOL v23;
-    struct AgiMap *v24;
-    s32 v28;
-    BOOL v30;
-    struct AgiMap *v31;
-    struct CellState b16;
-    Vec3 b32;
+    struct AgiMap *map;
+    s32 blinkMark;
+    s32 blinkSide;
+    s32 index;
+    s32 side;
+    BOOL noneNext;
+    struct FieldControl *control;
+    void *dog;
+    struct Field *field;
+    struct AgiMap *dogMap;
+    s32 screenY;
+    s32 mark;
+    s32 markSide;
+    BOOL isShown;
+    struct AgiMap *numberMap;
+    s32 icon;
+    BOOL iconShown;
+    struct AgiMap *iconMap;
+    struct CellState cell;
+    Vec3 pos;
 
-    v1 = gAgiMap;
-    v2 = -1;
-    v3 = -1;
-    if (!v1->mVisible) {
+    map = gAgiMap;
+    blinkMark = -1;
+    blinkSide = -1;
+    if (!map->mVisible) {
         return;
     }
     if (gFieldWork->mCompeClass != 0) {
-        for (v4 = 0; v4 < gAgiMap->mMarkCount; v4++) {
-            v7 = TRUE;
-            for (v8 = 0; v8 < 2; v8++) {
-                v9 = gFieldControl;
-                if (v9->mCourseResult != 1) {
-                    if (gAgiMap->mMarkOrders[v4][v8] == func_ov006_02163050_inline(v9)) {
-                        v2 = v4;
-                        v3 = v8;
-                        v7 = FALSE;
-                        gAgiMap->mBlinkFrames[v4]++;
+        for (index = 0; index < gAgiMap->mMarkCount; index++) {
+            noneNext = TRUE;
+            for (side = 0; side < 2; side++) {
+                control = gFieldControl;
+                if (control->mCourseResult != 1) {
+                    if (gAgiMap->mMarkOrders[index][side] == func_ov006_02163050_inline(control)) {
+                        blinkMark = index;
+                        blinkSide = side;
+                        noneNext = FALSE;
+                        gAgiMap->mBlinkFrames[index]++;
                     }
                 }
             }
-            if (v7) {
-                gAgiMap->mBlinkFrames[v4] = 0;
+            if (noneNext) {
+                gAgiMap->mBlinkFrames[index] = 0;
             }
         }
     }
-    for (v4 = 0; v4 < 3; v4++) {
-        v15 = GetDogObject((s16) v4);
-        if (v15 != NULL) {
-            GetDogPos(v15, &b32);
-            v16 = gField;
-            b16.mOffsetX = b32.x * 0x84 / v16->mRadius + 0x80;
-            v17 = gAgiMap;
-            v18 = b32.z * 0x64 / v16->mRadius + 0x60;
-            b16.mVisible = TRUE;
-            b16.mShiftX = 0;
-            b16.mShiftY = 0;
-            b16.mPriority = 1;
-            b16.mOffsetY = v18;
-            DrawLayoutCell(v17->mObjCellData, v17->mCellLayout, gConsole->mSubOamBuffer, &b16, 0, 0x28);
+    for (index = 0; index < 3; index++) {
+        dog = GetDogObject((s16) index);
+        if (dog != NULL) {
+            GetDogPos(dog, &pos);
+            field = gField;
+            cell.mOffsetX = pos.x * 0x84 / field->mRadius + 0x80;
+            dogMap = gAgiMap;
+            screenY = pos.z * 0x64 / field->mRadius + 0x60;
+            cell.mVisible = TRUE;
+            cell.mShiftX = 0;
+            cell.mShiftY = 0;
+            cell.mPriority = 1;
+            cell.mOffsetY = screenY;
+            DrawLayoutCell(dogMap->mObjCellData, dogMap->mCellLayout, gConsole->mSubOamBuffer, &cell, 0, 0x28);
         }
     }
-    if (gFieldWork->mCompeClass != 0 && (v19 = gAgiMap->mMarkCount - 1) >= 0) {
+    if (gFieldWork->mCompeClass != 0 && (mark = gAgiMap->mMarkCount - 1) >= 0) {
         do {
-            for (v20 = 0; v20 < 2; v20++) {
-                v24 = gAgiMap;
-                if (v24->mMarkOrders[v19][v20] >= 0) {
-                    if (v19 == v2 && v20 == v3) {
-                        v23 = ((v24->mBlinkFrames[v19] >> 4) & 1) == 0;
-                        b16.mVisible = v23;
+            for (markSide = 0; markSide < 2; markSide++) {
+                numberMap = gAgiMap;
+                if (numberMap->mMarkOrders[mark][markSide] >= 0) {
+                    if (mark == blinkMark && markSide == blinkSide) {
+                        isShown = ((numberMap->mBlinkFrames[mark] >> 4) & 1) == 0;
+                        cell.mVisible = isShown;
                     } else {
-                        b16.mVisible = TRUE;
+                        cell.mVisible = TRUE;
                     }
-                    v24 = gAgiMap;
-                    b16.mOffsetX = v24->mMarkPos[v19][0] +
-                                   data_ov006_02163d84[v24->mMarkKinds[v19]][v24->mMarkDirections[v19]]
-                                                      [v24->mNumberSides[v19][v20]][0];
-                    b16.mOffsetY = v24->mMarkPos[v19][1] +
-                                   data_ov006_02163d84[v24->mMarkKinds[v19]][v24->mMarkDirections[v19]]
-                                                      [v24->mNumberSides[v19][v20]][1];
-                    b16.mShiftX = 0;
-                    b16.mShiftY = 0;
-                    b16.mPriority = 1;
-                    DrawLayoutCell(v24->mObjCellData, v24->mCellLayout, gConsole->mSubOamBuffer, &b16, 0,
-                                   v24->mNumberCells[v19][v20]);
+                    numberMap = gAgiMap;
+                    cell.mOffsetX = numberMap->mMarkPos[mark][0] +
+                                   data_ov006_02163d84[numberMap->mMarkKinds[mark]][numberMap->mMarkDirections[mark]]
+                                                      [numberMap->mNumberSides[mark][markSide]][0];
+                    cell.mOffsetY = numberMap->mMarkPos[mark][1] +
+                                   data_ov006_02163d84[numberMap->mMarkKinds[mark]][numberMap->mMarkDirections[mark]]
+                                                      [numberMap->mNumberSides[mark][markSide]][1];
+                    cell.mShiftX = 0;
+                    cell.mShiftY = 0;
+                    cell.mPriority = 1;
+                    DrawLayoutCell(numberMap->mObjCellData, numberMap->mCellLayout, gConsole->mSubOamBuffer, &cell, 0,
+                                   numberMap->mNumberCells[mark][markSide]);
                 }
             }
-            v19--;
-        } while (v19 >= 0);
+            mark--;
+        } while (mark >= 0);
     }
-    for (v28 = gAgiMap->mMarkCount - 1; v28 >= 0; v28--) {
-        if (v28 == v2) {
-            v30 = ((gAgiMap->mBlinkFrames[v28] >> 4) & 1) == 0;
-            b16.mVisible = v30;
+    for (icon = gAgiMap->mMarkCount - 1; icon >= 0; icon--) {
+        if (icon == blinkMark) {
+            iconShown = ((gAgiMap->mBlinkFrames[icon] >> 4) & 1) == 0;
+            cell.mVisible = iconShown;
         } else {
-            b16.mVisible = TRUE;
+            cell.mVisible = TRUE;
         }
-        v31 = gAgiMap;
-        b16.mOffsetX = v31->mMarkPos[v28][0];
-        b16.mOffsetY = v31->mMarkPos[v28][1];
-        b16.mShiftX = 0;
-        b16.mShiftY = 0;
-        b16.mPriority = 1;
-        DrawLayoutCell(v31->mObjCellData, v31->mCellLayout, gConsole->mSubOamBuffer, &b16, 0, v31->mIconCells[v28]);
+        iconMap = gAgiMap;
+        cell.mOffsetX = iconMap->mMarkPos[icon][0];
+        cell.mOffsetY = iconMap->mMarkPos[icon][1];
+        cell.mShiftX = 0;
+        cell.mShiftY = 0;
+        cell.mPriority = 1;
+        DrawLayoutCell(iconMap->mObjCellData, iconMap->mCellLayout, gConsole->mSubOamBuffer, &cell, 0, iconMap->mIconCells[icon]);
     }
 }
 
 void func_ov006_02162ef8(void) {
-    s32 v1;
-    struct ScreenMapData *v2;
-    struct NNSG2dCharacterData *v3;
+    s32 size;
+    struct ScreenMapData *screen;
+    struct NNSG2dCharacterData *chars;
 
     if (!gAgiMap->mGraphicsEnabled) {
         return;
     }
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
-    v1 = GetLayoutObjDataSize(gAgiMap->mObjCellData);
-    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gAgiMap->mObjCellData), v1);
-    v2 = gAgiMap->mBgScreenMap;
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, v2->mData, v2->mDataSize);
-    v3 = gAgiMap->mBgChars;
-    NNS_GfdRegisterNewVramTransferTask(0x15, 0, v3->mRawData, v3->mSzByte);
+    size = GetLayoutObjDataSize(gAgiMap->mObjCellData);
+    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gAgiMap->mObjCellData), size);
+    screen = gAgiMap->mBgScreenMap;
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, screen->mData, screen->mDataSize);
+    chars = gAgiMap->mBgChars;
+    NNS_GfdRegisterNewVramTransferTask(0x15, 0, chars->mRawData, chars->mSzByte);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, gAgiMap->mObjPalette->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, gAgiMap->mBgPalette->mRawData, 0x1c0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
@@ -316,77 +316,77 @@ void func_ov006_02162ef8(void) {
 }
 
 void func_ov006_02162b8c(void) {
-    s32 v1;
-    s32 v5;
-    s32 v4;
-    s32 v13;
-    struct MapToolEntry *v14;
-    BOOL v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    struct MapToolEntry *v20;
-    s32 v21;
+    s32 slot;
+    s32 count;
+    s32 obstacleIndex;
+    s32 side;
+    struct MapToolEntry *obstacle;
+    BOOL isAdded;
+    s32 orderSlot;
+    s32 order;
+    s32 kind;
+    struct MapToolEntry *kindEntry;
+    s32 markKind;
 
-    v5 = gMapToolData->mEntryGroups[9].mCount;
+    count = gMapToolData->mEntryGroups[9].mCount;
     gAgiMap->mMarkCount = 0;
-    for (v1 = 0; v1 < 0x14; v1++) {
-        gAgiMap->mUnk_01[v1][0] = 0;
-        gAgiMap->mUnk_01[v1][1] = 0;
-        gAgiMap->mBlinkFrames[v1] = 0;
-        gAgiMap->mMarkOrders[v1][0] = -1;
-        gAgiMap->mMarkOrders[v1][1] = -1;
+    for (slot = 0; slot < 0x14; slot++) {
+        gAgiMap->mUnk_01[slot][0] = 0;
+        gAgiMap->mUnk_01[slot][1] = 0;
+        gAgiMap->mBlinkFrames[slot] = 0;
+        gAgiMap->mMarkOrders[slot][0] = -1;
+        gAgiMap->mMarkOrders[slot][1] = -1;
     }
-    for (v4 = 0; v4 < v5; v4++) {
-        v14 = GetMapToolEntry(9, (s16) v4);
-        for (v13 = 0; v13 < 2; v13++) {
-            v15 = FALSE;
-            v16 = 0;
-            if (v13 == 1) {
-                v16 = 1;
+    for (obstacleIndex = 0; obstacleIndex < count; obstacleIndex++) {
+        obstacle = GetMapToolEntry(9, (s16) obstacleIndex);
+        for (side = 0; side < 2; side++) {
+            isAdded = FALSE;
+            orderSlot = 0;
+            if (side == 1) {
+                orderSlot = 1;
             }
-            v17 = (&v14->mUnk_20)[v16];
-            if (v17 >= 0) {
-                v18 = v14->mKind;
-                v20 = GetMapToolEntry(v18, (s16) v14->mKindIndex);
-                v21 = -1;
-                gAgiMap->mMarkOrders[gAgiMap->mMarkCount][v13] = v17;
-                gAgiMap->mNumberCells[gAgiMap->mMarkCount][v13] = GetAgiMapNumberCell(v17);
-                if (v13 == 0) {
-                    gAgiMap->mNumberSides[gAgiMap->mMarkCount][v13] = v14->mIsReversed;
+            order = (&obstacle->mUnk_20)[orderSlot];
+            if (order >= 0) {
+                kind = obstacle->mKind;
+                kindEntry = GetMapToolEntry(kind, (s16) obstacle->mKindIndex);
+                markKind = -1;
+                gAgiMap->mMarkOrders[gAgiMap->mMarkCount][side] = order;
+                gAgiMap->mNumberCells[gAgiMap->mMarkCount][side] = GetAgiMapNumberCell(order);
+                if (side == 0) {
+                    gAgiMap->mNumberSides[gAgiMap->mMarkCount][side] = obstacle->mIsReversed;
                 } else {
-                    gAgiMap->mNumberSides[gAgiMap->mMarkCount][v13] = v14->mIsSecondReversed;
+                    gAgiMap->mNumberSides[gAgiMap->mMarkCount][side] = obstacle->mIsSecondReversed;
                 }
-                if (v18 == 3 && v20->mUnk_24 == 1) {
-                    gAgiMap->mNumberSides[gAgiMap->mMarkCount][v13] =
-                        1 - gAgiMap->mNumberSides[gAgiMap->mMarkCount][v13];
+                if (kind == 3 && kindEntry->mUnk_24 == 1) {
+                    gAgiMap->mNumberSides[gAgiMap->mMarkCount][side] =
+                        1 - gAgiMap->mNumberSides[gAgiMap->mMarkCount][side];
                 }
-                gAgiMap->mMarkPos[gAgiMap->mMarkCount][0] = v20->mPos.x * 0x84 / gField->mRadius + 0x80;
-                gAgiMap->mMarkPos[gAgiMap->mMarkCount][1] = v20->mPos.z * 0x64 / gField->mRadius + 0x60;
-                switch (v18) {
+                gAgiMap->mMarkPos[gAgiMap->mMarkCount][0] = kindEntry->mPos.x * 0x84 / gField->mRadius + 0x80;
+                gAgiMap->mMarkPos[gAgiMap->mMarkCount][1] = kindEntry->mPos.z * 0x64 / gField->mRadius + 0x60;
+                switch (kind) {
                     case 1:
-                        v21 = 0;
+                        markKind = 0;
                         break;
                     case 2:
-                        v21 = 1;
+                        markKind = 1;
                         break;
                     case 3:
-                        v21 = 2;
+                        markKind = 2;
                         break;
                     case 4:
-                        v21 = 3;
+                        markKind = 3;
                         break;
                     case 5:
-                        v21 = 4;
+                        markKind = 4;
                         break;
                 }
-                gAgiMap->mMarkDirections[gAgiMap->mMarkCount] = (u32) (v20->mRotY + 0xfa5 << 0x10) >> 0x1d;
+                gAgiMap->mMarkDirections[gAgiMap->mMarkCount] = (u32) (kindEntry->mRotY + 0xfa5 << 0x10) >> 0x1d;
                 gAgiMap->mIconCells[gAgiMap->mMarkCount] =
-                    data_ov006_02163d5c[v21][gAgiMap->mMarkDirections[gAgiMap->mMarkCount]];
-                gAgiMap->mMarkKinds[gAgiMap->mMarkCount] = v21;
-                v15 = TRUE;
+                    data_ov006_02163d5c[markKind][gAgiMap->mMarkDirections[gAgiMap->mMarkCount]];
+                gAgiMap->mMarkKinds[gAgiMap->mMarkCount] = markKind;
+                isAdded = TRUE;
             }
-            if (v15) {
+            if (isAdded) {
                 gAgiMap->mMarkCount++;
             }
         }

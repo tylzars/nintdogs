@@ -87,7 +87,7 @@ s32 PlayAreaLoopSoundAt(s32 index, Vec3 *pos);
 s32 PlayAreaSoundIfNotPlaying(s32 index);
 void ResetDragSound(void);
 BOOL PlayDragSound(s32 length, s32 touchX);
-void SetupAmbient(s32 areaId, s32 a1);
+void SetupAmbient(s32 areaId, s32 unused);
 void SetAmbientTimeOfDay(s32 timeOfDay);
 void SetAmbientVariant(s32 variant);
 s32 GetAmbientVariant(void);

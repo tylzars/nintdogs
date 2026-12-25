@@ -6,7 +6,7 @@
 #include "code_02073dc4.h"
 
 void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
-s32 FX_Div(s32 a0, s32 a1);
+s32 FX_Div(s32 numer, s32 denom);
 NNSG3dResTexPatAnmFV *NNSi_G3dGetTexPatAnmFV(const NNSG3dResTexPatAnm *pPatAnm, u32 idx, u32 frame);
 
 void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatAnmResult *pResult) {

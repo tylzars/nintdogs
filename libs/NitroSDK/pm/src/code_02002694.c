@@ -2,7 +2,7 @@
 #include "code_020029ec.h"
 #include "arm_fifo_messaging.h"
 
-u32 PMi_ReadRegister(u16 a0, u16 *a1);
+u32 PMi_ReadRegister(u16 registerAddr, u16 *buffer);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 
 // Reads register 0 and stores bit 0x8 through top and bit 0x4 through bottom as 0 or 1. Returns the read result.

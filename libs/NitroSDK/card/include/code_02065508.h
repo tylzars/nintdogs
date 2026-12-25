@@ -22,4 +22,4 @@ void CARDi_OnFifoRecv(s32 tag, s32 data, s32 err);
 void CARDi_TaskThread(void *arg);
 void CARDi_SetTask(void (*task)(CARDiCommon *a));
 s32 DC_WaitWriteBufferEmpty(void);
-void MI_CpuFill8(void *a0, u32 a1, u32 a2);
+void MI_CpuFill8(void *dstp, u32 data, u32 size);

@@ -1,7 +1,7 @@
 #include "code_02087034.h"
 
-void CopyArchiveTableBytes(SyncReadParam *a0, void *a1, u32 a2);
-s32 TranslateCommand(FSFile *a0, u32 a1);
+void CopyArchiveTableBytes(SyncReadParam *param, void *dst, u32 length);
+s32 TranslateCommand(FSFile *file, u32 command);
 
 s32 OpenFileFastCommand(FSFile *file) {
     u32 fatEntry[2];

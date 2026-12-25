@@ -1,7 +1,7 @@
 #include "code_02086e94.h"
 #include "code_02087034.h"
 
-void CopyArchiveTableBytes(SyncReadParam *a0, void *a1, u32 a2);
+void CopyArchiveTableBytes(SyncReadParam *param, void *dst, u32 length);
 
 s32 SetFileDirectory(FSFile *file) {
     FSArchive *arc;

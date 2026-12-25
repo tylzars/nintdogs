@@ -1,3 +1,3 @@
 #pragma once
 
-void GX_SendFifo64B(const void *a0, void *a1);
+void GX_SendFifo64B(const void *pSrc, void *pDest);

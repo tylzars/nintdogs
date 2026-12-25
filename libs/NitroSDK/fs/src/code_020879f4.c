@@ -2,10 +2,10 @@
 #include "code_02087034.h"
 #include "code_02087a3c.h"
 
-s32 TranslateCommand(FSFile *a0, u32 a1);
-FSFile *NextCommand(FSArchive *a0);
-void FSi_ExecuteAsyncCommand(FSFile *a0);
-void FSi_ReleaseCommand(FSFile *a0, FSResult a1);
+s32 TranslateCommand(FSFile *file, u32 command);
+FSFile *NextCommand(FSArchive *arc);
+void FSi_ExecuteAsyncCommand(FSFile *firstFile);
+void FSi_ReleaseCommand(FSFile *file, FSResult result);
 
 // Runs one command to completion, then runs the commands queued behind it; returns 1 when the command finished without
 // error.

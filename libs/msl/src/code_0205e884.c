@@ -1,7 +1,7 @@
 #include "code_0205e884.h"
 #include "code_0205e954.h"
 
-void ConvertNewlinesNop(u8 *a0, u32 *a1);
+void ConvertNewlinesNop(u8 *buffer, u32 *remaining);
 
 int FileFlushBuffer(FILE *stream, u32 *writtenOut) {
     int pending;

@@ -8,7 +8,7 @@
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
 s32 OS_GetLockID(void);
 void OS_Terminate(void);
-void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 data, void *dest, u32 size);
 
 u16 gDispOn = 1;
 u32 GXi_DmaId = 3;

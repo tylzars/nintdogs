@@ -42,5 +42,5 @@ BOOL CreateVoiceDictionary(struct VoiceDictionary **dictionary, u32 entryCount);
 void ClearVoiceDictionaryPointer(struct VoiceDictionary **dictionary);
 void CopyInputToVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex);
 void ResetVoiceResult(struct VoiceResult *result);
-void NopVoiceRecognizer(s32 a0);
+void NopVoiceRecognizer(s32 unused);
 struct VoiceResult *MatchVoiceInput(struct VoiceEntry *input, struct VoiceDictionary *dictionary);

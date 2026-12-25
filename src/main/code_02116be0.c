@@ -118,9 +118,9 @@ void InitRecordItem64(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitRecordItem(item, heap, 3);
 }
 
-void NopRemoveRecord(struct ItemObject *a0) {}
+void NopRemoveRecord(struct ItemObject *item) {}
 
-void NopEnterRecordState(struct ItemObject *a0) {}
+void NopEnterRecordState(struct ItemObject *item) {}
 
 // starts the sound at the place the arm points to, or stops it
 void PlayRecordFromArm(struct ItemObject *item) {

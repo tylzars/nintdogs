@@ -7,7 +7,7 @@
 u32 OS_RestoreInterrupts(u32 a);
 void SleepThread(u16 *queue);
 u32 OS_DisableInterrupts(void);
-void OSi_EnqueueTail(OSThread *a0, OSMutex *a1);
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
 void DequeueItem(OSThread *thread, OSMutex *mutex);
 void WakeupThread(u16 *queue);
 OSMutex *PopThreadMutex(OSThread *thread);

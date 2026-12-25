@@ -194,7 +194,7 @@ NNSFndHeapHandle CreateExpHeapFromMaxFree(void *parent);
 NNSFndHeapHandle CreateFrmHeapFromMaxFree(void *parent);
 void *CreateFrmHeapFromFront(void *parent, s32 size);
 s32 FrmHeapShrinkInParent(void *heap);
-void SetFieldHeapCopy(NNSFndHeapHandle a0);
+void SetFieldHeapCopy(NNSFndHeapHandle heap);
 void ClearFieldHeapCopyPointer(void);
 void VBlankIrqHandler(void);
 void HBlankIrqHandler(void);
